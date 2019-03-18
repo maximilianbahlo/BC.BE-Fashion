@@ -1,0 +1,52 @@
+﻿OBJECT Table 1241 Positive Pay Detail
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Positive Pay-Detail;
+               ENU=Positive Pay Detail];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Data Exch. Entry No.;Integer       ;TableRelation="Data Exch."."Entry No.";
+                                                   CaptionML=[DEU=Datenaustausch-Postennr.;
+                                                              ENU=Data Exch. Entry No.] }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Account Number      ;Text30        ;CaptionML=[DEU=Kontonummer;
+                                                              ENU=Account Number] }
+    { 4   ;   ;Record Type Code    ;Text1         ;CaptionML=[DEU=Code für Datensatztyp;
+                                                              ENU=Record Type Code] }
+    { 5   ;   ;Void Check Indicator;Text1         ;CaptionML=[DEU=Scheck annullieren;
+                                                              ENU=Void Check Indicator] }
+    { 6   ;   ;Check Number        ;Code20        ;CaptionML=[DEU=Schecknummer;
+                                                              ENU=Check Number] }
+    { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+    { 8   ;   ;Issue Date          ;Date          ;CaptionML=[DEU=Ausstellungsdatum;
+                                                              ENU=Issue Date] }
+    { 9   ;   ;Payee               ;Text50        ;CaptionML=[DEU=Zahlungsempfänger;
+                                                              ENU=Payee] }
+    { 10  ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+  }
+  KEYS
+  {
+    {    ;Data Exch. Entry No.,Entry No.          ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,210 @@
+﻿OBJECT Table 7504 Item Attribute Value Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Auswahl Artikelattributwert;
+               ENU=Item Attribute Value Selection];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Attribute Name      ;Text250       ;OnValidate=VAR
+                                                                ItemAttribute@1000 : Record 7500;
+                                                              BEGIN
+                                                                xRec.SETRANGE("Attribute Name","Attribute Name");
+                                                                IF NOT xRec.ISEMPTY THEN
+                                                                  ERROR(AttributeValueAlreadySpecifiedErr,"Attribute Name");
+                                                                ItemAttribute.SETRANGE(Name,"Attribute Name");
+                                                                ItemAttribute.FINDFIRST;
+                                                                IF ItemAttribute.Blocked THEN
+                                                                  ERROR(AttributeBlockedErr,ItemAttribute.Name);
+                                                                IF "Attribute ID" <> ItemAttribute.ID THEN BEGIN
+                                                                  VALIDATE("Attribute ID",ItemAttribute.ID);
+                                                                  VALIDATE("Attribute Type",ItemAttribute.Type);
+                                                                  VALIDATE("Unit of Measure",ItemAttribute."Unit of Measure");
+                                                                  VALIDATE(Value,'');
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Attributname;
+                                                              ENU=Attribute Name];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Value               ;Text250       ;OnValidate=VAR
+                                                                ItemAttributeValue@1000 : Record 7501;
+                                                                ItemAttribute@1001 : Record 7500;
+                                                                DecimalValue@1002 : Decimal;
+                                                                IntegerValue@1005 : Integer;
+                                                              BEGIN
+                                                                ItemAttribute.GET("Attribute ID");
+                                                                ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
+                                                                ItemAttributeValue.SETRANGE(Value,Value);
+                                                                IF Value <> '' THEN
+                                                                  CASE "Attribute Type" OF
+                                                                    "Attribute Type"::Option:
+                                                                      IF (Value <> '') AND NOT ItemAttributeValue.FINDFIRST THEN
+                                                                        ERROR(AttributeValueDoesntExistErr,Value);
+                                                                    "Attribute Type"::Decimal:
+                                                                      ValidateType(DecimalValue,Value,ItemAttribute);
+                                                                    "Attribute Type"::Integer:
+                                                                      ValidateType(IntegerValue,Value,ItemAttribute);
+                                                                  END;
+                                                                IF ItemAttributeValue.Blocked THEN
+                                                                  ERROR(AttributeValueBlockedErr,ItemAttributeValue.Value);
+                                                              END;
+
+                                                   CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+    { 3   ;   ;Attribute ID        ;Integer       ;CaptionML=[DEU=Attribut-ID;
+                                                              ENU=Attribute ID] }
+    { 4   ;   ;Unit of Measure     ;Text30        ;CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure];
+                                                   Editable=No }
+    { 6   ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 7   ;   ;Attribute Type      ;Option        ;CaptionML=[DEU=Attributtyp;
+                                                              ENU=Attribute Type];
+                                                   OptionCaptionML=[DEU=Option,Text,Ganzzahl,Dezimalzahl;
+                                                                    ENU=Option,Text,Integer,Decimal];
+                                                   OptionString=Option,Text,Integer,Decimal }
+    { 8   ;   ;Inherited-From Table ID;Integer    ;CaptionML=[DEU=Geerbt-von-Tabellen-ID;
+                                                              ENU=Inherited-From Table ID] }
+    { 9   ;   ;Inherited-From Key Value;Code20    ;CaptionML=[DEU=Geerbt-von-Schlüsselwert;
+                                                              ENU=Inherited-From Key Value] }
+    { 10  ;   ;Inheritance Level   ;Integer       ;CaptionML=[DEU=Vererbungsstufe;
+                                                              ENU=Inheritance Level] }
+  }
+  KEYS
+  {
+    {    ;Attribute Name                          ;Clustered=Yes }
+    {    ;Inheritance Level,Attribute Name         }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Attribute ID                             }
+    { 2   ;Brick               ;Attribute Name,Value,Unit of Measure     }
+  }
+  CODE
+  {
+    VAR
+      AttributeBlockedErr@1001 : TextConst '@@@=%1 - arbitrary name;DEU=Das Artikelattribut "%1" ist gesperrt.;ENU=The item attribute ''%1'' is blocked.';
+      AttributeValueBlockedErr@1002 : TextConst '@@@=%1 - arbitrary name;DEU=Der Artikelattributwert "%1" ist gesperrt.;ENU=The item attribute value ''%1'' is blocked.';
+      AttributeValueDoesntExistErr@1003 : TextConst '@@@=%1 - arbitrary name;DEU=Der Artikelattributwert "%1" ist nicht vorhanden.;ENU=The item attribute value ''%1'' doesn''t exist.';
+      AttributeValueAlreadySpecifiedErr@1004 : TextConst '@@@=%1 - attribute name;DEU=Sie haben bereits einen Wert für das Artikelattribut "%1" angegeben.;ENU=You have already specified a value for item attribute ''%1''.';
+      AttributeValueTypeMismatchErr@1000 : TextConst '@@@=" %1 is arbitrary string, %2 is type name";DEU=Der Wert "%1" stimmt nicht mit dem Artikelattribut vom Typ "%2" überein.;ENU=The value ''%1'' does not match the item attribute of type %2.';
+
+    PROCEDURE PopulateItemAttributeValueSelection@16(VAR TempItemAttributeValue@1001 : TEMPORARY Record 7501);
+    BEGIN
+      IF TempItemAttributeValue.FINDSET THEN
+        REPEAT
+          InsertRecord(TempItemAttributeValue,0,'');
+        UNTIL TempItemAttributeValue.NEXT = 0;
+    END;
+
+    PROCEDURE PopulateItemAttributeValue@43(VAR TempNewItemAttributeValue@1001 : TEMPORARY Record 7501);
+    VAR
+      ItemAttributeValue@1003 : Record 7501;
+      ValDecimal@1002 : Decimal;
+    BEGIN
+      IF FINDSET THEN
+        REPEAT
+          CLEAR(TempNewItemAttributeValue);
+          TempNewItemAttributeValue.INIT;
+          TempNewItemAttributeValue."Attribute ID" := "Attribute ID";
+          TempNewItemAttributeValue.Blocked := Blocked;
+          ItemAttributeValue.RESET;
+          ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
+          CASE "Attribute Type" OF
+            "Attribute Type"::Option,
+            "Attribute Type"::Text,
+            "Attribute Type"::Integer:
+              BEGIN
+                TempNewItemAttributeValue.Value := Value;
+                ItemAttributeValue.SETRANGE(Value,Value);
+              END;
+            "Attribute Type"::Decimal:
+              BEGIN
+                IF Value <> '' THEN BEGIN
+                  EVALUATE(ValDecimal,Value);
+                  TempNewItemAttributeValue.Value := FORMAT(ValDecimal,0,9);
+                END;
+                ItemAttributeValue.SETRANGE(Value,TempNewItemAttributeValue.Value);
+              END;
+          END;
+          IF NOT ItemAttributeValue.FINDFIRST THEN
+            InsertItemAttributeValue(ItemAttributeValue,Rec);
+          TempNewItemAttributeValue.ID := ItemAttributeValue.ID;
+          TempNewItemAttributeValue.INSERT;
+        UNTIL NEXT = 0;
+    END;
+
+    PROCEDURE InsertItemAttributeValue@4(VAR ItemAttributeValue@1000 : Record 7501;TempItemAttributeValueSelection@1001 : TEMPORARY Record 7504);
+    VAR
+      ValDecimal@1003 : Decimal;
+    BEGIN
+      CLEAR(ItemAttributeValue);
+      ItemAttributeValue."Attribute ID" := TempItemAttributeValueSelection."Attribute ID";
+      ItemAttributeValue.Blocked := TempItemAttributeValueSelection.Blocked;
+      CASE TempItemAttributeValueSelection."Attribute Type" OF
+        TempItemAttributeValueSelection."Attribute Type"::Option,
+        TempItemAttributeValueSelection."Attribute Type"::Text:
+          ItemAttributeValue.Value := TempItemAttributeValueSelection.Value;
+        TempItemAttributeValueSelection."Attribute Type"::Integer:
+          ItemAttributeValue.VALIDATE(Value,TempItemAttributeValueSelection.Value);
+        TempItemAttributeValueSelection."Attribute Type"::Decimal:
+          IF TempItemAttributeValueSelection.Value <> '' THEN BEGIN
+            EVALUATE(ValDecimal,TempItemAttributeValueSelection.Value);
+            ItemAttributeValue.VALIDATE(Value,FORMAT(ValDecimal,0,9));
+          END;
+      END;
+      ItemAttributeValue.INSERT;
+    END;
+
+    PROCEDURE InsertRecord@2(VAR TempItemAttributeValue@1000 : TEMPORARY Record 7501;DefinedOnTableID@1003 : Integer;DefinedOnKeyValue@1004 : Code[20]);
+    VAR
+      ItemAttribute@1002 : Record 7500;
+      ValueDecimal@1001 : Decimal;
+    BEGIN
+      "Attribute ID" := TempItemAttributeValue."Attribute ID";
+      ItemAttribute.GET(TempItemAttributeValue."Attribute ID");
+      "Attribute Name" := ItemAttribute.Name;
+      "Attribute Type" := ItemAttribute.Type;
+      CASE "Attribute Type" OF
+        "Attribute Type"::Option,
+        "Attribute Type"::Text,
+        "Attribute Type"::Integer:
+          Value := FORMAT(TempItemAttributeValue.Value);
+        "Attribute Type"::Decimal:
+          BEGIN
+            IF TempItemAttributeValue.Value <> '' THEN BEGIN
+              EVALUATE(ValueDecimal,TempItemAttributeValue.Value,9);
+              Value := FORMAT(ValueDecimal);
+            END ELSE
+              Value := TempItemAttributeValue.Value;
+          END;
+      END;
+      Blocked := TempItemAttributeValue.Blocked;
+      "Unit of Measure" := ItemAttribute."Unit of Measure";
+      "Inherited-From Table ID" := DefinedOnTableID;
+      "Inherited-From Key Value" := DefinedOnKeyValue;
+      INSERT;
+    END;
+
+    LOCAL PROCEDURE ValidateType@1(Variant@1000 : Variant;ValueToValidate@1001 : Text;ItemAttribute@1002 : Record 7500);
+    VAR
+      TypeHelper@1003 : Codeunit 10;
+      CultureInfo@1004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Globalization.CultureInfo";
+    BEGIN
+      IF (ValueToValidate <> '') AND NOT TypeHelper.Evaluate(Variant,ValueToValidate,'',CultureInfo.CurrentCulture.Name) THEN
+        ERROR(AttributeValueTypeMismatchErr,ValueToValidate,ItemAttribute.Type);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

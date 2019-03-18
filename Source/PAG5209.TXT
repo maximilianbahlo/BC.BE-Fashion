@@ -1,0 +1,101 @@
+﻿OBJECT Page 5209 Employee Relatives
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mitarbeiter Verwandte;
+               ENU=Employee Relatives];
+    SourceTable=Table5205;
+    DataCaptionFields=Employee No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Verwandte;
+                                 ENU=&Relative];
+                      Image=Relatives }
+      { 9       ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5222;
+                      RunPageLink=Table Name=CONST(Employee Relative),
+                                  No.=FIELD(Employee No.),
+                                  Table Line No.=FIELD(Line No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Verwandtencode für den Mitarbeiter an.;
+                           ENU=Specifies a relative code for the employee.];
+                SourceExpr="Relative Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Vornamen des Verwandten des Mitarbeiters an.;
+                           ENU=Specifies the first name of the employee's relative.];
+                SourceExpr="First Name" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zweiten Vornamen des Verwandten des Mitarbeiters an.;
+                           ENU=Specifies the middle name of the employee's relative.];
+                SourceExpr="Middle Name";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Geburtsdatum des Verwandten an.;
+                           ENU=Specifies the relative's date of birth.];
+                SourceExpr="Birth Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Verwandten an.;
+                           ENU=Specifies the relative's telephone number.];
+                SourceExpr="Phone No." }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mitarbeiternummer des Verwandten an, falls dieser ebenfalls im Unternehmen arbeitet.;
+                           ENU=Specifies the relative's employee number, if the relative also works at the company.];
+                SourceExpr="Relative's Employee No.";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Bemerkung für diesen Posten eingegeben wurde.;
+                           ENU=Specifies if a comment was entered for this entry.];
+                SourceExpr=Comment }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,153 @@
+﻿OBJECT Page 9820 Control Add-ins
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Steuerelement-Add-Ins;
+               ENU=Control Add-ins];
+    SourceTable=Table2000000069;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Steuerelement-Add-In-Ressource;
+                                ENU=New,Process,Report,Control Add-in Resource];
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Add-In-Ressource für Steuerelement;
+                                 ENU=Control Add-in Resource] }
+      { 9       ;2   ;Action    ;
+                      Name=Import;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ToolTipML=[DEU=Definition für ein Steuerelement-Add-In aus einer Datei importieren;
+                                 ENU=Import a control add-in definition from a file.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TempBlob@1002 : Record 99008535;
+                                 FileManagement@1000 : Codeunit 419;
+                                 ResourceName@1001 : Text;
+                               BEGIN
+                                 IF Resource.HASVALUE THEN
+                                   IF NOT CONFIRM(ImportQst) THEN
+                                     EXIT;
+
+                                 ResourceName := FileManagement.BLOBImportWithFilter(
+                                     TempBlob,ImportTitleTxt,'',
+                                     ImportFileTxt + ' (*.zip)|*.zip|' + AllFilesTxt + ' (*.*)|*.*','*.*');
+
+                                 IF ResourceName <> '' THEN BEGIN
+                                   Resource := TempBlob.Blob;
+                                   CurrPage.SAVERECORD;
+
+                                   MESSAGE(ImportDoneMsg);
+                                 END;
+                               END;
+                                }
+      { 10      ;2   ;Action    ;
+                      Name=Export;
+                      CaptionML=[DEU=Exportieren;
+                                 ENU=Export];
+                      ToolTipML=[DEU=Definition für ein Steuerelement-Add-In in eine Datei exportieren;
+                                 ENU=Export a control add-in definition to a file.];
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 TempBlob@1001 : Record 99008535;
+                                 FileManagement@1000 : Codeunit 419;
+                               BEGIN
+                                 IF NOT Resource.HASVALUE THEN BEGIN
+                                   MESSAGE(NoResourceMsg);
+                                   EXIT;
+                                 END;
+
+                                 TempBlob.Blob := Resource;
+                                 FileManagement.BLOBExport(TempBlob,"Add-in Name" + '.zip',TRUE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      Name=Remove;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Remove];
+                      ToolTipML=[DEU=Steuerelement-Add-In aus der Liste entfernen, wenn es nicht mehr verwendet wird;
+                                 ENU=Remove a control add-in from the list if it is no longer in use.];
+                      Promoted=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF NOT Resource.HASVALUE THEN
+                                   EXIT;
+
+                                 CLEAR(Resource);
+                                 CurrPage.SAVERECORD;
+
+                                 MESSAGE(RemoveDoneMsg);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Clientsteuerelement-Add-Ins an, das unter Microsoft Dynamics NAV Server registriert ist.;
+                           ENU=Specifies the name of the Client Control Add-in that is registered on the Microsoft Dynamics NAV Server.];
+                SourceExpr="Add-in Name" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Token für öffentliche Schlüssel an, das mit dem Add-In verknüpft ist.;
+                           ENU=Specifies the public key token that is associated with the Add-in.];
+                SourceExpr="Public Key Token" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Version des Clientsteuerelement-Add-Ins an, das unter Microsoft Dynamics NAV Server registriert ist.;
+                           ENU=Specifies the version of the Client Control Add-in that is registered on a Microsoft Dynamics NAV Server.];
+                SourceExpr=Version }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kategorie des Add-Ins an. In der folgenden Tabelle sind die verfügbaren Typen beschrieben:;
+                           ENU=Specifies the category of the add-in. The following table describes the types that are available:];
+                SourceExpr=Category }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Clientsteuerelement-Add-Ins an.;
+                           ENU=Specifies the description of the Client Control Add-in.];
+                SourceExpr=Description }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die URL zur ZIP-Datei mit Ressourcen an.;
+                           ENU=Specifies the URL to the resource zip file.];
+                SourceExpr=Resource }
+
+  }
+  CODE
+  {
+    VAR
+      AllFilesTxt@1001 : TextConst 'DEU=Alle Dateien;ENU=All Files';
+      ImportFileTxt@1002 : TextConst 'DEU=Add-In-Ressource für Steuerelement;ENU=Control Add-in Resource';
+      ImportDoneMsg@1003 : TextConst 'DEU=Die Add-In-Ressource für Steuerelemente wurde importiert.;ENU=The control add-in resource has been imported.';
+      ImportQst@1004 : TextConst 'DEU=Die Add-In-Ressource für Steuerelement ist bereits festgelegt.\Möchten Sie sie überschreiben?;ENU=The control add-in resource is already specified.\Do you want to overwrite it?';
+      ImportTitleTxt@1005 : TextConst 'DEU=Add-In-Ressource für Steuerelement importieren;ENU=Import Control Add-in Resource';
+      NoResourceMsg@1006 : TextConst 'DEU=Für das Add-In des Steuerelements gibt es keine Ressource.;ENU=There is no resource for the control add-in.';
+      RemoveDoneMsg@1007 : TextConst 'DEU=Die Add-In-Ressource für Steuerelemente wurde entfernt.;ENU=The control add-in resource has been removed.';
+
+    BEGIN
+    END.
+  }
+}
+

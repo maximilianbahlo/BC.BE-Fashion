@@ -1,0 +1,43 @@
+﻿OBJECT Page 5216 Employee Statistics Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mitarbeiterstatistikgruppen;
+               ENU=Employee Statistics Groups];
+    LinksAllowed=No;
+    SourceTable=Table5212;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Mitarbeiterstatistikgruppe an.;
+                           ENU=Specifies a code for the employee statistics group.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Mitarbeiterstatistikgruppe an.;
+                           ENU=Specifies a description for the employee statistics group.];
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

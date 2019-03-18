@@ -1,0 +1,98 @@
+﻿OBJECT Page 5311 Outlook Synch. Dependencies
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Outlook-Synch.-Abhängigkeiten;
+               ENU=Outlook Synch. Dependencies];
+    SourceTable=Table5311;
+    DataCaptionExpr=GetFormCaption;
+    DelayedInsert=Yes;
+    DataCaptionFields=Synch. Entity Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Synchronisierungseinheit an. Dieser Code wird aus dem Feld "Code" der Tabelle "Outlook-Synch.-Einheit" übernommen.;
+                           ENU=Specifies the code of the synchronization entity. The program copies this code from the Code field of the Outlook Synch. Entity table.];
+                SourceExpr="Depend. Synch. Entity Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine kurze Beschreibung der Einheit an, deren Code im Feld "Beschreibung" der Tabelle "Outlook-Synch.-Einheit" angegeben wurde.;
+                           ENU=Specifies a brief description of the entity which code is specified in the Description field of the Outlook Synch. Entity table.];
+                SourceExpr=Description }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Filterausdruck an, der auf die Tabelle der Sammlung angewendet wird, die durch die Felder "Abhäng. Synch.-Einheitscode" und "Elementnr." definiert wurde. Diese Bedingung ist erforderlich, wenn sich das Suchfeld einer Sammlung auf mehrere verschiedene Tabellen bezieht (die bedingte Tabellenrelation).;
+                           ENU=Specifies the filter expression which is applied to the collection's table defined by the Depend. Synch. Entity Code and Element No. fields. This condition is required when one collection search field relates to several different tables (the conditional table relation).];
+                SourceExpr=Condition;
+                OnAssistEdit=BEGIN
+                               IF ISNULLGUID("Record GUID") THEN
+                                 "Record GUID" := CREATEGUID;
+
+                               OSynchEntityElement.GET("Synch. Entity Code","Element No.");
+                               Condition :=
+                                 COPYSTR(OSynchSetupMgt.ShowOSynchFiltersForm("Record GUID",OSynchEntityElement."Table No.",0),1,MAXSTRLEN(Condition));
+                             END;
+                              }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Filterausdruck an. Er wird zum Auswählen des Datensatzes aus der Tabelle verwendet, auf der die abhängige Synchronisierungseinheit basiert.;
+                           ENU=Specifies a filter expression. It is used to select the record from the table on which Dependent Synch. Entity is based.];
+                SourceExpr="Table Relation";
+                OnAssistEdit=BEGIN
+                               IF ISNULLGUID("Record GUID") THEN
+                                 "Record GUID" := CREATEGUID;
+
+                               OSynchEntity.GET("Depend. Synch. Entity Code");
+                               OSynchEntityElement.GET("Synch. Entity Code","Element No.");
+                               "Table Relation" :=
+                                 COPYSTR(
+                                   OSynchSetupMgt.ShowOSynchFiltersForm("Record GUID",OSynchEntity."Table No.",OSynchEntityElement."Table No."),
+                                   1,MAXSTRLEN(Condition));
+                             END;
+                              }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OSynchEntity@1002 : Record 5300;
+      OSynchEntityElement@1001 : Record 5301;
+      OSynchSetupMgt@1000 : Codeunit 5300;
+
+    PROCEDURE GetFormCaption@2() : Text[80];
+    BEGIN
+      EXIT(STRSUBSTNO('%1 %2 %3',OSynchEntityElement.TABLECAPTION,"Synch. Entity Code","Element No."));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,859 @@
+﻿OBJECT Report 11110 VAT Statement AT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Abrechnung AT;
+               ENU=VAT Statement AT];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  Companyinfo.GET;
+                  FDFFileName := FileManagement.ServerTempFileName('fdf');
+                  XMLFileName := FileManagement.ServerTempFileName('xml');
+
+                  FdfZipFileName := VATStatementTxt + '.fdf';
+                  XmlZipFileName := VATStatementTxt + '.xml';
+                  PdfZipFileName := VATStatementTxt + '.pdf';
+                END;
+
+    OnPostReport=VAR
+                   PdfFileName@1140001 : Text;
+                   ZipFile@1140000 : Text;
+                 BEGIN
+                   IF TestFdfFileName = '' THEN BEGIN
+                     PdfFileName := FileManagement.ServerTempFileName('pdf');
+                     IF NOT UPLOAD('','',PDFFormatTxt,'',PdfFileName) THEN
+                       ERROR('');
+
+                     ZipFile := FileManagement.CreateZipArchiveObject;
+                     FileManagement.AddFileToZipArchive(FDFFileName,FdfZipFileName);
+                     FileManagement.AddFileToZipArchive(XMLFileName,XmlZipFileName);
+                     FileManagement.AddFileToZipArchive(PdfFileName,PdfZipFileName);
+                     FileManagement.CloseZipArchive;
+                     FileManagement.DownloadHandler(ZipFile,'','',FileManagement.GetToFilterText('',ZipFile),VATStatementTxt + '.zip');
+                   END ELSE BEGIN
+                     FileManagement.CopyServerFile(FDFFileName,TestFdfFileName,TRUE);
+                     FileManagement.CopyServerFile(XMLFileName,TestXmlFileName,TRUE);
+                   END
+                 END;
+
+  }
+  DATASET
+  {
+    { 8917;    ;DataItem;                    ;
+               DataItemTable=Table257;
+               DataItemTableView=SORTING(Statement Template Name,Name);
+               OnPreDataItem=BEGIN
+                               loop := 0;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  loop := loop + 1;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                CreateFDFFile;
+                                CreateXMLFile;
+                                IF loop > 1 THEN
+                                  MESSAGE(ImproperFilterMsg);
+                              END;
+
+               ReqFilterFields=Statement Template Name,Name }
+
+    { 6068;1   ;DataItem;                    ;
+               DataItemTable=Table256;
+               DataItemTableView=SORTING(Statement Template Name,Statement Name,Line No.);
+               OnPreDataItem=BEGIN
+                               SETRANGE("Date Filter",Startingdate,Endingdate);
+                               IF GETRANGEMIN("Date Filter") = 0D THEN
+                                 FIELDERROR("Date Filter");
+
+                               IF "Date Filter" = 0D THEN
+                                 "Date Filter" := WORKDATE;
+                               CASE PeriodType OF
+                                 PeriodType::quarter:
+                                   BEGIN
+                                     FromDate := GETRANGEMIN("Date Filter");
+                                     FromDate := CALCDATE('<-CQ>',FromDate);
+                                     ToDate := CALCDATE('<+CQ>',FromDate);
+                                   END;
+                                 PeriodType::month:
+                                   BEGIN
+                                     FromDate := GETRANGEMIN("Date Filter");
+                                     FromDate := CALCDATE('<-CM>',FromDate);
+                                     ToDate := CALCDATE('<+CM>',FromDate);
+                                   END;
+                                 PeriodType::"defined period":
+                                   BEGIN
+                                     FromDate := GETRANGEMIN("Date Filter");
+                                     ToDate := GETRANGEMAX("Date Filter");
+                                   END;
+                               END;
+                               "VAT Statement Line".SETRANGE("Date Filter",FromDate,ToDate);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF "VAT Statement Line".Print THEN
+                                    CalcLineTotal("VAT Statement Line",TotalAmount,0);
+                                END;
+
+               OnPostDataItem=BEGIN
+                                FOR i := 1 TO 99 DO BEGIN
+                                  IF i IN [22,29,6,37,52,7] THEN
+                                    IF Position[i] < 0 THEN BEGIN
+                                      Position[1000] := Position[1000] - Position[i];
+                                      Position[i] := 0;
+                                      Position[1090] := Position[1090] + Position[i + 1000];
+                                      Position[i + 1000] := 0;
+                                    END;
+                                  IF i IN [72,73,8,88] THEN
+                                    IF Position[i] < 0 THEN BEGIN
+                                      Position[70] := Position[70] - Position[i];
+                                      Position[1065] := Position[1065] - Position[i + 1000];
+                                      Position[i] := 0;
+                                      Position[i + 1000] := 0;
+                                    END;
+                                END;
+                                IF Position[70] < 0 THEN
+                                  Position[70] := 0;
+                                IF Position[71] < 0 THEN
+                                  Position[71] := 0;
+
+                                FOR i := 1000 TO 1099 DO BEGIN
+                                  IF i IN [1011,1012,1015,1017,1018,1019,1016,1020,1021] THEN
+                                    IF Position[i] < 0 THEN BEGIN
+                                      Position[1000] := Position[1000] - Position[i];
+                                      Position[i] := 0;
+                                    END;
+                                  IF i IN [1060,1061,1083,1065,1066,1082,1087,1089,1064,1062,1063] THEN
+                                    IF Position[i] < 0 THEN BEGIN
+                                      Position[1067] := Position[1067] - Position[i];
+                                      Position[i] := 0;
+                                    END;
+                                  IF i IN [1048,1057,1056,1044,1032] THEN
+                                    IF Position[i] < 0 THEN BEGIN
+                                      Position[1090] := Position[1090] + Position[i];
+                                      Position[i] := 0;
+                                    END;
+                                END;
+
+                                IF CheckPositions THEN
+                                  CheckPositionnumbers;
+                              END;
+
+               DataItemLink=Statement Template Name=FIELD(Statement Template Name),
+                            Statement Name=FIELD(Name) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      OnOpenPage=BEGIN
+                   CLEAR(NumberPar6Abs1);
+
+                   IF (Startingdate <> 0D) AND (Endingdate <> 0D) THEN BEGIN
+                     IF (Startingdate = CALCDATE('<-CQ>',Startingdate)) AND (Endingdate = CALCDATE('<+CQ>',Startingdate)) THEN
+                       PeriodType := PeriodType::quarter
+                     ELSE
+                       IF (Startingdate = CALCDATE('<-CM>',Startingdate)) AND (Endingdate = CALCDATE('<+CM>',Startingdate)) THEN
+                         PeriodType := PeriodType::month
+                       ELSE
+                         PeriodType := PeriodType::"defined period";
+                   END ELSE
+                     PeriodType := PeriodType::"defined period";
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1160010;2;Field     ;
+                  Name=StartingDate;
+                  CaptionML=[DEU=Startdatum;
+                             ENU=Starting Date];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=Startingdate;
+                  OnValidate=VAR
+                               RefDate@1160000 : Date;
+                             BEGIN
+                               CLEAR(RefDate);
+                               IF Startingdate <> 0D THEN
+                                 RefDate := Startingdate
+                               ELSE
+                                 IF Endingdate <> 0D THEN
+                                   RefDate := Endingdate;
+                               IF RefDate <> 0D THEN
+                                 IF PeriodType = PeriodType::quarter THEN BEGIN
+                                   Startingdate := CALCDATE('<-CQ>',RefDate);
+                                   Endingdate := CALCDATE('<+CQ>',RefDate);
+                                 END ELSE
+                                   IF PeriodType = PeriodType::month THEN BEGIN
+                                     Startingdate := CALCDATE('<-CM>',RefDate);
+                                     Endingdate := CALCDATE('<+CM>',RefDate);
+                                   END ELSE BEGIN
+                                     IF Endingdate = 0D THEN
+                                       Endingdate := RefDate;
+                                     IF Startingdate = 0D THEN
+                                       Startingdate := RefDate;
+                                   END;
+                             END;
+                              }
+
+      { 1160012;2;Field     ;
+                  Name=EndingDate;
+                  CaptionML=[DEU=Enddatum;
+                             ENU=Ending Date];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=Endingdate;
+                  OnValidate=VAR
+                               RefDate@1160000 : Date;
+                             BEGIN
+                               CLEAR(RefDate);
+                               IF Endingdate <> 0D THEN
+                                 RefDate := Endingdate
+                               ELSE
+                                 IF Startingdate <> 0D THEN
+                                   RefDate := Startingdate;
+                               IF RefDate <> 0D THEN
+                                 IF PeriodType = PeriodType::quarter THEN BEGIN
+                                   Startingdate := CALCDATE('<-CQ>',RefDate);
+                                   Endingdate := CALCDATE('<+CQ>',RefDate);
+                                 END ELSE
+                                   IF PeriodType = PeriodType::month THEN BEGIN
+                                     Startingdate := CALCDATE('<-CM>',RefDate);
+                                     Endingdate := CALCDATE('<+CM>',RefDate);
+                                   END ELSE BEGIN
+                                     IF Startingdate = 0D THEN
+                                       Startingdate := RefDate;
+                                     IF Endingdate = 0D THEN
+                                       Endingdate := RefDate;
+                                   END;
+                             END;
+                              }
+
+      { 8   ;2   ;Field     ;
+                  Name=IncludeVATEntries;
+                  CaptionML=[DEU=MwSt.-Posten einschließen;
+                             ENU=Include VAT Entries];
+                  OptionCaptionML=[DEU=Offen,Geschlossen,Offen und geschlossen;
+                                   ENU=Open,Closed,Open and Closed];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=Selection }
+
+      { 4   ;2   ;Field     ;
+                  Name=PeriodSelection;
+                  CaptionML=[DEU=MwSt.-Posten einschließen;
+                             ENU=Include VAT Entries];
+                  OptionCaptionML=[DEU=Vor und innerhalb Periode,Innerhalb Periode;
+                                   ENU=Before and Within Period,Within Period];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PeriodSelection }
+
+      { 11  ;2   ;Field     ;
+                  Name=ReportingType;
+                  CaptionML=[DEU=Berichtstyp;
+                             ENU=Reporting Type];
+                  OptionCaptionML=[DEU=Quartal,Monat,Definierte Periode;
+                                   ENU=Quarter,Month,Defined period];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PeriodType;
+                  OnValidate=BEGIN
+                               IF PeriodType = PeriodType::month THEN
+                                 monthPeriodTypeOnValidate;
+                               IF PeriodType = PeriodType::quarter THEN
+                                 quarterPeriodTypeOnValidate;
+                             END;
+                              }
+
+      { 1160007;2;Field     ;
+                  Name=CheckPositions;
+                  CaptionML=[DEU=Positionen prüfen;
+                             ENU=Check Positions];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=CheckPositions }
+
+      { 1   ;2   ;Field     ;
+                  Name=RoundToWholeNumbers;
+                  CaptionML=[DEU=Auf ganze Zahlen runden;
+                             ENU=Round to Whole Numbers];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PrintInWholeNumbers }
+
+      { 1160003;2;Field     ;
+                  Name=SurplusUsedToPayDues;
+                  CaptionML=[DEU=Für Zahlung von Verbindlichkeiten genutzter Überschuss;
+                             ENU=Surplus Used to Pay Dues];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=UseARE }
+
+      { 1160005;2;Field     ;
+                  Name=AdditionalInvoicesSentViaMail;
+                  CaptionML=[DEU=Weitere per Post geschickte Rechnungen;
+                             ENU=Additional Invoices sent via Mail];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=UseREPO }
+
+      { 1160000;2;Field     ;
+                  Name=NumberPar6Abs1;
+                  CaptionML=[DEU=Nummer Art. 6 Abs. 1;
+                             ENU=Number Art. 6 Abs. 1];
+                  ApplicationArea=#Basic,#Suite;
+                  Numeric=Yes;
+                  BlankZero=Yes;
+                  SourceExpr=NumberPar6Abs1;
+                  MinValue=0;
+                  MaxValue=99 }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Companyinfo@1160000 : Record 79;
+      GLAcc@1160001 : Record 15;
+      VATEntries@1160003 : Record 254;
+      FileManagement@1140005 : Codeunit 419;
+      XMLFile@1140001 : File;
+      FDFFile@1140000 : File;
+      Selection@1160006 : 'Open,Closed,Open and Closed';
+      PeriodSelection@1160007 : 'Before and Within Period,Within Period';
+      PeriodType@1160008 : 'quarter,month,defined period';
+      PrintInWholeNumbers@1160009 : Boolean;
+      Amount@1160013 : Decimal;
+      TotalAmount@1160014 : Decimal;
+      Position@1160015 : ARRAY [2000] OF Decimal;
+      RowNo@1160017 : ARRAY [6] OF Code[10];
+      ErrorText@1160018 : Text[80];
+      i@1160019 : Integer;
+      ArrayIndex@1160020 : Integer;
+      loop@1160012 : Integer;
+      FromDate@1160021 : Date;
+      ToDate@1160022 : Date;
+      Startingdate@1160050 : Date;
+      Endingdate@1160051 : Date;
+      XMLFileName@1160031 : Text;
+      FDFFileName@1160025 : Text;
+      XmlZipFileName@1140002 : Text;
+      PdfZipFileName@1140004 : Text;
+      FdfZipFileName@1140003 : Text;
+      TestFdfFileName@1140006 : Text;
+      TestXmlFileName@1140007 : Text;
+      UseARE@1160033 : Boolean;
+      UseREPO@1160034 : Boolean;
+      TaxRevMustBeEnteredErr@1160042 : TextConst 'DEU=Es muss ein steuerpflichtiger Umsatz (KZ 000) eingegeben werden. Der Wert null ist nicht zulässig.\KZ 000 muss vorhanden sein.;ENU=A taxable revenue (KZ 000) must be entered. The value Zero is not allowed.\KZ 000 must exist.';
+      TaxFreeBiggerErr@1160041 : TextConst 'DEU=Die Summe der steuerfreien Umsätze ist größer als die Summe der steuerpflichtigen Umsätze.\KZ 011+012+015+016+017+018+019+020 > KZ 000+001-021.;ENU=The total of taxfree revenues is bigger than the total of taxable revenues.\KZ 011+012+015+016+017+018+019+020 > KZ 000+001-021.';
+      TotalTaxedRevDiffersErr@1160040 : TextConst 'DEU=Die Summe der steuerpflichtigen Umsätze abzüglich der Summe der steuerfreien Umsätze weicht von der Summe der zu besteuernden Umsätze ab.\KZ 022+006+029+037+007+052 <> (KZ 000+001-021) - (KZ 011+012+015+016+017+018+019+020).;ENU=The total of taxable revenues reduced by the total of taxfree revenues differs from the total of to be taxed revenues.\KZ 022+006+029+037+007+052 <> (KZ 000+001-021) - (KZ 011+012+015+016+017+018+019+020).';
+      CheckPositions@1160043 : Boolean;
+      InputTaxErr@1160044 : TextConst 'DEU=Die Vorsteuer aus EU-Umsätzen und/oder steuerbefreiten EU-Umsätzen nach Art. 6 Abs. 2 kann nur geltend gemacht werden, wenn steuerpflichtige EU-Umsätze vorliegen.\KZ 065 und KZ 71 nur zusammen mit KZ 070.;ENU=Input tax from EC revenues and/or taxfree EC revenues reg. Art. 6 Abs. 2 only can be taken, if taxable EC revenues exist.\KZ 065 and KZ 71 only together with KZ 070.';
+      TaxFreeECBiggerErr@1160045 : TextConst 'DEU=Die steuerfreien EU-Umsätze nach Art. 6 Abs. 2 sind größer als die steuerpflichtigen EU-Umsätze.\KZ 071 > KZ 070.;ENU=The taxfree EC revenues reg. Art. 6 Abs. 2 are bigger than the taxable EC revenues.\KZ 071 > KZ 070.';
+      TaxableRevDiffersErr@1160046 : TextConst 'DEU=Die steuerpflichtigen EU-Umsätze abzüglich der steuerfreien EU-Umsätze nach Art. 6 Abs. 2 weichen von der Summe der zu deklarierenden EU-Umsätze ab.\KZ 072 + 073 + 008 + 088 <> KZ 070 - 071.;ENU=The taxable EC revenues reduced with the taxfree EC revenues reg. Art. 6 Abs. 2 differ from the total of declarable EC revenues.\KZ 072 + 073 + 008 + 088 <> KZ 070 - 071.';
+      InputTaxClaimedErr@1160047 : TextConst 'DEU=Vorsteuern nach Art. 19 Abs. 1, Art. 19 Abs. 1 und Art. 25 Abs. 5 können nur geltend gemacht werden, wenn die fällige Steuer nach Art. 19 Abs. 1, Art. 19 Abs. 1 und Art. 25 Abs. 5 vorliegt.\KZ 066 nur zusammen mit KZ 057.;ENU=Input taxes reg. tax due reg. Art. 19 Abs. 1, Art. 19 Abs. 1 and Art. 25 Abs. 5 only can be claimed if tax due reg. Art. 19 Abs. 1,  Art. 19 Abs. 1 and Art. 25 Abs. 5 exist.\KZ 066 only together with KZ 057.';
+      NumberPar6Abs1@1160048 : Integer;
+      ClaimTaxfreeRevErr@1160049 : TextConst 'DEU=Um steuerfreie Umsätze ohne Vorsteuerabzug (Position 020) geltend machen zu können, muss die relevante Nummer von Art. 6 Abs. 1 angegeben werden.\KZ 020 nur zusammen mit "Nummer von Art. 6 Abs. 1".;ENU=In order to claim taxfree revenues without input tax reduction (position 020) the necessary number of Art. 6 Abs. 1 has to be specified.\KZ 020 only together with "Number of Art. 6 Abs. 1".';
+      PDFFormatTxt@1160053 : TextConst 'DEU=Portable Document Format-Datei|*.pdf|Alle Dateien|*.*;ENU=Portable Document Format File|*.pdf|All Files|*.*';
+      SetStartEndDateQst@1160061 : TextConst 'DEU=Möchten Sie das Start- und Enddatum entsprechend dem ausgewählten Berichtstyp festlegen?;ENU=Would you like to set the Starting and Ending Date according to the selected Reporting Type?';
+      ImproperFilterMsg@1160062 : TextConst 'DEU=Aufgrund nicht ordnungsgemäßer Filtereinstellungen für die Felder "Abrechnungsvorlagenname" und/oder "Name" enthält Ihre Umsatzsteuererklärung möglicherweise fehlerhafte Werte. Überprüfen Sie den Sachverhalt.;ENU=Due to improper filter settings on the fields Statement Template Name and/or Name, your VAT Statement might contain incorrect values. Please check.';
+      VATStatementTxt@1160063 : TextConst '@@@=Must be a valid filename;DEU=MwSt.-Abrechnung;ENU=VAT Statement';
+
+    LOCAL PROCEDURE CalcLineTotal@3(VATStmtLine2@1160000 : Record 256;VAR TotalAmount@1160001 : Decimal;Level@1160002 : Integer) : Boolean;
+    BEGIN
+      IF Level = 0 THEN BEGIN
+        TotalAmount := 0;
+        Amount := 0;
+      END;
+      CASE VATStmtLine2.Type OF
+        VATStmtLine2.Type::"Account Totaling":
+          BEGIN
+            GLAcc.SETFILTER("No.",VATStmtLine2."Account Totaling");
+            "VAT Statement Line".COPYFILTER("Date Filter",GLAcc."Date Filter");
+            Amount := 0;
+            IF GLAcc.FINDSET AND (VATStmtLine2."Account Totaling" <> '') THEN
+              REPEAT
+                GLAcc.CALCFIELDS("Net Change","Additional-Currency Net Change");
+                Amount := Amount + GLAcc."Net Change";
+              UNTIL GLAcc.NEXT = 0;
+            CalcTotalAmount(VATStmtLine2,TotalAmount);
+          END;
+        VATStmtLine2.Type::"VAT Entry Totaling":
+          BEGIN
+            Amount := 0;
+            VATEntries.RESET;
+            VATEntries.SETCURRENTKEY(
+              Type,Closed,"VAT Bus. Posting Group","VAT Prod. Posting Group",
+              "Tax Jurisdiction Code","Use Tax","Posting Date");
+            VATEntries.SETRANGE(Type,VATStmtLine2."Gen. Posting Type");
+            VATEntries.SETRANGE("VAT Bus. Posting Group",VATStmtLine2."VAT Bus. Posting Group");
+            VATEntries.SETRANGE("VAT Prod. Posting Group",VATStmtLine2."VAT Prod. Posting Group");
+            VATEntries.SETRANGE("Tax Jurisdiction Code",VATStmtLine2."Tax Jurisdiction Code");
+            VATEntries.SETRANGE("Use Tax",VATStmtLine2."Use Tax");
+            IF "VAT Statement Line".GETFILTER("Date Filter") <> '' THEN
+              IF PeriodSelection = PeriodSelection::"Before and Within Period" THEN
+                VATEntries.SETRANGE("Posting Date",0D,"VAT Statement Line".GETRANGEMAX("Date Filter"))
+              ELSE
+                "VAT Statement Line".COPYFILTER("Date Filter",VATEntries."Posting Date");
+            CASE Selection OF
+              Selection::Open:
+                VATEntries.SETRANGE(Closed,FALSE);
+              Selection::Closed:
+                VATEntries.SETRANGE(Closed,TRUE);
+            END;
+            CASE VATStmtLine2."Amount Type" OF
+              VATStmtLine2."Amount Type"::Amount:
+                BEGIN
+                  VATEntries.CALCSUMS(Amount,"Additional-Currency Amount");
+                  Amount := Amount + VATEntries.Amount;
+                END;
+              VATStmtLine2."Amount Type"::Base:
+                BEGIN
+                  VATEntries.CALCSUMS(Base,"Additional-Currency Base");
+                  Amount := Amount + VATEntries.Base;
+                END;
+              VATStmtLine2."Amount Type"::"Unrealized Amount":
+                BEGIN
+                  VATEntries.CALCSUMS("Unrealized Amount","Add.-Currency Unrealized Amt.");
+                  Amount := Amount + VATEntries."Unrealized Amount";
+                END;
+              VATStmtLine2."Amount Type"::"Unrealized Base":
+                BEGIN
+                  VATEntries.CALCSUMS("Unrealized Base","Add.-Currency Unrealized Base");
+                  Amount := Amount + VATEntries."Unrealized Base";
+                END;
+            END;
+            CalcTotalAmount(VATStmtLine2,TotalAmount);
+          END;
+        VATStmtLine2.Type::"Row Totaling":
+          BEGIN
+            IF Level >= ARRAYLEN(RowNo) THEN
+              EXIT(FALSE);
+            Level := Level + 1;
+            RowNo[Level] := VATStmtLine2."Row No.";
+
+            IF VATStmtLine2."Row Totaling" = '' THEN
+              EXIT(TRUE);
+            VATStmtLine2.SETRANGE("Statement Template Name",VATStmtLine2."Statement Template Name");
+            VATStmtLine2.SETRANGE("Statement Name",VATStmtLine2."Statement Name");
+            VATStmtLine2.SETFILTER("Row No.",VATStmtLine2."Row Totaling");
+            IF VATStmtLine2.FINDSET THEN
+              REPEAT
+                IF NOT CalcLineTotal(VATStmtLine2,TotalAmount,Level) THEN BEGIN
+                  IF Level > 1 THEN
+                    EXIT(FALSE);
+                  FOR i := 1 TO ARRAYLEN(RowNo) DO
+                    ErrorText := ErrorText + RowNo[i] + ' => ';
+                  ErrorText := ErrorText + '...';
+                  VATStmtLine2.FIELDERROR("Row No.",ErrorText);
+                END;
+              UNTIL VATStmtLine2.NEXT = 0;
+          END;
+        VATStmtLine2.Type::Description:
+          ;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CalcTotalAmount@2(VATStmtLine2@1160000 : Record 256;VAR TotalAmount@1160001 : Decimal);
+    BEGIN
+      IF VATStmtLine2."Calculate with" = 1 THEN
+        Amount := -Amount;
+      IF PrintInWholeNumbers THEN
+        Amount := ROUND(Amount,1,'<');
+      TotalAmount := TotalAmount + Amount;
+
+      CalcPosition("VAT Statement Line"."Row No.");
+    END;
+
+    PROCEDURE CalcPosition@1(Index@1160000 : Code[10]);
+    BEGIN
+      IF EVALUATE(ArrayIndex,Index) THEN
+        IF (ArrayIndex > 0) AND (ArrayIndex <= ARRAYLEN(Position)) THEN
+          Position[ArrayIndex] := Position[ArrayIndex] + Amount;
+    END;
+
+    PROCEDURE FormatDecimal@1160000(InputDecimal@1160000 : Decimal) : Text[30];
+    BEGIN
+      EXIT(CONVERTSTR(FORMAT(InputDecimal,0,'<Sign><integer><decimals,3>'),',','.'));
+    END;
+
+    PROCEDURE CheckPositionnumbers@4();
+    BEGIN
+      IF Position[1000] < 0 THEN
+        ERROR(TaxRevMustBeEnteredErr);
+
+      IF Position[1011] + Position[1012] + Position[1015] + Position[1017] +
+         Position[1018] + Position[1019] + Position[1016] + Position[1020] >
+         Position[1000] + Position[1001] + Position[1021]
+      THEN
+        ERROR(TaxFreeBiggerErr);
+
+      IF (Position[22] + Position[29] + Position[6] + Position[37] + Position[52] + Position[7]) <>
+         (Position[1000] + Position[1001] - Position[1021]) -
+         (Position[1011] + Position[1012] + Position[1015] + Position[1017] +
+          Position[1018] + Position[1019] + Position[1016] + Position[1020])
+      THEN
+        ERROR(TotalTaxedRevDiffersErr);
+
+      IF (Position[1065] + Position[71] <> 0) AND (Position[70] = 0) THEN
+        ERROR(InputTaxErr);
+
+      IF Position[71] > Position[70] THEN
+        ERROR(TaxFreeECBiggerErr);
+
+      IF Position[70] - Position[71] <> Position[72] + Position[73] + Position[8] + Position[88] THEN
+        ERROR(TaxableRevDiffersErr);
+
+      IF ((Position[1057] = 0) AND (Position[1066] <> 0)) OR ((Position[1057] <> 0) AND (Position[1066] = 0)) THEN
+        ERROR(InputTaxClaimedErr);
+
+      IF (Position[1020] <> 0) AND (NumberPar6Abs1 > 0) THEN
+        ERROR(ClaimTaxfreeRevErr);
+    END;
+
+    LOCAL PROCEDURE CreateFDFFile@1160001();
+    BEGIN
+      IF CurrReport.LANGUAGE <> 3079 THEN
+        CurrReport.LANGUAGE := 3079;
+
+      FDFFile.TEXTMODE(TRUE);
+      FDFFile.CREATE(FDFFileName,TEXTENCODING::Windows);
+      FDFFile.WRITE('%FDF-1.2');
+      FDFFile.WRITE('1 0 obj <<');
+      FDFFile.WRITE('/FDF << /Fields [');
+      AddFDFDataHeader;
+      AddFDFData;
+      AddFDFDataFooter;
+      FDFFile.WRITE(']/F (' + PdfZipFileName + ')>>');
+      FDFFile.WRITE('>>');
+      FDFFile.WRITE('endobj');
+      FDFFile.WRITE('trailer');
+      FDFFile.WRITE('<< /Root 1 0 R>>');
+      FDFFile.WRITE('%%EOF');
+      FDFFile.CLOSE;
+
+      CurrReport.LANGUAGE := GLOBALLANGUAGE;
+    END;
+
+    LOCAL PROCEDURE AddFDFDataHeader@1160002();
+    VAR
+      CompanyAddressText@1160000 : Text;
+      CompanyNameText@1160001 : Text;
+      RegNoSplitPos@1160002 : Integer;
+    BEGIN
+      FDFFile.WRITE('<< /V (' +
+        DELCHR(Companyinfo."Tax Office Name",'<>',' ') + '\n' +
+        DELCHR(Companyinfo."Tax Office Address",'<>',' ') + '\n' +
+        DELCHR(Companyinfo."Tax Office Post Code",'<>',' ') + ' ' +
+        DELCHR(Companyinfo."Tax Office City",'<>',' ') +
+        ')/T (Text01)>>');
+
+      RegNoSplitPos := STRPOS(DELCHR(Companyinfo."Registration No.",'<>',' '),'/');
+      IF RegNoSplitPos <> 0 THEN BEGIN
+        FDFFile.WRITE('<< /V (' +
+          COPYSTR(DELCHR(Companyinfo."Tax Office Number",'<>',' '),1,2) +
+          ')/T (Zahl03)>>');
+        FDFFile.WRITE('<< /V (' +
+          COPYSTR(DELCHR(Companyinfo."Registration No.",'<>',' '),1,RegNoSplitPos - 1) +
+          ')/T (Zahl02_1)>>');
+        FDFFile.WRITE('<< /V (' +
+          COPYSTR(DELCHR(Companyinfo."Registration No.",'<>',' '),RegNoSplitPos + 1,4) +
+          ')/T (Zahl02_2)>>');
+      END ELSE
+        FDFFile.WRITE('<< /V(1)/T (Checkbox01)>>');
+
+      CASE PeriodType OF
+        PeriodType::quarter:
+          BEGIN
+            FDFFile.WRITE('<< /V (' + FORMAT(Startingdate,0,'<Month,2>') + ')/T (Text01_f)>>');
+            FDFFile.WRITE('<< /V (' + FORMAT(Endingdate,0,'<Month,2>') + ')/T (Text01_t)>>');
+          END;
+        PeriodType::month:
+          FDFFile.WRITE('<< /V (' + FORMAT(Startingdate,0,'<Month,2>') + ')/T (Text01_m)>>');
+      END;
+
+      IF Companyinfo.Name <> '' THEN
+        CompanyNameText := CompanyNameText + DELCHR(Companyinfo.Name,'<>',' ');
+
+      IF Companyinfo."Name 2" <> '' THEN
+        CompanyNameText := CompanyNameText + ', ' + DELCHR(Companyinfo."Name 2",'<>',' ');
+
+      FDFFile.WRITE('<< /V (' + CompanyNameText + ')/T (Text03)>>');
+
+      IF Companyinfo.Address <> '' THEN
+        CompanyAddressText :=
+          CompanyAddressText + DELCHR(Companyinfo.Address,'<>',' ');
+
+      IF Companyinfo."Address 2" <> '' THEN
+        CompanyAddressText :=
+          CompanyAddressText + ', ' + DELCHR(Companyinfo."Address 2",'<>',' ');
+
+      FDFFile.WRITE('<< /V (' + CompanyAddressText + ')/T (Text05)>>');
+      FDFFile.WRITE('<< /V (' + DELCHR(Companyinfo."Country/Region Code",'<>',' ') + ')/T (Text07b)>>');
+      FDFFile.WRITE('<< /V (' + DELCHR(Companyinfo."Phone No.",'<>',' ') + ')/T (Text07c)>>');
+      FDFFile.WRITE('<< /V (' + DELCHR(Companyinfo."Post Code",'<>',' ') + ')/T (Text07d)>>');
+      FDFFile.WRITE('<< /V (' + DELCHR(Companyinfo.City,'<>',' ') + ')/T (Text07e)>>');
+    END;
+
+    LOCAL PROCEDURE AddFDFData@1160003();
+    BEGIN
+      WriteFDFDataForPosition(1000,'Zahl101');
+      WriteFDFDataForPosition(1001,'Zahl102');
+      WriteFDFDataForPosition(1021,'Zahl103');
+      FDFFile.WRITE('<< /V (0)/T (Zahl104)>>');
+      WriteFDFDataForPosition(1011,'Zahl105');
+      WriteFDFDataForPosition(1012,'Zahl106');
+      WriteFDFDataForPosition(1015,'Zahl107');
+      WriteFDFDataForPosition(1017,'Zahl108');
+      WriteFDFDataForPosition(1018,'Zahl109');
+      WriteFDFDataForPosition(1019,'Zahl110');
+      WriteFDFDataForPosition(1016,'Zahl111');
+      IF NumberPar6Abs1 > 0 THEN
+        FDFFile.WRITE('<< /V (' + FORMAT(NumberPar6Abs1) + ')/T (Zahl112)>>');
+      WriteFDFDataForPosition(1020,'Zahl113');
+      WriteFDFDataForPosition(22,'Zahl115a');
+      WriteFDFDataForPosition(29,'Zahl116a');
+      WriteFDFDataForPosition(6,'Zahl117a');
+      WriteFDFDataForPosition(37,'Zahl118a');
+      WriteFDFDataForPosition(52,'Zahl119a');
+      WriteFDFDataForPosition(7,'Zahl120a');
+      WriteFDFDataForPosition(1056,'Zahl123');
+      WriteFDFDataForPosition(1057,'Zahl124');
+      WriteFDFDataForPosition(1048,'Zahl125');
+      WriteFDFDataForPosition(1032,'Zahl125b');
+      WriteFDFDataForPosition(1044,'Zahl125a');
+      WriteFDFDataForPosition(70,'Zahl126');
+      WriteFDFDataForPosition(71,'Zahl127');
+      WriteFDFDataForPosition(72,'Zahl128a');
+      WriteFDFDataForPosition(73,'Zahl129a');
+      WriteFDFDataForPosition(8,'Zahl129a_1');
+      WriteFDFDataForPosition(88,'Zahl130a');
+      WriteFDFDataForPosition(76,'Zahl131');
+      WriteFDFDataForPosition(77,'Zahl132');
+      WriteFDFDataForPosition(1060,'Zahl133');
+      WriteFDFDataForPosition(1061,'Zahl134');
+      WriteFDFDataForPosition(1083,'Zahl134a');
+      WriteFDFDataForPosition(1065,'Zahl135');
+      WriteFDFDataForPosition(1066,'Zahl136');
+      WriteFDFDataForPosition(1082,'Zahl136a');
+      WriteFDFDataForPosition(1089,'Zahl137a');
+      WriteFDFDataForPosition(1087,'Zahl137');
+      WriteFDFDataForPosition(1064,'Zahl138');
+      WriteFDFDataForPosition(1062,'Zahl139');
+      IF Position[1063] <> 0 THEN BEGIN
+        IF Position[1063] < 0 THEN
+          FDFFile.WRITE('<< /V (-)/T (DD140)>>');
+        FDFFile.WRITE('<< /V (' + FORMAT(ABS(Position[1063]),0,1) + ')/T (Zahl140)>>');
+      END;
+      IF Position[1067] <> 0 THEN BEGIN
+        IF Position[1067] < 0 THEN
+          FDFFile.WRITE('<< /V (-)/T (DD141)>>');
+        FDFFile.WRITE('<< /V (' + FORMAT(ABS(Position[1067]),0,1) + ')/T (Zahl141)>>');
+      END;
+      IF Position[1090] <> 0 THEN BEGIN
+        IF Position[1090] < 0 THEN
+          FDFFile.WRITE('<< /V (-)/T (DD143)>>');
+        FDFFile.WRITE('<< /V (' + FORMAT(ABS(Position[1090]),0,1) + ')/T (Zahl143)>>');
+      END;
+    END;
+
+    LOCAL PROCEDURE AddFDFDataFooter@1160004();
+    BEGIN
+      IF UseARE THEN
+        FDFFile.WRITE('<< /V (1)/T (Checkbox100X)>>');
+      IF UseREPO THEN
+        FDFFile.WRITE('<< /V (1)/T (Checkbox100Xx)>>');
+      FDFFile.WRITE('<< /V (' + FORMAT(TODAY,10,'<Day,2>.<Month,2>.<Year4>') + ')/T (Tagesdatum2)>>');
+    END;
+
+    LOCAL PROCEDURE WriteFDFDataForPosition@1160016(Index@1160000 : Integer;FieldCode@1160001 : Text);
+    BEGIN
+      IF Position[Index] > 0 THEN
+        FDFFile.WRITE('<< /V (' + FORMAT(Position[Index],0,1) + ')/T (' + FieldCode + ')>>');
+    END;
+
+    LOCAL PROCEDURE CreateXMLFile@1160005();
+    BEGIN
+      XMLFile.TEXTMODE(TRUE);
+      XMLFile.CREATE(XMLFileName);
+
+      XMLFile.WRITE('<?xml version="1.0" encoding="iso-8859-1"?>');
+      XMLFile.WRITE('<ERKLAERUNGS_UEBERMITTLUNG>');
+
+      WriteXMLInfoData;
+
+      XMLFile.WRITE('<ERKLAERUNG art="U30">');
+      XMLFile.WRITE('<SATZNR>1</SATZNR>');
+
+      WriteXMLCommonData;
+      WriteXMLSuppliesServices;
+      WriteXMLIntraCommunity;
+      WriteXMLInputVAT;
+
+      XMLFile.WRITE('</ERKLAERUNG>');
+      XMLFile.WRITE('</ERKLAERUNGS_UEBERMITTLUNG>');
+      XMLFile.CLOSE;
+    END;
+
+    LOCAL PROCEDURE WriteXMLInfoData@1160006();
+    BEGIN
+      XMLFile.WRITE('<INFO_DATEN>');
+      XMLFile.WRITE('<ART_IDENTIFIKATIONSBEGRIFF>FASTNR</ART_IDENTIFIKATIONSBEGRIFF>');
+      XMLFile.WRITE(STRSUBSTNO('<IDENTIFIKATIONSBEGRIFF>%1%2</IDENTIFIKATIONSBEGRIFF>',
+          Companyinfo."Tax Office Number",DELCHR(Companyinfo."Registration No.",'=','-/ ')));
+      XMLFile.WRITE('<PAKET_NR>999999999</PAKET_NR>');
+      XMLFile.WRITE(STRSUBSTNO('<DATUM_ERSTELLUNG type="datum">%1</DATUM_ERSTELLUNG>',
+          FORMAT(TODAY,10,'<YEAR4>-<MONTH,2>-<DAY,2>')));
+      XMLFile.WRITE(STRSUBSTNO('<UHRZEIT_ERSTELLUNG type="uhrzeit">%1</UHRZEIT_ERSTELLUNG>',
+          FORMAT(TIME,8,'<HOURS24,2><Filler Character,0>:<Minutes,2>:<seconds,2>')));
+      XMLFile.WRITE('<ANZAHL_ERKLAERUNGEN>1</ANZAHL_ERKLAERUNGEN>');
+      XMLFile.WRITE('</INFO_DATEN>');
+    END;
+
+    LOCAL PROCEDURE WriteXMLCommonData@1160007();
+    BEGIN
+      XMLFile.WRITE('<ALLGEMEINE_DATEN>');
+      XMLFile.WRITE('<ANBRINGEN>U30</ANBRINGEN>');
+      XMLFile.WRITE(STRSUBSTNO('<ZRVON type="jahrmonat">%1</ZRVON>',FORMAT(FromDate,7,'<YEAR4>-<MONTH,2>')));
+      XMLFile.WRITE(STRSUBSTNO('<ZRBIS type="jahrmonat">%1</ZRBIS>',FORMAT(ToDate,7,'<YEAR4>-<MONTH,2>')));
+      XMLFile.WRITE(
+        STRSUBSTNO('<FASTNR>%1%2</FASTNR>',Companyinfo."Tax Office Number",DELCHR(Companyinfo."Registration No.",'=','-/ ')));
+      XMLFile.WRITE('</ALLGEMEINE_DATEN>');
+    END;
+
+    LOCAL PROCEDURE WriteXMLSuppliesServices@1160011();
+    BEGIN
+      XMLFile.WRITE('<LIEFERUNGEN_LEISTUNGEN_EIGENVERBRAUCH>');
+      XMLFile.WRITE(STRSUBSTNO('<KZ000 type="kz">%1</KZ000>',FormatDecimal(Position[1000])));
+      WriteXMLNodeForPosition(1001,'KZ001');
+      WriteXMLNodeForPosition(1021,'KZ021');
+
+      XMLFile.WRITE('<STEUERFREI>');
+      WriteXMLNodeForPosition(1011,'KZ011');
+      WriteXMLNodeForPosition(1012,'KZ012');
+      WriteXMLNodeForPosition(1015,'KZ015');
+      WriteXMLNodeForPosition(1017,'KZ017');
+      WriteXMLNodeForPosition(1018,'KZ018');
+      WriteXMLNodeForPosition(1019,'KZ019');
+      WriteXMLNodeForPosition(1016,'KZ016');
+      IF Position[1020] <> 0 THEN BEGIN
+        XMLFile.WRITE('<VST>' + FORMAT(NumberPar6Abs1) + '</VST>');
+        XMLFile.WRITE(STRSUBSTNO('<KZ020 type="kz">%1</KZ020>',FormatDecimal(Position[1020])));
+      END;
+      XMLFile.WRITE('</STEUERFREI>');
+
+      XMLFile.WRITE('<VERSTEUERT>');
+      WriteXMLNodeForPosition(22,'KZ022');
+      WriteXMLNodeForPosition(29,'KZ029');
+      WriteXMLNodeForPosition(6,'KZ006');
+      WriteXMLNodeForPosition(37,'KZ037');
+      WriteXMLNodeForPosition(52,'KZ052');
+      WriteXMLNodeForPosition(7,'KZ007');
+      WriteXMLNodeForPosition(1056,'KZ056');
+      WriteXMLNodeForPosition(1057,'KZ057');
+      WriteXMLNodeForPosition(1048,'KZ048');
+      WriteXMLNodeForPosition(1044,'KZ044');
+      WriteXMLNodeForPosition(1032,'KZ032');
+      XMLFile.WRITE('</VERSTEUERT>');
+      XMLFile.WRITE('</LIEFERUNGEN_LEISTUNGEN_EIGENVERBRAUCH>');
+    END;
+
+    LOCAL PROCEDURE WriteXMLIntraCommunity@1160014();
+    BEGIN
+      XMLFile.WRITE('<INNERGEMEINSCHAFTLICHE_ERWERBE>');
+      WriteXMLNodeForPosition(70,'KZ070');
+      WriteXMLNodeForPosition(71,'KZ071');
+
+      XMLFile.WRITE('<VERSTEUERT_IGE>');
+      WriteXMLNodeForPosition(72,'KZ072');
+      WriteXMLNodeForPosition(73,'KZ073');
+      WriteXMLNodeForPosition(8,'KZ008');
+      WriteXMLNodeForPosition(88,'KZ088');
+      WriteXMLNodeForPosition(76,'KZ076');
+      WriteXMLNodeForPosition(77,'KZ077');
+      XMLFile.WRITE('</VERSTEUERT_IGE>');
+
+      XMLFile.WRITE('</INNERGEMEINSCHAFTLICHE_ERWERBE>');
+    END;
+
+    LOCAL PROCEDURE WriteXMLInputVAT@1160017();
+    BEGIN
+      XMLFile.WRITE('<VORSTEUER>');
+
+      WriteXMLNodeForPosition(1060,'KZ060');
+      WriteXMLNodeForPosition(1061,'KZ061');
+      WriteXMLNodeForPosition(1083,'KZ083');
+      WriteXMLNodeForPosition(1065,'KZ065');
+      WriteXMLNodeForPosition(1066,'KZ066');
+      WriteXMLNodeForPosition(1082,'KZ082');
+      WriteXMLNodeForPosition(1087,'KZ087');
+      WriteXMLNodeForPosition(1089,'KZ089');
+      WriteXMLNodeForPosition(1064,'KZ064');
+      WriteXMLNodeForPosition(1062,'KZ062');
+      WriteXMLNodeForPosition(1063,'KZ063');
+      WriteXMLNodeForPosition(1067,'KZ067');
+      WriteXMLNodeForPosition(1090,'KZ090');
+
+      IF UseARE THEN
+        XMLFile.WRITE('<ARE>J</ARE>');
+      IF UseREPO THEN
+        XMLFile.WRITE('<REPO>J</REPO>');
+      XMLFile.WRITE('</VORSTEUER>');
+    END;
+
+    LOCAL PROCEDURE WriteXMLNodeForPosition@1160008(Index@1160000 : Integer;NodeName@1160001 : Text);
+    BEGIN
+      IF Position[Index] <> 0 THEN
+        XMLFile.WRITE('<' + NodeName + ' type="kz">' + FormatDecimal(Position[Index]) + '</' + NodeName + '>');
+    END;
+
+    LOCAL PROCEDURE quarterPeriodTypeOnValidate@19029369();
+    BEGIN
+      IF Startingdate <> 0D THEN
+        IF (Startingdate <> CALCDATE('<-CQ>',Startingdate)) OR (Endingdate <> CALCDATE('<+CQ>',Startingdate)) THEN
+          IF CONFIRM(SetStartEndDateQst,TRUE) THEN BEGIN
+            Startingdate := CALCDATE('<-CQ>',Startingdate);
+            Endingdate := CALCDATE('<+CQ>',Startingdate);
+          END ELSE
+            ERROR('');
+    END;
+
+    LOCAL PROCEDURE monthPeriodTypeOnValidate@19063435();
+    BEGIN
+      IF Startingdate <> 0D THEN
+        IF (Startingdate <> CALCDATE('<-CM>',Startingdate)) OR (Endingdate <> CALCDATE('<+CM>',Startingdate)) THEN
+          IF CONFIRM(SetStartEndDateQst,TRUE) THEN BEGIN
+            Startingdate := CALCDATE('<-CM>',Startingdate);
+            Endingdate := CALCDATE('<+CM>',Startingdate);
+          END ELSE
+            ERROR('');
+    END;
+
+    PROCEDURE InitializeRequest@1140002(NewTestFdfFileName@1140001 : Text;NewTestXmlFileName@1140000 : Text);
+    BEGIN
+      TestFdfFileName := NewTestFdfFileName;
+      TestXmlFileName := NewTestXmlFileName;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

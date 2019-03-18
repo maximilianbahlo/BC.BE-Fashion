@@ -1,0 +1,98 @@
+﻿OBJECT Page 742 VAT Report Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDE10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Berichtszeilen;
+               ENU=VAT Report Lines];
+    SourceTable=Table741;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1140000;0;Container ;
+                ContainerType=ContentArea }
+
+    { 1140001;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1140002;2;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Report No." }
+
+    { 1140008;2;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Zeile im MwSt.-Bericht an.;
+                           ENU=Specifies the type of the line in the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Line Type" }
+
+    { 1140003;2;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code" }
+
+    { 1140004;2;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Registration No." }
+
+    { 1140006;2;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="EU 3-Party Trade" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Zeile einem EU-Dienst zugeordnet ist.;
+                           ENU=Indicates whether the line is associated with a EU Service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="EU Service" }
+
+    { 1140005;2;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Base }
+
+  }
+  CODE
+  {
+    VAR
+      VATReportHeader@1140003 : Record 740;
+      VATReportLine@1140002 : Record 741;
+
+    PROCEDURE SetToDeclaration@1470000(NewVATReportHeader@1470000 : Record 740);
+    BEGIN
+      VATReportHeader := NewVATReportHeader;
+      VATReportLine.SETRANGE("VAT Report No.",VATReportHeader."No.");
+
+      SETRANGE("VAT Report to Correct",VATReportHeader."Original Report No.");
+      SETRANGE("Able to Correct Line",TRUE);
+    END;
+
+    PROCEDURE CopyLineToDeclaration@1470003();
+    VAR
+      VATReportLineRelation@1140000 : Record 744;
+      TempVATReportLineRelation@1140001 : TEMPORARY Record 744;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(VATReportLine);
+      IF VATReportLine.FINDSET THEN
+        REPEAT
+          TempVATReportLineRelation.DELETEALL;
+          VATReportLineRelation.SETRANGE("VAT Report No.",VATReportLine."VAT Report No.");
+          VATReportLineRelation.SETRANGE("VAT Report Line No.",VATReportLine."Line No.");
+          IF VATReportLineRelation.FINDSET THEN
+            REPEAT
+              TempVATReportLineRelation := VATReportLineRelation;
+              TempVATReportLineRelation."VAT Report No." := VATReportHeader."No.";
+              TempVATReportLineRelation.INSERT;
+            UNTIL VATReportLineRelation.NEXT = 0;
+          VATReportLine.InsertCorrLine(VATReportHeader,VATReportLine,VATReportLine,TempVATReportLineRelation);
+        UNTIL VATReportLine.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

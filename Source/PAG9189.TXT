@@ -1,0 +1,92 @@
+﻿OBJECT Page 9189 Generic Chart Memo Editor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Generisches Diagramm - Notizeneditor;
+               ENU=Generic Chart Memo Editor];
+    SourceTable=Table9186;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnAfterGetCurrRecord=BEGIN
+                           MemoText := GetMemoText
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Sprachen;
+                           ENU=Languages];
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies a code. This field is intended only for internal use.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache des Diagramms an.;
+                           ENU=Specifies the language of the chart memo.];
+                SourceExpr="Language Code";
+                Importance=Promoted }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Sprache des Diagramms an.;
+                           ENU=Specifies the language name of the chart memo.];
+                SourceExpr="Language Name";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 7   ;1   ;Group     ;
+                Name=Memo;
+                CaptionML=[DEU=Gesprächsnotiz;
+                           ENU=Memo];
+                GroupType=Group }
+
+    { 6   ;2   ;Field     ;
+                Name=MemoText;
+                ToolTipML=[DEU=Gibt den Text des Diagramms an.;
+                           ENU=Specifies the text of the chart memo.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MemoText;
+                MultiLine=Yes;
+                ColumnSpan=2;
+                OnValidate=BEGIN
+                             SetMemoText(MemoText)
+                           END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      MemoText@1000 : Text;
+
+    PROCEDURE AssistEdit@1(VAR TempGenericChartMemoBuf@1000 : TEMPORARY Record 9186;MemoCode@1001 : Code[10]) : Text;
+    VAR
+      Language@1002 : Record 8;
+    BEGIN
+      COPY(TempGenericChartMemoBuf,TRUE);
+      SETRANGE(Code,MemoCode);
+      IF GET(MemoCode,Language.GetUserLanguage) THEN;
+      CurrPage.RUNMODAL;
+      EXIT(GetMemo(MemoCode,Language.GetUserLanguage))
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,65 @@
+﻿OBJECT Table 6707 Booking Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    TableType=Exchange;
+    ExternalName=BookingItem;
+    CaptionML=[DEU=Buchungselement;
+               ENU=Booking Item];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item ID             ;Text50        ;CaptionML=[DEU=Artikel-ID;
+                                                              ENU=Item ID] }
+    { 2   ;   ;Start               ;DateTime      ;CaptionML=[DEU=Start;
+                                                              ENU=Start] }
+    { 3   ;   ;End                 ;DateTime      ;CaptionML=[DEU=Ende;
+                                                              ENU=End] }
+    { 4   ;   ;Duration            ;Integer       ;CaptionML=[DEU=Dauer;
+                                                              ENU=Duration] }
+    { 5   ;   ;Notes               ;Text250       ;CaptionML=[DEU=Notizen;
+                                                              ENU=Notes] }
+    { 7   ;   ;Price Type          ;Integer       ;CaptionML=[DEU=Preistyp;
+                                                              ENU=Price Type] }
+    { 8   ;   ;Price               ;Decimal       ;CaptionML=[DEU=Preis;
+                                                              ENU=Price] }
+    { 10  ;   ;Service ID          ;Text50        ;CaptionML=[DEU=Service-ID;
+                                                              ENU=Service ID] }
+    { 11  ;   ;Service Name        ;Text50        ;CaptionML=[DEU=Servicename;
+                                                              ENU=Service Name] }
+    { 13  ;   ;Customer ID         ;Text50        ;CaptionML=[DEU=Debitoren-ID;
+                                                              ENU=Customer ID] }
+    { 14  ;   ;Customer Email      ;Text80        ;CaptionML=[DEU=Debitoren-E-Mail;
+                                                              ENU=Customer Email] }
+    { 15  ;   ;Customer Name       ;Text50        ;CaptionML=[DEU=Debitorname;
+                                                              ENU=Customer Name] }
+    { 17  ;   ;Invoiced            ;Boolean       ;CaptionML=[DEU=Fakturiert;
+                                                              ENU=Invoiced] }
+    { 18  ;   ;Invoice Link        ;Text250       ;CaptionML=[DEU=Rechnungslink;
+                                                              ENU=Invoice Link] }
+    { 19  ;   ;Invoice No.         ;Code20        ;CaptionML=[DEU=Rechnungsnr.;
+                                                              ENU=Invoice No.] }
+    { 21  ;   ;Paid                ;Boolean       ;CaptionML=[DEU=Bezahlt;
+                                                              ENU=Paid] }
+  }
+  KEYS
+  {
+    {    ;Item ID                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

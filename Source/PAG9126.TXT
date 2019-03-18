@@ -1,0 +1,89 @@
+﻿OBJECT Page 9126 Lot Numbers by Bin FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Chargennummern nach Lagerplatz;
+               ENU=Lot Numbers by Bin];
+    SourceTable=Table7350;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnFindRecord=BEGIN
+                   FillTempTable;
+                   EXIT(FIND(Which));
+                 END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 7   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Artikel an, der als Chargennummer am Lagerplatz vorhanden ist.;
+                           ENU=Specifies the item that exists as lot numbers in the bin.];
+                SourceExpr="Item No.";
+                Visible=false }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zone an, die dem Lagerplatz zugeordnet wird, an dem die Chargennummer vorhanden ist.;
+                           ENU=Specifies the zone that is assigned to the bin where the lot number exists.];
+                SourceExpr="Zone Code";
+                Visible=false }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Chargennummer vorhanden ist.;
+                           ENU=Specifies the bin where the lot number exists.];
+                SourceExpr="Bin Code" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Chargennummer an, die am Lagerplatz vorhanden ist.;
+                           ENU=Specifies the lot number that exists in the bin.];
+                SourceExpr="Lot No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Artikel mit der Chargennummer am Lagerplatz existieren.;
+                           ENU=Specifies how many items with the lot number exist in the bin.];
+                SourceExpr="Qty. (Base)" }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE FillTempTable@5();
+    VAR
+      LotNosByBinCode@1000 : Query 7300;
+    BEGIN
+      LotNosByBinCode.SETRANGE(Item_No,GETRANGEMIN("Item No."));
+      LotNosByBinCode.SETRANGE(Variant_Code,GETRANGEMIN("Variant Code"));
+      LotNosByBinCode.SETRANGE(Location_Code,GETRANGEMIN("Location Code"));
+      LotNosByBinCode.OPEN;
+
+      DELETEALL;
+
+      WHILE LotNosByBinCode.READ DO BEGIN
+        INIT;
+        "Item No." := LotNosByBinCode.Item_No;
+        "Variant Code" := LotNosByBinCode.Variant_Code;
+        "Zone Code" := LotNosByBinCode.Zone_Code;
+        "Bin Code" := LotNosByBinCode.Bin_Code;
+        "Location Code" := LotNosByBinCode.Location_Code;
+        "Lot No." := LotNosByBinCode.Lot_No;
+        "Qty. (Base)" := LotNosByBinCode.Sum_Qty_Base;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

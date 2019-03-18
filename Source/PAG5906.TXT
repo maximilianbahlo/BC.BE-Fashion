@@ -1,0 +1,547 @@
+﻿OBJECT Page 5906 Service Item Worksheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Servicearbeitsschein;
+               ENU=Service Item Worksheet];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5901;
+    DataCaptionExpr=Caption;
+    PageType=Document;
+    OnAfterGetRecord=BEGIN
+                       ServHeader.GET("Document Type","Document No.");
+                       UpdateShiptoCode;
+                       SETRANGE("Line No.");
+                       IF NOT ServItem.GET("Service Item No.") THEN
+                         CLEAR(ServItem);
+
+                       IF "Serial No." = '' THEN
+                         "No. of Previous Services" := 0;
+
+                       CurrPage.ServInvLines.PAGE.SetValues("Line No.");
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ServHeader.GET("Document Type","Document No.");
+                           UpdateShiptoCode;
+                           IF "Serial No." = '' THEN
+                             "No. of Previous Services" := 0;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 34      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arb&eitsschein;
+                                 ENU=&Worksheet];
+                      Image=Worksheet }
+      { 40      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Com&ments];
+                      Image=ViewComments }
+      { 38      ;3   ;Action    ;
+                      Name=Faults;
+                      CaptionML=[DEU=Probleme;
+                                 ENU=Faults];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Header),
+                                  Table Subtype=FIELD(Document Type),
+                                  No.=FIELD(Document No.),
+                                  Table Line No.=FIELD(Line No.),
+                                  Type=CONST(Fault);
+                      Image=Error }
+      { 39      ;3   ;Action    ;
+                      Name=Resolutions;
+                      CaptionML=[DEU=Lösungen;
+                                 ENU=Resolutions];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Header),
+                                  Table Subtype=FIELD(Document Type),
+                                  No.=FIELD(Document No.),
+                                  Table Line No.=FIELD(Line No.),
+                                  Type=CONST(Resolution);
+                      Image=Completed }
+      { 112     ;3   ;Action    ;
+                      Name=Internal;
+                      CaptionML=[DEU=Intern;
+                                 ENU=Internal];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Header),
+                                  Table Subtype=FIELD(Document Type),
+                                  No.=FIELD(Document No.),
+                                  Table Line No.=FIELD(Line No.),
+                                  Type=CONST(Internal);
+                      Image=Comment }
+      { 68      ;3   ;Action    ;
+                      Name=Accessories;
+                      CaptionML=[DEU=Zubehör;
+                                 ENU=Accessories];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Header),
+                                  Table Subtype=FIELD(Document Type),
+                                  No.=FIELD(Document No.),
+                                  Table Line No.=FIELD(Line No.),
+                                  Type=CONST(Accessory);
+                      Image=ServiceAccessories }
+      { 44      ;3   ;Action    ;
+                      Name=Loaners;
+                      CaptionML=[DEU=Leihgeräte;
+                                 ENU=Loaners];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Header),
+                                  Table Subtype=FIELD(Document Type),
+                                  No.=FIELD(Document No.),
+                                  Table Line No.=FIELD(Line No.),
+                                  Type=CONST(Service Item Loaner);
+                      Image=Loaners }
+      { 48      ;2   ;ActionGroup;
+                      CaptionML=[DEU=&Serviceartikel;
+                                 ENU=Service &Item];
+                      Image=ServiceItem }
+      { 35      ;3   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 5980;
+                      RunPageLink=No.=FIELD(Service Item No.);
+                      Image=EditLines }
+      { 28      ;3   ;Action    ;
+                      CaptionML=[DEU=&Protokoll;
+                                 ENU=&Log];
+                      RunObject=Page 5989;
+                      RunPageLink=Service Item No.=FIELD(Service Item No.);
+                      Image=Approve }
+      { 124     ;2   ;Action    ;
+                      CaptionML=[DEU=Problem-/&Lösungszuordnungen;
+                                 ENU=&Fault/Resol. Codes Relationships];
+                      Image=FaultDefault;
+                      OnAction=BEGIN
+                                 SelectFaultResolutionCode;
+                               END;
+                                }
+      { 47      ;2   ;Action    ;
+                      CaptionML=[DEU=L&ösungsanleitung;
+                                 ENU=&Troubleshooting];
+                      Image=Troubleshoot;
+                      OnAction=BEGIN
+                                 TblshtgHeader.ShowForServItemLine(Rec);
+                               END;
+                                }
+      { 125     ;2   ;Separator  }
+      { 126     ;2   ;Action    ;
+                      CaptionML=[DEU=Bedarfsübersicht;
+                                 ENU=Demand Overview];
+                      Image=Forecast;
+                      OnAction=VAR
+                                 DemandOverview@1000 : Page 5830;
+                               BEGIN
+                                 DemandOverview.SetCalculationParameter(TRUE);
+                                 DemandOverview.Initialize(0D,4,"Document No.",'','');
+                                 DemandOverview.RUNMODAL
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 42      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 43      ;2   ;Action    ;
+                      CaptionML=[DEU=Servicepreis korrigieren;
+                                 ENU=Adjust Service Price];
+                      Image=PriceAdjustment;
+                      OnAction=VAR
+                                 ServPriceMgmt@1001 : Codeunit 6080;
+                               BEGIN
+                                 ServPriceMgmt.ShowPriceAdjustment(Rec);
+                               END;
+                                }
+      { 128     ;2   ;Separator  }
+      { 4       ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CLEAR(ServItemLine);
+                                 ServItemLine.SETRANGE("Document Type","Document Type");
+                                 ServItemLine.SETRANGE("Document No.","Document No.");
+                                 ServItemLine.SETRANGE("Line No.","Line No.");
+                                 REPORT.RUN(REPORT::"Service Item Worksheet",TRUE,FALSE,ServItemLine);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, der mit dieser Serviceartikelzeile verknüpft ist.;
+                           ENU=Specifies the number of the service order linked to this service item line.];
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die in der Tabelle "Serviceartikel" registrierte Serviceartikelnummer an.;
+                           ENU=Specifies the service item number registered in the Service Item table.];
+                SourceExpr="Service Item No.";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit diesem Serviceartikel verknüpfte Artikelnummer an.;
+                           ENU=Specifies the item number linked to this service item.];
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 75  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code der Serviceartikelgruppe für diesen Artikel fest.;
+                           ENU=Specifies the code of the service item group for this item.];
+                SourceExpr="Service Item Group Code";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer dieses Artikels an.;
+                           ENU=Specifies the serial number of this item.];
+                SourceExpr="Serial No.";
+                Editable=FALSE }
+
+    { 93  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Problemursache für den Artikel an.;
+                           ENU=Specifies the fault reason code for the item.];
+                SourceExpr="Fault Reason Code";
+                Editable=FALSE }
+
+    { 67  ;2   ;Field     ;
+                Name=Document Type;
+                CaptionML=[DEU=Belegart;
+                           ENU=Document Type];
+                ToolTipML=[DEU=Gibt an, ob es sich beim Servicebeleg um einen Serviceauftrag oder ein Serviceangebot handelt.;
+                           ENU=Specifies whether the service document is a service order or service quote.];
+                OptionCaptionML=[DEU=Angebot,Auftrag;
+                                 ENU=Quote,Order];
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 104 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Leihgeräts an, das an den Debitor im Serviceauftrag verliehen wurde, um diesen Artikel zu ersetzen.;
+                           ENU=Specifies the number of the loaner that has been lent to the customer in the service order to replace this item.];
+                SourceExpr="Loaner No.";
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicelagerfachs an, in dem der Artikel gelagert wird.;
+                           ENU=Specifies the number of the service shelf this item is stored on.];
+                SourceExpr="Service Shelf No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Servicepreisgruppen an, die dem Artikel zugeordnet ist.;
+                           ENU=Specifies the code of the service price group associated with the item.];
+                SourceExpr="Service Price Group Code" }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Problembereichscode für diesen Artikel an.;
+                           ENU=Specifies the fault area code for this item.];
+                SourceExpr="Fault Area Code" }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Symptomcode für diesen Artikel an.;
+                           ENU=Specifies the symptom code for this item.];
+                SourceExpr="Symptom Code" }
+
+    { 77  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Problem für diesen Artikel an.;
+                           ENU=Specifies the fault code for this item.];
+                SourceExpr="Fault Code" }
+
+    { 108 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lösungscode für diesen Artikel an.;
+                           ENU=Specifies the resolution code for this item.];
+                SourceExpr="Resolution Code" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Reparaturstatus dieses Serviceartikels an.;
+                           ENU=Specifies the repair status of this service item.];
+                SourceExpr="Repair Status Code" }
+
+    { 26  ;1   ;Part      ;
+                Name=ServInvLines;
+                SubPageLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(Document No.),
+                            Service Item No.=FIELD(Service Item No.),
+                            Service Item Line No.=FIELD(Line No.);
+                PagePartID=Page5907 }
+
+    { 1903289601;1;Group  ;
+                CaptionML=[DEU=Debitor;
+                           ENU=Customer] }
+
+    { 50  ;2   ;Field     ;
+                CaptionML=[DEU=Debitorennr.;
+                           ENU=Customer No.];
+                ToolTipML=[DEU=Gibt die Debitorennummer an, die mit dem Servicevertrag verknüpft ist.;
+                           ENU=Specifies the customer number associated with the service contract.];
+                SourceExpr="Customer No.";
+                Editable=FALSE }
+
+    { 52  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=ServHeader.Name;
+                Editable=FALSE }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                SourceExpr=ServHeader.Address;
+                Editable=FALSE }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
+                SourceExpr=ServHeader."Address 2";
+                Editable=FALSE }
+
+    { 58  ;2   ;Field     ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code];
+                SourceExpr=ServHeader."Post Code";
+                Editable=FALSE }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                SourceExpr=ServHeader.City;
+                Editable=FALSE }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=Kontaktname;
+                           ENU=Contact Name];
+                SourceExpr=ServHeader."Contact Name";
+                Editable=FALSE }
+
+    { 63  ;2   ;Field     ;
+                CaptionML=[DEU=Telefonnr.;
+                           ENU=Phone No.];
+                SourceExpr=ServHeader."Phone No.";
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts dieses Artikels an.;
+                           ENU=Specifies the code of the location of this item.];
+                SourceExpr="Location of Service Item";
+                Editable=FALSE }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 91  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Code;
+                           ENU=Ship-to Code];
+                ToolTipML=[DEU=Gibt den "Lief. an Code" des Serviceartikels an, der dem Servicevertrag oder dem Serviceauftrag zugeordnet ist.;
+                           ENU=Specifies the ship-to code of the service item associated with the service contract or service order.];
+                SourceExpr="Ship-to Code";
+                Editable=FALSE }
+
+    { 89  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Name;
+                           ENU=Ship-to Name];
+                SourceExpr=ShiptoName;
+                Editable=FALSE }
+
+    { 84  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Adresse;
+                           ENU=Ship-to Address];
+                SourceExpr=ShiptoAddress;
+                Editable=FALSE }
+
+    { 85  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Adresse 2;
+                           ENU=Ship-to Address 2];
+                SourceExpr=ShiptoAddress2;
+                Editable=FALSE }
+
+    { 86  ;2   ;Field     ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code];
+                SourceExpr=ShiptoPostCode;
+                Editable=FALSE }
+
+    { 97  ;2   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                SourceExpr=ShiptoCity;
+                Editable=FALSE }
+
+    { 87  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Kontakt;
+                           ENU=Ship-to Contact];
+                SourceExpr=ServHeader."Ship-to Contact";
+                Editable=FALSE }
+
+    { 88  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Telefonnr.;
+                           ENU=Ship-to Phone No.];
+                SourceExpr=ServHeader."Ship-to Phone";
+                Editable=FALSE }
+
+    { 1901902601;1;Group  ;
+                CaptionML=[DEU=Details;
+                           ENU=Details] }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicevertrags an, der dem Artikel oder dem Service in der Zeile zugeordnet ist.;
+                           ENU=Specifies the number of the service contract associated with the item or service on the line.];
+                SourceExpr="Contract No.";
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass entweder auf Teile dieses Artikels oder Arbeit an dem Artikel Garantie gewährt wird.;
+                           ENU=Specifies that warranty on either parts or labor exists for this item.];
+                SourceExpr=Warranty;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das geschätzte Datum an, an dem mit dem Service für diese Serviceartikelzeile begonnen werden sollte.;
+                           ENU=Specifies the estimated date when service should start on this service item line.];
+                SourceExpr="Response Date";
+                Editable=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die geschätzte Uhrzeit an, zu der mit dem Service für diesen Serviceartikel begonnen werden sollte.;
+                           ENU=Specifies the estimated time when service should start on this service item.];
+                SourceExpr="Response Time";
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Servicepriorität für diesen Artikel an.;
+                           ENU=Specifies the service priority for this item.];
+                SourceExpr=Priority;
+                Editable=FALSE }
+
+    { 114 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Service an diesem Artikel begann und an dem der Reparaturstatus zu "In Bearbeitung" geändert wurde.;
+                           ENU=Specifies the date when service on this item began and when the repair status changed to In process.];
+                SourceExpr="Starting Date";
+                Editable=FALSE }
+
+    { 117 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der der Service an diesem Artikel begann und zu der der Reparaturstatus zu "In Bearbeitung" geändert wurde.;
+                           ENU=Specifies the time when service on this item began and when the repair status changed to In process.];
+                SourceExpr="Starting Time";
+                Editable=FALSE }
+
+    { 119 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum des Service an und wann der Reparaturstatus des Artikels in "Erledigt" geändert wurde.;
+                           ENU=Specifies the finishing date of the service and when the repair status of this item changes to Finished.];
+                SourceExpr="Finishing Date";
+                Editable=FALSE }
+
+    { 121 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit des Endes des Service an und wann der Reparaturstatus des Artikels in "Erledigt" geändert wurde.;
+                           ENU=Specifies the finishing time of the service and when the repair status of this item changes to Finished.];
+                SourceExpr="Finishing Time";
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Services an, die für Serviceartikel mit derselben Artikel- und Seriennummer wie die dieser Serviceartikel durchgeführt wurden.;
+                           ENU=Specifies the number of services performed on service items with the same item and serial number as this service item.];
+                SourceExpr="No. of Previous Services" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CannotOpenWindowErr@1000 : TextConst 'DEU=Sie können das Fenster nicht öffnen, da die %1 in der %3 %2 ist.;ENU=You cannot open the window because %1 is %2 in the %3 table.';
+      ServHeader@1001 : Record 5900;
+      ShiptoAddr@1005 : Record 222;
+      ServItemLine@1002 : Record 5901;
+      ServItem@1003 : Record 5940;
+      TblshtgHeader@1006 : Record 5943;
+      ShiptoName@1007 : Text[50];
+      ShiptoAddress@1009 : Text[50];
+      ShiptoAddress2@1010 : Text[50];
+      ShiptoPostCode@1011 : Code[20];
+      ShiptoCity@1012 : Text[30];
+
+    LOCAL PROCEDURE Caption@1() : Text[80];
+    BEGIN
+      IF "Service Item No." <> '' THEN
+        EXIT(STRSUBSTNO('%1 %2',"Service Item No.",Description));
+      IF "Item No." <> '' THEN
+        EXIT(STRSUBSTNO('%1 %2',"Item No.",Description));
+      EXIT(STRSUBSTNO('%1 %2',"Serial No.",Description));
+    END;
+
+    LOCAL PROCEDURE SelectFaultResolutionCode@15();
+    VAR
+      ServSetup@1000 : Record 5911;
+      FaultResolutionRelation@1001 : Page 5930;
+    BEGIN
+      ServSetup.GET;
+      CASE ServSetup."Fault Reporting Level" OF
+        ServSetup."Fault Reporting Level"::None:
+          ERROR(
+            CannotOpenWindowErr,
+            ServSetup.FIELDCAPTION("Fault Reporting Level"),ServSetup."Fault Reporting Level",ServSetup.TABLECAPTION);
+      END;
+      CLEAR(FaultResolutionRelation);
+      FaultResolutionRelation.SetDocument(DATABASE::"Service Item Line","Document Type","Document No.","Line No.");
+      FaultResolutionRelation.SetFilters("Symptom Code","Fault Code","Fault Area Code","Service Item Group Code");
+      FaultResolutionRelation.RUNMODAL;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdateShiptoCode@6();
+    BEGIN
+      ServHeader.GET("Document Type","Document No.");
+      IF "Ship-to Code" = '' THEN BEGIN
+        ShiptoName := ServHeader.Name;
+        ShiptoAddress := ServHeader.Address;
+        ShiptoAddress2 := ServHeader."Address 2";
+        ShiptoPostCode := ServHeader."Post Code";
+        ShiptoCity := ServHeader.City;
+      END ELSE BEGIN
+        ShiptoAddr.GET("Customer No.","Ship-to Code");
+        ShiptoName := ShiptoAddr.Name;
+        ShiptoAddress := ShiptoAddr.Address;
+        ShiptoAddress2 := ShiptoAddr."Address 2";
+        ShiptoPostCode := ShiptoAddr."Post Code";
+        ShiptoCity := ShiptoAddr.City;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

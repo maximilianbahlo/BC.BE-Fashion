@@ -1,0 +1,596 @@
+﻿OBJECT Page 99000818 Prod. Order Components
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FA-Komponenten;
+               ENU=Prod. Order Components];
+    MultipleNewLines=Yes;
+    SourceTable=Table5407;
+    DataCaptionExpr=Caption;
+    DelayedInsert=Yes;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    OnDeleteRecord=VAR
+                     ReserveProdOrderComp@1000 : Codeunit 99000838;
+                   BEGIN
+                     COMMIT;
+                     IF NOT ReserveProdOrderComp.DeleteLineConfirm(Rec) THEN
+                       EXIT(FALSE);
+                     ReserveProdOrderComp.DeleteLine(Rec);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 58      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 69      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Artikelverfügbarkeit nach;
+                                 ENU=Item Availability by];
+                      Image=ItemAvailability }
+      { 3       ;3   ;Action    ;
+                      CaptionML=[DEU=Ereignis;
+                                 ENU=Event];
+                      Image=Event;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByEvent);
+                               END;
+                                }
+      { 70      ;3   ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      Image=Period;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByPeriod);
+                               END;
+                                }
+      { 71      ;3   ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      Image=ItemVariant;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByVariant);
+                               END;
+                                }
+      { 72      ;3   ;Action    ;
+                      AccessByPermission=TableData 14=R;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      Image=Warehouse;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByLocation);
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      CaptionML=[DEU=Stücklistenebene;
+                                 ENU=BOM Level];
+                      Image=BOMLevel;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromProdOrderComp(Rec,ItemAvailFormsMgt.ByBOM);
+                               END;
+                                }
+      { 59      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 99000842;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(Prod. Order No.),
+                                  Prod. Order Line No.=FIELD(Prod. Order Line No.),
+                                  Prod. Order BOM Line No.=FIELD(Line No.);
+                      Image=ViewComments }
+      { 30      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 6500    ;2   ;Action    ;
+                      Name=ItemTrackingLines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+      { 75      ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhalt;
+                                 ENU=Bin Contents];
+                      RunObject=Page 7305;
+                      RunPageView=SORTING(Location Code,Bin Code,Item No.,Variant Code);
+                      RunPageLink=Location Code=FIELD(Location Code),
+                                  Item No.=FIELD(Item No.),
+                                  Variant Code=FIELD(Variant Code);
+                      Image=BinContent }
+      { 80      ;2   ;Action    ;
+                      AccessByPermission=TableData 5715=R;
+                      CaptionML=[DEU=&Ersatzartikel auswählen;
+                                 ENU=&Select Item Substitution];
+                      Image=SelectItemSubstitution;
+                      OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
+
+                                 ShowItemSub;
+
+                                 CurrPage.UPDATE(TRUE);
+
+                                 AutoReserve;
+                               END;
+                                }
+      { 77      ;2   ;Action    ;
+                      CaptionML=[DEU=Einlagerungs-/Kommissionierzeilen/Umlagerungszeilen;
+                                 ENU=Put-away/Pick Lines/Movement Lines];
+                      RunObject=Page 5785;
+                      RunPageView=SORTING(Source Type,Source Subtype,Source No.,Source Line No.,Source Subline No.,Unit of Measure Code,Action Type,Breakbulk No.,Original Breakbulk);
+                      RunPageLink=Source Type=CONST(5407),
+                                  Source Subtype=CONST(3),
+                                  Source No.=FIELD(Prod. Order No.),
+                                  Source Line No.=FIELD(Prod. Order Line No.),
+                                  Source Subline No.=FIELD(Line No.);
+                      Image=PutawayLines }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 67      ;2   ;Action    ;
+                      Name=Reserve;
+                      CaptionML=[DEU=Re&servieren;
+                                 ENU=&Reserve];
+                      Image=Reserve;
+                      OnAction=BEGIN
+                                 IF Status IN [Status::Simulated,Status::Planned] THEN
+                                   ERROR(Text000,Status);
+
+                                 CurrPage.SAVERECORD;
+                                 ShowReservation;
+                               END;
+                                }
+      { 60      ;2   ;Action    ;
+                      Name=OrderTracking;
+                      CaptionML=[DEU=&Bedarfsverursacher;
+                                 ENU=Order &Tracking];
+                      Image=OrderTracking;
+                      OnAction=VAR
+                                 TrackingForm@1001 : Page 99000822;
+                               BEGIN
+                                 TrackingForm.SetProdOrderComponent(Rec);
+                                 TrackingForm.RUNMODAL;
+                               END;
+                                }
+      { 76      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProdOrderComp@1001 : Record 5407;
+                               BEGIN
+                                 ProdOrderComp.COPY(Rec);
+                                 REPORT.RUNMODAL(REPORT::"Prod. Order - Picking List",TRUE,TRUE,ProdOrderComp);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der eine Komponente in der FA-Komponentenübersicht ist.;
+                           ENU=Specifies the number of the item that is a component in the production order component list.];
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             ItemNoOnAfterValidate;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode an, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Specifies the variant code when you calculate the production order.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Fälligkeit zusammen in einem als "Fällkeitsdatum/-zeit" bezeichneten Format an.;
+                           ENU=Specifies the due date and the due time, which are combined in a format called "due date-time".];
+                SourceExpr="Due Date-Time";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt das Datum aus dem Startdatum in der der Komponente zugeordneten Fertigungsauftragszeile.;
+                           ENU=Copies the date from the Starting Date on the production order line associated with the component.];
+                SourceExpr="Due Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt die Beschreibung aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the description from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr=Description }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ausschuss in Prozent an, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Specifies the scrap percentage when you calculate the production order.];
+                SourceExpr="Scrap %";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             Scrap37OnAfterValidate;
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Wenn Sie den Fertigungsauftrag berechnen, wird die Berechnungsformel aus dem entsprechenden Feld in der Fertigungsstückliste kopiert.;
+                           ENU=Copies the calculation formula from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr="Calculation Formula";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CalculationFormulaOnAfterValid;
+                           END;
+                            }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr=Length;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             LengthOnAfterValidate;
+                           END;
+                            }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr=Width;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             WidthOnAfterValidate;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr=Weight;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             WeightOnAfterValidate;
+                           END;
+                            }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr=Depth;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             DepthOnAfterValidate;
+                           END;
+                            }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Wert in diesem Feld aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr="Quantity per";
+                OnValidate=BEGIN
+                             QuantityperOnAfterValidate;
+                           END;
+                            }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten dieses Artikels reserviert wurden.;
+                           ENU=Specifies how many units of this item have been reserved.];
+                SourceExpr="Reserved Quantity";
+                Visible=FALSE;
+                OnDrillDown=BEGIN
+                              ShowReservationEntries(TRUE);
+                              CurrPage.UPDATE(FALSE);
+                            END;
+                             }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Code aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the code from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr="Unit of Measure Code";
+                OnValidate=BEGIN
+                             UnitofMeasureCodeOnAfterValida;
+                           END;
+                            }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der Verbrauch der Komponente manuell oder automatisch gebucht (geleert) wird.;
+                           ENU=Specifies how consumption of the component is manually or automatically posted (flushed).];
+                SourceExpr="Flushing Method" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der Komponente an, die voraussichtlich während der Fertigung der Menge in dieser Zeile verbraucht wird.;
+                           ENU=Specifies the quantity of the component expected to be consumed during the production of the quantity on this line.];
+                SourceExpr="Expected Quantity" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Restmenge der Komponente an, die während der Fertigung der Menge in der Fertigungsauftragszeile verbraucht werden soll.;
+                           ENU=Specifies the remaining quantity of the component to be consumed during the production of the quantity on the production order line.];
+                SourceExpr="Remaining Quantity" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Dimensionswertcode aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the dimension value code from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Dimensionswertcode aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the dimension value code from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 300 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 302 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 304 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 306 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 308 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 310 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Verbindung an, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Specifies the routing link code when you calculate the production order.];
+                SourceExpr="Routing Link Code";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Lagerortcode aus dem entsprechenden Feld in der Fertigungsauftragszeile.;
+                           ENU=Copies the location code from the corresponding field on the production order line.];
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             LocationCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 73  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Komponente eingelagert werden soll, bevor sie verbraucht wird.;
+                           ENU=Specifies the bin in which the component is to be placed before it is consumed.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Betrag aus dem entsprechenden Feld auf der Artikelkarte der Komponente.;
+                           ENU=Copies the amount from the corresponding field on the component's item card.];
+                SourceExpr="Unit Cost";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Berechnet der Betrag als Einstandspreis multipliziert mit der Menge.;
+                           ENU=Calculates the amount as the Unit Cost multiplied by the Quantity.];
+                SourceExpr="Cost Amount";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Positionscode aus der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the position code from the production BOM when you calculate the production order.];
+                SourceExpr=Position;
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Positionscode aus der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the position code from the production BOM when you calculate the production order.];
+                SourceExpr="Position 2";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt den Positionscode aus der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the position code from the production BOM when you calculate the production order.];
+                SourceExpr="Position 3";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Übernimmt die Vorlaufzeitverschiebung aus dem entsprechenden Feld in der Fertigungsstückliste, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Copies the lead-time offset from the corresponding field in the production BOM when you calculate the production order.];
+                SourceExpr="Lead-Time Offset";
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, den Sie für die Komponentenzeile kommissioniert haben.;
+                           ENU=Specifies the quantity of the item you have picked for the component line.];
+                SourceExpr="Qty. Picked";
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, den Sie für die Komponentenzeile kommissioniert haben.;
+                           ENU=Specifies the quantity of the item you have picked for the component line.];
+                SourceExpr="Qty. Picked (Base)";
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Ersatzartikel für den Artikel in der FA-Komponente verfügbar ist.;
+                           ENU=Specifies if an item substitute is available for the production order component.];
+                SourceExpr="Substitution Available" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Sie können keine Komponenten mit dem Status %1 reservieren.;ENU=You cannot reserve components with status %1.';
+      ItemAvailFormsMgt@1001 : Codeunit 353;
+      ShortcutDimCode@1002 : ARRAY [8] OF Code[20];
+
+    LOCAL PROCEDURE ReserveComp@1();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      IF (xRec."Remaining Qty. (Base)" <> "Remaining Qty. (Base)") OR
+         (xRec."Item No." <> "Item No.") OR
+         (xRec."Location Code" <> "Location Code")
+      THEN
+        IF Item.GET("Item No.") THEN
+          IF Item.Reserve = Item.Reserve::Always THEN BEGIN
+            CurrPage.SAVERECORD;
+            AutoReserve;
+            CurrPage.UPDATE(FALSE);
+          END;
+    END;
+
+    LOCAL PROCEDURE ItemNoOnAfterValidate@19061248();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE Scrap37OnAfterValidate@19025934();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE CalculationFormulaOnAfterValid@19008162();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE LengthOnAfterValidate@19043825();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE WidthOnAfterValidate@19005050();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE WeightOnAfterValidate@19006099();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE DepthOnAfterValidate@19062485();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE QuantityperOnAfterValidate@19039016();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE UnitofMeasureCodeOnAfterValida@19057939();
+    BEGIN
+      ReserveComp;
+    END;
+
+    LOCAL PROCEDURE LocationCodeOnAfterValidate@19034787();
+    BEGIN
+      ReserveComp;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

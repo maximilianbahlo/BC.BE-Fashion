@@ -1,0 +1,44 @@
+﻿OBJECT Table 2000000199 Webhook Subscription
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Webhook-Abonnement;
+               ENU=Webhook Subscription];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Subscription ID     ;Text150       ;CaptionML=[DEU=Abonnement-ID;
+                                                              ENU=Subscription ID] }
+    { 2   ;   ;Endpoint            ;Text250       ;CaptionML=[DEU=Endpunkt;
+                                                              ENU=Endpoint] }
+    { 3   ;   ;Client State        ;Text50        ;CaptionML=[DEU=Client-Zustand;
+                                                              ENU=Client State] }
+    { 4   ;   ;Created By          ;Code50        ;CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created By] }
+    { 5   ;   ;Run Notification As ;GUID          ;CaptionML=[DEU=Benachrichtigung ausführen als;
+                                                              ENU=Run Notification As] }
+    { 6   ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Unternehmensname;
+                                                              ENU=Company Name] }
+  }
+  KEYS
+  {
+    {    ;Subscription ID,Endpoint                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

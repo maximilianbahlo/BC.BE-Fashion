@@ -1,0 +1,115 @@
+﻿OBJECT Page 9021 RapidStart Services RC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=RapidStart Services;
+                                 ENU=RapidStart Services] }
+      { 9       ;2   ;Action    ;
+                      Name=Worksheet;
+                      CaptionML=[DEU=Vorschlag;
+                                 ENU=Worksheet];
+                      RunObject=Page 8632 }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Pakete;
+                                 ENU=Packages];
+                      RunObject=Page 8615 }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Tabellen;
+                                 ENU=Tables];
+                      RunObject=Page 8630 }
+      { 4       ;2   ;Action    ;
+                      CaptionML=[DEU=Fragebögen;
+                                 ENU=Questionnaires];
+                      RunObject=Page 8610 }
+      { 7       ;2   ;Action    ;
+                      CaptionML=[DEU=Vorlagen;
+                                 ENU=Templates];
+                      RunObject=Page 8620 }
+      { 12      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 20      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aktionen;
+                                 ENU=Actions] }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=RapidStart Services-Assistent;
+                                 ENU=RapidStart Services Wizard];
+                      RunObject=Page 8629;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Questionaire;
+                      PromotedCategory=Process }
+      { 15      ;2   ;Action    ;
+                      Name=ConfigurationWorksheet;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Konfigurationsvorschlag;
+                                 ENU=Configuration Worksheet];
+                      RunObject=Page 8632;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SetupLines;
+                      PromotedCategory=Process }
+      { 24      ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtung abschließen;
+                                 ENU=Complete Setup];
+                      RunObject=Page 8638;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Completed;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 3   ;2   ;Part      ;
+                CaptionML=[DEU=Aktivitäten;
+                           ENU=Activities];
+                PagePartID=Page9075;
+                PartType=Page }
+
+    { 8   ;2   ;Part      ;
+                CaptionML=[DEU=Konfigurationsbereiche;
+                           ENU=Configuration Areas];
+                SubPageView=SORTING(Vertical Sorting);
+                PagePartID=Page8631;
+                PartType=Page }
+
+    { 5   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 10  ;2   ;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 14  ;2   ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

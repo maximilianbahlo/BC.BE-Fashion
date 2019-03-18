@@ -1,0 +1,276 @@
+﻿OBJECT Page 372 Bank Account Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bankposten;
+               ENU=Bank Account Ledger Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table271;
+    SourceTableView=SORTING(Bank Account No.,Posting Date)
+                    ORDER(Descending);
+    DataCaptionFields=Bank Account No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 46      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=&Scheckposten;
+                                 ENU=Check Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigen Sie Scheckposten an, die aus dem Buchen von Transaktionen in einem Zahlungs-Buch.-Blatt für das relevante Bankkonto resultieren.;
+                                 ENU=View check ledger entries that result from posting transactions in a payment journal for the relevant bank account.];
+                      RunObject=Page 374;
+                      RunPageView=SORTING(Bank Account Ledger Entry No.);
+                      RunPageLink=Bank Account Ledger Entry No.=FIELD(Entry No.);
+                      Image=CheckLedger }
+      { 25      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 22      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 37      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Transaktion stornieren;
+                                 ENU=Reverse Transaction];
+                      ToolTipML=[DEU=Machen Sie eine fehlerhafte Buchung des Buch.-Blattes rückgängig.;
+                                 ENU=Undo an erroneous journal posting.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ReverseRegister;
+                      OnAction=VAR
+                                 ReversalEntry@1000 : Record 179;
+                               BEGIN
+                                 CLEAR(ReversalEntry);
+                                 IF Reversed THEN
+                                   ReversalEntry.AlreadyReversedEntry(TABLECAPTION,"Entry No.");
+                                 IF "Journal Batch Name" = '' THEN
+                                   ReversalEntry.TestFieldError;
+                                 TESTFIELD("Transaction No.");
+                                 ReversalEntry.ReverseTransaction("Transaction No.");
+                               END;
+                                }
+      { 21      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart im Bankposten an. Die Belegart lautet entweder "Zahlung" oder "Erstattung", oder das Feld ist leer.;
+                           ENU=Specifies the document type on the bank account entry. The document type will be Payment, Refund, or the field will be blank.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer im Bankposten an.;
+                           ENU=Specifies the document number on the bank account entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des für den Posten verwendeten Bankkontos an.;
+                           ENU=Specifies the number of the bank account used for the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Account No.";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Bankpostens an.;
+                           ENU=Specifies the description of the bank account entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the code for the dimension value linked to the entry.];
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the code for the dimension value linked to the entry.];
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Mitarbeiter an, der für das Bankkonto zuständig ist.;
+                           ENU=Specifies the code for the employee who is responsible for the bank account.];
+                SourceExpr="Our Contact Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den im Posten verwendeten Währungscode an.;
+                           ENU=Specifies the currency code used in the entry.];
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in der jeweiligen Fremdwährung an.;
+                           ENU=Specifies the amount of the entry denominated in the applicable foreign currency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den noch auszugleichenden Restbetrag an, falls der Posten noch nicht vollständig ausgeglichen wurde.;
+                           ENU=Specifies the amount that remains to be applied to if the entry has not been completely applied to.];
+                SourceExpr="Remaining Amount";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des im Posten verwendeten Gegenkontos an.;
+                           ENU=Specifies the type of balancing account used in the entry.];
+                SourceExpr="Bal. Account Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des im Posten verwendeten Gegenkontos an.;
+                           ENU=Specifies the number of the balancing account used in the entry.];
+                SourceExpr="Bal. Account No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Betrag im Bankposten vollständig ausgeglichen wurde oder noch ein Restbetrag zum Ausgleich aussteht.;
+                           ENU=Specifies whether the amount on the bank account entry has been fully applied to or if there is still a remaining amount that must be applied to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Open;
+                Editable=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the ID of the user that is associated with the entry.];
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Bankposten verknüpft ist.;
+                           ENU=Specifies the source code linked to the bank account entry.];
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
+                           ENU=Specifies the reason code on the entry.];
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion war.;
+                           ENU=Specifies if the entry has been part of a reverse transaction.];
+                SourceExpr=Reversed;
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, der den ursprünglichen Posten in der Stornotransaktion ersetzt hat.;
+                           ENU=Specifies the number of the correcting entry that replaced the original entry in the reverse transaction.];
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
+                           ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die dem Posten zugeordnet wurde.;
+                           ENU=Specifies the number that the program has assigned the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Navigate@1000 : Page 344;
+
+    BEGIN
+    END.
+  }
+}
+

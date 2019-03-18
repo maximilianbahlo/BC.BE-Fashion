@@ -1,0 +1,167 @@
+﻿OBJECT Page 1294 Pmt. Reconciliation Journals
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
+               ENU=Payment Reconciliation Journals];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table273;
+    SourceTableView=WHERE(Statement Type=CONST(Payment Application));
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bank;
+                                ENU=New,Process,Report,Bank];
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verarbeitung;
+                                 ENU=Process];
+                      Image=Action }
+      { 13      ;2   ;Action    ;
+                      Name=ImportBankTransactionsToNew;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Banktransaktionen &importieren;
+                                 ENU=&Import Bank Transactions];
+                      ToolTipML=[DEU=Importiert einen Bankenfeed oder eine elektronische Datei mit den zugehörigen Banktransaktionen, um den Prozess zum Abstimmen neuer Zahlungen zu starten.;
+                                 ENU=To start the process of reconciling new payments, import a bank feed or electronic file containing the related bank transactions.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ImportAndProcessToNewStatement
+                               END;
+                                }
+      { 2       ;2   ;Action    ;
+                      Name=EditJournal;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Buch.-Blatt bearbeiten;
+                                 ENU=Edit Journal];
+                      ToolTipML=[DEU=Bearbeiten Sie ein vorhandenes Zahlungsabstimmungsbuch.-Blatt für ein Bankkonto.;
+                                 ENU=Modify an existing payment reconciliation journal for a bank account.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 BankAccReconciliation@1001 : Record 273;
+                               BEGIN
+                                 IF NOT BankAccReconciliation.GET("Statement Type","Bank Account No.","Statement No.") THEN
+                                   EXIT;
+
+                                 OpenWorksheet(Rec);
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      Name=NewJournal;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Neues Buch.-Blatt;
+                                 ENU=&New Journal];
+                      ToolTipML=[DEU=Erstellen Sie ein Zahlungsabstimmungsbuch.-Blatt für ein Bankkonto, um Zahlungen einzurichten, die als Transaktionen in einer elektronischen Bank erfasst wurden und mit zugehörigen offenen Posten ausgeglichen werden müssen.;
+                                 ENU=Create a payment reconciliation journal for a bank account to set up payments that have been recorded as transactions in an electronic bank and need to be applied to related open entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenNewWorksheet
+                               END;
+                                }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bank;
+                                 ENU=Bank] }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontokarte;
+                                 ENU=Bank Account Card];
+                      ToolTipML=[DEU=Zeigen Sie Informationen über das mit dem Zahlungsabstimmungsbuch.-Blatt verknüpfte Bankkonto an, oder bearbeiten Sie sie.;
+                                 ENU=View or edit information about the bank account that is related to the payment reconciliation journal.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1283;
+                      RunPageLink=No.=FIELD(Bank Account No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Category4 }
+      { 6       ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontenübersicht;
+                                 ENU=List of Bank Accounts];
+                      ToolTipML=[DEU=Zeigen Sie Informationen über die Bankkonten an, die den Zahlungsabstimmungsbuch.-Blättern zugeordnet sind, mit denen Sie Zahlungstransaktionen abstimmen, und bearbeiten Sie sie.;
+                                 ENU=View and edit information about the bank accounts that are associated with the payment reconciliation journals that you use to reconcile payment transactions.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1282;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=List;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Nummer des Bankkontos fest, das mit dem Bankkontoauszug abgestimmt werden soll.;
+                           ENU=Specifies the number of the bank account that you want to reconcile with the bank's statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Account No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Bankkontoauszugs an.;
+                           ENU=Specifies the number of the bank account statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Statement No." }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Werte im Feld "Auszugsbetrag" in allen Zeilen im Fenster "Bankkontoabstimmung" und im Fenster "Zahlungsabstimmungsbuch.-Blatt" an.;
+                           ENU=Specifies the sum of values in the Statement Amount field on all the lines in the Bank Acc. Reconciliation and Payment Reconciliation Journal windows.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Total Transaction Amount" }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Auszugleichender Restbetrag;
+                           ENU=Remaining Amount to Apply];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag auf dem Bankkonto bei der letzten Abstimmung an.;
+                           ENU=Specifies the total amount that exists on the bank account per the last time it was reconciled.];
+                ApplicationArea=#Basic,#Suite;
+                BlankZero=Yes;
+                SourceExpr="Total Difference";
+                Style=Unfavorable;
+                StyleExpr=TRUE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,73 @@
+﻿OBJECT Page 1628 Office No Vendor Dlg
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditorendatensatz erstellen?;
+               ENU=Create vendor record?];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5050;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=Dialog;
+                ContainerType=ContentArea }
+
+    { 5   ;1   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=STRSUBSTNO(VendDialogLbl,Name);
+                ShowCaption=No }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                Name=CreateVend;
+                ToolTipML=[DEU=Gibt einen neuen Kreditor für den Kontakt an.;
+                           ENU=Specifies a new vendor for the contact.];
+                ApplicationArea=#All;
+                SourceExpr=STRSUBSTNO(CreateVendLbl,Name);
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              CreateVendor;
+                              CurrPage.CLOSE;
+                            END;
+
+                ShowCaption=No }
+
+    { 4   ;2   ;Field     ;
+                Name=ViewVendList;
+                ToolTipML=[DEU=Gibt eine Liste der in Ihrem Unternehmen verfügbaren Kreditoren an.;
+                           ENU=Specifies a list of vendors that are available in your company.];
+                ApplicationArea=#All;
+                SourceExpr=ViewVendListLbl;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              Vendor@1000 : Record 23;
+                            BEGIN
+                              PAGE.RUN(PAGE::"Vendor List",Vendor);
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      VendDialogLbl@1001 : TextConst '@@@="%1 = Contact name";DEU=Es wurde kein vorhandener Kreditor gefunden, der mit dem Kontakt %1 übereinstimmt. Möchten Sie einen neuen Kreditor auf Grundlage dieses Kontakts erstellen?;ENU=Cannot find an existing vendor that matches the contact %1. Do you want to create a new vendor based on this contact?';
+      CreateVendLbl@1002 : TextConst '@@@="%1 = Contact name";DEU=Kreditorendatensatz für %1 erstellen;ENU=Create a vendor record for %1';
+      ViewVendListLbl@1000 : TextConst 'DEU=Kreditorenliste anzeigen;ENU=View vendor list';
+
+    BEGIN
+    END.
+  }
+}
+

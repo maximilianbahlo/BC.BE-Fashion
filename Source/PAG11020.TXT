@@ -1,0 +1,127 @@
+﻿OBJECT Page 11020 Certificates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zertifikate;
+               ENU=Certificates];
+    SourceTable=Table11014;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IsPFXUploaded := "PFX File".HASVALUE;
+                       IsElsterCertUploaded := "Elster Certificate".HASVALUE;
+                     END;
+
+    OnNewRecord=BEGIN
+                  IsPFXUploaded := FALSE;
+                  IsElsterCertUploaded := FALSE;
+                END;
+
+    OnInsertRecord=BEGIN
+                     IsPFXUploaded := FALSE;
+                     IsElsterCertUploaded := FALSE;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1140004 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140008 ;1   ;Action    ;
+                      Name=Upload Elster Certificate;
+                      CaptionML=[DEU=Elster-Zertifikat hochladen;
+                                 ENU=Upload Elster Certificate];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Certificate;
+                      OnAction=VAR
+                                 TempBlob@1140004 : Record 99008535;
+                               BEGIN
+                                 IF FileManagement.BLOBImportWithFilter(TempBlob,ImportFileTxt,'',CerFileFilterExtensionTxt,CerFileFilterTxt) = '' THEN
+                                   EXIT;
+
+                                 SaveElsterCertificate(TempBlob);
+                                 MESSAGE(ElsterCertUploadedMsg);
+                               END;
+                                }
+      { 1140005 ;1   ;Action    ;
+                      Name=Upload PFX File;
+                      CaptionML=[DEU=PFX-Datei hochladen;
+                                 ENU=Upload PFX File];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=EncryptionKeys;
+                      OnAction=VAR
+                                 TempBlob@1140002 : Record 99008535;
+                               BEGIN
+                                 IF FileManagement.BLOBImportWithFilter(TempBlob,ImportFileTxt,'',PfxFileFilterExtensionTxt,PfxFileFilterTxt) = '' THEN
+                                   EXIT;
+
+                                 SavePfxFile(TempBlob);
+
+                                 MESSAGE(PFXFileUploadedMsg);
+                               END;
+                                }
+      { 1140003 ;1   ;Action    ;
+                      Name=Set Pfx File Password;
+                      CaptionML=[DEU=Kennwort für PFX-Datei festlegen;
+                                 ENU=Set Pfx File Password];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 11022;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      Image=ServiceCode }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die einem gespeicherten Zertifikat zugeordnete Benutzer-ID an.;
+                           ENU=Specifies the user ID associated with a stored certificate.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID" }
+
+    { 1140002;2;Field     ;
+                CaptionML=[DEU=Elster-Zertifikat hochgeladen;
+                           ENU=Elster Certificate Uploaded];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=IsElsterCertUploaded;
+                Editable=FALSE }
+
+    { 1140006;2;Field     ;
+                CaptionML=[DEU=PFX-Datei hochgeladen;
+                           ENU=Pfx File Uploaded];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=IsPFXUploaded;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      FileManagement@1140000 : Codeunit 419;
+      ImportFileTxt@1140003 : TextConst 'DEU=Wählen Sie eine zu importierende Datei aus.;ENU=Select a file to import.';
+      PfxFileFilterExtensionTxt@1140001 : TextConst 'DEU=PFX-Dateien (*.pfx)|*.pfx;ENU=PFX Files (*.pfx)|*.pfx';
+      PfxFileFilterTxt@1140002 : TextConst '@@@={Locked};DEU=.pfx;ENU=.pfx';
+      CerFileFilterExtensionTxt@1140004 : TextConst 'DEU=CER-Dateien (*.cer)|*.cer;ENU=CER Files (*.cer)|*.cer';
+      CerFileFilterTxt@1140005 : TextConst '@@@={Locked};DEU=.cer;ENU=.cer';
+      IsPFXUploaded@1140006 : Boolean;
+      IsElsterCertUploaded@1140007 : Boolean;
+      ElsterCertUploadedMsg@1140008 : TextConst 'DEU=Das Elster-Zertifikat wurde hochgeladen.;ENU=The Elster Certificate was successfully uploaded.';
+      PFXFileUploadedMsg@1140009 : TextConst 'DEU=Die PFX-Datei wurde hochgeladen.;ENU=The PFX File was successfully uploaded.';
+
+    BEGIN
+    END.
+  }
+}
+

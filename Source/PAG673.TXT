@@ -1,0 +1,355 @@
+﻿OBJECT Page 673 Job Queue Entry Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Karte für Aufgabenwarteschlangenposten;
+               ENU=Job Queue Entry Card];
+    SourceTable=Table472;
+    DataCaptionFields=Object Type to Run,Object Caption to Run;
+    PageType=Card;
+    OnNewRecord=BEGIN
+                  ID := CREATEGUID;
+                  Status := Status::"On Hold";
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF NOT ((Status = Status::Error) OR (Status = Status::"On Hold")) THEN BEGIN
+                             IF "Earliest Start Date/Time" - CURRENTDATETIME < 2 * 60 * 1000 THEN
+                               MESSAGE(ChooseSetOnHoldMsg);
+                           END
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 49      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Aufgabenwarteschlange;
+                                 ENU=Job &Queue];
+                      Image=CheckList }
+      { 51      ;2   ;Action    ;
+                      CaptionML=[DEU=Status auf 'Bereit' festlegen;
+                                 ENU=Set Status to Ready];
+                      ToolTipML=[DEU=Ändert den Status des Postens.;
+                                 ENU=Change the status of the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ResetStatus;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetStatus(Status::Ready);
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      CaptionML=[DEU=Auf 'Abwarten' setzen;
+                                 ENU=Set On Hold];
+                      ToolTipML=[DEU=Ändert den Status des Postens.;
+                                 ENU=Change the status of the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Pause;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetStatus(Status::"On Hold");
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Error];
+                      ToolTipML=[DEU=Zeigt die Fehlermeldung an, durch die der Posten beendet wurde.;
+                                 ENU=Show the error message that has stopped the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Error;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowErrorMessage;
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=Restart;
+                      CaptionML=[DEU=Neu starten;
+                                 ENU=Restart];
+                      ToolTipML=[DEU=Beendet und startet den Posten.;
+                                 ENU=Stop and start the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Restart;
+                               END;
+                                }
+      { 17      ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 12      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Aufgabenwarteschlange;
+                                 ENU=Job &Queue];
+                      Image=CheckList }
+      { 19      ;2   ;Action    ;
+                      Name=LogEntries;
+                      CaptionML=[DEU=Protokolleinträge;
+                                 ENU=Log Entries];
+                      ToolTipML=[DEU=Zeigt die Aufgabenwarteschlangen-Protokolleinträge an.;
+                                 ENU=View the job queue log entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 674;
+                      RunPageLink=ID=FIELD(ID);
+                      Promoted=Yes;
+                      Image=Log;
+                      PromotedCategory=Process }
+      { 15      ;2   ;Action    ;
+                      Name=ShowRecord;
+                      CaptionML=[DEU=Datensatz anzeigen;
+                                 ENU=Show Record];
+                      ToolTipML=[DEU=Zeigt den Datensatz für den Posten an.;
+                                 ENU=Show the record for the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ViewDetails;
+                      OnAction=BEGIN
+                                 LookupRecordToProcess;
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      Name=ReportRequestPage;
+                      CaptionML=[DEU=Berichtsanfrageseite;
+                                 ENU=Report Request Page];
+                      ToolTipML=[DEU=Zeigt die Anforderungsseite für den Posten an. Wenn der Posten zur Ausführung eines ausschließlich zur Verarbeitung vorgesehenen Berichts eingerichtet ist, ist die Anforderungsseite leer.;
+                                 ENU=Show the request page for the entry. If the entry is set up to run a processing-only report, the request page is blank.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled="Object Type to Run" = "Object Type to Run"::Report;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 RunReportRequestPage;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des bzw. der für den Aufgabenwarteschlangenposten auszuführenden Objekts, Berichts oder Codeunit an. Nachdem Sie eine Art angegeben haben, wählen Sie eine Objekt-ID dieser Art im Feld "ID des auszuführenden Objekts" aus.;
+                           ENU=Specifies the type of the object, report or codeunit, that is to be run for the job queue entry. After you specify a type, you then select an object ID of that type in the Object ID to Run field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object Type to Run";
+                Importance=Promoted }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des für den Aufgabenwarteschlangenposten auszuführenden Objekts an. Sie können im Feld "Art des auszuführenden Objekts" eine ID der angegebenen Objektart auswählen.;
+                           ENU=Specifies the ID of the object that is to be run for this job. You can select an ID that is of the object type that you have specified in the Object Type to Run field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object ID to Run";
+                Importance=Promoted }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des im Feld "ID des auszuführenden Objekts" ausgewählten Objekts an.;
+                           ENU=Specifies the name of the object that is selected in the Object ID to Run field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object Caption to Run" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Aufgabenwarteschlangenpostens an. Sie können die Beschreibung auf der Karte für den Aufgabenwarteschlangenposten bearbeiten und aktualisieren. Die Beschreibung wird auch im Fenster "Aufgabenwarteschlangenposten" angezeigt, kann dort aber nicht aktualisiert werden. Sie können bis zu 50 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
+                           ENU=Specifies a description of the job queue entry. You can edit and update the description on the job queue entry card. The description is also displayed in the Job Queue Entries window, but it cannot be updated there. You can enter a maximum of 50 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Textzeichenfolge an, die bei der Ausführung von der Aufgabenwarteschlange als Parameter verwendet wird.;
+                           ENU=Specifies a text string that is used as a parameter by the job queue when it is run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Parameter String";
+                Importance=Additional }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Aufgabenwarteschlangenkategorie an, zu der der Aufgabenwarteschlangenposten gehört. Wählen Sie das Feld aus, um einen Code in der Liste auszuwählen.;
+                           ENU=Specifies the code of the job queue category to which the job queue entry belongs. Choose the field to select a code from the list.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Job Queue Category Code";
+                Importance=Additional }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID des Benutzers an, der den Aufgabenwarteschlangenposten in die Warteschlange eingefügt hat.;
+                           ENU=Specifies the user ID of the user who has inserted the job queue entry in the queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID";
+                Importance=Additional }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie oft eine Aufgabenwarteschlangenaufgabe nach einem Fehler bei der Ausführung einer Aufgabenwarteschlange erneut ausgeführt werden soll. Diese Einstellung eignet sich für Situationen, in denen eine Aufgabe nicht reagiert. Eine Aufgabe kann z. B. nicht reagieren, weil sie von einer nicht immer verfügbaren externen Ressource abhängig ist.;
+                           ENU=Specifies how many times a job queue task should be rerun after a job queue fails to run. This is useful for situations in which a task might be unresponsive. For example, a task might be unresponsive because it depends on an external resource that is not always available.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Maximum No. of Attempts to Run";
+                Importance=Additional }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann (Datum und Uhrzeit) der Aufgabenwarteschlangenposten zuletzt auf "Bereit" gesetzt und an die Aufgabenwarteschlange gesendet wurde.;
+                           ENU=Specifies the date and time when the job queue entry was last set to Ready and sent to the job queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Ready State";
+                Importance=Additional }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das früheste Datum und die früheste Uhrzeit für die Ausführung des Aufgabenwarteschlangenpostens an.;
+                           ENU=Specifies the earliest date and time when the job queue entry should be run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Earliest Start Date/Time" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann (Datum und Uhrzeit) der Aufgabenwarteschlangenposten abläuft. Nach diesem Zeitpunkt wird der Aufgabenwarteschlangenposten nicht mehr ausgeführt.;
+                           ENU=Specifies the date and time when the job queue entry is to expire, after which the job queue entry will not be run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Expiration Date/Time";
+                Importance=Additional }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Aufgabenwarteschlangenpostens an. Wenn Sie einen Aufgabenwarteschlangenposten erstellen, wird der Status auf "Abwarten" gesetzt. Sie können den Status in "Bereit" und wieder in "Abwarten" ändern. Andernfalls werden die Statusinformationen in diesem Feld automatisch aktualisiert.;
+                           ENU=Specifies the status of the job queue entry. When you create a job queue entry, its status is set to On Hold. You can set the status to Ready and back to On Hold. Otherwise, status information in this field is updated automatically.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+    { 21  ;1   ;Group     ;
+                CaptionML=[DEU=Berichtsparameter;
+                           ENU=Report Parameters];
+                Visible="Object Type to Run" = "Object Type to Run"::Report;
+                GroupType=Group }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Optionen auf der Berichtanforderungsseite für den geplanten Berichtsauftrag festgelegt wurden. Wenn das Kontrollkästchen aktiviert ist, wurden Optionen für den geplanten Bericht festgelegt.;
+                           ENU=Specifies whether options on the report request page have been set for scheduled report job. If the check box is selected, then options have been set for the scheduled report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Request Page Options" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Ausgabe des geplanten Berichts an.;
+                           ENU=Specifies the output of the scheduled report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Output Type";
+                Importance=Promoted }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Drucker an, auf dem der geplante Bericht gedruckt werden soll.;
+                           ENU=Specifies the printer to use to print the scheduled report.];
+                SourceExpr="Printer Name" }
+
+    { 1900576001;1;Group  ;
+                CaptionML=[DEU=Wiederholung;
+                           ENU=Recurrence] }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Aufgabenwarteschlangenposten wiederkehrend ist. Wenn das Kontrollkästchen "Wiederkehrende Aufgabe" aktiviert ist, handelt es sich um einen wiederkehrenden Aufgabenwarteschlangenposten. Ist das Kontrollkästchen deaktiviert, ist der Aufgabenwarteschlangenposten nicht wiederkehrend. Nachdem Sie angegeben haben, dass ein Aufgabenwarteschlangenposten wiederkehrend ist, müssen Sie die Wochentage festlegen, an denen er ausgeführt werden soll. Optional können Sie auch eine Uhrzeit für die Ausführung der Aufgabe und die Anzahl von Minuten zwischen Ausführungen angeben.;
+                           ENU=Specifies if the job queue entry is recurring. If the Recurring Job check box is selected, then the job queue entry is recurring. If the check box is cleared, the job queue entry is not recurring. After you specify that a job queue entry is a recurring one, you must specify on which days of the week the job queue entry is to run. Optionally, you can also specify a time of day for the job to run and how many minutes should elapse between runs.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Recurring Job";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten an Montagen ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Mondays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Mondays" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten an Dienstagen ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Tuesdays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Tuesdays" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten mittwochs ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Wednesdays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Wednesdays" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten an Donnerstagen ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Thursdays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Thursdays" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten an Freitagen ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Fridays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Fridays" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten an Samstagen ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Saturdays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Saturdays" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Aufgabenwarteschlangenposten an Sonntagen ausgeführt wird.;
+                           ENU=Specifies that the job queue entry runs on Sundays.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Run on Sundays" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die früheste Uhrzeit für die Ausführung des wiederkehrenden Aufgabenwarteschlangenpostens an.;
+                           ENU=Specifies the earliest time of the day that the recurring job queue entry is to be run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Time";
+                Importance=Promoted;
+                Editable="Recurring Job" = TRUE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die späteste Uhrzeit für die Ausführung des wiederkehrenden Aufgabenwarteschlangenpostens an.;
+                           ENU=Specifies the latest time of the day that the recurring job queue entry is to be run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ending Time";
+                Importance=Promoted;
+                Editable="Recurring Job" = TRUE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mindestanzahl von Minuten an, die zwischen Ausführungen eines Aufgabenwarteschlangenposten verstreichen müssen. Dieses Feld ist nur relevant, wenn der Aufgabenwarteschlangenpostens als wiederkehrende Aufgabe festgelegt ist.;
+                           ENU=Specifies the minimum number of minutes that are to elapse between runs of a job queue entry. This field only has meaning if the job queue entry is set to be a recurring job.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Minutes between Runs";
+                Importance=Promoted;
+                Editable="Recurring Job" = TRUE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ChooseSetOnHoldMsg@1000 : TextConst 'DEU=Zum Bearbeiten des Aufgabenwarteschlangenpostens müssen Sie zunächst die Aktion "Auf ''Abwarten'' setzen" auswählen.;ENU=To edit the job queue entry, you must first choose the Set On Hold action.';
+
+    PROCEDURE GetChooseSetOnHoldMsg@9() : Text;
+    BEGIN
+      EXIT(ChooseSetOnHoldMsg);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

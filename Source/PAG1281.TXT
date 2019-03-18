@@ -1,0 +1,45 @@
+﻿OBJECT Page 1281 Bank Data Conv. Pmt. Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungstypen Bankdatenkonvertierung;
+               ENU=Bank Data Conv. Pmt. Types];
+    SourceTable=Table1281;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsart an. Sie können Zahlungsarten für eine Zahlungsform einrichten, sodass der Bankdaten-Konvertierungsdienst die Zahlungsart beim Exportieren von Zahlungen identifizieren kann. Die Zahlungsarten werden im Fenster "Zahlungstypen Bankdatenkonvertierung" angezeigt.;
+                           ENU=Specifies the code of the payment type. You set up payment types for a payment method so that the bank data conversion service can identify the payment type when exporting payments. The payment types are displayed in the Bank Data Conv. Pmt. Types window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung für die Zahlungsart an. Sie können Zahlungsarten für eine Zahlungsform einrichten, sodass der Bankdaten-Konvertierungsdienst die Zahlungsart beim Exportieren von Zahlungen identifizieren kann. Die Zahlungsarten werden im Fenster "Zahlungstypen Bankdatenkonvertierung" angezeigt.;
+                           ENU=Specifies the description of the payment type. You set up payment types for a payment method so that the bank data conversion service can identify the payment type when exporting payments. The payment types are displayed in the Bank Data Conv. Pmt. Types window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

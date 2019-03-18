@@ -1,0 +1,86 @@
+﻿OBJECT Page 5390 Product Item Availability
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Produktartikelverfügbarkeit;
+               ENU=Product Item Availability];
+    SourceTable=Table5331;
+    SourceTableView=WHERE(Table ID=CONST(27));
+    PageType=List;
+    OnAfterGetRecord=VAR
+                       IntegrationRecord@1000 : Record 5151;
+                       RecordRef@1002 : RecordRef;
+                     BEGIN
+                       CLEAR(Item);
+                       IF ISNULLGUID("Integration ID") OR ("Table ID" <> DATABASE::Item) THEN
+                         EXIT;
+
+                       IF IntegrationRecord.GET("Integration ID") THEN BEGIN
+                         RecordRef.GET(IntegrationRecord."Record ID");
+                         RecordRef.SETTABLE(Item);
+                         Item.CALCFIELDS(Inventory);
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                SourceExpr="CRM ID" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Integration ID";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                SourceExpr="Table ID";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                Name=ItemNo;
+                CaptionML=[DEU=Artikelnummer;
+                           ENU=ItemNo];
+                ToolTipML=[DEU=Legt die Artikelnummer fest.;
+                           ENU=Specifies Item No.];
+                SourceExpr=Item."No." }
+
+    { 7   ;2   ;Field     ;
+                Name=UOM;
+                CaptionML=[DEU=Einheit;
+                           ENU=UOM];
+                ToolTipML=[DEU=Legt die Einheit fest;
+                           ENU=Specifies Unit of Measure];
+                SourceExpr=Item."Base Unit of Measure" }
+
+    { 8   ;2   ;Field     ;
+                Name=Inventory;
+                CaptionML=[DEU=Lagerbestand;
+                           ENU=Inventory];
+                ToolTipML=[DEU=Legt den Lagerbestand fest;
+                           ENU=Specifies Inventory];
+                SourceExpr=Item.Inventory }
+
+  }
+  CODE
+  {
+    VAR
+      Item@1000 : Record 27;
+
+    BEGIN
+    END.
+  }
+}
+

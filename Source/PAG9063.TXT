@@ -1,0 +1,169 @@
+﻿OBJECT Page 9063 Purchase Agent Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9055;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SetRespCenterFilter;
+                 SETFILTER("Date Filter",'>=%1',WORKDATE);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalculateCueFieldValues;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 9   ;1   ;Group     ;
+                CaptionML=[DEU=Wiedervorlage von Bestellungen vor Eingang;
+                           ENU=Pre-arrival Follow-up on Purchase Orders];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 3       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Einkaufsanfrage;
+                                             ENU=New Purchase Quote];
+                                  ToolTipML=[DEU=Erstellt eine neue Einkaufsanfrage.;
+                                             ENU=Create a new purchase quote.];
+                                  RunObject=Page 49;
+                                  RunPageMode=Create }
+                  { 8       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Bestellung;
+                                             ENU=New Purchase Order];
+                                  ToolTipML=[DEU=Erstellt eine neue Bestellung.;
+                                             ENU=Create a new purchase order.];
+                                  RunObject=Page 50;
+                                  RunPageMode=Create }
+                  { 7       ;0   ;Action    ;
+                                  CaptionML=[DEU=Einkaufs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Purchase Journal];
+                                  RunObject=Page 254 }
+                }
+                 }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl zu sendender oder zu bestätigender Belege an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of documents to send or confirm that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="To Send or Confirm";
+                DrillDownPageID=Purchase Order List }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl anstehender Aufträge an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of upcoming orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Upcoming Orders";
+                DrillDownPageID=Purchase Order List }
+
+    { 10  ;1   ;Group     ;
+                CaptionML=[DEU=Wiedervorlage nach Ankunft;
+                           ENU=Post Arrival Follow-up];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 16      ;0   ;Action    ;
+                                  CaptionML=[DEU=Navigate;
+                                             ENU=Navigate];
+                                  ToolTipML=[DEU=Zeigt alle Posten an, die für die Belegnummer in der ausgewählten Zeile vorhanden sind, und stellt eine Verknüpfung zu ihnen her.;
+                                             ENU=View and link to all entries that exist for the document number on the selected line.];
+                                  RunObject=Page 344;
+                                  Image=Navigate }
+                  { 17      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Einkaufsreklamation;
+                                             ENU=New Purchase Return Order];
+                                  ToolTipML=[DEU=Erstellt eine neue Einkaufsreklamation.;
+                                             ENU=Create a new purchase return order.];
+                                  RunObject=Page 6640;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 12  ;2   ;Field     ;
+                Name=OutstandingOrders;
+                CaptionML=[DEU=Ausstehende Bestellungen;
+                           ENU=Outstanding Purchase Orders];
+                ToolTipML=[DEU=Gibt die Anzahl ausstehender Bestellungen an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of outstanding purchase orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Outstanding Purchase Orders";
+                DrillDownPageID=Purchase Order List;
+                OnDrillDown=BEGIN
+                              ShowOrders(FIELDNO("Outstanding Purchase Orders"));
+                            END;
+                             }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl von Einkaufsreklamationen an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of purchase return orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Purchase Return Orders - All";
+                DrillDownPageID=Purchase Return Order List }
+
+    { 18  ;1   ;Group     ;
+                CaptionML=[DEU=Bestellungen - Für Zahlung autorisieren;
+                           ENU=Purchase Orders - Authorize for Payment];
+                GroupType=CueGroup }
+
+    { 19  ;2   ;Field     ;
+                Name=NotInvoiced;
+                CaptionML=[DEU=Nicht fakturiert;
+                           ENU=Not Invoiced];
+                ToolTipML=[DEU=Gibt die nicht fakturierten Aufträge an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the orders that are not invoiced that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Not Invoiced";
+                DrillDownPageID=Purchase Order List;
+                OnDrillDown=BEGIN
+                              ShowOrders(FIELDNO("Not Invoiced"));
+                            END;
+                             }
+
+    { 21  ;2   ;Field     ;
+                Name=PartiallyInvoiced;
+                CaptionML=[DEU=Teilweise fakturiert;
+                           ENU=Partially Invoiced];
+                ToolTipML=[DEU=Gibt die Anzahl teilweise fakturierter Aufträge an, die im Rollencenter im Einkaufsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of partially invoiced orders that are displayed in the Purchase Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Partially Invoiced";
+                DrillDownPageID=Purchase Order List;
+                OnDrillDown=BEGIN
+                              ShowOrders(FIELDNO("Partially Invoiced"));
+                            END;
+                             }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CalculateCueFieldValues@6();
+    BEGIN
+      IF FIELDACTIVE("Outstanding Purchase Orders") THEN
+        "Outstanding Purchase Orders" := CountOrders(FIELDNO("Outstanding Purchase Orders"));
+
+      IF FIELDACTIVE("Not Invoiced") THEN
+        "Not Invoiced" := CountOrders(FIELDNO("Not Invoiced"));
+
+      IF FIELDACTIVE("Partially Invoiced") THEN
+        "Partially Invoiced" := CountOrders(FIELDNO("Partially Invoiced"));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

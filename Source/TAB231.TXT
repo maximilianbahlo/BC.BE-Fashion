@@ -1,0 +1,48 @@
+﻿OBJECT Table 231 Reason Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ursachencode;
+               ENU=Reason Code];
+    LookupPageID=Page259;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5900;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 5901;   ;Contract Gain/Loss Amount;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Contract Gain/Loss Entry".Amount WHERE (Reason Code=FIELD(Code),
+                                                                                                            Change Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Gewinn-/Verlustbetrag (Vertr.);
+                                                              ENU=Contract Gain/Loss Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;Code,Description,Date Filter             }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

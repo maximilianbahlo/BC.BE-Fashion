@@ -1,0 +1,66 @@
+﻿OBJECT Page 11002 Data Exports
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenexporte;
+               ENU=Data Exports];
+    SourceTable=Table11002;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Exportieren;
+                                ENU=New,Process,Report,Export];
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140008 ;1   ;ActionGroup;
+                      Name=Export;
+                      CaptionML=[DEU=Export;
+                                 ENU=Export] }
+      { 1140009 ;2   ;Action    ;
+                      Name=Data Export Record Definition;
+                      CaptionML=[DEU=Datensatzdefinitionen;
+                                 ENU=Record Definitions];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 11003;
+                      RunPageView=SORTING(Data Export Code,Data Exp. Rec. Type Code);
+                      RunPageLink=Data Export Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=XMLFile;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt den Code für einen Datenexport an.;
+                           ENU=Specifies the code for a data export.];
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Kurzbeschreibung des Datenexports an.;
+                           ENU=Specifies a short description of the data export.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

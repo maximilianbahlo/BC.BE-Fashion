@@ -1,0 +1,61 @@
+﻿OBJECT Page 5005283 Delivery Reminder Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lieferanmahnungstext;
+               ENU=Delivery Reminder Text];
+    SaveValues=Yes;
+    MultipleNewLines=Yes;
+    SourceTable=Table5005278;
+    DelayedInsert=Yes;
+    DataCaptionFields=Reminder Level,Position;
+    PageType=List;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt den Mahnmethodencode an, dem dieser Text zugeordnet ist.;
+                           ENU=Specifies the reminder terms code this text applies to.];
+                SourceExpr="Reminder Terms Code";
+                Visible=FALSE }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt die Mahnstufe an, der dieser Text zugeordnet ist.;
+                           ENU=Specifies the reminder level this text applies to.];
+                SourceExpr="Reminder Level";
+                Visible=FALSE }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt die Positionierung der Lieferanmahnung als Vor- oder Nachtext an.;
+                           ENU=Specifies whether the text will appear at the beginning or the end of the delivery reminder.];
+                SourceExpr=Position;
+                Visible=FALSE }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt den Text für diese Zeile der Mahnung an.;
+                           ENU=Specifies the text for this line of the reminder.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

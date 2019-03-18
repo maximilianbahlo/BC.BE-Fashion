@@ -1,0 +1,2729 @@
+﻿OBJECT Table 5080 To-do
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnInsert=BEGIN
+               IF "No." = '' THEN BEGIN
+                 RMSetup.GET;
+                 RMSetup.TESTFIELD("To-do Nos.");
+                 NoSeriesMgt.InitSeries(RMSetup."To-do Nos.",xRec."No. Series",0D,"No.","No. Series");
+               END;
+               IF (("System To-do Type" = "System To-do Type"::Organizer) AND
+                   ("Team Code" = '')) OR
+                  ("System To-do Type" = "System To-do Type"::Team)
+               THEN
+                 "Organizer To-do No." := "No.";
+               "Last Date Modified" := TODAY;
+               "Last Time Modified" := TIME;
+             END;
+
+    OnModify=BEGIN
+               IF "No." <> '' THEN BEGIN
+                 "Last Date Modified" := TODAY;
+                 "Last Time Modified" := TIME;
+
+                 UpdateAttendeeTodos("No.");
+               END;
+             END;
+
+    OnDelete=VAR
+               Attendee@1001 : Record 5199;
+               Todo@1000 : Record 5080;
+               TodoInteractionLanguage@1002 : Record 5196;
+             BEGIN
+               RMCommentLine.SETRANGE("Table Name",RMCommentLine."Table Name"::"To-do");
+               RMCommentLine.SETRANGE("No.","No.");
+               RMCommentLine.DELETEALL;
+               Todo.SETRANGE("Organizer To-do No.","No.");
+               Todo.SETFILTER("No.",'<>%1',"No.");
+               IF Todo.FINDFIRST THEN
+                 Todo.DELETEALL;
+
+               Attendee.SETRANGE("To-do No.","No.");
+               Attendee.DELETEALL;
+
+               TodoInteractionLanguage.SETRANGE("To-do No.","No.");
+               TodoInteractionLanguage.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Aufgabe;
+               ENU=To-do];
+    LookupPageID=Page5096;
+    DrillDownPageID=Page5096;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  RMSetup.GET;
+                                                                  NoSeriesMgt.TestManual(RMSetup."To-do Nos.");
+                                                                  "No. Series" := '';
+                                                                  IF ("System To-do Type" = "System To-do Type"::Organizer) OR
+                                                                     ("System To-do Type" = "System To-do Type"::Team)
+                                                                  THEN
+                                                                    UpdateAttendeeTodos(xRec."No.");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Team Code           ;Code10        ;TableRelation=Team;
+                                                   OnValidate=BEGIN
+                                                                IF ("Team Code" <> xRec."Team Code") AND
+                                                                   ("No." <> '') AND
+                                                                   IsCalledFromForm
+                                                                THEN BEGIN
+                                                                  IF ("Team Code" = '') AND ("Salesperson Code" = '') THEN
+                                                                    ERROR(Text035,FIELDCAPTION("Salesperson Code"),FIELDCAPTION("Team Code"));
+                                                                  IF xRec."Team Code" <> '' THEN BEGIN
+                                                                    IF Closed THEN BEGIN
+                                                                      IF CONFIRM(STRSUBSTNO(Text039,"No.",xRec."Team Code","Team Code")) THEN BEGIN
+                                                                        ChangeTeam;
+                                                                        GET("No.");
+                                                                        VALIDATE(Closed,FALSE);
+                                                                      END ELSE
+                                                                        "Team Code" := xRec."Team Code"
+                                                                    END ELSE BEGIN
+                                                                      IF CONFIRM(STRSUBSTNO(Text030,xRec."Team Code","Team Code")) THEN
+                                                                        ChangeTeam
+                                                                      ELSE
+                                                                        "Team Code" := xRec."Team Code"
+                                                                    END
+                                                                  END ELSE BEGIN
+                                                                    IF Closed THEN BEGIN
+                                                                      IF CONFIRM(STRSUBSTNO(Text042,"No.","Team Code")) THEN BEGIN
+                                                                        ReassignSalespersonTodoToTeam;
+                                                                        GET("No.");
+                                                                        VALIDATE(Closed,FALSE);
+                                                                      END ELSE
+                                                                        "Team Code" := ''
+                                                                    END ELSE
+                                                                      ReassignSalespersonTodoToTeam;
+                                                                  END
+                                                                END
+                                                              END;
+
+                                                   CaptionML=[DEU=Teamcode;
+                                                              ENU=Team Code] }
+    { 3   ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   OnValidate=BEGIN
+                                                                IF (xRec."Salesperson Code" <> "Salesperson Code") AND
+                                                                   ("No." <> '') AND
+                                                                   IsCalledFromForm
+                                                                THEN BEGIN
+                                                                  IF ("Team Code" = '') AND ("Salesperson Code" = '') THEN
+                                                                    ERROR(Text035,FIELDCAPTION("Salesperson Code"),FIELDCAPTION("Team Code"));
+                                                                  IF (Type = Type::Meeting) AND ("Team Code" = '') THEN
+                                                                    ERROR(Text009,FIELDCAPTION("Salesperson Code"));
+
+                                                                  IF "Team Code" <> '' THEN BEGIN
+                                                                    IF Type = Type::Meeting THEN
+                                                                      IF Closed THEN
+                                                                        IF CONFIRM(STRSUBSTNO(Text040,"No.","Salesperson Code")) THEN BEGIN
+                                                                          ReassignTeamTodoToSalesperson;
+                                                                          GET("No.");
+                                                                          VALIDATE(Closed,FALSE);
+                                                                        END ELSE
+                                                                          "Salesperson Code" := xRec."Salesperson Code"
+                                                                      ELSE
+                                                                        IF CONFIRM(STRSUBSTNO(Text033,"No.","Salesperson Code")) THEN
+                                                                          ReassignTeamTodoToSalesperson
+                                                                        ELSE
+                                                                          "Salesperson Code" := xRec."Salesperson Code"
+                                                                    ELSE
+                                                                      IF Closed THEN
+                                                                        IF CONFIRM(STRSUBSTNO(Text041,"No.","Salesperson Code")) THEN BEGIN
+                                                                          ReassignTeamTodoToSalesperson;
+                                                                          GET("No.");
+                                                                          VALIDATE(Closed,FALSE);
+                                                                        END ELSE
+                                                                          "Salesperson Code" := xRec."Salesperson Code"
+                                                                      ELSE
+                                                                        IF CONFIRM(STRSUBSTNO(Text032,"No.","Salesperson Code")) THEN
+                                                                          ReassignTeamTodoToSalesperson
+                                                                        ELSE
+                                                                          "Salesperson Code" := xRec."Salesperson Code"
+                                                                  END
+                                                                END
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
+    { 4   ;   ;Campaign No.        ;Code20        ;TableRelation=Campaign;
+                                                   CaptionML=[DEU=Kampagnennr.;
+                                                              ENU=Campaign No.] }
+    { 5   ;   ;Contact No.         ;Code20        ;TableRelation=Contact;
+                                                   OnValidate=VAR
+                                                                TempAttendee@1000 : TEMPORARY Record 5199;
+                                                              BEGIN
+                                                                IF Cont.GET("Contact No.") THEN
+                                                                  "Contact Company No." := Cont."Company No."
+                                                                ELSE
+                                                                  CLEAR("Contact Company No.");
+
+                                                                IF ("No." <> '') AND
+                                                                   ("No." = "Organizer To-do No.") AND
+                                                                   ("Contact No." <> xRec."Contact No.") AND
+                                                                   (Type <> Type::Meeting)
+                                                                THEN
+                                                                  CASE TRUE OF
+                                                                    (xRec."Contact No." = '') AND ("Contact No." <> ''):
+                                                                      BEGIN
+                                                                        TempAttendee.CreateAttendee(
+                                                                          TempAttendee,
+                                                                          "No.",10000,TempAttendee."Attendance Type"::Required,
+                                                                          TempAttendee."Attendee Type"::Contact,
+                                                                          "Contact No.",FALSE);
+                                                                        CreateSubTodo(TempAttendee,Rec);
+                                                                      END;
+                                                                    (xRec."Contact No." <> '') AND ("Contact No." = ''):
+                                                                      BEGIN
+                                                                        TempAttendee.CreateAttendee(
+                                                                          TempAttendee,
+                                                                          "No.",10000,TempAttendee."Attendance Type"::Required,
+                                                                          TempAttendee."Attendee Type"::Contact,
+                                                                          xRec."Contact No.",FALSE);
+                                                                        DeleteAttendeeTodo(TempAttendee);
+                                                                      END;
+                                                                    xRec."Contact No." <> "Contact No.":
+                                                                      BEGIN
+                                                                        TempAttendee.CreateAttendee(
+                                                                          TempAttendee,
+                                                                          "No.",10000,TempAttendee."Attendance Type"::Required,
+                                                                          TempAttendee."Attendee Type"::Contact,
+                                                                          xRec."Contact No.",FALSE);
+                                                                        DeleteAttendeeTodo(TempAttendee);
+                                                                        TempAttendee.CreateAttendee(
+                                                                          TempAttendee,
+                                                                          "No.",20000,TempAttendee."Attendance Type"::Required,
+                                                                          TempAttendee."Attendee Type"::Contact,
+                                                                          "Contact No.",FALSE);
+                                                                        CreateSubTodo(TempAttendee,Rec);
+                                                                      END;
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.] }
+    { 6   ;   ;Opportunity No.     ;Code20        ;TableRelation=Opportunity;
+                                                   OnValidate=VAR
+                                                                OppEntry@1001 : Record 5093;
+                                                              BEGIN
+                                                                OppEntry.RESET;
+                                                                OppEntry.SETCURRENTKEY(Active,"Opportunity No.");
+                                                                OppEntry.SETRANGE(Active,TRUE);
+                                                                OppEntry.SETRANGE("Opportunity No.","Opportunity No.");
+                                                                IF OppEntry.FINDFIRST THEN
+                                                                  "Opportunity Entry No." := OppEntry."Entry No."
+                                                                ELSE
+                                                                  "Opportunity Entry No." := 0;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkaufschancennr.;
+                                                              ENU=Opportunity No.] }
+    { 7   ;   ;Segment No.         ;Code20        ;TableRelation="Segment Header";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Segmentnr.;
+                                                              ENU=Segment No.] }
+    { 8   ;   ;Type                ;Option        ;OnValidate=VAR
+                                                                OldEndDate@1000 : Date;
+                                                              BEGIN
+                                                                IF "No." <> '' THEN BEGIN
+                                                                  IF ((xRec.Type = Type::Meeting) AND (Type <> Type::Meeting)) OR
+                                                                     ((xRec.Type <> Type::Meeting) AND (Type = Type::Meeting))
+                                                                  THEN
+                                                                    ERROR(Text012);
+                                                                END ELSE BEGIN
+                                                                  IF CurrFieldNo = 0 THEN
+                                                                    EXIT;
+
+                                                                  IF xRec.Type <> Type::Meeting THEN
+                                                                    TempEndDateTime := CREATEDATETIME(xRec.Date,xRec."Start Time") - OneDayDuration + xRec.Duration
+                                                                  ELSE
+                                                                    TempEndDateTime := CREATEDATETIME(xRec.Date,xRec."Start Time") + xRec.Duration;
+
+                                                                  OldEndDate := DT2DATE(TempEndDateTime);
+
+                                                                  IF (xRec.Type = Type::Meeting) AND (Type <> Type::Meeting) THEN BEGIN
+                                                                    "Start Time" := 0T;
+                                                                    "All Day Event" := FALSE;
+                                                                    SetDuration(OldEndDate,0T);
+                                                                  END;
+
+                                                                  IF (xRec.Type <> Type::Meeting) AND (Type = Type::Meeting) THEN BEGIN
+                                                                    "Start Time" := 0T;
+                                                                    IF OldEndDate = Date THEN BEGIN
+                                                                      SetDuration(OldEndDate,DT2TIME(CREATEDATETIME(OldEndDate,0T) + 30 * 60 * 1000));
+                                                                    END ELSE
+                                                                      SetDuration(OldEndDate,0T);
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Besprechung,Telefonat";
+                                                                    ENU=" ,Meeting,Phone Call"];
+                                                   OptionString=[ ,Meeting,Phone Call] }
+    { 9   ;   ;Date                ;Date          ;OnValidate=BEGIN
+                                                                IF (Date < 01011900D) OR (Date > 31122999D) THEN
+                                                                  ERROR(Text006,01011900D,31122999D);
+
+                                                                IF Date <> xRec.Date THEN
+                                                                  GetEndDateTime;
+                                                              END;
+
+                                                   CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status = Status::Completed THEN
+                                                                  VALIDATE(Closed,TRUE)
+                                                                ELSE
+                                                                  VALIDATE(Closed,FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Nicht begonnen,In Bearbeitung,Erledigt,Warten,Zurückgestellt;
+                                                                    ENU=Not Started,In Progress,Completed,Waiting,Postponed];
+                                                   OptionString=Not Started,In Progress,Completed,Waiting,Postponed }
+    { 11  ;   ;Priority            ;Option        ;InitValue=Normal;
+                                                   CaptionML=[DEU=Priorität;
+                                                              ENU=Priority];
+                                                   OptionCaptionML=[DEU=Niedrig,Normal,Hoch;
+                                                                    ENU=Low,Normal,High];
+                                                   OptionString=Low,Normal,High }
+    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 13  ;   ;Closed              ;Boolean       ;OnValidate=BEGIN
+                                                                IF Closed THEN BEGIN
+                                                                  "Date Closed" := TODAY;
+                                                                  Status := Status::Completed;
+                                                                  IF NOT Canceled THEN BEGIN
+                                                                    IF ("Team Code" <> '') AND
+                                                                       ("Completed By" = '')
+                                                                    THEN
+                                                                      ERROR(STRSUBSTNO(Text029,FIELDCAPTION("Completed By")));
+                                                                    IF CurrFieldNo <> 0 THEN
+                                                                      IF CONFIRM(Text004,TRUE) THEN
+                                                                        CreateInteraction
+                                                                  END;
+                                                                  IF Recurring THEN
+                                                                    CreateRecurringTodo;
+                                                                END ELSE BEGIN
+                                                                  Canceled := FALSE;
+                                                                  "Date Closed" := 0D;
+                                                                  IF Status = Status::Completed THEN
+                                                                    Status := Status::"In Progress";
+                                                                  IF "Completed By" <> '' THEN
+                                                                    "Completed By" := ''
+                                                                END;
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  MODIFY(TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Abgeschlossen;
+                                                              ENU=Closed] }
+    { 14  ;   ;Date Closed         ;Date          ;CaptionML=[DEU=Abgeschlossen am;
+                                                              ENU=Date Closed];
+                                                   Editable=No }
+    { 15  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 16  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Rlshp. Mgt. Comment Line" WHERE (Table Name=CONST(To-do),
+                                                                                                       No.=FIELD(Organizer To-do No.),
+                                                                                                       Sub No.=CONST(0)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 17  ;   ;Canceled            ;Boolean       ;OnValidate=BEGIN
+                                                                IF Canceled AND NOT Closed THEN
+                                                                  VALIDATE(Closed,TRUE);
+                                                                IF (NOT Canceled) AND Closed THEN
+                                                                  VALIDATE(Closed,FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Storniert;
+                                                              ENU=Canceled] }
+    { 18  ;   ;Contact Name        ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact No.)));
+                                                   CaptionML=[DEU=Kontaktname;
+                                                              ENU=Contact Name];
+                                                   Editable=No }
+    { 19  ;   ;Team Name           ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Team.Name WHERE (Code=FIELD(Team Code)));
+                                                   CaptionML=[DEU=Teamname;
+                                                              ENU=Team Name];
+                                                   NotBlank=No;
+                                                   Editable=No }
+    { 20  ;   ;Salesperson Name    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Salesperson/Purchaser.Name WHERE (Code=FIELD(Salesperson Code)));
+                                                   CaptionML=[DEU=Verkäufername;
+                                                              ENU=Salesperson Name];
+                                                   Editable=No }
+    { 21  ;   ;Campaign Description;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Campaign.Description WHERE (No.=FIELD(Campaign No.)));
+                                                   CaptionML=[DEU=Kampagnenbeschreibung;
+                                                              ENU=Campaign Description];
+                                                   Editable=No }
+    { 22  ;   ;Contact Company No. ;Code20        ;TableRelation=Contact WHERE (Type=CONST(Company));
+                                                   CaptionML=[DEU=Kontaktunternehmensnummer;
+                                                              ENU=Contact Company No.] }
+    { 23  ;   ;Contact Company Name;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Contact.Name WHERE (No.=FIELD(Contact Company No.)));
+                                                   CaptionML=[DEU=Name Kontaktunternehmen;
+                                                              ENU=Contact Company Name];
+                                                   Editable=No }
+    { 24  ;   ;Recurring           ;Boolean       ;CaptionML=[DEU=Wiederkehrend;
+                                                              ENU=Recurring] }
+    { 25  ;   ;Recurring Date Interval;DateFormula;OnValidate=BEGIN
+                                                                IF Recurring THEN
+                                                                  TESTFIELD("Recurring Date Interval");
+                                                              END;
+
+                                                   CaptionML=[DEU=Wiederholungsrate;
+                                                              ENU=Recurring Date Interval] }
+    { 26  ;   ;Calc. Due Date From ;Option        ;OnValidate=BEGIN
+                                                                IF Recurring THEN
+                                                                  TESTFIELD("Calc. Due Date From");
+                                                              END;
+
+                                                   CaptionML=[DEU=Fälligkeitsdatum berechnen von;
+                                                              ENU=Calc. Due Date From];
+                                                   OptionCaptionML=[DEU=" ,Fälligkeitsdatum,Abschlussdatum";
+                                                                    ENU=" ,Due Date,Closing Date"];
+                                                   OptionString=[ ,Due Date,Closing Date] }
+    { 27  ;   ;Opportunity Description;Text50     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Opportunity.Description WHERE (No.=FIELD(Opportunity No.)));
+                                                   CaptionML=[DEU=Verkaufschancenbeschreibung;
+                                                              ENU=Opportunity Description];
+                                                   Editable=No }
+    { 28  ;   ;Start Time          ;Time          ;OnValidate=BEGIN
+                                                                IF "Start Time" <> xRec."Start Time" THEN
+                                                                  GetEndDateTime;
+                                                              END;
+
+                                                   CaptionML=[DEU=Startzeit;
+                                                              ENU=Start Time] }
+    { 29  ;   ;Duration            ;Duration      ;OnValidate=BEGIN
+                                                                IF Duration < 0 THEN
+                                                                  ERROR(Text005);
+
+                                                                IF Duration < (60 * 1000) THEN
+                                                                  ERROR(Text007);
+
+                                                                IF Duration > (CREATEDATETIME(TODAY + 3650,0T) - CREATEDATETIME(TODAY,0T)) THEN
+                                                                  ERROR(Text008);
+
+                                                                IF Duration <> xRec.Duration THEN
+                                                                  GetEndDateTime;
+                                                              END;
+
+                                                   CaptionML=[DEU=Dauer;
+                                                              ENU=Duration] }
+    { 31  ;   ;Opportunity Entry No.;Integer      ;TableRelation="Opportunity Entry";
+                                                   CaptionML=[DEU=Verkaufschancenposten Lfd. Nr.;
+                                                              ENU=Opportunity Entry No.] }
+    { 32  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified] }
+    { 33  ;   ;Last Time Modified  ;Time          ;CaptionML=[DEU=Korrigiert um;
+                                                              ENU=Last Time Modified] }
+    { 34  ;   ;All Day Event       ;Boolean       ;OnValidate=BEGIN
+                                                                IF "All Day Event" THEN BEGIN
+                                                                  "Start Time" := 0T;
+                                                                  TempStartDateTime := CREATEDATETIME(Date,"Start Time");
+                                                                  TempEndDateTime := TempStartDateTime + Duration;
+                                                                  IF DT2DATE(TempEndDateTime) = Date THEN
+                                                                    Duration := 1440 * 1000 * 60
+                                                                  ELSE
+                                                                    Duration := ROUNDDATETIME(TempEndDateTime + 1,1440 * 1000 * 60,'>') - TempStartDateTime;
+                                                                END ELSE
+                                                                  Duration := Duration - 1440 * 1000 * 60;
+                                                              END;
+
+                                                   CaptionML=[DEU=Ganztägiges Ereignis;
+                                                              ENU=All Day Event] }
+    { 35  ;   ;Location            ;Text50        ;CaptionML=[DEU=Ort;
+                                                              ENU=Location] }
+    { 36  ;   ;Organizer To-do No. ;Code20        ;TableRelation=To-do;
+                                                   CaptionML=[DEU=Organisatoraufgabennr.;
+                                                              ENU=Organizer To-do No.] }
+    { 37  ;   ;Interaction Template Code;Code10   ;TableRelation="Interaction Template";
+                                                   OnValidate=VAR
+                                                                TodoInteractionLanguage@1000 : Record 5196;
+                                                                Attachment@1001 : Record 5062;
+                                                              BEGIN
+                                                                IF "No." <> '' THEN
+                                                                  UpdateInteractionTemplate(
+                                                                    Rec,TodoInteractionLanguage,Attachment,"Interaction Template Code",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Aktivitätenvorlagencode;
+                                                              ENU=Interaction Template Code] }
+    { 38  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   OnValidate=VAR
+                                                                TodoInteractionLanguage@1000 : Record 5196;
+                                                              BEGIN
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  MODIFY;
+
+                                                                IF "Language Code" = xRec."Language Code" THEN
+                                                                  EXIT;
+
+                                                                IF NOT TodoInteractionLanguage.GET("No.","Language Code") THEN BEGIN
+                                                                  IF "No." = '' THEN
+                                                                    EXIT;
+                                                                  IF CurrFieldNo <> 0 THEN
+                                                                    IF CONFIRM(Text010,TRUE,TodoInteractionLanguage.TABLECAPTION,"Language Code") THEN BEGIN
+                                                                      TodoInteractionLanguage.INIT;
+                                                                      TodoInteractionLanguage."To-do No." := "No.";
+                                                                      TodoInteractionLanguage."Language Code" := "Language Code";
+                                                                      TodoInteractionLanguage.Description := FORMAT("Interaction Template Code") + ' ' + FORMAT("Language Code");
+                                                                      TodoInteractionLanguage.INSERT(TRUE);
+                                                                      "Attachment No." := 0;
+                                                                      MODIFY;
+                                                                    END ELSE
+                                                                      ERROR('');
+                                                                END ELSE
+                                                                  "Attachment No." := TodoInteractionLanguage."Attachment No.";
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              TodoInteractionLanguage@1000 : Record 5196;
+                                                            BEGIN
+                                                              MODIFY;
+                                                              COMMIT;
+
+                                                              TodoInteractionLanguage.SETRANGE("To-do No.","Organizer To-do No.");
+                                                              IF TodoInteractionLanguage.GET("Organizer To-do No.","Language Code") THEN;
+                                                              IF PAGE.RUNMODAL(0,TodoInteractionLanguage) = ACTION::LookupOK THEN BEGIN
+                                                                IF ("System To-do Type" = "System To-do Type"::Organizer) OR
+                                                                   ("System To-do Type" = "System To-do Type"::Team)
+                                                                THEN
+                                                                  IF NOT TodoInteractionLanguage.ISEMPTY THEN BEGIN
+                                                                    "Language Code" := TodoInteractionLanguage."Language Code";
+                                                                    "Attachment No." := TodoInteractionLanguage."Attachment No.";
+                                                                  END ELSE BEGIN
+                                                                    "Language Code" := '';
+                                                                    "Attachment No." := 0;
+                                                                  END;
+                                                              END ELSE
+                                                                IF NOT TodoInteractionLanguage.ISEMPTY THEN BEGIN
+                                                                  IF "Language Code" = TodoInteractionLanguage."Language Code" THEN
+                                                                    "Attachment No." := TodoInteractionLanguage."Attachment No.";
+                                                                END ELSE BEGIN
+                                                                  "Language Code" := '';
+                                                                  "Attachment No." := 0;
+                                                                END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 39  ;   ;Attachment No.      ;Integer       ;CaptionML=[DEU=Dateianhangsnr.;
+                                                              ENU=Attachment No.] }
+    { 40  ;   ;Subject             ;Text50        ;OnValidate=BEGIN
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Betreff;
+                                                              ENU=Subject] }
+    { 41  ;   ;Unit Cost (LCY)     ;Decimal       ;OnValidate=BEGIN
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einstandspreis (MW);
+                                                              ENU=Unit Cost (LCY)];
+                                                   DecimalPlaces=2:2 }
+    { 42  ;   ;Unit Duration (Min.);Decimal       ;OnValidate=BEGIN
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  MODIFY;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorgabedauer (Min.);
+                                                              ENU=Unit Duration (Min.)];
+                                                   DecimalPlaces=0:2 }
+    { 43  ;   ;No. of Attendees    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Attendee WHERE (To-do No.=FIELD(Organizer To-do No.)));
+                                                   CaptionML=[DEU=Anzahl Teilnehmer;
+                                                              ENU=No. of Attendees];
+                                                   Editable=No }
+    { 44  ;   ;Attendees Accepted No.;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Attendee WHERE (To-do No.=FIELD(Organizer To-do No.),
+                                                                                     Invitation Response Type=CONST(Accepted)));
+                                                   CaptionML=[DEU=Anzahl Teilnehmerzusagen;
+                                                              ENU=Attendees Accepted No.];
+                                                   Editable=No }
+    { 45  ;   ;System To-do Type   ;Option        ;CaptionML=[DEU=Systemaufgabenart;
+                                                              ENU=System To-do Type];
+                                                   OptionCaptionML=[DEU=Organisator,Teilnehmer Verkäufer,Teilnehmer Kontakt,Team;
+                                                                    ENU=Organizer,Salesperson Attendee,Contact Attendee,Team];
+                                                   OptionString=Organizer,Salesperson Attendee,Contact Attendee,Team }
+    { 46  ;   ;Completed By        ;Code10        ;TableRelation=Salesperson/Purchaser.Code;
+                                                   OnValidate=BEGIN
+                                                                IF (xRec."Completed By" = '') AND
+                                                                   ("Completed By" <> '')
+                                                                THEN
+                                                                  IF CONFIRM(Text034) THEN
+                                                                    VALIDATE(Closed,TRUE)
+                                                                  ELSE
+                                                                    "Completed By" := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Abgeschlossen von;
+                                                              ENU=Completed By] }
+    { 47  ;   ;Ending Date         ;Date          ;OnValidate=BEGIN
+                                                                IF "Ending Date" <> xRec."Ending Date" THEN
+                                                                  SetDuration("Ending Date","Ending Time");
+                                                              END;
+
+                                                   CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date] }
+    { 48  ;   ;Ending Time         ;Time          ;OnValidate=BEGIN
+                                                                IF "Ending Time" <> xRec."Ending Time" THEN
+                                                                  SetDuration("Ending Date","Ending Time");
+                                                              END;
+
+                                                   CaptionML=[DEU=Endzeit;
+                                                              ENU=Ending Time] }
+    { 9501;   ;Wizard Step         ;Option        ;CaptionML=[DEU=Assistentenschritt;
+                                                              ENU=Wizard Step];
+                                                   OptionCaptionML=[DEU=" ,1,2,3,4,5,6";
+                                                                    ENU=" ,1,2,3,4,5,6"];
+                                                   OptionString=[ ,1,2,3,4,5,6];
+                                                   Editable=No }
+    { 9504;   ;Team To-do          ;Boolean       ;CaptionML=[DEU=Teamaufgabe;
+                                                              ENU=Team To-do] }
+    { 9505;   ;Send on finish      ;Boolean       ;CaptionML=[DEU=Nach Abschluss senden;
+                                                              ENU=Send on finish] }
+    { 9506;   ;Segment Description ;Text50        ;CaptionML=[DEU=Segmentbeschreibung;
+                                                              ENU=Segment Description] }
+    { 9507;   ;Team Meeting Organizer;Code20      ;CaptionML=[DEU=Organisator der Teambesprechung;
+                                                              ENU=Team Meeting Organizer] }
+    { 9508;   ;Activity Code       ;Code10        ;TableRelation=Activity.Code;
+                                                   CaptionML=[DEU=Aktionscode;
+                                                              ENU=Activity Code] }
+    { 9509;   ;Wizard Contact Name ;Text50        ;CaptionML=[DEU=Assistent für Kontaktname;
+                                                              ENU=Wizard Contact Name] }
+    { 9510;   ;Wizard Campaign Description;Text50 ;CaptionML=[DEU=Assistent für Kampagnenbeschreibung;
+                                                              ENU=Wizard Campaign Description] }
+    { 9511;   ;Wizard Opportunity Description;Text50;
+                                                   CaptionML=[DEU=Assistent für Verkaufschancenbeschreibung;
+                                                              ENU=Wizard Opportunity Description] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Contact Company No.,Date,Contact No.,Closed }
+    {    ;Contact Company No.,Contact No.,Closed,Date }
+    {    ;Salesperson Code,Date,Closed             }
+    {    ;Team Code,Date,Closed                    }
+    {    ;Campaign No.,Date                        }
+    {    ;Segment No.,Date                         }
+    {    ;Opportunity No.,Date,Closed              }
+    {    ;Organizer To-do No.,System To-do Type    }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Description,Status                   }
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
+      Text001@1001 : TextConst 'DEU=%1 Nr. %2 wurde ausgehend von der wiederkehrenden %3 %4 erstellt.;ENU=%1 No. %2 has been created from recurring %3 %4.';
+      Text002@1002 : TextConst '@@@="%1 = Segment Header No.";DEU=Möchten Sie eine Aufgabe für alle Kontakte in Segment %1 erstellen?;ENU=Do you want to create a To-do for all contacts in the %1 Segment';
+      Text003@1003 : TextConst '@@@="%1 = Segment Header No.";DEU=Möchten Sie allen Kontakten in Segment %1 eine Aktion zuordnen?;ENU=Do you want to assign an activity to all Contacts in the %1 Segment';
+      RMSetup@1004 : Record 5079;
+      Cont@1005 : Record 5050;
+      RMCommentLine@1006 : Record 5061;
+      Salesperson@1021 : Record 13;
+      Activity@1069 : Record 5081;
+      Campaign@1059 : Record 5071;
+      Team@1050 : Record 5083;
+      Opp@1041 : Record 5092;
+      SegHeader@1040 : Record 5076;
+      TempAttendee@1039 : TEMPORARY Record 5199;
+      SalesPurchPerson@1038 : Record 13;
+      TodoInteractionLanguage@1037 : TEMPORARY Record 5196;
+      TempAttachment@1026 : TEMPORARY Record 5062;
+      RMCommentLineTmp@1024 : TEMPORARY Record 5061;
+      NoSeriesMgt@1007 : Codeunit 396;
+      Text004@1008 : TextConst 'DEU=Möchten Sie einen Aktivitätenprotokollposten erfassen?;ENU=Do you want to register an Interaction Log Entry?';
+      TempEndDateTime@1012 : DateTime;
+      Text005@1013 : TextConst 'DEU=Die von Ihnen in dieses Feld eingegebenen Daten resultieren in einer negativen Dauer, was unzulässig ist. Ändern Sie den Wert von Enddatum und/oder Endzeit.;ENU=Information that you have entered in this field will cause the duration to be negative which is not allowed. Please modify the ending date/time value.';
+      TempStartDateTime@1014 : DateTime;
+      Text006@1015 : TextConst 'DEU=Der gültige Datumsbereich reicht vom %1 bis zum %2. Bitte geben Sie ein Datum ein, das innerhalb dieses Zeitraums liegt.;ENU=The valid range of dates is from %1 to %2. Please enter a date within this range.';
+      Text007@1016 : TextConst 'DEU=Die von Ihnen in dieses Feld eingegebenen Daten resultieren in einer Dauer von weniger als einer Minute, was unzulässig ist. Ändern Sie den Wert von Enddatum und/oder Endzeit.;ENU=Information that you have entered in this field will cause the duration to be less than 1 minute, which is not allowed. Please modify the ending date/time value.';
+      Text008@1017 : TextConst 'DEU=Die von Ihnen in dieses Feld eingegebenen Daten resultieren in einer Dauer von mehr als zehn Jahren, was unzulässig ist. Ändern Sie den Wert von Enddatum und/oder Endzeit.;ENU=Information that you have entered in this field will cause the duration to be more than 10 years, which is not allowed. Please modify the ending date/time value.';
+      Text009@1022 : TextConst '@@@="%1=Salesperson Code";DEU=Sie können den %1 für diese Aufgabe nicht ändern, da dieser Verkäufer der Organisator der Besprechung ist.;ENU=You cannot change the %1 for this To-do, because this salesperson is the meeting organizer.';
+      Text010@1023 : TextConst '@@@="%1=To-do Interaction Language,%2=Language Code";DEU=Möchten Sie einen neuen %2-Wert in %1 für diese Aufgabe erstellen?;ENU=Do you want to create a new %2 value in %1 for this To-do?';
+      Text012@1025 : TextConst 'DEU=Sie können die Aufgabenart nicht von "leer" oder Telefonat in Besprechung ändern oder umgekehrt. Es ist nur möglich, die Aufgabeart von "leer" in Telefonat oder von Telefonat in "leer" zu ändern.;ENU=You cannot change a to-do type from Blank or Phone Call to Meeting and vice versa. You can only change a To-do type from Blank to Phone Call or from Phone Call to Blank.';
+      Text015@1029 : TextConst 'DEU=Sehr geehrte(r) %1,;ENU=Dear %1,';
+      Text016@1030 : TextConst '@@@="%1 = To-Do Date,%2 = To-Do StartTime,%3=To-Do location";DEU=Sie sind herzlich zu unserer Besprechung eingeladen. Datum: %1, Uhrzeit: %2, Ort: %3.;ENU=You are cordially invited to attend the meeting, which will take place on %1, %2 at %3.';
+      Text017@1028 : TextConst 'DEU=Mit freundlichen Grüßen;ENU=Yours sincerely,';
+      Text018@1031 : TextConst 'DEU=Das Kontrollkästchen %1 wurde nicht aktiviert.;ENU=The %1 check box is not selected.';
+      Text019@1032 : TextConst 'DEU=Einladungen an alle Teilnehmer mit aktiviertem Kontrollkästchen %1 senden.;ENU=Send invitations to all Attendees with selected %1 check boxes.';
+      Text020@1033 : TextConst 'DEU=Einladungen an alle Teilnehmer ohne bereits erhaltene Einladung senden.;ENU=Send invitations to Attendees who have not been sent invitations yet.';
+      Text021@1034 : TextConst 'DEU=Keine Einladungen senden.;ENU=Do not send invitations.';
+      Text022@1035 : TextConst 'DEU=Teilnehmer, für die das Kontrollkästchen %1 aktiviert wurde, haben bereits Einladungen erhalten. Möchten Sie die Einladungen erneut senden?;ENU=Invitations have already been sent to Attendees with selected %1 check boxes. Do you want to resend the invitations?';
+      Text023@1036 : TextConst 'DEU=Outlook konnte keine Einladung an %1 senden.;ENU=Outlook failed to send an invitation to %1.';
+      Text029@1042 : TextConst '@@@="%1=Completed By";DEU=Das Feld %1 muss für Aufgaben ausgefüllt werden, die einem Team zugewiesen sind.;ENU=The %1 field must be filled in for To-dos assigned to a team.';
+      Text030@1043 : TextConst 'DEU=Die Aufgaben der %1 Teammitglieder, die nicht dem %2 Team angehören, werden gelöscht. Soll der Vorgang fortgesetzt werden?;ENU=The to-dos of the %1 team members who do not belong to the %2 team will be deleted. Do you want to continue?';
+      Text032@1045 : TextConst '@@@="%1=To-do No.,%2=Salesperson Code";DEU=Aufgabennr. %1 wird %2 neu zugewiesen, und die entsprechenden Verkäuferaufgaben für Teammitglieder werden gelöscht. Soll der Vorgang fortgesetzt werden?;ENU=To-do No. %1 will be reassigned to %2 and the corresponding salesperson To-dos for team members will be deleted. Do you want to continue?';
+      Text033@1046 : TextConst '@@@="%1=To-do No.,%2=Salesperson Code";DEU=Aufgabennr. %1 wird %2 neu zugewiesen. Soll der Vorgang fortgesetzt werden?;ENU=To-do No. %1 will be reassigned to %2. Do you want to continue?';
+      Text034@1047 : TextConst 'DEU=Soll die Aufgabe geschlossen werden?;ENU=Do you want to close the To-do?';
+      Text035@1027 : TextConst 'DEU=Sie müssen entweder in Feld %1 oder in Feld %2 einen Wert eingeben.;ENU=You must fill in either the %1 field or the %2 field.';
+      Text036@1049 : TextConst 'DEU=Aufgaben werden erstellt...\;ENU=Creating To-dos...\';
+      Text037@1048 : TextConst 'DEU=Aufgabenr. #1##############\;ENU=To-do No. #1##############\';
+      Text038@1044 : TextConst 'DEU=Status     @2@@@@@@@@@@@@@@;ENU=Status    @2@@@@@@@@@@@@@@';
+      Text039@1051 : TextConst '@@@="%1=To-do No,%2=Team Code,%3=Team Code";DEU=Aufgabennr. %1 ist abgeschlossen und wird erneut geöffnet. Die Aufgaben der %2 Teammitglieder, die nicht dem Team %3 angehören, werden gelöscht. Soll der Vorgang fortgesetzt werden?;ENU=To-do No. %1 is closed and will be reopened. The To-dos of the %2 team members who do not belong to the %3 team will be deleted. Do you want to continue?';
+      Text040@1052 : TextConst '@@@="%1=To-do No.,%2=Salesperson Code";DEU=Aufgabennr. %1 ist abgeschlossen und wird erneut geöffnet. Die Aufgabe wird %2 erneut zugewiesen, und die entsprechenden Verkäuferaufgaben für Teammitglieder werden gelöscht. Soll der Vorgang fortgesetzt werden?;ENU=To-do No. %1 is closed and will be reopened. It will be reassigned to %2, and the corresponding salesperson To-dos for team members will be deleted. Do you want to continue?';
+      Text041@1053 : TextConst '@@@="%1=To-do No.,%2=Salesperson Code";DEU=Aufgabennr. %1 ist abgeschlossen. Sie wird erneut geöffnet und %2 neu zugewiesen. Soll der Vorgang fortgesetzt werden?;ENU=To-do No. %1 is closed. It will be reopened and reassigned to %2. Do you want to continue?';
+      Text042@1054 : TextConst '@@@="%1=To-do No.,%2=Team Code";DEU=Aufgabennr. %1 ist abgeschlossen. Soll sie neu geöffnet und Team %2 zugewiesen werden?;ENU=To-do No. %1 is closed. Do you want to reopen it and assign to the %2 team?';
+      Text043@1068 : TextConst 'DEU=Sie müssen das Feld %1 ausfüllen.;ENU=You must fill in the %1 field.';
+      Text047@1072 : TextConst 'DEU=Sie können den Assistenten nicht für die Erstellung eines Dateianhangs verwenden. Einen Dateianhang können Sie im Fenster Aktivitätenvorlage erstellen.;ENU=You cannot use the wizard to create an attachment. You can create an attachment in the Interaction Template window.';
+      Text051@1077 : TextConst 'DEU=Aktionscode;ENU=Activity Code';
+      Text053@1076 : TextConst 'DEU=Sie müssen %1 oder %2 angeben.;ENU=You must specify %1 or %2.';
+      Text056@1073 : TextConst '@@@="%1=Activity Code";DEU=Aktion %1 enthält Aufgaben des Typs "Besprechung". Sie müssen einen Organisator für die Besprechung eingeben.;ENU=Activity %1 contains To-dos of type Meeting. You must fill in the Meeting Organizer field.';
+      Text065@1083 : TextConst 'DEU=Geben Sie den Organisator an.;ENU=You must specify the To-do organizer.';
+      Text067@1019 : TextConst 'DEU=Wenn Sie eine Einladung an ''%2'' vom Typ ''Kontakt'' senden möchten, muss ''%1'' einen Dateianhang enthalten.;ENU=The %1 must contain an attachment if you want to send an invitation to an %2 of the contact type.';
+      Text068@1080 : TextConst 'DEU=Sie können das Feld ''Einladung(en) versenden, wenn auf Beenden geklickt wird'' nicht aktivieren, da keines der Felder für %1 ausgewählt wurde.;ENU=You cannot select the Send invitation(s) on Finish check box, because none of the %1 check boxes are selected.';
+      RunFormCode@1020 : Boolean;
+      CreateExchangeAppointment@1009 : Boolean;
+
+    PROCEDURE CreateToDoFromToDo@1(VAR ToDo@1000 : Record 5080);
+    VAR
+      Cont@1001 : Record 5050;
+      SalesPurchPerson@1002 : Record 13;
+      Team@1003 : Record 5083;
+      Campaign@1004 : Record 5071;
+      Opp@1005 : Record 5092;
+      SegHeader@1006 : Record 5076;
+    BEGIN
+      DELETEALL;
+      INIT;
+      IF ToDo.GETFILTER("Contact Company No.") <> '' THEN
+        IF Cont.GET(ToDo.GETRANGEMIN("Contact Company No.")) THEN BEGIN
+          VALIDATE("Contact No.",Cont."No.");
+          "Salesperson Code" := Cont."Salesperson Code";
+          SETRANGE("Contact Company No.","Contact No.");
+        END;
+      IF Cont.GET(ToDo.GETFILTER("Contact No.")) THEN BEGIN
+        VALIDATE("Contact No.",Cont."No.");
+        "Salesperson Code" := Cont."Salesperson Code";
+        SETRANGE("Contact No.","Contact No.");
+      END;
+      IF SalesPurchPerson.GET(ToDo.GETFILTER("Salesperson Code")) THEN BEGIN
+        "Salesperson Code" := SalesPurchPerson.Code;
+        SETRANGE("Salesperson Code","Salesperson Code");
+      END;
+      IF Team.GET(ToDo.GETFILTER("Team Code")) THEN BEGIN
+        VALIDATE("Team Code",Team.Code);
+        SETRANGE("Team Code","Team Code");
+      END;
+      IF Campaign.GET(ToDo.GETFILTER("Campaign No.")) THEN BEGIN
+        "Campaign No." := Campaign."No.";
+        "Salesperson Code" := Campaign."Salesperson Code";
+        SETRANGE("Campaign No.","Campaign No.");
+      END;
+      IF Opp.GET(ToDo.GETFILTER("Opportunity No.")) THEN BEGIN
+        VALIDATE("Opportunity No.",Opp."No.");
+        "Contact No." := Opp."Contact No.";
+        "Contact Company No." := Opp."Contact Company No.";
+        "Campaign No." := Opp."Campaign No.";
+        "Salesperson Code" := Opp."Salesperson Code";
+        SETRANGE("Opportunity No.","Opportunity No.");
+      END;
+      IF SegHeader.GET(ToDo.GETFILTER("Segment No.")) THEN BEGIN
+        "Segment No." := SegHeader."No.";
+        "Campaign No." := SegHeader."Campaign No.";
+        "Salesperson Code" := SegHeader."Salesperson Code";
+        SETRANGE("Segment No.","Segment No.");
+      END;
+
+      StartWizard;
+    END;
+
+    PROCEDURE CreateToDoFromSalesHeader@50(SalesHeader@1000 : Record 36);
+    BEGIN
+      DELETEALL;
+      INIT;
+      VALIDATE("Contact No.",SalesHeader."Sell-to Contact No.");
+      SETRANGE("Contact No.",SalesHeader."Sell-to Contact No.");
+      IF SalesHeader."Salesperson Code" <> '' THEN BEGIN
+        "Salesperson Code" := SalesHeader."Salesperson Code";
+        SETRANGE("Salesperson Code","Salesperson Code");
+      END;
+      IF SalesHeader."Campaign No." <> '' THEN BEGIN
+        "Campaign No." := SalesHeader."Campaign No.";
+        SETRANGE("Campaign No.","Campaign No.");
+      END;
+
+      StartWizard;
+    END;
+
+    PROCEDURE CreateToDoFromInteractLogEntry@51(InteractionLogEntry@1000 : Record 5065);
+    BEGIN
+      INIT;
+      VALIDATE("Contact No.",InteractionLogEntry."Contact No.");
+      "Salesperson Code" := InteractionLogEntry."Salesperson Code";
+      "Campaign No." := InteractionLogEntry."Campaign No.";
+
+      StartWizard;
+    END;
+
+    LOCAL PROCEDURE CreateInteraction@10();
+    VAR
+      TempSegLine@1000 : TEMPORARY Record 5077;
+    BEGIN
+      TempSegLine.CreateInteractionFromToDo(Rec);
+    END;
+
+    LOCAL PROCEDURE CreateRecurringTodo@4();
+    VAR
+      RMCommentLine@1000 : Record 5061;
+      ToDo2@1002 : Record 5080;
+      TodoInteractLanguage@1003 : Record 5196;
+      Attachment@1004 : Record 5062;
+      Attendee@1005 : Record 5199;
+      TempAttendee@1007 : TEMPORARY Record 5199;
+      RMCommentLine3@1006 : Record 5061;
+    BEGIN
+      TESTFIELD("Recurring Date Interval");
+      IF "Calc. Due Date From" = "Calc. Due Date From"::" " THEN
+        ERROR(
+          STRSUBSTNO(Text000,FIELDCAPTION("Calc. Due Date From")));
+
+      ToDo2 := Rec;
+      WITH ToDo2 DO BEGIN
+        Status := 0;
+        Closed := FALSE;
+        Canceled := FALSE;
+        "Date Closed" := 0D;
+        "Completed By" := '';
+        CASE "Calc. Due Date From" OF
+          "Calc. Due Date From"::"Due Date":
+            Date := CALCDATE("Recurring Date Interval",Date);
+          "Calc. Due Date From"::"Closing Date":
+            Date := CALCDATE("Recurring Date Interval",TODAY);
+        END;
+        GetEndDateTime;
+
+        WITH RMCommentLine3 DO BEGIN
+          RESET;
+          SETRANGE("Table Name",RMCommentLine."Table Name"::"To-do");
+          SETRANGE("No.","No.");
+          SETRANGE("Sub No.",0);
+        END;
+
+        TodoInteractLanguage.SETRANGE("To-do No.","No.");
+
+        IF Type = Type::Meeting THEN BEGIN
+          Attendee.SETRANGE("To-do No.","No.");
+          GET(InsertTodoAndRelatedData(
+              ToDo2,TodoInteractLanguage,Attachment,Attendee,RMCommentLine3));
+        END ELSE BEGIN
+          CreateAttendeesFromTodo(TempAttendee,ToDo2,'');
+          GET(InsertTodoAndRelatedData(
+              ToDo2,TodoInteractLanguage,Attachment,TempAttendee,RMCommentLine3));
+        END;
+      END;
+
+      MESSAGE(
+        STRSUBSTNO(Text001,
+          TABLECAPTION,ToDo2."Organizer To-do No.",TABLECAPTION,"No."));
+    END;
+
+    PROCEDURE InsertTodo@2(Todo2@1000 : Record 5080;VAR RMCommentLineTmp@1004 : Record 5061;VAR TempAttendee@1005 : TEMPORARY Record 5199;VAR TodoInteractLanguageTemp@1007 : Record 5196;VAR TempAttachment@1008 : TEMPORARY Record 5062;ActivityCode@1001 : Code[10];Deliver@1010 : Boolean);
+    VAR
+      SegHeader@1002 : Record 5076;
+      SegLine@1003 : Record 5077;
+      ConfirmText@1006 : Text[250];
+    BEGIN
+      IF SegHeader.GET(GETFILTER("Segment No.")) THEN BEGIN
+        SegLine.SETRANGE("Segment No.",SegHeader."No.");
+        SegLine.SETFILTER("Contact No.",'<>%1','');
+        IF SegLine.FINDFIRST THEN BEGIN
+          IF ActivityCode = '' THEN
+            ConfirmText := Text002
+          ELSE
+            ConfirmText := Text003;
+          IF CONFIRM(ConfirmText,TRUE,SegHeader."No.") THEN BEGIN
+            IF ActivityCode = '' THEN BEGIN
+              Todo2.GET(InsertTodoAndRelatedData(
+                  Todo2,TodoInteractLanguageTemp,
+                  TempAttachment,TempAttendee,RMCommentLineTmp));
+              IF (Todo2.Type = Type::Meeting) AND Deliver THEN
+                SendMAPIInvitations(Todo2,TRUE);
+            END ELSE
+              InsertActivityTodo(Todo2,ActivityCode,TempAttendee);
+          END;
+        END;
+      END ELSE BEGIN
+        IF ActivityCode = '' THEN BEGIN
+          Todo2.GET(InsertTodoAndRelatedData(
+              Todo2,TodoInteractLanguageTemp,
+              TempAttachment,TempAttendee,RMCommentLineTmp));
+          IF (Todo2.Type = Type::Meeting) AND Deliver THEN
+            SendMAPIInvitations(Todo2,TRUE);
+        END ELSE
+          InsertActivityTodo(Todo2,ActivityCode,TempAttendee);
+      END;
+
+      IF (Todo2.Type = Todo2.Type::Meeting) AND
+         Todo2.GET(Todo2."Organizer To-do No.")
+      THEN
+        Todo2.ArrangeOrganizerAttendee
+    END;
+
+    LOCAL PROCEDURE InsertTodoAndRelatedData@14(Todo2@1000 : Record 5080;VAR TodoInteractLanguage@1001 : Record 5196;VAR Attachment@1002 : Record 5062;VAR Attendee@1003 : Record 5199;VAR RMCommentLine@1004 : Record 5061) TodoNo : Code[20];
+    VAR
+      TodoInteractLanguage2@1005 : Record 5196;
+      TempAttendee@1006 : TEMPORARY Record 5199;
+      Todo@1007 : Record 5080;
+      TeamSalesperson@1008 : Record 5084;
+      Attendee2@1010 : Record 5199;
+      Window@1013 : Dialog;
+      AttendeeCounter@1017 : Integer;
+      TotalAttendees@1018 : Integer;
+      CommentLineInserted@1019 : Boolean;
+    BEGIN
+      IF Todo2."Team Code" = '' THEN
+        Todo2."System To-do Type" := "System To-do Type"::Organizer
+      ELSE
+        Todo2."System To-do Type" := "System To-do Type"::Team;
+      IF Todo2.Type = Type::Meeting THEN BEGIN
+        CLEAR(Todo2."No.");
+        IF Todo2."System To-do Type" = Todo2."System To-do Type"::Team THEN
+          Todo2."Salesperson Code" := '';
+        Todo2.INSERT(TRUE);
+
+        CreateTodoInteractLanguages(TodoInteractLanguage,Attachment,Todo2."No.");
+        IF TodoInteractLanguage2.GET(Todo2."No.",Todo2."Language Code") THEN BEGIN
+          Todo2."Attachment No." := TodoInteractLanguage2."Attachment No.";
+          Todo2.MODIFY;
+        END;
+
+        IF "Team Code" <> '' THEN BEGIN
+          Attendee.SETCURRENTKEY("To-do No.","Attendance Type");
+          Attendee.SETRANGE("Attendance Type",Attendee."Attendance Type"::"To-do Organizer");
+          IF Attendee.FIND('-') THEN BEGIN
+            CreateSubTodo(Attendee,Todo2);
+            Attendee2.INIT;
+            Attendee2 := Attendee;
+            Attendee2."To-do No." := Todo2."No.";
+            Attendee2.INSERT;
+          END;
+          Attendee.SETFILTER("Attendance Type",'<>%1',Attendee."Attendance Type"::"To-do Organizer")
+        END;
+        IF Attendee.FIND('-') THEN
+          REPEAT
+            CreateSubTodo(Attendee,Todo2);
+            Attendee2.INIT;
+            Attendee2 := Attendee;
+            Attendee2."To-do No." := Todo2."No.";
+            Attendee2.INSERT
+          UNTIL Attendee.NEXT = 0;
+
+        Todo2.GetMeetingOrganizerTodo(Todo);
+        TodoNo := Todo."No."
+      END ELSE
+        IF Todo2."Segment No." = '' THEN BEGIN
+          CLEAR(Todo2."No.");
+
+          Todo2.INSERT(TRUE);
+          TodoNo := Todo2."No.";
+          IF Todo2."System To-do Type" = "System To-do Type"::Team THEN BEGIN
+            TeamSalesperson.SETRANGE("Team Code",Todo2."Team Code");
+            IF TeamSalesperson.FIND('-') THEN
+              REPEAT
+                TempAttendee.CreateAttendee(
+                  TempAttendee,
+                  Todo2."No.",10000,
+                  TempAttendee."Attendance Type"::"To-do Organizer",
+                  TempAttendee."Attendee Type"::Salesperson,
+                  TeamSalesperson."Salesperson Code",
+                  TRUE);
+                CreateSubTodo(TempAttendee,Todo2);
+                TempAttendee.DELETEALL
+              UNTIL TeamSalesperson.NEXT = 0
+          END;
+          IF Attendee.FIND('-') THEN
+            REPEAT
+              CreateSubTodo(Attendee,Todo2);
+            UNTIL Attendee.NEXT = 0;
+        END ELSE
+          IF Attendee.FIND('-') THEN BEGIN
+            Window.OPEN(Text036 + Text037 + Text038);
+            TotalAttendees := Attendee.COUNT;
+            REPEAT
+              IF Todo2."System To-do Type" = "System To-do Type"::Team THEN BEGIN
+                Todo.INIT;
+                Todo := Todo2;
+                CLEAR(Todo."No.");
+                FillSalesPersonContact(Todo,Attendee);
+                Todo.INSERT(TRUE);
+                TodoNo := Todo."No.";
+                TempAttendee.INIT;
+                TempAttendee := Attendee;
+                TempAttendee.INSERT;
+                CreateSubTodo(TempAttendee,Todo);
+                TempAttendee.DELETEALL;
+                TeamSalesperson.SETRANGE("Team Code",Todo."Team Code");
+                IF TeamSalesperson.FIND('-') THEN
+                  REPEAT
+                    TempAttendee.CreateAttendee(
+                      TempAttendee,
+                      "No.",10000,
+                      TempAttendee."Attendance Type"::"To-do Organizer",
+                      TempAttendee."Attendee Type"::Salesperson,
+                      TeamSalesperson."Salesperson Code",
+                      TRUE);
+                    CreateSubTodo(TempAttendee,Todo);
+                    TempAttendee.DELETEALL
+                  UNTIL TeamSalesperson.NEXT = 0
+              END ELSE BEGIN
+                Todo.INIT;
+                Todo := Todo2;
+                CLEAR(Todo."No.");
+                Todo."System To-do Type" := "System To-do Type"::Organizer;
+                FillSalesPersonContact(Todo,Attendee);
+                Todo.INSERT(TRUE);
+                TodoNo := Todo."No.";
+
+                TempAttendee.INIT;
+                TempAttendee := Attendee;
+                TempAttendee.INSERT;
+                CreateSubTodo(TempAttendee,Todo);
+              END;
+              AttendeeCounter := AttendeeCounter + 1;
+              CreateCommentLines(RMCommentLine,TodoNo);
+              Window.UPDATE(1,Todo."Organizer To-do No.");
+              Window.UPDATE(2,ROUND(AttendeeCounter / TotalAttendees * 10000,1));
+              COMMIT
+            UNTIL Attendee.NEXT = 0;
+            Window.CLOSE;
+            CommentLineInserted := TRUE;
+          END;
+      IF NOT CommentLineInserted THEN
+        CreateCommentLines(RMCommentLine,Todo2."No.");
+    END;
+
+    PROCEDURE CreateSubTodo@15(VAR Attendee@1001 : Record 5199;Todo@1000 : Record 5080) : Code[20];
+    VAR
+      Todo2@1002 : Record 5080;
+    BEGIN
+      Todo2.INIT;
+      Todo2.TRANSFERFIELDS(Todo,FALSE);
+
+      IF Attendee."Attendance Type" <> Attendee."Attendance Type"::"To-do Organizer" THEN BEGIN
+        IF Attendee."Attendee Type" = Attendee."Attendee Type"::Salesperson THEN BEGIN
+          Todo2.VALIDATE("Salesperson Code",TransformFromCode20ToCode10(Attendee."Attendee No."));
+          Todo2."Organizer To-do No." := Todo."No.";
+          Todo2."System To-do Type" := "System To-do Type"::"Salesperson Attendee";
+        END ELSE BEGIN
+          Todo2.VALIDATE("Salesperson Code",Todo."Salesperson Code");
+          Todo2.VALIDATE("Team Code",Todo."Team Code");
+          Todo2.VALIDATE("Contact No.",Attendee."Attendee No.");
+          Todo2."Organizer To-do No." := Todo."No.";
+          Todo2."System To-do Type" := "System To-do Type"::"Contact Attendee";
+        END;
+        Todo2.INSERT(TRUE)
+      END ELSE
+        IF Todo."Team Code" <> '' THEN BEGIN
+          Todo2."System To-do Type" := Todo2."System To-do Type"::Organizer;
+          Todo2.VALIDATE("Salesperson Code",TransformFromCode20ToCode10(Attendee."Attendee No."));
+
+          Todo2.INSERT(TRUE);
+        END;
+      EXIT(Todo2."No.")
+    END;
+
+    PROCEDURE DeleteAttendeeTodo@20(Attendee@1000 : Record 5199);
+    VAR
+      Todo@1001 : Record 5080;
+    BEGIN
+      IF FindAttendeeTodo(Todo,Attendee) THEN
+        Todo.DELETE;
+    END;
+
+    PROCEDURE FindAttendeeTodo@25(VAR Todo@1000 : Record 5080;Attendee@1001 : Record 5199) : Boolean;
+    BEGIN
+      Todo.RESET;
+      Todo.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+      Todo.SETRANGE("Organizer To-do No.",Attendee."To-do No.");
+      IF Attendee."Attendee Type" = Attendee."Attendee Type"::Contact THEN BEGIN
+        Todo.SETRANGE("System To-do Type",Todo."System To-do Type"::"Contact Attendee");
+        Todo.SETRANGE("Contact No.",Attendee."Attendee No.")
+      END ELSE BEGIN
+        Todo.SETRANGE("System To-do Type",Todo."System To-do Type"::"Salesperson Attendee");
+        Todo.SETRANGE("Salesperson Code",Attendee."Attendee No.");
+      END;
+      EXIT(Todo.FIND('-'));
+    END;
+
+    LOCAL PROCEDURE CreateAttendeesFromTodo@19(VAR Attendee@1000 : Record 5199;Todo@1001 : Record 5080;TeamMeetingOrganizer@1008 : Code[20]);
+    VAR
+      Cont@1002 : Record 5050;
+      Salesperson@1003 : Record 13;
+      SegHeader@1004 : Record 5076;
+      SegLine@1005 : Record 5077;
+      Opp@1006 : Record 5092;
+      AttendeeLineNo@1007 : Integer;
+    BEGIN
+      IF Todo."Segment No." = '' THEN BEGIN
+        IF Todo.Type = Type::Meeting THEN
+          IF Todo."Team Code" = '' THEN BEGIN
+            IF Salesperson.GET(Todo."Salesperson Code") THEN
+              Attendee.CreateAttendee(
+                Attendee,
+                Todo."No.",10000,Attendee."Attendance Type"::"To-do Organizer",
+                Attendee."Attendee Type"::Salesperson,
+                Salesperson.Code,TRUE)
+          END ELSE
+            Todo.CreateAttendeesFromTeam(
+              Attendee,
+              TeamMeetingOrganizer);
+
+        IF Attendee.FIND('+') THEN
+          AttendeeLineNo := Attendee."Line No." + 10000
+        ELSE
+          AttendeeLineNo := 10000;
+
+        IF Cont.GET(Todo."Contact No.") THEN
+          Attendee.CreateAttendee(
+            Attendee,
+            Todo."No.",AttendeeLineNo,Attendee."Attendance Type"::Required,
+            Attendee."Attendee Type"::Contact,
+            Cont."No.",Cont."E-Mail" <> '');
+      END ELSE BEGIN
+        IF Todo."Team Code" = '' THEN BEGIN
+          IF Salesperson.GET(Todo."Salesperson Code") THEN
+            Attendee.CreateAttendee(
+              Attendee,
+              Todo."No.",10000,Attendee."Attendance Type"::"To-do Organizer",
+              Attendee."Attendee Type"::Salesperson,
+              Salesperson.Code,TRUE);
+        END ELSE
+          Todo.CreateAttendeesFromTeam(Attendee,TransformFromCode20ToCode10(Todo."Team Meeting Organizer"));
+
+        IF Attendee.FIND('+') THEN
+          AttendeeLineNo := Attendee."Line No." + 10000
+        ELSE
+          AttendeeLineNo := 10000;
+
+        IF Opp.GET(Todo."Opportunity No.") THEN
+          Attendee.CreateAttendee(
+            Attendee,
+            Todo."No.",AttendeeLineNo,Attendee."Attendance Type"::Required,
+            Attendee."Attendee Type"::Contact,
+            Opp."Contact No.",
+            (Cont.GET(Opp."Contact No.") AND
+             (Cont."E-Mail" <> '')))
+        ELSE
+          IF SegHeader.GET(Todo."Segment No.") THEN BEGIN
+            SegLine.SETRANGE("Segment No.",Todo."Segment No.");
+            SegLine.SETFILTER("Contact No.",'=%1',Todo."Contact No.");
+            IF SegLine.FIND('-') THEN
+              REPEAT
+                Attendee.CreateAttendee(
+                  Attendee,
+                  Todo."No.",AttendeeLineNo,Attendee."Attendance Type"::Required,
+                  Attendee."Attendee Type"::Contact,
+                  SegLine."Contact No.",
+                  (Cont.GET(SegLine."Contact No.") AND
+                   (Cont."E-Mail" <> '')));
+                AttendeeLineNo := AttendeeLineNo + 10000;
+              UNTIL SegLine.NEXT = 0;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateTodoInteractLanguages@17(VAR TodoInteractLanguage@1000 : Record 5196;VAR Attachment@1001 : Record 5062;TodoNo@1002 : Code[20]);
+    VAR
+      TodoInteractLanguage2@1003 : Record 5196;
+      Attachment2@1004 : Record 5062;
+      MarketingSetup@1006 : Record 5079;
+      AttachmentManagement@1005 : Codeunit 5052;
+      FileName@1007 : Text;
+    BEGIN
+      IF TodoInteractLanguage.FIND('-') THEN
+        REPEAT
+          TodoInteractLanguage2.INIT;
+          TodoInteractLanguage2."To-do No." := TodoNo;
+          TodoInteractLanguage2."Language Code" := TodoInteractLanguage."Language Code";
+          TodoInteractLanguage2.Description := TodoInteractLanguage.Description;
+          IF TodoInteractLanguage."Attachment No." <> 0 THEN BEGIN
+            Attachment.GET(TodoInteractLanguage."Attachment No.");
+            Attachment2.GET(AttachmentManagement.InsertAttachment(0));
+            Attachment2.TRANSFERFIELDS(Attachment,FALSE);
+            Attachment.CALCFIELDS("Attachment File");
+            Attachment2."Attachment File" := Attachment."Attachment File";
+            Attachment2.WizSaveAttachment;
+            Attachment2.MODIFY(TRUE);
+            MarketingSetup.GET;
+            IF MarketingSetup."Attachment Storage Type" = MarketingSetup."Attachment Storage Type"::"Disk File" THEN
+              IF Attachment2."No." <> 0 THEN BEGIN
+                FileName := Attachment2.ConstDiskFileName;
+                IF FileName <> '' THEN
+                  Attachment.ExportAttachmentToServerFile(FileName);
+              END;
+            TodoInteractLanguage2."Attachment No." := Attachment2."No.";
+          END ELSE
+            TodoInteractLanguage2."Attachment No." := 0;
+          TodoInteractLanguage2.INSERT;
+        UNTIL TodoInteractLanguage.NEXT = 0;
+    END;
+
+    PROCEDURE AssignActivityFromToDo@9(VAR ToDo@1007 : Record 5080);
+    VAR
+      Cont@1001 : Record 5050;
+      SalesPurchPerson@1002 : Record 13;
+      Team@1003 : Record 5083;
+      Campaign@1004 : Record 5071;
+      SegHeader@1005 : Record 5076;
+      Opp@1006 : Record 5092;
+    BEGIN
+      INIT;
+
+      IF Cont.GET(ToDo.GETFILTER("Contact Company No.")) THEN BEGIN
+        VALIDATE("Contact No.",Cont."No.");
+        "Salesperson Code" := Cont."Salesperson Code";
+        SETRANGE("Contact Company No.","Contact No.");
+      END;
+
+      IF Cont.GET(ToDo.GETFILTER("Contact No.")) THEN BEGIN
+        VALIDATE("Contact No.",Cont."No.");
+        "Salesperson Code" := Cont."Salesperson Code";
+        SETRANGE("Contact No.","Contact No.");
+      END;
+
+      IF SegHeader.GET(ToDo.GETFILTER("Segment No.")) THEN BEGIN
+        VALIDATE("Segment No.",SegHeader."No.");
+        "Campaign No." := SegHeader."Campaign No.";
+        "Salesperson Code" := SegHeader."Salesperson Code";
+        SETRANGE("Segment No.","Segment No.");
+      END;
+
+      IF SalesPurchPerson.GET(ToDo.GETFILTER("Salesperson Code")) THEN BEGIN
+        "Salesperson Code" := SalesPurchPerson.Code;
+        SETRANGE("Salesperson Code","Salesperson Code");
+      END;
+
+      IF Team.GET(ToDo.GETFILTER("Team Code")) THEN BEGIN
+        "Team Code" := Team.Code;
+        SETRANGE("Team Code","Team Code");
+      END;
+
+      IF Campaign.GET(ToDo.GETFILTER("Campaign No.")) THEN BEGIN
+        "Campaign No." := Campaign."No.";
+        "Salesperson Code" := Campaign."Salesperson Code";
+        SETRANGE("Campaign No.","Campaign No.");
+      END;
+
+      IF Opp.GET(ToDo.GETFILTER("Opportunity No.")) THEN BEGIN
+        VALIDATE("Opportunity No.",Opp."No.");
+        "Contact No." := Opp."Contact No.";
+        "Contact Company No." := Opp."Contact Company No.";
+        "Campaign No." := Opp."Campaign No.";
+        "Salesperson Code" := Opp."Salesperson Code";
+        SETRANGE("Opportunity No.","Opportunity No.");
+      END;
+
+      StartWizard2;
+    END;
+
+    LOCAL PROCEDURE InsertActivityTodo@3(Todo2@1000 : Record 5080;ActivityCode@1001 : Code[10];VAR Attendee@1004 : Record 5199);
+    VAR
+      ActivityStep@1002 : Record 5082;
+      TodoDate@1003 : Date;
+    BEGIN
+      TodoDate := Todo2.Date;
+      ActivityStep.SETRANGE("Activity Code",ActivityCode);
+      IF ActivityStep.FIND('-') THEN BEGIN
+        REPEAT
+          InsertActivityStepTodo(Todo2,ActivityStep,TodoDate,Attendee);
+        UNTIL ActivityStep.NEXT = 0;
+      END ELSE
+        InsertActivityStepTodo(Todo2,ActivityStep,TodoDate,Attendee);
+    END;
+
+    LOCAL PROCEDURE InsertActivityStepTodo@22(Todo2@1010 : Record 5080;ActivityStep@1009 : Record 5082;TodoDate@1012 : Date;VAR Attendee2@1015 : Record 5199) TodoNo : Code[20];
+    VAR
+      TodoTemp@1011 : TEMPORARY Record 5080;
+      InteractionTemplateSetup@1008 : Record 5122;
+      InteractionTemplate@1007 : Record 5064;
+      TodoInteractionLanguage@1006 : TEMPORARY Record 5196;
+      TempAttachment@1005 : TEMPORARY Record 5062;
+      TempAttendee@1004 : TEMPORARY Record 5199;
+      RMCommentLine@1003 : TEMPORARY Record 5061;
+    BEGIN
+      TodoTemp.INIT;
+      TodoTemp := Todo2;
+      TodoTemp.INSERT;
+      IF NOT ActivityStep.ISEMPTY THEN BEGIN
+        TodoTemp.Type := ActivityStep.Type;
+        TodoTemp.Priority := ActivityStep.Priority;
+        TodoTemp.Description := ActivityStep.Description;
+        TodoTemp.Date := CALCDATE(ActivityStep."Date Formula",TodoDate);
+      END;
+
+      IF TodoTemp.Type = Type::Meeting THEN BEGIN
+        IF NOT Attendee2.ISEMPTY THEN BEGIN
+          Attendee2.SETRANGE("Attendance Type",Attendee2."Attendance Type"::"To-do Organizer");
+          Attendee2.FIND('-')
+        END;
+        TempAttendee.DELETEALL;
+        TodoTemp.VALIDATE("All Day Event",TRUE);
+
+        InteractionTemplateSetup.GET;
+        IF (InteractionTemplateSetup."Meeting Invitation" <> '') AND
+           InteractionTemplate.GET(InteractionTemplateSetup."Meeting Invitation")
+        THEN
+          UpdateInteractionTemplate(
+            TodoTemp,TodoInteractionLanguage,TempAttachment,InteractionTemplate.Code,TRUE);
+
+        CreateAttendeesFromTodo(TempAttendee,TodoTemp,Attendee2."Attendee No.");
+
+        TodoTemp.VALIDATE("Contact No.",'');
+
+        TodoNo := InsertTodoAndRelatedData(
+            TodoTemp,TodoInteractionLanguage,
+            TempAttachment,TempAttendee,RMCommentLine);
+      END ELSE BEGIN
+        TempAttendee.DELETEALL;
+        CreateAttendeesFromTodo(TempAttendee,TodoTemp,'');
+
+        InsertTodoAndRelatedData(
+          TodoTemp,TodoInteractionLanguage,
+          TempAttachment,TempAttendee,RMCommentLine);
+      END;
+      TodoTemp.DELETE;
+    END;
+
+    PROCEDURE CancelOpenTodos@6(OpportunityNo@1000 : Code[20]);
+    VAR
+      OldTodo@1001 : Record 5080;
+      OldTodo2@1002 : Record 5080;
+    BEGIN
+      IF OpportunityNo = '' THEN
+        EXIT;
+
+      OldTodo.RESET;
+      OldTodo.SETCURRENTKEY("Opportunity No.");
+      OldTodo.SETRANGE("Opportunity No.",OpportunityNo);
+      OldTodo.SETRANGE(Closed,FALSE);
+      OldTodo.SETRANGE(Canceled,FALSE);
+
+      IF OldTodo.FIND('-') THEN
+        REPEAT
+          OldTodo2.GET(OldTodo."No.");
+          OldTodo2.Recurring := FALSE;
+          OldTodo2.VALIDATE(Canceled,TRUE);
+          OldTodo2.MODIFY;
+        UNTIL OldTodo.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE CreateCommentLines@7(VAR RMCommentLineTmp@1001 : Record 5061;TodoNo@1000 : Code[20]);
+    BEGIN
+      IF RMCommentLineTmp.FIND('-') THEN
+        REPEAT
+          RMCommentLine.INIT;
+          RMCommentLine := RMCommentLineTmp;
+          RMCommentLine."No." := TodoNo;
+          RMCommentLine.INSERT;
+        UNTIL RMCommentLineTmp.NEXT = 0;
+    END;
+
+    PROCEDURE SetDuration@16(EndingDate@1000 : Date;EndingTime@1001 : Time);
+    BEGIN
+      IF (EndingDate < 01011900D) OR (EndingDate > 31122999D) THEN
+        ERROR(Text006,01011900D,31122999D);
+      IF NOT "All Day Event" AND (Type = Type::Meeting) THEN
+        Duration := CREATEDATETIME(EndingDate,EndingTime) - CREATEDATETIME(Date,"Start Time")
+      ELSE
+        Duration := CREATEDATETIME(EndingDate + 1,0T) - CREATEDATETIME(Date,0T);
+
+      VALIDATE(Duration);
+    END;
+
+    PROCEDURE GetEndDateTime@18();
+    BEGIN
+      IF (Type <> Type::Meeting) OR "All Day Event" THEN
+        IF "Start Time" <> 0T THEN
+          TempEndDateTime := CREATEDATETIME(Date - 1,"Start Time") + Duration
+        ELSE BEGIN
+          TempEndDateTime := CREATEDATETIME(Date,0T) + Duration;
+          IF "All Day Event" THEN
+            TempEndDateTime := CREATEDATETIME(DT2DATE(TempEndDateTime - 1000),0T);
+        END
+      ELSE
+        TempEndDateTime := CREATEDATETIME(Date,"Start Time") + Duration;
+
+      "Ending Date" := DT2DATE(TempEndDateTime);
+      IF "All Day Event" THEN
+        "Ending Time" := 0T
+      ELSE
+        "Ending Time" := DT2TIME(TempEndDateTime);
+    END;
+
+    LOCAL PROCEDURE UpdateAttendeeTodos@12(OldTodoNo@1003 : Code[20]);
+    VAR
+      Todo2@1001 : Record 5080;
+      TodoBuffer@1002 : TEMPORARY Record 5080;
+    BEGIN
+      Todo2.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+      Todo2.SETRANGE("Organizer To-do No.",OldTodoNo);
+      IF "Team Code" = '' THEN
+        Todo2.SETFILTER(
+          "System To-do Type",
+          '%1|%2',
+          Todo2."System To-do Type"::"Salesperson Attendee",
+          Todo2."System To-do Type"::"Contact Attendee")
+      ELSE
+        Todo2.SETFILTER("System To-do Type",'<>%1',Todo2."System To-do Type"::Team);
+      IF Todo2.FIND('-') THEN
+        REPEAT
+          TodoBuffer.INIT;
+          TodoBuffer.TRANSFERFIELDS(Todo2,FALSE);
+          TodoBuffer.INSERT;
+          Todo2.TRANSFERFIELDS(Rec,FALSE);
+          Todo2."System To-do Type" := TodoBuffer."System To-do Type";
+          IF Todo2."System To-do Type" = Todo2."System To-do Type"::"Contact Attendee" THEN
+            Todo2.VALIDATE("Contact No.",TodoBuffer."Contact No.")
+          ELSE
+            Todo2."Salesperson Code" := TodoBuffer."Salesperson Code";
+          IF Todo2."No." <> OldTodoNo THEN
+            Todo2.MODIFY(TRUE);
+          TodoBuffer.DELETE;
+        UNTIL Todo2.NEXT = 0
+    END;
+
+    LOCAL PROCEDURE UpdateInteractionTemplate@13(VAR Todo@1004 : Record 5080;VAR TodoInteractionLanguage@1007 : Record 5196;VAR Attachment@1001 : Record 5062;InteractTmplCode@1006 : Code[10];AttachmentTemporary@1005 : Boolean);
+    VAR
+      InteractTmpl@1002 : Record 5064;
+      InteractTemplLanguage@1008 : Record 5103;
+      Attachment2@1003 : Record 5062;
+      AttachmentManagement@1000 : Codeunit 5052;
+    BEGIN
+      Todo.MODIFY;
+      TodoInteractionLanguage.SETRANGE("To-do No.",Todo."No.");
+
+      IF AttachmentTemporary THEN
+        TodoInteractionLanguage.DELETEALL
+      ELSE
+        TodoInteractionLanguage.DELETEALL(TRUE);
+
+      Todo."Interaction Template Code" := InteractTmplCode;
+
+      IF InteractTmpl.GET(Todo."Interaction Template Code") THEN BEGIN
+        Todo."Language Code" := InteractTmpl."Language Code (Default)";
+        Todo.Subject := InteractTmpl.Description;
+        Todo."Unit Cost (LCY)" := InteractTmpl."Unit Cost (LCY)";
+        Todo."Unit Duration (Min.)" := InteractTmpl."Unit Duration (Min.)";
+        IF Todo."Campaign No." = '' THEN
+          Todo."Campaign No." := InteractTmpl."Campaign No.";
+
+        IF AttachmentTemporary THEN
+          Attachment.DELETEALL;
+
+        InteractTemplLanguage.RESET;
+        InteractTemplLanguage.SETRANGE("Interaction Template Code",Todo."Interaction Template Code");
+        IF InteractTemplLanguage.FIND('-') THEN
+          REPEAT
+            TodoInteractionLanguage.INIT;
+            TodoInteractionLanguage."To-do No." := Todo."No.";
+            TodoInteractionLanguage."Language Code" := InteractTemplLanguage."Language Code";
+            TodoInteractionLanguage.Description := InteractTemplLanguage.Description;
+            IF Attachment2.GET(InteractTemplLanguage."Attachment No.") THEN BEGIN
+              IF AttachmentTemporary THEN BEGIN
+                Attachment.INIT;
+                IF Attachment2."Storage Type" = Attachment2."Storage Type"::Embedded THEN
+                  Attachment2.CALCFIELDS("Attachment File");
+                Attachment.TRANSFERFIELDS(Attachment2);
+                Attachment.INSERT;
+                TodoInteractionLanguage."Attachment No." := Attachment."No.";
+              END ELSE
+                TodoInteractionLanguage."Attachment No." :=
+                  AttachmentManagement.InsertAttachment(InteractTemplLanguage."Attachment No.");
+            END;
+            TodoInteractionLanguage.INSERT;
+          UNTIL InteractTemplLanguage.NEXT = 0
+        ELSE
+          Todo."Attachment No." := 0;
+      END ELSE BEGIN
+        Todo."Language Code" := '';
+        Todo.Subject := '';
+        Todo."Unit Cost (LCY)" := 0;
+        Todo."Unit Duration (Min.)" := 0;
+        Todo."Attachment No." := 0;
+      END;
+
+      IF TodoInteractionLanguage.GET(Todo."No.",Todo."Language Code") THEN
+        Todo."Attachment No." := TodoInteractionLanguage."Attachment No.";
+
+      Todo.MODIFY;
+    END;
+
+    PROCEDURE SendMAPIInvitations@21(Todo@1000 : Record 5080;FromWizard@1019 : Boolean);
+    VAR
+      Attendee@1001 : Record 5199;
+      NoToSend@1014 : Integer;
+      NoNotSent@1016 : Integer;
+      Selected@1018 : Integer;
+      Options@1017 : Text[1024];
+    BEGIN
+      IF Todo."System To-do Type" <> Todo."System To-do Type"::Organizer THEN
+        Todo.GetMeetingOrganizerTodo(Todo);
+      IF Todo."Attachment No." = 0 THEN BEGIN
+        Attendee.SETRANGE("To-do No.",Todo."Organizer To-do No.");
+        Attendee.SETRANGE("Send Invitation",TRUE);
+        Attendee.SETRANGE("Attendee Type",Attendee."Attendee Type"::Contact);
+        IF NOT Attendee.ISEMPTY THEN BEGIN
+          Attendee.SETCURRENTKEY("To-do No.","Attendance Type");
+          Attendee.SETRANGE("Send Invitation");
+          Attendee.SETRANGE("Attendee Type");
+          Attendee.SETRANGE("Attendance Type",Attendee."Attendance Type"::"To-do Organizer");
+          IF NOT Attendee.ISEMPTY THEN
+            ERROR(Text067,Todo.TABLECAPTION,Attendee.TABLECAPTION)
+        END;
+        Attendee.RESET;
+      END;
+
+      Attendee.SETRANGE("To-do No.",Todo."Organizer To-do No.");
+      Attendee.SETFILTER("Attendance Type",'<>%1',Attendee."Attendance Type"::"To-do Organizer");
+      Attendee.SETRANGE("Send Invitation",TRUE);
+
+      IF NOT FromWizard THEN BEGIN
+        NoToSend := Attendee.COUNT;
+        Attendee.SETRANGE("Invitation Sent",FALSE);
+        NoNotSent := Attendee.COUNT;
+        IF NoToSend = 0 THEN
+          ERROR(Text018,Attendee.FIELDCAPTION("Send Invitation"));
+        IF (NoToSend > NoNotSent) AND (NoNotSent <> 0) THEN BEGIN
+          Options :=
+            STRSUBSTNO(
+              Text019,Attendee.FIELDCAPTION("Send Invitation")) + ',' +
+            Text020 + ',' +
+            Text021;
+          Selected := STRMENU(Options,1);
+          IF Selected IN [0,3] THEN
+            ERROR('');
+        END;
+        IF NoNotSent = 0 THEN BEGIN
+          IF NOT CONFIRM(
+               STRSUBSTNO(
+                 Text022,Attendee.FIELDCAPTION("Send Invitation")),FALSE)
+          THEN
+            ERROR('');
+        END;
+        IF NoToSend = NoNotSent THEN BEGIN
+          IF NOT CONFIRM(STRSUBSTNO(Text019,Attendee.FIELDCAPTION("Send Invitation")),FALSE) THEN
+            ERROR('');
+        END;
+
+        Attendee.RESET;
+        Attendee.SETRANGE("To-do No.",Todo."Organizer To-do No.");
+        Attendee.SETRANGE("Send Invitation",TRUE);
+        IF Selected = 2 THEN
+          Attendee.SETRANGE("Invitation Sent",FALSE);
+      END;
+
+      IF Attendee.FINDFIRST THEN
+        ProcessAttendeeAppointment(Todo,Attendee);
+    END;
+
+    PROCEDURE CreateAttachment@23(PageNotEditable@1000 : Boolean);
+    VAR
+      TodoInteractionLanguage@1001 : Record 5196;
+    BEGIN
+      IF "Interaction Template Code" = '' THEN
+        EXIT;
+      IF NOT TodoInteractionLanguage.GET("Organizer To-do No.","Language Code") THEN BEGIN
+        TodoInteractionLanguage.INIT;
+        TodoInteractionLanguage."To-do No." := "Organizer To-do No.";
+        TodoInteractionLanguage."Language Code" := "Language Code";
+        TodoInteractionLanguage.INSERT(TRUE);
+      END;
+      IF TodoInteractionLanguage.CreateAttachment(PageNotEditable) THEN BEGIN
+        "Attachment No." := TodoInteractionLanguage."Attachment No.";
+        MODIFY(TRUE);
+      END;
+    END;
+
+    PROCEDURE OpenAttachment@24(PageNotEditable@1000 : Boolean);
+    VAR
+      TodoInteractionLanguage@1001 : Record 5196;
+    BEGIN
+      IF "Interaction Template Code" = '' THEN
+        EXIT;
+      IF TodoInteractionLanguage.GET("Organizer To-do No.","Language Code") THEN
+        IF TodoInteractionLanguage."Attachment No." <> 0 THEN
+          TodoInteractionLanguage.OpenAttachment(PageNotEditable);
+      MODIFY(TRUE);
+    END;
+
+    PROCEDURE ImportAttachment@26();
+    VAR
+      TodoInteractionLanguage@1000 : Record 5196;
+    BEGIN
+      IF "Interaction Template Code" = '' THEN
+        EXIT;
+
+      IF NOT TodoInteractionLanguage.GET("Organizer To-do No.","Language Code") THEN BEGIN
+        TodoInteractionLanguage.INIT;
+        TodoInteractionLanguage."To-do No." := "Organizer To-do No.";
+        TodoInteractionLanguage."Language Code" := "Language Code";
+        TodoInteractionLanguage.INSERT(TRUE);
+      END;
+      TodoInteractionLanguage.ImportAttachment;
+      "Attachment No." := TodoInteractionLanguage."Attachment No.";
+      MODIFY(TRUE);
+    END;
+
+    PROCEDURE ExportAttachment@27();
+    VAR
+      TodoInteractionLanguage@1000 : Record 5196;
+    BEGIN
+      IF "Interaction Template Code" = '' THEN
+        EXIT;
+
+      IF TodoInteractionLanguage.GET("Organizer To-do No.","Language Code") THEN
+        IF TodoInteractionLanguage."Attachment No." <> 0 THEN
+          TodoInteractionLanguage.ExportAttachment;
+    END;
+
+    PROCEDURE RemoveAttachment@28(Prompt@1000 : Boolean);
+    VAR
+      TodoInteractionLanguage@1001 : Record 5196;
+    BEGIN
+      IF "Interaction Template Code" = '' THEN
+        EXIT;
+
+      IF TodoInteractionLanguage.GET("Organizer To-do No.","Language Code") THEN
+        IF TodoInteractionLanguage."Attachment No." <> 0 THEN
+          IF TodoInteractionLanguage.RemoveAttachment(Prompt) THEN BEGIN
+            "Attachment No." := 0;
+            MODIFY(TRUE);
+          END;
+      MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE LogTodoInteraction@30(VAR Todo@1006 : Record 5080;VAR Todo2@1000 : Record 5080;Deliver@1010 : Boolean);
+    VAR
+      TempSegLine@1001 : TEMPORARY Record 5077;
+      Cont@1002 : Record 5050;
+      Salesperson@1003 : Record 13;
+      Campaign@1004 : Record 5071;
+      Attachment@1007 : Record 5062;
+      TempAttachment@1008 : TEMPORARY Record 5062;
+      TempInterLogEntryCommentLine@1009 : TEMPORARY Record 5123;
+      SegManagement@1005 : Codeunit 5051;
+    BEGIN
+      IF Attachment.GET(Todo."Attachment No.") THEN BEGIN
+        TempAttachment.DELETEALL;
+        TempAttachment.INIT;
+        TempAttachment.WizEmbeddAttachment(Attachment);
+        TempAttachment.INSERT;
+      END;
+
+      TempSegLine.DELETEALL;
+      TempSegLine.INIT;
+      TempSegLine."To-do No." := Todo."Organizer To-do No.";
+      TempSegLine.SETRANGE("To-do No.",TempSegLine."To-do No.");
+      IF Cont.GET(Todo2."Contact No.") THEN
+        TempSegLine.VALIDATE("Contact No.",Todo2."Contact No.");
+      IF Salesperson.GET(Todo."Salesperson Code") THEN
+        TempSegLine."Salesperson Code" := Salesperson.Code;
+      IF Campaign.GET(Todo."Campaign No.") THEN
+        TempSegLine."Campaign No." := Campaign."No.";
+      TempSegLine."Interaction Template Code" := Todo."Interaction Template Code";
+      TempSegLine."Attachment No." := Todo."Attachment No.";
+      TempSegLine."Language Code" := Todo."Language Code";
+      TempSegLine.Subject := Todo.Description;
+      TempSegLine.Description := Todo.Description;
+      TempSegLine."Correspondence Type" := TempSegLine."Correspondence Type"::Email;
+      TempSegLine."Cost (LCY)" := Todo."Unit Cost (LCY)";
+      TempSegLine."Duration (Min.)" := Todo."Unit Duration (Min.)";
+      TempSegLine."Opportunity No." := Todo."Opportunity No.";
+      TempSegLine.VALIDATE(Date,WORKDATE);
+
+      TempSegLine.INSERT;
+      SegManagement.LogInteraction(TempSegLine,TempAttachment,TempInterLogEntryCommentLine,Deliver,FALSE);
+    END;
+
+    PROCEDURE CreateAttendeesFromTeam@33(VAR Attendee@1002 : Record 5199;TeamMeetingOrganizer@1000 : Code[20]);
+    VAR
+      TeamSalesperson@1003 : Record 5084;
+      AttendeeLineNo@1004 : Integer;
+    BEGIN
+      IF TeamMeetingOrganizer = '' THEN
+        EXIT;
+      Attendee.CreateAttendee(
+        Attendee,
+        "No.",10000,Attendee."Attendance Type"::"To-do Organizer",
+        Attendee."Attendee Type"::Salesperson,
+        TeamMeetingOrganizer,
+        TRUE);
+
+      TeamSalesperson.SETRANGE("Team Code","Team Code");
+      IF TeamSalesperson.FIND('-') THEN BEGIN
+        AttendeeLineNo := 20000;
+        REPEAT
+          IF TeamSalesperson."Salesperson Code" <> TeamMeetingOrganizer THEN
+            Attendee.CreateAttendee(
+              Attendee,
+              "No.",AttendeeLineNo,Attendee."Attendance Type"::Required,
+              Attendee."Attendee Type"::Salesperson,
+              TeamSalesperson."Salesperson Code",
+              FALSE);
+          AttendeeLineNo := AttendeeLineNo + 10000;
+        UNTIL TeamSalesperson.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChangeTeam@37();
+    VAR
+      Todo@1000 : Record 5080;
+      TeamSalesperson@1001 : Record 5084;
+      TeamSalespersonOld@1004 : Record 5084;
+      TempAttendee@1002 : TEMPORARY Record 5199;
+      Attendee@1003 : Record 5199;
+      Salesperson@1007 : Record 13;
+      AttendeeLineNo@1005 : Integer;
+      SendInvitation@1006 : Boolean;
+      TeamCode@1009 : Code[10];
+    BEGIN
+      MODIFY;
+      TeamSalespersonOld.SETRANGE("Team Code",xRec."Team Code");
+      TeamSalesperson.SETRANGE("Team Code","Team Code");
+      IF TeamSalesperson.FIND('-') THEN
+        REPEAT
+          TeamSalesperson.MARK(TRUE)
+        UNTIL TeamSalesperson.NEXT = 0;
+
+      IF Type = Type::Meeting THEN BEGIN
+        Attendee.SETCURRENTKEY("To-do No.","Attendee Type","Attendee No.");
+        Attendee.SETRANGE("To-do No.","Organizer To-do No.");
+        Attendee.SETRANGE("Attendee Type",Attendee."Attendee Type"::Salesperson);
+        IF Attendee.FIND('-') THEN
+          REPEAT
+            TeamSalesperson.SETRANGE("Salesperson Code",Attendee."Attendee No.");
+            IF TeamSalesperson.FIND('-') THEN
+              TeamSalesperson.MARK(FALSE)
+            ELSE
+              IF Attendee."Attendance Type" <> Attendee."Attendance Type"::"To-do Organizer" THEN BEGIN
+                TeamSalespersonOld.SETRANGE("Salesperson Code",Attendee."Attendee No.");
+                IF TeamSalespersonOld.FINDFIRST THEN BEGIN
+                  Attendee.MARK(TRUE);
+                  DeleteAttendeeTodo(Attendee)
+                END
+              END
+          UNTIL Attendee.NEXT = 0;
+        Attendee.MARKEDONLY(TRUE);
+        Attendee.DELETEALL
+      END ELSE BEGIN
+        Todo.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+        Todo.SETRANGE("Organizer To-do No.","Organizer To-do No.");
+        Todo.SETFILTER("System To-do Type",'%1|%2',
+          Todo."System To-do Type"::Organizer,
+          Todo."System To-do Type"::"Salesperson Attendee");
+        IF Todo.FIND('-') THEN
+          REPEAT
+            TeamSalesperson.SETRANGE("Salesperson Code",Todo."Salesperson Code");
+            IF TeamSalesperson.FIND('-') THEN
+              TeamSalesperson.MARK(FALSE)
+            ELSE
+              Todo.DELETE(TRUE)
+          UNTIL Todo.NEXT = 0
+      END;
+
+      TeamCode := "Team Code";
+      GET("No.");
+      "Team Code" := TeamCode;
+
+      TeamSalesperson.MARKEDONLY(TRUE);
+      TeamSalesperson.SETRANGE("Salesperson Code");
+      IF TeamSalesperson.FIND('-') THEN BEGIN
+        IF Type = Type::Meeting THEN
+          REPEAT
+            Attendee.RESET;
+            Attendee.SETRANGE("To-do No.","Organizer To-do No.");
+            IF Attendee.FIND('+') THEN
+              AttendeeLineNo := Attendee."Line No." + 10000
+            ELSE
+              AttendeeLineNo := 10000;
+            IF Salesperson.GET(TeamSalesperson."Salesperson Code") THEN
+              IF Salesperson."E-Mail" <> '' THEN
+                SendInvitation := TRUE
+              ELSE
+                SendInvitation := FALSE;
+            Attendee.CreateAttendee(
+              Attendee,
+              "Organizer To-do No.",AttendeeLineNo,
+              Attendee."Attendance Type"::Required,
+              Attendee."Attendee Type"::Salesperson,
+              TeamSalesperson."Salesperson Code",SendInvitation);
+            CreateSubTodo(Attendee,Rec)
+          UNTIL TeamSalesperson.NEXT = 0
+        ELSE
+          REPEAT
+            TempAttendee.CreateAttendee(
+              TempAttendee,
+              "No.",10000,
+              TempAttendee."Attendance Type"::"To-do Organizer",
+              TempAttendee."Attendee Type"::Salesperson,
+              TeamSalesperson."Salesperson Code",
+              TRUE);
+            CreateSubTodo(TempAttendee,Rec);
+            TempAttendee.DELETEALL
+          UNTIL TeamSalesperson.NEXT = 0
+      END;
+      MODIFY(TRUE)
+    END;
+
+    LOCAL PROCEDURE ReassignTeamTodoToSalesperson@38();
+    VAR
+      Todo@1000 : Record 5080;
+      Attendee@1001 : Record 5199;
+      AttendeeLineNo@1002 : Integer;
+      SalespersonCode@1005 : Code[10];
+    BEGIN
+      MODIFY;
+      IF Type = Type::Meeting THEN BEGIN
+        Todo.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+        Todo.SETRANGE("Organizer To-do No.","No.");
+        Todo.SETRANGE("Salesperson Code","Salesperson Code");
+        IF Todo.FINDFIRST THEN BEGIN
+          Attendee.SETCURRENTKEY("To-do No.","Attendee Type","Attendee No.");
+          Attendee.SETRANGE("To-do No.","No.");
+          Attendee.SETRANGE("Attendee Type",Attendee."Attendee Type"::Salesperson);
+          Attendee.SETRANGE("Attendee No.","Salesperson Code");
+          IF Attendee.FINDFIRST THEN
+            IF Attendee."Attendance Type" = Attendee."Attendance Type"::"To-do Organizer" THEN BEGIN
+              Attendee.DELETE;
+              Todo.DELETE;
+            END ELSE
+              Attendee.DELETE(TRUE)
+        END;
+
+        SalespersonCode := "Salesperson Code";
+        GET("No.");
+        "Salesperson Code" := SalespersonCode;
+
+        Todo.SETRANGE("Salesperson Code");
+        Todo.SETRANGE("System To-do Type","System To-do Type"::Organizer);
+        IF Todo.FINDFIRST THEN BEGIN
+          Attendee.RESET;
+          Attendee.SETCURRENTKEY("To-do No.","Attendee Type","Attendee No.");
+          Attendee.SETRANGE("To-do No.","No.");
+          Attendee.SETRANGE("Attendee Type",Attendee."Attendee Type"::Salesperson);
+          Attendee.SETRANGE("Attendee No.",Todo."Salesperson Code");
+          IF Attendee.FINDFIRST THEN BEGIN
+            Attendee."Attendance Type" := Attendee."Attendance Type"::Required;
+            Attendee.MODIFY
+          END;
+          Todo."System To-do Type" := Todo."System To-do Type"::"Salesperson Attendee";
+          Todo.MODIFY(TRUE)
+        END;
+
+        Attendee.RESET;
+        Attendee.SETRANGE("To-do No.","No.");
+        IF Attendee.FINDLAST THEN
+          AttendeeLineNo := Attendee."Line No." + 10000
+        ELSE
+          AttendeeLineNo := 10000;
+        Attendee.CreateAttendee(
+          Attendee,"No.",AttendeeLineNo,
+          Attendee."Attendance Type"::"To-do Organizer",
+          Attendee."Attendee Type"::Salesperson,
+          "Salesperson Code",TRUE);
+        ArrangeOrganizerAttendee;
+      END ELSE BEGIN
+        Todo.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+        Todo.SETRANGE("Organizer To-do No.","No.");
+        Todo.SETRANGE("System To-do Type","System To-do Type"::Organizer);
+        IF Todo.FINDFIRST THEN
+          Todo.DELETEALL(TRUE);
+
+        IF "Contact No." <> '' THEN BEGIN
+          Todo.SETRANGE("System To-do Type","System To-do Type"::"Contact Attendee");
+          IF Todo.FINDFIRST THEN BEGIN
+            Todo."Salesperson Code" := "Salesperson Code";
+            Todo.MODIFY(TRUE)
+          END
+        END
+      END;
+
+      "System To-do Type" := "System To-do Type"::Organizer;
+      "Team Code" := '';
+      MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE ReassignSalespersonTodoToTeam@36();
+    VAR
+      TeamSalesperson@1000 : Record 5084;
+      Attendee@1001 : Record 5199;
+      TempAttendee@1002 : TEMPORARY Record 5199;
+      Todo@1003 : Record 5080;
+      AttendeeLineNo@1004 : Integer;
+      SendInvitation@1005 : Boolean;
+      SalespersonCode@1006 : Code[10];
+      TodoNo@1007 : Code[20];
+    BEGIN
+      MODIFY;
+      SalespersonCode := "Salesperson Code";
+      "Salesperson Code" := '';
+      "System To-do Type" := "System To-do Type"::Team;
+      MODIFY;
+
+      Todo.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+      Todo.SETRANGE("Organizer To-do No.","No.");
+
+      IF Type = Type::Meeting THEN BEGIN
+        Attendee.SETRANGE("To-do No.","No.");
+        Attendee.SETRANGE("Attendance Type",Attendee."Attendance Type"::"To-do Organizer");
+        IF Attendee.FINDFIRST THEN BEGIN
+          Attendee."Attendance Type" := Attendee."Attendance Type"::Required;
+          TodoNo := CreateSubTodo(Attendee,Rec);
+          Attendee."Attendance Type" := Attendee."Attendance Type"::"To-do Organizer";
+          Attendee.MODIFY;
+          IF Todo.GET(TodoNo) THEN BEGIN
+            Todo."System To-do Type" := Todo."System To-do Type"::Organizer;
+            Todo.MODIFY;
+          END
+        END;
+
+        Todo.SETFILTER("System To-do Type",'<>%1',Todo."System To-do Type"::"Contact Attendee");
+        TeamSalesperson.SETRANGE("Team Code","Team Code");
+        IF TeamSalesperson.FIND('-') THEN
+          REPEAT
+            Todo.SETRANGE("Salesperson Code",TeamSalesperson."Salesperson Code");
+            IF Todo.FINDFIRST THEN BEGIN
+              IF (Todo."System To-do Type" = Todo."System To-do Type"::Organizer) AND
+                 (Todo."Salesperson Code" <> SalespersonCode)
+              THEN BEGIN
+                Todo."System To-do Type" := Todo."System To-do Type"::"Salesperson Attendee";
+                MODIFY(TRUE)
+              END
+            END ELSE BEGIN
+              Attendee.RESET;
+              Attendee.SETRANGE("To-do No.","No.");
+              IF Attendee.FINDLAST THEN
+                AttendeeLineNo := Attendee."Line No." + 10000
+              ELSE
+                AttendeeLineNo := 10000;
+              IF Salesperson.GET(TeamSalesperson."Salesperson Code") THEN
+                IF Salesperson."E-Mail" <> '' THEN
+                  SendInvitation := TRUE
+                ELSE
+                  SendInvitation := FALSE;
+              Attendee.CreateAttendee(
+                Attendee,"No.",AttendeeLineNo,
+                Attendee."Attendance Type"::Required,
+                Attendee."Attendee Type"::Salesperson,
+                TeamSalesperson."Salesperson Code",
+                SendInvitation);
+              CreateSubTodo(Attendee,Rec)
+            END
+          UNTIL TeamSalesperson.NEXT = 0
+      END ELSE BEGIN
+        TeamSalesperson.SETRANGE("Team Code","Team Code");
+        IF TeamSalesperson.FIND('-') THEN
+          REPEAT
+            TempAttendee.CreateAttendee(
+              TempAttendee,
+              "No.",10000,
+              TempAttendee."Attendance Type"::"To-do Organizer",
+              TempAttendee."Attendee Type"::Salesperson,
+              TeamSalesperson."Salesperson Code",
+              TRUE);
+            CreateSubTodo(TempAttendee,Rec);
+            TempAttendee.DELETEALL
+          UNTIL TeamSalesperson.NEXT = 0;
+      END;
+
+      MODIFY(TRUE)
+    END;
+
+    PROCEDURE GetMeetingOrganizerTodo@39(VAR Todo@1000 : Record 5080);
+    BEGIN
+      IF Type = Type::Meeting THEN
+        IF "Team Code" <> '' THEN BEGIN
+          Todo.SETCURRENTKEY("Organizer To-do No.","System To-do Type");
+          Todo.SETRANGE("Organizer To-do No.","Organizer To-do No.");
+          Todo.SETRANGE("System To-do Type","System To-do Type"::Organizer);
+          Todo.FIND('-')
+        END ELSE
+          Todo.GET("Organizer To-do No.")
+    END;
+
+    PROCEDURE ArrangeOrganizerAttendee@40();
+    VAR
+      Attendee@1000 : Record 5199;
+      FirstLineNo@1001 : Integer;
+      LastLineNo@1002 : Integer;
+      OrganizerLineNo@1003 : Integer;
+    BEGIN
+      Attendee.SETRANGE("To-do No.","No.");
+      IF NOT Attendee.FINDFIRST THEN
+        EXIT;
+      FirstLineNo := Attendee."Line No.";
+      Attendee.FINDLAST;
+      LastLineNo := Attendee."Line No.";
+
+      Attendee.SETCURRENTKEY("To-do No.","Attendance Type");
+      Attendee.SETRANGE("Attendance Type",Attendee."Attendance Type"::"To-do Organizer");
+      Attendee.FINDFIRST;
+      OrganizerLineNo := Attendee."Line No.";
+
+      IF FirstLineNo <> OrganizerLineNo THEN BEGIN
+        Attendee.RENAME("No.",LastLineNo + 1);
+        Attendee.GET("No.",FirstLineNo);
+        Attendee.RENAME("No.",OrganizerLineNo);
+        Attendee.GET("No.",LastLineNo + 1);
+        Attendee.RENAME("No.",FirstLineNo)
+      END
+    END;
+
+    LOCAL PROCEDURE StartWizard@48();
+    BEGIN
+      "Wizard Step" := "Wizard Step"::"1";
+
+      "Wizard Contact Name" := GetContactName;
+      IF Campaign.GET("Campaign No.") THEN
+        "Wizard Campaign Description" := Campaign.Description;
+      IF Opp.GET("Opportunity No.") THEN
+        "Wizard Opportunity Description" := Opp.Description;
+      IF SegHeader.GET(GETFILTER("Segment No.")) THEN
+        "Segment Description" := SegHeader.Description;
+      IF Team.GET(GETFILTER("Team Code")) THEN
+        "Team To-do" := TRUE;
+
+      Duration := 1440 * 1000 * 60;
+      Date := TODAY;
+      GetEndDateTime;
+
+      INSERT;
+      IF PAGE.RUNMODAL(PAGE::"Create To-do",Rec) = ACTION::OK THEN;
+    END;
+
+    PROCEDURE CheckStatus@42();
+    BEGIN
+      IF Date = 0D THEN
+        ErrorMessage(FIELDCAPTION(Date));
+
+      IF Description = '' THEN
+        ErrorMessage(FIELDCAPTION(Description));
+
+      IF "Team To-do" AND ("Team Code" = '') THEN
+        ErrorMessage(FIELDCAPTION("Team Code"));
+
+      IF NOT "Team To-do" AND ("Salesperson Code" = '') THEN
+        ErrorMessage(FIELDCAPTION("Salesperson Code"));
+
+      IF Type = Type::Meeting THEN BEGIN
+        IF NOT "All Day Event" THEN BEGIN
+          IF "Start Time" = 0T THEN
+            ErrorMessage(FIELDCAPTION("Start Time"));
+          IF Duration = 0 THEN
+            ErrorMessage(FIELDCAPTION(Duration));
+        END;
+
+        IF ("Interaction Template Code" = '') AND "Send on finish" THEN
+          ErrorMessage(FIELDCAPTION("Interaction Template Code"));
+
+        TempAttendee.RESET;
+        TempAttendee.SETRANGE("Attendance Type",TempAttendee."Attendance Type"::"To-do Organizer");
+        IF TempAttendee.ISEMPTY THEN BEGIN
+          TempAttendee.RESET;
+          ERROR(Text065);
+        END;
+
+        IF TempAttendee.FIND('-') THEN
+          SalesPurchPerson.GET(TempAttendee."Attendee No.");
+        TempAttendee.RESET;
+        IF ("Attachment No." = 0) AND "Send on finish" THEN BEGIN
+          TempAttendee.SETRANGE("Send Invitation",TRUE);
+          TempAttendee.SETRANGE("Attendee Type",TempAttendee."Attendee Type"::Contact);
+          IF NOT TempAttendee.ISEMPTY THEN BEGIN
+            TempAttendee.RESET;
+            ERROR(Text067,TABLECAPTION,TempAttendee.TABLECAPTION);
+          END;
+          TempAttendee.RESET;
+        END;
+        TempAttendee.RESET;
+        IF "Send on finish" THEN BEGIN
+          TempAttendee.SETRANGE("Send Invitation",TRUE);
+          IF TempAttendee.ISEMPTY THEN BEGIN
+            TempAttendee.RESET;
+            ERROR(Text068,TempAttendee.FIELDCAPTION("Send Invitation"));
+          END;
+          TempAttendee.RESET;
+        END;
+      END;
+
+      IF (Location = '') AND "Send on finish" THEN
+        ErrorMessage(FIELDCAPTION(Location));
+    END;
+
+    PROCEDURE FinishWizard@41(SendExchangeAppointment@1002 : Boolean);
+    VAR
+      SegLine@1000 : Record 5077;
+      SendOnFinish@1001 : Boolean;
+    BEGIN
+      CreateExchangeAppointment := SendExchangeAppointment;
+      IF Recurring THEN BEGIN
+        TESTFIELD("Recurring Date Interval");
+        TESTFIELD("Calc. Due Date From");
+      END;
+      IF Type = Type::Meeting THEN BEGIN
+        IF NOT "Team To-do" THEN BEGIN
+          TempAttendee.SETRANGE("Attendance Type",TempAttendee."Attendance Type"::"To-do Organizer");
+          TempAttendee.FIND('-');
+          VALIDATE("Salesperson Code",TransformFromCode20ToCode10(TempAttendee."Attendee No."));
+          TempAttendee.RESET;
+        END;
+        VALIDATE("Contact No.",'');
+      END ELSE BEGIN
+        IF Cont.GET("Contact No.") THEN
+          TempAttendee.CreateAttendee(
+            TempAttendee,
+            "No.",10000,TempAttendee."Attendance Type"::Required,
+            TempAttendee."Attendee Type"::Contact,
+            Cont."No.",Cont."E-Mail" <> '');
+        IF SegHeader.GET("Segment No.") THEN BEGIN
+          SegLine.SETRANGE("Segment No.","Segment No.");
+          SegLine.SETFILTER("Contact No.",'<>%1','');
+          IF SegLine.FIND('-') THEN
+            REPEAT
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",SegLine."Line No.",TempAttendee."Attendance Type"::Required,
+                TempAttendee."Attendee Type"::Contact,
+                SegLine."Contact No.",
+                (Cont.GET(SegLine."Contact No.") AND
+                 (Cont."E-Mail" <> '')));
+            UNTIL SegLine.NEXT = 0;
+        END;
+      END;
+
+      SendOnFinish := "Send on finish";
+      "Wizard Step" := "Wizard Step"::" ";
+      "Team To-do" := FALSE;
+      "Send on finish" := FALSE;
+      "Segment Description" := '';
+      "Team Meeting Organizer" := '';
+      "Activity Code" := '';
+      "Wizard Contact Name" := '';
+      "Wizard Campaign Description" := '';
+      "Wizard Opportunity Description" := '';
+      MODIFY;
+      InsertTodo(Rec,RMCommentLineTmp,TempAttendee,TodoInteractionLanguage,TempAttachment,'',SendOnFinish);
+      DELETE;
+    END;
+
+    LOCAL PROCEDURE GetContactName@65() : Text[50];
+    BEGIN
+      IF Cont.GET("Contact No.") THEN
+        EXIT(Cont.Name);
+      IF Cont.GET("Contact Company No.") THEN
+        EXIT(Cont.Name);
+    END;
+
+    LOCAL PROCEDURE ErrorMessage@47(FieldName@1000 : Text[1024]);
+    BEGIN
+      ERROR(Text043,FieldName);
+    END;
+
+    PROCEDURE AssignDefaultAttendeeInfo@46();
+    VAR
+      InteractionTemplate@1002 : Record 5064;
+      InteractionTemplateSetup@1001 : Record 5122;
+      SegLine@1003 : Record 5077;
+      TeamSalesperson@1004 : Record 5084;
+      AttendeeLineNo@1005 : Integer;
+    BEGIN
+      IF TempAttendee.FIND('+') THEN
+        AttendeeLineNo := TempAttendee."Line No." + 10000
+      ELSE
+        AttendeeLineNo := 10000;
+      CASE TRUE OF
+        (GETFILTER("Contact No.") <> '') AND (GETFILTER("Salesperson Code") <> ''):
+          BEGIN
+            IF SalesPurchPerson.GET(GETFILTER("Salesperson Code")) THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::"To-do Organizer",
+                TempAttendee."Attendee Type"::Salesperson,
+                SalesPurchPerson.Code,TRUE);
+              AttendeeLineNo += 10000;
+            END;
+            IF Cont.GET(GETFILTER("Contact No.")) THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::Required,
+                TempAttendee."Attendee Type"::Contact,
+                Cont."No.",
+                Cont."E-Mail" <> '');
+              AttendeeLineNo += 10000;
+            END;
+          END;
+        (GETFILTER("Contact No.") <> '') AND (GETFILTER("Campaign No.") <> ''):
+          BEGIN
+            IF Campaign.GET(GETFILTER("Campaign No.")) THEN
+              IF SalesPurchPerson.GET(Campaign."Salesperson Code") THEN BEGIN
+                TempAttendee.CreateAttendee(
+                  TempAttendee,
+                  "No.",AttendeeLineNo,
+                  TempAttendee."Attendance Type"::"To-do Organizer",
+                  TempAttendee."Attendee Type"::Salesperson,
+                  SalesPurchPerson.Code,TRUE);
+                AttendeeLineNo += 10000
+              END;
+            IF Cont.GET(GETFILTER("Contact No.")) THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::Required,
+                TempAttendee."Attendee Type"::Contact,
+                Cont."No.",Cont."E-Mail" <> '');
+              AttendeeLineNo += 10000;
+            END;
+          END
+        ELSE BEGIN
+          IF Cont.GET(GETFILTER("Contact No.")) THEN BEGIN
+            IF Cont."Salesperson Code" <> '' THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::"To-do Organizer",
+                TempAttendee."Attendee Type"::Salesperson,
+                Cont."Salesperson Code",TRUE);
+              AttendeeLineNo += 10000
+            END;
+            TempAttendee.CreateAttendee(
+              TempAttendee,
+              "No.",AttendeeLineNo,
+              TempAttendee."Attendance Type"::Required,
+              TempAttendee."Attendee Type"::Contact,
+              Cont."No.",Cont."E-Mail" <> '');
+            AttendeeLineNo += 10000;
+          END ELSE
+            IF Cont.GET(GETFILTER("Contact Company No.")) THEN BEGIN
+              IF Cont."Salesperson Code" <> '' THEN BEGIN
+                TempAttendee.CreateAttendee(
+                  TempAttendee,
+                  "No.",AttendeeLineNo,
+                  TempAttendee."Attendance Type"::"To-do Organizer",
+                  TempAttendee."Attendee Type"::Salesperson,
+                  Cont."Salesperson Code",TRUE);
+                AttendeeLineNo += 10000
+              END;
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::Required,
+                TempAttendee."Attendee Type"::Contact,
+                Cont."No.",Cont."E-Mail" <> '');
+              AttendeeLineNo += 10000;
+            END;
+
+          IF SalesPurchPerson.GET(GETFILTER("Salesperson Code")) THEN BEGIN
+            TempAttendee.CreateAttendee(
+              TempAttendee,
+              "No.",AttendeeLineNo,
+              TempAttendee."Attendance Type"::"To-do Organizer",
+              TempAttendee."Attendee Type"::Salesperson,
+              SalesPurchPerson.Code,TRUE);
+            AttendeeLineNo += 10000;
+          END;
+
+          IF Campaign.GET(GETFILTER("Campaign No.")) THEN
+            IF SalesPurchPerson.GET(Campaign."Salesperson Code") THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::"To-do Organizer",
+                TempAttendee."Attendee Type"::Salesperson,
+                SalesPurchPerson.Code,TRUE);
+              AttendeeLineNo += 10000
+            END;
+
+          IF Opp.GET(GETFILTER("Opportunity No.")) THEN BEGIN
+            IF SalesPurchPerson.GET(Opp."Salesperson Code") THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::"To-do Organizer",
+                TempAttendee."Attendee Type"::Salesperson,
+                SalesPurchPerson.Code,TRUE);
+              AttendeeLineNo += 10000
+            END;
+            IF Cont.GET(Opp."Contact No.") THEN BEGIN
+              TempAttendee.CreateAttendee(
+                TempAttendee,
+                "No.",AttendeeLineNo,
+                TempAttendee."Attendance Type"::Required,
+                TempAttendee."Attendee Type"::Contact,
+                Cont."No.",Cont."E-Mail" <> '');
+              AttendeeLineNo += 10000
+            END;
+          END;
+        END;
+      END;
+
+      IF SegHeader.GET(GETFILTER("Segment No.")) THEN BEGIN
+        IF SalesPurchPerson.GET(SegHeader."Salesperson Code") THEN BEGIN
+          TempAttendee.CreateAttendee(
+            TempAttendee,
+            "No.",AttendeeLineNo,
+            TempAttendee."Attendance Type"::"To-do Organizer",
+            TempAttendee."Attendee Type"::Salesperson,
+            SalesPurchPerson.Code,TRUE);
+          AttendeeLineNo += 10000
+        END;
+        SegLine.SETRANGE("Segment No.","Segment No.");
+        SegLine.SETFILTER("Contact No.",'<>%1','');
+        IF SegLine.FIND('-') THEN
+          REPEAT
+            TempAttendee.CreateAttendee(
+              TempAttendee,
+              "No.",AttendeeLineNo,
+              TempAttendee."Attendance Type"::Required,
+              TempAttendee."Attendee Type"::Contact,
+              SegLine."Contact No.",
+              (Cont.GET(SegLine."Contact No.") AND
+               (Cont."E-Mail" <> '')));
+            AttendeeLineNo += 10000
+          UNTIL SegLine.NEXT = 0;
+      END;
+      IF Team.GET("Team Code") THEN BEGIN
+        TeamSalesperson.SETRANGE("Team Code",Team.Code);
+        IF TeamSalesperson.FIND('-') THEN
+          REPEAT
+            TempAttendee.SETRANGE("Attendee Type",TempAttendee."Attendee Type"::Salesperson);
+            TempAttendee.SETRANGE("Attendee No.",TeamSalesperson."Salesperson Code");
+            IF NOT TempAttendee.FIND('-') THEN
+              IF SalesPurchPerson.GET(TeamSalesperson."Salesperson Code") THEN BEGIN
+                TempAttendee.RESET;
+                TempAttendee.CreateAttendee(
+                  TempAttendee,
+                  "No.",AttendeeLineNo,
+                  TempAttendee."Attendance Type"::Required,
+                  TempAttendee."Attendee Type"::Salesperson,
+                  TeamSalesperson."Salesperson Code",
+                  SalesPurchPerson."E-Mail" <> '');
+                AttendeeLineNo += 10000
+              END;
+            TempAttendee.RESET;
+          UNTIL TeamSalesperson.NEXT = 0;
+      END;
+
+      InteractionTemplateSetup.GET;
+      IF (InteractionTemplateSetup."Meeting Invitation" <> '') AND
+         InteractionTemplate.GET(InteractionTemplateSetup."Meeting Invitation")
+      THEN
+        UpdateInteractionTemplate(
+          Rec,TodoInteractionLanguage,TempAttachment,InteractionTemplate.Code,TRUE);
+    END;
+
+    PROCEDURE ValidateInteractionTemplCode@66();
+    BEGIN
+      UpdateInteractionTemplate(
+        Rec,TodoInteractionLanguage,TempAttachment,"Interaction Template Code",TRUE);
+      LoadTempAttachment;
+    END;
+
+    PROCEDURE AssistEditAttachment@58();
+    BEGIN
+      IF TempAttachment.GET("Attachment No.") THEN BEGIN
+        TempAttachment.OpenAttachment("Interaction Template Code" + ' ' + Description,TRUE,"Language Code");
+        TempAttachment.MODIFY;
+      END ELSE
+        ERROR(Text047);
+    END;
+
+    PROCEDURE ValidateLanguageCode@67();
+    BEGIN
+      IF "Language Code" = xRec."Language Code" THEN
+        EXIT;
+
+      IF NOT TodoInteractionLanguage.GET("No.","Language Code") THEN BEGIN
+        IF "No." = '' THEN
+          ERROR(Text009,TodoInteractionLanguage.TABLECAPTION);
+      END ELSE
+        "Attachment No." := TodoInteractionLanguage."Attachment No.";
+    END;
+
+    PROCEDURE LookupLanguageCode@68();
+    BEGIN
+      TodoInteractionLanguage.SETFILTER("To-do No.",'');
+      IF TodoInteractionLanguage.GET('',"Language Code") THEN
+        IF PAGE.RUNMODAL(0,TodoInteractionLanguage) = ACTION::LookupOK THEN BEGIN
+          "Language Code" := TodoInteractionLanguage."Language Code";
+          "Attachment No." := TodoInteractionLanguage."Attachment No.";
+        END;
+    END;
+
+    PROCEDURE LoadTempAttachment@45();
+    VAR
+      Attachment@1000 : Record 5062;
+      TempAttachment2@1001 : TEMPORARY Record 5062;
+    BEGIN
+      IF TempAttachment.FINDSET THEN
+        REPEAT
+          TempAttachment2 := TempAttachment;
+          TempAttachment2.INSERT;
+        UNTIL TempAttachment.NEXT = 0;
+
+      IF TempAttachment2.FINDSET THEN
+        REPEAT
+          Attachment.GET(TempAttachment2."No.");
+          Attachment.CALCFIELDS("Attachment File");
+          TempAttachment.GET(TempAttachment2."No.");
+          TempAttachment.WizEmbeddAttachment(Attachment);
+          TempAttachment."No." := TempAttachment2."No.";
+          TempAttachment.MODIFY;
+        UNTIL TempAttachment2.NEXT = 0;
+    END;
+
+    PROCEDURE ClearDefaultAttendeeInfo@44();
+    BEGIN
+      TempAttendee.DELETEALL;
+      TempAttachment.DELETEALL;
+      TodoInteractionLanguage.DELETEALL;
+      "Interaction Template Code" := '';
+      "Language Code" := '';
+      "Attachment No." := 0;
+      Subject := '';
+      "Unit Cost (LCY)" := 0;
+      "Unit Duration (Min.)" := 0;
+      MODIFY;
+    END;
+
+    PROCEDURE GetAttendee@59(VAR Attendee@1000 : Record 5199);
+    BEGIN
+      Attendee.DELETEALL;
+      IF TempAttendee.FIND('-') THEN
+        REPEAT
+          Attendee := TempAttendee;
+          Attendee.INSERT;
+        UNTIL TempAttendee.NEXT = 0;
+    END;
+
+    PROCEDURE SetAttendee@49(VAR Attendee@1000 : Record 5199);
+    BEGIN
+      TempAttendee.DELETEALL;
+
+      IF Attendee.FINDSET THEN
+        REPEAT
+          TempAttendee := Attendee;
+          TempAttendee.INSERT;
+        UNTIL Attendee.NEXT = 0;
+    END;
+
+    PROCEDURE SetComments@53(VAR RMCommentLine@1001 : Record 5061);
+    BEGIN
+      RMCommentLineTmp.DELETEALL;
+
+      IF RMCommentLine.FINDSET THEN
+        REPEAT
+          RMCommentLineTmp := RMCommentLine;
+          RMCommentLineTmp.INSERT;
+        UNTIL RMCommentLine.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE StartWizard2@63();
+    BEGIN
+      "Wizard Contact Name" := GetContactName;
+      IF Cont.GET(GETFILTER("Contact No.")) THEN
+        "Wizard Contact Name" := Cont.Name
+      ELSE
+        IF Cont.GET(GETFILTER("Contact Company No.")) THEN
+          "Wizard Contact Name" := Cont.Name;
+
+      IF Campaign.GET(GETFILTER("Campaign No.")) THEN
+        "Wizard Campaign Description" := Campaign.Description;
+
+      IF SegHeader.GET(GETFILTER("Segment No.")) THEN
+        "Segment Description" := SegHeader.Description;
+
+      "Wizard Step" := "Wizard Step"::"1";
+      Duration := 1440 * 1000 * 60;
+
+      INSERT;
+
+      IF PAGE.RUNMODAL(PAGE::"Assign Activity",Rec) = ACTION::OK THEN;
+    END;
+
+    PROCEDURE CheckAssignActivityStatus@60();
+    BEGIN
+      IF "Activity Code" = '' THEN
+        ErrorMessage(Text051);
+      IF Date = 0D THEN
+        ErrorMessage(FIELDCAPTION(Date));
+      IF ("Team Code" = '') AND ("Salesperson Code" = '') THEN
+        ERROR(Text053,FIELDCAPTION("Salesperson Code"),FIELDCAPTION("Team Code"));
+      IF ("Team Code" <> '') AND
+         Activity.IncludesMeeting("Activity Code") AND
+         ("Team Meeting Organizer" = '')
+      THEN
+        ERROR(Text056,"Activity Code");
+    END;
+
+    PROCEDURE FinishAssignActivity@54();
+    VAR
+      TempRlshpMgtCommentLine@1003 : TEMPORARY Record 5061;
+      TempAttendee@1002 : TEMPORARY Record 5199;
+      TempToDoInteractionLanguage@1001 : TEMPORARY Record 5196;
+      TempAttachment@1000 : TEMPORARY Record 5062;
+    BEGIN
+      TempAttendee.DELETEALL;
+      IF "Team Meeting Organizer" <> '' THEN
+        TempAttendee.CreateAttendee(
+          TempAttendee,
+          "No.",10000,TempAttendee."Attendance Type"::"To-do Organizer",
+          TempAttendee."Attendee Type"::Salesperson,
+          "Team Meeting Organizer",
+          TRUE)
+      ELSE
+        IF "Salesperson Code" <> '' THEN
+          TempAttendee.CreateAttendee(
+            TempAttendee,
+            "No.",10000,TempAttendee."Attendance Type"::"To-do Organizer",
+            TempAttendee."Attendee Type"::Salesperson,
+            "Salesperson Code",
+            TRUE);
+      InsertTodo(
+        Rec,TempRlshpMgtCommentLine,TempAttendee,
+        TempToDoInteractionLanguage,TempAttachment,"Activity Code",FALSE);
+      DELETE;
+    END;
+
+    LOCAL PROCEDURE TransformFromCode20ToCode10@5(Code20Input@1000 : Code[20]) : Code[10];
+    BEGIN
+      IF STRLEN(Code20Input) > 10 THEN
+        EXIT('');
+      EXIT(COPYSTR(Code20Input,1,10));
+    END;
+
+    LOCAL PROCEDURE FillSalesPersonContact@8(VAR ToDoParameter@1000 : Record 5080;AttendeeParameter@1001 : Record 5199);
+    BEGIN
+      CASE AttendeeParameter."Attendee Type" OF
+        AttendeeParameter."Attendee Type"::Contact:
+          ToDoParameter.VALIDATE("Contact No.",AttendeeParameter."Attendee No.");
+        AttendeeParameter."Attendee Type"::Salesperson:
+          ToDoParameter.VALIDATE("Salesperson Code",TransformFromCode20ToCode10(AttendeeParameter."Attendee No."));
+      END;
+    END;
+
+    PROCEDURE SetRunFromForm@11();
+    BEGIN
+      RunFormCode := TRUE;
+    END;
+
+    LOCAL PROCEDURE IsCalledFromForm@29() : Boolean;
+    BEGIN
+      EXIT((CurrFieldNo <> 0) OR RunFormCode);
+    END;
+
+    LOCAL PROCEDURE OneDayDuration@31() : Integer;
+    BEGIN
+      EXIT(86400000); // 24 * 60 * 60 * 1000 = 86,400,000 ms in 24 hours
+    END;
+
+    LOCAL PROCEDURE GetCurrentUserTimeZone@32(VAR TimeZoneInfo@1006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo";TimeZoneID@1000 : Text);
+    VAR
+      TimeZoneInfoRussianStandard@1008 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo";
+    BEGIN
+      IF TimeZoneID = 'Russian Standard Time' THEN BEGIN
+        TimeZoneInfoRussianStandard := TimeZoneInfoRussianStandard.FindSystemTimeZoneById(TimeZoneID);
+        TimeZoneInfo := TimeZoneInfo.CreateCustomTimeZone(TimeZoneID,TimeZoneInfoRussianStandard.BaseUtcOffset,'','');
+      END ELSE
+        TimeZoneInfo := TimeZoneInfo.FindSystemTimeZoneById(TimeZoneID);
+    END;
+
+    LOCAL PROCEDURE InitializeExchangeAppointment@81(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR ExchangeWebServicesServer@1001 : Codeunit 5321);
+    VAR
+      TimeZoneInfo@1003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo";
+    BEGIN
+      SetupExchangeService(ExchangeWebServicesServer);
+      ExchangeWebServicesServer.CreateAppointment(Appointment);
+      GetCurrentUserTimeZone(TimeZoneInfo,ExchangeWebServicesServer.GetCurrentUserTimeZone);
+      UpdateAppointment(Appointment,TimeZoneInfo);
+    END;
+
+    LOCAL PROCEDURE UpdateAppointmentSalesPersonList@82(VAR SalesPersonList@1000 : Text;AddSalesPersonName@1001 : Text[50]);
+    BEGIN
+      IF AddSalesPersonName <> '' THEN
+        IF SalesPersonList = '' THEN
+          SalesPersonList := AddSalesPersonName
+        ELSE
+          SalesPersonList += ', ' + AddSalesPersonName ;
+    END;
+
+    LOCAL PROCEDURE SaveAppointment@52(VAR Appointment@1001 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment");
+    BEGIN
+      Appointment.SendAppointment;
+    END;
+
+    PROCEDURE UpdateAppointment@61(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";TimeZoneInfo@1002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.TimeZoneInfo");
+    VAR
+      DateTime@1001 : DateTime;
+    BEGIN
+      Appointment.Subject := Description;
+      Appointment.Location := Location;
+      DateTime := CREATEDATETIME(Date,"Start Time");
+      Appointment.MeetingStart := DateTime;
+      IF "All Day Event" THEN
+        Appointment.IsAllDayEvent := TRUE
+      ELSE BEGIN
+        DateTime := CREATEDATETIME("Ending Date","Ending Time");
+        Appointment.MeetingEnd := DateTime;
+      END;
+      Appointment.StartTimeZone := TimeZoneInfo;
+      Appointment.EndTimeZone := TimeZoneInfo;
+    END;
+
+    PROCEDURE SetupExchangeService@62(VAR ExchangeWebServicesServer@1000 : Codeunit 5321);
+    VAR
+      User@1001 : Record 2000000120;
+    BEGIN
+      COMMIT;
+      User.SETRANGE("User Name",USERID);
+      IF NOT User.FINDFIRST AND NOT Initialize(ExchangeWebServicesServer,User."Authentication Email") THEN
+        IF NOT InitializeServiceWithCredentials(ExchangeWebServicesServer) THEN
+          ERROR('');
+    END;
+
+    LOCAL PROCEDURE MakeAppointmentBody@43(ToDo@1001 : Record 5080;SalespersonsList@1000 : Text;SalespersonName@1002 : Text[50]) : Text;
+    BEGIN
+      EXIT(
+        STRSUBSTNO(Text015,SalespersonsList) + '<br/><br/>' +
+        STRSUBSTNO(Text016,FORMAT(ToDo.Date),FORMAT(ToDo."Start Time"),FORMAT(ToDo.Location)) + '<br/><br/>' +
+        Text017 + '<br/>' +
+        SalespersonName + '<br/>' +
+        FORMAT(TODAY) + ' ' + FORMAT(TIME));
+    END;
+
+    LOCAL PROCEDURE SetAttendeeInvitationSent@76(VAR Attendee@1000 : Record 5199);
+    BEGIN
+      Attendee."Invitation Sent" := TRUE;
+      Attendee.MODIFY;
+    END;
+
+    PROCEDURE AddAppointmentAttendee@70(VAR Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";VAR Attendee@1001 : Record 5199;Email@1002 : Text);
+    BEGIN
+      IF Attendee."Attendance Type" = Attendee."Attendance Type"::Required THEN
+        Appointment.AddRequiredAttendee(Email)
+      ELSE
+        Appointment.AddOptionalAttendee(Email);
+      SetAttendeeInvitationSent(Attendee);
+    END;
+
+    LOCAL PROCEDURE ProcessAttendeeAppointment@72(ToDo@1002 : Record 5080;VAR Attendee@1004 : Record 5199);
+    VAR
+      ToDo2@1003 : Record 5080;
+      Salesperson@1006 : Record 13;
+      Salesperson2@1005 : Record 13;
+      ExchangeWebServicesServer@1001 : Codeunit 5321;
+      Mail@1009 : Codeunit 397;
+      Appointment@1000 : DotNet "'Microsoft.Dynamics.Nav.EwsWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Exchange.IAppointment";
+      SalesPersonList@1007 : Text;
+      Body@1008 : Text;
+    BEGIN
+      IF CreateExchangeAppointment THEN
+        InitializeExchangeAppointment(Appointment,ExchangeWebServicesServer);
+      REPEAT
+        IF FindAttendeeTodo(ToDo2,Attendee) THEN
+          IF Attendee."Attendee Type" = Attendee."Attendee Type"::Salesperson THEN
+            IF Salesperson2.GET(ToDo2."Salesperson Code") AND
+               Salesperson.GET(ToDo."Salesperson Code")
+            THEN
+              IF CreateExchangeAppointment THEN BEGIN
+                UpdateAppointmentSalesPersonList(SalesPersonList,Salesperson2.Name);
+                IF Salesperson2."E-Mail" <> '' THEN
+                  AddAppointmentAttendee(Appointment,Attendee,Salesperson2."E-Mail");
+              END ELSE BEGIN
+                Body := MakeAppointmentBody(ToDo,Salesperson2.Name,Salesperson.Name);
+                IF Mail.NewMessage(Salesperson2."E-Mail",'','',ToDo2.Description,Body,'',FALSE) THEN
+                  SetAttendeeInvitationSent(Attendee)
+                ELSE
+                  MESSAGE(Text023,Attendee."Attendee Name");
+              END
+            ELSE BEGIN
+              LogTodoInteraction(ToDo,ToDo2,TRUE);
+              SetAttendeeInvitationSent(Attendee);
+            END;
+      UNTIL Attendee.NEXT = 0;
+      IF CreateExchangeAppointment AND (SalesPersonList <> '') THEN BEGIN
+        Body := MakeAppointmentBody(ToDo,SalesPersonList,Salesperson.Name);
+        Appointment.Body := Body;
+        SaveAppointment(Appointment)
+      END;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE InitializeServiceWithCredentials@73(VAR ExchangeWebServicesServer@1001 : Codeunit 5321);
+    VAR
+      TempOfficeAdminCredentials@1000 : TEMPORARY Record 1612;
+      WebCredentials@1004 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials";
+      WebCredentialsLogin@1002 : Text[250];
+    BEGIN
+      TempOfficeAdminCredentials.INIT;
+      TempOfficeAdminCredentials.INSERT;
+      COMMIT;
+      CLEARLASTERROR;
+      IF PAGE.RUNMODAL(PAGE::"Office 365 Credentials",TempOfficeAdminCredentials) <> ACTION::LookupOK THEN
+        ERROR('');
+      WebCredentialsLogin := TempOfficeAdminCredentials.Email;
+      WebCredentials := WebCredentials.WebCredentials(WebCredentialsLogin,TempOfficeAdminCredentials.Password);
+      TempOfficeAdminCredentials.DELETE;
+      ExchangeWebServicesServer.Initialize(
+        WebCredentialsLogin,ExchangeWebServicesServer.ProdEndpoint,WebCredentials,FALSE);
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE Initialize@34(VAR ExchangeWebServicesServer@1004 : Codeunit 5321;AuthenticationEmail@1003 : Text[250]);
+    VAR
+      ExchangeServiceSetup@1000 : Record 5324;
+      AzureADMgt@1001 : Codeunit 6300;
+      AccessToken@1002 : Text;
+    BEGIN
+      AccessToken := AzureADMgt.GetAccessToken(AzureADMgt.GetO365Resource,AzureADMgt.GetO365ResourceName,FALSE);
+
+      IF AccessToken <> '' THEN BEGIN
+        ExchangeWebServicesServer.InitializeWithOAuthToken(AccessToken,ExchangeWebServicesServer.GetEndpoint);
+        EXIT;
+      END;
+
+      ExchangeServiceSetup.GET;
+
+      ExchangeWebServicesServer.InitializeWithCertificate(
+        ExchangeServiceSetup."Azure AD App. ID",ExchangeServiceSetup."Azure AD App. Cert. Thumbprint",
+        ExchangeServiceSetup."Azure AD Auth. Endpoint",ExchangeServiceSetup."Exchange Service Endpoint",
+        ExchangeServiceSetup."Exchange Resource Uri");
+
+      ExchangeWebServicesServer.SetImpersonatedIdentity(AuthenticationEmail);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

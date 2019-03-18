@@ -1,0 +1,72 @@
+﻿OBJECT Page 9817 Permission Sets FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Berechtigungssätze;
+               ENU=Permission Sets];
+    SourceTable=Table2000000053;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       IF User."User Name" <> '' THEN
+                         CurrPage.CAPTION := User."User Name";
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                CaptionML=[DEU=Benutzerberechtigungen;
+                           ENU=User Permissions];
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=PermissionSet;
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                ToolTipML=[DEU=Gibt die ID einer Sicherheitsrolle an, die dieser Windows-Anmeldung in der aktuellen Datenbank zugewiesen wurde.;
+                           ENU=Specifies the ID of a security role that has been assigned to this Windows login in the current database.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Role ID" }
+
+    { 4   ;2   ;Field     ;
+                Name=Description;
+                DrillDown=No;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ToolTipML=[DEU=Gibt den Namen der Sicherheitsrolle an, die für diese Windows-Anmeldung in der aktuellen Datenbank vergeben wurde.;
+                           ENU=Specifies the name of the security role that has been given to this Windows login in the current database.];
+                SourceExpr="Role Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                Name=Company;
+                CaptionML=[DEU=Unternehmen;
+                           ENU=Company];
+                ToolTipML=[DEU=Gibt den Namen des Unternehmens an, auf das die Rolle für diese Windows-Anmeldung beschränkt ist.;
+                           ENU=Specifies the name of the company that this role is limited to for this Windows login.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Company Name" }
+
+  }
+  CODE
+  {
+    VAR
+      User@1000 : Record 2000000120;
+
+    BEGIN
+    END.
+  }
+}
+

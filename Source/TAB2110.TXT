@@ -1,0 +1,59 @@
+﻿OBJECT Table 2110 O365 Sales Initial Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anfängliche Einrichtung O365-Verkauf;
+               ENU=O365 Sales Initial Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Hauptschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Payment Reg. Template Name;Code10  ;TableRelation="Gen. Journal Template".Name;
+                                                   CaptionML=[DEU=Zahlungsregistrierung Vorlagenname;
+                                                              ENU=Payment Reg. Template Name] }
+    { 3   ;   ;Payment Reg. Batch Name;Code10     ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Payment Reg. Template Name));
+                                                   CaptionML=[DEU=Zahlungsregistrierung Buch.-Blattname;
+                                                              ENU=Payment Reg. Batch Name] }
+    { 4   ;   ;Is initialized      ;Boolean       ;CaptionML=[DEU=Ist initialisiert;
+                                                              ENU=Is initialized] }
+    { 5   ;   ;Default Customer Template;Code10   ;TableRelation="Config. Template Header".Code WHERE (Table ID=CONST(18));
+                                                   CaptionML=[DEU=Standarddebitorenvorlage;
+                                                              ENU=Default Customer Template] }
+    { 6   ;   ;Default Item Template;Code10       ;TableRelation="Config. Template Header".Code WHERE (Table ID=CONST(27));
+                                                   CaptionML=[DEU=Standardartikelvorlage;
+                                                              ENU=Default Item Template] }
+    { 7   ;   ;Default Payment Terms Code;Code10  ;TableRelation="Payment Terms";
+                                                   CaptionML=[DEU=Standard-Zlg.-Bedingungscode;
+                                                              ENU=Default Payment Terms Code] }
+    { 8   ;   ;Default Payment Method Code;Code10 ;TableRelation="Payment Method";
+                                                   CaptionML=[DEU=Standard-Zahlungsformcode;
+                                                              ENU=Default Payment Method Code] }
+    { 9   ;   ;Sales Invoice No. Series;Code10    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Verkaufsrechnungs-Nummernserie;
+                                                              ENU=Sales Invoice No. Series] }
+    { 10  ;   ;Posted Sales Inv. No. Series;Code10;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gebuchte Verkaufsrechnungs-Nummernserie;
+                                                              ENU=Posted Sales Inv. No. Series] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

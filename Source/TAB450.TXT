@@ -1,0 +1,41 @@
+﻿OBJECT Table 450 Bar Chart Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Balkendiagrammpuffer;
+               ENU=Bar Chart Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Series No.          ;Integer       ;CaptionML=[DEU=Seriennummer;
+                                                              ENU=Series No.] }
+    { 2   ;   ;Column No.          ;Integer       ;CaptionML=[DEU=Spaltennr.;
+                                                              ENU=Column No.] }
+    { 3   ;   ;Y Value             ;Decimal       ;CaptionML=[DEU=Y-Wert;
+                                                              ENU=Y Value] }
+    { 4   ;   ;X Value             ;Text100       ;CaptionML=[DEU=X-Wert;
+                                                              ENU=X Value] }
+    { 5   ;   ;Tag                 ;Text250       ;CaptionML=[DEU=Marke;
+                                                              ENU=Tag] }
+  }
+  KEYS
+  {
+    {    ;Series No.                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

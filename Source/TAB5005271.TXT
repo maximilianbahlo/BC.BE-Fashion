@@ -1,0 +1,158 @@
+﻿OBJECT Table 5005271 Delivery Reminder Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVDACH7.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               DeliveryReminderHeader.GET("Document No.");
+               "Attached to Line No." := 0;
+             END;
+
+    OnDelete=BEGIN
+               DeliveryReminderLine.RESET;
+               DeliveryReminderLine.SETCURRENTKEY("Document No.","Attached to Line No.");
+               DeliveryReminderLine.SETRANGE("Document No.","Document No.");
+               DeliveryReminderLine.SETRANGE("Attached to Line No.","Line No.");
+               DeliveryReminderLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Lieferanmahnungszeile;
+               ENU=Delivery Reminder Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Delivery Reminder Header";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 3   ;   ;Order No.           ;Code20        ;TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Bestellnummer;
+                                                              ENU=Order No.];
+                                                   Editable=No }
+    { 4   ;   ;Order Line No.      ;Integer       ;CaptionML=[DEU=Bestellzeilennr.;
+                                                              ENU=Order Line No.];
+                                                   Editable=No }
+    { 5   ;   ;Type                ;Option        ;OnValidate=BEGIN
+                                                                TempType := Type;
+                                                                INIT;
+                                                                Type := TempType;
+                                                              END;
+
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Artikel,,WG/Anlage";
+                                                                    ENU=" ,Account (G/L),Item,,Fixed Asset"];
+                                                   OptionString=[ ,Account (G/L),Item,,Fixed Asset] }
+    { 6   ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(" ")) "Standard Text"
+                                                                 ELSE IF (Type=CONST("Account (G/L)")) "G/L Account"
+                                                                 ELSE IF (Type=CONST(Item)) Item
+                                                                 ELSE IF (Type=CONST(3)) Resource
+                                                                 ELSE IF (Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   OnValidate=BEGIN
+                                                                IF "No." = '' THEN
+                                                                  EXIT;
+
+                                                                TESTFIELD(Type,Type::" ");
+
+                                                                StandardText.GET("No.");
+                                                                Description := StandardText.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 7   ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 8   ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 9   ;   ;Unit of Measure     ;Text10        ;CaptionML=[DEU=Einheit;
+                                                              ENU=Unit of Measure];
+                                                   Editable=No }
+    { 10  ;   ;Reorder Quantity    ;Decimal       ;CaptionML=[DEU=Bestellmenge;
+                                                              ENU=Reorder Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 11  ;   ;Remaining Quantity  ;Decimal       ;CaptionML=[DEU=Restmenge;
+                                                              ENU=Remaining Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 12  ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
+                                                                IF Quantity <> 0 THEN BEGIN
+                                                                  TESTFIELD(Type);
+                                                                  TESTFIELD("No.");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 13  ;   ;Reminder Level      ;Integer       ;OnValidate=BEGIN
+                                                                IF "Reminder Level" <> 0 THEN
+                                                                  TESTFIELD(Type);
+                                                              END;
+
+                                                   CaptionML=[DEU=Mahnstufe;
+                                                              ENU=Reminder Level];
+                                                   MinValue=0 }
+    { 14  ;   ;Order Date          ;Date          ;CaptionML=[DEU=Bestelldatum;
+                                                              ENU=Order Date];
+                                                   Editable=No }
+    { 15  ;   ;Expected Receipt Date;Date         ;CaptionML=[DEU=Erwartetes Wareneingangsdatum;
+                                                              ENU=Expected Receipt Date];
+                                                   Editable=No }
+    { 16  ;   ;Days overdue        ;Integer       ;OnValidate=BEGIN
+                                                                IF "Reminder Level" <> 0 THEN
+                                                                  TESTFIELD(Type);
+                                                              END;
+
+                                                   CaptionML=[DEU=Tage überfällig;
+                                                              ENU=Days overdue];
+                                                   Editable=No }
+    { 17  ;   ;Attached to Line No.;Integer       ;CaptionML=[DEU=Gehört zu Zeilennr.;
+                                                              ENU=Attached to Line No.];
+                                                   Editable=No }
+    { 18  ;   ;Vendor Item No.     ;Text20        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 19  ;   ;Requested Receipt Date;Date        ;CaptionML=[DEU=Gewünschtes Wareneingangsdatum;
+                                                              ENU=Requested Receipt Date];
+                                                   Editable=No }
+    { 20  ;   ;Promised Receipt Date;Date         ;CaptionML=[DEU=Zugesagtes Wareneingangsdatum;
+                                                              ENU=Promised Receipt Date];
+                                                   Editable=No }
+    { 21  ;   ;Del. Rem. Date Field;Option        ;CaptionML=[DEU=Lief.-Mahnung Datumsfeld;
+                                                              ENU=Del. Rem. Date Field];
+                                                   OptionCaptionML=[DEU=" ,Gewünschtes Wareneingangsdatum,Zugesagtes Wareneingangsdatum,Erwartetes Wareneingangsdatum";
+                                                                    ENU=" ,Requested Receipt Date,Promised Receipt Date,Expected Receipt Date"];
+                                                   OptionString=[ ,Requested Receipt Date,Promised Receipt Date,Expected Receipt Date];
+                                                   ValuesAllowed=[Requested Receipt Date;Promised Receipt Date;Expected Receipt Date];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Document No.,Attached to Line No.        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      DeliveryReminderHeader@1140000 : Record 5005270;
+      DeliveryReminderLine@1140001 : Record 5005271;
+      StandardText@1140002 : Record 7;
+      TempType@1140004 : Integer;
+
+    BEGIN
+    END.
+  }
+}
+

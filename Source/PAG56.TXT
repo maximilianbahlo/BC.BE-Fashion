@@ -1,0 +1,147 @@
+﻿OBJECT Page 56 Purchase Orders
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bestellungen;
+               ENU=Purchase Orders];
+    SourceTable=Table39;
+    SourceTableView=WHERE(Document Type=FILTER(Order));
+    DataCaptionFields=No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 32      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 50;
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  No.=FIELD(Document No.);
+                      Image=View }
+      { 33      ;2   ;Action    ;
+                      AccessByPermission=TableData 27=R;
+                      CaptionML=[DEU=Reservierungsposten;
+                                 ENU=Reservation Entries];
+                      Image=ReservationLedger;
+                      OnAction=BEGIN
+                                 ShowReservationEntries(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
+                           ENU=Specifies the number of a general ledger account, item, additional cost, or fixed asset, depending on what you selected in the Type field.];
+                ApplicationArea=#Suite;
+                SourceExpr="No." }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens je nach der Auswahl im Feld "Art" an.;
+                           ENU=Specifies a description of the entry, depending on what you chose in the Type field.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU="Enthält das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfügbar sind. Wenn Sie das Feld leer lassen, wird es folgendermaßen berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
+                           ENU="Specifies the date you expect the items to be available in your warehouse. If you leave the field blank, it will be calculated as follows: Planned Receipt Date + Safety Lead Time + Inbound Warehouse Handling Time = Expected Receipt Date."];
+                ApplicationArea=#Suite;
+                SourceExpr="Expected Receipt Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Artikel liefert.;
+                           ENU=Specifies the number of the vendor who will delivers the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document No." }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode der Beträge in der Einkaufszeile an.;
+                           ENU=Specifies the code of the currency of the amounts on the purchase line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels an, die in der Zeile angegeben werden.;
+                           ENU=Specifies the number of units of the item that will be specified on the line.];
+                SourceExpr=Quantity }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten in der Auftragszeile an, die noch nicht geliefert wurden.;
+                           ENU=Specifies how many units on the order line have not yet been received.];
+                SourceExpr="Outstanding Quantity" }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an, der für die Einkaufszeile gilt.;
+                           ENU=Specifies the unit of measure code that is valid for the purchase line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag in der Währung an, die im Feld "Währungscode" festgelegt ist.;
+                           ENU=Specifies the amount in the currency that is specified in the Currency Code field.];
+                ApplicationArea=#Suite;
+                SourceExpr=Amount }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EK-Preis einer Artikeleinheit an.;
+                           ENU=Specifies the direct cost of one item unit.];
+                SourceExpr="Direct Unit Cost" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the line discount percentage that is valid for the item on the line.];
+                SourceExpr="Line Discount %" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

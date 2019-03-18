@@ -1,0 +1,54 @@
+﻿OBJECT Page 5120 Sales Cycle Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsprozess-Statistik;
+               ENU=Sales Cycle Statistics];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5090;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Verkaufschancen an, die mit dem Verkaufsprozess erzeugt wurden. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the number of opportunities that you have created using the sales cycle. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="No. of Opportunities" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den erwarteten Wert aller offenen Verkaufschancen an, die Sie dem Verkaufsprozess zugeordnet haben. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the estimated value of all the open opportunities that you have assigned to the sales cycle. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Estimated Value (LCY)" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den berechneten aktuellen Wert aller offenen Verkaufschancen an, die Sie dem Verkaufsprozess zugeordnet haben. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the calculated current value of all the open opportunities that you have assigned to the sales cycle. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Calcd. Current Value (LCY)" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

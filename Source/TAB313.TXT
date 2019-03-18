@@ -1,0 +1,235 @@
+﻿OBJECT Table 313 Inventory Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00,NAVDACH9.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5896=m;
+    CaptionML=[DEU=Lager Einrichtung;
+               ENU=Inventory Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Automatic Cost Posting;Boolean     ;OnValidate=VAR
+                                                                GLSetup@1000 : Record 98;
+                                                              BEGIN
+                                                                IF "Automatic Cost Posting" THEN BEGIN
+                                                                  IF GLSetup.GET THEN
+                                                                    IF NOT GLSetup."Use Legacy G/L Entry Locking" THEN
+                                                                      MESSAGE(Text006,
+                                                                        FIELDCAPTION("Automatic Cost Posting"),
+                                                                        "Automatic Cost Posting",
+                                                                        GLSetup.FIELDCAPTION("Use Legacy G/L Entry Locking"),
+                                                                        GLSetup.TABLECAPTION,
+                                                                        GLSetup."Use Legacy G/L Entry Locking");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Automatische Lagerbuchung;
+                                                              ENU=Automatic Cost Posting] }
+    { 3   ;   ;Location Mandatory  ;Boolean       ;AccessByPermission=TableData 14=R;
+                                                   CaptionML=[DEU=Lagerort notwendig;
+                                                              ENU=Location Mandatory] }
+    { 4   ;   ;Item Nos.           ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Artikelnummern;
+                                                              ENU=Item Nos.] }
+    { 30  ;   ;Automatic Cost Adjustment;Option   ;OnValidate=BEGIN
+                                                                IF "Automatic Cost Adjustment" <> "Automatic Cost Adjustment"::Never THEN BEGIN
+                                                                  Item.SETCURRENTKEY("Cost is Adjusted","Allow Online Adjustment");
+                                                                  Item.SETRANGE("Cost is Adjusted",FALSE);
+                                                                  Item.SETRANGE("Allow Online Adjustment",FALSE);
+
+                                                                  UpdateInvtAdjmtEntryOrder;
+
+                                                                  InvtAdjmtEntryOrder.SETCURRENTKEY("Cost is Adjusted","Allow Online Adjustment");
+                                                                  InvtAdjmtEntryOrder.SETRANGE("Cost is Adjusted",FALSE);
+                                                                  InvtAdjmtEntryOrder.SETRANGE("Allow Online Adjustment",FALSE);
+                                                                  InvtAdjmtEntryOrder.SETRANGE("Is Finished",TRUE);
+
+                                                                  IF NOT (Item.ISEMPTY AND InvtAdjmtEntryOrder.ISEMPTY) THEN
+                                                                    MESSAGE(Text000);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Automatische Lagerregulierung;
+                                                              ENU=Automatic Cost Adjustment];
+                                                   OptionCaptionML=[DEU=Nie,Tag,Woche,Monat,Quartal,Jahr,Immer;
+                                                                    ENU=Never,Day,Week,Month,Quarter,Year,Always];
+                                                   OptionString=Never,Day,Week,Month,Quarter,Year,Always }
+    { 40  ;   ;Prevent Negative Inventory;Boolean ;CaptionML=[DEU=Negativen Lagerbestand verhindern;
+                                                              ENU=Prevent Negative Inventory] }
+    { 5700;   ;Transfer Order Nos. ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5740=R;
+                                                   CaptionML=[DEU=Umlag.-Auftragsnummern;
+                                                              ENU=Transfer Order Nos.] }
+    { 5701;   ;Posted Transfer Shpt. Nos.;Code10  ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5740=R;
+                                                   CaptionML=[DEU=Geb. Umlag.-Ausgangsnummern;
+                                                              ENU=Posted Transfer Shpt. Nos.] }
+    { 5702;   ;Posted Transfer Rcpt. Nos.;Code10  ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5740=R;
+                                                   CaptionML=[DEU=Geb. Umlag.-Eingangsnummern;
+                                                              ENU=Posted Transfer Rcpt. Nos.] }
+    { 5703;   ;Copy Comments Order to Shpt.;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 5740=R;
+                                                   CaptionML=[DEU=Bem. Uml.-Auftr. in Ausg. kop.;
+                                                              ENU=Copy Comments Order to Shpt.] }
+    { 5704;   ;Copy Comments Order to Rcpt.;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 5740=R;
+                                                   CaptionML=[DEU=Bem. Uml.-Auftr. in Eing. kop.;
+                                                              ENU=Copy Comments Order to Rcpt.] }
+    { 5718;   ;Nonstock Item Nos.  ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5718=R;
+                                                   CaptionML=[DEU=Katalogartikelnummern;
+                                                              ENU=Nonstock Item Nos.] }
+    { 5790;   ;Outbound Whse. Handling Time;DateFormula;
+                                                   AccessByPermission=TableData 14=R;
+                                                   CaptionML=[DEU=Ausgeh. Lagerdurchlaufzeit;
+                                                              ENU=Outbound Whse. Handling Time] }
+    { 5791;   ;Inbound Whse. Handling Time;DateFormula;
+                                                   AccessByPermission=TableData 14=R;
+                                                   CaptionML=[DEU=Eingeh. Lagerdurchlaufzeit;
+                                                              ENU=Inbound Whse. Handling Time] }
+    { 5800;   ;Expected Cost Posting to G/L;Boolean;
+                                                   OnValidate=VAR
+                                                                ChangeExpCostPostToGL@1000 : Codeunit 5811;
+                                                              BEGIN
+                                                                IF "Expected Cost Posting to G/L" <> xRec."Expected Cost Posting to G/L" THEN
+                                                                  IF ItemLedgEntry.FINDFIRST THEN BEGIN
+                                                                    ChangeExpCostPostToGL.ChangeExpCostPostingToGL(Rec,"Expected Cost Posting to G/L");
+                                                                    FIND;
+                                                                  END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Soll-Kosten buchen;
+                                                              ENU=Expected Cost Posting to G/L] }
+    { 5804;   ;Average Cost Calc. Type;Option     ;InitValue=Item;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Average Cost Calc. Type");
+                                                                IF "Average Cost Calc. Type" <> xRec."Average Cost Calc. Type" THEN
+                                                                  UpdateAvgCostItemSettings(FIELDCAPTION("Average Cost Calc. Type"),FORMAT("Average Cost Calc. Type"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Einst.-Pr.(durchschn.)Ber.-Art;
+                                                              ENU=Average Cost Calc. Type];
+                                                   OptionCaptionML=[DEU=" ,Artikel,Artikel & Lagerort & Variante";
+                                                                    ENU=" ,Item,Item & Location & Variant"];
+                                                   OptionString=[ ,Item,Item & Location & Variant];
+                                                   NotBlank=Yes }
+    { 5805;   ;Average Cost Period ;Option        ;InitValue=Day;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Average Cost Period");
+                                                                IF "Average Cost Period" <> xRec."Average Cost Period" THEN
+                                                                  UpdateAvgCostItemSettings(FIELDCAPTION("Average Cost Period"),FORMAT("Average Cost Period"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Durchschnittskostenperiode;
+                                                              ENU=Average Cost Period];
+                                                   OptionCaptionML=[DEU=" ,Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode";
+                                                                    ENU=" ,Day,Week,Month,Quarter,Year,Accounting Period"];
+                                                   OptionString=[ ,Day,Week,Month,Quarter,Year,Accounting Period];
+                                                   NotBlank=Yes }
+    { 7101;   ;Item Group Dimension Code;Code20   ;TableRelation=Dimension;
+                                                   CaptionML=[DEU=Artikelgruppen-Dimensionscode;
+                                                              ENU=Item Group Dimension Code] }
+    { 7300;   ;Inventory Put-away Nos.;Code10     ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7340=R;
+                                                   CaptionML=[DEU=Einlagerungsnummern;
+                                                              ENU=Inventory Put-away Nos.] }
+    { 7301;   ;Inventory Pick Nos. ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7342=R;
+                                                   CaptionML=[DEU=Kommissionierungsnummern;
+                                                              ENU=Inventory Pick Nos.] }
+    { 7302;   ;Posted Invt. Put-away Nos.;Code10  ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7340=R;
+                                                   CaptionML=[DEU=Geb. Einlagerungsnummern;
+                                                              ENU=Posted Invt. Put-away Nos.] }
+    { 7303;   ;Posted Invt. Pick Nos.;Code10      ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7342=R;
+                                                   CaptionML=[DEU=Geb. Kommissionierungsnummern;
+                                                              ENU=Posted Invt. Pick Nos.] }
+    { 7304;   ;Inventory Movement Nos.;Code10     ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7331=R;
+                                                   CaptionML=[DEU=Nummern für Lagerbestandsumlagerung;
+                                                              ENU=Inventory Movement Nos.] }
+    { 7305;   ;Registered Invt. Movement Nos.;Code10;
+                                                   TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7331=R;
+                                                   CaptionML=[DEU=Reg. Nummern für Lagerbestandsumlagerung;
+                                                              ENU=Registered Invt. Movement Nos.] }
+    { 7306;   ;Internal Movement Nos.;Code10      ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 7331=R;
+                                                   CaptionML=[DEU=Interne Umlagerungsnummern;
+                                                              ENU=Internal Movement Nos.] }
+    { 5005350;;Phys. Inv. Order Nos.;Code10       ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Inventurauftrag Nummern;
+                                                              ENU=Phys. Inv. Order Nos.] }
+    { 5005352;;Posted Phys. Inv. Order Nos.;Code10;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Inventurauftrag Nummern;
+                                                              ENU=Posted Phys. Inv. Order Nos.] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ItemLedgEntry@1000 : Record 32;
+      Text000@1001 : TextConst 'DEU=Einige nicht regulierte Wertposten werden mit der neuen Einstellung nicht abgedeckt. Führen Sie zu deren Regulierung einmalig den Batchauftrag ''Lagerreg. fakt. Einst. Preise'' aus.;ENU=Some unadjusted value entries will not be covered with the new setting. You must run the Adjust Cost - Item Entries batch job once to adjust these.';
+      Item@1002 : Record 27;
+      InvtAdjmtEntryOrder@1003 : Record 5896;
+      Text001@1005 : TextConst 'DEU=Wenn Sie die %1 ändern, muss das Programm alle Artikelposten regulieren.;ENU=If you change the %1, the program must adjust all item entries.';
+      Text002@1006 : TextConst 'DEU=Die Regulierung aller Artikel kann mehrere Stunden in Anspruch nehmen.\;ENU=The adjustment of all entries can take several hours.\';
+      Text003@1007 : TextConst 'DEU=Möchten Sie die %1 wirklich ändern?;ENU=Do you really want to change the %1?';
+      Text004@1008 : TextConst 'DEU=Das Programm hat die Änderung abgebrochen, die zu einer Regulierung aller Artikel geführt hätte.;ENU=The program has cancelled the change that would have caused an adjustment of all items.';
+      Text005@1009 : TextConst 'DEU=%1 wurde zu %2 geändert. Sie sollten jetzt %3 ausführen.;ENU=%1 has been changed to %2. You should now run %3.';
+      ObjTransl@1011 : Record 377;
+      Text006@1004 : TextConst 'DEU=Das Feld ''%1'' darf nicht auf ''%2'' festgelegt werden, wenn das Feld ''%3'' in der Tabelle ''%4'' auf ''%5'' festgelegt ist, da dies zu einem Deadlock führen kann.;ENU=The field %1 should not be set to %2 if field %3 in %4 table is set to %5 because of possibility of deadlocks.';
+
+    LOCAL PROCEDURE UpdateInvtAdjmtEntryOrder@2();
+    VAR
+      InvtAdjmtEntryOrder@1000 : Record 5896;
+    BEGIN
+      InvtAdjmtEntryOrder.SETCURRENTKEY("Cost is Adjusted","Allow Online Adjustment");
+      InvtAdjmtEntryOrder.SETRANGE("Cost is Adjusted",FALSE);
+      InvtAdjmtEntryOrder.SETRANGE("Allow Online Adjustment",FALSE);
+      InvtAdjmtEntryOrder.SETRANGE("Is Finished",FALSE);
+      InvtAdjmtEntryOrder.SETRANGE("Order Type",InvtAdjmtEntryOrder."Order Type"::Production);
+      InvtAdjmtEntryOrder.MODIFYALL("Allow Online Adjustment",TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateAvgCostItemSettings@1(FieldCaption@1000 : Text[80];FieldValue@1001 : Text[80]);
+    BEGIN
+      IF NOT
+         CONFIRM(
+           STRSUBSTNO(
+             Text001 +
+             Text002 +
+             Text003,FieldCaption),FALSE)
+      THEN
+        ERROR(Text004);
+
+      CODEUNIT.RUN(CODEUNIT::"Change Average Cost Setting",Rec);
+
+      MESSAGE(
+        Text005,FieldCaption,FieldValue,
+        ObjTransl.TranslateObject(ObjTransl."Object Type"::Report,REPORT::"Adjust Cost - Item Entries"));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,49 @@
+﻿OBJECT Page 5179 Purch. Archive Comment Sheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comment Sheet];
+    SourceTable=Table5125;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Versionsnummer des archivierten Belegs an.;
+                           ENU=Specifies the version number of the archived document.];
+                SourceExpr=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegzeilennummer des Angebots oder Auftrags an, auf den sich die Bemerkung bezieht.;
+                           ENU=Specifies the document line number of the quote or order to which the comment applies.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer für die Bemerkung an.;
+                           ENU=Specifies the line number for the comment.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

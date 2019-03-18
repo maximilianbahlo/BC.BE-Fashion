@@ -1,0 +1,89 @@
+﻿OBJECT Page 428 Shipping Agents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller;
+               ENU=Shipping Agents];
+    SourceTable=Table291;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 14      ;2   ;Action    ;
+                      Name=ShippingAgentServices;
+                      CaptionML=[DEU=&Zustellertransportarten;
+                                 ENU=Shipping A&gent Services];
+                      ToolTipML=[DEU=Zeigt die Arten der Dienste, die Ihr Zusteller anbieten kann, und ihre Transportzeit an.;
+                                 ENU=View the types of services that your shipping agent can offer you and their shipping time.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5790;
+                      RunPageLink=Shipping Agent Code=FIELD(Code);
+                      Image=CheckList }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Zustellercode fest.;
+                           ENU=Specifies a shipping agent code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Zustellers an.;
+                           ENU=Specifies a description of the shipping agent.];
+                ApplicationArea=#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Internetadresse des Zustellers an.;
+                           ENU=Specifies an Internet address for the shipping agent.];
+                ApplicationArea=#Suite;
+                SourceExpr="Internet Address" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Konto- bzw. Kundennummer an, die der Zusteller Ihrem Unternehmen zugeordnet hat.;
+                           ENU=Specifies the account number that the shipping agent has assigned to your company.];
+                ApplicationArea=#Suite;
+                SourceExpr="Account No.";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

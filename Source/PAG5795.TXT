@@ -1,0 +1,142 @@
+﻿OBJECT Page 5795 Registered Put-away
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Registrierte Einlagerung;
+               ENU=Registered Put-away];
+    InsertAllowed=No;
+    SourceTable=Table5772;
+    SourceTableView=WHERE(Type=CONST(Put-away));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 SetWhseLocationFilter;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 100     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einlagerung;
+                                 ENU=&Put-away];
+                      Image=CreatePutAway }
+      { 101     ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      Image=OpportunitiesList;
+                      OnAction=BEGIN
+                                 LookupRegisteredActivityHeader("Location Code",Rec);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Rgstrd. Whse. Activity Header),
+                                  Type=FIELD(Type),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die registrierte Lageraktivitätsnummer an.;
+                           ENU=Specifies the registered warehouse activity number.];
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lageraktivitätsnummer an, von der aus die Aktivität registriert wurde.;
+                           ENU=Specifies the warehouse activity number from which the activity was registered.];
+                SourceExpr="Whse. Activity No.";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerortes an, in dem die registrierte Lageraktivität erfolgt ist.;
+                           ENU=Specifies the code of the location in which the registered warehouse activity occurred.];
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Objekt unterstützt die Anwendungsinfrastruktur und ist zur internen Verwendung bestimmt.;
+                           ENU=This object supports the program infrastructure and is intended for internal use.];
+                SourceExpr="Registering Date";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Mitarbeiters an, der für den Beleg verantwortlich ist und der eingeteilt ist, die Lageraktivität auszuführen.;
+                           ENU=Specifies the ID of the employee who is responsible for the document and assigned to perform the warehouse activity.];
+                SourceExpr="Assigned User ID";
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date the user was assigned the activity.];
+                SourceExpr="Assignment Date";
+                Editable=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tageszeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the time of day the user was assigned the activity.];
+                SourceExpr="Assignment Time";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen im Lagerkopf sortiert wurden, etwa nach Artikel oder Lagerplatzcode.;
+                           ENU=Specifies the method by which the lines were sorted on the warehouse header, such as by item, or bin code.];
+                OptionCaptionML=[DEU=" ,Artikel,Beleg,Regalnummer oder Lagerplatz,Fälligkeitsdatum,,Lagerplatzpriorität,Aktionsart";
+                                 ENU=" ,Item,Document,Shelf or Bin,Due Date,,Bin Ranking,Action Type"];
+                SourceExpr="Sorting Method";
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie oft diese Lageraktivität gedruckt wurde.;
+                           ENU=Specifies the number of times the warehouse activity has been printed.];
+                SourceExpr="No. Printed";
+                Editable=FALSE }
+
+    { 97  ;1   ;Part      ;
+                Name=WhseActivityLines;
+                SubPageView=SORTING(Activity Type,No.,Sorting Sequence No.);
+                SubPageLink=Activity Type=FIELD(Type),
+                            No.=FIELD(No.);
+                PagePartID=Page5796 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

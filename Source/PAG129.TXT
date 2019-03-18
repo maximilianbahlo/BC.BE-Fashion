@@ -1,0 +1,147 @@
+﻿OBJECT Page 129 Detailed Vend. Entries Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Detaillierte Kreditorenposten-Vorschau;
+               ENU=Detailed Vend. Ledg. Entries Preview];
+    SourceTable=Table380;
+    DataCaptionFields=Vendor Ledger Entry No.,Vendor No.;
+    PageType=List;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Buchungsdatum des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the posting date of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Postenart des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the entry type of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry Type" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Belegart des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the document type of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer der Transaktion an, die den Posten erstellt hat.;
+                           ENU=Specifies the document number of the transaction that created the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditorkontos an, in dem der Posten gebucht wird.;
+                           ENU=Specifies the number of the vendor account to which the entry is posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den globalen Dimensionscode 1 des ursprünglichen Kreditorenpostens fest.;
+                           ENU=Specifies the Global Dimension 1 code of the initial vendor ledger entry.];
+                SourceExpr="Initial Entry Global Dim. 1";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den globalen Dimensionscode 2 des ursprünglichen Kreditorenpostens fest.;
+                           ENU=Specifies the Global Dimension 2 code of the initial vendor ledger entry.];
+                SourceExpr="Initial Entry Global Dim. 2";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code für die Währung fest, wenn es sich um einen Betrag in Fremdwährung handelt.;
+                           ENU=Specifies the code for the currency if the amount is in a foreign currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Betrag des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the amount of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount (LCY)" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem der Ursprungsposten zur Zahlung fällig ist.;
+                           ENU=Specifies the date on which the initial entry is due for payment.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Initial Entry Due Date" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Posten erstellt hat.;
+                           ENU=Specifies the ID of the user who created the entry.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob der Ausgleich für den Posten im Fenster "Kred.-Postenausgleich aufheben" aufgehoben wurde. Dabei wird die Postennummer im Feld "Ausgleich aufgehoben von Lfd. Nr." verwendet.;
+                           ENU=Specifies whether the entry has been unapplied (undone) from the Unapply Vendor Entries window by the entry no. shown in the Unapplied by Entry No. field.];
+                SourceExpr=Unapplied;
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an, wenn der Ausgleich für den ursprünglichen Posten im Fenster "Kred.-Postenausgleich aufheben" aufgehoben wurde.;
+                           ENU=Specifies the number of the correcting entry, if the original entry has been unapplied (undone) from the Unapply Vendor Entries window.];
+                SourceExpr="Unapplied by Entry No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer des Kreditorenpostens an, zu dem dieser detaillierte Kreditorenposten erzeugt wurde.;
+                           ENU=Specifies the entry number of the vendor ledger entry that the detailed vendor ledger entry line was created for.];
+                SourceExpr="Vendor Ledger Entry No.";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    PROCEDURE Set@1(VAR TempDtldVendLedgEntry@1001 : TEMPORARY Record 380);
+    BEGIN
+      IF TempDtldVendLedgEntry.FINDSET THEN
+        REPEAT
+          Rec := TempDtldVendLedgEntry;
+          INSERT;
+        UNTIL TempDtldVendLedgEntry.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,419 @@
+﻿OBJECT Page 5124 Opportunity Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufschancenkarte;
+               ENU=Opportunity Card];
+    SourceTable=Table5092;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             ContactNoEditable := TRUE;
+             PriorityEditable := TRUE;
+             CampaignNoEditable := TRUE;
+             SalespersonCodeEditable := TRUE;
+             SalesDocumentTypeEditable := TRUE;
+             SalesDocumentNoEditable := TRUE;
+             SalesCycleCodeEditable := TRUE;
+             Started := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 OppNo := "No.";
+               END;
+
+    OnNewRecord=BEGIN
+                  "Creation Date" := WORKDATE;
+                  IF "Segment No." = '' THEN
+                    SetSegmentFromFilter;
+                  IF "Contact No." = '' THEN
+                    SetContactFromFilter;
+                  SetDefaultSalesCycle;
+                END;
+
+    OnQueryClosePage=BEGIN
+                       IF ("No." <> OppNo) AND (Status = Status::"Not Started") THEN
+                         StartActivateFirstStage;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateEditable;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 27      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Verkaufschance;
+                                 ENU=Oppo&rtunity];
+                      Image=Opportunity }
+      { 29      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5127;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 49      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Aktivit&ätenprotokollposten;
+                                 ENU=Interaction Log E&ntries];
+                      ToolTipML=[DEU=Zeigt eine Liste der Aktivitäten an, die Sie protokolliert haben, z. B. wenn Sie eine Aktivität erstellen, ein Deckblatt oder einen Auftrag drucken usw.;
+                                 ENU=View a list of the interactions that you have logged, for example, when you create an interaction, print a cover sheet, a sales order, and so on.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5076;
+                      RunPageView=SORTING(Opportunity No.,Date);
+                      RunPageLink=Opportunity No.=FIELD(No.);
+                      Image=InteractionLog }
+      { 50      ;2   ;Action    ;
+                      CaptionML=[DEU=Zurückgestellte &Aktivitäten;
+                                 ENU=Postponed &Interactions];
+                      ToolTipML=[DEU=Zeigt zurückgestellte Aktivitäten für Verkaufschancen an.;
+                                 ENU=View postponed interactions for opportunities.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5082;
+                      RunPageView=SORTING(Opportunity No.,Date);
+                      RunPageLink=Opportunity No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostponedInteractions;
+                      PromotedCategory=Process }
+      { 34      ;2   ;Action    ;
+                      CaptionML=[DEU=Aufga&ben;
+                                 ENU=T&o-dos];
+                      RunObject=Page 5096;
+                      RunPageView=SORTING(Opportunity No.);
+                      RunPageLink=Opportunity No.=FIELD(No.),
+                                  System To-do Type=FILTER(Organizer);
+                      Image=TaskList }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      RunObject=Page 5072;
+                      RunPageLink=Table Name=CONST(Opportunity),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 5       ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebot anzeigen;
+                                 ENU=Show Sales Quote];
+                      ToolTipML=[DEU=Zeigt das zugewiesene Verkaufsangebot an.;
+                                 ENU=Show the assigned sales quote.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Quote;
+                      OnAction=VAR
+                                 SalesHeader@1001 : Record 36;
+                               BEGIN
+                                 IF ("Sales Document Type" <> "Sales Document Type"::Quote) OR
+                                    ("Sales Document No." = '')
+                                 THEN
+                                   ERROR(Text001);
+
+                                 IF SalesHeader.GET(SalesHeader."Document Type"::Quote,"Sales Document No.") THEN
+                                   PAGE.RUN(PAGE::"Sales Quote",SalesHeader)
+                                 ELSE
+                                   ERROR(Text002,"Sales Document No.");
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 26      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 9       ;2   ;Action    ;
+                      Name=Activate the First Stage;
+                      CaptionML=[DEU=Erste Stufe aktivieren;
+                                 ENU=Activate First Stage];
+                      ToolTipML=[DEU=Gibt an, ob die Verkaufschance aktiviert werden soll. Der Status ist auf "In Bearbeitung" gesetzt.;
+                                 ENU=Specify if the opportunity is to be activated. The status is set to In Progress.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Visible=NOT Started;
+                      Image=Action;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 StartActivateFirstStage;
+                               END;
+                                }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=Aktualisieren;
+                                 ENU=Update];
+                      ToolTipML=[DEU=Aktualisiert alle Aktionen, die mit der Verkaufschance verknüpft sind.;
+                                 ENU=Update all the actions that are related to your opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Visible=Started;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateOpportunity;
+                               END;
+                                }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Schließen;
+                                 ENU=Close];
+                      ToolTipML=[DEU=Schließt alle Aktionen, die mit der Verkaufschance verknüpft sind.;
+                                 ENU=Close all the actions that are related to your opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Visible=Started;
+                      Image=Close;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CloseOpportunity;
+                               END;
+                                }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebot z&uweisen;
+                                 ENU=Assign Sales &Quote];
+                      ToolTipML=[DEU=Weist ein Verkaufsangebot einer Verkaufschance zu.;
+                                 ENU=Assign a sales quote to an opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Allocate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AssignQuote;
+                               END;
+                                }
+      { 48      ;2   ;Action    ;
+                      CaptionML=[DEU=Details drucken;
+                                 ENU=Print Details];
+                      ToolTipML=[DEU=Zeigt Informationen zu den Verkaufsstufen, Aufgaben und geplanten Aufgaben für eine Verkaufschance.;
+                                 ENU=View information about your sales stages, to-dos, and planned to-dos for an opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Print;
+                      OnAction=VAR
+                                 Opp@1000 : Record 5092;
+                               BEGIN
+                                 Opp := Rec;
+                                 Opp.SETRECFILTER;
+                                 REPORT.RUN(REPORT::"Opportunity - Details",TRUE,FALSE,Opp);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Aktivität &erstellen;
+                                 ENU=Create &Interaction];
+                      ToolTipML=[DEU=Erstellt eine Aktivität mit einer bestimmten Verkaufschance.;
+                                 ENU=Create an interaction with a specified opportunity.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Image=CreateInteraction;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TempSegmentLine@1000 : TEMPORARY Record 5077;
+                               BEGIN
+                                 TempSegmentLine.CreateInteractionFromOpp(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Verkaufschance an.;
+                           ENU=Specifies the number of the opportunity.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Importance=Additional }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Verkaufschance an.;
+                           ENU=Specifies the description of the opportunity.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, mit dem diese Verkaufschance verknüpft ist.;
+                           ENU=Specifies the number of the contact that this opportunity is linked to.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact No.";
+                Editable=ContactNoEditable;
+                OnValidate=BEGIN
+                             ContactNoOnAfterValidate;
+                           END;
+                            }
+
+    { 42  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an, mit dem diese Verkaufschance verknüpft ist. Das Feld wird automatisch ausgefüllt, wenn Sie eine Nummer im Feld "Nr." eingegeben haben.;
+                           ENU=Specifies the name of the contact to which this opportunity is linked. The program automatically fills in this field when you have entered a number in the No. field.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Name";
+                Editable=FALSE }
+
+    { 44  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Unternehmens der Kontaktperson an, mit der diese Verkaufschance verknüpft ist. Das Feld wird automatisch ausgefüllt, wenn Sie eine Nummer im Feld "Kontaktunternehmensnr." eingegeben haben.;
+                           ENU=Specifies the name of the company of the contact person to which this opportunity is linked. The program automatically fills in this field when you have entered a number in the Contact Company No. field.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Company Name";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des für die Verkaufschance verantwortlichen Verkäufers an.;
+                           ENU=Specifies the code of the salesperson that is responsible for the opportunity.];
+                SourceExpr="Salesperson Code";
+                Editable=SalespersonCodeEditable }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Verkaufsbelegs an (Angebot, Auftrag, gebuchte Rechnung). Die Kombination aus Verkaufsbelegnr. und Verkaufsbelegart gibt an, welcher Verkaufsbeleg der Verkaufschance zugewiesen ist.;
+                           ENU=Specifies the type of the sales document (Quote, Order, Posted Invoice). The combination of Sales Document No. and Sales Document Type specifies which sales document is assigned to the opportunity.];
+                SourceExpr="Sales Document Type";
+                ValuesAllowed=[" ";Quote];
+                Importance=Additional;
+                Editable=SalesDocumentTypeEditable }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Verkaufsbelegs an, der für diese Verkaufschance erstellt wurde.;
+                           ENU=Specifies the number of the sales document that has been created for this opportunity.];
+                SourceExpr="Sales Document No.";
+                Importance=Additional;
+                Editable=SalesDocumentNoEditable }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der diese Verkaufschance verknüpft ist.;
+                           ENU=Specifies the number of the campaign to which this opportunity is linked.];
+                SourceExpr="Campaign No.";
+                Importance=Additional;
+                Editable=CampaignNoEditable }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität der Verkaufschance an. Es sind drei Optionen verfügbar:;
+                           ENU=Specifies the priority of the opportunity. There are three options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Priority;
+                Importance=Additional;
+                Editable=PriorityEditable }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkaufsprozesses an, mit dem die Verkaufschance verknüpft ist.;
+                           ENU=Specifies the code of the sales cycle that the opportunity is linked to.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Sales Cycle Code";
+                Editable=SalesCycleCodeEditable }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Verkaufschance an. Es sind vier Optionen verfügbar:;
+                           ENU=Specifies the status of the opportunity. There are four options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Status }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Verkaufschance geschlossen ist.;
+                           ENU=Specifies that the opportunity is closed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Closed;
+                Importance=Additional }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Verkaufschance erstellt wurde.;
+                           ENU=Specifies the date that the opportunity was created.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Creation Date";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Verkaufschance geschlossen wurde.;
+                           ENU=Specifies the date the opportunity was closed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Date Closed";
+                Importance=Additional }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Segments an, wenn vorhanden, das mit der Verkaufschance verknüpft ist.;
+                           ENU=Specifies the number of the segment (if any) that is linked to the opportunity.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Segment No.";
+                Importance=Additional }
+
+    { 25  ;1   ;Part      ;
+                ApplicationArea=#RelationshipMgmt;
+                SubPageLink=Opportunity No.=FIELD(No.);
+                PagePartID=Page5125;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 7   ;1   ;Part      ;
+                CaptionML=[DEU=Statistik;
+                           ENU=Statistics];
+                ApplicationArea=#RelationshipMgmt;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5174;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Dieser Verkaufschance ist kein Verkaufsangebot zugeordnet.;ENU=There is no sales quote assigned to this opportunity.';
+      Text002@1001 : TextConst 'DEU=Verkaufsangebot %1 ist nicht vorhanden.;ENU=Sales quote %1 doesn''t exist.';
+      OppNo@1003 : Code[20];
+      SalesCycleCodeEditable@19025168 : Boolean INDATASET;
+      SalesDocumentNoEditable@19055963 : Boolean INDATASET;
+      SalesDocumentTypeEditable@19069947 : Boolean INDATASET;
+      SalespersonCodeEditable@19071610 : Boolean INDATASET;
+      CampaignNoEditable@19055339 : Boolean INDATASET;
+      PriorityEditable@19032936 : Boolean INDATASET;
+      ContactNoEditable@19030566 : Boolean INDATASET;
+      Started@1002 : Boolean;
+
+    LOCAL PROCEDURE UpdateEditable@1();
+    BEGIN
+      Started := (Status <> Status::"Not Started");
+      SalesCycleCodeEditable := Status = Status::"Not Started";
+      SalespersonCodeEditable := Status < Status::Won;
+      CampaignNoEditable := Status < Status::Won;
+      PriorityEditable := Status < Status::Won;
+      ContactNoEditable := Status < Status::Won;
+      SalesDocumentNoEditable := Status = Status::"In Progress";
+      SalesDocumentTypeEditable := Status = Status::"In Progress";
+    END;
+
+    LOCAL PROCEDURE ContactNoOnAfterValidate@19009577();
+    BEGIN
+      CALCFIELDS("Contact Name","Contact Company Name");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

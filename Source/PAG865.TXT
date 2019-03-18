@@ -1,0 +1,56 @@
+﻿OBJECT Page 865 Report Selection - Cash Flow
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsauswahl - Cashflow;
+               ENU=Report Selection - Cash Flow];
+    SaveValues=Yes;
+    SourceTable=Table856;
+    PageType=Worksheet;
+    OnNewRecord=BEGIN
+                  NewRecord;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1002;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1003;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Sequence }
+
+    { 1005;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bericht an, der mit einem bestimmten Benutzer bzw. Drucker verknüpft wird.;
+                           ENU=Specifies the report that will be linked to a particular user and/or printer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report ID";
+                LookupPageID=Objects }
+
+    { 1007;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
+                           ENU=Specifies the name of the report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Caption";
+                LookupPageID=Objects }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,46 @@
+﻿OBJECT Page 1532 Workflow User Group Members
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Workflow-Benutzergruppenmitglieder;
+               ENU=Workflow User Group Members];
+    SourceTable=Table1541;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Workflowbenutzers an.;
+                           ENU=Specifies the name of the workflow user.];
+                ApplicationArea=#Suite;
+                SourceExpr="User Name";
+                LookupPageID=Approval User Setup }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Reihenfolge der Genehmiger fest, wenn mehrere Genehmiger an einem Genehmigungsworkflow beteiligt sind.;
+                           ENU=Specifies the order of approvers when an approval workflow involves more than one approver.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sequence No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

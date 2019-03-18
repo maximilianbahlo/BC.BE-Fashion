@@ -1,0 +1,297 @@
+﻿OBJECT Page 5199 Attendee Scheduling
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Teilnehmerplanung;
+               ENU=Attendee Scheduling];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5080;
+    PageType=Document;
+    OnInit=BEGIN
+             UnitDurationMinEnable := TRUE;
+             UnitCostLCYEnable := TRUE;
+             AttachmentEnable := TRUE;
+             SubjectEnable := TRUE;
+             LanguageCodeEnable := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "No." <> "Organizer To-do No." THEN
+                         CurrPage.EDITABLE := FALSE;
+
+                       IF Closed THEN
+                         CurrPage.EDITABLE := FALSE;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           EnableFields
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 30      ;1   ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 33      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dateianhang;
+                                 ENU=Attachment];
+                      Image=Attachments }
+      { 32      ;3   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnet den Dateianhang.;
+                                 ENU=Open the attachment.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Edit;
+                      OnAction=BEGIN
+                                 OpenAttachment(NOT CurrPage.EDITABLE);
+                               END;
+                                }
+      { 34      ;3   ;Action    ;
+                      CaptionML=[DEU=Erstellen;
+                                 ENU=Create];
+                      ToolTipML=[DEU=Erstellt einen Dateianhang.;
+                                 ENU=Create an attachment.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=New;
+                      OnAction=BEGIN
+                                 CreateAttachment(NOT CurrPage.EDITABLE);
+                               END;
+                                }
+      { 35      ;3   ;Action    ;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ToolTipML=[DEU=Importiert einen Dateianhang.;
+                                 ENU=Import an attachment.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 ImportAttachment;
+                               END;
+                                }
+      { 36      ;3   ;Action    ;
+                      CaptionML=[DEU=Exportieren;
+                                 ENU=Export];
+                      ToolTipML=[DEU=Exportiert einen Dateianhang.;
+                                 ENU=Export an attachment.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Export;
+                      OnAction=BEGIN
+                                 ExportAttachment;
+                               END;
+                                }
+      { 37      ;3   ;Action    ;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Remove];
+                      ToolTipML=[DEU=Entfernt einen Dateianhang.;
+                                 ENU=Remove an attachment.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=Cancel;
+                      OnAction=BEGIN
+                                 RemoveAttachment(TRUE);
+                               END;
+                                }
+      { 43      ;2   ;Action    ;
+                      CaptionML=[DEU=Einladungen senden;
+                                 ENU=Send Invitations];
+                      ToolTipML=[DEU=Versendet eine Einladung an den Teilnehmer.;
+                                 ENU=Send invitation to the attendee.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Image=DistributionGroup;
+                      OnAction=BEGIN
+                                 SendMAPIInvitations(Rec,FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Aufgabe an.;
+                           ENU=Specifies the number of the to-do.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Aufgabe an.;
+                           ENU=Specifies the description of the to-do.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem die Besprechung stattfindet.;
+                           ENU=Specifies the location where the meeting will take place.];
+                SourceExpr=Location;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Aufgabe zugewiesen ist.;
+                           ENU=Specifies the code of the salesperson assigned to the to-do.];
+                ApplicationArea=#Suite,#RelationshipMgmt;
+                SourceExpr="Salesperson Code";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
+                           ENU=Specifies the type of the to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Type;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Aufgabe an. Es sind fünf Optionen verfügbar: "Nicht begonnen", "In Bearbeitung", "Abgeschlossen", "Wartet" und "Zurückgestellt".;
+                           ENU=Specifies the status of the to-do. There are five options: Not Started, In Progress, Completed, Waiting and Postponed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Status;
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität der Aufgabe an. Es sind drei Optionen verfügbar:;
+                           ENU=Specifies the priority of the to-do. There are three options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Priority;
+                Editable=FALSE }
+
+    { 29  ;1   ;Part      ;
+                Name=AttendeeSubform;
+                SubPageView=SORTING(To-do No.,Line No.);
+                SubPageLink=To-do No.=FIELD(Organizer To-do No.);
+                PagePartID=Page5197;
+                PartType=Page }
+
+    { 1907335101;1;Group  ;
+                CaptionML=[DEU=Aktivität;
+                           ENU=Interaction] }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Aktivitätenvorlage an, die Sie ausgewählt haben.;
+                           ENU=Specifies the code for the interaction template that you have selected.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Interaction Template Code";
+                OnValidate=BEGIN
+                             InteractionTemplateCodeOnAfter;
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Sprachcode für die Aktivitätenvorlage an.;
+                           ENU=Specifies the language code for the interaction template.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Language Code";
+                Enabled=LanguageCodeEnable }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betreff der Aufgabe an. Der Betreff wird für E-Mail-Nachrichten oder Outlook-Besprechungen verwendet, die Sie erstellen.;
+                           ENU=Specifies the subject of the to-do. The subject is used for e-mail messages or Outlook meetings that you create.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Subject;
+                Enabled=SubjectEnable }
+
+    { 27  ;2   ;Field     ;
+                Name=Attachment;
+                AssistEdit=Yes;
+                CaptionML=[DEU=Dateianhang;
+                           ENU=Attachment];
+                ToolTipML=[DEU=Gibt an, ob der mit der Segmentszeile verknüpfte Dateianhang übernommen wurde oder eindeutig ist.;
+                           ENU=Specifies if the attachment that is linked to the segment line is inherited or unique.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Attachment No." > 0;
+                Enabled=AttachmentEnable;
+                OnAssistEdit=BEGIN
+                               MaintainAttachment;
+                             END;
+                              }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten der Aktivität an.;
+                           ENU=Specifies the cost of the interaction.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Unit Cost (LCY)";
+                Enabled=UnitCostLCYEnable }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Dauer der Aktivität an.;
+                           ENU=Specifies the duration of the interaction.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Unit Duration (Min.)";
+                Enabled=UnitDurationMinEnable }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      LanguageCodeEnable@19042658 : Boolean INDATASET;
+      SubjectEnable@19013405 : Boolean INDATASET;
+      AttachmentEnable@19033701 : Boolean INDATASET;
+      UnitCostLCYEnable@19056514 : Boolean INDATASET;
+      UnitDurationMinEnable@19041420 : Boolean INDATASET;
+
+    LOCAL PROCEDURE MaintainAttachment@13();
+    BEGIN
+      IF "Interaction Template Code" = '' THEN
+        EXIT;
+
+      IF "Attachment No." <> 0 THEN BEGIN
+        IF NOT CurrPage.EDITABLE THEN BEGIN
+          CurrPage.EDITABLE := TRUE;
+          OpenAttachment(TRUE);
+          CurrPage.EDITABLE := FALSE;
+        END ELSE
+          OpenAttachment(FALSE);
+      END ELSE
+        CreateAttachment(NOT CurrPage.EDITABLE);
+    END;
+
+    LOCAL PROCEDURE EnableFields@1();
+    BEGIN
+      LanguageCodeEnable := "Interaction Template Code" <> '';
+      SubjectEnable := "Interaction Template Code" <> '';
+      AttachmentEnable := "Interaction Template Code" <> '';
+      UnitCostLCYEnable := "Interaction Template Code" <> '';
+      UnitDurationMinEnable := "Interaction Template Code" <> ''
+    END;
+
+    LOCAL PROCEDURE InteractionTemplateCodeOnAfter@19000597();
+    BEGIN
+      EnableFields
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

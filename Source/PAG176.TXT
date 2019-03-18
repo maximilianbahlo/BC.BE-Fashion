@@ -1,0 +1,232 @@
+﻿OBJECT Page 176 Standard Purchase Code Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table174;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  IF ApplicationAreaSetup.IsAdvanced THEN
+                    Type := xRec.Type;
+                  IF ApplicationAreaSetup.IsFoundationEnabled THEN
+                    Type := Type::Item;
+
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900206304;2 ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Zeile für ein Sachkonto, einen Artikel, eine Anlage oder einen Artikelzuschlag ist.;
+                           ENU=Specifies whether the line is for a general ledger account, item, fixed asset or item charge.];
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, einer Ressource, eines Zu-/Abschlags oder einer Anlage an, je nach Inhalt im Feld "Art".;
+                           ENU=Specifies the number of a general ledger account, item, resource, additional cost, or fixed asset, depending on the contents of the Type field.];
+                ApplicationArea=#Suite;
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             IF ApplicationAreaSetup.IsAdvanced THEN
+                               EXIT;
+
+                             IF "No." = xRec."No." THEN
+                               EXIT;
+
+                             IF "No." <> '' THEN
+                               Type := Type::Item;
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode des Artikels in der Zeile an.;
+                           ENU=Specifies the variant code of the item on the line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an, die auf dem Inhalt der Felder "Art" und "Nr." basiert.;
+                           ENU=Specifies a description of the entry, which is based on the contents of the Type and No. fields.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             IF Description = xRec.Description THEN
+                               EXIT;
+
+                             IF "No." = '' THEN
+                               Type := Type::" ";
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Zeile an.;
+                           ENU=Specifies the number of units of the item on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr=Quantity }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode an, der verwendet werden soll, um den VK-Preis zu ermitteln.;
+                           ENU=Specifies the unit of measure code to use to determine the unit price.];
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gilt nur für Zeilen der Art "Sachkonto" oder "Zu-/Abschlag (Artikel)".;
+                           ENU=Applies only to lines with the type G/L Account or Charge (Item).];
+                SourceExpr="Amount Excl. VAT";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Zeile verknüpft ist.;
+                           ENU=Specifies the dimension value code that is linked to the line.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Zeile verknüpft ist.;
+                           ENU=Specifies the dimension value code that is linked to the line.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 300 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 302 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 304 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 306 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 308 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 310 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      ApplicationAreaSetup@1001 : Record 9178;
+      ShortcutDimCode@1000 : ARRAY [8] OF Code[20];
+
+    LOCAL PROCEDURE TypeOnAfterValidate@19069045();
+    BEGIN
+      CLEAR(ShortcutDimCode);
+    END;
+
+    LOCAL PROCEDURE ValidateSaveShortcutDimCode@7(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
+    BEGIN
+      ValidateShortcutDimCode(FieldNumber,ShortcutDimCode);
+      CurrPage.SAVERECORD;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

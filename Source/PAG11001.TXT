@@ -1,0 +1,44 @@
+﻿OBJECT Page 11001 Place of Receivers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sitz des Empfängers;
+               ENU=Place of Receivers];
+    SourceTable=Table11001;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt einen Lagerortcode für den Empfänger an.;
+                           ENU=Specifies a location code for the receiver.];
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt einen Namen für den Lagerort des Empfängers an.;
+                           ENU=Specifies a name for the location of the receiver.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Text }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

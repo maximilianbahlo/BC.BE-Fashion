@@ -1,0 +1,57 @@
+﻿OBJECT Page 955 Time Sheet Comment Sheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comment Sheet];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table953;
+    DelayedInsert=Yes;
+    DataCaptionFields=No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  SetUpNewLine;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie eine Bemerkung erstellt haben.;
+                           ENU=Specifies the date when you created a comment.];
+                SourceExpr=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bemerkung an, die sich auf eine Arbeitszeittabelle oder Arbeitszeittabellenzeile bezieht.;
+                           ENU=Specifies the comment that relates to a time sheet or time sheet line.];
+                SourceExpr=Comment }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für eine Bemerkung an.;
+                           ENU=Specifies a code for a comment.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

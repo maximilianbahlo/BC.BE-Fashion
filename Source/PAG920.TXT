@@ -1,0 +1,253 @@
+﻿OBJECT Page 920 Posted Assembly Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Gebuchter Montageauftrag;
+               ENU=Posted Assembly Order];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table910;
+    PageType=Document;
+    OnAfterGetRecord=BEGIN
+                       UndoPostEnabledExpr := NOT Reversed AND NOT IsAsmToOrder;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 23      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 26      ;1   ;Action    ;
+                      Name=Statistics;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowStatistics;
+                               END;
+                                }
+      { 24      ;1   ;Action    ;
+                      Name=Dimensions;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      Name=Item &Tracking Lines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Ar&tikelverfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 ShowItemTrackingLines;
+                               END;
+                                }
+      { 25      ;1   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 907;
+                      RunPageLink=Document Type=CONST(Posted Assembly),
+                                  Document No.=FIELD(No.),
+                                  Document Line No.=CONST(0);
+                      Image=ViewComments }
+      { 27      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 28      ;1   ;Action    ;
+                      Name=Print;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PostedAssemblyHeader@1001 : Record 910;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(PostedAssemblyHeader);
+                                 PostedAssemblyHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 29      ;1   ;Action    ;
+                      Name=Navigate;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+      { 34      ;1   ;Action    ;
+                      Name=Undo Post;
+                      CaptionML=[DEU=Montage rückgängig machen;
+                                 ENU=Undo Assembly];
+                      Promoted=Yes;
+                      Enabled=UndoPostEnabledExpr;
+                      Image=Undo;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Pstd. Assembly - Undo (Yes/No)",Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des gebuchten Montageauftrags an.;
+                           ENU=Specifies the document number of the posted assembly order.];
+                SourceExpr="No." }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Montageauftrags an, aus dem die gebuchte Montageauftragszeile stammt.;
+                           ENU=Specifies the number of the assembly order that the posted assembly order line originates from.];
+                SourceExpr="Order No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des gebuchten Montageartikels an.;
+                           ENU=Specifies the number of the posted assembly item.];
+                SourceExpr="Item No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des gebuchten Montageartikels an.;
+                           ENU=Specifies the description of the posted assembly item.];
+                SourceExpr=Description }
+
+    { 8   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 9   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels mit diesem gebuchten Montageauftrag gebucht wurden.;
+                           ENU=Specifies how many units of the assembly item were posted with this posted assembly order.];
+                SourceExpr=Quantity }
+
+    { 10  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des gebuchten Montageartikels an.;
+                           ENU=Specifies the unit of measure code of the posted assembly item.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gebucht wurde.;
+                           ENU=Specifies the date when the assembly order was posted.];
+                SourceExpr="Posting Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der montierte Artikel verfügbar sein muss.;
+                           ENU=Specifies the date when the assembled item is due to be available for use.];
+                SourceExpr="Due Date" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der gebuchte Montageauftrag gestartet wurde.;
+                           ENU=Specifies the date on which the posted assembly order started.];
+                SourceExpr="Starting Date" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der gebuchte Montageauftrag beendet wurde, d. h. das Datum, an dem alle Montageartikel ausgegeben wurden.;
+                           ENU=Specifies the date when the posted assembly order finished, which means the date on which all assembly items were output.];
+                SourceExpr="Ending Date" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der gebuchte Montageauftrag mit einem Verkaufsauftrag verbunden war, der angibt, dass der Artikel nach Auftrag montiert wurde.;
+                           ENU=Specifies if the posted assembly order was linked to a sales order, which indicates that the item was assembled to order.];
+                SourceExpr="Assemble to Order";
+                OnDrillDown=BEGIN
+                              ShowAsmToOrder;
+                            END;
+                             }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der gebuchte Montageauftrag rückgängig gemacht wurde.;
+                           ENU=Specifies if the posted assembly order has been undone.];
+                SourceExpr=Reversed }
+
+    { 13  ;1   ;Part      ;
+                Name=Lines;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page921;
+                PartType=Page }
+
+    { 14  ;1   ;Group     ;
+                Name=Posting;
+                CaptionML=[DEU=Buchung;
+                           ENU=Posting];
+                GroupType=Group }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikelvariante des gebuchten Montageartikels an.;
+                           ENU=Specifies the code of the item variant of the posted assembly item.];
+                SourceExpr="Variant Code" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, an welchen Lagerort der Montageartikel aus diesem gebuchten Montageauftragskopf ausgegeben wurde.;
+                           ENU=Specifies to which location the assembly item was output from this posted assembly order header.];
+                SourceExpr="Location Code" }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, an welchen Lagerplatz der Montageartikel als Ausgabe im gebuchten Montageauftragskopf gebucht wurde.;
+                           ENU=Specifies to which bin the assembly item was posted as output on the posted assembly order header.];
+                SourceExpr="Bin Code" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis des Montageartikels in diesem gebuchten Montageartikel an.;
+                           ENU=Specifies the unit cost of assembly item on this posted assembly item.];
+                SourceExpr="Unit Cost" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamteinstandspreis des gebuchten Montageauftrags an.;
+                           ENU=Specifies the total unit cost of the posted assembly order.];
+                SourceExpr="Cost Amount" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, dem der gebuchte Montageauftrag zugewiesen wurde.;
+                           ENU=Specifies the ID of the user to whom the posted assembly order was assigned.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 20  ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 21  ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 22  ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      UndoPostEnabledExpr@1000 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

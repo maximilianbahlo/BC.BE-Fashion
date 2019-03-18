@@ -1,0 +1,188 @@
+﻿OBJECT Page 447 Finance Charge Memo Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table303;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetCurrRecord=BEGIN
+                           SetShowMandatoryConditions;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1906587504;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1900206104;2 ;Action    ;
+                      AccessByPermission=TableData 279=R;
+                      CaptionML=[DEU=Textbausteine &einfügen;
+                                 ENU=Insert &Ext. Texts];
+                      ToolTipML=[DEU=Fügen Sie die erweiterte Artikelbeschreibung ein, die für den Artikel eingerichtet ist, der in der Zeile verarbeitet wird.;
+                                 ENU=Insert the extended item description that is set up for the item that is being processed on the line.];
+                      Image=Text;
+                      OnAction=BEGIN
+                                 InsertExtendedText(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                             NoOnAfterValidate;
+                             SetShowMandatoryConditions
+                           END;
+
+                ShowMandatory=TRUE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Nummer des Sachkontos fest, für das diese Zinsrechnung vorgesehen ist.;
+                           ENU=Specifies the number of the general ledger account this finance charge memo line is for.];
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             NoOnAfterValidate;
+                           END;
+
+                ShowMandatory=TypeIsGLAccount }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the posting date of the customer ledger entry that this finance charge memo line is for.];
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Belegdatum des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the document date of the customer ledger entry this finance charge memo line is for.];
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the document type of the customer ledger entry this finance charge memo line is for.];
+                SourceExpr="Document Type";
+                OnValidate=BEGIN
+                             DocumentTypeOnAfterValidate;
+                           END;
+
+                ShowMandatory=TypeIsCustomerLedgerEntry }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the document number of the customer ledger entry this finance charge memo line is for.];
+                SourceExpr="Document No.";
+                OnValidate=BEGIN
+                             DocumentNoOnAfterValidate;
+                           END;
+
+                ShowMandatory=TypeIsCustomerLedgerEntry }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fälligkeitsdatum des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the due date of the customer ledger entry this finance charge memo line is for.];
+                SourceExpr="Due Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an, die auf dem Inhalt des Felds "Art" basiert.;
+                           ENU=Specifies an entry description, based on the contents of the Type field.];
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursprungsbetrag des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the original amount of the customer ledger entry that this finance charge memo line is for.];
+                SourceExpr="Original Amount";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag des Debitorenpostens an, für den diese Zinsrechnungszeile bestimmt ist.;
+                           ENU=Specifies the remaining amount of the customer ledger entry this finance charge memo line is for.];
+                SourceExpr="Remaining Amount" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Betrag in der Währung fest, die Sie im Feld "Währungscode" im Zinsrechnungskopf eingegeben haben.;
+                           ENU=Specifies the amount in the currency that is represented by the currency code on the finance charge memo header.];
+                SourceExpr=Amount }
+
+  }
+  CODE
+  {
+    VAR
+      TransferExtendedText@1000 : Codeunit 378;
+      TypeIsGLAccount@1001 : Boolean;
+      TypeIsCustomerLedgerEntry@1002 : Boolean;
+
+    LOCAL PROCEDURE InsertExtendedText@5(Unconditionally@1000 : Boolean);
+    BEGIN
+      IF TransferExtendedText.FinChrgMemoCheckIfAnyExtText(Rec,Unconditionally) THEN BEGIN
+        CurrPage.SAVERECORD;
+        TransferExtendedText.InsertFinChrgMemoExtText(Rec);
+      END;
+      IF TransferExtendedText.MakeUpdate THEN
+        CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE FormUpdateAttachedLines@3();
+    BEGIN
+      IF CheckAttachedLines THEN BEGIN
+        CurrPage.SAVERECORD;
+        UpdateAttachedLines;
+        CurrPage.UPDATE(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE TypeOnAfterValidate@19069045();
+    BEGIN
+      InsertExtendedText(FALSE);
+      FormUpdateAttachedLines;
+    END;
+
+    LOCAL PROCEDURE NoOnAfterValidate@19066594();
+    BEGIN
+      InsertExtendedText(FALSE);
+    END;
+
+    LOCAL PROCEDURE DocumentTypeOnAfterValidate@19030163();
+    BEGIN
+      FormUpdateAttachedLines;
+    END;
+
+    LOCAL PROCEDURE DocumentNoOnAfterValidate@19031352();
+    BEGIN
+      FormUpdateAttachedLines;
+    END;
+
+    LOCAL PROCEDURE SetShowMandatoryConditions@1();
+    BEGIN
+      TypeIsGLAccount := Type = Type::"G/L Account";
+      TypeIsCustomerLedgerEntry := Type = Type::"Customer Ledger Entry"
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

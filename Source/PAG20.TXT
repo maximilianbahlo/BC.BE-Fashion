@@ -1,0 +1,416 @@
+﻿OBJECT Page 20 General Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Sachposten;
+               ENU=General Ledger Entries];
+    SourceTable=Table17;
+    DataCaptionExpr=GetCaption;
+    SourceTableView=SORTING(G/L Account No.,Posting Date)
+                    ORDER(Descending);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF FINDFIRST THEN;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           IncomingDocument@1000 : Record 130;
+                         BEGIN
+                           HasIncomingDocument := IncomingDocument.PostedDocExists("Document No.","Posting Date");
+                           CurrPage.IncomingDocAttachFactBox.PAGE.LoadDataFromRecord(Rec);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 48      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 49      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 50      ;2   ;Action    ;
+                      Name=GLDimensionOverview;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Sachposten-Dimensionsmatrix;
+                                 ENU=G/L Dimension Overview];
+                      ToolTipML=[DEU=Zeigt einen Überblick über Sachposten und Dimensionen an.;
+                                 ENU=View an overview of general ledger entries and dimensions.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=VAR
+                                 GLEntriesDimensionOverview@1000 : Page 563;
+                               BEGIN
+                                 IF ISTEMPORARY THEN BEGIN
+                                   GLEntriesDimensionOverview.SetTempGLEntry(Rec);
+                                   GLEntriesDimensionOverview.RUN;
+                                 END ELSE
+                                   PAGE.RUN(PAGE::"G/L Entries Dimension Overview",Rec);
+                               END;
+                                }
+      { 65      ;2   ;Action    ;
+                      AccessByPermission=TableData 27=R;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries];
+                      ToolTipML=[DEU=Zeigen Sie alle zu einem Artikel gehörenden Beträge an.;
+                                 ENU=View all amounts relating to an item.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ValueLedger;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 ShowValueEntries;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 57      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 63      ;2   ;Action    ;
+                      Name=ReverseTransaction;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Transaktion stornieren;
+                                 ENU=Reverse Transaction];
+                      ToolTipML=[DEU=Stornieren Sie einen gebuchten Sachposten.;
+                                 ENU=Reverse a posted general ledger entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ReverseRegister;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 ReversalEntry@1000 : Record 179;
+                               BEGIN
+                                 CLEAR(ReversalEntry);
+                                 IF Reversed THEN
+                                   ReversalEntry.AlreadyReversedEntry(TABLECAPTION,"Entry No.");
+                                 IF "Journal Batch Name" = '' THEN
+                                   ReversalEntry.TestFieldError;
+                                 TESTFIELD("Transaction No.");
+                                 ReversalEntry.ReverseTransaction("Transaction No.")
+                               END;
+                                }
+      { 15      ;2   ;ActionGroup;
+                      Name=IncomingDocument;
+                      CaptionML=[DEU=Eingehender Beleg;
+                                 ENU=Incoming Document];
+                      ActionContainerType=NewDocumentItems;
+                      Image=Documents }
+      { 13      ;3   ;Action    ;
+                      Name=IncomingDocCard;
+                      CaptionML=[DEU=Eingehenden Beleg anzeigen;
+                                 ENU=View Incoming Document];
+                      ToolTipML=[DEU=Zeigen Sie eingehende Belegdatensätze und Dateianhänge an, die für den Posten oder Beleg vorhanden sind.;
+                                 ENU=View any incoming document records and file attachments that exist for the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=HasIncomingDocument;
+                      Image=ViewOrder;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IncomingDocument.ShowCard("Document No.","Posting Date");
+                               END;
+                                }
+      { 9       ;3   ;Action    ;
+                      Name=SelectIncomingDoc;
+                      AccessByPermission=TableData 130=R;
+                      CaptionML=[DEU=Eingehenden Beleg auswählen;
+                                 ENU=Select Incoming Document];
+                      ToolTipML=[DEU=Wählen Sie einen eingehenden Belegdatensatz und einen Dateianhang aus, die mit dem Posten oder Beleg verknüpft werden sollen.;
+                                 ENU=Select an incoming document record and file attachment that you want to link to the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NOT HasIncomingDocument;
+                      Image=SelectLineToApply;
+                      OnAction=VAR
+                                 IncomingDocument@1000 : Record 130;
+                               BEGIN
+                                 IncomingDocument.SelectIncomingDocumentForPostedDocument("Document No.","Posting Date",RECORDID);
+                               END;
+                                }
+      { 3       ;3   ;Action    ;
+                      Name=IncomingDocAttachFile;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Eingehenden Beleg aus Datei erstellen;
+                                 ENU=Create Incoming Document from File];
+                      ToolTipML=[DEU=Erstellen Sie einen eingehenden Belegdatensatz durch Auswahl einer anzuhängenden Datei, und verknüpfen Sie den Belegdatensatz mit dem Posten oder Beleg.;
+                                 ENU=Create an incoming document record by selecting a file to attach, and then link the incoming document record to the entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NOT HasIncomingDocument;
+                      Image=Attach;
+                      OnAction=VAR
+                                 IncomingDocumentAttachment@1000 : Record 133;
+                               BEGIN
+                                 IncomingDocumentAttachment.NewAttachmentFromPostedDocument("Document No.","Posting Date");
+                               END;
+                                }
+      { 24      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@1000 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 11      ;1   ;Action    ;
+                      Name=DocsWithoutIC;
+                      CaptionML=[DEU=Gebuchte Belege ohne eingehenden Beleg;
+                                 ENU=Posted Documents without Incoming Document];
+                      ToolTipML=[DEU=Zeigen Sie gebuchte Einkaufs- und Verkaufsbelege unter dem Sachkonto an, die nicht über entsprechende Eingangsbelege verfügen.;
+                                 ENU=View posted purchase and sales documents under the G/L account that do not have related incoming document records.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Documents;
+                      OnAction=VAR
+                                 PostedDocsWithNoIncBuf@1001 : Record 134;
+                               BEGIN
+                                 COPYFILTER("G/L Account No.",PostedDocsWithNoIncBuf."G/L Account No. Filter");
+                                 PAGE.RUN(PAGE::"Posted Docs. With No Inc. Doc.",PostedDocsWithNoIncBuf);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, zu der der Posten gehört.;
+                           ENU=Specifies the Document Type that the entry belongs to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnr. des Postens an.;
+                           ENU=Specifies the entry's Document No.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontos an, auf das der Posten gebucht wurde.;
+                           ENU=Specifies the number of the account that the entry has been posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="G/L Account No." }
+
+    { 40  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontos an, auf das der Posten gebucht wurde.;
+                           ENU=Specifies the name of the account that the entry has been posted to.];
+                SourceExpr="G/L Account Name";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Projektnr. an, die mit dem Sachposten verknüpft ist.;
+                           ENU=Specifies the Job No. corresponding the to G/L entry.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the dimension value code that the entry is linked to.];
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the dimension value code that the entry is linked to.];
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Intercompanypartners an, der an der Transaktion beteiligt ist, wenn der Posten aus einer Intercompanytransaktion gebucht wurde.;
+                           ENU=Specifies the code of the intercompany partner that the transaction is with if the entry was posted from an intercompany transaction.];
+                SourceExpr="IC Partner Code";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsart für den Posten an.;
+                           ENU=Specifies the Gen. Posting Type that applies to the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Posting Type" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die für den Posten gilt.;
+                           ENU=Specifies the general business posting group that applies to the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die für den Posten gilt.;
+                           ENU=Specifies the general product posting group that applies to the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die auf den Posten gebucht wurde.;
+                           ENU=Specifies the quantity that was posted on the entry.];
+                SourceExpr=Quantity;
+                Visible=False }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens an.;
+                           ENU=Specifies the Amount of the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Sachposten an, der gebucht wird, wenn Sie in einer Berichtswährung buchen.;
+                           ENU=Specifies the general ledger entry that is posted if you post in an additional reporting currency.];
+                SourceExpr="Additional-Currency Amount";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den gebuchten MwSt.-Betrag an, der sich aus dem Posten ergeben hat.;
+                           ENU=Specifies the VAT Amount that was posted as a result of the entry.];
+                SourceExpr="VAT Amount";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für den Posten verwendete Gegenkontoart an: Sachkonto, Bankkonto, Kreditor, Debitor oder Anlage.;
+                           ENU=Specifies the type of balancing account used in the entry: G/L Account, Bank Account, Vendor, Customer, or Fixed Asset.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account Type" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sach- oder Bankkontos an, auf das ein Gegenposten gebucht wurde.;
+                           ENU=Specifies the number of the G/L account or the bank account, that a balancing entry has been posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account No." }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the ID of the user that is associated with the entry.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the Source Code that is linked to the entry.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
+                           ENU=Specifies the reason code on the entry.];
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion (Korrektur) im Zusammenhang mit der Funktion "Stornieren" war.;
+                           ENU=Specifies if the entry has been part of a reverse transaction (correction) made by the Reverse function.];
+                SourceExpr=Reversed;
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an. Wenn das Feld eine Nummer angibt, kann der Posten nicht wieder storniert werden.;
+                           ENU=Specifies the number of the correcting entry. If the field Specifies a number, the entry cannot be reversed again.];
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
+                           ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird automatisch aktualisiert.;
+                           ENU=This field is automatically updated.];
+                SourceExpr="FA Entry Type";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird automatisch aktualisiert.;
+                           ENU=This field is automatically updated.];
+                SourceExpr="FA Entry No.";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die laufende Nummer an, die dem Posten zugeordnet wurde.;
+                           ENU=Specifies the Entry No. that the program has given the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 7   ;1   ;Part      ;
+                Name=IncomingDocAttachFactBox;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page193;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GLAcc@1000 : Record 15;
+      HasIncomingDocument@1001 : Boolean;
+
+    LOCAL PROCEDURE GetCaption@2() : Text[250];
+    BEGIN
+      IF GLAcc."No." <> "G/L Account No." THEN
+        IF NOT GLAcc.GET("G/L Account No.") THEN
+          IF GETFILTER("G/L Account No.") <> '' THEN
+            IF GLAcc.GET(GETRANGEMIN("G/L Account No.")) THEN;
+      EXIT(STRSUBSTNO('%1 %2',GLAcc."No.",GLAcc.Name))
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

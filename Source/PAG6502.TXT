@@ -1,0 +1,68 @@
+﻿OBJECT Page 6502 Item Tracking Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelverfolgungen;
+               ENU=Item Tracking Codes];
+    SourceTable=Table6502;
+    PageType=List;
+    CardPageID=Item Tracking Code Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
+                           ENU=Specifies the code of the record.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikelverfolgungscodes an.;
+                           ENU=Specifies a description of the item tracking code.];
+                SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Sie für eine ausgehende Einheit des betreffenden Artikels immer angeben müssen, welche vorhandene Seriennummer betroffen sein soll.;
+                           ENU=Specifies that when handling an outbound unit of the item in question, you must always specify which existing serial number to handle.];
+                SourceExpr="SN Specific Tracking";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Sie bei der Bearbeitung einer ausgehenden Einheit immer angeben müssen, welche vorhandene Chargennummer betroffen sein soll.;
+                           ENU=Specifies that when handling an outbound unit, always specify which existing lot number to handle.];
+                SourceExpr="Lot Specific Tracking";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

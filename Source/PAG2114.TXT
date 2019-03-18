@@ -1,0 +1,88 @@
+﻿OBJECT Page 2114 O365 Posted Sales Inv. Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gesendete Rechnungszeilen;
+               ENU=Sent Invoice Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table113;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
+                           ENU=Specifies the number of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels oder Diensts in der Zeile an.;
+                           ENU=Specifies a description of the item or service on the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Quantity }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Verkaufszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Verkaufsbeleg verwendet.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales lines. It is used to calculate the invoice discount of the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode für den Artikel an.;
+                           ENU=Specifies the unit of measure code for the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit of Measure" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Prozentsatz an, der in den Einkaufs- oder Verkaufszeilen mit diesem MwSt.-Kennzeichen verwendet wurde.;
+                           ENU=Specifies the VAT % that was used on the sales or purchase lines with this VAT Identifier.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT %" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Steuergruppencode für den Steuerdetaileintrag an.;
+                           ENU=Specifies the tax group code for the tax-detail entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tax Group Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtsumme der Beträge aller Betragsfelder der Rechnung in der Währung der Rechnung an. In dem Betrag ist die MwSt. enthalten.;
+                           ENU=Specifies the total of the amounts in all the amount fields on the invoice, in the currency of the invoice. The amount includes VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Including VAT" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis einer Einheit in der Verkaufszeile an.;
+                           ENU=Specifies the price for one unit on the sales line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit Price" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

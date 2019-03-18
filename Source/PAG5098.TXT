@@ -1,0 +1,646 @@
+﻿OBJECT Page 5098 To-do Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aufgabenkarte;
+               ENU=To-do Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5080;
+    PageType=Card;
+    OnInit=BEGIN
+             CalcDueDateFromEnable := TRUE;
+             RecurringDateIntervalEnable := TRUE;
+             CompletedByEnable := TRUE;
+             AttendeesAcceptedNoEnable := TRUE;
+             NoOfAttendeesEnable := TRUE;
+             AllDayEventEnable := TRUE;
+             LocationEnable := TRUE;
+             DurationEnable := TRUE;
+             EndingTimeEnable := TRUE;
+             StartTimeEnable := TRUE;
+             CompletedByEditable := TRUE;
+             CalcDueDateFromEditable := TRUE;
+             RecurringDateIntervalEditable := TRUE;
+             ContactNoEditable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF GETFILTER("No.") = '' THEN
+                   CurrPage.EDITABLE := FALSE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ContactCompanyNameHideValue := FALSE;
+                       ContactNameHideValue := FALSE;
+                       SwitchCardControls;
+                       IF "No." <> "Organizer To-do No." THEN
+                         CurrPage.EDITABLE := FALSE
+                       ELSE
+                         CurrPage.EDITABLE := TRUE;
+                       SetRecurringEditable;
+                       EnableFields;
+                       ContactNoOnFormat(FORMAT("Contact No."));
+                       ContactNameOnFormat;
+                       ContactCompanyNameOnFormat;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     IF ("Team Code" = '') AND ("Salesperson Code" = '') THEN
+                       ERROR(
+                         Text000,TABLECAPTION,FIELDCAPTION("Salesperson Code"),FIELDCAPTION("Team Code"));
+
+                     IF (Type = Type::Meeting) AND (NOT "All Day Event") THEN BEGIN
+                       IF "Start Time" = 0T THEN
+                         ERROR(Text002,TABLECAPTION,Type,FIELDCAPTION("Start Time"));
+                       IF Duration = 0 THEN
+                         ERROR(Text002,TABLECAPTION,Type,FIELDCAPTION(Duration));
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 29      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Auf&gabe;
+                                 ENU=To-&do];
+                      Image=Task }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkung;
+                                 ENU=Co&mment];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      RunObject=Page 5072;
+                      RunPageLink=Table Name=CONST(To-do),
+                                  No.=FIELD(Organizer To-do No.),
+                                  Sub No.=CONST(0);
+                      Image=ViewComments }
+      { 34      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Aktivit&ätenprotokollposten;
+                                 ENU=Interaction Log E&ntries];
+                      ToolTipML=[DEU=Zeigt Aktivitätenprotokollposten für die Aufgabe an.;
+                                 ENU=View interaction log entries for the to-do.];
+                      RunObject=Page 5076;
+                      RunPageView=SORTING(To-do No.);
+                      RunPageLink=To-do No.=FIELD(Organizer To-do No.);
+                      Image=InteractionLog }
+      { 69      ;2   ;Action    ;
+                      CaptionML=[DEU=Zurückgestellte &Aktivitäten;
+                                 ENU=Postponed &Interactions];
+                      ToolTipML=[DEU=Zeigt zurückgestellte Aktivitäten für die Aufgabe an.;
+                                 ENU=View postponed interactions for the to-do.];
+                      RunObject=Page 5082;
+                      RunPageView=SORTING(To-do No.);
+                      RunPageLink=To-do No.=FIELD(Organizer To-do No.);
+                      Image=PostponedInteractions }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=&Teilnehmerplanung;
+                                 ENU=A&ttendee Scheduling];
+                      ToolTipML=[DEU=Zeigt den Status einer geplanten Besprechung an.;
+                                 ENU=View the status of a scheduled meeting.];
+                      Image=ProfileCalender;
+                      OnAction=BEGIN
+                                 IF Type <> Type::Meeting THEN
+                                   ERROR(Text003,FORMAT(Type));
+
+                                 PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Rec);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 30      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Aktionen zuordnen;
+                                 ENU=Assign Activities];
+                      ToolTipML=[DEU=Zeigt alle Aufgaben an, die Verkäufern und Teams zugewiesen wurden. Eine Aufgabe kann darin bestehen, Besprechungen zu organisieren, Anrufe zu tätigen usw.;
+                                 ENU=View all the to-dos that have been assigned to salespeople and teams. A to-do can be organizing meetings, making phone calls, and so on.];
+                      Image=Allocate;
+                      OnAction=VAR
+                                 TempToDo@1001 : TEMPORARY Record 5080;
+                               BEGIN
+                                 TempToDo.AssignActivityFromToDo(Rec)
+                               END;
+                                }
+      { 36      ;2   ;Action    ;
+                      CaptionML=[DEU=&Telefonverbindung herstellen;
+                                 ENU=Make &Phone Call];
+                      ToolTipML=[DEU=Ruft den ausgewählten Kontakt an.;
+                                 ENU=Call the selected contact.];
+                      Image=Calls;
+                      OnAction=VAR
+                                 SegmentLine@1001 : TEMPORARY Record 5077;
+                               BEGIN
+                                 IF "Contact No." = '' THEN BEGIN
+                                   IF (Type = Type::Meeting) AND ("Team Code" = '') THEN
+                                     ERROR(Text005);
+                                   ERROR(Text006);
+                                 END;
+                                 SegmentLine."To-do No." := "No.";
+                                 SegmentLine."Contact No." := "Contact No.";
+                                 SegmentLine."Contact Company No." := "Contact Company No.";
+                                 SegmentLine."Campaign No." := "Campaign No.";
+                                 SegmentLine.CreateCall;
+                               END;
+                                }
+      { 31      ;1   ;Action    ;
+                      CaptionML=[DEU=Aufgabe &erstellen;
+                                 ENU=&Create To-do];
+                      ToolTipML=[DEU=Erstellt eine neue Aufgabe.;
+                                 ENU=Create a new to-do.];
+                      Promoted=Yes;
+                      Image=NewToDo;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TempToDo@1001 : TEMPORARY Record 5080;
+                               BEGIN
+                                 TempToDo.CreateToDoFromToDo(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Aufgabe an.;
+                           ENU=Specifies the number of the to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Aufgabe an.;
+                           ENU=Specifies the description of the to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Description }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem die Besprechung stattfindet.;
+                           ENU=Specifies the location where the meeting will take place.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Location;
+                Enabled=LocationEnable }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkäufers an, der der Aufgabe zugewiesen ist.;
+                           ENU=Specifies the code of the salesperson assigned to the to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Salesperson Code";
+                OnValidate=BEGIN
+                             SalespersonCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Teilnehmer an der Besprechung an. Klicken Sie auf das Feld, um die Teilnehmerplanungskarte anzuzeigen.;
+                           ENU=Specifies the number of attendees for the meeting. click the field to view the Attendee Scheduling card.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="No. of Attendees";
+                Enabled=NoOfAttendeesEnable;
+                OnDrillDown=BEGIN
+                              MODIFY;
+                              COMMIT;
+                              PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Rec);
+                              GET("No.");
+                              CurrPage.UPDATE;
+                            END;
+                             }
+
+    { 73  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Teilnehmer an, die ihre Teilnahme an der Besprechung zugesagt haben.;
+                           ENU=Specifies the number of attendees that have confirmed their participation in the meeting.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Attendees Accepted No.";
+                Enabled=AttendeesAcceptedNoEnable;
+                OnDrillDown=BEGIN
+                              MODIFY;
+                              COMMIT;
+                              PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Rec);
+                              GET("No.");
+                              CurrPage.UPDATE;
+                            END;
+                             }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, der mit der Aufgabe verknüpft ist.;
+                           ENU=Specifies the number of the contact linked to the to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact No.";
+                Editable=ContactNoEditable;
+                OnValidate=BEGIN
+                             ContactNoOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Todo@1005 : Record 5080;
+                           Cont@1003 : Record 5050;
+                         BEGIN
+                           IF Type = Type::Meeting THEN BEGIN
+                             Todo.SETRANGE("No.","No.");
+                             PAGE.RUNMODAL(PAGE::"Attendee Scheduling",Todo);
+                           END ELSE BEGIN
+                             IF Cont.GET("Contact No.") THEN;
+                             IF PAGE.RUNMODAL(0,Cont) = ACTION::LookupOK THEN BEGIN
+                               VALIDATE("Contact No.",Cont."No.");
+                               CurrPage.UPDATE;
+                             END;
+                           END;
+                         END;
+                          }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an, dem diese Aufgabe zugewiesen wurde.;
+                           ENU=Specifies the name of the contact to which this to-do has been assigned.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Name";
+                Editable=FALSE;
+                HideValue=ContactNameHideValue }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Unternehmens an, für das der Kontakt arbeitet, auf den sich die Aufgabe bezieht.;
+                           ENU=Specifies the name of the company for which the contact involved in the to-do works.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Company Name";
+                Editable=FALSE;
+                HideValue=ContactCompanyNameHideValue }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Teams an, dem die Aufgabe zugewiesen ist.;
+                           ENU=Specifies the code of the team to which the to-do is assigned.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Team Code";
+                OnValidate=BEGIN
+                             TeamCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkäufer an, der diese Teamaufgabe ausgeführt hat.;
+                           ENU=Specifies the salesperson who completed this team to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Completed By";
+                Enabled=CompletedByEnable;
+                Editable=CompletedByEditable;
+                OnValidate=BEGIN
+                             SwitchCardControls
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Aufgabe an. Es sind fünf Optionen verfügbar: "Nicht begonnen", "In Bearbeitung", "Abgeschlossen", "Wartet" und "Zurückgestellt".;
+                           ENU=Specifies the status of the to-do. There are five options: Not Started, In Progress, Completed, Waiting and Postponed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Status }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität der Aufgabe an. Es sind drei Optionen verfügbar:;
+                           ENU=Specifies the priority of the to-do. There are three options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Priority }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Aufgabe an.;
+                           ENU=Specifies the type of the to-do.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             TypeOnAfterValidate;
+                           END;
+                            }
+
+    { 64  ;2   ;Field     ;
+                Name=AllDayEvent;
+                CaptionML=[DEU=Ganztägiges Ereignis;
+                           ENU=All Day Event];
+                ToolTipML=[DEU=Gibt an, dass es sich bei der Aufgabe des Typs "Besprechung" um ein ganztägiges Ereignis handelt, d. h. eine Aktion, die mindestens 24 Stunden dauert.;
+                           ENU=Specifies that the to-do of the Meeting type is an all-day event, which is an activity that lasts 24 hours or longer.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="All Day Event";
+                Enabled=AllDayEventEnable;
+                OnValidate=BEGIN
+                             AllDayEventOnAfterValidate;
+                           END;
+                            }
+
+    { 14  ;2   ;Field     ;
+                Name=Date;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe beginnen soll. Es gibt bestimmte Regeln für die Eingabe von Datumsangaben. Diese finden Sie unter "Vorgehensweise: Eingeben von Datums- und Uhrzeitwerten".;
+                           ENU=Specifies the date when the to-do should be started. There are certain rules for how dates should be entered found in How to: Enter Dates and Times.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Date }
+
+    { 56  ;2   ;Field     ;
+                Name=StartTime;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aufgabe des Typs "Besprechung" beginnen soll.;
+                           ENU=Specifies the time when the to-do of the Meeting type should be started.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Start Time";
+                Enabled=StartTimeEnable }
+
+    { 58  ;2   ;Field     ;
+                Name=Duration;
+                ToolTipML=[DEU=Gibt die Dauer der Aufgabe des Typs "Besprechung" an.;
+                           ENU=Specifies the duration of the to-do of the Meeting type.];
+                ApplicationArea=#RelationshipMgmt;
+                BlankZero=Yes;
+                SourceExpr=Duration;
+                Enabled=DurationEnable }
+
+    { 63  ;2   ;Field     ;
+                Name=EndingDate;
+                CaptionML=[DEU=Enddatum;
+                           ENU=Ending Date];
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe enden soll. Es gibt bestimmte Regeln für die Eingabe von Datumsangaben. Diese finden Sie unter "Vorgehensweise: Eingeben von Datums- und Uhrzeitwerten".;
+                           ENU=Specifies the date of when the to-do should end. There are certain rules for how dates should be entered. For more information, see How to: Enter Dates and Times.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Ending Date" }
+
+    { 61  ;2   ;Field     ;
+                Name=EndingTime;
+                CaptionML=[DEU=Endzeit;
+                           ENU=Ending Time];
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aufgabe des Typs "Besprechung" enden soll.;
+                           ENU=Specifies the time of when the to-do of the Meeting type should end.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Ending Time";
+                Enabled=EndingTimeEnable }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Aufgabe storniert wurde.;
+                           ENU=Specifies that the to-do has been canceled.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Canceled;
+                OnValidate=BEGIN
+                             SwitchCardControls
+                           END;
+                            }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Aufgabe geschlossen ist.;
+                           ENU=Specifies that the to-do is closed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Closed;
+                OnValidate=BEGIN
+                             SwitchCardControls
+                           END;
+                            }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aufgabe geschlossen wurde.;
+                           ENU=Specifies the date the to-do was closed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Date Closed" }
+
+    { 1905354401;1;Group  ;
+                CaptionML=[DEU=Verknüpfte Aktivitäten;
+                           ENU=Related Activities] }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der die Aufgabe verknüpft ist.;
+                           ENU=Specifies the number of the campaign to which the to-do is linked.];
+                SourceExpr="Campaign No.";
+                OnValidate=BEGIN
+                             CampaignNoOnAfterValidate;
+                           END;
+                            }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Kampagne an, mit der die Aufgabe verknüpft ist.;
+                           ENU=Specifies the description of the campaign to which the to-do is linked.];
+                SourceExpr="Campaign Description";
+                Editable=FALSE }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Verkaufschance an, mit der die Aufgabe verknüpft ist.;
+                           ENU=Specifies the number of the opportunity to which the to-do is linked.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Opportunity No.";
+                OnValidate=BEGIN
+                             OpportunityNoOnAfterValidate;
+                           END;
+                            }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Verkaufschance für die Aufgabe an. Die Beschreibung wird von der Verkaufschancenkarte übernommen.;
+                           ENU=Specifies a description of the opportunity related to the to-do. The description is copied from the opportunity card.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Opportunity Description";
+                Editable=FALSE }
+
+    { 1904441601;1;Group  ;
+                CaptionML=[DEU=Wiederkehrend;
+                           ENU=Recurring] }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt an, dass die Aufgabe regelmäßig ansteht.;
+                           ENU=Specifies that the to-do occurs periodically.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Recurring;
+                OnValidate=BEGIN
+                             RecurringOnPush;
+                           END;
+                            }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Datumsformel an, mit der eine wiederkehrende Aufgabe automatisch einem Verkäufer oder Team zugewiesen wird.;
+                           ENU=Specifies the date formula to assign automatically a recurring to-do to a salesperson or team.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Recurring Date Interval";
+                Enabled=RecurringDateIntervalEnable;
+                Editable=RecurringDateIntervalEditable }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, das zur Berechnung des Datums verwendet wird, an dem die nächste Aufgabe abgeschlossen sein soll.;
+                           ENU=Specifies the date to use to calculate the date on which the next to-do should be completed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Calc. Due Date From";
+                Enabled=CalcDueDateFromEnable;
+                Editable=CalcDueDateFromEditable }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Die %1 ist immer entweder dem %2 oder %3 zugewiesen.;ENU=The %1 will always have either the %2 or %3 assigned.';
+      Text002@1002 : TextConst 'DEU=Der %1 vom Typ %2 muss immer die %3 zugeordnet sein.;ENU=The %1 of the %2 type must always have the %3 assigned.';
+      Text003@1005 : TextConst 'DEU=Für Aufgaben der Art "%1" können Sie keine Teilnehmer auswählen.;ENU=You cannot select attendees for a to-do of the ''%1'' type.';
+      Text005@1007 : TextConst 'DEU=Für diese Aufgabe kann nur innerhalb des Teilnehmerplanungsfensters eine Telefonverbindung hergestellt werden.;ENU=The Make Phone Call function for this to-do is available only in the Attendee Scheduling window.';
+      Text006@1008 : TextConst 'DEU=Sie müssen dieser Aufgabe einen Kontakt zuweisen, bevor Sie eine Telefonverbindung herstellen können.;ENU=You must assign a contact to this to-do before you can use the Make Phone Call function.';
+      Text007@1009 : TextConst 'DEU=(Mehrere);ENU=(Multiple)';
+      ContactNameHideValue@19061599 : Boolean INDATASET;
+      ContactCompanyNameHideValue@19040407 : Boolean INDATASET;
+      ContactNoEditable@19030566 : Boolean INDATASET;
+      RecurringDateIntervalEditable@19051941 : Boolean INDATASET;
+      CalcDueDateFromEditable@19052355 : Boolean INDATASET;
+      CompletedByEditable@19071171 : Boolean INDATASET;
+      StartTimeEnable@19008764 : Boolean INDATASET;
+      EndingTimeEnable@19050392 : Boolean INDATASET;
+      DurationEnable@19035217 : Boolean INDATASET;
+      LocationEnable@19013618 : Boolean INDATASET;
+      AllDayEventEnable@19049519 : Boolean INDATASET;
+      NoOfAttendeesEnable@19000329 : Boolean INDATASET;
+      AttendeesAcceptedNoEnable@19007606 : Boolean INDATASET;
+      CompletedByEnable@19024761 : Boolean INDATASET;
+      RecurringDateIntervalEnable@19019953 : Boolean INDATASET;
+      CalcDueDateFromEnable@19036769 : Boolean INDATASET;
+
+    PROCEDURE SetRecurringEditable@1();
+    BEGIN
+      RecurringDateIntervalEditable := Recurring;
+      CalcDueDateFromEditable := Recurring;
+    END;
+
+    LOCAL PROCEDURE EnableFields@2();
+    BEGIN
+      RecurringDateIntervalEnable := Recurring;
+      CalcDueDateFromEnable := Recurring;
+
+      IF NOT Recurring THEN BEGIN
+        EVALUATE("Recurring Date Interval",'');
+        CLEAR("Calc. Due Date From");
+      END;
+
+      IF Type = Type::Meeting THEN BEGIN
+        StartTimeEnable := NOT "All Day Event";
+        EndingTimeEnable := NOT "All Day Event";
+        DurationEnable := NOT "All Day Event";
+        LocationEnable := TRUE;
+        AllDayEventEnable := TRUE;
+      END ELSE BEGIN
+        StartTimeEnable := FALSE;
+        EndingTimeEnable := FALSE;
+        LocationEnable := FALSE;
+        DurationEnable := FALSE;
+        AllDayEventEnable := FALSE;
+      END;
+
+      GetEndDateTime;
+    END;
+
+    LOCAL PROCEDURE SwitchCardControls@3();
+    BEGIN
+      IF Type = Type::Meeting THEN BEGIN
+        ContactNoEditable := FALSE;
+
+        NoOfAttendeesEnable := TRUE;
+        AttendeesAcceptedNoEnable := TRUE;
+      END ELSE BEGIN
+        ContactNoEditable := TRUE;
+
+        NoOfAttendeesEnable := FALSE;
+        AttendeesAcceptedNoEnable := FALSE;
+      END;
+      IF "Team Code" = '' THEN
+        CompletedByEnable := FALSE
+      ELSE BEGIN
+        CompletedByEnable := TRUE;
+        CompletedByEditable := NOT Closed
+      END
+    END;
+
+    LOCAL PROCEDURE TeamCodeOnAfterValidate@19070305();
+    BEGIN
+      SwitchCardControls;
+      CALCFIELDS(
+        "No. of Attendees",
+        "Attendees Accepted No.",
+        "Contact Name",
+        "Contact Company Name",
+        "Campaign Description",
+        "Opportunity Description")
+    END;
+
+    LOCAL PROCEDURE ContactNoOnAfterValidate@19009577();
+    BEGIN
+      CALCFIELDS("Contact Name","Contact Company Name");
+    END;
+
+    LOCAL PROCEDURE TypeOnAfterValidate@19069045();
+    BEGIN
+      EnableFields;
+    END;
+
+    LOCAL PROCEDURE AllDayEventOnAfterValidate@19020274();
+    BEGIN
+      EnableFields;
+    END;
+
+    LOCAL PROCEDURE SalespersonCodeOnAfterValidate@19011896();
+    BEGIN
+      SwitchCardControls;
+      CALCFIELDS(
+        "No. of Attendees",
+        "Attendees Accepted No.",
+        "Contact Name",
+        "Contact Company Name",
+        "Campaign Description",
+        "Opportunity Description");
+    END;
+
+    LOCAL PROCEDURE CampaignNoOnAfterValidate@19036822();
+    BEGIN
+      CALCFIELDS("Campaign Description");
+    END;
+
+    LOCAL PROCEDURE OpportunityNoOnAfterValidate@19076180();
+    BEGIN
+      CALCFIELDS("Opportunity Description");
+    END;
+
+    LOCAL PROCEDURE RecurringOnPush@19040619();
+    BEGIN
+      SetRecurringEditable;
+    END;
+
+    LOCAL PROCEDURE ContactNoOnFormat@19025756(Text@19019593 : Text[1024]);
+    BEGIN
+      IF Type = Type::Meeting THEN
+        Text := Text007;
+    END;
+
+    LOCAL PROCEDURE ContactNameOnFormat@19032823();
+    BEGIN
+      IF Type = Type::Meeting THEN
+        ContactNameHideValue := TRUE;
+    END;
+
+    LOCAL PROCEDURE ContactCompanyNameOnFormat@19053256();
+    BEGIN
+      IF Type = Type::Meeting THEN
+        ContactCompanyNameHideValue := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

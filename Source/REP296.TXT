@@ -1,0 +1,237 @@
+﻿OBJECT Report 296 Batch Post Sales Orders
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140,NAVDACH10.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aufträge stapelbuchen;
+               ENU=Batch Post Sales Orders];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 6640;    ;DataItem;                    ;
+               DataItemTable=Table36;
+               DataItemTableView=SORTING(Document Type,No.)
+                                 WHERE(Document Type=CONST(Order));
+               ReqFilterHeadingML=[DEU=Verkaufsauftrag;
+                                   ENU=Sales Order];
+               OnPreDataItem=BEGIN
+                               IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
+                                 ERROR(Text000);
+
+                               CounterTotal := COUNT;
+                               Window.OPEN(Text001);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ApprovalsMgmt@1000 : Codeunit 1535;
+                                BEGIN
+                                  IF ApprovalsMgmt.IsSalesApprovalsWorkflowEnabled("Sales Header") OR (Status = Status::"Pending Approval") THEN
+                                    CurrReport.SKIP;
+
+                                  IF CalcInvDisc THEN
+                                    CalculateInvoiceDiscount;
+
+                                  Counter := Counter + 1;
+                                  Window.UPDATE(1,"No.");
+                                  Window.UPDATE(2,ROUND(Counter / CounterTotal * 10000,1));
+
+                                  IF NOT IsApprovedForPostingBatch THEN
+                                    CurrReport.SKIP;
+
+                                  BatchConfirmUpdateDeferralDate(BatchConfirm,ReplacePostingDate,PostingDateReq);
+
+                                  "Sales Header".Ship := ShipReq;
+                                  "Sales Header".Invoice := InvReq;
+                                  CLEAR(SalesPost);
+                                  SalesPost.SetPostingDate(ReplacePostingDate,ReplaceDocumentDate,PostingDateReq);
+                                  IF SalesPost.RUN("Sales Header") THEN BEGIN
+                                    CounterOK := CounterOK + 1;
+                                    IF MARKEDONLY THEN
+                                      MARK(FALSE);
+                                    IF Print THEN
+                                      CASE "Document Type" OF
+                                        "Document Type"::Order:
+                                          BEGIN
+                                            IF Ship THEN BEGIN
+                                              SalesShipHeader."No." := "Last Shipping No.";
+                                              SalesShipHeader.SETRECFILTER;
+                                              SalesShipHeader.PrintRecords(FALSE);
+                                            END;
+                                            IF Invoice THEN BEGIN
+                                              SalesInvHeader."No." := "Last Posting No.";
+                                              SalesInvHeader.SETRECFILTER;
+                                              SalesInvHeader.PrintRecords(FALSE);
+                                            END;
+                                          END;
+                                        "Document Type"::Invoice:
+                                          BEGIN
+                                            IF "Last Posting No." = '' THEN
+                                              SalesInvHeader."No." := "No."
+                                            ELSE
+                                              SalesInvHeader."No." := "Last Posting No.";
+                                            SalesInvHeader.SETRECFILTER;
+                                            SalesInvHeader.PrintRecords(FALSE);
+                                          END;
+                                        "Document Type"::"Credit Memo":
+                                          BEGIN
+                                            IF "Last Posting No." = '' THEN
+                                              SalesCrMemoHeader."No." := "No."
+                                            ELSE
+                                              SalesCrMemoHeader."No." := "Last Posting No.";
+                                            SalesCrMemoHeader.SETRECFILTER;
+                                            SalesCrMemoHeader.PrintRecords(FALSE);
+                                          END;
+                                      END;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                                MESSAGE(Text002,CounterOK,CounterTotal);
+                              END;
+
+               ReqFilterFields=No.,Status }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      OnOpenPage=BEGIN
+                   SalesSetup.GET;
+                   CalcInvDisc := SalesSetup."Calc. Inv. Discount";
+                   ReplacePostingDate := FALSE;
+                   ReplaceDocumentDate := FALSE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1   ;2   ;Field     ;
+                  Name=Ship;
+                  CaptionML=[DEU=Warenausgang;
+                             ENU=Ship];
+                  SourceExpr=ShipReq }
+
+      { 2   ;2   ;Field     ;
+                  Name=Invoice;
+                  CaptionML=[DEU=Rechnung;
+                             ENU=Invoice];
+                  SourceExpr=InvReq }
+
+      { 3   ;2   ;Field     ;
+                  Name=PostingDate;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  SourceExpr=PostingDateReq }
+
+      { 4   ;2   ;Field     ;
+                  Name=ReplacePostingDate;
+                  CaptionML=[DEU=Buchungsdatum ersetzen;
+                             ENU=Replace Posting Date];
+                  ToolTipML=[DEU=Gibt an, ob das neue Buchungsdatum angewendet wird.;
+                             ENU=Specifies if the new posting date will be applied.];
+                  SourceExpr=ReplacePostingDate;
+                  OnValidate=BEGIN
+                               IF ReplacePostingDate THEN
+                                 MESSAGE(Text003);
+                             END;
+                              }
+
+      { 5   ;2   ;Field     ;
+                  CaptionML=[DEU=Belegdatum ersetzen;
+                             ENU=Replace Document Date];
+                  SourceExpr=ReplaceDocumentDate }
+
+      { 7   ;2   ;Field     ;
+                  CaptionML=[DEU=Rechnungsrab. berechnen;
+                             ENU=Calc. Inv. Discount];
+                  SourceExpr=CalcInvDisc;
+                  OnValidate=BEGIN
+                               SalesSetup.GET;
+                               SalesSetup.TESTFIELD("Calc. Inv. Discount",FALSE);
+                             END;
+                              }
+
+      { 1150000;2;Field     ;
+                  Name=PrintOrder;
+                  CaptionML=[DEU=Drucken;
+                             ENU=Print];
+                  SourceExpr=Print }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Geben Sie das Buchungsdatum ein.;ENU=Enter the posting date.';
+      Text001@1001 : TextConst 'DEU=Aufträge werden gebucht #1########## @2@@@@@@@@@@@@@;ENU=Posting orders  #1########## @2@@@@@@@@@@@@@';
+      Text002@1002 : TextConst 'DEU=%1 Aufträge von insgesamt %2 wurden gebucht.;ENU=%1 orders out of a total of %2 have now been posted.';
+      Text003@1003 : TextConst 'DEU=Der zu dem neuen Buchungsdatum gehörige Wechselkurs auf dem Verkaufskopf wird nicht auf die Verkaufszeilen angewendet.;ENU=The exchange rate associated with the new posting date on the sales header will not apply to the sales lines.';
+      SalesLine@1005 : Record 37;
+      SalesSetup@1006 : Record 311;
+      SalesCalcDisc@1007 : Codeunit 60;
+      SalesPost@1008 : Codeunit 80;
+      Window@1009 : Dialog;
+      ShipReq@1010 : Boolean;
+      InvReq@1011 : Boolean;
+      PostingDateReq@1012 : Date;
+      CounterTotal@1013 : Integer;
+      Counter@1014 : Integer;
+      CounterOK@1015 : Integer;
+      ReplacePostingDate@1016 : Boolean;
+      ReplaceDocumentDate@1017 : Boolean;
+      CalcInvDisc@1018 : Boolean;
+      BatchConfirm@1004 : ' ,Skip,Update';
+      SalesInvHeader@1150003 : Record 112;
+      SalesCrMemoHeader@1150002 : Record 114;
+      SalesShipHeader@1150001 : Record 110;
+      Print@1150000 : Boolean;
+
+    LOCAL PROCEDURE CalculateInvoiceDiscount@1();
+    BEGIN
+      SalesLine.RESET;
+      SalesLine.SETRANGE("Document Type","Sales Header"."Document Type");
+      SalesLine.SETRANGE("Document No.","Sales Header"."No.");
+      IF SalesLine.FINDFIRST THEN
+        IF SalesCalcDisc.RUN(SalesLine) THEN BEGIN
+          "Sales Header".GET("Sales Header"."Document Type","Sales Header"."No.");
+          COMMIT;
+        END;
+    END;
+
+    PROCEDURE InitializeRequest@2(ShipParam@1000 : Boolean;InvoiceParam@1001 : Boolean;PostingDateParam@1002 : Date;ReplacePostingDateParam@1003 : Boolean;ReplaceDocumentDateParam@1004 : Boolean;CalcInvDiscParam@1005 : Boolean);
+    BEGIN
+      ShipReq := ShipParam;
+      InvReq := InvoiceParam;
+      PostingDateReq := PostingDateParam;
+      ReplacePostingDate := ReplacePostingDateParam;
+      ReplaceDocumentDate := ReplaceDocumentDateParam;
+      CalcInvDisc := CalcInvDiscParam;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

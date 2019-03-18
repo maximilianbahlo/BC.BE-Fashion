@@ -1,0 +1,94 @@
+﻿OBJECT Page 5908 Service Order Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Serviceauftragsarten;
+               ENU=Service Order Types];
+    SourceTable=Table5903;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 12      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Serviceauftragsart;
+                                 ENU=Service Order Type];
+                      Image=ServiceCode }
+      { 7       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 6       ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
+                                 ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5903),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+      { 11      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 ServiceOrderType@1001 : Record 5903;
+                                 DefaultDimMultiple@1000 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ServiceOrderType);
+                                 DefaultDimMultiple.SetMultiServiceOrderType(ServiceOrderType);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Serviceauftragsart an.;
+                           ENU=Specifies a code for the service order type.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Serviceauftragsart an.;
+                           ENU=Specifies a description of the service order type.];
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

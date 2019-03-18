@@ -1,0 +1,88 @@
+﻿OBJECT Page 8638 Configuration Completion
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Abschluss der Konfiguration;
+               ENU=Configuration Completion];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table8627;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Einrichtung;
+                                ENU=New,Process,Report,Setup];
+    ShowFilter=No;
+    OnClosePage=BEGIN
+                  SelectDefaultRoleCenter("Your Profile Code");
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup] }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Benutzer;
+                                 ENU=Users];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Benutzer, die in der Datenbank konfiguriert werden.;
+                                 ENU=View or edit users that will be configured in the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9800;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=User;
+                      PromotedCategory=Category4 }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=Benutzeranpassung;
+                                 ENU=Users Personalization];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Änderungen an der Benutzeroberfläche, die in der Datenbank konfiguriert werden.;
+                                 ENU=View or edit UI changes that will be configured in the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9173;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UserSetup;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Einrichtung abschließen;
+                           ENU=Complete Setup];
+                GroupType=Group }
+
+    { 6   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 5   ;3   ;Field     ;
+                CaptionML=[DEU=Falls Sie die Einrichtung Ihres Unternehmens abgeschlossen haben, wählen Sie das Profil aus, das Sie standardmäßig verwenden möchten, und klicken Sie auf die Schaltfläche 'OK', um die Seite zu schließen. Starten Sie dann den Microsoft Dynamics NAV-Client, um die Änderungen zu übernehmen.;
+                           ENU=If you have finished setting up the company, select the profile that you want to use as your default, and then choose the OK button to close the page. Then restart the Microsoft Dynamics NAV client to apply the changes.];
+                ApplicationArea=#Basic,#Suite }
+
+    { 3   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Profilcode für die Konfigurationslösung und das Konfigurationspaket an.;
+                           ENU=Specifies the profile code for your configuration solution and package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Your Profile Code" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

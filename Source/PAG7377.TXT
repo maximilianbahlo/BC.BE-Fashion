@@ -1,0 +1,318 @@
+﻿OBJECT Page 7377 Inventory Pick
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerkommissionierung;
+               ENU=Inventory Pick];
+    SaveValues=Yes;
+    SourceTable=Table5766;
+    SourceTableView=WHERE(Type=CONST(Invt. Pick));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee;
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec(Steps));
+                 END;
+
+    OnNewRecord=BEGIN
+                  "Location Code" := GetUserLocation;
+                END;
+
+    OnDeleteRecord=BEGIN
+                     CurrPage.UPDATE;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 100     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Kommissionierung;
+                                 ENU=P&ick];
+                      Image=CreateInventoryPickup }
+      { 101     ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      Image=OpportunitiesList;
+                      OnAction=BEGIN
+                                 LookupActivityHeader("Location Code",Rec);
+                               END;
+                                }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Whse. Activity Header),
+                                  Type=FIELD(Type),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Lagerkommissionierungen;
+                                 ENU=Posted Picks];
+                      RunObject=Page 7395;
+                      RunPageView=SORTING(Invt Pick No.);
+                      RunPageLink=Invt Pick No.=FIELD(No.);
+                      Image=PostedInventoryPick }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Herkunftsbeleg;
+                                 ENU=Source Document];
+                      Image=Order;
+                      OnAction=VAR
+                                 WMSMgt@1000 : Codeunit 7302;
+                               BEGIN
+                                 WMSMgt.ShowSourceDocCard("Source Type","Source Subtype","Source No.");
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 13      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Herkunftsbeleg holen;
+                                 ENU=&Get Source Document];
+                      Promoted=Yes;
+                      Image=GetSourceDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Create Inventory Pick/Movement",Rec);
+                               END;
+                                }
+      { 38      ;2   ;Action    ;
+                      Name=AutofillQtyToHandle;
+                      CaptionML=[DEU=Bewegungsmenge autom. ausfüllen;
+                                 ENU=Autofill Qty. to Handle];
+                      Image=AutofillQtyToHandle;
+                      OnAction=BEGIN
+                                 AutofillQtyToHandle;
+                               END;
+                                }
+      { 39      ;2   ;Action    ;
+                      CaptionML=[DEU=Bewegungsmenge löschen;
+                                 ENU=Delete Qty. to Handle];
+                      Image=DeleteQtyToHandle;
+                      OnAction=BEGIN
+                                 DeleteQtyToHandle;
+                               END;
+                                }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chung;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 28      ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PostPickYesNo;
+                               END;
+                                }
+      { 41      ;2   ;Action    ;
+                      Name=PostAndPrint;
+                      ShortCutKey=Shift+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PostAndPrint;
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 WhseActPrint.PrintInvtPickHeader(Rec,FALSE);
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1905733806;1 ;Action    ;
+                      CaptionML=[DEU=Kommissionierliste;
+                                 ENU=Picking List];
+                      RunObject=Report 5752;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Lagerkopfes an.;
+                           ENU=Specifies the number of the warehouse header.];
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem die Lageraktivität erfolgt.;
+                           ENU=Specifies the code for the location where the warehouse activity takes place.];
+                SourceExpr="Location Code" }
+
+    { 15  ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Zeile bezieht, einschließlich Verkaufsauftrag, Einkaufsbestellung oder Umlagerungsauftrag.;
+                           ENU=Specifies the type of document to which the line relates, including sales order, purchase order, or transfer order.];
+                SourceExpr="Source Document" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von der die Aktivität stammte.;
+                           ENU=Specifies the number of the source document from which the activity originated.];
+                SourceExpr="Source No.";
+                OnValidate=BEGIN
+                             SourceNoOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           CODEUNIT.RUN(CODEUNIT::"Create Inventory Pick/Movement",Rec);
+                           CurrPage.UPDATE;
+                           CurrPage.WhseActivityLines.PAGE.UpdateForm;
+                         END;
+                          }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer oder den Code des Debitors oder Kreditors an, mit dem diese Zeile verknüpft ist.;
+                           ENU=Specifies the number or the code of the customer or vendor that the line is linked to.];
+                SourceExpr="Destination No.";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",0));
+                Editable=FALSE }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=WMSMgt.GetDestinationName("Destination Type","Destination No.");
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",1));
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Lageraktivität als gebucht erfasst werden soll.;
+                           ENU=Specifies the date when the warehouse activity should be recorded as being posted.];
+                SourceExpr="Posting Date" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Artikel ausgeliefert werden sollen.;
+                           ENU=Specifies the date on which the items are expected to be shipped.];
+                SourceExpr="Shipment Date";
+                Editable=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die externe Belegnummer für den Herkunftsbeleg an, mit dem die Lageraktivität verknüpft ist.;
+                           ENU=Specifies the external document number for the source document to which the warehouse activity is related.];
+                SourceExpr="External Document No.";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",2)) }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche externe Belegnummer der Lagereinlagerung oder Lagerkommissionierung an.;
+                           ENU=Specifies an additional external document number for the inventory put-away or inventory pick.];
+                SourceExpr="External Document No.2";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",3)) }
+
+    { 97  ;1   ;Part      ;
+                Name=WhseActivityLines;
+                SubPageView=SORTING(Activity Type,No.,Sorting Sequence No.)
+                            WHERE(Breakbulk=CONST(No));
+                SubPageLink=Activity Type=FIELD(Type),
+                            No.=FIELD(No.);
+                PagePartID=Page7378 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 4   ;1   ;Part      ;
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Variant Code=FIELD(Variant Code),
+                            Location Code=FIELD(Location Code);
+                PagePartID=Page9126;
+                ProviderID=97;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      WhseActPrint@1000 : Codeunit 5776;
+      WMSMgt@1001 : Codeunit 7302;
+
+    LOCAL PROCEDURE AutofillQtyToHandle@1();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.AutofillQtyToHandle;
+    END;
+
+    LOCAL PROCEDURE DeleteQtyToHandle@2();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.DeleteQtyToHandle;
+    END;
+
+    LOCAL PROCEDURE PostPickYesNo@3();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.PostPickYesNo;
+    END;
+
+    LOCAL PROCEDURE PostAndPrint@4();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.PostAndPrint;
+    END;
+
+    LOCAL PROCEDURE SourceNoOnAfterValidate@19036011();
+    BEGIN
+      CurrPage.UPDATE;
+      CurrPage.WhseActivityLines.PAGE.UpdateForm;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

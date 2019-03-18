@@ -1,0 +1,58 @@
+﻿OBJECT Page 756 Payment Term Translations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg.-Bedingungsübersetzungen;
+               ENU=Payment Term Translations];
+    SourceTable=Table462;
+    DataCaptionFields=Payment Term;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache an, in die die Zahlungsbedingung übersetzt ist.;
+                           ENU=Specifies the language that the payment term is translated into.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Übersetzung der Zahlungsbedingung an.;
+                           ENU=Specifies the translation of the payment term.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

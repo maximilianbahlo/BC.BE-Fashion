@@ -1,0 +1,268 @@
+﻿OBJECT Page 768 Aged Acc. Receivable Chart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Saldenrückblick;
+               ENU=Aged Accounts Receivable];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table18;
+    PageType=CardPart;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 BusChartUserSetup@1000 : Record 487;
+               BEGIN
+                 BusChartUserSetup.InitSetupPage(PAGE::"Aged Acc. Receivable Chart");
+                 BusinessChartBuffer."Period Length" := BusChartUserSetup."Period Length";
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF PerCustomer AND ("No." <> xRec."No.") THEN BEGIN
+                         CustomerNo := "No.";
+                         UpdateChart;
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 6       ;1   ;Action    ;
+                      Name=DayPeriod;
+                      CaptionML=[DEU=Tag;
+                                 ENU=Day];
+                      ToolTipML=[DEU=Zeigt ausstehende Zahlungen zusammengefasst für einen Tag an. Überfällige Zahlungen werden als Beträge an spezifischen Tagen angezeigt, die vom Fälligkeitsdatum zwei Wochen ab dem heutigen Datum zurückreichen.;
+                                 ENU=View pending payments summed for one day. Overdue payments are shown as amounts on specific days from the due date going back two weeks from today's date.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=DayEnabled;
+                      OnAction=BEGIN
+                                 BusinessChartBuffer."Period Length" := BusinessChartBuffer."Period Length"::Day;
+                                 UpdatePage;
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=WeekPeriod;
+                      CaptionML=[DEU=Woche;
+                                 ENU=Week];
+                      ToolTipML=[DEU=Zeigt ausstehende Zahlungen zusammengefasst für eine Woche an. Überfällige Zahlungen werden als Beträge innerhalb spezifischer Wochen angezeigt, die vom Fälligkeitsdatum drei Monate ab dem heutigen Datum zurückreichen.;
+                                 ENU=Show pending payments summed for one week. Overdue payments are shown as amounts within specific weeks from the due date going back three months from today's date.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=WeekEnabled;
+                      OnAction=BEGIN
+                                 BusinessChartBuffer."Period Length" := BusinessChartBuffer."Period Length"::Week;
+                                 UpdatePage;
+                               END;
+                                }
+      { 8       ;1   ;Action    ;
+                      Name=MonthPeriod;
+                      CaptionML=[DEU=Monat;
+                                 ENU=Month];
+                      ToolTipML=[DEU=Zeigt ausstehende Zahlungen zusammengefasst für einen Monat an. Überfällige Zahlungen werden als Beträge innerhalb spezifischer Monate angezeigt, die vom Fälligkeitsdatum ein Jahr ab dem heutigen Datum zurückreichen.;
+                                 ENU=View pending payments summed for one month. Overdue payments are shown as amounts within specific months from the due date going back one year from today's date.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=MonthEnabled;
+                      OnAction=BEGIN
+                                 BusinessChartBuffer."Period Length" := BusinessChartBuffer."Period Length"::Month;
+                                 UpdatePage;
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=QuarterPeriod;
+                      CaptionML=[DEU=Quartal;
+                                 ENU=Quarter];
+                      ToolTipML=[DEU=Zeigt ausstehende Zahlungen zusammengefasst für ein Quartal an. Überfällige Zahlungen werden als Beträge innerhalb spezifischer Quartale angezeigt, die vom Fälligkeitsdatum drei Jahre ab dem heutigen Datum zurückreichen.;
+                                 ENU=Show pending payments summed for one quarter. Overdue payments are shown as amounts within specific quarters from the due date going back three years from today's date.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=QuarterEnabled;
+                      OnAction=BEGIN
+                                 BusinessChartBuffer."Period Length" := BusinessChartBuffer."Period Length"::Quarter;
+                                 UpdatePage;
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=YearPeriod;
+                      CaptionML=[DEU=Jahr;
+                                 ENU=Year];
+                      ToolTipML=[DEU=Zeigt ausstehende Zahlungen zusammengefasst für ein Jahr an. Überfällige Zahlungen werden als Beträge innerhalb spezifischer Jahre angezeigt, die vom Fälligkeitsdatum fünf Jahre ab dem heutigen Datum zurückreichen.;
+                                 ENU=Show pending payments summed for one year. Overdue payments are shown as amounts within specific years from the due date going back five years from today's date.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=YearEnabled;
+                      OnAction=BEGIN
+                                 BusinessChartBuffer."Period Length" := BusinessChartBuffer."Period Length"::Year;
+                                 UpdatePage;
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      Name=All;
+                      CaptionML=[DEU=Alle;
+                                 ENU=All];
+                      ToolTipML=[DEU=Zeigt alle Debitoren in zwei Spalten an, eine mit nicht überfälligen Beträgen und eine mit allen überfälligen Beträgen.;
+                                 ENU=Show all accounts receivable in two columns, one with amounts not overdue and one with all overdue amounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=AllEnabled;
+                      OnAction=BEGIN
+                                 BusinessChartBuffer."Period Length" := BusinessChartBuffer."Period Length"::None;
+                                 UpdatePage;
+                               END;
+                                }
+      { 5       ;1   ;Separator  }
+      { 11      ;1   ;Action    ;
+                      Name=ChartInformation;
+                      CaptionML=[DEU=Diagramminformationen;
+                                 ENU=Chart Information];
+                      ToolTipML=[DEU=Zeigt eine Beschreibung des Diagramms an.;
+                                 ENU=View a description of the chart.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Info;
+                      OnAction=BEGIN
+                                 MESSAGE(AgedAccReceivable.Description(PerCustomer));
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=ChartContainer;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Diagramms an.;
+                           ENU=Specifies the status of the chart.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=StatusText;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 3   ;1   ;Field     ;
+                Name=BusinessChart;
+                ToolTipML=;
+                ApplicationArea=#Basic,#Suite;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35] }
+
+  }
+  CODE
+  {
+    VAR
+      BusinessChartBuffer@1004 : Record 485;
+      TempEntryNoAmountBuf@1012 : TEMPORARY Record 386;
+      AgedAccReceivable@1011 : Codeunit 763;
+      isInitialized@1003 : Boolean;
+      StatusText@1005 : Text;
+      DayEnabled@1006 : Boolean;
+      WeekEnabled@1007 : Boolean;
+      MonthEnabled@1008 : Boolean;
+      QuarterEnabled@1009 : Boolean;
+      YearEnabled@1010 : Boolean;
+      AllEnabled@1000 : Boolean;
+      PerCustomer@1001 : Boolean;
+      CustomerNo@1002 : Code[20];
+
+    LOCAL PROCEDURE Initialize@4();
+    BEGIN
+      isInitialized := TRUE;
+      UpdatePage;
+    END;
+
+    LOCAL PROCEDURE UpdatePage@2();
+    BEGIN
+      EnableActions;
+      UpdateStatusText;
+      UpdateChart;
+      SavePeriodSelection;
+    END;
+
+    LOCAL PROCEDURE UpdateChart@1();
+    BEGIN
+      IF NOT isInitialized THEN
+        EXIT;
+
+      IF PerCustomer AND (CustomerNo = '') THEN
+        EXIT;
+
+      BusinessChartBuffer."Period Filter Start Date" := WORKDATE;
+      IF PerCustomer THEN
+        AgedAccReceivable.UpdateDataPerCustomer(BusinessChartBuffer,CustomerNo,TempEntryNoAmountBuf)
+      ELSE
+        AgedAccReceivable.UpdateDataPerGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
+      BusinessChartBuffer.Update(CurrPage.BusinessChart);
+    END;
+
+    LOCAL PROCEDURE SavePeriodSelection@15();
+    VAR
+      BusChartUserSetup@1000 : Record 487;
+    BEGIN
+      BusChartUserSetup."Period Length" := BusinessChartBuffer."Period Length";
+      BusChartUserSetup.SaveSetupPage(BusChartUserSetup,PAGE::"Aged Acc. Receivable Chart");
+    END;
+
+    LOCAL PROCEDURE EnableActions@3();
+    VAR
+      IsDay@1001 : Boolean;
+      IsWeek@1002 : Boolean;
+      IsMonth@1003 : Boolean;
+      IsQuarter@1004 : Boolean;
+      IsYear@1005 : Boolean;
+      IsAnyPeriod@1000 : Boolean;
+    BEGIN
+      IsAnyPeriod := BusinessChartBuffer."Period Length" = BusinessChartBuffer."Period Length"::None;
+      IsDay := BusinessChartBuffer."Period Length" = BusinessChartBuffer."Period Length"::Day;
+      IsWeek := BusinessChartBuffer."Period Length" = BusinessChartBuffer."Period Length"::Week;
+      IsMonth := BusinessChartBuffer."Period Length" = BusinessChartBuffer."Period Length"::Month;
+      IsQuarter := BusinessChartBuffer."Period Length" = BusinessChartBuffer."Period Length"::Quarter;
+      IsYear := BusinessChartBuffer."Period Length" = BusinessChartBuffer."Period Length"::Year;
+
+      DayEnabled := (NOT IsDay AND isInitialized) OR IsAnyPeriod;
+      WeekEnabled := (NOT IsWeek AND isInitialized) OR IsAnyPeriod;
+      MonthEnabled := (NOT IsMonth AND isInitialized) OR IsAnyPeriod;
+      QuarterEnabled := (NOT IsQuarter AND isInitialized) OR IsAnyPeriod;
+      YearEnabled := (NOT IsYear AND isInitialized) OR IsAnyPeriod;
+      AllEnabled := (NOT IsAnyPeriod) AND isInitialized;
+    END;
+
+    LOCAL PROCEDURE UpdateStatusText@5();
+    BEGIN
+      StatusText := AgedAccReceivable.UpdateStatusText(BusinessChartBuffer);
+    END;
+
+    PROCEDURE SetPerCustomer@9();
+    BEGIN
+      PerCustomer := TRUE;
+    END;
+
+    EVENT BusinessChart@-3::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    BEGIN
+      BusinessChartBuffer.SetDrillDownIndexes(point);
+      IF PerCustomer THEN
+        AgedAccReceivable.DrillDown(BusinessChartBuffer,CustomerNo,TempEntryNoAmountBuf)
+      ELSE
+        AgedAccReceivable.DrillDownByGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
+    END;
+
+    EVENT BusinessChart@-3::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    BEGIN
+    END;
+
+    EVENT BusinessChart@-3::AddInReady@3();
+    BEGIN
+      Initialize;
+    END;
+
+    EVENT BusinessChart@-3::Refresh@4();
+    BEGIN
+      UpdatePage;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

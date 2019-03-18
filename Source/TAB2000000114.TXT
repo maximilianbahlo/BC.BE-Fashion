@@ -1,0 +1,47 @@
+﻿OBJECT Table 2000000114 Document Service
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Dokumentenservice;
+               ENU=Document Service];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Service ID          ;Code30        ;CaptionML=[DEU=Service-ID;
+                                                              ENU=Service ID] }
+    { 3   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Location            ;Text250       ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 7   ;   ;User Name           ;Text128       ;CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name] }
+    { 9   ;   ;Password            ;Text128       ;CaptionML=[DEU=Kennwort;
+                                                              ENU=Password] }
+    { 11  ;   ;Document Repository ;Text250       ;CaptionML=[DEU=Dokumentrepository;
+                                                              ENU=Document Repository] }
+    { 13  ;   ;Folder              ;Text250       ;CaptionML=[DEU=Ordner;
+                                                              ENU=Folder] }
+  }
+  KEYS
+  {
+    {    ;Service ID                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Service ID,Description                   }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

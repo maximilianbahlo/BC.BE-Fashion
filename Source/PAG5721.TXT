@@ -1,0 +1,87 @@
+﻿OBJECT Page 5721 Item Cross Reference Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelreferenzposten;
+               ENU=Item Cross Reference Entries];
+    SourceTable=Table5717;
+    DelayedInsert=Yes;
+    DataCaptionFields=Item No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Referenzpostens an.;
+                           ENU=Specifies the type of the cross-reference entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cross-Reference Type" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt je nach der Auswahl im Feld "Art" eine Debitorennummer, eine Kreditorennummer oder einen Barcode an.;
+                           ENU=Specifies a customer number, a vendor number, or a bar code, depending on what you have selected in the Type field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cross-Reference Type No." }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
+                           ENU=Specifies the cross-referenced item number. If you enter a cross reference between yours and your vendor's or customer's item number, then this number will override the standard item number when you enter the cross-reference number on a sales or purchase document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cross-Reference No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
+                           ENU=Specifies the variant code for the item.];
+                SourceExpr="Variant Code" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit für diesen Referenzposten an.;
+                           ENU=Specifies the unit of measure for this cross-reference entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit of Measure" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des mit dieser Referenz verknüpften Artikels an. Sie überschreibt die Standardbeschreibung, wenn sie in einem Auftrag eingegeben wird.;
+                           ENU=Specifies a description of the item linked to this cross reference. It will override the standard description when entered on an order.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Barcode-Referenz nicht mehr verwendet werden soll.;
+                           ENU=Specifies that you want the program to discontinue a bar code cross reference.];
+                SourceExpr="Discontinue Bar Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

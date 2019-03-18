@@ -1,0 +1,63 @@
+﻿OBJECT Page 208 Work Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arbeitstypen;
+               ENU=Work Types];
+    SourceTable=Table200;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code zur Kennzeichnung des Arbeitstyps an.;
+                           ENU=Specifies a code to identify the work type.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung dieses Arbeitstyps an.;
+                           ENU=Specifies a description of this work type.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an.;
+                           ENU=Specifies the unit of measure code.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit of Measure Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,47 @@
+﻿OBJECT Table 1209 Credit Trans Re-export History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Re-export Date" := CURRENTDATETIME;
+               "Re-exported By" := USERID;
+             END;
+
+    CaptionML=[DEU=Verlauf erneuter Export Kreditübertragungen;
+               ENU=Credit Trans Re-export History];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Credit Transfer Register No.;Integer;
+                                                   TableRelation="Credit Transfer Register";
+                                                   CaptionML=[DEU=Kreditübertragungsjournalnr.;
+                                                              ENU=Credit Transfer Register No.] }
+    { 3   ;   ;Re-export Date      ;DateTime      ;CaptionML=[DEU=Datum des erneuten Exports;
+                                                              ENU=Re-export Date] }
+    { 4   ;   ;Re-exported By      ;Code50        ;CaptionML=[DEU=Datei erneut exportiert von;
+                                                              ENU=Re-exported By] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

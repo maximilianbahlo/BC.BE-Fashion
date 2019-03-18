@@ -1,0 +1,273 @@
+﻿OBJECT Page 5186 Interaction Template Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitätenvorlage Einrichtung;
+               ENU=Interaction Template Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5122;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von E-Mails als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording e-mails as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="E-Mails" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Deckblättern als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording cover sheets as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Cover Sheets" }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Ausgehende Telefonate;
+                           ENU=Outgoing Calls];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von ausgehenden Telefonanrufen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording outgoing phone calls as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Outg. Calls" }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Besprechungseinladungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording meeting invitations as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Meeting Invitation" }
+
+    { 1904305601;1;Group  ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales] }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Rechnungen;
+                           ENU=Invoices];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufsrechnungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales invoices as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Sales Invoices" }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Gutschriften;
+                           ENU=Credit Memos];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufsgutschriften als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales credit memos as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Sales Cr. Memo" }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Auftragsbestätigungen;
+                           ENU=Order Confirmations];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Auftragsbestätigungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales order confirmations as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Sales Ord. Cnfrmn." }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Angebote;
+                           ENU=Quotes];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufsangeboten als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales quotes as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Sales Quotes" }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Rahmenaufträge;
+                           ENU=Blanket Orders];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Rahmenaufträgen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales blanket orders as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Sales Blnkt. Ord" }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Lieferungen;
+                           ENU=Shipment Notes];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufslieferscheinen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales shipment notes as interactions.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Shpt. Note" }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Kontoauszüge;
+                           ENU=Statements];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Kontoauszügen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales statements as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Sales Statement" }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Mahnungen;
+                           ENU=Reminders];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Mahnungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales reminders as interactions.];
+                SourceExpr="Sales Rmdr." }
+
+    { 53  ;2   ;Field     ;
+                CaptionML=[DEU=Reklamationen;
+                           ENU=Return Orders];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufsreklamationen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales return orders as interactions.];
+                SourceExpr="Sales Return Order" }
+
+    { 55  ;2   ;Field     ;
+                CaptionML=[DEU=Rücksendungen;
+                           ENU=Return Receipts];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Verkaufsrücksendungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales return receipts as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Sales Return Receipt" }
+
+    { 57  ;2   ;Field     ;
+                CaptionML=[DEU=Zinsrechnungen;
+                           ENU=Finance Charge Memos];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Zinsrechnungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording sales finance charge memos as interactions.];
+                SourceExpr="Sales Finance Charge Memo" }
+
+    { 1907458401;1;Group  ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchases] }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Rechnungen;
+                           ENU=Invoices];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Einkaufsrechnungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase invoices as interactions.];
+                ApplicationArea=#Basic,#Suite,#RelationshipMgmt;
+                SourceExpr="Purch Invoices" }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Gutschriften;
+                           ENU=Credit Memos];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Einkaufsgutschriften als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase credit memos as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Purch Cr Memos" }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Bestellungen;
+                           ENU=Orders];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Bestellungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase orders as interactions.];
+                SourceExpr="Purch. Orders" }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Anfragen;
+                           ENU=Quotes];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Einkaufsanfragen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase quotes as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Purch. Quotes" }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Rahmenbestellungen;
+                           ENU=Blanket Orders];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Rahmenbestellungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase blanket orders as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Purch Blnkt Ord" }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Lieferungen;
+                           ENU=Receipts];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Einkaufslieferungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase receipts as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Purch. Rcpt." }
+
+    { 49  ;2   ;Field     ;
+                CaptionML=[DEU=Rücklieferungen;
+                           ENU=Return Shipments];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Rücklieferungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase return shipments as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Purch. Return Shipment" }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Reklamationsbestätigungen;
+                           ENU=Return Order Confirmations];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Reklamationsbestätigungen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording purchase return order confirmations as interactions.];
+                SourceExpr="Purch. Return Ord. Cnfrmn." }
+
+    { 1902138501;1;Group  ;
+                CaptionML=[DEU=Service;
+                           ENU=Service] }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Serviceauftrag erstellen;
+                           ENU=Service Order Create];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen der Erstellung von Serviceaufträgen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording the creation of service orders as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Serv Ord Create" }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Verträge;
+                           ENU=Contracts];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Serviceverträgen als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording service contracts as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Service Contract" }
+
+    { 45  ;2   ;Field     ;
+                CaptionML=[DEU=Vertragsangebote;
+                           ENU=Contract Quotes];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Servicevertragsangeboten als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording service contract quotes as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Service Contract Quote" }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=Angebote;
+                           ENU=Quotes];
+                ToolTipML=[DEU=Gibt den Code der Aktivitätenvorlage an, die beim Erfassen von Serviceangeboten als Aktivitäten verwendet wird.;
+                           ENU=Specifies the code of the interaction template to use when recording service quotes as interactions.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Service Quote" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

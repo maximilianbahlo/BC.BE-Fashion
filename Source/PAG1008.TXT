@@ -1,0 +1,177 @@
+﻿OBJECT Page 1008 Job WIP Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=WIP-Projektposten;
+               ENU=Job WIP Entries];
+    SourceTable=Table1004;
+    DataCaptionFields=Job No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 49      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 57      ;2   ;Action    ;
+                      Name=<Action57>;
+                      CaptionML=[DEU=WIP-Summen;
+                                 ENU=WIP Totals];
+                      ToolTipML=[DEU=Zeigt die WIP-Summen des Projekts an.;
+                                 ENU=View the job's WIP totals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 1028;
+                      RunPageLink=Entry No.=FIELD(Job WIP Total Entry No.);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 50      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Jobs;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum an, das Sie in der Stapelverarbeitung "WIP berechnen Projekt" im Inforegister "Optionen" im Feld "Buchungsdatum" eingegeben haben.;
+                           ENU=Specifies the posting date you entered in the Posting Date field on the Options FastTab in the Job Calculate WIP batch job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="WIP Posting Date" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an, die Sie in der Stapelverarbeitung "WIP berechnen Projekt" im Inforegister "Optionen" im Feld "Belegnr." eingegeben haben.;
+                           ENU=Specifies the document number you entered in the Document No. field on the Options FastTab in the Job Calculate WIP batch job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Document No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit dem dieser WIP-Posten verknüpft ist.;
+                           ENU=Specifies the number of the job to which this WIP entry is related.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job No." }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der WIP-Projektposten für ein Projekt mit dem Status "Abgeschlossen" erstellt wurde.;
+                           ENU=Specifies whether the Job WIP Entry was created for a job with a Completed status.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job Complete" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer der WIP-Summe an.;
+                           ENU=Specifies the entry number of the WIP total.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job WIP Total Entry No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf dem WIP für diesen Posten gebucht wird, wenn Sie die Stapelverarbeitung "WIP auf Sachkonten buchen Projekt" ausführen.;
+                           ENU=Specifies the general ledger account number to which the WIP on this entry will be posted, if you run the Job Post WIP to the general ledger batch job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="G/L Account No." }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, auf dem WIP für diesen Posten gebucht wird, wenn Sie die Stapelverarbeitung "WIP auf Sachkonten buchen Projekt" ausführen.;
+                           ENU=Specifies the general ledger balancing account number that WIP on this entry will be posted to, if you run the Job Post WIP to general ledger batch job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="G/L Bal. Account No." }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die WIP-Methode an, die beim Ausführen der Stapelverarbeitung "WIP berechnen Projekt" für das Projekt angegeben wurde.;
+                           ENU=Specifies the WIP method that was specified for the job when you ran the Job Calculate WIP batch job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="WIP Method Used" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die verwendete WIP-Buchungsmethode an. Die Informationen in diesem Feld werden aus der Einstellung übernommen, die Sie auf der Projektkarte angegeben haben.;
+                           ENU=Specifies the WIP posting method used. The information in this field comes from the setting you have specified on the job card.];
+                ApplicationArea=#Jobs;
+                SourceExpr="WIP Posting Method Used" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die WIP-Art für diesen Posten an.;
+                           ENU=Specifies the WIP type for this entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Type }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den WIP-Betrag an, der für diesen Posten gebucht wird, wenn Sie die Stapelverarbeitung "WIP auf Sachkonten buchen Projekt" ausführen.;
+                           ENU=Specifies the WIP amount that will be posted for this entry, if you run the Job Post WIP to G/L batch job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="WIP Entry Amount" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsgruppe an, die mit diesem Posten verknüpft ist.;
+                           ENU=Specifies the posting group related to this entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job Posting Group" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil einer von der Funktion "Stornieren" vorgenommenen Stornotransaktion (Korrektur) war.;
+                           ENU=Specifies whether the entry has been part of a reverse transaction (correction) made by the reverse function.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Reverse }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der WIP-Projektposten verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
+                           ENU=Specifies the dimension value code that the job WIP entry is linked to. You cannot change the code because the entry has been posted.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die WIP-Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
+                           ENU=Specifies the dimension value code that the job WIP task is linked to. You cannot change the code because the entry has been posted.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des WIP-Postens an.;
+                           ENU=Specifies the number of the WIP entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

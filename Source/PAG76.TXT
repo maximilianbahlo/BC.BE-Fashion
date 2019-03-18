@@ -1,0 +1,611 @@
+﻿OBJECT Page 76 Resource Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ressourcenkarte;
+               ENU=Resource Card];
+    SourceTable=Table156;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    OnOpenPage=VAR
+                 CRMIntegrationManagement@1001 : Codeunit 5330;
+               BEGIN
+                 CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           CRMCouplingManagement@1001 : Codeunit 5331;
+                         BEGIN
+                           CRMIsCoupledToRecord := CRMIntegrationEnabled AND CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 56      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Ressource;
+                                 ENU=&Resource];
+                      Image=Resource }
+      { 58      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 223;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Unit of Measure Filter=FIELD(Unit of Measure Filter),
+                                  Chargeable Filter=FIELD(Chargeable Filter);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 84      ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(156),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 73      ;2   ;Action    ;
+                      CaptionML=[DEU=Bi&ld;
+                                 ENU=&Picture];
+                      ToolTipML=[DEU=Zeigt ein Bild der Ressource oder beispielsweise das Unternehmenslogo an oder fügt es hinzu.;
+                                 ENU=View or add a picture of the resource, or for example, the company's logo.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 407;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=Picture }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=&Textbausteine;
+                                 ENU=E&xtended Texts];
+                      ToolTipML=[DEU=Zeigt die erweiterte Beschreibung an, die eingerichtet ist.;
+                                 ENU=View the extended description that is set up.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 391;
+                      RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
+                      RunPageLink=Table Name=CONST(Resource),
+                                  No.=FIELD(No.);
+                      Image=Text }
+      { 77      ;2   ;Action    ;
+                      CaptionML=[DEU=Einheiten;
+                                 ENU=Units of Measure];
+                      ToolTipML=[DEU=Zeigt die für die Ressource eingerichtete Maßeinheit an oder bearbeitet sie.;
+                                 ENU=View or edit the units of measure that are set up for the resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 210;
+                      RunPageLink=Resource No.=FIELD(No.);
+                      Image=UnitOfMeasure }
+      { 36      ;2   ;Action    ;
+                      CaptionML=[DEU=&Qualifikationen;
+                                 ENU=S&kills];
+                      ToolTipML=[DEU=Zeigt die Zuweisung von Qualifikationen zur Ressource an. Sie können Qualifikationscodes verwenden, um den Serviceartikeln oder Artikeln, für deren Wartung spezielle Qualifikationen erforderlich sind, qualifizierte Ressourcen zuzuordnen.;
+                                 ENU=View the assignment of skills to the resource. You can use skill codes to allocate skilled resources to service items or items that need special skills for servicing.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 6019;
+                      RunPageLink=Type=CONST(Resource),
+                                  No.=FIELD(No.);
+                      Image=Skills }
+      { 34      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=&Ressourcenlagerorte;
+                                 ENU=Resource L&ocations];
+                      RunObject=Page 6015;
+                      RunPageView=SORTING(Resource No.);
+                      RunPageLink=Resource No.=FIELD(No.);
+                      Image=Resource }
+      { 59      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Resource),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 80      ;2   ;Action    ;
+                      CaptionML=[DEU=Online Map;
+                                 ENU=Online Map];
+                      ToolTipML=[DEU=Zeigt die Adresse auf einer Onlinekarte an.;
+                                 ENU=View the address on an online map.];
+                      ApplicationArea=#Jobs;
+                      Image=Map;
+                      OnAction=BEGIN
+                                 DisplayMap;
+                               END;
+                                }
+      { 69      ;2   ;Separator  }
+      { 33      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics CRM;
+                                 ENU=Dynamics CRM];
+                      Visible=CRMIntegrationEnabled }
+      { 31      ;2   ;Action    ;
+                      Name=CRMGoToProduct;
+                      CaptionML=[DEU=Produkt;
+                                 ENU=Product];
+                      ToolTipML=[DEU=Öffnen Sie das gekoppelte Microsoft Dynamics CRM-Produkt.;
+                                 ENU=Open the coupled Microsoft Dynamics CRM product.];
+                      Image=CoupledItem;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowCRMEntityFromRecordID(RECORDID);
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Jetzt synchronisieren;
+                                 ENU=Synchronize Now];
+                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
+                                 ENU=Send updated data to Microsoft Dynamics CRM.];
+                      Image=Refresh;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.UpdateOneNow(RECORDID);
+                               END;
+                                }
+      { 27      ;2   ;ActionGroup;
+                      Name=Coupling;
+                      CaptionML=[@@@=Coupling is a noun;
+                                 DEU=Kopplung;
+                                 ENU=Coupling];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      Image=LinkAccount }
+      { 25      ;3   ;Action    ;
+                      Name=ManageCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung einrichten;
+                                 ENU=Set Up Coupling];
+                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
+                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM product.];
+                      ApplicationArea=#Suite;
+                      Image=LinkAccount;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.DefineCoupling(RECORDID);
+                               END;
+                                }
+      { 22      ;3   ;Action    ;
+                      Name=DeleteCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung löschen;
+                                 ENU=Delete Coupling];
+                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
+                                 ENU=Delete the coupling to a Microsoft Dynamics CRM product.];
+                      ApplicationArea=#Suite;
+                      Enabled=CRMIsCoupledToRecord;
+                      Image=UnLinkAccount;
+                      OnAction=VAR
+                                 CRMCouplingManagement@1000 : Codeunit 5331;
+                               BEGIN
+                                 CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+      { 51      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Preise;
+                                 ENU=&Prices];
+                      Image=Price }
+      { 61      ;2   ;Action    ;
+                      CaptionML=[DEU=Einstandspreise;
+                                 ENU=Costs];
+                      ToolTipML=[DEU=Zeigt oder ändert detaillierte Informationen über die Kosten für die Ressource.;
+                                 ENU=View or change detailed information about costs for the resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 203;
+                      RunPageLink=Type=CONST(Resource),
+                                  Code=FIELD(No.);
+                      Promoted=Yes;
+                      Image=ResourceCosts;
+                      PromotedCategory=Process }
+      { 62      ;2   ;Action    ;
+                      CaptionML=[DEU=VK-Preise;
+                                 ENU=Prices];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Preise für die Ressource.;
+                                 ENU=View or edit prices for the resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 204;
+                      RunPageLink=Type=CONST(Resource),
+                                  Code=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Price;
+                      PromotedCategory=Process }
+      { 50      ;1   ;ActionGroup;
+                      CaptionML=[DEU=P&lanung;
+                                 ENU=Plan&ning];
+                      Image=Planning }
+      { 63      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen &Kapazität;
+                                 ENU=Resource &Capacity];
+                      ToolTipML=[DEU=Zeigt die Ressourcenkapazität dieses Projekts an.;
+                                 ENU=View this job's resource capacity.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 213;
+                      RunPageOnRec=Yes;
+                      Image=Capacity }
+      { 64      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen pro &Projekt;
+                                 ENU=Resource &Allocated per Job];
+                      ToolTipML=[DEU=Zeigt die Ressourcenzuordnung dieses Projekts an.;
+                                 ENU=View this job's resource allocation.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 221;
+                      RunPageLink=Resource Filter=FIELD(No.);
+                      Image=ViewJob }
+      { 76      ;2   ;Action    ;
+                      CaptionML=[DEU=&Ressourcen pro Serviceauftrag;
+                                 ENU=Resource Allocated per Service &Order];
+                      ToolTipML=[DEU=Zeigt die Serviceauftragszuordnungen der Ressource an.;
+                                 ENU=View the service order allocations of the resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 6008;
+                      RunPageLink=Resource Filter=FIELD(No.);
+                      Image=ViewServiceOrder }
+      { 66      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen &verfügbar;
+                                 ENU=Resource A&vailability];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Ressourcenkapazitäten, der Anzahl der den Projektaufträgen zugeordneten Ressourcenstunden, der Anzahl der den Serviceaufträgen zugeordneten Mengen, der den Projektangeboten zugeordneten Kapazität und der Ressourcenverfügbarkeit.;
+                                 ENU=View a summary of resource capacities, the quantity of resource hours allocated to jobs on order, the quantity allocated to service orders, the capacity assigned to jobs on quote, and the resource availability.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 225;
+                      RunPageLink=No.=FIELD(No.),
+                                  Base Unit of Measure=FIELD(Base Unit of Measure),
+                                  Chargeable Filter=FIELD(Chargeable Filter);
+                      Image=Calendar }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Service;
+                                 ENU=Service];
+                      Image=ServiceZone }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Servicege&biete;
+                                 ENU=Service &Zones];
+                      ToolTipML=[DEU=Zeigt die verschiedenen Servicegebiete an, die Sie den Debitoren und Ressourcen zuweisen können. Wenn Sie einer Serviceaufgabe, die beim Debitor vor Ort ausgeführt werden soll, eine Ressource zuordnen, können Sie eine Ressource auswählen, die sich im Servicegebiet des Debitors befindet.;
+                                 ENU=View the different service zones that you can assign to customers and resources. When you allocate a resource to a service task that is to be performed at the customer site, you can select a resource that is located in the same service zone as the customer.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 6021;
+                      RunPageLink=Resource No.=FIELD(No.);
+                      Image=ServiceZone }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      Image=History }
+      { 60      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 202;
+                      RunPageView=SORTING(Resource No.)
+                                  ORDER(Descending);
+                      RunPageLink=Resource No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=ResourceLedger;
+                      PromotedCategory=Process }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1901205806;1 ;Action    ;
+                      CaptionML=[DEU=Ressourcenstatistik;
+                                 ENU=Resource Statistics];
+                      ToolTipML=[DEU=Zeigt detaillierte, historische Informationen für die Ressource an.;
+                                 ENU=View detailed, historical information for the resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1105;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1907688806;1 ;Action    ;
+                      CaptionML=[DEU=Ressourcenverbrauch;
+                                 ENU=Resource Usage];
+                      ToolTipML=[DEU=Zeigt die Ressourcenverwendung an, die stattgefunden hat. Der Bericht beinhaltet die Ressourcenkapazität, Nutzungsmenge und den Restsaldo.;
+                                 ENU=View the resource utilization that has taken place. The report includes the resource capacity, quantity of usage, and the remaining balance.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1106;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1907042906;1 ;Action    ;
+                      CaptionML=[DEU=Ressource - Kostenanalyse;
+                                 ENU=Resource - Cost Breakdown];
+                      ToolTipML=[DEU=Zeigt den Einkaufspreis und den gesamten Einkaufspreis für jede Ressource. In diesem Bericht werden nur Buchungen von Verbräuchen berücksichtigt. Der Ressourcenverbrauch kann im Ressourcen- oder im Projekt Buch.-Blatt gebucht werden.;
+                                 ENU=View the direct unit costs and the total direct costs for each resource. Only usage postings are considered in this report. Resource usage can be posted in the resource journal or the job journal.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1107;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 15      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 9       ;2   ;Action    ;
+                      Name=CreateTimeSheets;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                                 ENU=Create Time Sheets];
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeittabellen für die Ressource.;
+                                 ENU=Create new time sheets for the resource.];
+                      ApplicationArea=#Jobs;
+                      Image=NewTimesheet;
+                      OnAction=BEGIN
+                                 CreateTimeSheets;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für die Ressource an.;
+                           ENU=Specifies a number for the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="No.";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Ressource an.;
+                           ENU=Specifies a description of the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Ressource eine Person oder eine Maschine ist.;
+                           ENU=Specifies whether the resource is a person or a machine.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Type;
+                Importance=Promoted }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Basiseinheit für die Ressource an, z. B. Stunde, Stück oder Kilometer.;
+                           ENU=Specifies the base unit used to measure the resource, such as hour, piece, or kilometer.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Base Unit of Measure";
+                Importance=Promoted }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen weiteren Namen für die Ressource für Suchvorgänge an.;
+                           ENU=Specifies an additional name for the resource for searching purposes.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Search Name" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Ressourcengruppe an, der diese Ressource zugewiesen ist.;
+                           ENU=Specifies the resource group that this resource is assigned to.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Resource Group No.";
+                Importance=Promoted }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Ressource für Buchungen gesperrt ist.;
+                           ENU=Specifies that the resource is blocked for posting.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Blocked }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem zuletzt Änderungen im Fenster "Ressourcenkarte" vorgenommen wurden.;
+                           ENU=Specifies the date of the most recent change of information in the Resource Card window.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Last Date Modified" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Ressource eine Arbeitszeittabelle verwendet, um die verschiedenen Aufgaben zugeordnete Zeit zu erfassen.;
+                           ENU=Specifies if a resource uses a time sheet to record time allocated to various tasks.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Use Time Sheet" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Besitzers der Arbeitszeittabelle an.;
+                           ENU=Specifies the name of the owner of the time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Time Sheet Owner User ID" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Genehmigers der Arbeitszeittabelle an.;
+                           ENU=Specifies the ID of the approver of the time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Time Sheet Approver User ID" }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die direkten Kosten der Ressource pro Einheit an.;
+                           ENU=Specifies the direct cost of the resource per unit of measurement.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Direct Unit Cost" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen zusätzlichen Prozentsatz an, um die Vergünstigungen und Verwaltungskosten abzudecken.;
+                           ENU=Specifies an additional percentage to cover benefits or administrative costs.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Indirect Cost %" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten einer Ressourceneinheit an.;
+                           ENU=Specifies the cost of one unit of the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit Cost" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beziehung zwischen den Feldern "Einstandspreis", "VK-Preis" und "DB %" für diese Ressource an.;
+                           ENU=Specifies the relationship between the Unit Cost, Unit Price, and Profit Percentage fields associated with this resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Price/Profit Calculation" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz an, der abhängig von der im Feld "VK-Preis/DB - Berechnung" ausgewählten Option berechnet wird.;
+                           ENU=Specifies the percentage that is calculated based on the calculation option that you select in the Price/Profit Calculation field.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Profit %" }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt entweder einen Betrag oder einen Wert an, der abhängig von der im Feld "VK-Preis/DB - Berechnung" ausgewählten Option berechnet wird.;
+                           ENU=Specifies either an amount or value that is calculated based on the calculation option you select in the Price/Profit Calculation field.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit Price" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe der Ressource an. Verknüpft Geschäftstransaktionen für diese Ressource mit der Finanzbuchhaltung, um den Wert des Handels mit der Ressource zu erhalten.;
+                           ENU=Specifies the resource's general product posting group. It links business transactions made for this resource with the general ledger to account for the value of trade with the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Gen. Prod. Posting Group";
+                Importance=Promoted }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Produktbuchungsgruppe an, zu der diese Ressource gehört.;
+                           ENU=Specifies the VAT product posting group to which this resource belongs.];
+                ApplicationArea=#Jobs;
+                SourceExpr="VAT Prod. Posting Group";
+                Importance=Promoted }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Standard-Abgrenzungsvorlage;
+                           ENU=Default Deferral Template];
+                ToolTipML=[DEU=Gibt die Standardvorlage an, die regelt, wie Einnahmen und Ausgaben von den Perioden des Auftretens abgegrenzt werden.;
+                           ENU=Specifies the default template that governs how to defer revenues and expenses to the periods when they occurred.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Default Deferral Template Code" }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Textbausteinkopf in Verkaufs- oder Einkaufsbelegen für diese Ressource hinzugefügt wird.;
+                           ENU=Specifies that an Extended Text Header will be added on sales or purchase documents for this resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Automatic Ext. Texts" }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des IC-Sachkontos im Unternehmen Ihres Partners an, auf das der Betrag für diese Ressource gebucht wird.;
+                           ENU=Specifies the intercompany g/l account number in your partner's company that the amount for this resource is posted to.];
+                ApplicationArea=#Jobs;
+                SourceExpr="IC Partner Purch. G/L Acc. No." }
+
+    { 1904603601;1;Group  ;
+                CaptionML=[DEU=Persönliche Daten;
+                           ENU=Personal Data] }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Titel der Person an.;
+                           ENU=Specifies the person's job title.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Job Title" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse oder den Standort der Ressource an, sofern zutreffend.;
+                           ENU=Specifies the address or location of the resource, if applicable.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Address }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Adresse oder einen zusätzlichen Standort der Ressource an, sofern zutreffend.;
+                           ENU=Specifies an additional address or location of the resource, if applicable.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Address 2" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse der Ressource an.;
+                           ENU=Specifies the postal code of the resource's address.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Post Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse der Ressource an.;
+                           ENU=Specifies the city of the resource's address.];
+                ApplicationArea=#Jobs;
+                SourceExpr=City }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sozialversicherungsnummer der Person oder die Seriennummer der Maschine an.;
+                           ENU=Specifies the person's social security number or the machine's serial number.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Social Security No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Schulung, Ausbildung oder Zertifizierung der Person an.;
+                           ENU=Specifies the training, education, or certification level of the person.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Education }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Übereinkommen für die Person an.;
+                           ENU=Specifies the contract class for the person.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Contract Class" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Tag an, an dem die Person die Arbeit aufnahm oder die Maschine in Betrieb genommen wurde.;
+                           ENU=Specifies the date when the person began working for you or the date when the machine was placed in service.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Employment Date" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 39  ;1   ;Part      ;
+                ApplicationArea=#Jobs;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page407;
+                PartType=Page }
+
+    { 1906609707;1;Part   ;
+                ApplicationArea=#Jobs;
+                SubPageLink=No.=FIELD(No.),
+                            Unit of Measure Filter=FIELD(Unit of Measure Filter),
+                            Chargeable Filter=FIELD(Chargeable Filter),
+                            Service Zone Filter=FIELD(Service Zone Filter);
+                PagePartID=Page9107;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CRMIntegrationEnabled@1001 : Boolean;
+      CRMIsCoupledToRecord@1000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

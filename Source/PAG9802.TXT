@@ -1,0 +1,242 @@
+﻿OBJECT Page 9802 Permission Sets
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berechtigungssätze;
+               ENU=Permission Sets];
+    SourceTable=Table2000000167;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       PermissionEditable := ISNULLGUID("App ID");
+                       RoleIDEditable := FALSE;
+                     END;
+
+    OnNewRecord=BEGIN
+                  // Allow edits only on a new record - underlying tables do not allow renames.
+                  RoleIDEditable := TRUE;
+                END;
+
+    OnInsertRecord=VAR
+                     PermissionSet@1000 : Record 2000000004;
+                   BEGIN
+                     PermissionSet.INIT;
+                     PermissionSet."Role ID" := "Role ID";
+                     PermissionSet.Name := Name;
+                     PermissionSet.INSERT;
+                     PermissionEditable := ISNULLGUID("App ID");
+                     RoleIDEditable := FALSE;
+                     EXIT(FALSE); // Causes UI to stop processing the action - we handled it manually
+                   END;
+
+    OnModifyRecord=VAR
+                     PermissionSet@1000 : Record 2000000004;
+                   BEGIN
+                     IF NOT ISNULLGUID("App ID") THEN
+                       ERROR(AlterAppPermSetErr);
+
+                     PermissionSet.GET(xRec."Role ID");
+                     IF xRec."Role ID" <> "Role ID" THEN BEGIN
+                       PermissionSet.RENAME(xRec."Role ID","Role ID");
+                       PermissionSet.GET("Role ID");
+                     END;
+                     PermissionSet.Name := Name;
+                     PermissionSet.MODIFY;
+                     PermissionEditable := ISNULLGUID("App ID");
+                     EXIT(FALSE); // Causes UI to stop processing the action - we handled it manually
+                   END;
+
+    OnDeleteRecord=VAR
+                     PermissionSet@1000 : Record 2000000004;
+                   BEGIN
+                     IF NOT ISNULLGUID("App ID") THEN
+                       ERROR(AlterAppPermSetErr);
+
+                     PermissionSet.GET("Role ID");
+                     PermissionSet.DELETE;
+                     CurrPage.UPDATE;
+                     PermissionEditable := ISNULLGUID("App ID");
+                     EXIT(FALSE); // Causes UI to stop processing the action - we handled it manually
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      Name=PermissionActions;
+                      CaptionML=[DEU=Zugriffsrechte;
+                                 ENU=Permissions];
+                      ActionContainerType=RelatedInformation }
+      { 7       ;1   ;ActionGroup;
+                      Name=ShowPermissions;
+                      CaptionML=[DEU=Zugriffsrechte;
+                                 ENU=Permissions];
+                      Image=Permission }
+      { 6       ;2   ;Action    ;
+                      Name=Permissions;
+                      ShortCutKey=Shift+Ctrl+p;
+                      CaptionML=[DEU=Zugriffsrechte;
+                                 ENU=Permissions];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Permission;
+                      PromotedCategory=Process;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 Permission@1001 : Record 2000000005;
+                                 Permissions@1000 : Page 9803;
+                               BEGIN
+                                 Permission.SETRANGE("Role ID","Role ID");
+                                 Permissions.SETRECORD(Permission);
+                                 Permissions.SETTABLEVIEW(Permission);
+                                 Permissions.EDITABLE := PermissionEditable;
+                                 Permissions.RUN;
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzerberechtigungssatz nach Benutzer;
+                                 ENU=Permission Set by User];
+                      RunObject=Page 9816;
+                      Promoted=Yes;
+                      Image=Permission;
+                      PromotedCategory=Process }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Berechtigungssatz nach Benutzergruppe;
+                                 ENU=Permission Set by User Group];
+                      RunObject=Page 9837;
+                      Promoted=Yes;
+                      Image=Permission;
+                      PromotedCategory=Process }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Benutzergruppen;
+                                 ENU=User Groups] }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=Benutzer nach Benutzergruppe;
+                                 ENU=User by User Group];
+                      RunObject=Page 9838;
+                      Promoted=Yes;
+                      Image=User;
+                      PromotedCategory=Process }
+      { 13      ;2   ;Action    ;
+                      Name=UserGroups;
+                      CaptionML=[DEU=Benutzergruppen;
+                                 ENU=User Groups];
+                      RunObject=Page 9830;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedCategory=Process }
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;ActionGroup;
+                      Name=<Functions>;
+                      CaptionML=[DEU=Fun&ktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 8       ;2   ;Action    ;
+                      Name=<CopyPermissionSet>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Berechtigungssatz kopieren;
+                                 ENU=Copy Permission Set];
+                      Enabled=PermissionEditable;
+                      Image=Copy;
+                      OnAction=VAR
+                                 PermissionSet@1035 : Record 2000000004;
+                                 CopyPermissionSet@1034 : Report 9802;
+                                 NullGUID@1000 : GUID;
+                               BEGIN
+                                 PermissionSet.SETRANGE("Role ID","Role ID");
+                                 CopyPermissionSet.SETTABLEVIEW(PermissionSet);
+                                 CopyPermissionSet.RUNMODAL;
+
+                                 IF GET(Scope::System,NullGUID,CopyPermissionSet.GetRoleId) THEN;
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      Name=ImportPermissions;
+                      CaptionML=[DEU=Berechtigungen importieren;
+                                 ENU=Import Permissions];
+                      Image=Import;
+                      OnAction=BEGIN
+                                 XMLPORT.RUN(XMLPORT::"Import/Export Permissions",FALSE,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=PermissionSet;
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                ToolTipML=[DEU=Gibt den Berechtigungssatz an.;
+                           ENU=Specifies the permission set.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Role ID";
+                Editable=RoleIDEditable }
+
+    { 4   ;2   ;Field     ;
+                Name=<Name>;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Erweiterungsname;
+                           ENU=Extension Name];
+                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
+                           ENU=Specifies the name of the extension.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="App Name";
+                Editable=FALSE }
+
+    { 16  ;    ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 17  ;1   ;Part      ;
+                CaptionML=[DEU=Berechtigungen;
+                           ENU=Permissions];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Role ID=FIELD(Role ID);
+                PagePartID=Page9804;
+                PartType=Page }
+
+    { 19  ;1   ;Part      ;
+                CaptionML=[DEU=Tenant-Berechtigungen;
+                           ENU=Tenant Permissions];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Role ID=FIELD(Role ID),
+                            App ID=FIELD(App ID);
+                PagePartID=Page9840;
+                Editable=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      AlterAppPermSetErr@1001 : TextConst 'DEU=Sie können keine Berechtigungssätze auf Anwendungsebene bearbeiten.;ENU=You cannot modify application-level permission sets.';
+      PermissionEditable@1000 : Boolean;
+      RoleIDEditable@1004 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

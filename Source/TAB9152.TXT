@@ -1,0 +1,66 @@
+﻿OBJECT Table 9152 My Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mein Artikel;
+               ENU=My Item];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=BEGIN
+                                                                SetItemFields;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 4   ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   Editable=No }
+    { 5   ;   ;Inventory           ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Item Ledger Entry".Quantity WHERE (Item No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Lagerbestand;
+                                                              ENU=Inventory];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;User ID,Item No.                        ;Clustered=Yes }
+    {    ;Description                              }
+    {    ;Unit Price                               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE SetItemFields@1();
+    VAR
+      Item@1000 : Record 27;
+    BEGIN
+      Item.GET("Item No.");
+      Description := Item.Description;
+      "Unit Price" := Item."Unit Price";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

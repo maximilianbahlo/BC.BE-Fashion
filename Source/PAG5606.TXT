@@ -1,0 +1,193 @@
+﻿OBJECT Page 5606 FA Ledger Entries Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Anlagenposten-Vorschau;
+               ENU=FA Ledger Entries Preview];
+    SourceTable=Table5601;
+    DataCaptionFields=FA No.,Depreciation Book Code;
+    PageType=List;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt das Anlagen-Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's FA posting date.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Posting Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart des Postens an.;
+                           ENU=Specifies the entry document type.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Document Type" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Postens an.;
+                           ENU=Specifies the document number on the entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Document No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Anlage an, mit der der Posten verknüpft ist.;
+                           ENU=Specifies the number of the fixed asset the entry is linked to.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA No." }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für das beim Buchen des Postens verwendete Abschreibungsbuch an.;
+                           ENU=Specifies the code for the depreciation book used when the entry was posted.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Book Code" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungskategorie an, die dem Posten bei der Buchung zugewiesen wurde.;
+                           ENU=Specifies the posting category assigned to the entry when it was posted.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Posting Category" }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsart der Anlage an, die bei der Buchung des Postens verwendet wurde.;
+                           ENU=Specifies the fixed asset posting type used when the entry was posted.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Posting Type" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Description }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the dimension value code the entry is linked to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the dimension value code the entry is linked to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in der Währung an.;
+                           ENU=Specifies the entry amount in currency.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Amount }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten erzeugt wurde, um die Anlage neu einzustufen, zum Beispiel bei der Änderung der mit der Anlage verbundenen Kostenstelle.;
+                           ENU=Specifies whether the entry was made to reclassify a fixed asset, for example, to change the dimension the fixed asset is linked to.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Reclassification Entry" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass dieser Posten eine Indexierungsbuchung ist.;
+                           ENU=Specifies this entry is an index entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Index Entry";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Tage an, die der Berechnung der Abschreibung des Anlagenpostens zugrunde gelegt wurde.;
+                           ENU=Specifies the number of depreciation days that were used for calculating depreciation for the fixed asset entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="No. of Depreciation Days" }
+
+    { 84  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für den Posten verwendete Gegenkontoart an: Sachkonto, Bankkonto oder Anlage.;
+                           ENU=Specifies the type of balancing account used in the entry: G/L Account, Bank Account, or Fixed Asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Bal. Account Type";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, die für den Posten verwendet wird.;
+                           ENU=Specifies the number of the balancing account used on the entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Bal. Account No.";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the ID of the user associated with the entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Posten verknüpft ist.;
+                           ENU=Specifies the source code linked to the entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
+                           ENU=Specifies the reason code on the entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil einer von der Funktion "Stornieren" vorgenommenen Stornotransaktion (Korrektur) war.;
+                           ENU=Specifies whether the entry has been part of a reverse transaction (correction) made by the Reverse function.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Reversed;
+                Visible=FALSE }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an.;
+                           ENU=Specifies the number of the correcting entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
+                           ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the entry's posting date.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Posting Date" }
+
+  }
+  CODE
+  {
+
+    PROCEDURE Set@1(VAR TempFALedgerEntry@1000 : TEMPORARY Record 5601);
+    BEGIN
+      IF TempFALedgerEntry.FINDSET THEN
+        REPEAT
+          Rec := TempFALedgerEntry;
+          INSERT;
+        UNTIL TempFALedgerEntry.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

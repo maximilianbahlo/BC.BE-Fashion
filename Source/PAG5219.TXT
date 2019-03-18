@@ -1,0 +1,105 @@
+﻿OBJECT Page 5219 Misc. Article Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Personalausstattung Zuordnung;
+               ENU=Misc. Article Information];
+    SourceTable=Table5214;
+    DataCaptionFields=Employee No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Personalausstattung;
+                                 ENU=Mi&sc. Article];
+                      Image=FiledOverview }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5222;
+                      RunPageLink=Table Name=CONST(Misc. Article Information),
+                                  No.=FIELD(Employee No.),
+                                  Alternative Address Code=FIELD(Misc. Article Code),
+                                  Table Line No.=FIELD(Line No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
+                           ENU=Specifies a number for the employee.];
+                SourceExpr="Employee No.";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code zum Definieren der Art der Personalausstattung an.;
+                           ENU=Specifies a code to define the type of miscellaneous article.];
+                SourceExpr="Misc. Article Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Personalausstattung an.;
+                           ENU=Specifies a description of the miscellaneous article.];
+                SourceExpr=Description }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer der Personalausstattung an.;
+                           ENU=Specifies the serial number of the miscellaneous article.];
+                SourceExpr="Serial No." }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Mitarbeiter die Personalausstattung zum ersten Mal erhalten hat.;
+                           ENU=Specifies the date when the employee first received the miscellaneous article.];
+                SourceExpr="From Date" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem der Mitarbeiter die Personalausstattung nicht mehr besitzt.;
+                           ENU=Specifies the date when the employee no longer possesses the miscellaneous article.];
+                SourceExpr="To Date" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Personalausstattung verwendet wird.;
+                           ENU=Specifies that the miscellaneous article is in use.];
+                SourceExpr="In Use" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Bemerkung diesem Posten zugeordnet ist.;
+                           ENU=Specifies if a comment is associated with this entry.];
+                SourceExpr=Comment }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,177 @@
+﻿OBJECT Page 5005358 Posted Phys. Invt. Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gebuchter Inventurauftrag;
+               ENU=Posted Phys. Invt. Order];
+    InsertAllowed=No;
+    SourceTable=Table5005354;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140024 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Auf&trag;
+                                 ENU=O&rder];
+                      Image=Order }
+      { 1140026 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 5005373;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1140027 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5005366;
+                      RunPageLink=Document Type=CONST(Posted Order),
+                                  Order No.=FIELD(No.),
+                                  Recording No.=CONST(0);
+                      Image=ViewComments }
+      { 1140028 ;2   ;Action    ;
+                      CaptionML=[DEU=&Erfassungen;
+                                 ENU=&Recordings];
+                      RunObject=Page 5005363;
+                      RunPageView=SORTING(Order No.,Recording No.);
+                      RunPageLink=Order No.=FIELD(No.);
+                      Image=Document }
+      { 1140029 ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140030 ;1   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PrintDocumentComfort.PostedPhysInvtOrderPrint(Rec,TRUE);
+                               END;
+                                }
+      { 1140039 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1903725706;1 ;Action    ;
+                      CaptionML=[DEU=Geb. Inventurauftr.-Diff.;
+                                 ENU=Posted Phys. Invt. Order Diff.];
+                      RunObject=Report 5005351;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Enthält die Nummer der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the No. of the table physical inventory order header.];
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 1140021;2;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Description of the table physical inventory order header.];
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 1140015;2;Field     ;
+                ToolTipML=[DEU=Enthält den Lagerortcode der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Location Code of the table physical inventory order header.];
+                SourceExpr="Location Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Person Responsible of the table physical inventory order header.];
+                SourceExpr="Person Responsible";
+                Editable=FALSE }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Enthält die Anzahl beendete Erfassungen.;
+                           ENU=Contains the No. Finished Recordings.];
+                SourceExpr="No. Finished Recordings";
+                Editable=FALSE }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Enthält das Bestelldatum der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Order Date of the table physical inventory order header.];
+                SourceExpr="Order Date";
+                Editable=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Enthält das Buchungsdatum der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Posting Date of the table physical inventory order header.];
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Enthält die Nummer des Inventurauftragskopfes, von dem aus der Inventurauftrag gebucht wurde.;
+                           ENU=Contains the number of the physical inventory header, from which the posted physical inventory order was posted.];
+                SourceExpr="Pre-Assigned No.";
+                Editable=FALSE }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Enthält den Shortcutdimensionencode 1 der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Shortcut Dimension 1 Code of the table physical inventory order header.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Editable=FALSE }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Enthält den Shortcutdimensionencode 2 der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Shortcut Dimension 2 Code of the table physical inventory order header.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Editable=FALSE }
+
+    { 1140031;1;Part      ;
+                Name=OrderLines;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5005360 }
+
+  }
+  CODE
+  {
+    VAR
+      PrintDocumentComfort@1140001 : Codeunit 5005396;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,118 @@
+﻿OBJECT Page 1214 Data Exch Mapping Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldzuordnung;
+               ENU=Field Mapping];
+    SourceTable=Table1224;
+    DelayedInsert=Yes;
+    PageType=Document;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Tabellen-ID;
+                           ENU=Table ID];
+                ToolTipML=[DEU=Gibt die Tabelle an, die die Felder enthält, in die oder aus denen Daten der Zuordnung entsprechend ausgetauscht werden.;
+                           ENU=Specifies the table that holds the fields to or from which data is exchanged according to the mapping.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID";
+                OnValidate=BEGIN
+                             PositivePayUpdateCodeunits;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die im Feld "Tabellen-ID" ausgewählte Tabelle eine Zwischentabelle ist, in der die importierten Daten vor der Zuordnung zur Zieltabelle gespeichert werden.;
+                           ENU=Specifies that the table that you select in the Table ID field is an intermediate table where the imported data is stored before it is mapped to the target table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use as Intermediate Table";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Datenaustausch-Zuordnungssetup an.;
+                           ENU=Specifies the name of the data exchange mapping setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Microsoft Dynamics NAV und externen Daten vorbereitet.;
+                           ENU=Specifies the codeunit that prepares the mapping between fields in Microsoft Dynamics NAV and external data.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pre-Mapping Codeunit" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die zur Zuordnung der angegebenen Spalten oder XML-Datenelementen zu Feldern in Microsoft Dynamics NAV verwendet wird.;
+                           ENU=Specifies the codeunit that is used to map the specified columns or XML data elements to fields in Microsoft Dynamics NAV.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Mapping Codeunit";
+                ShowMandatory=TRUE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Microsoft Dynamics NAV und der externen Datendatei oder dem Datendienst abschließt.;
+                           ENU=Specifies the codeunit that completes the mapping between fields in Microsoft Dynamics NAV and the external data file or service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Post-Mapping Codeunit" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the ID. This field is intended only for internal use.];
+                SourceExpr="Data Exch. No. Field ID";
+                Visible=false }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the ID. This field is intended only for internal use.];
+                SourceExpr="Data Exch. Line Field ID";
+                Visible=false }
+
+    { 10  ;1   ;Part      ;
+                CaptionML=[DEU=Feldzuordnung;
+                           ENU=Field Mapping];
+                ApplicationArea=#All;
+                SubPageLink=Data Exch. Def Code=FIELD(Data Exch. Def Code),
+                            Data Exch. Line Def Code=FIELD(Data Exch. Line Def Code),
+                            Table ID=FIELD(Table ID);
+                PagePartID=Page1217;
+                Visible=NOT "Use as Intermediate Table";
+                PartType=Page }
+
+    { 12  ;1   ;Part      ;
+                CaptionML=[DEU=Feldzuordnung;
+                           ENU=Field Mapping];
+                ApplicationArea=#All;
+                SubPageLink=Data Exch. Def Code=FIELD(Data Exch. Def Code),
+                            Data Exch. Line Def Code=FIELD(Data Exch. Line Def Code),
+                            Table ID=FIELD(Table ID);
+                PagePartID=Page1218;
+                Visible="Use as Intermediate Table";
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,65 @@
+﻿OBJECT Table 5934 Service Register
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Servicejournal;
+               ENU=Service Register];
+    LookupPageID=Page5931;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;From Entry No.      ;Integer       ;TableRelation="Service Ledger Entry";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Von Lfd. Nr.;
+                                                              ENU=From Entry No.] }
+    { 3   ;   ;To Entry No.        ;Integer       ;TableRelation="Service Ledger Entry";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bis Lfd. Nr.;
+                                                              ENU=To Entry No.] }
+    { 4   ;   ;From Warranty Entry No.;Integer    ;TableRelation="Warranty Ledger Entry";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Von Garantieposten Lfd. Nr.;
+                                                              ENU=From Warranty Entry No.] }
+    { 5   ;   ;To Warranty Entry No.;Integer      ;TableRelation="Warranty Ledger Entry";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Bis Garantieposten Lfd. Nr.;
+                                                              ENU=To Warranty Entry No.] }
+    { 6   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 7   ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 8   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

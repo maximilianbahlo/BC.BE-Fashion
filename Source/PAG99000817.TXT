@@ -1,0 +1,398 @@
+﻿OBJECT Page 99000817 Prod. Order Routing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FA-Arbeitsplan;
+               ENU=Prod. Order Routing];
+    SourceTable=Table5409;
+    DataCaptionExpr=Caption;
+    PageType=List;
+    OnInit=BEGIN
+             ProdOrderNoVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 ProdOrderNoVisible := TRUE;
+                 IF GETFILTER("Prod. Order No.") <> '' THEN
+                   ProdOrderNoVisible := GETRANGEMIN("Prod. Order No.") <> GETRANGEMAX("Prod. Order No.");
+               END;
+
+    OnDeleteRecord=BEGIN
+                     CheckPreviousAndNext;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 30      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 99000840;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(Prod. Order No.),
+                                  Routing Reference No.=FIELD(Routing Reference No.),
+                                  Routing No.=FIELD(Routing No.),
+                                  Operation No.=FIELD(Operation No.);
+                      Image=ViewComments }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Werkzeuge;
+                                 ENU=Tools];
+                      RunObject=Page 99000844;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(Prod. Order No.),
+                                  Routing Reference No.=FIELD(Routing Reference No.),
+                                  Routing No.=FIELD(Routing No.),
+                                  Operation No.=FIELD(Operation No.);
+                      Image=Tools }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=Personal;
+                                 ENU=Personnel];
+                      RunObject=Page 99000845;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(Prod. Order No.),
+                                  Routing Reference No.=FIELD(Routing Reference No.),
+                                  Routing No.=FIELD(Routing No.),
+                                  Operation No.=FIELD(Operation No.);
+                      Image=User }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Prüfmaßnahmen;
+                                 ENU=Quality Measures];
+                      RunObject=Page 99000834;
+                      RunPageLink=Status=FIELD(Status),
+                                  Prod. Order No.=FIELD(Prod. Order No.),
+                                  Routing Reference No.=FIELD(Routing Reference No.),
+                                  Routing No.=FIELD(Routing No.),
+                                  Operation No.=FIELD(Operation No.);
+                      Image=TaskQualityMeasure }
+      { 56      ;2   ;Separator  }
+      { 57      ;2   ;Action    ;
+                      CaptionML=[DEU=Zugewiesene Kapazität;
+                                 ENU=Allocated Capacity];
+                      Image=AllocatedCapacity;
+                      OnAction=VAR
+                                 ProdOrderCapNeed@1001 : Record 5410;
+                               BEGIN
+                                 IF Status = Status::Finished THEN
+                                   EXIT;
+                                 ProdOrderCapNeed.SETCURRENTKEY(Type,"No.","Starting Date-Time");
+                                 ProdOrderCapNeed.SETRANGE(Type,Type);
+                                 ProdOrderCapNeed.SETRANGE("No.","No.");
+                                 ProdOrderCapNeed.SETRANGE(Date,"Starting Date","Ending Date");
+                                 ProdOrderCapNeed.SETRANGE("Prod. Order No.","Prod. Order No.");
+                                 ProdOrderCapNeed.SETRANGE(Status,Status);
+                                 ProdOrderCapNeed.SETRANGE("Routing Reference No.","Routing Reference No.");
+                                 ProdOrderCapNeed.SETRANGE("Operation No.","Operation No.");
+
+                                 PAGE.RUNMODAL(0,ProdOrderCapNeed);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 20      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 39      ;2   ;Action    ;
+                      CaptionML=[DEU=&Bedarfsverursacher;
+                                 ENU=Order &Tracking];
+                      Image=OrderTracking;
+                      OnAction=VAR
+                                 ProdOrderLine@1001 : Record 5406;
+                                 TrackingForm@1002 : Page 99000822;
+                               BEGIN
+                                 ProdOrderLine.SETRANGE(Status,Status);
+                                 ProdOrderLine.SETRANGE("Prod. Order No.","Prod. Order No.");
+                                 ProdOrderLine.SETRANGE("Routing No.","Routing No.");
+                                 IF ProdOrderLine.FINDFIRST THEN BEGIN
+                                   TrackingForm.SetProdOrderLine(ProdOrderLine);
+                                   TrackingForm.RUNMODAL;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 68  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Fertigungsauftrags an, zu dem dieser Arbeitsgang gehört.;
+                           ENU=Specifies the number of the production order that this operation is assigned to.];
+                SourceExpr="Prod. Order No.";
+                Visible=ProdOrderNoVisible }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Bei jeder Änderung der Terminierung des Arbeitsplans wird der zugrunde liegende Kapazitätsbedarf neu berechnet.;
+                           ENU=Recalculates the underlying capacity need each time a change is made in the schedule of the routing.];
+                SourceExpr="Schedule Manually";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Arbeitsgangnummer an.;
+                           ENU=Specifies the operation number.];
+                SourceExpr="Operation No." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die vorherige Arbeitsgangnummer an.;
+                           ENU=Specifies the previous operation number.];
+                SourceExpr="Previous Operation No.";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die nächste Arbeitsgangnummer an.;
+                           ENU=Specifies the next operation number.];
+                SourceExpr="Next Operation No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ des Vorgangs an.;
+                           ENU=Specifies the type of operation.];
+                SourceExpr=Type }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer einer Arbeitsplatzgruppe oder eines Arbeitsplatzes an, je nach dem Eintrag im Feld "Art".;
+                           ENU=Specifies a work center number or a machine number, depending on the entry in the Type field.];
+                SourceExpr="No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Vorgangs an.;
+                           ENU=Specifies the description of the operation.];
+                SourceExpr=Description }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Buchungsmethode für diesen Arbeitsgang des Fertigungsauftrags an.;
+                           ENU=Specifies a flushing method for this production order routing line.];
+                SourceExpr="Flushing Method";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum und die Startzeit zusammen in einem als "Startdatum + Zeit" bezeichnetem Format an.;
+                           ENU=Specifies the starting date and the starting time, which are combined in a format called "starting date-time".];
+                SourceExpr="Starting Date-Time" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Startzeit des Arbeitsgangs an.;
+                           ENU=Specifies the starting time of the routing line (operation).];
+                SourceExpr="Starting Time";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             StartingTimeOnAfterValidate;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum des Arbeitsgangs an.;
+                           ENU=Specifies the starting date of the routing line (operation).];
+                SourceExpr="Starting Date";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             StartingDateOnAfterValidate;
+                           END;
+                            }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum und die Endzeit zusammen in einem als "Enddatum + Zeit" bezeichneten Format an.;
+                           ENU=Specifies the ending date and the ending time, which are combined in a format called "ending date-time".];
+                SourceExpr="Ending Date-Time" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Endzeit des Arbeitsgangs an.;
+                           ENU=Specifies the ending time of the routing line (operation).];
+                SourceExpr="Ending Time";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             EndingTimeOnAfterValidate;
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum des Arbeitsgangs an.;
+                           ENU=Specifies the ending date of the routing line (operation).];
+                SourceExpr="Ending Date";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             EndingDateOnAfterValidate;
+                           END;
+                            }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Rüstzeit des Vorgangs an.;
+                           ENU=Specifies the setup time of the operation.];
+                SourceExpr="Setup Time" }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Laufzeit des Auftrags an.;
+                           ENU=Specifies the run time of the operation.];
+                SourceExpr="Run Time" }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Wartezeit nach der Verarbeitung an.;
+                           ENU=Specifies the wait time after processing.];
+                SourceExpr="Wait Time" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Transportzeit an.;
+                           ENU=Specifies the move time.];
+                SourceExpr="Move Time" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die fixe Ausschussmenge an.;
+                           ENU=Specifies the fixed scrap quantity.];
+                SourceExpr="Fixed Scrap Quantity";
+                Visible=FALSE }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Verbindungscode an.;
+                           ENU=Specifies a routing link code.];
+                SourceExpr="Routing Link Code";
+                Visible=FALSE }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ausschussfaktor in Prozent an.;
+                           ENU=Specifies the scrap factor in percent.];
+                SourceExpr="Scrap Factor %";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Weitergabemenge des Arbeitsgangs an.;
+                           ENU=Specifies the send-ahead quantity of the operation.];
+                SourceExpr="Send-Ahead Quantity";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die gleichzeitig zu belastende Kapazität des Arbeitsgangs an.;
+                           ENU=Specifies the con capacity of the operation.];
+                SourceExpr="Concurrent Capacities";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis pro Einheit an.;
+                           ENU=Specifies the Unit Cost per.];
+                SourceExpr="Unit Cost per";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Berechnet automatisch einen Wert auf der Basis des Kapazitätsbedarfs, wenn ein Fertigungsauftrag aktualisiert oder neu geplant wird.;
+                           ENU=Automatically calculates a value based on the capacity need, when a production order is refreshed or replanned.];
+                SourceExpr="Expected Operation Cost Amt.";
+                Visible=FALSE }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Berechnet automatisch einen Wert auf der Basis des Kapazitätsbedarfs, wenn ein Fertigungsauftrag aktualisiert oder neu geplant wird.;
+                           ENU=Automatically calculates a value based on the capacity need, when a production order is refreshed or replanned.];
+                SourceExpr="Expected Capacity Ovhd. Cost";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                Name=Expected Capacity Need;
+                CaptionML=[DEU=Erw. Kapazitätsbedarf;
+                           ENU=Expected Capacity Need];
+                DecimalPlaces=0:5;
+                SourceExpr="Expected Capacity Need" / ExpCapacityNeed;
+                Visible=FALSE }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Arbeitsgangs an, wie etwa "Geplant", "In Bearbeitung" oder "Erledigt".;
+                           ENU=Specifies the status of the routing line, such as Planned, In Progress, or Finished.];
+                SourceExpr="Routing Status";
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem der Arbeitsplatz oder die Arbeitsplatzgruppe am Arbeitsgang des Fertigungsauftrags arbeitet.;
+                           ENU=Specifies the location where the machine or work center on the production order routing line operates.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Lagerplatz des Arbeitsplatzes oder der Arbeitsplatzgruppe an, wenn der Lagerortcode mit der Einrichtung dieses Arbeitsplatzes oder dieser Arbeitsplatzgruppe übereinstimmt.;
+                           ENU=Specifies the corresponding bin at the machine or work center, if the location code matches the setup of that machine or work center.];
+                SourceExpr="Open Shop Floor Bin Code";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, der Komponenten mit einer Buchungsmethode enthält, die eine Lageraktivität beinhaltet, um die Artikel an den Lagerplatz zu bringen.;
+                           ENU=Specifies the bin that holds components with a flushing method, that involves a warehouse activity to bring the items to the bin.];
+                SourceExpr="To-Production Bin Code";
+                Visible=FALSE }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Lagerplatz des Arbeitsplatzes oder der Arbeitsplatzgruppe an, wenn der Lagerortcode mit der Einrichtung dieses Arbeitsplatzes oder dieser Arbeitsplatzgruppe übereinstimmt.;
+                           ENU=Specifies the corresponding bin at the machine or work center if the location code matches the setup of that machine or work center.];
+                SourceExpr="From-Production Bin Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ProdOrderNoVisible@19039876 : Boolean INDATASET;
+
+    LOCAL PROCEDURE ExpCapacityNeed@2() : Decimal;
+    VAR
+      WorkCenter@1001 : Record 99000754;
+      CalendarMgt@1000 : Codeunit 99000755;
+    BEGIN
+      IF "Work Center No." = '' THEN
+        EXIT(1);
+      WorkCenter.GET("Work Center No.");
+      EXIT(CalendarMgt.TimeFactor(WorkCenter."Unit of Measure Code"));
+    END;
+
+    LOCAL PROCEDURE StartingTimeOnAfterValidate@19008557();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE StartingDateOnAfterValidate@19020273();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE EndingTimeOnAfterValidate@19075483();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE EndingDateOnAfterValidate@19076447();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE Initialize@1(NewCaption@1000 : Text);
+    BEGIN
+      CurrPage.CAPTION(NewCaption);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

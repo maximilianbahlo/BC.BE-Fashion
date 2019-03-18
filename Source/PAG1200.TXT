@@ -1,0 +1,112 @@
+﻿OBJECT Page 1200 Bank Export/Import Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung Bankexport/-import;
+               ENU=Bank Export/Import Setup];
+    SourceTable=Table1200;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Einrichtung Bankexport/-import an.;
+                           ENU=Specifies a code for the Bank Export/Import setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code;
+                ShowMandatory=TRUE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Einrichtung Bankexport/-import an.;
+                           ENU=Specifies the name of the bank export/import setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob diese Einrichtung zum Importieren oder Exportieren einer Bankdatei verwendet wird.;
+                           ENU=Specifies if this setup will be used to import a bank file or to export a bank file.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Direction;
+                ShowMandatory=TRUE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Bankauszugsdaten importiert.;
+                           ENU=Specifies the codeunit that will import the bank statement data.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing Codeunit ID" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Codeunit an, die die Bankauszugsdaten importiert.;
+                           ENU=Specifies the name of the codeunit that will import the bank statement data.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing Codeunit Name" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den XMLport an, über den die Bankauszugsdaten importiert werden.;
+                           ENU=Specifies the XMLport through which the bank statement data is imported.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing XMLport ID" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des XMLport an, über den die Bankauszugsdaten importiert werden.;
+                           ENU=Specifies the name of the XMLport through which the bank statement data is imported.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing XMLport Name" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die XML-Datei mit einer Datenaustauschdefinition an, die Sie im Datenaustauschframework erstellt haben.;
+                           ENU=Specifies a code that represents the xml file with a data exchange definition that you have created in the Data Exchange Framework.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Exch. Def. Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass nicht-lateinische Zeichen in den Bankauszugsdateien während des Imports beibehalten werden.;
+                           ENU=Specifies that non-latin characters in the bank statement files are preserved during import.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Preserve Non-Latin Characters" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die Zahlungspositionen überprüft, wenn Sie die Aktion "Zahlungen in Datei exportieren" im Fenster "Zahlungsausgangs Buch.-Blatt" verwenden.;
+                           ENU=Specifies the codeunit that validates payment lines when you use the Export Payments to File action in the Payment Journal window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Check Export Codeunit" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Codeunit an, die Zahlungspositionen überprüft, wenn Sie die Aktion "Zahlungen in Datei exportieren" im Fenster "Zahlungsausgangs Buch.-Blatt" verwenden.;
+                           ENU=Specifies the name of the codeunit that validates payment lines when you use the Export Payments to File action in the Payment Journal window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Check Export Codeunit Name" }
+
+    { 11  ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 12  ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 13  ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

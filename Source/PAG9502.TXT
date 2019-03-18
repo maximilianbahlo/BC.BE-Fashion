@@ -1,0 +1,96 @@
+﻿OBJECT Page 9502 Debugger Callstack FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Debugger-Aufrufliste (Infobox);
+               ENU=Debugger Callstack FactBox];
+    LinksAllowed=No;
+    SourceTable=Table2000000101;
+    PageType=ListPart;
+    OnAfterGetCurrRecord=BEGIN
+                           IF Update AND (ID = 1) THEN BEGIN
+                             SETRANGE(ID);
+                             Update := FALSE;
+                           END;
+                           CurrentCallstack := Rec;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Objektart;
+                           ENU=Object Type];
+                ToolTipML=[DEU=Gibt die Art des Objekts an, in dem der Breakpoint festgelegt wurde.;
+                           ENU=Specifies the type of the object where the breakpoint is set.];
+                ApplicationArea=#All;
+                SourceExpr="Object Type" }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Objekt-ID;
+                           ENU=Object ID];
+                ToolTipML=[DEU=Gibt die ID des Objekts an, auf dem der Breakpoint festgelegt wurde.;
+                           ENU=Specifies the ID of the object on which the breakpoint is set.];
+                ApplicationArea=#All;
+                SourceExpr="Object ID" }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Objektname;
+                           ENU=Object Name];
+                ToolTipML=[DEU=Gibt den Namen des Objekts an, in dem der Breakpoint festgelegt wurde.;
+                           ENU=Specifies the name of the object in which the breakpoint is set.];
+                ApplicationArea=#All;
+                SourceExpr="Object Name" }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Funktionsname;
+                           ENU=Function Name];
+                ApplicationArea=#All;
+                SourceExpr="Function Name" }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Zeilennr.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No." }
+
+  }
+  CODE
+  {
+    VAR
+      CurrentCallstack@1000 : Record 2000000101;
+      Update@1001 : Boolean;
+
+    PROCEDURE GetCurrentCallstack@1(VAR CurrentCallstackRec@1000 : Record 2000000101);
+    BEGIN
+      CurrentCallstackRec := CurrentCallstack;
+    END;
+
+    PROCEDURE ResetCallstackToTop@2();
+    BEGIN
+      IF CurrentCallstack.ID <> 1 THEN BEGIN
+        SETRANGE(ID,1,1);
+        CurrPage.UPDATE;
+        Update := TRUE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

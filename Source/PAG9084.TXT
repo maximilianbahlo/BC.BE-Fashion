@@ -1,0 +1,139 @@
+﻿OBJECT Page 9084 Customer Details FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorendetails;
+               ENU=Customer Details];
+    SourceTable=Table18;
+    PageType=CardPart;
+    OnInit=BEGIN
+             ShowCustomerNo := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       StyleTxt := SetStyle;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aktionen;
+                                 ENU=Actions];
+                      Image=Action }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=Lief. an Adresse;
+                                 ENU=Ship-to Address];
+                      ToolTipML=[DEU=Zeigt die für den Debitor angegebene Lieferadresse an.;
+                                 ENU=View the ship-to address that is specified for the customer.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 301;
+                      RunPageLink=Customer No.=FIELD(No.) }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Customer),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Field     ;
+                CaptionML=[DEU=Debitorennr.;
+                           ENU=Customer No.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an. Das Feld wird entweder automatisch aus einer definierten Nummernserie gefüllt, oder Sie geben die Nummer manuell ein, da Sie den manuellen Eintrag in der Einrichtung der Nummernserie aktiviert haben.;
+                           ENU=Specifies the number of the customer. The field is either filled automatically from a defined number series, or you enter the number manually because you have enabled manual number entry in the number-series setup.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Visible=ShowCustomerNo;
+                OnDrillDown=BEGIN
+                              ShowDetails;
+                            END;
+                             }
+
+    { 16  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
+                           ENU=Specifies the customer's telephone number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phone No." }
+
+    { 1   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
+                           ENU=Specifies the customer's email address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="E-Mail" }
+
+    { 18  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer des Debitors an.;
+                           ENU=Specifies the customer's fax number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Fax No." }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Höchstbetrag an, um den der Debitor die Zahlungsbilanz überschreiten darf, bevor Warnungen ausgegeben werden.;
+                           ENU=Specifies the maximum amount you allow the customer to exceed the payment balance before warnings are issued.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Limit (LCY)";
+                StyleExpr=StyleTxt }
+
+    { 2   ;1   ;Field     ;
+                Name=AvailableCreditLCY;
+                CaptionML=[DEU=Verfügbares Guthaben (MW);
+                           ENU=Available Credit (LCY)];
+                ToolTipML=[DEU=Gibt das verfügbare Guthaben eines Debitors an. Wenn sowohl das verfügbare Guthaben als auch das Kreditlimit des Debitors gleich null ist, ist der Kreditrahmen des Debitors unbeschränkt, weil kein Kreditlimit definiert wurde.;
+                           ENU=Specifies a customer's available credit. If the available credit is 0 and the customer's credit limit is also 0, then the customer has unlimited credit because no credit limit has been defined.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CalcAvailableCreditUI;
+                OnDrillDown=BEGIN
+                              PAGE.RUN(PAGE::"Available Credit",Rec);
+                            END;
+                             }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der die Zahlungsbedingungen angibt, die Sie vom Debitor einfordern.;
+                           ENU=Specifies a code that indicates the payment terms that you require of the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Terms Code" }
+
+    { 7   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson bei diesem Debitor an.;
+                           ENU=Specifies the name of the person you regularly contact when you do business with this customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Contact }
+
+  }
+  CODE
+  {
+    VAR
+      StyleTxt@1000 : Text;
+      ShowCustomerNo@1001 : Boolean;
+
+    LOCAL PROCEDURE ShowDetails@1102601000();
+    BEGIN
+      PAGE.RUN(PAGE::"Customer Card",Rec);
+    END;
+
+    PROCEDURE SetCustomerNoVisibility@1(Visible@1000 : Boolean);
+    BEGIN
+      ShowCustomerNo := Visible;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,232 @@
+﻿OBJECT Page 101 General Journal Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fibu Buch.-Blattvorlagen;
+               ENU=General Journal Templates];
+    SourceTable=Table80;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 37      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Vorlage;
+                                 ENU=Te&mplate];
+                      Image=Template }
+      { 39      ;2   ;Action    ;
+                      CaptionML=[DEU=Buch.-Blattnamen;
+                                 ENU=Batches];
+                      ToolTipML=[DEU=Sie können mehrere Fibu Buch.-Blätter für eine bestimmte Vorlage einrichten. Sie können Stapelverarbeitungen verwenden, wenn Sie mehrere Buch.-Blätter eines bestimmten Typs benötigen.;
+                                 ENU=Set up multiple general journals for a specific template. You can use batches when you need multiple journals of a certain type.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageLink=Journal Template Name=FIELD(Name);
+                      Image=Description }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage an, die Sie erstellen.;
+                           ENU=Specifies the name of the journal template you are creating.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine kurze Beschreibung der Buch.-Blattvorlage an, die Sie erstellen.;
+                           ENU=Specifies a brief description of the journal template you are creating.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buch.-Blatt Art an, die das Aussehen des Fensters festlegt.;
+                           ENU=Specifies the journal type. The type determines what the window will look like.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattvorlage ein wiederkehrendes Buch.-Blatt ist.;
+                           ENU=Specifies whether the journal template will be a recurring journal.];
+                ApplicationArea=#Suite;
+                SourceExpr=Recurring }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Art des Gegenkontos an, das in dieser Buch.-Blattvorlage verwendet werden soll.;
+                           ENU=Specifies the code for the balancing account type that should be used in this general journal template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account Type" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, das in dieser Fibu Buch.-Blattvorlage verwendet werden soll.;
+                           ENU=Specifies the number of the balancing account that should be used in this general journal template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account No." }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Nummernserie an, die verwendet wird, um den Buch.-Blattzeilen in dieser Fibu Buch.-Blattvorlage Belegnummern zuzuweisen.;
+                           ENU=Specifies the code for the number series that will be used to assign document numbers to journal lines in this general journal template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. Series" }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Belegnummern zu Posten verwendet wird, die anhand dieser Vorlage aus Buchungsblättern gebucht werden.;
+                           ENU=Specifies the code for the number series that will be used to assign document numbers to ledger entries that are posted from journals using this template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting No. Series" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der mit der Buch.-Blattvorlage verknüpft ist.;
+                           ENU=Specifies the code linked to the journal template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source Code" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Ursachencode an, der in die Buch.-Blattzeilen eingefügt wird.;
+                           ENU=Specifies a reason code that will be inserted on the journal lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Reason Code" }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob im Fibu Buch.-Blatt gebuchte Transaktionen nach Belegnummer und Belegart saldiert werden müssen, zusätzlich zum Saldieren nach Datum.;
+                           ENU=Specifies whether transactions that are posted in the general journal must balance by document number and document type, in addition to balancing by date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Force Doc. Balance" }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Anwendung MwSt. für Konten und Gegenkonten in der Buch.-Blattzeile der gewählten Buch.-Blattvorlage berechnen soll.;
+                           ENU=Specifies whether the program to calculate VAT for accounts and balancing accounts on the journal line of the selected journal template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Copy VAT Setup to Jnl. Lines";
+                OnValidate=BEGIN
+                             IF "Copy VAT Setup to Jnl. Lines" <> xRec."Copy VAT Setup to Jnl. Lines" THEN
+                               IF NOT CONFIRM(Text001,TRUE,FIELDCAPTION("Copy VAT Setup to Jnl. Lines")) THEN
+                                 ERROR(Text002);
+                           END;
+                            }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der manuelle Ausgleich von MwSt.-Beträgen in Buch.-Blättern erlaubt ist.;
+                           ENU=Specifies whether to allow the manual adjustment of VAT amounts in journals.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow VAT Difference";
+                OnValidate=BEGIN
+                             IF "Allow VAT Difference" <> xRec."Allow VAT Difference" THEN
+                               IF NOT CONFIRM(Text001,TRUE,FIELDCAPTION("Allow VAT Difference")) THEN
+                                 ERROR(Text002);
+                           END;
+                            }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Fensternummer an, die für diese Buch.-Blattvorlage verwendet wird.;
+                           ENU=Specifies the window number used by the program for this journal template.];
+                SourceExpr="Page ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 15  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Fensters der Buch.-Blattvorlage an.;
+                           ENU=Specifies the name of the journal template's window.];
+                SourceExpr="Page Caption";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Testbericht an, der gedruckt wird, wenn Sie auf "Testbericht" klicken.;
+                           ENU=Specifies the test report that is printed when you click Test Report.];
+                SourceExpr="Test Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 19  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Testberichts an, der beim Ausdrucken eines Buch.-Blatts unter dieser Buch.-Blattvorlage gedruckt wird.;
+                           ENU=Specifies the name of the test report that is printed when you print a journal under this journal template.];
+                SourceExpr="Test Report Caption";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Buchungsbericht an, der gedruckt wird, wenn Sie "Buchen und drucken" auswählen.;
+                           ENU=Specifies the posting report that is printed when you choose Post and Print.];
+                SourceExpr="Posting Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 23  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Berichts an, der beim Ausdrucken des Buch.-Blatts gedruckt wird.;
+                           ENU=Specifies the name of the report that is printed when you print the journal.];
+                SourceExpr="Posting Report Caption";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
+                           ENU=Specifies whether a report is printed automatically when you post.];
+                SourceExpr="Force Posting Report";
+                Visible=FALSE }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
+                           ENU=Specifies how to print customer receipts when you post.];
+                SourceExpr="Cust. Receipt Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 49  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
+                           ENU=Specifies how to print customer receipts when you post.];
+                SourceExpr="Cust. Receipt Report Caption";
+                Visible=FALSE }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Debitoreneingänge beim Buchen gedruckt werden.;
+                           ENU=Specifies how to print customer receipts when you post.];
+                SourceExpr="Vendor Receipt Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 53  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt an, wie Kreditorenbestätigungen beim Buchen gedruckt werden.;
+                           ENU=Specifies how to print vendor receipts when you post.];
+                SourceExpr="Vendor Receipt Report Caption";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Möchten Sie das Feld %1 für alle Fibu Buch.-Blattnamen aktualisieren?;ENU=Do you want to update the %1 field on all general journal batches?';
+      Text002@1001 : TextConst 'DEU=Storniert.;ENU=Canceled.';
+
+    BEGIN
+    END.
+  }
+}
+

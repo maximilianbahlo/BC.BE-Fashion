@@ -1,0 +1,152 @@
+﻿OBJECT Page 5909 Service Item Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Serviceartikelgruppen;
+               ENU=Service Item Groups];
+    SourceTable=Table5904;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Gruppe;
+                                 ENU=&Group];
+                      Image=Group }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenqualifikationen;
+                                 ENU=Resource Skills];
+                      RunObject=Page 6019;
+                      RunPageLink=Type=CONST(Service Item Group),
+                                  No.=FIELD(Code);
+                      Image=ResourceSkills }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=Qualifizierte Ressourcen;
+                                 ENU=Skilled Resources];
+                      Image=ResourceSkills;
+                      OnAction=VAR
+                                 ResourceSkill@1001 : Record 5956;
+                               BEGIN
+                                 CLEAR(SkilledResourceList);
+                                 SkilledResourceList.Initialize(ResourceSkill.Type::"Service Item Group",Code,Description);
+                                 SkilledResourceList.RUNMODAL;
+                               END;
+                                }
+      { 26      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 24      ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
+                                 ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5904),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+      { 25      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 ServiceItemGroup@1000 : Record 5904;
+                                 DefaultDimMultiple@1001 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ServiceItemGroup);
+                                 DefaultDimMultiple.SetMultiServiceItemGroup(ServiceItemGroup);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 15      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=&Lösungsanleitung Einrichtung;
+                                 ENU=Trou&bleshooting Setup];
+                      RunObject=Page 5993;
+                      RunPageLink=Type=CONST(Service Item Group),
+                                  No.=FIELD(Code);
+                      Image=Troubleshoot }
+      { 22      ;2   ;Separator  }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=S&td.-Serviceartikelgr.-Codes;
+                                 ENU=S&td. Serv. Item Gr. Codes];
+                      RunObject=Page 5959;
+                      RunPageLink=Service Item Group Code=FIELD(Code);
+                      Image=ItemGroup }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Serviceartikelgruppe an.;
+                           ENU=Specifies a code for the service item group.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Serviceartikelgruppe an.;
+                           ENU=Specifies a description of the service item group.];
+                SourceExpr=Description }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den als Standardangebotsrabatt in einem Servicevertragsangebot verwendeten Rabattprozentsatz an.;
+                           ENU=Specifies the discount percentage used as the default quote discount in a service contract quote.];
+                SourceExpr="Default Contract Discount %" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Servicepreisgruppe an, der als Standardservicepreisgruppe in der Tabelle "Servicepreisgruppe" verwendet wird.;
+                           ENU=Specifies the service price group code used as the default service price group in the Service Price Group table.];
+                SourceExpr="Default Serv. Price Group Code" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorg.-Reaktionszeit für die Serviceartikelgruppe an.;
+                           ENU=Specifies the default response time for the service item group.];
+                SourceExpr="Default Response Time (Hours)" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass beim Ausliefern eines dieser Gruppe zugeordneten Artikels dieser Artikel als Serviceartikel in der Tabelle "Serviceartikel" erfasst wird.;
+                           ENU=Specifies that when you ship an item associated with this group, the item is registered as a service item in the Service Item table.];
+                SourceExpr="Create Service Item" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SkilledResourceList@1000 : Page 6023;
+
+    BEGIN
+    END.
+  }
+}
+

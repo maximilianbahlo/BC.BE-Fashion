@@ -1,0 +1,100 @@
+﻿OBJECT Page 11007 Data Export Table Relation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenexport - Tabellenbeziehung;
+               ENU=Data Export Table Relationship];
+    InsertAllowed=No;
+    SourceTable=Table11004;
+    DataCaptionExpr=GetCaption;
+    DataCaptionFields=Data Exp. Rec. Type Code;
+    PageType=Document;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140002;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140003;2;Field     ;
+                Lookup=No;
+                CaptionML=[DEU=Von Tabellennr.;
+                           ENU=From Table No.];
+                ToolTipML=[DEU=Gibt die übergeordnete Tabelle an, die dieser Tabelle zugeordnet ist.;
+                           ENU=Specifies the parent table associated with this table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Relation To Table No.";
+                Editable=FALSE }
+
+    { 1140005;2;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Von Tabellenname;
+                           ENU=From Table Name];
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, die im Feld "Relation zu Tabellennr." angegeben ist.;
+                           ENU=Specifies the name of the table that is specified in the Relation To Table No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Relation To Table Name";
+                Editable=FALSE }
+
+    { 1140009;2;Field     ;
+                Name=ToTableID;
+                Lookup=No;
+                CaptionML=[DEU=Zu Tabellennr.;
+                           ENU=To Table No.];
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle an, die Sie für die Datensatzquelle ausgewählt haben.;
+                           ENU=Specifies the number of the table that you selected for the record source.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table No.";
+                TableRelation=Object.ID WHERE (Type=CONST(Table));
+                Editable=FALSE;
+                LookupPageID=Objects }
+
+    { 1140007;2;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Zu Tabellenname;
+                           ENU=To Table Name];
+                ToolTipML=[DEU=Gibt den Namen der im Feld "Tabellennr." ausgewählten Tabelle an.;
+                           ENU=Specifies the name of the table that you selected in the Table No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Name";
+                Editable=FALSE }
+
+    { 1140001;1;Part      ;
+                Name=Relationships;
+                CaptionML=[DEU=Verbindungen;
+                           ENU=Relationships];
+                ApplicationArea=#Basic,#Suite;
+                SubPageView=SORTING(Data Export Code,Data Exp. Rec. Type Code,From Table No.,From Field No.,To Table No.,To Field No.);
+                SubPageLink=Data Export Code=FIELD(Data Export Code),
+                            Data Exp. Rec. Type Code=FIELD(Data Exp. Rec. Type Code),
+                            From Table No.=FIELD(Relation To Table No.),
+                            To Table No.=FIELD(Table No.);
+                PagePartID=Page11008;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetCaption@1140000() : Text[250];
+    VAR
+      DataExportRecordType@1140000 : Record 11007;
+    BEGIN
+      IF DataExportRecordType.GET("Data Exp. Rec. Type Code") THEN
+        EXIT(DataExportRecordType.Code + ' ' + DataExportRecordType.Description);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

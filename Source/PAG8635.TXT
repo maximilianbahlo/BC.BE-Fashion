@@ -1,0 +1,60 @@
+﻿OBJECT Page 8635 Config. Related Tables FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Infobox 'Konfigurierte zugehörige Tabellen';
+               ENU=Config. Related Tables FactBox];
+    SourceTable=Table8625;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die zugehörige Tabelle für die Konfigurationstabelle im Konfigurationsvorschlag enthalten ist.;
+                           ENU=Specifies whether the related table for the configuration table is included in the configuration worksheet.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="In Worksheet" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Relationstabelle an, für die verknüpfte Tabellendaten bereitgestellt werden.;
+                           ENU=Specifies the ID of the relation table for which related table information is provided.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Relation Table ID" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Relationstabelle an, für die verknüpfte Tabellendaten bereitgestellt werden.;
+                           ENU=Specifies the name of the relation table for which related table information is provided.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Relation Table Name" }
+
+    { 3   ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der verknüpften Felder in der Relationstabelle an, die mit der Konfigurationstabelle verknüpft sind.;
+                           ENU=Specifies the number of related fields in the relation table that are associated with the configuration table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Related Fields";
+                DrillDownPageID=Config. Related Fields }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

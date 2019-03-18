@@ -1,0 +1,152 @@
+﻿OBJECT Page 5005362 Posted Phys. Invt. Recording
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. Inventurerfassung;
+               ENU=Posted Phys. Invt. Recording];
+    InsertAllowed=No;
+    SourceTable=Table5005356;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140025 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erfa&ssung;
+                                 ENU=&Recording];
+                      Image=Document }
+      { 1140027 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5005366;
+                      RunPageLink=Document Type=CONST(Posted Recording),
+                                  Order No.=FIELD(Order No.),
+                                  Recording No.=FIELD(Recording No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140028 ;1   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PrintDocumentComfort.PostedPhysInvtRecPrint(Rec,TRUE);
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902051106;1 ;Action    ;
+                      CaptionML=[DEU=Geb. Inventurerfassung;
+                                 ENU=Posted Phys. Invt. Recording];
+                      RunObject=Report 5005354;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140014;2;Field     ;
+                ToolTipML=[DEU=Enthält die Bestellnummer der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Order No. of the table physical inventory recording header.];
+                SourceExpr="Order No.";
+                Editable=FALSE }
+
+    { 1140016;2;Field     ;
+                ToolTipML=[DEU=Enthält die Erfassungsnr. der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Recording No. of the table physical inventory recording header.];
+                SourceExpr="Recording No.";
+                Editable=FALSE }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Description of the table physical inventory recording header.];
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 1140012;2;Field     ;
+                ToolTipML=[DEU=Enthält den Lagerortcode der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Location Code of the table physical inventory recording header.];
+                SourceExpr="Location Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Person Responsible of the table physical inventory recording header.];
+                SourceExpr="Person Responsible";
+                Editable=FALSE }
+
+    { 1140010;2;Field     ;
+                ToolTipML=[DEU=Enthält den Status der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Status of the table physical inventory recording header.];
+                SourceExpr=Status;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1140008;2;Field     ;
+                ToolTipML=[DEU=Enthält "Erfasst von" der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Person Recorded of the table physical inventory recording header.];
+                SourceExpr="Person Recorded";
+                Editable=FALSE }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[DEU=Enthält das Erfassungsdatum der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Date Recorded of the table physical inventory recording header.];
+                SourceExpr="Date Recorded";
+                Editable=FALSE }
+
+    { 1140006;2;Field     ;
+                ToolTipML=[DEU=Enthält die Erfassungszeit der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Time Recorded of the table physical inventory recording header.];
+                SourceExpr="Time Recorded";
+                Editable=FALSE }
+
+    { 1140021;2;Field     ;
+                ToolTipML=[DEU=Enthält "Erfassung ohne Auftrag erlaubt" der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Recording without order permit of the table physical inventory recording header.];
+                SourceExpr="Recording without order permit";
+                Editable=FALSE }
+
+    { 1140024;1;Part      ;
+                SubPageView=SORTING(Order No.,Recording No.,Line No.);
+                SubPageLink=Order No.=FIELD(Order No.),
+                            Recording No.=FIELD(Recording No.);
+                PagePartID=Page5005364 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PrintDocumentComfort@1140000 : Codeunit 5005396;
+
+    BEGIN
+    END.
+  }
+}
+

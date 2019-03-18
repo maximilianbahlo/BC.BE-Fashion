@@ -1,0 +1,278 @@
+﻿OBJECT Page 9171 Profile List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Profilübersicht;
+               ENU=Profile List];
+    SourceTable=Table2000000072;
+    PageType=List;
+    CardPageID=Profile Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Ressourcenübersetzung;
+                                ENU=New,Process,Report,Resource Translation];
+    OnOpenPage=VAR
+                 FileManagement@1000 : Codeunit 419;
+               BEGIN
+                 CanRunDotNetOnClient := FileManagement.CanRunDotNetOnClient
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1102601007;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 17      ;2   ;Action    ;
+                      Name=SetDefaultRoleCenter;
+                      CaptionML=[DEU=Standardrollencenter festlegen;
+                                 ENU=Set Default Role Center];
+                      ToolTipML=[DEU=Gibt an, dass dieses Rollencenter vorgabemäßig geöffnet wird, wenn der Benutzer den Client startet.;
+                                 ENU=Specify that this Role Center will open by default when the user starts the client.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Default;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ConfPersonalizationMgt@1000 : Codeunit 9170;
+                               BEGIN
+                                 TESTFIELD("Profile ID");
+                                 TESTFIELD("Role Center ID");
+                                 VALIDATE("Default Role Center",TRUE);
+                                 MODIFY;
+                                 ConfPersonalizationMgt.ChangeDefaultRoleCenter("Profile ID");
+                               END;
+                                }
+      { 1102601008;2 ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Profil kopieren;
+                                 ENU=Copy Profile];
+                      ToolTipML=[DEU=Kopiert ein vorhandenes Profil, um ein neues Profil auf Grundlage desselben Inhalts zu erstellen.;
+                                 ENU=Copy an existing profile to create a new profile based on the same content.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Copy;
+                      OnAction=VAR
+                                 Profile@1035 : Record 2000000072;
+                                 CopyProfile@1034 : Report 9170;
+                               BEGIN
+                                 Profile.SETRANGE("Profile ID","Profile ID");
+                                 CopyProfile.SETTABLEVIEW(Profile);
+                                 CopyProfile.RUNMODAL;
+
+                                 IF GET(CopyProfile.GetProfileID) THEN;
+                               END;
+                                }
+      { 4       ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Profil importieren;
+                                 ENU=Import Profile];
+                      ToolTipML=[DEU=Implementiert Benutzeroberflächenkonfigurationen für ein Profil schnell, indem eine XML-Datei importiert wird, die das konfigurierte Profil beinhaltet.;
+                                 ENU=Implement UI configurations for a profile by importing an XML file that holds the configured profile.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 COMMIT;
+                                 REPORT.RUNMODAL(REPORT::"Import Profiles",FALSE);
+                                 COMMIT;
+                               END;
+                                }
+      { 16      ;2   ;Action    ;
+                      Name=ExportProfiles;
+                      CaptionML=[DEU=Profile exportieren;
+                                 ENU=Export Profiles];
+                      ToolTipML=[DEU=Exportiert ein Profil, zum Beispiel, um UI-Konfigurationen in anderen Dynamics NAV-Datenbanken wiederzuverwenden.;
+                                 ENU=Export a profile, for example to reuse UI configurations in other Dynamics NAV databases.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Export;
+                      OnAction=VAR
+                                 Profile@1000 : Record 2000000072;
+                                 ConfPersonalizationMgt@1001 : Codeunit 9170;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Profile);
+                                 ConfPersonalizationMgt.ExportProfilesInZipFile(Profile);
+                               END;
+                                }
+      { 14      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ressourcenübersetzung;
+                                 ENU=Resource Translation] }
+      { 6       ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Übersetzte Profilressourcen aus Ordner importieren;
+                                 ENU=Import Translated Profile Resources From Folder];
+                      ToolTipML=[DEU=Importiert die übersetzten Profildaten aus einem Ordner in das Profil.;
+                                 ENU=Import the translated profile data into the profile from a folder.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=CanRunDotNetOnClient;
+                      Image=Language;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 ProfileRec@1002 : Record 2000000072;
+                                 ConfPersonalizationMgt@1001 : Codeunit 9170;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ProfileRec);
+                                 ConfPersonalizationMgt.ImportTranslatedResourcesWithFolderSelection(ProfileRec);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Übersetzte Profilressourcen aus .zip-Ordner importieren;
+                                 ENU=Import Translated Profile Resources From Zip File];
+                      ToolTipML=[DEU=Importiert die übersetzten Profildaten aus einer ZIP-Datei in das Profil.;
+                                 ENU=Import the translated profile data into the profile from a Zip file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Language;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 ProfileRec@1002 : Record 2000000072;
+                                 ConfPersonalizationMgt@1001 : Codeunit 9170;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ProfileRec);
+                                 ConfPersonalizationMgt.ImportTranslatedResources(ProfileRec,'',TRUE);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Übersetzte Profilressourcen aus Ordner exportieren;
+                                 ENU=Export Translated Profile Resources];
+                      ToolTipML=[DEU=Bereitet eine angepasste Übersetzung von Profilen vor, indem Ressourcen-Dateien (.resx) exportiert und importiert werden.;
+                                 ENU=Prepare to perform customized translation of profiles by exporting and importing resource (.resx) files.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ExportAttachment;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 ProfileRec@1002 : Record 2000000072;
+                                 ConfPersonalizationMgt@1001 : Codeunit 9170;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ProfileRec);
+                                 ConfPersonalizationMgt.ExportTranslatedResourcesWithFolderSelection(ProfileRec);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Übersetzte Profilressourcen aus Ordner löschen;
+                                 ENU=Remove Translated Profile Resources];
+                      ToolTipML=[DEU=Entfernt die übersetzte Ressource aus dem Profil.;
+                                 ENU=Remove the translated resource from the profile.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=RemoveLine;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 ProfileRec@1002 : Record 2000000072;
+                                 ConfPersonalizationMgt@1001 : Codeunit 9170;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ProfileRec);
+                                 ConfPersonalizationMgt.RemoveTranslatedResourcesWithLanguageSelection(ProfileRec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Profil-ID;
+                           ENU=Profile ID];
+                ToolTipML=[DEU=Gibt die (D (den Namen) des Profils an.;
+                           ENU=Specifies the ID (name) of the profile.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Profile ID" }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ToolTipML=[DEU=Gibt eine Beschreibung des Profils an.;
+                           ENU=Specifies a description of the profile.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 15  ;2   ;Field     ;
+                Lookup=No;
+                CaptionML=[DEU=Rollencenter-ID;
+                           ENU=Role Center ID];
+                ToolTipML=[DEU=Gibt die ID des Rollencenters an, das mit dem Profil verknüpft ist.;
+                           ENU=Specifies the ID of the Role Center associated with the profile.];
+                ApplicationArea=#Basic,#Suite;
+                BlankZero=Yes;
+                SourceExpr="Role Center ID" }
+
+    { 1102601000;2;Field  ;
+                CaptionML=[DEU=Standardrollencenter;
+                           ENU=Default Role Center];
+                ToolTipML=[DEU=Gibt an, ob das mit diesem Profil verknüpfte Rollencenter das Standardrollencenter ist.;
+                           ENU=Specifies whether the Role Center associated with this profile is the default Role Center.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Role Center" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Anpassung für Benutzer des Profils deaktiviert ist.;
+                           ENU=Specifies whether personalization is disabled for users of the profile.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Disable Personalization" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
+                           ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use Record Notes" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
+                           ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Record Notebook" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
+                           ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use Page Notes" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen an, die vom OneNote-Integrationsfeature verwendet werden. Weitere Informationen finden Sie unter "Vorgehensweise: Einrichten von OneNote-Integration für eine Benutzergruppe".;
+                           ENU=Specifies information used by the OneNote integration feature. For more information, see How to: Set up OneNote Integration for a Group of Users.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Page Notebook" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CanRunDotNetOnClient@1001 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,167 @@
+﻿OBJECT Page 100 Accounting Periods
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Buchhaltungsperioden;
+               ENU=Accounting Periods];
+    SourceTable=Table50;
+    PageType=List;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;Action    ;
+                      CaptionML=[DEU=&Lagerbuchungsperiode;
+                                 ENU=&Inventory Period];
+                      ToolTipML=[DEU=Erstellen Sie eine Lagerbuchungsperiode. Eine Lagerbuchungsperiode definiert eine Zeitspanne, in der Sie Änderungen des Lagerwerts buchen können.;
+                                 ENU=Create an inventory period. An inventory period defines a period of time in which you can post changes to the inventory value.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5828;
+                      Promoted=Yes;
+                      Image=ShowInventoryPeriods;
+                      PromotedCategory=Process }
+      { 14      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Jahr &erstellen;
+                                 ENU=&Create Year];
+                      ToolTipML=[DEU=Eröffnen Sie ein neues Geschäftsjahr, und definieren Sie seine Buchhaltungsperioden, damit Sie mit dem Buchen von Belegen beginnen können.;
+                                 ENU=Open a new fiscal year and define its accounting periods so you can start posting documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 93;
+                      Promoted=Yes;
+                      Image=CreateYear;
+                      PromotedCategory=Process }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Jahr ab&schließen;
+                                 ENU=C&lose Year];
+                      ToolTipML=[DEU=Schließen Sie das laufende Geschäftsjahr ab. In einer Bestätigungsmeldung wird angezeigt, welches Jahr abgeschlossen wird. Nach dem Abschluss kann das Jahr nicht erneut geöffnet werden.;
+                                 ENU=Close the current fiscal year. A confirmation message will display that tells you which year will be closed. You cannot reopen the year after it has been closed.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 6;
+                      Promoted=Yes;
+                      Image=CloseYear;
+                      PromotedCategory=Process }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902174606;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz nach Periode;
+                                 ENU=Trial Balance by Period];
+                      ToolTipML=[DEU=Zeigen Sie die Eröffnungsbilanz nach Sachkonto, die Bewegungen in der ausgewählten Periode (Monat, Quartal oder Jahr) und die resultierende Abschlussbilanz an.;
+                                 ENU=Show the opening balance by general ledger account, the movements in the selected period of month, quarter, or year, and the resulting closing balance.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 38;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1904082706;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=Trial Balance];
+                      ToolTipML=[DEU=Zeigen Sie den Kontoblatt mit Salden und Bewegungen an. Sie können den Bericht beim Abschluss einer Buchhaltungsperiode oder eines Geschäftsjahres verwenden.;
+                                 ENU=Show the chart of accounts with balances and net changes. You can use the report at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 6;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1905089406;1 ;Action    ;
+                      CaptionML=[DEU=Jahresbilanz;
+                                 ENU=Fiscal Year Balance];
+                      ToolTipML=[DEU=Zeigt Veränderungen in der Bilanz für eine ausgewählte Periode an. Es empfiehlt sich, diesen Bericht beim Abschluss einer Buchhaltungsperiode oder eines Geschäftsjahres zu verwenden.;
+                                 ENU=View balance sheet movements for a selected period. The report is useful at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 36;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Buchhaltungsperiode beginnt.;
+                           ENU=Specifies the date that the accounting period will begin.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Buchhaltungsperiode an.;
+                           ENU=Specifies the name of the accounting period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buchhaltungsperiode zum Starten eines Geschäftsjahrs verwendet werden soll.;
+                           ENU=Specifies whether to use the accounting period to start a fiscal year.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="New Fiscal Year" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buchhaltungsperiode zu einem abgeschlossenen Geschäftsjahr gehört.;
+                           ENU=Specifies if the accounting period belongs to a closed fiscal year.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Closed }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie das Startdatum der Buchhaltungsperiode ändern können.;
+                           ENU=Specifies if you can change the starting date for the accounting period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Date Locked" }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Lagerbuchungsperiode geschlossen;
+                           ENU=Inventory Period Closed];
+                ToolTipML=[DEU=Gibt an, dass die Lagerbuchungsperiode abgeschlossen wurde.;
+                           ENU=Specifies that the inventory period has been closed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=InvtPeriod.IsInvtPeriodClosed("Starting Date");
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Periodentyp ab, der in der Buchhaltungsperiode zur Berechnung des durchschnittlichen Einstandspreises verwendet wurde.;
+                           ENU=Specifies the period type that was used in the accounting period to calculate the average cost.];
+                SourceExpr="Average Cost Period";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der durchschnittliche Einstandspreis für Artikel in der Buchhaltungsperiode berechnet wurde.;
+                           ENU=Specifies how the average cost for items in the accounting period was calculated.];
+                SourceExpr="Average Cost Calc. Type";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      InvtPeriod@1000 : Record 5814;
+
+    BEGIN
+    END.
+  }
+}
+

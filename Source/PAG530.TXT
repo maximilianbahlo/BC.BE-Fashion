@@ -1,0 +1,274 @@
+﻿OBJECT Page 530 Posted Purchase Cr. Memo Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Einkaufsgutschriftzeilen;
+               ENU=Posted Purchase Cr. Memo Lines];
+    SourceTable=Table125;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 73      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 74      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=View;
+                      OnAction=BEGIN
+                                 PurchCrMemoHeader.GET("Document No.");
+                                 PAGE.RUN(PAGE::"Posted Purchase Credit Memo",PurchCrMemoHeader);
+                               END;
+                                }
+      { 75      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 6500    ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buch.-Blattzeile zugewiesen sind, an oder bearbeitet diese.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 ShowItemTrackingLines;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie die Artikel auf der Rechnung gekauft haben.;
+                           ENU=Specifies the number of the vendor that you bought the items on the invoice from.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Artikelnummer an, mit der die beim Buchen der Zeile verwendete Sachkontonummer identifiziert wird.;
+                           ENU=Specifies an item number that identifies the account number that identifies the general ledger account used when posting the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
+                           ENU=Specifies the variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt entweder den Namen oder eine Beschreibung des Artikels bzw. Sachkontos an.;
+                           ENU=Specifies either the name of, or a description of, the item or general ledger account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit der Gutschrift verknüpft ist.;
+                           ENU=Specifies the code for the dimension value associated with the credit memo.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der mit der Gutschrift verknüpft ist.;
+                           ENU=Specifies the code for the dimension value associated with the credit memo.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anlagenbuchungsart der Gutschriftenzeile an.;
+                           ENU=Specifies the FA posting type of the purchase credit memo line.];
+                SourceExpr="FA Posting Type";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den AfA Buchcode der Einkaufsgutschriftenzeile an.;
+                           ENU=Specifies the depreciation book code on the purchase credit memo line.];
+                SourceExpr="Depreciation Book Code";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Gutschriftzeile an.;
+                           ENU=Specifies the number of units of the item specified on the credit memo line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Quantity }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode für den Artikel an.;
+                           ENU=Specifies the unit of measure code for the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit of Measure Code" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikeleinheit (z. B. Flasche oder Stück) an.;
+                           ENU=Specifies the unit of measure for the item (bottle or piece, for example).];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EK-Preis einer Artikeleinheit an.;
+                           ENU=Specifies the direct cost of one unit of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Direct Unit Cost" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die indirekten Kosten des Artikels als Prozentsatz an.;
+                           ENU=Specifies the percentage indirect cost for the item.];
+                SourceExpr="Indirect Cost %";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis des Artikels in der Zeile an.;
+                           ENU=Specifies the unit cost of the item on the line.];
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis für eine Einheit des Artikels an.;
+                           ENU=Specifies the price for one unit of the item.];
+                SourceExpr="Unit Price (LCY)";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nettobetrag der Zeile an.;
+                           ENU=Specifies the line's net amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the amount. This field is intended only for internal use.];
+                SourceExpr="Amount Including VAT";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeilenrabattprozentsatz an, der auf die in den einzelnen Zeilen aufgeführten Artikel gewährt wurde.;
+                           ENU=Specifies the line discount % granted on items on each individual line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Line Discount %" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der in der Zeile gewährt wurde.;
+                           ENU=Specifies the discount amount that was granted on the line.];
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Gutschriftenzeile bei einer Rechnungsrabattberechnung berücksichtigt werden konnte.;
+                           ENU=Specifies whether the credit memo line could have been included in an invoice discount calculation.];
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
+                           ENU=Specifies the invoice discount amount calculated on the line.];
+                SourceExpr="Inv. Discount Amount";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines Artikelpostens an, mit dem die Gutschrift ausgeglichen wurde.;
+                           ENU=Specifies the number of a particular item entry to which the credit memo was applied.];
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit dem die Einkaufsrechnungszeile verknüpft ist.;
+                           ENU=Specifies the job number the purchase invoice line is linked to.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Fertigungsauftragsnummer an.;
+                           ENU=Specifies the production order number.];
+                SourceExpr="Prod. Order No.";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Versicherungsnummer der Gutschriftenzeile an.;
+                           ENU=Specifies the insurance number on the purchase credit memo line.];
+                SourceExpr="Insurance No.";
+                Visible=FALSE }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob bis zum Anlagedatum der Zeile AfA berechnet wurde.;
+                           ENU=Specifies whether depreciation was calculated until the FA posting date of the line.];
+                SourceExpr="Depr. until FA Posting Date";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob bei der Buchung dieser Zeile bereits eine Abschreibung der zusätzlichen Anschaffungskosten erfolgte, die sich proportional zu dem Betrag verhält, um den die Anlage bereits abgeschrieben wurde.;
+                           ENU=Specifies whether, when this line was posted, the additional acquisition cost posted on the line was depreciated in proportion to the amount by which the fixed asset had already been depreciated.];
+                SourceExpr="Depr. Acquisition Cost";
+                Visible=FALSE }
+
+    { 68  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Plananlagennummer der Gutschriftenzeile an.;
+                           ENU=Specifies the budgeted FA number on the purchase credit memo line.];
+                SourceExpr="Budgeted FA No.";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PurchCrMemoHeader@1000 : Record 124;
+
+    BEGIN
+    END.
+  }
+}
+

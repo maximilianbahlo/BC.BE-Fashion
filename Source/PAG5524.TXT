@@ -1,0 +1,111 @@
+﻿OBJECT Page 5524 Get Alternative Supply
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Alternativvorat holen;
+               ENU=Get Alternative Supply];
+    SourceTable=Table246;
+    DataCaptionFields=No.,Description;
+    PageType=Worksheet;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 25  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos oder Artikels an, die in der Zeile eingegeben wird.;
+                           ENU=Specifies the number of the general ledger account or item to be entered on the line.];
+                SourceExpr="No." }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
+                           ENU=Specifies a variant code for the item.];
+                SourceExpr="Variant Code" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die bestellten Artikel registriert werden.;
+                           ENU=Specifies a code for an inventory location where the items that are being ordered will be registered.];
+                SourceExpr="Location Code" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Anforderungsdatum des Bedarfs an, den die Planungszeile darstellt.;
+                           ENU=Specifies the demanded date of the demand that the planning line represents.];
+                SourceExpr="Demand Date" }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                Name=No.2;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos oder Artikels an, die in der Zeile eingegeben wird.;
+                           ENU=Specifies the number of the general ledger account or item to be entered on the line.];
+                SourceExpr="No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt beschreibenden Text für den Posten an.;
+                           ENU=Specifies text that describes the entry.];
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus der Artikel umgelagert wird.;
+                           ENU=Specifies the code of the location that the item will be transferred from.];
+                SourceExpr="Transfer-from Code" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bedarfsmenge an, die nicht verfügbar ist und bestellt werden muss, um den in der Planungszeile dargestellten Bedarf zu decken.;
+                           ENU=Specifies the demand quantity that is not available and must be ordered to meet the demand represented on the planning line.];
+                SourceExpr="Needed Quantity" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an, der zum Ermitteln des VK-Preises verwendet wird.;
+                           ENU=Specifies the unit of measure code used to determine the unit price.];
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Verfügbare Menge;
+                           ENU=Available Quantity];
+                ToolTipML=[DEU=Gibt an, welcher Teil der Bedarfsmenge verfügbar ist.;
+                           ENU=Specifies how many of the demand quantity are available.];
+                SourceExpr="Demand Qty. Available" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bedarfsmenge an, die die Planungszeile darstellt.;
+                           ENU=Specifies the quantity on the demand that the planning line represents.];
+                SourceExpr="Demand Quantity";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

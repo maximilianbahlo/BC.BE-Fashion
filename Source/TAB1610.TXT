@@ -1,0 +1,60 @@
+﻿OBJECT Table 1610 Office Add-in
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Office-Add-In;
+               ENU=Office Add-in];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Application ID      ;GUID          ;CaptionML=[DEU=Ausgleichs-ID;
+                                                              ENU=Application ID] }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Version             ;Text20        ;CaptionML=[DEU=Version;
+                                                              ENU=Version] }
+    { 6   ;   ;Manifest Codeunit   ;Integer       ;CaptionML=[DEU=Manifest-Codeunit;
+                                                              ENU=Manifest Codeunit] }
+    { 10  ;   ;Deployment Date     ;Date          ;CaptionML=[DEU=Bereitstellungsdatum;
+                                                              ENU=Deployment Date] }
+    { 12  ;   ;Default Manifest    ;BLOB          ;CaptionML=[DEU=Standardmanifest;
+                                                              ENU=Default Manifest] }
+    { 13  ;   ;Manifest            ;BLOB          ;CaptionML=[DEU=Manifest;
+                                                              ENU=Manifest] }
+    { 14  ;   ;Breaking            ;Boolean       ;CaptionML=[DEU=Unterbrechen;
+                                                              ENU=Breaking] }
+  }
+  KEYS
+  {
+    {    ;Application ID                          ;Clustered=Yes }
+    { No ;                                         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Initialize@1();
+    BEGIN
+    END;
+
+    PROCEDURE IsAdminDeployed@2() : Boolean;
+    BEGIN
+      EXIT(FORMAT("Deployment Date") <> '');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

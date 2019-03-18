@@ -1,0 +1,85 @@
+﻿OBJECT Page 480 Edit Dimension Set Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dimensionssatzposten bearbeiten;
+               ENU=Edit Dimension Set Entries];
+    LinksAllowed=No;
+    SourceTable=Table480;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 DimSetID := GETRANGEMIN("Dimension Set ID");
+                 DimMgt.GetDimensionSet(Rec,DimSetID);
+                 IF FormCaption <> '' THEN
+                   CurrPage.CAPTION := FormCaption;
+               END;
+
+    OnClosePage=BEGIN
+                  DimSetID := DimMgt.GetDimensionSetID(Rec);
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Dimension an.;
+                           ENU=Specifies the dimension.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Code";
+                Editable="Dimension Value Code" = '' }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den ausführlichen Namen des Felds "Dimensionscode" an.;
+                           ENU=Specifies the descriptive name of the Dimension Code field.];
+                SourceExpr="Dimension Name";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                Name=DimensionValueCode;
+                ToolTipML=[DEU=Gibt den Dimensionswert an.;
+                           ENU=Specifies the dimension value.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Value Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den ausführlichen Namen des Felds "Dimensionswertcode" an.;
+                           ENU=Specifies the descriptive name of the Dimension Value Code field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dimension Value Name" }
+
+  }
+  CODE
+  {
+    VAR
+      DimMgt@1004 : Codeunit 408;
+      DimSetID@1000 : Integer;
+      FormCaption@1005 : Text[250];
+
+    PROCEDURE GetDimensionID@2() : Integer;
+    BEGIN
+      EXIT(DimSetID);
+    END;
+
+    PROCEDURE SetFormCaption@3(NewFormCaption@1000 : Text[250]);
+    BEGIN
+      FormCaption := COPYSTR(NewFormCaption + ' - ' + CurrPage.CAPTION,1,MAXSTRLEN(FormCaption));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,81 @@
+﻿OBJECT Table 86 Exch. Rate Adjmt. Reg.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kursregulierungsjournal;
+               ENU=Exch. Rate Adjmt. Reg.];
+    LookupPageID=Page106;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Errichtungsdatum;
+                                                              ENU=Creation Date] }
+    { 3   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account }
+    { 4   ;   ;Posting Group       ;Code10        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Posting Group"
+                                                                 ELSE IF (Account Type=CONST(Vendor)) "Vendor Posting Group"
+                                                                 ELSE IF (Account Type=CONST(Bank Account)) "Bank Account Posting Group";
+                                                   CaptionML=[DEU=Buchungsgruppe;
+                                                              ENU=Posting Group] }
+    { 5   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 6   ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=Währungsfaktor;
+                                                              ENU=Currency Factor];
+                                                   DecimalPlaces=0:15;
+                                                   MinValue=0 }
+    { 7   ;   ;Adjusted Base       ;Decimal       ;CaptionML=[DEU=Reg. Basisbetrag;
+                                                              ENU=Adjusted Base];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 8   ;   ;Adjusted Base (LCY) ;Decimal       ;CaptionML=[DEU=Reg. Basisbetrag (MW);
+                                                              ENU=Adjusted Base (LCY)];
+                                                   AutoFormatType=1 }
+    { 9   ;   ;Adjusted Amt. (LCY) ;Decimal       ;CaptionML=[DEU=Regulierter Betrag (MW);
+                                                              ENU=Adjusted Amt. (LCY)];
+                                                   AutoFormatType=1 }
+    { 10  ;   ;Adjusted Base (Add.-Curr.);Decimal ;AccessByPermission=TableData 4=R;
+                                                   CaptionML=[DEU=Reg. Basisbetrag (BW);
+                                                              ENU=Adjusted Base (Add.-Curr.)];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCodeFromGLSetup }
+    { 11  ;   ;Adjusted Amt. (Add.-Curr.);Decimal ;AccessByPermission=TableData 4=R;
+                                                   CaptionML=[DEU=Regulierter Betrag (BW);
+                                                              ENU=Adjusted Amt. (Add.-Curr.)];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCodeFromGLSetup }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetCurrencyCodeFromGLSetup@1() : Code[10];
+    VAR
+      GLSetup@1000 : Record 98;
+    BEGIN
+      GLSetup.GET;
+      EXIT(GLSetup."Additional Reporting Currency");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

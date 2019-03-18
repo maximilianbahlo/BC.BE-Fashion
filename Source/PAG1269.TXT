@@ -1,0 +1,46 @@
+﻿OBJECT Page 1269 Auto. Bank Stmt. Import Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Setup für automatischen Bankauszugsimport;
+               ENU=Automatic Bank Statement Import Setup];
+    SourceTable=Table270;
+    PageType=StandardDialog;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=Container;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Anzahl der inbegriffenen Tage;
+                           ENU=Number of Days Included];
+                ToolTipML=[DEU=Gibt an, für wie weit zurück Sie neue Banktransaktionen erhalten.;
+                           ENU=Specifies how far back in time to get new bank transactions for.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Transaction Import Timespan" }
+
+    { 6   ;1   ;Field     ;
+                CaptionML=[DEU=Aktiviert;
+                           ENU=Enabled];
+                ToolTipML=[DEU=Gibt an, dass der Service aktiviert ist.;
+                           ENU=Specifies that the service is enabled.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Automatic Stmt. Import Enabled" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

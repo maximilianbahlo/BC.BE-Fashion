@@ -1,0 +1,43 @@
+﻿OBJECT Table 47 Aging Band Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Saldenrückblickpuffer;
+               ENU=Aging Band Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Currency Code       ;Code20        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 2   ;   ;Column 1 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 1 Betrag;
+                                                              ENU=Column 1 Amt.] }
+    { 3   ;   ;Column 2 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 2 Betrag;
+                                                              ENU=Column 2 Amt.] }
+    { 4   ;   ;Column 3 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 3 Betrag;
+                                                              ENU=Column 3 Amt.] }
+    { 5   ;   ;Column 4 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 4 Betrag;
+                                                              ENU=Column 4 Amt.] }
+    { 6   ;   ;Column 5 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 5 Betrag;
+                                                              ENU=Column 5 Amt.] }
+  }
+  KEYS
+  {
+    {    ;Currency Code                           ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,570 @@
+﻿OBJECT Page 5703 Location Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerortkarte;
+               ENU=Location Card];
+    SourceTable=Table14;
+    PageType=Card;
+    OnInit=BEGIN
+             UseCrossDockingEnable := TRUE;
+             UsePutAwayWorksheetEnable := TRUE;
+             BinMandatoryEnable := TRUE;
+             RequireShipmentEnable := TRUE;
+             RequireReceiveEnable := TRUE;
+             RequirePutAwayEnable := TRUE;
+             RequirePickEnable := TRUE;
+             DefaultBinSelectionEnable := TRUE;
+             UseADCSEnable := TRUE;
+             DirectedPutawayandPickEnable := TRUE;
+             CrossDockBinCodeEnable := TRUE;
+             PickAccordingToFEFOEnable := TRUE;
+             AdjustmentBinCodeEnable := TRUE;
+             ShipmentBinCodeEnable := TRUE;
+             ReceiptBinCodeEnable := TRUE;
+             FromProductionBinCodeEnable := TRUE;
+             ToProductionBinCodeEnable := TRUE;
+             OpenShopFloorBinCodeEnable := TRUE;
+             ToAssemblyBinCodeEnable := TRUE;
+             FromAssemblyBinCodeEnable := TRUE;
+             AssemblyShipmentBinCodeEnable := TRUE;
+             CrossDockDueDateCalcEnable := TRUE;
+             AlwaysCreatePutawayLineEnable := TRUE;
+             AlwaysCreatePickLineEnable := TRUE;
+             PutAwayTemplateCodeEnable := TRUE;
+             AllowBreakbulkEnable := TRUE;
+             SpecialEquipmentEnable := TRUE;
+             BinCapacityPolicyEnable := TRUE;
+             BaseCalendarCodeEnable := TRUE;
+             InboundWhseHandlingTimeEnable := TRUE;
+             OutboundWhseHandlingTimeEnable := TRUE;
+             EditInTransit := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateEnabled;
+                       TransitValidation;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 36      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Lagerort;
+                                 ENU=&Location];
+                      Image=Warehouse }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=&Ressourcenlagerorte;
+                                 ENU=&Resource Locations];
+                      RunObject=Page 6015;
+                      RunPageLink=Location Code=FIELD(Code);
+                      Image=Resource }
+      { 7301    ;2   ;Separator  }
+      { 7300    ;2   ;Action    ;
+                      CaptionML=[DEU=&Zonen;
+                                 ENU=&Zones];
+                      RunObject=Page 7300;
+                      RunPageLink=Location Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Zones;
+                      PromotedCategory=Process }
+      { 7302    ;2   ;Action    ;
+                      CaptionML=[DEU=&Lagerplätze;
+                                 ENU=&Bins];
+                      RunObject=Page 7302;
+                      RunPageLink=Location Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Bins;
+                      PromotedCategory=Process }
+      { 97      ;2   ;Separator  }
+      { 101     ;2   ;Action    ;
+                      CaptionML=[DEU=Online Map;
+                                 ENU=Online Map];
+                      Image=Map;
+                      OnAction=BEGIN
+                                 DisplayMap;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Lagerortcode für das Lager oder das Verteilungszentrum an, in dem Ihre Artikel vor dem Verkauf bearbeitet und gelagert werden.;
+                           ENU=Specifies a location code for the warehouse or distribution center where your items are handled and stored before being sold.];
+                SourceExpr=Code;
+                Importance=Promoted }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen oder die Adresse des Lagerorts an.;
+                           ENU=Specifies the name or address of the location.];
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Lagerorts an.;
+                           ENU=Specifies the location address.];
+                SourceExpr=Address }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse des Lagerorts an.;
+                           ENU=Specifies an additional line of the location address.];
+                SourceExpr="Address 2" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl des Lagerorts an.;
+                           ENU=Specifies the postal code of the location.];
+                SourceExpr="Post Code" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr=City }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region des Lagerorts an.;
+                           ENU=Specifies the country/region of the location.];
+                SourceExpr="Country/Region Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an, an die Artikel für den Lagerort geliefert werden.;
+                           ENU=Specifies the name of the contact person to whom items for the location will be shipped.];
+                SourceExpr=Contact }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass es sich bei diesem Lagerort um einen Transitlagerort handelt.;
+                           ENU=Specifies this location is an in-transit location.];
+                SourceExpr="Use As In-Transit";
+                Editable=EditInTransit;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 1902768601;1;Group  ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Lagerorts an.;
+                           ENU=Specifies the telephone number of the location.];
+                SourceExpr="Phone No.";
+                Importance=Promoted }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer des Lagerorts an.;
+                           ENU=Specifies the fax number of the location.];
+                SourceExpr="Fax No." }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Lagerorts an.;
+                           ENU=Specifies the email address of the location.];
+                SourceExpr="E-Mail" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse der Homepage des Lagerorts an.;
+                           ENU=Specifies the home page address of the location.];
+                SourceExpr="Home Page" }
+
+    { 1907509201;1;Group  ;
+                CaptionML=[DEU=Logistik;
+                           ENU=Warehouse] }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerort die Funktion "Wareneingang" im Menü "Logistik" verwenden soll.;
+                           ENU=Specifies whether you require the location to use the Receive function on the Warehouse Management menu.];
+                SourceExpr="Require Receive";
+                Enabled=RequireReceiveEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerort die Funktion "Warenausgang" im Menü "Logistik" verwenden soll.;
+                           ENU=Specifies whether you require the location to use the Shipment function on the Warehouse Management menu.];
+                SourceExpr="Require Shipment";
+                Enabled=RequireShipmentEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie Einlagerungsaktivitäten im Lager an diesem Lagerort ausführen müssen.;
+                           ENU=Specifies whether you must perform put-away activities in the warehouse at this location.];
+                SourceExpr="Require Put-away";
+                Importance=Promoted;
+                Enabled=RequirePutAwayEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt an, dass keine Einlagerungen erstellt werden, die direkt von den Lagermitarbeitern ausgeführt werden müssen, wenn ein Wareneingang gebucht wird.;
+                           ENU=Specifies that put-always are not created for direct action by warehouse employees, when you post a warehouse receipt.];
+                SourceExpr="Use Put-away Worksheet";
+                Enabled=UsePutAwayWorksheetEnable }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie Kommisionierungsaktivitäten im Lager an diesem Lagerort ausführen müssen.;
+                           ENU=Specifies whether you must perform pick activities in the warehouse at this location.];
+                SourceExpr="Require Pick";
+                Importance=Promoted;
+                Enabled=RequirePickEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass für diesen Lagerort bei allen Transaktionen mit Artikeln Lagerplätze verwendet werden sollen.;
+                           ENU=Specifies that this location should use bins in all transactions with items.];
+                SourceExpr="Bin Mandatory";
+                Importance=Promoted;
+                Enabled=BinMandatoryEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 90  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob für den Lagerort erweiterte Logistikfunktionen, z. B. berechnete Lagerplatzvorschläge, verwendet werden sollen.;
+                           ENU=Specifies if you require the location to use advanced warehouse functionality, such as calculated bin suggestion.];
+                SourceExpr="Directed Put-away and Pick";
+                Enabled=DirectedPutawayandPickEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mobile Datenerfassung an, die Lagermitarbeiter zur Verfolgung von Artikeln im Lager verwenden müssen.;
+                           ENU=Specifies the automatic data capture system that warehouse employees must use to keep track of items within the warehouse.];
+                SourceExpr="Use ADCS";
+                Enabled=UseADCSEnable }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zum Auswählen des Standardlagerplatzes verwendete Methode an.;
+                           ENU=Specifies the method used to select the default bin.];
+                SourceExpr="Default Bin Selection";
+                Enabled=DefaultBinSelectionEnable }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel für die ausgehende Lagerdurchlaufzeit für den Lagerort an.;
+                           ENU=Specifies a date formula for the outbound warehouse handling time for the location.];
+                SourceExpr="Outbound Whse. Handling Time";
+                Enabled=OutboundWhseHandlingTimeEnable }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel für die eingehende Lagerdurchlaufzeit für den Lagerort an.;
+                           ENU=Specifies a date formula for the inbound warehouse handling time for the location.];
+                SourceExpr="Inbound Whse. Handling Time";
+                Enabled=InboundWhseHandlingTimeEnable }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Basiskalender an, der Ihrem Lagerort zugeordnet werden soll.;
+                           ENU=Specifies the code for the base calendar you want to assign to your location.];
+                SourceExpr="Base Calendar Code";
+                Enabled=BaseCalendarCodeEnable }
+
+    { 47  ;2   ;Field     ;
+                Name=Customized Calendar;
+                CaptionML=[DEU=Spezifischer Kalender;
+                           ENU=Customized Calendar];
+                ToolTipML=[DEU=Gibt an, ob Sie einen spezifischen Kalender für den Lagerort eingerichtet haben.;
+                           ENU=Indicates whether you have set up a customized calendar for the location.];
+                SourceExpr=CalendarMgmt.CustomizedCalendarExistText(CustomizedCalendar."Source Type"::Location,Code,'',"Base Calendar Code");
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
+                              TESTFIELD("Base Calendar Code");
+                              CalendarMgmt.ShowCustomizedCalendar(
+                                CustomizedCalEntry."Source Type"::Location,Code,'',"Base Calendar Code");
+                            END;
+                             }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Zuordnungsfunktion für den Lagerort aktiviert werden soll.;
+                           ENU=Specifies if you want to activate the cross-docking functionality at the location.];
+                SourceExpr="Use Cross-Docking";
+                Enabled=UseCrossDockingEnable;
+                OnValidate=BEGIN
+                             UpdateEnabled;
+                           END;
+                            }
+
+    { 55  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Fälligkeitsformel für die Zuordnung an.;
+                           ENU=Specifies the cross-dock due date calculation.];
+                SourceExpr="Cross-Dock Due Date Calc.";
+                Enabled=CrossDockDueDateCalcEnable }
+
+    { 1907883401;1;Group  ;
+                CaptionML=[DEU=Lagerplätze;
+                           ENU=Bins] }
+
+    { 100 ;2   ;Group     ;
+                CaptionML=[DEU=Wareneingang;
+                           ENU=Receipt] }
+
+    { 98  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den standardmäßigen Wareneingangslagerplatzcode an.;
+                           ENU=Specifies the default receipt bin code.];
+                SourceExpr="Receipt Bin Code";
+                Importance=Promoted;
+                Enabled=ReceiptBinCodeEnable }
+
+    { 105 ;2   ;Group     ;
+                CaptionML=[DEU=Warenausgang;
+                           ENU=Shipment] }
+
+    { 103 ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den standardmäßigen Warenausgangslagerplatzcode an.;
+                           ENU=Specifies the default shipment bin code.];
+                SourceExpr="Shipment Bin Code";
+                Importance=Promoted;
+                Enabled=ShipmentBinCodeEnable }
+
+    { 63  ;2   ;Group     ;
+                CaptionML=[DEU=Produktion;
+                           ENU=Production] }
+
+    { 66  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, der als standardmäßiger Off. Fert.-Ber.-Lagerpl. an diesem Lagerort fungiert.;
+                           ENU=Specifies the bin that functions as the default open shop floor bin at this location.];
+                SourceExpr="Open Shop Floor Bin Code";
+                Enabled=OpenShopFloorBinCodeEnable }
+
+    { 68  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz im Fertigungsbereich an, wo für die Fertigung kommissionierte Komponenten standardmäßig platziert werden, bevor sie verbraucht werden können.;
+                           ENU=Specifies the bin in the production area where components picked for production are placed by default, before they can be consumed.];
+                SourceExpr="To-Production Bin Code";
+                Enabled=ToProductionBinCodeEnable }
+
+    { 72  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz im Fertigungsbereich an, wo fertige Endartikel standardmäßig entnommen werden, wenn der Vorgang Lageraktivität umfasst.;
+                           ENU=Specifies the bin in the production area, where finished end items are taken from by default, when the process involves warehouse activity.];
+                SourceExpr="From-Production Bin Code";
+                Enabled=FromProductionBinCodeEnable }
+
+    { 58  ;2   ;Group     ;
+                CaptionML=[DEU=Ausgleich;
+                           ENU=Adjustment] }
+
+    { 61  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes für die Erfassung festgestellter Differenzen bei Lagermengen an.;
+                           ENU=Specifies the code of the bin in which you record observed differences in inventory quantities.];
+                SourceExpr="Adjustment Bin Code";
+                Enabled=AdjustmentBinCodeEnable }
+
+    { 71  ;2   ;Group     ;
+                CaptionML=[DEU=Zuordnung;
+                           ENU=Cross-Dock] }
+
+    { 65  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzcode an, der als Standard für den Wareneingang zuzuordnender Artikel verwendet wird.;
+                           ENU=Specifies the bin code that is used as default for the receipt of items to be cross-docked.];
+                SourceExpr="Cross-Dock Bin Code";
+                Enabled=CrossDockBinCodeEnable }
+
+    { 3   ;2   ;Group     ;
+                Name=Assembly;
+                CaptionML=[DEU=Montage;
+                           ENU=Assembly];
+                GroupType=Group }
+
+    { 7   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz im Montagebereich an, wo Komponenten standardmäßig platziert werden, bevor sie bei der Montage verbraucht werden können.;
+                           ENU=Specifies the bin in the assembly area where components are placed by default before they can be consumed in assembly.];
+                SourceExpr="To-Assembly Bin Code";
+                Enabled=ToAssemblyBinCodeEnable }
+
+    { 5   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz im Montagebereich an, auf den fertige Montageartikel gebucht werden, wenn sie im Lager montiert werden.;
+                           ENU=Specifies the bin in the assembly area where finished assembly items are posted to when they are assembled to stock.];
+                SourceExpr="From-Assembly Bin Code";
+                Enabled=FromAssemblyBinCodeEnable }
+
+    { 9   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, auf den fertige Montageartikel gebucht werden, wenn sie entsprechend einem verknüpftem Auftrag montiert werden.;
+                           ENU=Specifies the bin where finished assembly items are posted to when they are assembled to a linked sales order.];
+                SourceExpr="Asm.-to-Order Shpt. Bin Code";
+                Enabled=AssemblyShipmentBinCodeEnable }
+
+    { 1905577301;1;Group  ;
+                CaptionML=[DEU=Lagerplatzprüfung;
+                           ENU=Bin Policies] }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wo zuerst nach einer Zuweisung von Lagerhilfsmitteln für Lageraktivitäten gesucht wird.;
+                           ENU=Indicates where the program will first look for a special equipment designation for warehouse activities.];
+                SourceExpr="Special Equipment";
+                Enabled=SpecialEquipmentEnable }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Definiert die automatische Auffüllung von Lagerplätzen gemäß ihrer Kapazität.;
+                           ENU=Defines how bins are automatically filled, according to their capacity.];
+                SourceExpr="Bin Capacity Policy";
+                Importance=Promoted;
+                Enabled=BinCapacityPolicyEnable }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Auftrag mit in alternativen Einheiten gespeicherten Artikeln ausgeführt wird, wenn ein in der angeforderten Einheit gespeicherter Artikel nicht gefunden wird.;
+                           ENU=Specifies the order is met with items stored in alternate units of measure, if an item stored in the requested unit of measure is not found.];
+                SourceExpr="Allow Breakbulk";
+                Enabled=AllowBreakbulkEnable }
+
+    { 84  ;2   ;Group     ;
+                CaptionML=[DEU=Einlagerung;
+                           ENU=Put-away] }
+
+    { 85  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der für den Lagerort verwendeten Einlagerungsvorlage an.;
+                           ENU=Specifies the code of the put-away template used for the location.];
+                SourceExpr="Put-away Template Code";
+                Enabled=PutAwayTemplateCodeEnable }
+
+    { 20  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Einlagerungszeile auch dann erstellt wird, wenn keine geeignete Zone und kein Lagerplatz für die Einlagerung der Artikel gefunden werden kann.;
+                           ENU=Specifies that a put-away line is created, even if an appropriate zone and bin in which to place the items cannot be found.];
+                SourceExpr="Always Create Put-away Line";
+                Enabled=AlwaysCreatePutawayLineEnable }
+
+    { 89  ;2   ;Group     ;
+                CaptionML=[DEU=Kommissionierung;
+                           ENU=Pick] }
+
+    { 92  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Kommissionierzeile auch dann erstellt wird, wenn keine geeignete Zone und kein Lagerplatz für die Kommissionierung des Artikels gefunden werden kann.;
+                           ENU=Specifies that a pick line is created, even if an appropriate zone and bin from which to pick the item cannot be found.];
+                SourceExpr="Always Create Pick Line";
+                Enabled=AlwaysCreatePickLineEnable }
+
+    { 95  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob mit der FEFO-Methode festgelegt wird, welche Artikel entsprechend ihrer Ablaufdaten kommissioniert werden sollen.;
+                           ENU=Specifies whether to use the First-Expired-First-Out (FEFO) method to determine which items to pick, according to expiration dates.];
+                SourceExpr="Pick According to FEFO";
+                Importance=Promoted;
+                Enabled=PickAccordingToFEFOEnable }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CustomizedCalEntry@1002 : Record 7603;
+      CustomizedCalendar@1004 : Record 7602;
+      CalendarMgmt@1001 : Codeunit 7600;
+      OutboundWhseHandlingTimeEnable@19013978 : Boolean INDATASET;
+      InboundWhseHandlingTimeEnable@19043763 : Boolean INDATASET;
+      BaseCalendarCodeEnable@19028310 : Boolean INDATASET;
+      BinCapacityPolicyEnable@19043253 : Boolean INDATASET;
+      SpecialEquipmentEnable@19068232 : Boolean INDATASET;
+      AllowBreakbulkEnable@19072730 : Boolean INDATASET;
+      PutAwayTemplateCodeEnable@19015566 : Boolean INDATASET;
+      AlwaysCreatePickLineEnable@19008722 : Boolean INDATASET;
+      AlwaysCreatePutawayLineEnable@19036225 : Boolean INDATASET;
+      CrossDockDueDateCalcEnable@19016670 : Boolean INDATASET;
+      OpenShopFloorBinCodeEnable@19054478 : Boolean INDATASET;
+      ToProductionBinCodeEnable@19078604 : Boolean INDATASET;
+      FromProductionBinCodeEnable@19048183 : Boolean INDATASET;
+      ReceiptBinCodeEnable@19004447 : Boolean INDATASET;
+      ShipmentBinCodeEnable@19025907 : Boolean INDATASET;
+      AdjustmentBinCodeEnable@19064629 : Boolean INDATASET;
+      ToAssemblyBinCodeEnable@1003 : Boolean INDATASET;
+      FromAssemblyBinCodeEnable@1000 : Boolean INDATASET;
+      AssemblyShipmentBinCodeEnable@1005 : Boolean;
+      PickAccordingToFEFOEnable@19053256 : Boolean INDATASET;
+      CrossDockBinCodeEnable@19033158 : Boolean INDATASET;
+      DirectedPutawayandPickEnable@19066672 : Boolean INDATASET;
+      UseADCSEnable@19044183 : Boolean INDATASET;
+      DefaultBinSelectionEnable@19026851 : Boolean INDATASET;
+      RequirePickEnable@19030451 : Boolean INDATASET;
+      RequirePutAwayEnable@19005969 : Boolean INDATASET;
+      RequireReceiveEnable@19046465 : Boolean INDATASET;
+      RequireShipmentEnable@19000887 : Boolean INDATASET;
+      BinMandatoryEnable@19041387 : Boolean INDATASET;
+      UsePutAwayWorksheetEnable@19034135 : Boolean INDATASET;
+      UseCrossDockingEnable@19061575 : Boolean INDATASET;
+      EditInTransit@1101 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateEnabled@1();
+    BEGIN
+      RequirePickEnable := NOT "Use As In-Transit" AND NOT "Directed Put-away and Pick";
+      RequirePutAwayEnable := NOT "Use As In-Transit" AND NOT "Directed Put-away and Pick";
+      RequireReceiveEnable := NOT "Use As In-Transit" AND NOT "Directed Put-away and Pick";
+      RequireShipmentEnable := NOT "Use As In-Transit" AND NOT "Directed Put-away and Pick";
+      OutboundWhseHandlingTimeEnable := NOT "Use As In-Transit";
+      InboundWhseHandlingTimeEnable := NOT "Use As In-Transit";
+      BinMandatoryEnable := NOT "Use As In-Transit" AND NOT "Directed Put-away and Pick";
+      DirectedPutawayandPickEnable := NOT "Use As In-Transit" AND "Bin Mandatory";
+      BaseCalendarCodeEnable := NOT "Use As In-Transit";
+
+      BinCapacityPolicyEnable := "Directed Put-away and Pick";
+      SpecialEquipmentEnable := "Directed Put-away and Pick";
+      AllowBreakbulkEnable := "Directed Put-away and Pick";
+      PutAwayTemplateCodeEnable := "Directed Put-away and Pick";
+      UsePutAwayWorksheetEnable :=
+        "Directed Put-away and Pick" OR ("Require Put-away" AND "Require Receive" AND NOT "Use As In-Transit");
+      AlwaysCreatePickLineEnable := "Directed Put-away and Pick";
+      AlwaysCreatePutawayLineEnable := "Directed Put-away and Pick";
+
+      UseCrossDockingEnable := NOT "Use As In-Transit" AND "Require Receive" AND "Require Shipment" AND "Require Put-away" AND
+        "Require Pick";
+      CrossDockDueDateCalcEnable := "Use Cross-Docking";
+
+      OpenShopFloorBinCodeEnable := "Bin Mandatory";
+      ToProductionBinCodeEnable := "Bin Mandatory";
+      FromProductionBinCodeEnable := "Bin Mandatory";
+      ReceiptBinCodeEnable := "Bin Mandatory" AND "Require Receive";
+      ShipmentBinCodeEnable := "Bin Mandatory" AND "Require Shipment";
+      AdjustmentBinCodeEnable := "Directed Put-away and Pick";
+      CrossDockBinCodeEnable := "Bin Mandatory" AND "Use Cross-Docking";
+      ToAssemblyBinCodeEnable := "Bin Mandatory";
+      FromAssemblyBinCodeEnable := "Bin Mandatory";
+      AssemblyShipmentBinCodeEnable := "Bin Mandatory" AND NOT ShipmentBinCodeEnable;
+      DefaultBinSelectionEnable := "Bin Mandatory" AND NOT "Directed Put-away and Pick";
+      UseADCSEnable := NOT "Use As In-Transit" AND "Directed Put-away and Pick";
+      PickAccordingToFEFOEnable := "Require Pick" AND "Bin Mandatory";
+    END;
+
+    LOCAL PROCEDURE TransitValidation@1101();
+    VAR
+      TransferHeader@1000 : Record 5740;
+    BEGIN
+      TransferHeader.SETFILTER("In-Transit Code",Code);
+      EditInTransit := TransferHeader.ISEMPTY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

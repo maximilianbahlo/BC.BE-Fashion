@@ -1,0 +1,42 @@
+﻿OBJECT Table 62 Record Export Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datensatzexportpuffer;
+               ENU=Record Export Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;RecordID            ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=RecordID] }
+    { 3   ;   ;ServerFilePath      ;Text250       ;CaptionML=[DEU=ServerFilePath;
+                                                              ENU=ServerFilePath] }
+    { 4   ;   ;ClientFileName      ;Text250       ;CaptionML=[DEU=ClientFileName;
+                                                              ENU=ClientFileName] }
+    { 5   ;   ;ZipFileName         ;Text250       ;CaptionML=[DEU=ZipFileName;
+                                                              ENU=ZipFileName] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

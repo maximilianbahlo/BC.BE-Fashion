@@ -1,0 +1,69 @@
+﻿OBJECT Page 7701 Miniform Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table7701;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bereich auf dem Display des Endgeräts an, in dem die Daten aus dieser Zeile angezeigt werden sollen.;
+                           ENU=Specifies a specification of the area on the handheld display in which to show the data on this line.];
+                SourceExpr=Area }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Datenart an, die in der Miniformzeile angegeben ist.;
+                           ENU=Specifies the type of data that is defined in the miniform line.];
+                SourceExpr="Field Type" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle in der Anwendung an, aus der die Daten stammen oder in die sie eingegeben werden.;
+                           ENU=Specifies the number of the table in the program from which the data comes or in which it is entered.];
+                SourceExpr="Table No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Felds an, aus dem die Daten stammen oder in das sie eingegeben werden.;
+                           ENU=Specifies the number of the field from which the data comes or in which the data is entered.];
+                SourceExpr="Field No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
+                           ENU=This field is used internally.];
+                SourceExpr="Field Length" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Text an, wenn die Feldart "Text" ist.;
+                           ENU=Specifies text if the field type is Text.];
+                SourceExpr=Text }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Miniform aufgerufen wird, wenn der Benutzer des Endgeräts in der Zeile eine Auswahl vornimmt.;
+                           ENU=Specifies which miniform will be called when the user on the handheld selects the choice on the line.];
+                SourceExpr="Call Miniform" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

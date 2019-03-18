@@ -1,0 +1,349 @@
+﻿OBJECT Page 6644 Purchase Return Order Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einkaufsreklamationsarchiv;
+               ENU=Purchase Return Order Archive];
+    DeleteAllowed=No;
+    SourceTable=Table5109;
+    SourceTableView=WHERE(Document Type=CONST(Return Order));
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 116     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ver&sion;
+                                 ENU=Ver&sion];
+                      Image=Versions }
+      { 119     ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 26;
+                      RunPageLink=No.=FIELD(Buy-from Vendor No.);
+                      Image=EditLines }
+      { 120     ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 133     ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5179;
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  No.=FIELD(No.),
+                                  Document Line No.=CONST(0),
+                                  Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                                  Version No.=FIELD(Version No.);
+                      Image=ViewComments }
+      { 130     ;2   ;Action    ;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      Image=Print;
+                      OnAction=BEGIN
+                                 DocPrint.PrintPurchHeaderArch(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Kreditorennummer;
+                           ENU=Vendor No.];
+                SourceExpr="Buy-from Vendor No." }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Kreditor;
+                           ENU=Vendor];
+                SourceExpr="Buy-from Vendor Name" }
+
+    { 3   ;2   ;Group     ;
+                CaptionML=[DEU=Eink. von;
+                           ENU=Buy-from];
+                GroupType=Group }
+
+    { 8   ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                SourceExpr="Buy-from Address";
+                Importance=Additional }
+
+    { 10  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
+                SourceExpr="Buy-from Address 2";
+                Importance=Additional }
+
+    { 12  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                SourceExpr="Buy-from Post Code";
+                Importance=Additional }
+
+    { 122 ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                SourceExpr="Buy-from City";
+                Importance=Additional }
+
+    { 123 ;3   ;Field     ;
+                CaptionML=[DEU=Kontaktnr.;
+                           ENU=Contact No.];
+                SourceExpr="Buy-from Contact No.";
+                Importance=Additional }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                SourceExpr="Buy-from Contact" }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="Document Date" }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Order Date" }
+
+    { 31  ;2   ;Field     ;
+                SourceExpr="Vendor Authorization No." }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Vendor Cr. Memo No." }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Order Address Code" }
+
+    { 27  ;2   ;Field     ;
+                SourceExpr="Purchaser Code" }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Responsibility Center" }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Assigned User ID" }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr=Status }
+
+    { 115 ;1   ;Part      ;
+                Name=PurchLinesArchive;
+                SubPageLink=Document No.=FIELD(No.),
+                            Doc. No. Occurrence=FIELD(Doc. No. Occurrence),
+                            Version No.=FIELD(Version No.);
+                PagePartID=Page6645 }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Rechnungsdetails;
+                           ENU=Invoice Details];
+                GroupType=Group }
+
+    { 92  ;2   ;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 54  ;2   ;Field     ;
+                SourceExpr="Prices Including VAT";
+                OnValidate=BEGIN
+                             PricesIncludingVATOnAfterValid;
+                           END;
+                            }
+
+    { 52  ;2   ;Field     ;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 94  ;2   ;Field     ;
+                SourceExpr="Transaction Type" }
+
+    { 48  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 50  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 60  ;2   ;Field     ;
+                SourceExpr="Applies-to Doc. Type" }
+
+    { 58  ;2   ;Field     ;
+                SourceExpr="Applies-to Doc. No." }
+
+    { 56  ;2   ;Field     ;
+                SourceExpr="Applies-to ID" }
+
+    { 74  ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 62  ;2   ;Field     ;
+                SourceExpr="Expected Receipt Date" }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung und Zahlung;
+                           ENU=Shipping and Payment];
+                GroupType=Group }
+
+    { 5   ;2   ;Group     ;
+                CaptionML=[DEU=Lief. an;
+                           ENU=Ship-to];
+                GroupType=Group }
+
+    { 64  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr="Ship-to Name";
+                Importance=Additional }
+
+    { 66  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                SourceExpr="Ship-to Address";
+                Importance=Additional }
+
+    { 68  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
+                SourceExpr="Ship-to Address 2";
+                Importance=Additional }
+
+    { 70  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code];
+                SourceExpr="Ship-to Post Code";
+                Importance=Additional }
+
+    { 126 ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                SourceExpr="Ship-to City";
+                Importance=Additional }
+
+    { 72  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                SourceExpr="Ship-to Contact";
+                Importance=Additional }
+
+    { 7   ;2   ;Group     ;
+                CaptionML=[DEU=Zahlung an;
+                           ENU=Pay-to];
+                GroupType=Group }
+
+    { 38  ;3   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr="Pay-to Name";
+                Importance=Promoted }
+
+    { 40  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                SourceExpr="Pay-to Address";
+                Importance=Additional }
+
+    { 42  ;3   ;Field     ;
+                CaptionML=[DEU=Adresse 2;
+                           ENU=Address 2];
+                SourceExpr="Pay-to Address 2";
+                Importance=Additional }
+
+    { 44  ;3   ;Field     ;
+                CaptionML=[DEU=PLZ;
+                           ENU=Post Code];
+                SourceExpr="Pay-to Post Code";
+                Importance=Additional }
+
+    { 124 ;3   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                SourceExpr="Pay-to City";
+                Importance=Additional }
+
+    { 127 ;3   ;Field     ;
+                CaptionML=[DEU=Kontaktnr.;
+                           ENU=Contact No.];
+                SourceExpr="Pay-to Contact No.";
+                Importance=Additional }
+
+    { 46  ;3   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                SourceExpr="Pay-to Contact";
+                Importance=Additional }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Außenhandel;
+                           ENU=Foreign Trade] }
+
+    { 96  ;2   ;Field     ;
+                SourceExpr="Transaction Specification" }
+
+    { 98  ;2   ;Field     ;
+                SourceExpr="Transport Method" }
+
+    { 100 ;2   ;Field     ;
+                SourceExpr="Entry Point" }
+
+    { 102 ;2   ;Field     ;
+                SourceExpr=Area }
+
+    { 1904291901;1;Group  ;
+                CaptionML=[DEU=Version;
+                           ENU=Version] }
+
+    { 104 ;2   ;Field     ;
+                SourceExpr="Version No." }
+
+    { 106 ;2   ;Field     ;
+                SourceExpr="Archived By" }
+
+    { 108 ;2   ;Field     ;
+                SourceExpr="Date Archived" }
+
+    { 110 ;2   ;Field     ;
+                SourceExpr="Time Archived" }
+
+    { 112 ;2   ;Field     ;
+                SourceExpr="Interaction Exist" }
+
+  }
+  CODE
+  {
+    VAR
+      DocPrint@1000 : Codeunit 229;
+
+    LOCAL PROCEDURE PricesIncludingVATOnAfterValid@19009096();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

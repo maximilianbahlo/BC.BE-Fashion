@@ -1,0 +1,57 @@
+﻿OBJECT Page 11022 Set Elster Password
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kennwort festlegen;
+               ENU=Set Password];
+    SourceTable=Table11014;
+    PageType=StandardDialog;
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::OK THEN BEGIN
+                         IF SetPassword <> ConfirmPassword THEN
+                           ERROR(PasswordsNotMatchErr);
+                         SavePassword(SetPassword);
+                       END
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                Name=<SetPassword>;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort;
+                           ENU=Password];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SetPassword }
+
+    { 3   ;1   ;Field     ;
+                Name=<ConfirmPassword>;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort bestätigen;
+                           ENU=Confirm Password];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ConfirmPassword }
+
+  }
+  CODE
+  {
+    VAR
+      PasswordsNotMatchErr@1003 : TextConst 'DEU=Die eingegebenen Kennwörter stimmen nicht überein.;ENU=The passwords that you entered do not match.';
+      SetPassword@1000 : Text[250] INDATASET;
+      ConfirmPassword@1001 : Text[250] INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

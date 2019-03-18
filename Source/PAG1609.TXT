@@ -1,0 +1,57 @@
+﻿OBJECT Page 1609 Office Welcome Dlg
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Herzlich Willkommen!;
+               ENU=Welcome!];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    ShowFilter=No;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=Dialog;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Enabled=FALSE;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Willkommen in Ihrem Unternehmenspostfach in Outlook.;
+                           ENU=Welcome to your business inbox in Outlook.];
+                ApplicationArea=#Basic,#Suite;
+                Enabled=FALSE;
+                Editable=FALSE;
+                HideValue=TRUE;
+                ShowCaption=Yes }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Ihr Unternehmenspostfach in Outlook zeigt Geschäftsdaten auf Grundlage Ihrer Kontakte. Öffnen Sie eine der zwei Test-E-Mails, die wir an Ihr Postfach gesendet haben, und öffnen Sie dann das Add-In noch einmal.;
+                           ENU=Your business inbox in Outlook shows business data based on your contacts. Open one of the two evaluation email messages that we sent to your inbox, and then open the add-in again.];
+                ApplicationArea=#Basic,#Suite;
+                Enabled=FALSE;
+                Editable=FALSE;
+                HideValue=TRUE;
+                ShowCaption=Yes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

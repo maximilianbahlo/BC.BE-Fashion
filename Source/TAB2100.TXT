@@ -1,0 +1,39 @@
+﻿OBJECT Table 2100 Sales Document Icon
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Verkaufsbelegsymbol;
+               ENU=Sales Document Icon];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Angebot,Rechnungsentwurf,Unbezahlte Rechnung,Stornierte Rechnung,Bezahlte Rechnung,Überfällige Rechnung;
+                                                                    ENU=Quote,Draft Invoice,Unpaid Invoice,Canceled Invoice,Paid Invoice,Overdue Invoice];
+                                                   OptionString=Quote,Draft Invoice,Unpaid Invoice,Canceled Invoice,Paid Invoice,Overdue Invoice }
+    { 2   ;   ;Picture             ;MediaSet      ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture] }
+  }
+  KEYS
+  {
+    {    ;Type                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

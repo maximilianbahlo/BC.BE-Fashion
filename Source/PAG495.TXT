@@ -1,0 +1,409 @@
+﻿OBJECT Page 495 Currency Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Währungskarte;
+               ENU=Currency Card];
+    SourceTable=Table4;
+    PageType=Card;
+    OnOpenPage=VAR
+                 CRMIntegrationManagement@1000 : Codeunit 5330;
+               BEGIN
+                 CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+               END;
+
+    OnAfterGetCurrRecord=VAR
+                           CRMCouplingManagement@1001 : Codeunit 5331;
+                         BEGIN
+                           CRMIsCoupledToRecord := CRMIntegrationEnabled AND CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 56      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 58      ;2   ;Action    ;
+                      CaptionML=[DEU=Za&hlungstoleranz ändern;
+                                 ENU=Change Payment &Tolerance];
+                      ToolTipML=[DEU=Ändern Sie entweder die maximale Zahlungstoleranz oder die Zahlungstoleranz in Prozent und die Filter nach Währung.;
+                                 ENU=Change either or both the maximum payment tolerance and the payment tolerance percentage and filters by currency.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Image=ChangePaymentTolerance;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ChangePmtTol@1001 : Report 34;
+                               BEGIN
+                                 ChangePmtTol.SetCurrency(Rec);
+                                 ChangePmtTol.RUNMODAL;
+                               END;
+                                }
+      { 39      ;1   ;Action    ;
+                      CaptionML=[DEU=Wechsel&kurse;
+                                 ENU=Exch. &Rates];
+                      ToolTipML=[DEU=Zeigen Sie aktualisierte Wechselkurse für die verwendeten Währungen an.;
+                                 ENU=View updated exchange rates for the currencies that you use.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 483;
+                      RunPageLink=Currency Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=CurrencyExchangeRates;
+                      PromotedCategory=Process }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1901143306;1 ;Action    ;
+                      CaptionML=[DEU=Fremdwährungssaldo;
+                                 ENU=Foreign Currency Balance];
+                      ToolTipML=[DEU=Zeigen Sie die Salden aller Debitoren und Kreditoren in der Fremdwährung und in der Mandantenwährung (MW) an. Der Bericht zeigt zwei Salden in MW an: Der eine ist der Fremdwährungssaldo umgerechnet auf die Mandantenwährung, wobei der Kurs zum Zeitpunkt der Transaktion verwendet wird. Der andere ist der Fremdwährungssaldo umgerechnet auf die Mandantenwährung, wobei der Kurs des Arbeitsdatums verwendet wird.;
+                                 ENU=View the balances for all customers and vendors in both foreign currencies and in local currency (LCY). The report displays two LCY balances. One is the foreign currency balance converted to LCY by using the exchange rate at the time of the transaction. The other is the foreign currency balance converted to LCY by using the exchange rate of the work date.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 503;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1900711606;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Saldenrückblick;
+                                 ENU=Aged Accounts Receivable];
+                      ToolTipML=[DEU=Zeigt in vier Perioden aufgeteilt eine Übersicht darüber an, wann Debitorenzahlungen fällig oder überfällig sind. Sie müssen das Datum angeben, von dem aus der Saldorückblick erfolgen soll, und die Periodenlänge, für die jede Spalte Daten enthalten soll.;
+                                 ENU=View an overview of when customer payments are due or overdue, divided into four periods. You must specify the date you want aging calculated from and the length of the period that each column will contain data for.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 120;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1905388206;1 ;Action    ;
+                      CaptionML=[DEU=Kreditor - Saldenrückblick;
+                                 ENU=Aged Accounts Payable];
+                      ToolTipML=[DEU=Zeigt eine in vier Zeiträume aufgeteilte Übersicht an, wann Ihre Verbindlichkeiten bei Kreditoren fällig oder überfällig sind. Sie müssen das Datum angeben, von dem aus der Saldorückblick erfolgen soll, und die Periodenlänge, für die jede Spalte Daten enthalten soll.;
+                                 ENU=View an overview of when your payables to vendors are due or overdue (divided into four periods). You must specify the date you want aging calculated from and the length of the period that each column will contain data for.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 322;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1904082706;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=Trial Balance];
+                      ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für die ausgewählte Währung an.;
+                                 ENU=View a detailed trial balance for selected currency.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 6;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 13      ;0   ;ActionContainer;
+                      Name=NavigateTab;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics CRM;
+                                 ENU=Dynamics CRM];
+                      Visible=CRMIntegrationEnabled;
+                      Image=Administration }
+      { 15      ;2   ;Action    ;
+                      Name=CRMGotoTransactionCurrency;
+                      CaptionML=[DEU=Transaktionswährung;
+                                 ENU=Transaction Currency];
+                      ToolTipML=[DEU=Öffnen Sie die gekoppelte Microsoft Dynamics CRM-Transaktionswährung.;
+                                 ENU=Open the coupled Microsoft Dynamics CRM transaction currency.];
+                      Image=CoupledCurrency;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowCRMEntityFromRecordID(RECORDID);
+                               END;
+                                }
+      { 9       ;2   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Jetzt synchronisieren;
+                                 ENU=Synchronize Now];
+                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
+                                 ENU=Send updated data to Microsoft Dynamics CRM.];
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Currency@1000 : Record 4;
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                                 CurrencyRecordRef@1002 : RecordRef;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Currency);
+                                 Currency.NEXT;
+
+                                 IF Currency.COUNT = 1 THEN
+                                   CRMIntegrationManagement.UpdateOneNow(Currency.RECORDID)
+                                 ELSE BEGIN
+                                   CurrencyRecordRef.GETTABLE(Currency);
+                                   CRMIntegrationManagement.UpdateMultipleNow(CurrencyRecordRef);
+                                 END
+                               END;
+                                }
+      { 7       ;2   ;ActionGroup;
+                      Name=Coupling;
+                      CaptionML=[@@@=Coupling is a noun;
+                                 DEU=Kopplung;
+                                 ENU=Coupling];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      Image=LinkAccount }
+      { 5       ;3   ;Action    ;
+                      Name=ManageCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung einrichten;
+                                 ENU=Set Up Coupling];
+                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einer Microsoft Dynamics CRM-Transaktionswährung.;
+                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM Transaction Currency.];
+                      ApplicationArea=#Suite;
+                      Image=LinkAccount;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.DefineCoupling(RECORDID);
+                               END;
+                                }
+      { 3       ;3   ;Action    ;
+                      Name=DeleteCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung löschen;
+                                 ENU=Delete Coupling];
+                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einer Microsoft Dynamics CRM-Transaktionswährung.;
+                                 ENU=Delete the coupling to a Microsoft Dynamics CRM Transaction Currency.];
+                      ApplicationArea=#Suite;
+                      Enabled=CRMIsCoupledToRecord;
+                      Image=UnLinkAccount;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CRMCouplingManagement@1000 : Codeunit 5331;
+                               BEGIN
+                                 CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Währungscode an, den auswählen können. Der Code muss ISO 4217 entsprechen.;
+                           ENU=Specifies a currency code that you can select. The code must comply with ISO 4217.];
+                ApplicationArea=#Suite;
+                SourceExpr=Code;
+                Importance=Promoted }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Text an, um den Währungscode zu beschreiben.;
+                           ENU=Specifies a text to describe the currency code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Symbol für diese Währung fest, das auf Schecks und in Diagrammen angezeigt werden soll: $ für USD, CAD oder MXP.;
+                           ENU=Specifies the symbol for this currency that you wish to appear on checks and charts, $ for USD, CAD or MXP for example.];
+                ApplicationArea=#Suite;
+                SourceExpr=Symbol }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das nicht realisierte Kursgewinne gebucht werden, wenn die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wird.;
+                           ENU=Specifies the general ledger account number to which unrealized exchange rate gains will be posted when the Adjust Exchange Rates batch job is run.];
+                ApplicationArea=#Suite;
+                SourceExpr="Unrealized Gains Acc." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das realisierte Kursgewinne gebucht werden.;
+                           ENU=Specifies the general ledger account number to which realized exchange rate gains will be posted.];
+                ApplicationArea=#Suite;
+                SourceExpr="Realized Gains Acc." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das nicht realisierte Kursverluste gebucht werden, wenn die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wird.;
+                           ENU=Specifies the general ledger account number to which unrealized exchange rate losses will be posted when the Adjust Exchange Rates batch job is run.];
+                ApplicationArea=#Suite;
+                SourceExpr="Unrealized Losses Acc." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das realisierte Kursverluste gebucht werden.;
+                           ENU=Specifies the general ledger account number to which realized exchange rate losses will be posted.];
+                ApplicationArea=#Suite;
+                SourceExpr="Realized Losses Acc." }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Währung eine EWU-Währung ist, zum Beispiel DEM oder EUR.;
+                           ENU=Specifies whether the currency is an EMU currency, for example DEM or EUR.];
+                ApplicationArea=#Suite;
+                SourceExpr="EMU Currency";
+                Importance=Promoted }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem Daten in der Tabelle "Währung" geändert wurden.;
+                           ENU=Specifies the last date on which any information in the Currency table was modified.];
+                ApplicationArea=#Suite;
+                SourceExpr="Last Date Modified" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Wechselkurse das letzte Mal reguliert wurden, also das Datum, an dem das letzte Mal die Stapelverarbeitung "Wechselkurse regulieren" ausgeführt wurde.;
+                           ENU=Specifies when the exchange rates were last adjusted, that is, the last date on which the Adjust Exchange Rates batch job was run.];
+                ApplicationArea=#Suite;
+                SourceExpr="Last Date Adjusted";
+                Importance=Promoted }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz an, um den die Zahlung oder die Erstattung von dem Betrag auf der Rechnung oder der Gutschrift abweichen darf.;
+                           ENU=Specifies the percentage that the payment or refund is allowed to be, less than the amount on the invoice or credit memo.];
+                ApplicationArea=#Suite;
+                SourceExpr="Payment Tolerance %" }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den maximalen Betrag an, um den die Zahlung oder die Erstattung von dem Betrag auf der Rechnung oder der Gutschrift abweichen darf.;
+                           ENU=Specifies the maximum allowed amount that the payment or refund can differ from the amount on the invoice or credit memo.];
+                ApplicationArea=#Suite;
+                SourceExpr="Max. Payment Tolerance Amount" }
+
+    { 1907140501;1;Group  ;
+                CaptionML=[DEU=Rundung;
+                           ENU=Rounding] }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Intervallgröße beim Runden von Beträgen in dieser Währung an. In der Tabelle "Währung" können Sie für jede Währung eine eigene Rechnungsrundung angeben.;
+                           ENU=Specifies the size of the interval to be used when rounding amounts in this currency. You can specify invoice rounding for each currency in the Currency table.];
+                ApplicationArea=#Suite;
+                SourceExpr="Invoice Rounding Precision";
+                Importance=Promoted }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsbetrag auf- oder abgerundet wird. Die Anwendung verwendet diese Informationen zusammen mit dem Rundungsintervall, das Sie im Feld "Rechnungsrundungspräzision" angegeben haben.;
+                           ENU=Specifies whether an invoice amount will be rounded up or down. The program uses this information together with the interval for rounding that you have specified in the Invoice Rounding Precision field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Invoice Rounding Type";
+                Importance=Promoted }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Intervallgröße beim Runden von Beträgen in dieser Währung an.;
+                           ENU=Specifies the size of the interval to be used when rounding amounts in this currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Amount Rounding Precision" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Dezimalstellen an, mit denen die Anwendung Beträge in dieser Währung anzeigt.;
+                           ENU=Specifies the number of decimal places the program will display for amounts in this currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Amount Decimal Places" }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Intervallgröße beim Runden von Stückpreisen (d. h. Artikelpreisen pro Einheit) in dieser Währung an.;
+                           ENU=Specifies the size of the interval to be used when rounding unit amounts (that is, item prices per unit) in this currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Unit-Amount Rounding Precision" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Dezimalstellen an, mit denen die Anwendung Beträge in dieser Währung anzeigt.;
+                           ENU=Specifies the number of decimal places the program will display for amounts in this currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Unit-Amount Decimal Places" }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Intervallgröße an, innerhalb deren Grenzen Rundungsdifferenzen erlaubt sind, wenn mit einem Posten in dieser Währung ein Posten in einer anderen Währung ausgeglichen werden soll.;
+                           ENU=Specifies the size of the interval that will be allowed as a rounding difference when you apply entries in different currencies to one another.];
+                ApplicationArea=#Suite;
+                SourceExpr="Appln. Rounding Precision" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Konvertierungsinformationen an, die auch ein Sollkonto enthalten müssen, wenn Sie Korrekturzeilen für Rundungsdifferenzen in Fibu-Buch.-Blattzeilen unter Verwendung der Funktion "Rundungszeilen f. MW-Konvertierung einfügen" einfügen möchten.;
+                           ENU=Specifies conversion information that must also contain a debit account if you wish to insert correction lines for rounding differences in the general journals using the Insert Conv. LCY Rndg. Lines function.];
+                ApplicationArea=#Suite;
+                SourceExpr="Conv. LCY Rndg. Debit Acc." }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Konvertierungsinformationen an, die auch ein Habenkonto enthalten müssen, wenn Sie Korrekturzeilen für Rundungsdifferenzen in Fibu-Buch.-Blattzeilen unter Verwendung der Funktion "Rundungszeilen f. MW-Konvertierung einfügen" einfügen möchten.;
+                           ENU=Specifies conversion information that must also contain a credit account if you wish to insert correction lines for rounding differences in the general journals using the Insert Conv. LCY Rndg. Lines function.];
+                ApplicationArea=#Suite;
+                SourceExpr="Conv. LCY Rndg. Credit Acc." }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die maximale erlaubte MwSt.-Korrektur für die Währung an.;
+                           ENU=Specifies the maximum VAT correction amount allowed for the currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Max. VAT Difference Allowed";
+                Importance=Promoted }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Anwendung die MwSt. bei der Berechnung für diese Währung rundet.;
+                           ENU=Specifies how the program will round VAT when calculated for this currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="VAT Rounding Type";
+                Importance=Promoted }
+
+    { 1904488501;1;Group  ;
+                CaptionML=[DEU=Berichtswesen;
+                           ENU=Reporting] }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Kursgewinne aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
+                           ENU=Specifies the general ledger account to post exchange rate gains to, for currency adjustments between LCY and the additional reporting currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Realized G/L Gains Account";
+                Importance=Promoted }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Kursverluste aus Währungsregulierungen zwischen der Mandantenwährung und der Berichtswährung gebucht werden.;
+                           ENU=Specifies the general ledger account to post exchange rate losses to, for currency adjustments between LCY and the additional reporting currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Realized G/L Losses Account";
+                Importance=Promoted }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Rundungsgewinne gebucht werden, wenn Sie im Anwendungsbereich "Finanzbuchhaltung" sowohl in einer Mandantenwährung als auch in einer Berichtswährung buchen.;
+                           ENU=Specifies the general ledger account to post residual amounts to that are gains, if you post in the general ledger application area in both LCY and an additional reporting currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Residual Gains Account";
+                Importance=Promoted }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das Rundungsgewinne gebucht werden, wenn Sie im Anwendungsbereich "Finanzbuchhaltung" sowohl in einer Mandantenwährung als auch in einer Berichtswährung buchen.;
+                           ENU=Specifies the general ledger account to post residual amounts to that are gains, if you post in the general ledger application area in both LCY and an additional reporting currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Residual Losses Account";
+                Importance=Promoted }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CRMIntegrationEnabled@1001 : Boolean;
+      CRMIsCoupledToRecord@1000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

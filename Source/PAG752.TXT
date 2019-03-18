@@ -1,0 +1,359 @@
+﻿OBJECT Page 752 Standard Gen. Journal Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table751;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(ShortcutDimCode);
+                  "Source Code" := GetSourceCodeFromJnlTemplate;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900206304;2 ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, der dem Posten in der Buch.-Blattzeile entspricht.;
+                           ENU=Specifies the type of document that the entry on the journal line is.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Type" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontoart an, auf die der Posten der Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the type of account that the entry on the journal line will be posted to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Account Type" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontonummer an, auf die der Posten der Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the account number that the entry on the journal line will be posted to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Account No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Konzernmandanten an, von dem der Posten in einem Konsolidierungsmandanten abgeleitet ist.;
+                           ENU=Specifies the code of the business unit that the entry derives from in a consolidated company.];
+                SourceExpr="Business Unit Code";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkäufer bzw. Einkäufer an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the salesperson or purchaser who is linked to the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Salespers./Purch. Code" }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der die Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the number of the campaign the journal line is linked to.];
+                SourceExpr="Campaign No.";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge in der Buch.-Blattzeile an.;
+                           ENU=Specifies the code of the currency for the amounts on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsart an, die bei der Buchung des Postens in dieser Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general posting type that will be used when you post the entry on this journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Posting Type" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general business posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general product posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an.;
+                           ENU=Specifies the total amount (including VAT) that the journal line consists of.];
+                ApplicationArea=#Suite;
+                SourceExpr=Amount }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
+                           ENU=Specifies the amount of VAT included in the total amount.];
+                SourceExpr="VAT Amount";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und dem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
+                           ENU=Specifies the difference between the calculate VAT amount and the VAT amount that you have entered manually.];
+                SourceExpr="VAT Difference";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gegenkonto-MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
+                           ENU=Specifies the amount of Bal. VAT included in the total amount.];
+                SourceExpr="Bal. VAT Amount" }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und dem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
+                           ENU=Specifies the difference between the calculate VAT amount and the VAT amount that you have entered manually.];
+                SourceExpr="Bal. VAT Difference";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Gegenkontoart an, die in dieser Buch.-Blattzeile verwendet werden soll.;
+                           ENU=Specifies the code for the balancing account type that should be used in this journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Bal. Account Type" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sach-, Debitor-, Kreditor- oder Bankkontos an, auf das ein Gegenposten für die Buch.-Blattzeile gebucht wird (z. B. ein Kassenkonto für Bareinkäufe).;
+                           ENU=Specifies the number of the general ledger, customer, vendor, or bank account to which a balancing entry for the journal line will posted (for example, a cash account for cash purchases).];
+                ApplicationArea=#Suite;
+                SourceExpr="Bal. Account No." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit dem Gegenkonto verknüpfte Buchungsart an, die beim Buchen des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general posting type associated with the balancing account that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Bal. Gen. Posting Type" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den mit dem Gegenkonto verknüpften Code der Geschäftsbuchungsgruppe an, der beim Buchen des Postens verwendet wird.;
+                           ENU=Specifies the general business posting group code associated with the balancing account that will be used when you post the entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="Bal. Gen. Bus. Posting Group" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den mit dem Gegenkonto verknüpften Code der Produktbuchungsgruppe an, der beim Buchen des Postens verwendet wird.;
+                           ENU=Specifies the general product posting group code associated with the balancing account that will be used when you post the entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="Bal. Gen. Prod. Posting Group" }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Geschäftsbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT business posting group that will be used when you post the entry on the journal line.];
+                SourceExpr="Bal. VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                SourceExpr="Bal. VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Sie können den Inhalt dieses Felds nicht ändern.;
+                           ENU=You cannot change the contents of this field.];
+                SourceExpr="Bill-to/Pay-to No.";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den "Verk. an/Eink. von Adresscode" an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the address code of the ship-to customer or order-from vendor that the entry is linked to.];
+                SourceExpr="Ship-to/Order Address Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the journal line.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 40  ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 42  ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 44  ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 46  ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 48  ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateSaveShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsbedingungen an, die für den Posten in der Buch.-Blattzeile gelten.;
+                           ENU=Specifies the code that represents the payment terms that apply to the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Payment Terms Code" }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattzeile mit einem bereits gebuchten Beleg ausgeglichen wird.;
+                           ENU=Specifies if the journal line will be applied to an already-posted document.];
+                SourceExpr="Applies-to Doc. Type";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattzeile fakturiert wurde und Sie die Stapelverarbeitung "Zahlungsvorschlag" ausführen oder eine Zinsrechnung oder Mahnung.;
+                           ENU=Specifies if the journal line has been invoiced and you execute the payment suggestions batch job, or a finance charge memo or reminder.];
+                SourceExpr="On Hold";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsart an, die für den Posten in der Zahlungs-Buch.-Blattzeile verwendet werden soll.;
+                           ENU=Specifies the code for the payment type to be used for the entry on the payment journal line.];
+                SourceExpr="Bank Payment Type";
+                Visible=FALSE }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeilen eingegeben wurde.;
+                           ENU=Specifies the reason code that has been entered on the journal lines.];
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ShortcutDimCode@1000 : ARRAY [8] OF Code[20];
+
+    LOCAL PROCEDURE GetSourceCodeFromJnlTemplate@1() : Code[10];
+    VAR
+      GenJnlTemplate@1000 : Record 80;
+    BEGIN
+      GenJnlTemplate.GET("Journal Template Name");
+      EXIT(GenJnlTemplate."Source Code");
+    END;
+
+    LOCAL PROCEDURE ValidateSaveShortcutDimCode@5(FieldNumber@1001 : Integer;VAR ShortcutDimCode@1000 : Code[20]);
+    BEGIN
+      ValidateShortcutDimCode(FieldNumber,ShortcutDimCode);
+      CurrPage.SAVERECORD;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

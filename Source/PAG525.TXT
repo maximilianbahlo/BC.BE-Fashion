@@ -1,0 +1,176 @@
+﻿OBJECT Page 525 Posted Sales Shipment Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Verkaufslieferzeilen;
+               ENU=Posted Sales Shipment Lines];
+    SourceTable=Table111;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 47      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 48      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      Image=View;
+                      OnAction=BEGIN
+                                 SalesShptHeader.GET("Document No.");
+                                 PAGE.RUN(PAGE::"Posted Sales Shipment",SalesShptHeader);
+                               END;
+                                }
+      { 49      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 6500    ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 ShowItemTrackingLines;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lieferungsnummer an.;
+                           ENU=Specifies the shipment number.];
+                SourceExpr="Document No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den die Artikel geliefert wurden.;
+                           ENU=Specifies the number of the customer the items were shipped to.];
+                SourceExpr="Sell-to Customer No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sachkontonummer oder Artikelnummer an, mit der das in der Zeile angegebene Sachkonto oder der Artikel identifiziert wird.;
+                           ENU=Specifies the general ledger account or item number that identifies the general ledger account or item specified on the line.];
+                SourceExpr="No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variantennummer der verkauften Artikel an.;
+                           ENU=Specifies the variant number of the items sold.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Artikels bzw. Sachkontos oder einen beschreibenden Text an.;
+                           ENU=Specifies the name of the item or general ledger account, or some descriptive text.];
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Verkaufszeile verknüpft ist.;
+                           ENU=Specifies the dimension value code associated with the sales line.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Verkaufszeile verknüpft ist.;
+                           ENU=Specifies the dimension value code associated with the sales line.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode des Artikels in der gebuchten Lieferzeile an.;
+                           ENU=Specifies the code for the location of the item on the shipment line which was posted.];
+                SourceExpr="Location Code";
+                Visible=TRUE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Zeile an.;
+                           ENU=Specifies the number of units of the item specified on the line.];
+                SourceExpr=Quantity }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode für die verkauften Artikel an.;
+                           ENU=Specifies the unit of measure code for the items sold.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikeleinheit (z. B. Flasche oder Stück) an.;
+                           ENU=Specifies the unit of measure for the item (bottle or piece, for example).];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, mit dem die Artikel ausgeglichen wurden, als die Lieferung gebucht wurde.;
+                           ENU=Specifies the number of the item ledger entry that the items were applied to when the shipment was posted.];
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Nummer des Projekts fest, das mit der Verkaufsrechnung bzw. -gutschrift verknüpft ist.;
+                           ENU=Specifies the job number corresponding to the sales invoice or credit memo.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Artikel geliefert wurden.;
+                           ENU=Specifies the date the items were shipped.];
+                SourceExpr="Shipment Date";
+                Visible=FALSE }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viel der in der Zeile angezeigten Menge bereits fakturiert wurde.;
+                           ENU=Specifies how much of the line has been invoiced.];
+                SourceExpr="Quantity Invoiced" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SalesShptHeader@1000 : Record 110;
+
+    BEGIN
+    END.
+  }
+}
+

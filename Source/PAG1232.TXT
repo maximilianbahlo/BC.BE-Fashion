@@ -1,0 +1,94 @@
+﻿OBJECT Page 1232 Positive Pay Entry Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Positive Pay-Postendetails;
+               ENU=Positive Pay Entry Details];
+    SourceTable=Table1232;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bankkontonummer an. Bei Auswahl von "Saldo bis Datum" wird der Saldo vom letzten Tag des entsprechenden Zeitintervalls angezeigt.;
+                           ENU=Specifies the bank account number. If you select Balance at Date, the balance as of the last day in the relevant time interval is displayed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Bank Account No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Positive Pay-Postens an.;
+                           ENU=Specifies the number of the Positive Pay entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer auf dem Scheck an.;
+                           ENU=Specifies the number on the check.];
+                ApplicationArea=#Suite;
+                SourceExpr="Check No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für den Betrag in der Zeile an.;
+                           ENU=Specifies the currency code for the amount on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs in der Zeile an.;
+                           ENU=Specifies the type of the document on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Type" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Belegs in der Zeile an.;
+                           ENU=Specifies the posting date of the document on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an.;
+                           ENU=Specifies the payment amount.];
+                ApplicationArea=#Suite;
+                SourceExpr=Amount }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Empfänger der Zahlung an.;
+                           ENU=Specifies the recipient of the payment.];
+                ApplicationArea=#Suite;
+                SourceExpr=Payee }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Scheckposten gebucht hat.;
+                           ENU=Specifies the ID of the user that posted the check ledger entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="User ID" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann der Positive Pay-Export aktualisiert wurde.;
+                           ENU=Specifies when the Positive Pay export was updated.];
+                ApplicationArea=#Suite;
+                SourceExpr="Update Date" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

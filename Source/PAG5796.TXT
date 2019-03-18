@@ -1,0 +1,194 @@
+﻿OBJECT Page 5796 Registered Put-away Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5773;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900295904;2 ;Action    ;
+                      CaptionML=[DEU=&Herkunftsbelegzeile;
+                                 ENU=Source &Document Line];
+                      Image=SourceDocLine;
+                      OnAction=BEGIN
+                                 ShowSourceLine;
+                               END;
+                                }
+      { 1900545504;2 ;Action    ;
+                      CaptionML=[DEU=Logistikbelegzeile;
+                                 ENU=Whse. Document Line];
+                      Image=Line;
+                      OnAction=BEGIN
+                                 ShowWhseLine;
+                               END;
+                                }
+      { 1901991904;2 ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhaltsübersicht;
+                                 ENU=Bin Contents List];
+                      Image=BinContent;
+                      OnAction=BEGIN
+                                 ShowBinContents;
+                               END;
+                                }
+      { 1901300404;1 ;ActionGroup;
+                      CaptionML=[DEU=&Einlagerung;
+                                 ENU=&Put-away];
+                      Image=CreatePutAway }
+      { 1903099004;2 ;Action    ;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      Image=BinLedger;
+                      OnAction=VAR
+                                 RegisteredWhseActivityHdr@1001 : Record 5772;
+                               BEGIN
+                                 RegisteredWhseActivityHdr.GET("Activity Type","No.");
+                                 ShowWhseEntries(RegisteredWhseActivityHdr."Registering Date");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Aktion an, die für die Artikel dieser Zeile ausgeführt werden muss.;
+                           ENU=Specifies the action you must perform for the items on the line.];
+                SourceExpr="Action Type";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, wie etwa Verkaufsauftrag, auf den sich die Zeile bezieht.;
+                           ENU=Specifies the type of document, such as sales order, to which the line relates.];
+                SourceExpr="Source Document" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von der die Aktivitätszeile stammte.;
+                           ENU=Specifies the number of the source document from which the activity line originated.];
+                SourceExpr="Source No." }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität abgeschlossen sein hätte müssen.;
+                           ENU=Specifies the date when the activity should have been completed.];
+                SourceExpr="Due Date" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer an, die bearbeitet wurde.;
+                           ENU=Specifies the serial number that was handled.];
+                SourceExpr="Serial No.";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Chargennummer an, die bearbeitet wurde.;
+                           ENU=Specifies the lot number that was handled.];
+                SourceExpr="Lot No.";
+                Visible=FALSE }
+
+    { 1106000000;2;Field  ;
+                ToolTipML=[DEU=Gibt das Ablaufdatum der Seriennummer an, die bearbeitet wurde.;
+                           ENU=Specifies the expiration date of the serial number that was handled.];
+                SourceExpr="Expiration Date";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Regalnummer des Artikels in der Zeile zu Informationszwecken an.;
+                           ENU=Specifies the shelf number of the item on the line for information use.];
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz dieser Zeile befindet.;
+                           ENU=Specifies the code of the zone in which the bin on this line is located.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes in der registrierten Lageraktivitätszeile an.;
+                           ENU=Specifies the code of the bin on the registered warehouse activity line.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer des Artikels an, der bearbeitet (z. B. kommissioniert oder eingelagert) werden soll.;
+                           ENU=Specifies the item number of the item to be handled, such as picked or put away.];
+                SourceExpr="Item No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode des zu bearbeitenden Artikels an.;
+                           ENU=Specifies the variant code of the item to be handled.];
+                SourceExpr="Variant Code" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies a description of the item on the line.];
+                SourceExpr=Description }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies a description of the item on the line.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die eingelagert, kommissioniert oder zwischen Lagerplätzen umgelagert wurde.;
+                           ENU=Specifies the quantity of the item that was put-away, picked or moved.];
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des Artikels in der Zeile an.;
+                           ENU=Specifies the unit of measure code of the item on the line.];
+                SourceExpr="Unit of Measure Code" }
+
+  }
+  CODE
+  {
+    VAR
+      WMSMgt@1000 : Codeunit 7302;
+
+    LOCAL PROCEDURE ShowSourceLine@1();
+    BEGIN
+      WMSMgt.ShowSourceDocLine(
+        "Source Type","Source Subtype","Source No.","Source Line No.","Source Subline No.");
+    END;
+
+    LOCAL PROCEDURE ShowBinContents@7301();
+    VAR
+      BinContent@1000 : Record 7302;
+    BEGIN
+      BinContent.ShowBinContents("Location Code","Item No.","Variant Code","Bin Code");
+    END;
+
+    LOCAL PROCEDURE ShowWhseLine@3();
+    BEGIN
+      WMSMgt.ShowWhseDocLine(
+        "Whse. Document Type","Whse. Document No.","Whse. Document Line No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,114 @@
+﻿OBJECT Page 457 No. Series Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Nr.-Serienzeilen;
+               ENU=No. Series Lines];
+    SourceTable=Table309;
+    DelayedInsert=Yes;
+    SourceTableView=SORTING(Series Code,Starting Date,Starting No.);
+    DataCaptionFields=Series Code;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnInsertRecord=BEGIN
+                     IF NoSeriesLine.GET("Series Code","Line No.") THEN BEGIN
+                       NoSeriesLine.SETRANGE("Series Code","Series Code");
+                       IF NoSeriesLine.FINDLAST THEN;
+                       "Line No." := NoSeriesLine."Line No." + 10000;
+                     END;
+                     EXIT(TRUE);
+                   END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie für diese Zeile an.;
+                           ENU=Specifies the code for the number series to which this line applies.];
+                SourceExpr="Series Code";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, ab dem diese Zeile verwendet werden soll.;
+                           ENU=Specifies the date from which you would like this line to apply.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Nummer der Serie an.;
+                           ENU=Specifies the first number in the series.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting No." }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Nummer der Serie an.;
+                           ENU=Specifies the last number in the series.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ending No." }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem zuletzt eine Nummer der Nummernserie vergeben wurde.;
+                           ENU=Specifies the date when a number was most recently assigned from the number series.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last Date Used" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zuletzt vergebene Nummer der Nummernserie an.;
+                           ENU=Specifies the last number that was used from the number series.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Last No. Used" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, bei Erreichung welcher Nummer Sie eine Warnung erhalten, die Sie auf das Auslaufen der Serie aufmerksam macht.;
+                           ENU=Specifies when you want to receive a warning that the number series is running out.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Warning No." }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Größe des Intervalls fest, das zwischen den einzelnen Nummern der Serie liegen soll.;
+                           ENU=Specifies the size of the interval by which you would like to space the numbers in the number series.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Increment-by No." }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Nummernserie offen ist. Sie ist bis zur Verwendung der letzten Nummer in der Serie offen.;
+                           ENU=Specifies whether the number series line is open. It is open until the last number in the series has been used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Open }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      NoSeriesLine@1000 : Record 309;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,83 @@
+﻿OBJECT Page 11026 Data Export Table Keys
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Datenexport - Tabellenschlüssel;
+               ENU=Data Export Table Keys];
+    SourceTable=Table2000000063;
+    DataCaptionFields=TableNo;
+    PageType=List;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1101100000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1101100001;2;Field  ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 1101100003;2;Field  ;
+                CaptionML=[DEU=Schlüssel;
+                           ENU=Key];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Key }
+
+    { 1101100005;2;Field  ;
+                CaptionML=[DEU=SumIndexFields;
+                           ENU=SumIndexFields];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SumIndexFields }
+
+    { 1101100007;2;Field  ;
+                CaptionML=[DEU=SQLIndex;
+                           ENU=SQLIndex];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SQLIndex }
+
+    { 1101100009;2;Field  ;
+                CaptionML=[DEU=Aktiviert;
+                           ENU=Enabled];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Enabled }
+
+    { 1101100011;2;Field  ;
+                CaptionML=[DEU=MaintainSQLIndex;
+                           ENU=MaintainSQLIndex];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MaintainSQLIndex }
+
+    { 1101100013;2;Field  ;
+                CaptionML=[DEU=MaintainSIFTIndex;
+                           ENU=MaintainSIFTIndex];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MaintainSIFTIndex }
+
+    { 1101100015;2;Field  ;
+                CaptionML=[DEU=Gruppiert;
+                           ENU=Clustered];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Clustered }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

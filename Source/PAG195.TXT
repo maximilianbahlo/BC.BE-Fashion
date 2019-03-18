@@ -1,0 +1,161 @@
+﻿OBJECT Page 195 Acc. Sched. KPI Web Srv. Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webdienst-Setup für KPI-Kontenschema;
+               ENU=Account Schedule KPI Web Service Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table135;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 2       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=PublishWebService;
+                      CaptionML=[DEU=Webdienst veröffentlichen;
+                                 ENU=Publish Web Service];
+                      ToolTipML=[DEU=Veröffentlichen Sie den Kontenplan als Webdienst. Das Feld "Veröffentlicht" ist auf "Ja" gesetzt.;
+                                 ENU=Publish the account schedule as a web service. The Published field is set to Yes.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Add;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 PublishWebService;
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=DeleteWebService;
+                      CaptionML=[DEU=Webdienst entfernen;
+                                 ENU=Remove Web Service];
+                      ToolTipML=[DEU=Heben Sie die Veröffentlichung des Kontenplans als Webdienst auf. Das Feld "Veröffentlicht" ist auf "Nein" gesetzt.;
+                                 ENU=Unpublish the account schedule web service. The Published field is set to No.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 DeleteWebService;
+                               END;
+                                }
+      { 10      ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 15      ;1   ;Action    ;
+                      Name=KPIData;
+                      CaptionML=[DEU=Webdienste für KPI-Kontenschema;
+                                 ENU=Acc. Sched. KPI Web Service];
+                      ToolTipML=[DEU=Zeigt die Daten an, die als Webdienst auf Grundlage der Kontenpläne veröffentlicht wurden, die Sie in diesem Fenster eingerichtet haben.;
+                                 ENU=View the data that is published as a web service based on the account schedules that you have set up in this window.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 197;
+                      Image=List }
+      { 11      ;1   ;Action    ;
+                      Name=WebServices;
+                      CaptionML=[DEU=Webdienste;
+                                 ENU=Web Services];
+                      ToolTipML=[DEU=Öffnet das Fenster "Webdienste", damit Sie alle verfügbaren Webdienste sehen können.;
+                                 ENU=Opens the Web Services window so you can see all available web services.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 810;
+                      Image=Web }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 14  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Periode an, auf der der Kontenschema-KPI-Webdienst basiert.;
+                           ENU=Specifies the period that the account-schedule KPI web service is based on.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Period }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, in welchem Zeitintervall der Kontenschema-KPI gezeigt wird.;
+                           ENU=Specifies which time interval the account-schedule KPI is shown in.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="View By" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Finanzbudgetpostens an, der budgetierte Werte für den Webdienst des Kontenschema-KPIs bereitstellt.;
+                           ENU=Specifies the name of the general ledger budget that provides budgeted values to the account-schedule KPI web service.];
+                ApplicationArea=#Suite;
+                SourceExpr="G/L Budget Name" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, zu welchem Zeitpunkt prognostizierte Werte in der Grafik des Kontenschema-KPIs angezeigt werden. Die prognostizierten Werte werden aus dem ausgewählten Finanzbudget abgerufen.;
+                           ENU=Specifies at what point in time forecasted values are shown on the account-schedule KPI graphic. The forecasted values are retrieved from the selected general ledger budget.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Forecasted Values Start" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kontenschema-KPI-Webdienst an. Dieser Name wird unter dem angezeigten Kontenschema-KPI eingeblendet.;
+                           ENU=Specifies the name of the account-schedule KPI web service. This name will be shown under the displayed account-schedule KPI.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Web Service Name" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Webdienst des Kontenschemas-KPIs veröffentlicht wurde. Die veröffentlichten Webdienste sind im Fenster "Webdienste" aufgeführt.;
+                           ENU=Specifies if the account-schedule KPI web service has been published. Published web services are listed in the Web Services window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Published }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Letzte Sperrung des Buchungsdatums;
+                           ENU=Last Locked Posting Date];
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem die Buchung gesperrt wurde und die tatsächlichen Transaktionswerte nicht dem Kontenschema-KPI bereitgestellt wurden.;
+                           ENU=Specifies the last date that posting was locked and actual transaction values were not supplied to the account-schedule KPI.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetLastClosedAccDate }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Letzte Änderung am Budgetdatum;
+                           ENU=Last Changed Budget Date];
+                ToolTipML=[DEU=Gibt an, wann das Finanzbudget für diesen Kontenschema-KPI zuletzt geändert wurde.;
+                           ENU=Specifies when the general ledger budget for this account-schedule KPI was last modified.];
+                ApplicationArea=#Suite;
+                SourceExpr=GetLastBudgetChangedDate }
+
+    { 4   ;1   ;Part      ;
+                CaptionML=[DEU=Kontenschemata;
+                           ENU=Account Schedules];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page196;
+                PartType=Page;
+                ShowFilter=No }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

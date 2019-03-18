@@ -1,0 +1,47 @@
+﻿OBJECT Table 5078 Segment History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Segmenthistorie;
+               ENU=Segment History];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Segment No.         ;Code20        ;TableRelation="Segment Header";
+                                                   CaptionML=[DEU=Segmentnr.;
+                                                              ENU=Segment No.] }
+    { 2   ;   ;Segment Action No.  ;Integer       ;CaptionML=[DEU=Segment Aktionsnr.;
+                                                              ENU=Segment Action No.] }
+    { 3   ;   ;Segment Line No.    ;Integer       ;CaptionML=[DEU=Segmentszeilennr.;
+                                                              ENU=Segment Line No.] }
+    { 4   ;   ;Contact No.         ;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Kontaktnr.;
+                                                              ENU=Contact No.] }
+    { 5   ;   ;Action Taken        ;Option        ;CaptionML=[DEU=Kriterienaktion;
+                                                              ENU=Action Taken];
+                                                   OptionCaptionML=[DEU=Hinzufügen,Entfernen;
+                                                                    ENU=Insertion,Deletion];
+                                                   OptionString=Insertion,Deletion }
+  }
+  KEYS
+  {
+    {    ;Segment No.,Segment Action No.,Segment Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,76 @@
+﻿OBJECT Page 28 Vend. Invoice Discounts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditorenrechnungsrabatte;
+               ENU=Vend. Invoice Discounts];
+    SourceTable=Table24;
+    DataCaptionFields=Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Inhalt des Felds "Rechnungsrabattcode" auf der Kreditorenkarte an.;
+                           ENU=Specifies the contents of the Invoice Disc. Code field on the vendor card.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für Rechnungsrabattbedingungen an.;
+                           ENU=Specifies the currency code for invoice discount terms.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Minimalbetrag an, den der Gesamtbetrag des Auftrags erreichen muss, damit der Rabatt gewährt wird oder die Servicegebühr erhoben wird.;
+                           ENU=Specifies the minimum amount that your order must total for the discount to be granted or the service charge levied.];
+                ApplicationArea=#Suite;
+                SourceExpr="Minimum Amount" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabattprozentsatz an, den der Kreditor gewährt, wenn Ihr Unternehmen mindestens für den Betrag im Feld "Minimalbetrag" kauft.;
+                           ENU=Specifies the discount percentage that the vendor will grant if your company buys at least the amount in the Minimum Amount field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Discount %" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag der Servicegebühr an, den der Kreditor erhebt, wenn Ihr Unternehmen mindestens für den Betrag im Feld "Minimalbetrag" einkauft.;
+                           ENU=Specifies the amount of the service charge that the vendor will charge if your company purchases for at least the amount in the Minimum Amount field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Service Charge" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

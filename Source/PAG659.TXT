@@ -1,0 +1,205 @@
+﻿OBJECT Page 659 Posted Approval Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Genehmigungseinträge;
+               ENU=Posted Approval Entries];
+    SourceTable=Table456;
+    DataCaptionFields=Document No.;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       PostedRecordID := FORMAT("Posted Record ID",0,1);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           PostedRecordID := FORMAT("Posted Record ID",0,1);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 27      ;1   ;ActionGroup;
+                      CaptionML=[DEU=An&zeigen;
+                                 ENU=&Show];
+                      Image=View }
+      { 29      ;2   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PostedApprovalCommentLine@1000 : Record 457;
+                               BEGIN
+                                 PostedApprovalCommentLine.FILTERGROUP(2);
+                                 PostedApprovalCommentLine.SETRANGE("Posted Record ID","Posted Record ID");
+                                 PostedApprovalCommentLine.FILTERGROUP(0);
+                                 PAGE.RUN(PAGE::"Posted Approval Comments",PostedApprovalCommentLine);
+                               END;
+                                }
+      { 6       ;2   ;Action    ;
+                      Name=Record;
+                      CaptionML=[DEU=Datensatz;
+                                 ENU=Record];
+                      ToolTipML=[DEU=Öffnet den Beleg, die Buch.-Blattzeile oder Karte, für den/die die Genehmigungsanforderung ist.;
+                                 ENU=Open the document, journal line, or card that the approval request is for.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowRecord;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Genehmigt;
+                           ENU=Approved];
+                ToolTipML=[DEU=Legt fest, dass die Genehmigungsanforderung genehmigt wurde.;
+                           ENU=Specifies that the approval request has been approved.];
+                ApplicationArea=#Suite;
+                SourceExpr=PostedRecordID }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Anzahl der Bearbeitungsschritte fest, die diese Genehmigungsanforderung erreicht hat.;
+                           ENU=Specifies the number of handling iterations that this approval request has reached.];
+                ApplicationArea=#Suite;
+                SourceExpr="Iteration No." }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Reihenfolge der Genehmiger fest, wenn mehrere Genehmiger an einem Genehmigungsworkflow beteiligt sind.;
+                           ENU=Specifies the order of approvers when an approval workflow involves more than one approver.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sequence No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
+                           ENU=This field is used internally.];
+                SourceExpr="Table ID";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Belegnummer fest, die aus dem entsprechenden Verkaufs- oder Einkaufsbeleg (zum Beispiel eine Bestellung oder ein Verkaufsangebot) kopiert wird.;
+                           ENU=Specifies the document number copied from the relevant sales or purchase document, such as a purchase order or a sales quote.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document No." }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Genehmigungsanforderung für den Beleg gesendet hat.;
+                           ENU=Specifies the ID of the user who sent the approval request for the document to be approved.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sender ID" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code des Verkäufers oder Einkäufers fest, der in dem zu genehmigenden Beleg angegeben ist. Dies ist kein obligatorisches Feld. Es ist jedoch nützlich, wenn ein für den Debitor/Kreditor verantwortlicher Verkäufer oder Einkäufer einen Beleg genehmigen muss, bevor dieser gesendet wird.;
+                           ENU=Specifies the code for the salesperson or purchaser that was in the document to be approved. It is not a mandatory field, but is useful if a salesperson or a purchaser responsible for the customer/vendor needs to approve the document before it is sent.];
+                ApplicationArea=#Suite;
+                SourceExpr="Salespers./Purch. Code" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss (der Genehmiger).;
+                           ENU=Specifies the ID of the user who must approve the document (the Approver).];
+                ApplicationArea=#Suite;
+                SourceExpr="Approver ID" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Genehmigungsstatus für den Posten an:;
+                           ENU=Specifies the approval status for the entry:];
+                ApplicationArea=#Suite;
+                SourceExpr=Status }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Versendung des Belegs zur Genehmigung an.;
+                           ENU=Specifies the date and the time that the document was sent for approval.];
+                ApplicationArea=#Suite;
+                SourceExpr="Date-Time Sent for Approval" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der letzten Änderung des Genehmigungspostens an. Wurde die Beleggenehmigung beispielsweise storniert, wird das Feld entsprechend aktualisiert.;
+                           ENU=Specifies the date when the approval entry was last modified. If, for example, the document approval is canceled, this field will be updated accordingly.];
+                ApplicationArea=#Suite;
+                SourceExpr="Last Date-Time Modified" }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Person an, die den Genehmigungsposten zuletzt geändert hat. Wurde die Beleggenehmigung beispielsweise storniert, wird das Feld entsprechend aktualisiert.;
+                           ENU=Specifies the ID of the person who last modified the approval entry. If, for example, the document approval is canceled, this field will be updated accordingly.];
+                ApplicationArea=#Suite;
+                SourceExpr="Last Modified By ID" }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Bemerkungen bezüglich der Genehmigung des Belegs vorhanden sind. Wenn Sie die Bemerkungen lesen möchten, klicken Sie auf das Feld, um das Fenster "Genehmigung Bemerkungen" zu öffnen.;
+                           ENU=Specifies whether there are comments related to the approval of the document. If you want to read the comments, click the field to open the Comment Sheet window.];
+                ApplicationArea=#Suite;
+                SourceExpr=Comment }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Genehmigung des Belegs durch den Genehmiger fällig ist.;
+                           ENU=Specifies the date when the document is due for approval by the approver.];
+                ApplicationArea=#Suite;
+                SourceExpr="Due Date" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (ohne MwSt.) des zu genehmigenden Belegs an. Der Betrag ist in der Mandantenwährung angegeben.;
+                           ENU=Specifies the total amount (excl. VAT) on the document waiting for approval. The amount is stated in the local currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Amount (LCY)" }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Verkaufs- oder Einkaufszeilen an.;
+                           ENU=Specifies the code of the currency of the amounts on the sales or purchase lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt für den gebuchten Genehmigungsposten fest, wenn eine überfällige Genehmigungsanforderung automatisch an den jeweiligen Ersatz delegiert wurde. Das Feld enthält den Wert im Feld "Delegieren nach" im Fenster "Workflowreaktionen", in eine Datumsformel übersetzt. Das Datum der automatischen Delegierung wird dann basierend auf dem Feld "Datum-Uhrzeit der Einsendung zur Genehmigung" im Fenster "Genehmigungsposten" berechnet.;
+                           ENU=Specifies for the posted approval entry when an overdue approval request was automatically delegated to the relevant substitute. The field is filled with the value in the Delegate After field in the Workflow Responses window, translated to a date formula. The date of automatic delegation is then calculated based on the Date-Time Sent for Approval field in the Approval Entries window.];
+                ApplicationArea=#Suite;
+                SourceExpr="Delegation Date Formula" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PostedRecordID@1000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

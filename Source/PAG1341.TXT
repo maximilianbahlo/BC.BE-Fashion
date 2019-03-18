@@ -1,0 +1,316 @@
+﻿OBJECT Page 1341 Cust. Template Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorenvorlage;
+               ENU=Customer Template];
+    SourceTable=Table1300;
+    DataCaptionExpr="Template Name";
+    PageType=Card;
+    SourceTableTemporary=Yes;
+    CardPageID=Cust. Template Card;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Berichte,Masterdaten;
+                                ENU=New,Process,Reports,Master Data];
+    OnOpenPage=BEGIN
+                 IF Customer."No." <> '' THEN
+                   CreateConfigTemplateFromExistingCustomer(Customer,Rec);
+               END;
+
+    OnDeleteRecord=BEGIN
+                     CheckTemplateNameProvided
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       CASE CloseAction OF
+                         ACTION::LookupOK:
+                           IF Code <> '' THEN
+                             CheckTemplateNameProvided;
+                         ACTION::LookupCancel:
+                           IF DELETE(TRUE) THEN;
+                       END;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SetDimensionsEnabled;
+                           SetTemplateEnabled;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 27      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 30      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Masterdaten;
+                                 ENU=Master Data];
+                      ActionContainerType=NewDocumentItems }
+      { 31      ;2   ;Action    ;
+                      Name=Default Dimensions;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1343;
+                      RunPageLink=Table Id=CONST(18),
+                                  Master Record Template Code=FIELD(Code);
+                      Promoted=Yes;
+                      Enabled=DimensionsEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 29  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 28  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Vorlage an.;
+                           ENU=Specifies the name of the template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Template Name";
+                OnValidate=BEGIN
+                             SetDimensionsEnabled;
+                           END;
+                            }
+
+    { 35  ;2   ;Field     ;
+                Name=TemplateEnabled;
+                CaptionML=[DEU=Aktiviert;
+                           ENU=Enabled];
+                ToolTipML=[DEU=Gibt an, ob die Vorlage für die Nutzung bereit ist;
+                           ENU=Specifies if the template is ready to be used];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TemplateEnabled;
+                OnValidate=VAR
+                             ConfigTemplateHeader@1000 : Record 8618;
+                           BEGIN
+                             IF ConfigTemplateHeader.GET(Code) THEN
+                               ConfigTemplateHeader.SetTemplateEnabled(TemplateEnabled);
+                           END;
+                            }
+
+    { 25  ;1   ;Group     ;
+                Name=AddressDetails;
+                CaptionML=[DEU=Adresse und Kontakt;
+                           ENU=Address & Contact];
+                GroupType=Group }
+
+    { 34  ;2   ;Group     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                GroupType=Group }
+
+    { 24  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Post Code";
+                Importance=Promoted }
+
+    { 23  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Debitors an.;
+                           ENU=Specifies the customer's city.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=City }
+
+    { 22  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code" }
+
+    { 32  ;2   ;Group     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                GroupType=Group }
+
+    { 33  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die bevorzugte Methode für das Senden von Belegen an diesen Debitor an.;
+                           ENU=Specifies the preferred method of sending documents to this customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Sending Profile" }
+
+    { 21  ;1   ;Group     ;
+                Name=Invoicing;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing];
+                GroupType=Group }
+
+    { 20  ;2   ;Group     ;
+                Name=PostingDetails;
+                CaptionML=[DEU=Buchungsdetails;
+                           ENU=Posting Details];
+                GroupType=Group }
+
+    { 19  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Handelstyp des Debitors an, um Transaktionen für diesen Debitor mit dem entsprechenden Sachkonto entsprechend der Buchungsmatrix Einrichtung zu verknüpfen.;
+                           ENU=Specifies the customer's trade type to link transactions made for this customer with the appropriate general ledger account according to the general posting setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Bus. Posting Group";
+                Importance=Promoted }
+
+    { 18  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Erklärung des Debitors zum Verknüpfen von Transaktionen für diesen Debitor an.;
+                           ENU=Specifies the customer's VAT specification to link transactions made for this customer to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 17  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Markttyp des Debitors zum Verknüpfen von Geschäftstransaktionen an.;
+                           ENU=Specifies the customer's market type to link business transactions to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customer Posting Group";
+                Importance=Promoted }
+
+    { 16  ;2   ;Group     ;
+                Name=PricesandDiscounts;
+                CaptionML=[DEU=Preise und Rabatte;
+                           ENU=Prices and Discounts];
+                GroupType=Group }
+
+    { 15  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Debitorenpreisgruppencode an, den Sie verwenden können, um spezielle Verkaufspreise im Fenster "VK-Preise" einzurichten.;
+                           ENU=Specifies the customer price group code, which you can use to set up special sales prices in the Sales Prices window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customer Price Group";
+                Importance=Promoted }
+
+    { 14  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Debitorrabattgruppencode an, den Sie als Kriterium verwenden können, um spezielle Rabatte im Fenster "VK-Zeilenrabatte" einzurichten.;
+                           ENU=Specifies the customer discount group code, which you can use as a criterion to set up special discounts in the Sales Line Discounts window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customer Disc. Group";
+                Importance=Promoted }
+
+    { 13  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Verkaufszeilenrabatt berechnet wird, wenn ein spezieller Verkaufspreis entsprechend den Einstellungen im Fenster "VK-Preise" angeboten wird.;
+                           ENU=Specifies if a sales line discount is calculated when a special sales price is offered according to setup in the Sales Prices window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Line Disc." }
+
+    { 12  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Felder "VK-Preis" und "Zeilenbetrag" in Verkaufszeilen für diesen Debitor mit oder ohne MwSt. angezeigt werden.;
+                           ENU=Specifies if the Unit Price and Line Amount fields on sales lines for this customer should be shown with or without VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Prices Including VAT" }
+
+    { 11  ;2   ;Group     ;
+                Name=ForeignTrade;
+                CaptionML=[DEU=Außenhandel;
+                           ENU=Foreign Trade];
+                GroupType=Group }
+
+    { 10  ;3   ;Field     ;
+                ToolTipML=[DEU=Zeigt einen Standardwährungscode für den Debitor an.;
+                           ENU=Specifies a default currency code for the customer.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Importance=Promoted }
+
+    { 9   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sprache an, die für Ausdrucke für diesen Debitor verwendet wird.;
+                           ENU=Specifies the language to be used on printouts for this customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code" }
+
+    { 8   ;1   ;Group     ;
+                Name=Payments;
+                CaptionML=[DEU=Zahlungen;
+                           ENU=Payments];
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Zahlungen von Posten für diesen Debitor ausgeglichen werden.;
+                           ENU=Specifies how to apply payments to entries for this customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Application Method" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, zu welchen Bedingungen Sie vom Debitor die Zahlung für Produkte fordern.;
+                           ENU=Specifies at which terms you require the customer to pay for products.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Terms Code";
+                Importance=Promoted }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Zahlung für den Verkaufsbeleg gesendet werden soll, z. B. als Banktransfer oder Scheck.;
+                           ENU=Specifies how payment for the sales document must be submitted, such as bank transfer or check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Method Code";
+                Importance=Promoted }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Mahnungen zu überfälligen Zahlungen für diesen Debitor behandelt werden.;
+                           ENU=Specifies how reminders about late payments are handled for this customer.];
+                SourceExpr="Reminder Terms Code";
+                Importance=Promoted }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zinsen an, die für den Debitor berechnet werden.;
+                           ENU=Specifies the finance charges that are calculated for the customer.];
+                SourceExpr="Fin. Charge Terms Code";
+                Importance=Promoted }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob dieser Debitor beim Ausdruck des Abrechnungsberichts berücksichtigt wird.;
+                           ENU=Specifies whether to include this customer when you print the Statement report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Print Statements" }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass dem Debitor keine Zahlungstoleranz gewährt wird.;
+                           ENU=Specifies that the customer is not allowed a payment tolerance.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Block Payment Tolerance" }
+
+  }
+  CODE
+  {
+    VAR
+      Customer@1002 : Record 18;
+      DimensionsEnabled@1000 : Boolean INDATASET;
+      ProvideTemplateNameErr@1001 : TextConst '@@@=%1 Template Name;DEU=Geben Sie %1 ein.;ENU=You must enter a %1.';
+      TemplateEnabled@1003 : Boolean;
+
+    LOCAL PROCEDURE SetDimensionsEnabled@4();
+    BEGIN
+      DimensionsEnabled := "Template Name" <> '';
+    END;
+
+    LOCAL PROCEDURE SetTemplateEnabled@5();
+    VAR
+      ConfigTemplateHeader@1000 : Record 8618;
+    BEGIN
+      TemplateEnabled := ConfigTemplateHeader.GET(Code) AND ConfigTemplateHeader.Enabled;
+    END;
+
+    LOCAL PROCEDURE CheckTemplateNameProvided@2();
+    BEGIN
+      IF "Template Name" = '' THEN
+        ERROR(STRSUBSTNO(ProvideTemplateNameErr,FIELDCAPTION("Template Name")));
+    END;
+
+    PROCEDURE CreateFromCust@1(FromCustomer@1000 : Record 18);
+    BEGIN
+      Customer := FromCustomer;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

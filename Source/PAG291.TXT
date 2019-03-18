@@ -1,0 +1,791 @@
+﻿OBJECT Page 291 Req. Worksheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bestellvorschlag;
+               ENU=Req. Worksheet];
+    SaveValues=Yes;
+    LinksAllowed=No;
+    SourceTable=Table246;
+    DelayedInsert=Yes;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 JnlSelected@1000 : Boolean;
+               BEGIN
+                 OpenedFromBatch := ("Journal Batch Name" <> '') AND ("Worksheet Template Name" = '');
+                 IF OpenedFromBatch THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   ReqJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   EXIT;
+                 END;
+                 ReqJnlManagement.TemplateSelection(PAGE::"Req. Worksheet",FALSE,0,Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+                 ReqJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  ReqJnlManagement.SetUpNewLine(Rec,xRec);
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    OnDeleteRecord=BEGIN
+                     "Accept Action Message" := FALSE;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 29      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 30      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Zeigt oder ändert detaillierte Informationen über den Artikel oder die Ressource.;
+                                 ENU=View or change detailed information about the item or resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Codeunit 335;
+                      Promoted=No;
+                      PromotedIsBig=No;
+                      Image=EditLines }
+      { 76      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Artikelverfügbarkeit nach;
+                                 ENU=Item Availability by];
+                      Image=ItemAvailability }
+      { 3       ;3   ;Action    ;
+                      CaptionML=[DEU=Ereignis;
+                                 ENU=Event];
+                      ToolTipML=[DEU=Zeigt an, wie sich die tatsächliche und die voraussichtliche Lagerebene eines Artikels im Zeitverlauf gemäß den Angebots- und Nachfrageereignissen entwickelt.;
+                                 ENU=View how the actual and projected inventory level of an item will develop over time according to supply and demand events.];
+                      ApplicationArea=#Jobs;
+                      Image=Event;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByEvent)
+                               END;
+                                }
+      { 77      ;3   ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      ToolTipML=[DEU=Zeigt die tatsächliche und die voraussichtliche Menge eines Artikels im Lauf der Zeit gemäß einem angegebenen Zeitintervall an, wie etwa nach Tag, Woche oder Monat.;
+                                 ENU=Show the actual and projected quantity of an item over time according to a specified time interval, such as by day, week or month.];
+                      ApplicationArea=#Jobs;
+                      Image=Period;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByPeriod)
+                               END;
+                                }
+      { 78      ;3   ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      ToolTipML=[DEU=Zeigt die Attribute des Artikels an oder bearbeitet sie. Anstatt für jede Farbe einen separaten Artikel anzulegen, können Sie einen Artikel und die verschiedenen Farben als Varianten zu dem Artikel einrichten.;
+                                 ENU=View or edit the item's variants. Instead of setting up each color of an item as a separate item, you can set up the various colors as variants of the item.];
+                      ApplicationArea=#Jobs;
+                      Image=ItemVariant;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByVariant)
+                               END;
+                                }
+      { 61      ;3   ;Action    ;
+                      AccessByPermission=TableData 14=R;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      Image=Warehouse;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByLocation)
+                               END;
+                                }
+      { 7       ;3   ;Action    ;
+                      CaptionML=[DEU=Stücklistenebene;
+                                 ENU=BOM Level];
+                      ToolTipML=[DEU=Zeigt, wie sich die Lagerebene eines Artikels im Zeitverlauf je nach ausgewählter Stücklistenebene entwickelt.;
+                                 ENU=View how the inventory level of an item develops over time according to the bill of materials level that you select.];
+                      ApplicationArea=#Jobs;
+                      Image=BOMLevel;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromReqLine(Rec,ItemAvailFormsMgt.ByBOM)
+                               END;
+                                }
+      { 5       ;3   ;Action    ;
+                      CaptionML=[DEU=Zeitachse;
+                                 ENU=Timeline];
+                      ToolTipML=[DEU=Erhalten Sie eine grafische Ansicht des voraussichtlichen Lagerbestands eines Artikels auf Grundlage künftiger Angebots- und Nachfrageereignisse mit oder ohne Planungsvorschläge. Das Ergebnis ist eine grafische Darstellung des Lagerprofils.;
+                                 ENU=Get a graphical view of an item's projected inventory based on future supply and demand events, with or without planning suggestions. The result is a graphical representation of the inventory profile.];
+                      ApplicationArea=#Jobs;
+                      Image=Timeline;
+                      OnAction=BEGIN
+                                 ShowTimeline(Rec);
+                               END;
+                                }
+      { 83      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 6500    ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemTrackingLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 32      ;2   ;Action    ;
+                      Name=CalculatePlan;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Planung berechnen;
+                                 ENU=Calculate Plan];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung zur Berechnung eines Beschaffungsplans für Artikel und Lagerhaltungsdaten, deren Feld "Beschaffungsmethode" auf "Einkauf" oder "Umlagerung" gesetzt ist.;
+                                 ENU=Use a batch job to help you calculate a supply plan for items and stockkeeping units that have the Replenishment System field set to Purchase or Transfer.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculatePlan;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CalculatePlan.SetTemplAndWorksheet("Worksheet Template Name","Journal Batch Name");
+                                 CalculatePlan.RUNMODAL;
+                                 CLEAR(CalculatePlan);
+                               END;
+                                }
+      { 33      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Direktlieferung;
+                                 ENU=Drop Shipment];
+                      Image=Delivery }
+      { 34      ;3   ;Action    ;
+                      AccessByPermission=TableData 223=R;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aufträge &holen;
+                                 ENU=Get &Sales Orders];
+                      ToolTipML=[DEU=Kopiert Verkaufszeilen in den Bestellvorschlag. Sie können die Stapelverarbeitung verwenden, um Zeilen in einem Bestellvorschlag aus Verkaufszeilen für Direktlieferungen oder Spezialaufträge zu erzeugen.;
+                                 ENU=Copy sales lines to the requisition worksheet. You can use the batch job to create requisition worksheet proposal lines from sales lines for drop shipments or special orders.];
+                      ApplicationArea=#Jobs;
+                      Image=Order;
+                      OnAction=BEGIN
+                                 GetSalesOrder.SetReqWkshLine(Rec,0);
+                                 GetSalesOrder.RUNMODAL;
+                                 CLEAR(GetSalesOrder);
+                               END;
+                                }
+      { 35      ;3   ;Action    ;
+                      AccessByPermission=TableData 110=R;
+                      CaptionML=[DEU=&Auftrag;
+                                 ENU=Sales &Order];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Verkaufsauftrag für einen Artikel, der direkt vom Kreditor an den Debitor geliefert wird. Das Kontrollkästchen "Direktlieferung" muss in der Verkaufsauftragszeile aktiviert sein, und das Feld mit der Kreditorennummer auf der Artikelkarte muss ausgefüllt sein.;
+                                 ENU=Create a new sales order for an item that is shipped directly from the vendor to the customer. The Drop Shipment check box must be selected on the sales order line, and the Vendor No. field must be filled on the item card.];
+                      ApplicationArea=#Jobs;
+                      Image=Document;
+                      OnAction=BEGIN
+                                 SalesHeader.SETRANGE("No.","Sales Order No.");
+                                 SalesOrder.SETTABLEVIEW(SalesHeader);
+                                 SalesOrder.EDITABLE := FALSE;
+                                 SalesOrder.RUN;
+                               END;
+                                }
+      { 52      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Spezialauftrag;
+                                 ENU=Special Order];
+                      Image=SpecialOrder }
+      { 53      ;3   ;Action    ;
+                      AccessByPermission=TableData 223=R;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aufträge &holen;
+                                 ENU=Get &Sales Orders];
+                      ToolTipML=[DEU=Kopiert Verkaufszeilen in den Bestellvorschlag. Sie können die Stapelverarbeitung verwenden, um Zeilen in einem Bestellvorschlag aus Verkaufszeilen für Direktlieferungen oder Spezialaufträge zu erzeugen.;
+                                 ENU=Copy sales lines to the requisition worksheet. You can use the batch job to create requisition worksheet proposal lines from sales lines for drop shipments or special orders.];
+                      ApplicationArea=#Jobs;
+                      Image=Order;
+                      OnAction=BEGIN
+                                 GetSalesOrder.SetReqWkshLine(Rec,1);
+                                 GetSalesOrder.RUNMODAL;
+                                 CLEAR(GetSalesOrder);
+                               END;
+                                }
+      { 75      ;3   ;Action    ;
+                      AccessByPermission=TableData 110=R;
+                      CaptionML=[DEU=&Auftrag;
+                                 ENU=Sales &Order];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Verkaufsauftrag für einen Artikel, der direkt vom Kreditor an den Debitor geliefert wird. Das Kontrollkästchen "Direktlieferung" muss in der Verkaufsauftragszeile aktiviert sein, und das Feld mit der Kreditorennummer auf der Artikelkarte muss ausgefüllt sein.;
+                                 ENU=Create a new sales order for an item that is shipped directly from the vendor to the customer. The Drop Shipment check box must be selected on the sales order line, and the Vendor No. field must be filled on the item card.];
+                      ApplicationArea=#Jobs;
+                      Image=Document;
+                      OnAction=BEGIN
+                                 SalesHeader.SETRANGE("No.","Sales Order No.");
+                                 SalesOrder.SETTABLEVIEW(SalesHeader);
+                                 SalesOrder.EDITABLE := FALSE;
+                                 SalesOrder.RUN;
+                               END;
+                                }
+      { 81      ;2   ;Separator  }
+      { 90      ;2   ;Action    ;
+                      Name=Reserve;
+                      CaptionML=[DEU=Re&servieren;
+                                 ENU=&Reserve];
+                      ToolTipML=[DEU=Reserviert mindestens eine Einheit des Artikels in der Projektplanungszeile, entweder aus dem Lagerbestand oder aus der eingehenden Lieferung.;
+                                 ENU=Reserve one or more units of the item on the job planning line, either from inventory or from incoming supply.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Reserve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SAVERECORD;
+                                 ShowReservation;
+                               END;
+                                }
+      { 37      ;2   ;Action    ;
+                      Name=CarryOutActionMessage;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Ereignismeldung durch&führen;
+                                 ENU=Carry &Out Action Message];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um aus den Bestellvorschlägen tatsächliche Beschaffungsaufträge zu erstellen.;
+                                 ENU=Use a batch job to help you create actual supply orders from the order proposals.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CarryOutActionMessage;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PerformAction@1001 : Report 493;
+                               BEGIN
+                                 PerformAction.SetReqWkshLine(Rec);
+                                 PerformAction.RUNMODAL;
+                                 PerformAction.GetReqWkshLine(Rec);
+                                 CurrentJnlBatchName := GETRANGEMAX("Journal Batch Name");
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bedarfsverursacher;
+                                 ENU=Order Tracking];
+                      Image=OrderTracking }
+      { 80      ;2   ;Action    ;
+                      CaptionML=[DEU=&Bedarfsverursacher;
+                                 ENU=Order &Tracking];
+                      ToolTipML=[DEU=Verfolgt die Verbindung eines Vorrats zum entsprechenden Bedarf. So können Sie den ursprünglichen Bedarf finden, anhand dessen ein spezifischer Fertigungsauftrag oder eine Bestellung erstellt wurde.;
+                                 ENU=Tracks the connection of a supply to its corresponding demand. This can help you find the original demand that created a specific production order or purchase order.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OrderTracking;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TrackingForm@1001 : Page 99000822;
+                               BEGIN
+                                 TrackingForm.SetReqLine(Rec);
+                                 TrackingForm.RUNMODAL;
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1901091106;1 ;Action    ;
+                      CaptionML=[DEU=Lager - Verfügbarkeit;
+                                 ENU=Inventory Availability];
+                      ToolTipML=[DEU=Zeigt eine Liste der Lagerbestände der einzelnen Artikel und viele weitere Informationen an: Menge in Verkaufsaufträgen, Menge in Einkaufsbestellungen, Bestellrückstand bei Kreditoren, Minimalbestand und ob eine Wiederbestellung vorliegt. Die Liste kann z. B. als Basis für die Entscheidung dienen, wann Artikel eingekauft werden sollen.;
+                                 ENU=View a list of the individual items' inventory and much other information about them: quantity on sales order, quantity on purchase order, back orders from vendors, minimum inventory, and whether there is a reorder. The list can be used, for example, as the basis for deciding when to purchase items.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 705;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1901254106;1 ;Action    ;
+                      CaptionML=[DEU=Status;
+                                 ENU=Status];
+                      ToolTipML=[DEU=Zeigt den Status des Vorschlags an.;
+                                 ENU=View the status of the worksheet.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 706;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1906212206;1 ;Action    ;
+                      CaptionML=[DEU=Lager - Verfügbarkeitsplan;
+                                 ENU=Inventory - Availability Plan];
+                      ToolTipML=[DEU=Zeigt eine Liste mit der Menge eines jeden Artikels in Debitorenaufträgen, Bestellungen und Umlagerungsaufträgen sowie die verfügbare Menge im Lagerbestand an. Die Liste ist in Spalten unterteilt, die sechs Perioden mit dem jeweiligen Start- und Enddatum sowie die Zeiträume vor und nach diesen Perioden abdecken. Es empfiehlt sich, diese Liste bei der Lagereinkaufsplanung zu verwenden.;
+                                 ENU=View a list of the quantity of each item in customer, purchase, and transfer orders and the quantity available in inventory. The list is divided into columns that cover six periods with starting and ending dates as well as the periods before and after those periods. The list is useful when you are planning your inventory purchases.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 707;
+                      Promoted=Yes;
+                      Image=ItemAvailability;
+                      PromotedCategory=Report }
+      { 1903262806;1 ;Action    ;
+                      CaptionML=[DEU=Lager - Auftragsbestand;
+                                 ENU=Inventory Order Details];
+                      ToolTipML=[DEU=Zeigt eine Liste der Aufträge an, deren Warenein- oder -ausgang noch nicht gebucht wurde, sowie die Artikel in Aufträgen. Er zeigt die Auftragsnummer, den Namen des Debitors, das Warenausgangsdatum, die Menge, die Menge in Rückstand, die Restauftragsmenge und den Verkaufspreis sowie einen möglichen Rabattprozentsatz und -betrag. Die Menge in Rückstand und die Restauftragsmenge sowie der Betrag werden für jeden Artikel summiert. Diese Liste kann verwendet werden, um herauszufinden, ob es zurzeit Lieferprobleme gibt oder ob Lieferprobleme zu erwarten sind.;
+                                 ENU=View a list of the orders that have not yet been shipped or received and the items in the orders. It shows the order number, customer's name, shipment date, order quantity, quantity on back order, outstanding quantity and unit price, as well as possible discount percentage and amount. The quantity on back order and outstanding quantity and amount are totaled for each item. The list can be used to find out whether there are currently shipment problems or any can be expected.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 708;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1904739806;1 ;Action    ;
+                      CaptionML=[DEU=Lager - Bestellungen;
+                                 ENU=Inventory Purchase Orders];
+                      RunObject=Report 709;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 25  ;1   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             ReqJnlManagement.CheckName(CurrentJnlBatchName,Rec);
+                             CurrentJnlBatchNameOnAfterVali;
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           ReqJnlManagement.LookupName(CurrentJnlBatchName,Rec);
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Bestellvorschlagszeile an, die Sie erstellen.;
+                           ENU=Specifies the type of requisition worksheet line you are creating.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos oder Artikels an, die in der Zeile eingegeben wird.;
+                           ENU=Specifies the number of the general ledger account or item to be entered on the line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+                            }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Aktion an, die unternommen werden soll, um die Bedarfssituation auszugleichen.;
+                           ENU=Specifies an action to take to rebalance the demand-supply situation.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Action Message" }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die für die Zeile vorgeschlagene Ereignismeldung akzeptiert werden soll.;
+                           ENU=Specifies whether to accept the action message proposed for the line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Accept Action Message" }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
+                           ENU=Specifies a variant code for the item.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt beschreibenden Text für den Posten an.;
+                           ENU=Specifies text that describes the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Description }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzlichen Text an, der den Posten oder die Bemerkung über die Bestellvorschlagszeile beschreibt.;
+                           ENU=Specifies additional text describing the entry, or a remark about the requisition worksheet line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 92  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus der Artikel umgelagert wird.;
+                           ENU=Specifies the code of the location that the item will be transferred from.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Transfer-from Code";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die bestellten Artikel registriert werden.;
+                           ENU=Specifies a code for an inventory location where the items that are being ordered will be registered.];
+                SourceExpr="Location Code" }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die im Fertigungsauftrag oder in der Bestellung angegebene Menge an, wenn eine Ereignismeldung eine Mengenänderung für einen Auftrag vorschlägt.;
+                           ENU=Specifies the quantity stated on the production or purchase order, when an action message proposes to change the quantity on an order.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Quantity" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels an.;
+                           ENU=Specifies the number of units of the item.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Quantity }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an, der zum Ermitteln des VK-Preises verwendet wird.;
+                           ENU=Specifies the unit of measure code used to determine the unit price.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit of Measure Code" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EK-Preis dieses Artikels an.;
+                           ENU=Specifies the direct unit cost of this item.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Direct Unit Cost" }
+
+    { 27  ;2   ;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Gibt den Währungscode für die Bestellvorschlagszeilen an.;
+                           ENU=Specifies the currency code for the requisition lines.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor",WORKDATE);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabattprozentsatz zum Berechnen des Einkaufszeilenrabatts an.;
+                           ENU=Specifies the discount percentage used to calculate the purchase line discount.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Line Discount %";
+                Visible=FALSE }
+
+    { 73  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das im Fertigungsauftrag oder in der Bestellung angegebene Fälligkeitsdatum an, wenn eine Ereignismeldung eine Neuberechnung für einen Auftrag vorschlägt.;
+                           ENU=Specifies the due date stated on the production or purchase order, when an action message proposes to reschedule an order.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Original Due Date" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das erwartete Lieferdatum der Artikel an.;
+                           ENU=Specifies the date when you can expect to receive the items.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Due Date" }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Bestelldatum an, das für die Bestellvorschlagszeile gilt.;
+                           ENU=Specifies the order date that will apply to the requisition worksheet line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Order Date";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Artikel in der Bestellung liefern wird.;
+                           ENU=Specifies the number of the vendor who will ship the items in the purchase order.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Vendor No.";
+                OnValidate=BEGIN
+                             ReqJnlManagement.GetDescriptionAndRcptName(Rec,Description2,BuyFromVendorName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer des Kreditors für diesen Artikel an.;
+                           ENU=Specifies the vendor's item number for this item.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Vendor Item No." }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bestelladresscode an, der mit der Bestelladresse des jeweiligen Kreditors verknüpft ist.;
+                           ENU=Specifies the order address code linked to the relevant vendor's order address.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Order Address Code";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, für den die Artikel in der Einkaufszeile bestellt werden, wenn es sich um eine Direktlieferung handelt.;
+                           ENU=Specifies the number of the customer for whom the purchase line items will be ordered, if the line is a drop shipment.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Sell-to Customer No.";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lief. an Code für den Debitor an, für den die Artikel in der Einkaufszeile bestellt werden, wenn es sich um eine Direktlieferung handelt.;
+                           ENU=Specifies the ship-to code for the customer for which the purchase line items will be ordered, if the line is a drop shipment.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ship-to Code";
+                Visible=FALSE }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Wert an, wenn Sie den Fertigungsauftrag berechnen.;
+                           ENU=Specifies a value when you calculate the production order.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Prod. Order No.";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Artikel in der Zeile bestellt.;
+                           ENU=Specifies the ID of the user who is ordering the items on the line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Requester ID";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Artikel in der Zeile für den Einkauf genehmigt wurden.;
+                           ENU=Specifies whether the items on the line have been approved for purchase.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Confirmed;
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
+                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
+                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 300 ;2   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 302 ;2   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 304 ;2   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 306 ;2   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 308 ;2   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 310 ;2   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+    { 79  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des relevanten Fertigungsauftrags oder der Bestellung an.;
+                           ENU=Specifies the number of the relevant production or purchase order.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ref. Order No.";
+                Visible=FALSE }
+
+    { 85  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Auftrag eine Bestellung, ein Fertigungsauftrag oder ein Umlagerungsauftrag ist.;
+                           ENU=Specifies whether the order is a purchase order, a production order, or a transfer order.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ref. Order Type";
+                Visible=FALSE }
+
+    { 89  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Art Auftrag verwendet werden soll, um Ersatzaufträge und Auftragsvorschläge zu erstellen.;
+                           ENU=Specifies which kind of order to use to create replenishment orders and order proposals.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Replenishment System" }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Bestellzeile oder Fertigungsauftragszeile an.;
+                           ENU=Specifies the number of the purchase or production order line.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ref. Line No.";
+                Visible=FALSE }
+
+    { 94  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das durch die Bestellvorschlagszeile dargestellte Angebot bei der Berechnung von Aktionsmeldungen durch das Planungssystem berücksichtigt wird.;
+                           ENU=Specifies whether the supply, represented by the requisition worksheet line, is considered by the planning system, when calculating action messages.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Planning Flexibility";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Rahmenbestellung für den Artikel in der Bestellvorschlagszeile vorhanden ist.;
+                           ENU=Specifies if a blanket purchase order exists for the item on the requisition line.];
+                ApplicationArea=#Jobs;
+                BlankZero=Yes;
+                SourceExpr="Blanket Purch. Order Exists";
+                Visible=False }
+
+    { 20  ;1   ;Group      }
+
+    { 1901776201;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1902759801;3;Group  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description] }
+
+    { 21  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt einen zusätzlichen Teil der Beschreibung des Arbeitsblatts an.;
+                           ENU=Specifies an additional part of the worksheet description.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Description2;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 1901652601;3;Group  ;
+                CaptionML=[DEU=Eink. von Name;
+                           ENU=Buy-from Vendor Name] }
+
+    { 23  ;4   ;Field     ;
+                CaptionML=[DEU=Eink. von Name;
+                           ENU=Buy-from Vendor Name];
+                ToolTipML=[DEU=Legt den Kreditor den Werten in den Feldern "Belegnr." und "Belegart" entsprechend fest.;
+                           ENU=Specifies the vendor according to the values in the Document No. and Document Type fields.];
+                ApplicationArea=#Jobs;
+                SourceExpr=BuyFromVendorName;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1903326807;1;Part   ;
+                ApplicationArea=#Jobs;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9090;
+                Visible=TRUE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      SalesHeader@1000 : Record 36;
+      GetSalesOrder@1004 : Report 698;
+      CalculatePlan@1003 : Report 699;
+      ReqJnlManagement@1005 : Codeunit 330;
+      ItemAvailFormsMgt@1011 : Codeunit 353;
+      ChangeExchangeRate@1002 : Page 511;
+      SalesOrder@1001 : Page 42;
+      CurrentJnlBatchName@1006 : Code[10];
+      Description2@1007 : Text[50];
+      BuyFromVendorName@1008 : Text[50];
+      ShortcutDimCode@1009 : ARRAY [8] OF Code[20];
+      OpenedFromBatch@1010 : Boolean;
+
+    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
+    BEGIN
+      CurrPage.SAVERECORD;
+      ReqJnlManagement.SetName(CurrentJnlBatchName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

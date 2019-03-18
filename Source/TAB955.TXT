@@ -1,0 +1,116 @@
+﻿OBJECT Table 955 Time Sheet Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.13;
+    Time=12:00:00;
+    Version List=NAVW17.10;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               TimeSheetDetailArchive@1001 : Record 956;
+               TimeSheetCmtLineArchive@1000 : Record 957;
+             BEGIN
+               TimeSheetDetailArchive.SETRANGE("Time Sheet No.","Time Sheet No.");
+               TimeSheetDetailArchive.SETRANGE("Time Sheet Line No.","Line No.");
+               TimeSheetDetailArchive.DELETEALL;
+
+               TimeSheetCmtLineArchive.SETRANGE("No.","Time Sheet No.");
+               TimeSheetCmtLineArchive.SETRANGE("Time Sheet Line No.","Line No.");
+               TimeSheetCmtLineArchive.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Archiv für Arbeitszeittabellenzeile;
+               ENU=Time Sheet Line Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Time Sheet No.      ;Code20        ;TableRelation="Time Sheet Header Archive";
+                                                   CaptionML=[DEU=Arbeitszeittabelle - Nr.;
+                                                              ENU=Time Sheet No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Time Sheet Starting Date;Date      ;CaptionML=[DEU=Arbeitszeittabelle - Startdatum;
+                                                              ENU=Time Sheet Starting Date];
+                                                   Editable=No }
+    { 5   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Ressource,Projekt,Service,Abwesenheit,Montageauftrag";
+                                                                    ENU=" ,Resource,Job,Service,Absence,Assembly Order"];
+                                                   OptionString=[ ,Resource,Job,Service,Absence,Assembly Order] }
+    { 6   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 7   ;   ;Job Task No.        ;Code20        ;TableRelation="Job Task"."Job Task No." WHERE (Job No.=FIELD(Job No.));
+                                                   CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job Task No.] }
+    { 9   ;   ;Cause of Absence Code;Code10       ;TableRelation="Cause of Absence";
+                                                   CaptionML=[DEU=Code Abwesenheitsgrund;
+                                                              ENU=Cause of Absence Code] }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Work Type Code      ;Code10        ;TableRelation="Work Type";
+                                                   CaptionML=[DEU=Arbeitstypencode;
+                                                              ENU=Work Type Code] }
+    { 12  ;   ;Approver ID         ;Code50        ;TableRelation="User Setup";
+                                                   CaptionML=[DEU=Genehmiger-ID;
+                                                              ENU=Approver ID];
+                                                   Editable=No }
+    { 13  ;   ;Service Order No.   ;Code20        ;TableRelation=IF (Posted=CONST(No)) "Service Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Serviceauftragsnr.;
+                                                              ENU=Service Order No.] }
+    { 14  ;   ;Service Order Line No.;Integer     ;CaptionML=[DEU=Serviceauftragszeilennr.;
+                                                              ENU=Service Order Line No.] }
+    { 15  ;   ;Total Quantity      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Time Sheet Detail Archive".Quantity WHERE (Time Sheet No.=FIELD(Time Sheet No.),
+                                                                                                               Time Sheet Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Gesamtmenge;
+                                                              ENU=Total Quantity];
+                                                   Editable=No }
+    { 17  ;   ;Chargeable          ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Fakturierbar;
+                                                              ENU=Chargeable] }
+    { 18  ;   ;Assembly Order No.  ;Code20        ;TableRelation=IF (Posted=CONST(No)) "Assembly Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Montageauftragsnr.;
+                                                              ENU=Assembly Order No.] }
+    { 19  ;   ;Assembly Order Line No.;Integer    ;CaptionML=[DEU=Montageauftragszeilennr.;
+                                                              ENU=Assembly Order Line No.] }
+    { 20  ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Übermittelt,Abgelehnt,Genehmigt;
+                                                                    ENU=Open,Submitted,Rejected,Approved];
+                                                   OptionString=Open,Submitted,Rejected,Approved;
+                                                   Editable=No }
+    { 21  ;   ;Approved By         ;Code50        ;TableRelation="User Setup";
+                                                   CaptionML=[DEU=Genehmigt von;
+                                                              ENU=Approved By];
+                                                   Editable=No }
+    { 22  ;   ;Approval Date       ;Date          ;CaptionML=[DEU=Genehmigungsdatum;
+                                                              ENU=Approval Date];
+                                                   Editable=No }
+    { 23  ;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
+                                                              ENU=Posted];
+                                                   Editable=No }
+    { 26  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Time Sheet Comment Line" WHERE (No.=FIELD(Time Sheet No.),
+                                                                                                      Time Sheet Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Time Sheet No.,Line No.                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

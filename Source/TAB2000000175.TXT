@@ -1,0 +1,59 @@
+﻿OBJECT Table 2000000175 Scheduled Task
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Geplante Aufgabe;
+               ENU=Scheduled Task];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;User ID             ;GUID          ;CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 3   ;   ;User Name           ;Text50        ;CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name] }
+    { 4   ;   ;User Language ID    ;Integer       ;CaptionML=[DEU=ID der Benutzersprache;
+                                                              ENU=User Language ID] }
+    { 5   ;   ;User Format ID      ;Integer       ;CaptionML=[DEU=Benutzerformat-ID;
+                                                              ENU=User Format ID] }
+    { 6   ;   ;User Time Zone      ;Text32        ;CaptionML=[DEU=Zeitzone Benutzer;
+                                                              ENU=User Time Zone] }
+    { 10  ;   ;Company             ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 11  ;   ;Is Ready            ;Boolean       ;CaptionML=[DEU=Ist bereit;
+                                                              ENU=Is Ready] }
+    { 12  ;   ;Not Before          ;DateTime      ;CaptionML=[DEU=Nicht vor;
+                                                              ENU=Not Before] }
+    { 20  ;   ;Run Codeunit        ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
+                                                   CaptionML=[DEU=Codeunit ausführen;
+                                                              ENU=Run Codeunit] }
+    { 21  ;   ;Failure Codeunit    ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Codeunit));
+                                                   CaptionML=[DEU=Fehler-Codeunit;
+                                                              ENU=Failure Codeunit] }
+    { 22  ;   ;Record              ;RecordID      ;CaptionML=[DEU=Datensatz;
+                                                              ENU=Record] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

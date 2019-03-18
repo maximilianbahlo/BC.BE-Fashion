@@ -1,0 +1,111 @@
+﻿OBJECT Page 5348 CRM Product List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Microsoft Dynamics CRM-Produkte;
+               ENU=Microsoft Dynamics CRM Products];
+    SourceTable=Table5348;
+    SourceTableView=SORTING(ProductNumber);
+    PageType=List;
+    OnInit=BEGIN
+             CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
+           END;
+
+    OnAfterGetRecord=VAR
+                       CRMIntegrationRecord@1000 : Record 5331;
+                       RecordID@1001 : RecordID;
+                     BEGIN
+                       IF CRMIntegrationRecord.FindRecordIDFromID(ProductId,DATABASE::Item,RecordID) OR
+                          CRMIntegrationRecord.FindRecordIDFromID(ProductId,DATABASE::Resource,RecordID)
+                       THEN
+                         IF CurrentlyCoupledCRMProduct.ProductId = ProductId THEN BEGIN
+                           Coupled := 'Current';
+                           FirstColumnStyle := 'Strong';
+                         END ELSE BEGIN
+                           Coupled := 'Yes';
+                           FirstColumnStyle := 'Subordinate';
+                         END
+                       ELSE BEGIN
+                         Coupled := 'No';
+                         FirstColumnStyle := 'None';
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Produktnummer;
+                           ENU=Product Number];
+                ApplicationArea=#Suite;
+                SourceExpr=ProductNumber;
+                StyleExpr=FirstColumnStyle }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Preis;
+                           ENU=Price];
+                ApplicationArea=#Suite;
+                SourceExpr=Price }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Einstandspreis (fest);
+                           ENU=Standard Cost];
+                ApplicationArea=#Suite;
+                SourceExpr=StandardCost }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Aktuelle Kosten;
+                           ENU=Current Cost];
+                ToolTipML=[DEU=Gibt den Einstandspreis des Artikels an.;
+                           ENU=Specifies the item's unit cost.];
+                ApplicationArea=#Suite;
+                SourceExpr=CurrentCost }
+
+    { 3   ;2   ;Field     ;
+                Name=Coupled;
+                CaptionML=[DEU=Gekoppelt;
+                           ENU=Coupled];
+                ToolTipML=[DEU=Gibt an, ob der Dynamics CRM-Datensatz mit Dynamics NAV gekoppelt ist.;
+                           ENU=Specifies if the Dynamics CRM record is coupled to Dynamics NAV.];
+                ApplicationArea=#Suite;
+                SourceExpr=Coupled }
+
+  }
+  CODE
+  {
+    VAR
+      CurrentlyCoupledCRMProduct@1003 : Record 5348;
+      Coupled@1001 : Text;
+      FirstColumnStyle@1004 : Text;
+
+    PROCEDURE SetCurrentlyCoupledCRMProduct@2(CRMProduct@1000 : Record 5348);
+    BEGIN
+      CurrentlyCoupledCRMProduct := CRMProduct;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,148 @@
+﻿OBJECT Page 7319 Warehouse Journal Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Logistik Buch.-Blattzeilen;
+               ENU=Warehouse Journal Lines];
+    SourceTable=Table7311;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage an, die für die Zeile gilt.;
+                           ENU=Specifies the name of the journal template that applies to the line.];
+                SourceExpr="Journal Template Name";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Buch.-Blatts an, das für die Zeile gilt.;
+                           ENU=Specifies the name of the journal batch that applies to the line.];
+                SourceExpr="Journal Batch Name";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Logistik Buch.-Blattzeile an.;
+                           ENU=Specifies the number of the warehouse journal line.];
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Transaktion an, die in der Zeile registriert wird.;
+                           ENU=Specifies the type of transaction that will be registered from the line.];
+                SourceExpr="Entry Type" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode an, auf den die Buch.-Blattzeile angewendet wird.;
+                           ENU=Specifies the code of the location to which the journal line applies.];
+                SourceExpr="Location Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, aus der der Artikel in der Buch.-Blattzeile entnommen wird.;
+                           ENU=Specifies the code of the zone from which the item on the journal line is taken.];
+                SourceExpr="From Zone Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, aus dem der Artikel in der Buch.-Blattzeile entnommen wird.;
+                           ENU=Specifies the code of the bin from which the item on the journal line is taken.];
+                SourceExpr="From Bin Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels in der Buch.-Blattzeile an.;
+                           ENU=Specifies the number of the item on the journal line.];
+                SourceExpr="Item No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten in der Ausgleichserfassung (positiv oder negativ) oder in der Umlagerung an.;
+                           ENU=Specifies the number of units of the item in the adjustment (positive or negative) or the reclassification.];
+                SourceExpr=Quantity }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge als absolute (positive) Zahl in der Basiseinheit an.;
+                           ENU=Specifies the quantity expressed as an absolute (positive) number, in the base unit of measure.];
+                SourceExpr="Qty. (Absolute, Base)";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in die der Artikel aus der Buch.-Blattzeile umgelagert wird.;
+                           ENU=Specifies the code of the zone to which the item on the journal line will be moved.];
+                SourceExpr="To Zone Code" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, in den der Artikel aus der Buch.-Blattzeile umgelagert wird.;
+                           ENU=Specifies the code of the bin to which the item on the journal line will be moved.];
+                SourceExpr="To Bin Code" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode für die Logistik Buch.-Blattzeile an.;
+                           ENU=Specifies the reason code for the warehouse journal line.];
+                SourceExpr="Reason Code" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel dieser Logistik Buch.-Blattzeile an.;
+                           ENU=Specifies the total cubage of the items on the warehouse journal line.];
+                SourceExpr=Cubage;
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gesamtgewicht der Artikel dieser Logistik Buch.-Blattzeile an.;
+                           ENU=Specifies the total weight of items on the warehouse journal line.];
+                SourceExpr=Weight;
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Logistik Buch.-Blattzeile erzeugt hat.;
+                           ENU=Specifies the User ID of the user who created the warehouse journal line.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikelvariante an.;
+                           ENU=Specifies the code of the item variant.];
+                SourceExpr="Variant Code" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Basiseinheiten an, die der Einheit des Artikels in dieser Buch.-Blattzeile entsprechen.;
+                           ENU=Specifies the number of base units of measure in the unit of measure specified for the item on the journal line.];
+                SourceExpr="Qty. per Unit of Measure" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Maßeinheit für diesen Artikel an.;
+                           ENU=Specifies the code of the unit of measure for this item.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

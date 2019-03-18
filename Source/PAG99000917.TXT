@@ -1,0 +1,105 @@
+﻿OBJECT Page 99000917 Report Selection - Prod. Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsauswahl - FA;
+               ENU=Report Selection - Prod. Order];
+    SaveValues=Yes;
+    SourceTable=Table77;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 SetUsageFilter(FALSE);
+               END;
+
+    OnNewRecord=BEGIN
+                  NewRecord;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Field     ;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                OptionCaptionML=[DEU=Arbeitsschein,Material & Beschaffung,Fehlteileliste,Gantt-Diagramm,Fertigungsauftrag;
+                                 ENU=Job Card,Mat. & Requisition,Shortage List,Gantt Chart,Prod. Order];
+                SourceExpr=ReportUsage2;
+                OnValidate=BEGIN
+                             SetUsageFilter(TRUE);
+                           END;
+                            }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position des Berichts in der Druckreihenfolge anzeigt.;
+                           ENU=Specifies a number that indicates where this report is in the printing order.];
+                SourceExpr=Sequence }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Berichts-ID des Berichts an, der gedruckt werden soll.;
+                           ENU=Specifies the report ID of the report that the program will print.];
+                SourceExpr="Report ID";
+                LookupPageID=Objects }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
+                           ENU=Specifies the name of the report.];
+                SourceExpr="Report Caption" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ReportUsage2@1000 : 'Job Card,Mat. & Requisition,Shortage List,Gantt Chart,Prod. Order';
+
+    LOCAL PROCEDURE SetUsageFilter@1(ModifyRec@1000 : Boolean);
+    BEGIN
+      IF ModifyRec THEN
+        IF MODIFY THEN;
+      FILTERGROUP(2);
+      CASE ReportUsage2 OF
+        ReportUsage2::"Job Card":
+          SETRANGE(Usage,Usage::M1);
+        ReportUsage2::"Mat. & Requisition":
+          SETRANGE(Usage,Usage::M2);
+        ReportUsage2::"Shortage List":
+          SETRANGE(Usage,Usage::M3);
+        ReportUsage2::"Gantt Chart":
+          SETRANGE(Usage,Usage::M4);
+        ReportUsage2::"Prod. Order":
+          SETRANGE(Usage,Usage::"Prod. Order");
+      END;
+      FILTERGROUP(0);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

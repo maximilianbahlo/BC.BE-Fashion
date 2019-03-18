@@ -1,0 +1,480 @@
+﻿OBJECT Table 1226 Payment Export Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF NOT PreserveNonLatinCharacters THEN
+                 PaymentExportConvertToLatin;
+             END;
+
+    CaptionML=[DEU=Zahlungsexportdaten;
+               ENU=Payment Export Data];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Data Exch Entry No. ;Integer       ;TableRelation="Data Exch.";
+                                                   CaptionML=[DEU=Datenaustausch-Postennr.;
+                                                              ENU=Data Exch Entry No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Data Exch. Line Def Code;Code20    ;CaptionML=[DEU=Datenaustausch-Zeilendefinitionscode;
+                                                              ENU=Data Exch. Line Def Code] }
+    { 5   ;   ;General Journal Template;Code10    ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Fibu Buch.-Blattvorlage;
+                                                              ENU=General Journal Template] }
+    { 6   ;   ;General Journal Batch Name;Code10  ;TableRelation="Gen. Journal Batch";
+                                                   CaptionML=[DEU=Fibu Buch.-Blattname;
+                                                              ENU=General Journal Batch Name] }
+    { 7   ;   ;General Journal Line No.;Integer   ;CaptionML=[DEU=Fibu Buch.-Blattzeilennr.;
+                                                              ENU=General Journal Line No.] }
+    { 28  ;   ;Sender Bank Name - Data Conv.;Text50;
+                                                   CaptionML=[DEU=Name der Absenderbank - Datenkonvertierung;
+                                                              ENU=Sender Bank Name - Data Conv.] }
+    { 29  ;   ;Sender Bank Name    ;Text50        ;CaptionML=[DEU=Name der Absenderbank;
+                                                              ENU=Sender Bank Name] }
+    { 30  ;   ;Sender Bank Account Code;Code20    ;TableRelation="Bank Account";
+                                                   CaptionML=[DEU=Bankkontocode des Absenders;
+                                                              ENU=Sender Bank Account Code] }
+    { 31  ;   ;Sender Bank Account No.;Text50     ;CaptionML=[DEU=Bankkontonr. des Absenders;
+                                                              ENU=Sender Bank Account No.] }
+    { 32  ;   ;Sender Bank Account Currency;Code10;TableRelation=Currency;
+                                                   CaptionML=[DEU=Kontowährung der Absenderbank;
+                                                              ENU=Sender Bank Account Currency] }
+    { 33  ;   ;Sender Bank Country/Region;Code10  ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Land/Region Absenderbank;
+                                                              ENU=Sender Bank Country/Region] }
+    { 34  ;   ;Sender Bank BIC     ;Code35        ;CaptionML=[DEU=BIC Absenderbank;
+                                                              ENU=Sender Bank BIC] }
+    { 35  ;   ;Sender Bank Clearing Std.;Text50   ;TableRelation="Bank Clearing Standard";
+                                                   CaptionML=[DEU=Clearing-Standard Absenderbank;
+                                                              ENU=Sender Bank Clearing Std.] }
+    { 36  ;   ;Sender Bank Clearing Code;Text50   ;CaptionML=[DEU=Clearing-Code Absenderbank;
+                                                              ENU=Sender Bank Clearing Code] }
+    { 37  ;   ;Sender Bank Address ;Text50        ;CaptionML=[DEU=Adresse Absenderbank;
+                                                              ENU=Sender Bank Address] }
+    { 38  ;   ;Sender Bank City    ;Text50        ;CaptionML=[DEU=Ort Absenderbank;
+                                                              ENU=Sender Bank City] }
+    { 39  ;   ;Sender Bank Post Code;Code20       ;CaptionML=[DEU=PLZ-Code Absenderbank;
+                                                              ENU=Sender Bank Post Code] }
+    { 40  ;   ;Recipient Name      ;Text50        ;CaptionML=[DEU=Name des Empfängers;
+                                                              ENU=Recipient Name] }
+    { 41  ;   ;Recipient Address   ;Text50        ;CaptionML=[DEU=Adresse des Empfängers;
+                                                              ENU=Recipient Address] }
+    { 42  ;   ;Recipient City      ;Text50        ;CaptionML=[DEU=Ort des Empfängers;
+                                                              ENU=Recipient City] }
+    { 43  ;   ;Recipient Post Code ;Code20        ;CaptionML=[DEU=PLZ-Code Empfänger;
+                                                              ENU=Recipient Post Code] }
+    { 44  ;   ;Recipient Country/Region Code;Code10;
+                                                   CaptionML=[DEU=Landes-/Regionscode Empfänger;
+                                                              ENU=Recipient Country/Region Code] }
+    { 45  ;   ;Recipient Email Address;Text80     ;CaptionML=[DEU=E-Mail-Adresse Empfänger;
+                                                              ENU=Recipient Email Address] }
+    { 46  ;   ;Recipient ID        ;Code20        ;CaptionML=[DEU=Empfänger-ID;
+                                                              ENU=Recipient ID] }
+    { 48  ;   ;Recipient Bank Clearing Std.;Text50;TableRelation="Bank Clearing Standard";
+                                                   CaptionML=[DEU=Clearing-Standard Empfängerbank;
+                                                              ENU=Recipient Bank Clearing Std.] }
+    { 49  ;   ;Recipient Bank Clearing Code;Text50;CaptionML=[DEU=Clearing-Code Empfängerbank;
+                                                              ENU=Recipient Bank Clearing Code] }
+    { 50  ;   ;Recipient Reg. No.  ;Code20        ;CaptionML=[DEU=Steuernr. Empfänger;
+                                                              ENU=Recipient Reg. No.] }
+    { 51  ;   ;Recipient Acc. No.  ;Code30        ;CaptionML=[DEU=Kontonr. Empfänger;
+                                                              ENU=Recipient Acc. No.] }
+    { 52  ;   ;Recipient Bank Acc. No.;Text50     ;CaptionML=[DEU=Bankkontonr. Empfänger;
+                                                              ENU=Recipient Bank Acc. No.] }
+    { 53  ;   ;Recipient Bank BIC  ;Code35        ;CaptionML=[DEU=BIC Empfängerbank;
+                                                              ENU=Recipient Bank BIC] }
+    { 54  ;   ;Recipient Bank Name ;Text50        ;CaptionML=[DEU=Name Empfängerbank;
+                                                              ENU=Recipient Bank Name] }
+    { 55  ;   ;Recipient Bank Address;Text50      ;CaptionML=[DEU=Adresse Empfängerbank;
+                                                              ENU=Recipient Bank Address] }
+    { 56  ;   ;Recipient Bank City ;Text50        ;CaptionML=[DEU=Ort Empfängerbank;
+                                                              ENU=Recipient Bank City] }
+    { 57  ;   ;Recipient Bank Country/Region;Code10;
+                                                   TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Land/Region Empfängerbank;
+                                                              ENU=Recipient Bank Country/Region] }
+    { 58  ;   ;Recipient Creditor No.;Code20      ;CaptionML=[DEU=Empfänger-Gläubiger-Identifikationsnummer;
+                                                              ENU=Recipient Creditor No.] }
+    { 59  ;   ;Recipient Bank Post Code;Code20    ;CaptionML=[DEU=PLZ-Code Empfängerbank;
+                                                              ENU=Recipient Bank Post Code] }
+    { 60  ;   ;Message Type        ;Code1         ;CaptionML=[DEU=Nachrichtentyp;
+                                                              ENU=Message Type] }
+    { 61  ;   ;Letter to Sender    ;Code1         ;CaptionML=[DEU=Brief an Absender;
+                                                              ENU=Letter to Sender] }
+    { 63  ;   ;Recipient Acknowledgement;Code1    ;CaptionML=[DEU=Bestätigung Empfänger;
+                                                              ENU=Recipient Acknowledgement] }
+    { 64  ;   ;Short Advice        ;Text35        ;CaptionML=[DEU=Kurze Anweisung;
+                                                              ENU=Short Advice] }
+    { 65  ;   ;Message to Recipient 1;Text140     ;CaptionML=[DEU=Nachricht an Empfänger 1;
+                                                              ENU=Message to Recipient 1] }
+    { 66  ;   ;Message to Recipient 2;Text140     ;CaptionML=[DEU=Nachricht an Empfänger 2;
+                                                              ENU=Message to Recipient 2] }
+    { 80  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   DecimalPlaces=2:2 }
+    { 81  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 82  ;   ;Transfer Date       ;Date          ;CaptionML=[DEU=Lastschriftdatum;
+                                                              ENU=Transfer Date] }
+    { 83  ;   ;Transfer Type       ;Code1         ;CaptionML=[DEU=Umlagerungstyp;
+                                                              ENU=Transfer Type] }
+    { 84  ;   ;Payment Type        ;Text50        ;CaptionML=[DEU=Zahlungsart;
+                                                              ENU=Payment Type] }
+    { 85  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 87  ;   ;Recipient Reference ;Code35        ;CaptionML=[DEU=Referenz Empfänger;
+                                                              ENU=Recipient Reference] }
+    { 88  ;   ;Payment Reference   ;Code50        ;CaptionML=[DEU=Zahlungsreferenz;
+                                                              ENU=Payment Reference] }
+    { 89  ;   ;Invoice Amount      ;Decimal       ;CaptionML=[DEU=Rechnungsbetrag;
+                                                              ENU=Invoice Amount] }
+    { 90  ;   ;Invoice Date        ;Date          ;CaptionML=[DEU=Rechnungsdatum;
+                                                              ENU=Invoice Date] }
+    { 91  ;   ;Recipient County    ;Text30        ;CaptionML=[DEU=Landkreis Empfänger;
+                                                              ENU=Recipient County] }
+    { 92  ;   ;Recipient Bank County;Text30       ;CaptionML=[DEU=Landkreis Empfängerbank;
+                                                              ENU=Recipient Bank County] }
+    { 93  ;   ;Sender Bank County  ;Text30        ;CaptionML=[DEU=Landkreis Absenderbank;
+                                                              ENU=Sender Bank County] }
+    { 100 ;   ;Payment Information ID;Text50      ;CaptionML=[DEU=Zahlungsinformationen-ID;
+                                                              ENU=Payment Information ID] }
+    { 101 ;   ;End-to-End ID       ;Text50        ;CaptionML=[DEU=End-to-End-ID;
+                                                              ENU=End-to-End ID] }
+    { 102 ;   ;Message ID          ;Text35        ;CaptionML=[DEU=Meldungs-ID;
+                                                              ENU=Message ID] }
+    { 103 ;   ;SEPA Instruction Priority;Option   ;OnValidate=BEGIN
+                                                                CASE "SEPA Instruction Priority" OF
+                                                                  "SEPA Instruction Priority"::NORMAL:
+                                                                    "SEPA Instruction Priority Text" := 'NORM';
+                                                                  "SEPA Instruction Priority"::HIGH:
+                                                                    "SEPA Instruction Priority Text" := 'HIGH';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=SEPA-Anweisungspriorität;
+                                                              ENU=SEPA Instruction Priority];
+                                                   OptionCaptionML=[DEU=NORMAL,HIGH;
+                                                                    ENU=NORMAL,HIGH];
+                                                   OptionString=NORMAL,HIGH }
+    { 104 ;   ;SEPA Instruction Priority Text;Code4;
+                                                   CaptionML=[DEU=SEPA-Anweisungsprioritätstext;
+                                                              ENU=SEPA Instruction Priority Text];
+                                                   Editable=No }
+    { 105 ;   ;SEPA Payment Method ;Option        ;InitValue=TRF;
+                                                   OnValidate=BEGIN
+                                                                CASE "SEPA Payment Method" OF
+                                                                  "SEPA Payment Method"::CHK:
+                                                                    "SEPA Payment Method Text" := 'CHK';
+                                                                  "SEPA Payment Method"::TRF:
+                                                                    "SEPA Payment Method Text" := 'TRF';
+                                                                  "SEPA Payment Method"::TRA:
+                                                                    "SEPA Payment Method Text" := 'TRA';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=SEPA-Zahlungsform;
+                                                              ENU=SEPA Payment Method];
+                                                   OptionCaptionML=[DEU=CHK,TRF,TRA;
+                                                                    ENU=CHK,TRF,TRA];
+                                                   OptionString=CHK,TRF,TRA }
+    { 106 ;   ;SEPA Payment Method Text;Code3     ;CaptionML=[DEU=SEPA-Zahlungsformtext;
+                                                              ENU=SEPA Payment Method Text] }
+    { 107 ;   ;SEPA Batch Booking  ;Boolean       ;CaptionML=[DEU=SEPA-Stapelbuchung;
+                                                              ENU=SEPA Batch Booking] }
+    { 108 ;   ;SEPA Charge Bearer  ;Option        ;InitValue=SLEV;
+                                                   OnValidate=BEGIN
+                                                                CASE "SEPA Charge Bearer" OF
+                                                                  "SEPA Charge Bearer"::DEBT:
+                                                                    "SEPA Charge Bearer Text" := 'DEBT';
+                                                                  "SEPA Charge Bearer"::CRED:
+                                                                    "SEPA Charge Bearer Text" := 'CRED';
+                                                                  "SEPA Charge Bearer"::SHAR:
+                                                                    "SEPA Charge Bearer Text" := 'SHAR';
+                                                                  "SEPA Charge Bearer"::SLEV:
+                                                                    "SEPA Charge Bearer Text" := 'SLEV';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=SEPA-Ladungsträger;
+                                                              ENU=SEPA Charge Bearer];
+                                                   OptionCaptionML=[DEU=DEBT,CRED,SHAR,SLEV;
+                                                                    ENU=DEBT,CRED,SHAR,SLEV];
+                                                   OptionString=DEBT,CRED,SHAR,SLEV }
+    { 109 ;   ;SEPA Charge Bearer Text;Code4      ;CaptionML=[DEU=SEPA-Ladungsträgertext;
+                                                              ENU=SEPA Charge Bearer Text] }
+    { 120 ;   ;SEPA Direct Debit Mandate ID;Code35;CaptionML=[DEU=SEPA-Lastschrift-Mandat-ID;
+                                                              ENU=SEPA Direct Debit Mandate ID] }
+    { 121 ;   ;SEPA Direct Debit Seq. Type;Option ;OnValidate=BEGIN
+                                                                CASE "SEPA Direct Debit Seq. Type" OF
+                                                                  "SEPA Direct Debit Seq. Type"::"One Off":
+                                                                    "SEPA Direct Debit Seq. Text" := 'OOFF';
+                                                                  "SEPA Direct Debit Seq. Type"::First:
+                                                                    "SEPA Direct Debit Seq. Text" := 'FRST';
+                                                                  "SEPA Direct Debit Seq. Type"::Recurring:
+                                                                    "SEPA Direct Debit Seq. Text" := 'RCUR';
+                                                                  "SEPA Direct Debit Seq. Type"::Last:
+                                                                    "SEPA Direct Debit Seq. Text" := 'FNAL';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungstyp SEPA-Lastschrift;
+                                                              ENU=SEPA Direct Debit Seq. Type];
+                                                   OptionCaptionML=[DEU=Einmalig,Zuerst,Wiederkehrend,Zuletzt;
+                                                                    ENU=One Off,First,Recurring,Last];
+                                                   OptionString=One Off,First,Recurring,Last }
+    { 122 ;   ;SEPA Direct Debit Seq. Text;Code4  ;CaptionML=[DEU=Zahlungstext SEPA-Lastschrift;
+                                                              ENU=SEPA Direct Debit Seq. Text] }
+    { 123 ;   ;SEPA DD Mandate Signed Date;Date   ;CaptionML=[DEU=Datum der Unterschrift SEPA-Mandat;
+                                                              ENU=SEPA DD Mandate Signed Date] }
+    { 124 ;   ;SEPA Partner Type   ;Option        ;OnValidate=BEGIN
+                                                                CASE "SEPA Partner Type" OF
+                                                                  "SEPA Partner Type"::" ":
+                                                                    "SEPA Partner Type Text" := '';
+                                                                  "SEPA Partner Type"::Company:
+                                                                    "SEPA Partner Type Text" := 'B2B';
+                                                                  "SEPA Partner Type"::Person:
+                                                                    "SEPA Partner Type Text" := 'CORE';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=SEPA-Partnerart;
+                                                              ENU=SEPA Partner Type];
+                                                   OptionCaptionML=[DEU=" ,Unternehmen,Person";
+                                                                    ENU=" ,Company,Person"];
+                                                   OptionString=[ ,Company,Person] }
+    { 125 ;   ;SEPA Partner Type Text;Code4       ;CaptionML=[DEU=Text SEPA-Partnerart;
+                                                              ENU=SEPA Partner Type Text] }
+    { 130 ;   ;Importing Code      ;Code10        ;CaptionML=[DEU=Code wird importiert...;
+                                                              ENU=Importing Code] }
+    { 131 ;   ;Importing Date      ;Date          ;CaptionML=[DEU=Datum wird importiert...;
+                                                              ENU=Importing Date] }
+    { 132 ;   ;Importing Description;Text250      ;CaptionML=[DEU=Beschreibung wird importiert...;
+                                                              ENU=Importing Description] }
+    { 133 ;   ;Costs Distribution  ;Text30        ;CaptionML=[DEU=Kostenverteilung;
+                                                              ENU=Costs Distribution] }
+    { 134 ;   ;Message Structure   ;Text30        ;CaptionML=[DEU=Nachrichtenstruktur;
+                                                              ENU=Message Structure] }
+    { 135 ;   ;Own Address Info.   ;Text30        ;CaptionML=[DEU=Informationen eigene Adresse;
+                                                              ENU=Own Address Info.] }
+    { 170 ;   ;Creditor No.        ;Code35        ;CaptionML=[DEU=Gläubiger-Identifikationsnummer;
+                                                              ENU=Creditor No.] }
+    { 171 ;   ;Transit No.         ;Code35        ;CaptionML=[DEU=Transitnr.;
+                                                              ENU=Transit No.] }
+    { 173 ;   ;Applies-to Ext. Doc. No.;Code35    ;CaptionML=[DEU=Ausgleich ext. Belegnr.;
+                                                              ENU=Applies-to Ext. Doc. No.] }
+    { 200 ;   ;Format Command      ;Code4         ;CaptionML=[DEU=Befehl formatieren;
+                                                              ENU=Format Command] }
+    { 201 ;   ;Format Remittance Info Type;Code1  ;CaptionML=[DEU=Überweisungsinfotyp formatieren;
+                                                              ENU=Format Remittance Info Type] }
+    { 220 ;   ;Format Payment Type ;Code2         ;CaptionML=[DEU=Zahlungsart formatieren;
+                                                              ENU=Format Payment Type] }
+    { 221 ;   ;Format Expense Code ;Code1         ;CaptionML=[DEU=Ausgabencode formatieren;
+                                                              ENU=Format Expense Code] }
+    { 222 ;   ;Format Text Code    ;Code3         ;CaptionML=[DEU=Textcode formatieren;
+                                                              ENU=Format Text Code] }
+    { 283 ;   ;Format Form Type    ;Code2         ;CaptionML=[DEU=Formtyp formatieren;
+                                                              ENU=Format Form Type] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      TempPaymentExportRemittanceText@1001 : TEMPORARY Record 1229;
+      PreserveNonLatinCharacters@1004 : Boolean;
+
+    PROCEDURE InitData@1(VAR GenJnlLine@1000 : Record 81);
+    BEGIN
+      RESET;
+      CLEAR(TempPaymentExportRemittanceText);
+      INIT;
+      Amount := GenJnlLine.Amount;
+      "Currency Code" := GenJnlLine."Currency Code";
+    END;
+
+    PROCEDURE AddRemittanceText@3(NewText@1000 : Text[140]);
+    BEGIN
+      IF NewText = '' THEN
+        EXIT;
+      IF TempPaymentExportRemittanceText.FINDLAST THEN;
+      TempPaymentExportRemittanceText."Pmt. Export Data Entry No." := "Entry No.";
+      TempPaymentExportRemittanceText."Line No." += 1;
+      IF PreserveNonLatinCharacters THEN
+        TempPaymentExportRemittanceText.Text := NewText
+      ELSE
+        TempPaymentExportRemittanceText.Text := COPYSTR(ConvertToASCII(NewText),1,MAXSTRLEN(TempPaymentExportRemittanceText.Text));
+      TempPaymentExportRemittanceText.INSERT;
+    END;
+
+    PROCEDURE GetRemittanceTexts@5(VAR PaymentExportRemittanceText@1000 : Record 1229);
+    BEGIN
+      IF TempPaymentExportRemittanceText.FINDSET THEN
+        REPEAT
+          PaymentExportRemittanceText := TempPaymentExportRemittanceText;
+          PaymentExportRemittanceText.INSERT;
+        UNTIL TempPaymentExportRemittanceText.NEXT = 0;
+    END;
+
+    PROCEDURE AddGenJnlLineErrorText@8(GenJnlLine@1001 : Record 81;NewText@1000 : Text);
+    BEGIN
+      GenJnlLine.InsertPaymentFileError(NewText);
+    END;
+
+    LOCAL PROCEDURE ConvertToASCII@9(Text@1000 : Text) : Text;
+    VAR
+      StringConversionManagement@1004 : Codeunit 47;
+    BEGIN
+      EXIT(StringConversionManagement.WindowsToASCII(Text));
+    END;
+
+    PROCEDURE SetPreserveNonLatinCharacters@15(NewPreserveNonLatinCharacters@1000 : Boolean);
+    BEGIN
+      PreserveNonLatinCharacters := NewPreserveNonLatinCharacters;
+    END;
+
+    PROCEDURE GetPreserveNonLatinCharacters@17() : Boolean;
+    BEGIN
+      EXIT(PreserveNonLatinCharacters);
+    END;
+
+    LOCAL PROCEDURE PaymentExportConvertToLatin@22();
+    VAR
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      ConvertFieldsToLatinCharacters(RecRef);
+      RecRef.SETTABLE(Rec);
+    END;
+
+    PROCEDURE CompanyInformationConvertToLatin@20(VAR CompanyInformation@1000 : Record 79);
+    VAR
+      RecRef@1001 : RecordRef;
+    BEGIN
+      RecRef.GETTABLE(CompanyInformation);
+      ConvertFieldsToLatinCharacters(RecRef);
+      RecRef.SETTABLE(CompanyInformation);
+    END;
+
+    LOCAL PROCEDURE ConvertFieldsToLatinCharacters@19(VAR RecRef@1001 : RecordRef);
+    VAR
+      StringConversionManagement@1004 : Codeunit 47;
+      FieldRef@1002 : FieldRef;
+      i@1003 : Integer;
+    BEGIN
+      PreserveNonLatinCharacters := FALSE;
+      FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
+        FieldRef := RecRef.FIELDINDEX(i);
+        IF (FORMAT(FieldRef.CLASS) = 'Normal') AND (FORMAT(FieldRef.TYPE) IN ['Text','Code']) THEN
+          FieldRef.VALUE := COPYSTR(StringConversionManagement.WindowsToASCII(FORMAT(FieldRef.VALUE)),1,FieldRef.LENGTH);
+      END;
+    END;
+
+    PROCEDURE SetCustomerAsRecipient@2(VAR Customer@1000 : Record 18;VAR CustomerBankAccount@1001 : Record 287);
+    BEGIN
+      "Recipient Name" := Customer.Name;
+      "Recipient Address" := Customer.Address;
+      "Recipient City" := COPYSTR(Customer.City,1,35);
+      "Recipient County" := Customer.County;
+      "Recipient Post Code" := Customer."Post Code";
+      "Recipient Country/Region Code" := Customer."Country/Region Code";
+      "Recipient Email Address" := Customer."E-Mail";
+      "Recipient Bank Name" := CustomerBankAccount.Name;
+      "Recipient Bank Address" := CustomerBankAccount.Address;
+      "Recipient Bank City" := COPYSTR(CustomerBankAccount.City,1,35);
+      "Recipient Bank County" := CustomerBankAccount.County;
+      "Recipient Bank Post Code" := CustomerBankAccount."Post Code";
+      "Recipient Bank Country/Region" := CustomerBankAccount."Country/Region Code";
+      "Recipient Bank BIC" := CustomerBankAccount."SWIFT Code";
+      "Recipient Bank Acc. No." := COPYSTR(CustomerBankAccount.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
+      "Recipient Bank Clearing Std." := CustomerBankAccount."Bank Clearing Standard";
+      "Recipient Bank Clearing Code" := CustomerBankAccount."Bank Clearing Code";
+    END;
+
+    PROCEDURE SetVendorAsRecipient@10(VAR Vendor@1000 : Record 23;VAR VendorBankAccount@1001 : Record 288);
+    BEGIN
+      "Recipient Name" := Vendor.Name;
+      "Recipient Address" := Vendor.Address;
+      "Recipient City" := COPYSTR(Vendor.City,1,35);
+      "Recipient County" := Vendor.County;
+      "Recipient Post Code" := Vendor."Post Code";
+      "Recipient Country/Region Code" := Vendor."Country/Region Code";
+      "Recipient Email Address" := Vendor."E-Mail";
+      "Recipient Bank Name" := VendorBankAccount.Name;
+      "Recipient Bank Address" := VendorBankAccount.Address;
+      "Recipient Bank City" := COPYSTR(VendorBankAccount.City,1,35);
+      "Recipient Bank County" := VendorBankAccount.County;
+      "Recipient Bank Post Code" := VendorBankAccount."Post Code";
+      "Recipient Bank Country/Region" := VendorBankAccount."Country/Region Code";
+      "Recipient Bank BIC" := VendorBankAccount."SWIFT Code";
+      "Recipient Bank Acc. No." := COPYSTR(VendorBankAccount.GetBankAccountNo,1,MAXSTRLEN("Recipient Bank Acc. No."));
+      "Recipient Bank Clearing Std." := VendorBankAccount."Bank Clearing Standard";
+      "Recipient Bank Clearing Code" := VendorBankAccount."Bank Clearing Code";
+    END;
+
+    PROCEDURE SetBankAsSenderBank@11(BankAccount@1000 : Record 270);
+    BEGIN
+      "Sender Bank Name - Data Conv." := BankAccount."Bank Name - Data Conversion";
+      "Sender Bank Name" := BankAccount.Name;
+      "Sender Bank Address" := BankAccount.Address;
+      "Sender Bank City" := BankAccount.City;
+      "Sender Bank County" := BankAccount.County;
+      "Sender Bank Post Code" := BankAccount."Post Code";
+      "Sender Bank Account Code" := BankAccount."No.";
+      "Sender Bank Account No." := COPYSTR(BankAccount.GetBankAccountNo,1,MAXSTRLEN("Sender Bank Account No."));
+      "Sender Bank BIC" := BankAccount."SWIFT Code";
+      "Sender Bank Clearing Std." := BankAccount."Bank Clearing Standard";
+      "Sender Bank Clearing Code" := BankAccount."Bank Clearing Code";
+    END;
+
+    PROCEDURE SetCreditorIdentifier@6(BankAccount@1000 : Record 270);
+    BEGIN
+      BankAccount.TESTFIELD("Creditor No.");
+      "Creditor No." := BankAccount."Creditor No.";
+      "Transit No." := BankAccount."Transit No.";
+    END;
+
+    PROCEDURE SetCreditTransferIDs@7(MessageID@1000 : Code[20]);
+    BEGIN
+      "Message ID" := MessageID;
+      "Payment Information ID" := MessageID + '/' + FORMAT("Entry No.");
+      "End-to-End ID" := "Payment Information ID";
+    END;
+
+    PROCEDURE IsFieldBlank@4(FieldID@1003 : Integer) : Boolean;
+    VAR
+      RecRef@1005 : RecordRef;
+      FieldRef@1002 : FieldRef;
+      BlankValue@1000 : Text;
+    BEGIN
+      RecRef.GETTABLE(Rec);
+      FieldRef := RecRef.FIELD(FieldID);
+      CASE FORMAT(FieldRef.TYPE) OF
+        'Text','Code','Date':
+          BlankValue := '';
+        'Decimal','Integer':
+          BlankValue := '0';
+      END;
+      EXIT(FORMAT(FieldRef.VALUE) = BlankValue);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

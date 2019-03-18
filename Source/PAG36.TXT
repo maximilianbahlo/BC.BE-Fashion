@@ -1,0 +1,196 @@
+﻿OBJECT Page 36 Assembly BOM
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Montagestückliste;
+               ENU=Assembly BOM];
+    SourceTable=Table90;
+    DataCaptionFields=Parent Item No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       IsEmptyOrItem := Type IN [Type::" ",Type::Item];
+                     END;
+
+    OnInsertRecord=BEGIN
+                     IsEmptyOrItem := Type IN [Type::" ",Type::Item];
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IsEmptyOrItem := Type IN [Type::" ",Type::Item];
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 19      ;1   ;Action    ;
+                      CaptionML=[DEU=St&ückl. entfalten;
+                                 ENU=E&xplode BOM];
+                      RunObject=Codeunit 51;
+                      Promoted=Yes;
+                      Image=ExplodeBOM;
+                      PromotedCategory=Process }
+      { 5       ;1   ;Action    ;
+                      Name=CalcStandardCost;
+                      CaptionML=[DEU=Stückl. Einst.-Preis berechnen;
+                                 ENU=Calc. Standard Cost];
+                      Promoted=Yes;
+                      Image=CalculateCost;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalcStdCost@1000 : Codeunit 5812;
+                               BEGIN
+                                 CalcStdCost.CalcItem("Parent Item No.",TRUE)
+                               END;
+                                }
+      { 15      ;1   ;Action    ;
+                      Name=CalcUnitPrice;
+                      CaptionML=[DEU=Ber. VK-Preis;
+                                 ENU=Calc. Unit Price];
+                      Promoted=Yes;
+                      Image=SuggestItemPrice;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalcStdCost@1000 : Codeunit 5812;
+                               BEGIN
+                                 CalcStdCost.CalcAssemblyItemPrice("Parent Item No.")
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob es sich bei der Montagestücklisten-Komponente um einen Artikel oder eine Ressource handelt.;
+                           ENU=Specifies whether the assembly BOM component is an item or a resource.];
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             IsEmptyOrItem := Type IN [Type::" ",Type::Item];
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels oder der Ressource an, der bzw. die Bestandteil der Montagestückliste ist.;
+                           ENU=Specifies the number of the item or resource that is part of the assembly BOM.];
+                SourceExpr="No." }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Fügt einen Variantencode in diesem Feld ein, falls die Stücklistenkomponente eine Artikelvariante ist.;
+                           ENU=Inserts a variant code in this field if the BOM component is an item variant.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Montagestücklisten-Komponente an.;
+                           ENU=Specifies a description of the assembly BOM component.];
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt "Ja" an, wenn die Montagestücklisten-Komponente eine Montagestückliste ist.;
+                           ENU=Specifies Yes if the assembly BOM component is an assembly BOM.];
+                SourceExpr="Assembly BOM" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagestücklisten-Komponente in der Montagestückliste erforderlich sind.;
+                           ENU=Specifies how many units of the assembly BOM component are required in the assembly BOM.];
+                SourceExpr="Quantity per" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit der Montagestücklisten-Komponente an.;
+                           ENU=Specifies the assembly BOM component's unit of measure.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, in welchem Serviceartikel die Komponente in der Zeile verwendet wird.;
+                           ENU=Specifies which service item the component on the line is used in.];
+                SourceExpr="Installed in Item No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
+                           ENU=Specifies the component's position in the assembly BOM structure.];
+                SourceExpr=Position }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
+                           ENU=Specifies the component's position in the assembly BOM structure.];
+                SourceExpr="Position 2";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
+                           ENU=Specifies the component's position in the assembly BOM structure.];
+                SourceExpr="Position 3";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Maschine an, die beim Verarbeiten der Komponente in dieser Zeile der Montagestückliste verwendet werden soll.;
+                           ENU=Specifies a machine that should be used when processing the component on this line of the assembly BOM.];
+                SourceExpr="Machine No.";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für die Montage dieses Artikels in der Montagestücklistenzeile erforderliche Anzahl der Tage an.;
+                           ENU=Specifies the total number of days required to assemble the item on the assembly BOM line.];
+                SourceExpr="Lead-Time Offset";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Kosten der Ressource in der Montagestückliste während der Montage zugeordnet werden.;
+                           ENU=Specifies how the cost of the resource on the assembly BOM is allocated during assembly.];
+                SourceExpr="Resource Usage Type";
+                Visible=FALSE;
+                Editable=NOT IsEmptyOrItem;
+                HideValue=IsEmptyOrItem }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 18  ;1   ;Part      ;
+                SubPageLink=No.=FIELD(Parent Item No.);
+                PagePartID=Page910;
+                PartType=Page }
+
+    { 17  ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 11  ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 13  ;1   ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page911;
+                PartType=Page }
+
+    { 9   ;1   ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page912;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      IsEmptyOrItem@1000 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

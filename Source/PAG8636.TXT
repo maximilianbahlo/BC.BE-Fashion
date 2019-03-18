@@ -1,0 +1,45 @@
+﻿OBJECT Page 8636 Config. Field Mapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feldzuordnung konfigurieren;
+               ENU=Config. Field Mapping];
+    SourceTable=Table8628;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den alten Wert in den Daten an, der dem neuen Wert zugeordnet werden soll. Normalerweise basiert der Wert auf einer Optionsliste.;
+                           ENU=Specifies the old value in the data that you want to map to new value. Usually, the value is one that is based on an option list.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Old Value" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert in den Daten in Microsoft Dynamics NAV an, dem der alte Wert zugeordnet werden soll. Normalerweise ist der Wert in einer bestehenden Optionsliste vorhanden.;
+                           ENU=Specifies the value in the data in Microsoft Dynamics NAV to which you want to map the old value. Usually, the value is one that is in an existing option list.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="New Value" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

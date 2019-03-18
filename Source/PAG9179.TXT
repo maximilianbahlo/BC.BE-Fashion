@@ -1,0 +1,81 @@
+﻿OBJECT Page 9179 Application Area
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anwendungsbereich;
+               ENU=Application Area];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table9179;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 PermissionManager@1000 : Codeunit 9002;
+               BEGIN
+                 CurrPage.EDITABLE := NOT PermissionManager.SoftwareAsAService;
+                 ApplicationAreaSetup.GetApplicationAreaBuffer(Rec);
+               END;
+
+    OnModifyRecord=BEGIN
+                     Modified := TRUE;
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       IF Modified THEN
+                         IF TrySave THEN
+                           MESSAGE(ReSignInMsg);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bereich der Anwendungsfunktionen an, für die Felder und Aktionen angezeigt werden. Felder und Aktionen für nicht ausgewählte Anwendungsbereiche werden zum Vereinfachen der Benutzeroberfläche ausgeblendet.;
+                           ENU=Specifies the scope of the application functionality for which fields and actions are shown. Fields and action for non-selected application areas are hidden to simplify the user interface.];
+                ApplicationArea=#All;
+                SourceExpr="Application Area";
+                Editable=FALSE }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=In Benutzeroberfläche anzeigen;
+                           ENU=Show in User Interface];
+                ToolTipML=[DEU=Gibt an, dass Felder und Aktionen für den Anwendungsbereich auf der Benutzeroberfläche angezeigt werden.;
+                           ENU=Specifies that fields and actions for the application area are shown in the user interface.];
+                ApplicationArea=#All;
+                SourceExpr=Selected;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      ApplicationAreaSetup@1000 : Record 9178;
+      ReSignInMsg@1001 : TextConst '@@@="""sign out"" and ""sign in"" are the same terms as shown in the Dynamics NAV client.";DEU=Melden Sie sich ab und anschließend wieder an, um die Änderungen zu übernehmen.;ENU=You must sign out and then sign in again to have the changes take effect.';
+      Modified@1002 : Boolean;
+
+    LOCAL PROCEDURE TrySave@1() : Boolean;
+    BEGIN
+      EXIT(ApplicationAreaSetup.TrySaveApplicationAreaCurrentCompany(Rec));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

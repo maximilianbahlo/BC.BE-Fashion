@@ -1,0 +1,36 @@
+﻿OBJECT Table 1281 Bank Data Conversion Pmt. Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.09.14;
+    Time=12:00:00;
+    Version List=NAVW18.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungstyp Bankdatenkonvertierung;
+               ENU=Bank Data Conversion Pmt. Type];
+    LookupPageID=Page1281;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Text50        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

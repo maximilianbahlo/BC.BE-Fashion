@@ -1,0 +1,83 @@
+﻿OBJECT Table 1308 O365 Getting Started Page Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Daten der O365-Erste Schritte-Seite;
+               ENU=O365 Getting Started Page Data];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Display Target      ;Code20        ;CaptionML=[DEU=Anzeigeziel;
+                                                              ENU=Display Target] }
+    { 3   ;   ;Wizard ID           ;Integer       ;CaptionML=[DEU=Assistenten-ID;
+                                                              ENU=Wizard ID] }
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=,Bild,Text;
+                                                                    ENU=,Image,Text];
+                                                   OptionString=,Image,Text }
+    { 11  ;   ;Image               ;Media         ;CaptionML=[DEU=Bild;
+                                                              ENU=Image] }
+    { 12  ;   ;Body Text           ;BLOB          ;CaptionML=[DEU=Text;
+                                                              ENU=Body Text] }
+  }
+  KEYS
+  {
+    {    ;No.,Display Target,Wizard ID,Type       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AllDisplayTargetsTxt@1000 : TextConst '@@@={LOCKED};DEU=DEFAULT;ENU=DEFAULT';
+
+    PROCEDURE GetPageBodyText@2(VAR O365GettingStartedPageData@1002 : Record 1308;CurrentPageID@1001 : Integer;WizardID@1004 : Integer) : Boolean;
+    BEGIN
+      CLEAR(O365GettingStartedPageData);
+      O365GettingStartedPageData.SETRANGE("No.",CurrentPageID);
+      O365GettingStartedPageData.SETRANGE("Wizard ID",WizardID);
+      O365GettingStartedPageData.SETRANGE(Type,Type::Text);
+      O365GettingStartedPageData.SETAUTOCALCFIELDS("Body Text");
+
+      EXIT(GetPageDataForCurrentDisplayTarget(O365GettingStartedPageData));
+    END;
+
+    PROCEDURE GetPageImage@7(VAR ImageO365GettingStartedPageData@1000 : Record 1308;CurrentPageID@1001 : Integer;WizardID@1002 : Integer);
+    BEGIN
+      CLEAR(ImageO365GettingStartedPageData);
+      ImageO365GettingStartedPageData.SETFILTER("No.",STRSUBSTNO('<=%1',CurrentPageID));
+      ImageO365GettingStartedPageData.SETRANGE("Wizard ID",WizardID);
+      ImageO365GettingStartedPageData.SETRANGE(Type,Type::Image);
+
+      GetPageDataForCurrentDisplayTarget(ImageO365GettingStartedPageData);
+    END;
+
+    LOCAL PROCEDURE GetPageDataForCurrentDisplayTarget@5(VAR O365GettingStartedPageData@1000 : Record 1308) : Boolean;
+    BEGIN
+      O365GettingStartedPageData.SETFILTER("Display Target",STRSUBSTNO('*%1*',FORMAT(CURRENTCLIENTTYPE)));
+
+      IF NOT O365GettingStartedPageData.FINDLAST THEN BEGIN
+        O365GettingStartedPageData.SETRANGE("Display Target",AllDisplayTargetsTxt);
+        IF NOT O365GettingStartedPageData.FINDLAST THEN
+          EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

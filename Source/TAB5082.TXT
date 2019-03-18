@@ -1,0 +1,52 @@
+﻿OBJECT Table 5082 Activity Step
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktionsschritt;
+               ENU=Activity Step];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Activity Code       ;Code10        ;TableRelation=Activity;
+                                                   CaptionML=[DEU=Aktionscode;
+                                                              ENU=Activity Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Step No.            ;Integer       ;CaptionML=[DEU=Schrittnr.;
+                                                              ENU=Step No.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Besprechung,Telefonat";
+                                                                    ENU=" ,Meeting,Phone Call"];
+                                                   OptionString=[ ,Meeting,Phone Call] }
+    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Priority            ;Option        ;CaptionML=[DEU=Priorität;
+                                                              ENU=Priority];
+                                                   OptionCaptionML=[DEU=Niedrig,Normal,Hoch;
+                                                                    ENU=Low,Normal,High];
+                                                   OptionString=Low,Normal,High }
+    { 6   ;   ;Date Formula        ;DateFormula   ;CaptionML=[DEU=Datumsformel;
+                                                              ENU=Date Formula] }
+  }
+  KEYS
+  {
+    {    ;Activity Code,Step No.                  ;Clustered=Yes }
+    {    ;Activity Code,Type                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

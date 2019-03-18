@@ -1,0 +1,155 @@
+﻿OBJECT Page 5775 Warehouse Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Logistik Einrichtung;
+               ENU=Warehouse Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5769;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Benutzer die Wareneingangsaktivität verwenden müssen.;
+                           ENU=Specifies whether you require users to use the receive activity.];
+                SourceExpr="Require Receive" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie von Benutzern verlangen, die Einlagerungsaktivität zu verwenden.;
+                           ENU=Specifies whether you require users to use the put-away activity.];
+                SourceExpr="Require Put-away" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Warenausgänge für Arbeitsabläufe innerhalb eines Lagers notwendig sind.;
+                           ENU=Specifies if warehouse shipments are required in warehouse work flows.];
+                SourceExpr="Require Shipment" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie von Benutzern verlangen, die Kommissionierungsaktivität zu verwenden.;
+                           ENU=Specifies whether you require users to use the pick activity.];
+                SourceExpr="Require Pick" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Belegreferenz der letzten Lagerbuchung angezeigt wird.;
+                           ENU=Specifies that the document reference of the last warehouse posting will be shown.];
+                SourceExpr="Last Whse. Posting Ref. No." }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, was geschehen soll, wenn beim Buchen von Wareneingängen Fehler auftreten.;
+                           ENU=Specifies what should happen if errors occur when warehouse receipts are posted.];
+                SourceExpr="Receipt Posting Policy" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, was geschehen soll, wenn beim Buchen von Warenausgängen Fehler auftreten.;
+                           ENU=Specifies what should happen if errors occur when warehouse shipments are posted.];
+                SourceExpr="Shipment Posting Policy" }
+
+    { 1904569201;1;Group  ;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Nummernseriencode an, der beim Zuweisen von Nummern zu Wareneingangsbelegen verwendet werden soll.;
+                           ENU=Specifies the number series code to use when you assign numbers to warehouse receipt journals.];
+                SourceExpr="Whse. Receipt Nos." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Nummernseriencode an, den Sie beim Zuweisen von Nummern zu Warenausgangsbelegen verwenden möchten.;
+                           ENU=Specifies the number series code you want used when you assign numbers to warehouse shipment journals.];
+                SourceExpr="Whse. Ship Nos." }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu internen Einlagerungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to internal put-always.];
+                SourceExpr="Whse. Internal Put-away Nos." }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu internen Kommissionierungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to internal picks.];
+                SourceExpr="Whse. Internal Pick Nos." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Nummernseriencode an, den Sie beim Zuweisen von Nummern zu Wareneinlagerungsbelegen verwenden möchten.;
+                           ENU=Specifies the number series code you want used when you assign numbers to warehouse put-away documents.];
+                SourceExpr="Whse. Put-away Nos." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Nummernseriencode an, den Sie beim Zuweisen von Nummern zu Warenkommissionierungsbelegen verwenden möchten.;
+                           ENU=Specifies the number series code you want used when you assign numbers to warehouse pick documents.];
+                SourceExpr="Whse. Pick Nos." }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu gebuchten Wareneingängen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to posted warehouse receipts.];
+                SourceExpr="Posted Whse. Receipt Nos." }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu gebuchten Warenausgängen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to posted warehouse shipments.];
+                SourceExpr="Posted Whse. Shipment Nos." }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Nummernseriencode an, der beim Zuweisen von Nummern zu registrierten Einlagerungsbelegen verwendet wird.;
+                           ENU=Specifies the number series code used when numbers are assigned to registered put-away documents.];
+                SourceExpr="Registered Whse. Put-away Nos." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Nummernseriencode an, den Sie beim Zuweisen von Nummern zu registrierten Kommissionierungsbelegen verwenden möchten.;
+                           ENU=Specifies the number series code you want to be used to assign numbers to registered pick documents.];
+                SourceExpr="Registered Whse. Pick Nos." }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lagerplatzumlagerungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to warehouse movements.];
+                SourceExpr="Whse. Movement Nos." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der beim Zuweisen von Nummern zu registrierten Lagerplatzumlagerungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to registered warehouse movements.];
+                SourceExpr="Registered Whse. Movement Nos." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

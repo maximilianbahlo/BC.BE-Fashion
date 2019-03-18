@@ -1,0 +1,347 @@
+﻿OBJECT Page 1270 OCR Service Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OCR-Dienst einrichten;
+               ENU=OCR Service Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table1270;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Seite,Verschlüsselung;
+                                ENU=New,Process,Page,Encryption];
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                   SetURLsToDefault;
+                 END;
+                 UpdateBasedOnEnable;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateBasedOnEnable;
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF NOT Enabled THEN
+                         IF NOT CONFIRM(STRSUBSTNO(EnableServiceQst,CurrPage.CAPTION),TRUE) THEN
+                           EXIT(FALSE);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateEncryptedField("Password Key",Password);
+                           UpdateEncryptedField("Authorization Key",AuthorizationKey);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 12      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;Action    ;
+                      Name=SetURLsToDefault;
+                      CaptionML=[DEU=URLs auf Standard setzen;
+                                 ENU=Set URLs to Default];
+                      ToolTipML=[DEU=Ändert die Dienst- und Anmelde-URLs in ihre Standardwerte. Diese Aktion kann nicht abgebrochen werden, um die aktuellen Werte wiederherzustellen.;
+                                 ENU=Change the service and sign-up URLs to their default values. You cannot cancel this action to revert back to the current values.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=EditableByNotEnabled;
+                      Image=Restore;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetURLsToDefault;
+                               END;
+                                }
+      { 15      ;1   ;Action    ;
+                      Name=TestConnection;
+                      CaptionML=[DEU=Verbindung testen;
+                                 ENU=Test Connection];
+                      ToolTipML=[DEU=Prüfen Sie, ob die hinzugefügten Einstellungen korrekt sind und die Verbindung mit dem Datenaustauschdienst funktioniert.;
+                                 ENU=Check that the settings that you added are correct and the connection to the Data Exchange Service is working.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Link;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OCRServiceMgt@1000 : Codeunit 1294;
+                               BEGIN
+                                 OCRServiceMgt.TestConnection(Rec);
+                               END;
+                                }
+      { 21      ;1   ;Action    ;
+                      Name=UpdateOCRDocTemplateList;
+                      CaptionML=[DEU=OCR-Belegvorlagenliste aktualisieren;
+                                 ENU=Update OCR Doc. Template List];
+                      ToolTipML=[DEU=Suchen Sie neue Belegvorlagen, die der OCR-Dienst unterstützt, und fügen Sie sie der Liste hinzu.;
+                                 ENU=Check for new document templates that the OCR service supports, and add them to the list.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Template;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OCRServiceMgt@1000 : Codeunit 1294;
+                               BEGIN
+                                 OCRServiceMgt.UpdateOcrDocumentTemplates;
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      Name=JobQueueEntry;
+                      CaptionML=[DEU=Aufgabenwarteschlangenposten;
+                                 ENU=Job Queue Entry];
+                      ToolTipML=[DEU=Zeigen Sie die Projekte an, die die ein- und ausgehenden elektronischen Belege automatisch verarbeiten, oder bearbeiten Sie sie.;
+                                 ENU=View or edit the jobs that automatically process the incoming and outgoing electronic documents.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=Enabled;
+                      Image=JobListSetup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowJobQueueEntry;
+                               END;
+                                }
+      { 10      ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 8       ;1   ;Action    ;
+                      Name=EncryptionManagement;
+                      CaptionML=[DEU=Verschlüsselungsverwaltung;
+                                 ENU=Encryption Management];
+                      ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
+                                 ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9905;
+                      Promoted=Yes;
+                      Enabled=EditableByNotEnabled;
+                      PromotedIsBig=Yes;
+                      Image=EncryptionKeys;
+                      PromotedCategory=Category4;
+                      RunPageMode=View }
+      { 26      ;1   ;Action    ;
+                      Name=ActivityLog;
+                      CaptionML=[DEU=Aktivitätsprotokoll;
+                                 ENU=Activity Log];
+                      ToolTipML=[DEU=Zeigen Sie den Status sowie alle auftretenden Fehler für den elektronischen Beleg oder die OCR-Datei an, die Sie über den Belegaustauschdienst senden.;
+                                 ENU=See the status and any errors for the electronic document or OCR file that you send through the document exchange service.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Log;
+                      OnAction=VAR
+                                 ActivityLog@1002 : Record 710;
+                               BEGIN
+                                 ActivityLog.ShowEntries(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 23  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 3   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Benutzernamen für die Anmeldung Ihres Unternehmens beim OCR-Dienst an.;
+                           ENU=Specifies the user name that represents your company's login to the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Name";
+                Editable=EditableByNotEnabled;
+                ShowMandatory=TRUE }
+
+    { 9   ;3   ;Field     ;
+                Name=Password;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort;
+                           ENU=Password];
+                ToolTipML=[DEU=Gibt das für die Anmeldung Ihres Unternehmens beim OCR-Dienst verwendete Kennwort an.;
+                           ENU=Specifies the password that is used for your company's login to the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Password;
+                Editable=EditableByNotEnabled;
+                OnValidate=BEGIN
+                             SavePassword("Password Key",Password);
+                             IF Password <> '' THEN
+                               CheckEncryption;
+                           END;
+
+                ShowMandatory=TRUE }
+
+    { 7   ;3   ;Field     ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Autorisierungsschlüssel;
+                           ENU=Authorization Key];
+                ToolTipML=[DEU=Gibt den für die Anmeldung Ihres Unternehmens beim OCR-Dienst verwendeten Autorisierungsschlüssel an.;
+                           ENU=Specifies the authorization key that is used for your company's login to the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AuthorizationKey;
+                Editable=EditableByNotEnabled;
+                OnValidate=BEGIN
+                             SavePassword("Authorization Key",AuthorizationKey);
+                             IF AuthorizationKey <> '' THEN
+                               CheckEncryption;
+                           END;
+
+                ShowMandatory=TRUE }
+
+    { 16  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die OCR-Vorlage an, die standardmäßig für vom OCR-Dienst empfangene elektronische Belege verwendet werden muss. Die OCR-Vorlage kann auf der einzelnen eingehenden Belegkarte vor dem Senden der entsprechenden Datei an den OCR-Dienst geändert werden.;
+                           ENU=Specifies the OCR template that must be used by default for electronic documents that are received from the OCR service. You can change the OCR template on the individual incoming document card before sending the related file to the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default OCR Doc. Template";
+                Editable=EditableByNotEnabled;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE
+                           END;
+                            }
+
+    { 25  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 22  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Dienst aktiviert ist.;
+                           ENU=Specifies if the service is enabled.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Enabled;
+                OnValidate=BEGIN
+                             UpdateBasedOnEnable;
+                             CurrPage.UPDATE
+                           END;
+                            }
+
+    { 27  ;3   ;Field     ;
+                AssistEdit=No;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShowEnableWarning;
+                Enabled=NOT EditableByNotEnabled;
+                Editable=False;
+                OnDrillDown=BEGIN
+                              DrilldownCode;
+                            END;
+                             }
+
+    { 14  ;1   ;Group     ;
+                Name=Service;
+                CaptionML=[DEU=Service;
+                           ENU=Service];
+                GroupType=Group }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Webseite an, auf der Sie sich für den OCR-Dienst registrieren.;
+                           ENU=Specifies the web page where you sign up for the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sign-up URL";
+                Editable=EditableByNotEnabled }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des OCR-Diensts an. Der im Feld "Dienste-URL" angegebene Dienst wird aufgerufen, wenn Sie Dateien für OCR senden und empfangen.;
+                           ENU=Specifies the address of the OCR service. The service specified in the Service URL field is called when you send and receive files for OCR.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Service URL";
+                Editable=EditableByNotEnabled;
+                ShowMandatory=TRUE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anmeldeseite für den OCR-Dienst an. Dies ist die Webseite, auf der Sie den Benutzernamen, das Kennwort und den Autorisierungsschlüssel Ihres Unternehmens zur Anmeldung beim Dienst eingeben.;
+                           ENU=Specifies the sign-in page for the OCR service. This is the web page where you enter your company's user name, password, and authorization key to sign in to the service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sign-in URL";
+                Editable=EditableByNotEnabled }
+
+    { 17  ;1   ;Group     ;
+                Name=CustomerStatus;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                GroupType=Group }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen Ihres Unternehmens beim Anbieter des OCR-Diensts an.;
+                           ENU=Specifies your company's name at the provider of the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customer Name";
+                Importance=Promoted;
+                Editable=False }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kunden-ID Ihres Unternehmens beim Anbieter des OCR-Diensts an.;
+                           ENU=Specifies your company's customer ID at the provider of the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customer ID";
+                Editable=False }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status Ihres Unternehmens beim Anbieter des OCR-Diensts an.;
+                           ENU=Specifies your company's status at the provider of the OCR service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customer Status";
+                Importance=Promoted;
+                Editable=False }
+
+  }
+  CODE
+  {
+    VAR
+      Password@1000 : Text[50];
+      AuthorizationKey@1001 : Text[50];
+      ShowEnableWarning@1005 : Text;
+      EditableByNotEnabled@1002 : Boolean;
+      EnabledWarningTok@1003 : TextConst 'DEU=Sie müssen den Dienst deaktivieren, bevor Sie Änderungen vornehmen können.;ENU=You must disable the service before you can make changes.';
+      DisableEnableQst@1004 : TextConst 'DEU=Möchten Sie den OCR-Dienst deaktivieren?;ENU=Do you want to disable the OCR service?';
+      EnableServiceQst@1006 : TextConst '@@@="%1 = pagecaption (OCR Service Setup)";DEU=%1 ist nicht aktiviert. Möchten Sie den Vorgang wirklich beenden?;ENU=The %1 is not enabled. Are you sure you want to exit?';
+      EncryptionIsNotActivatedQst@1007 : TextConst 'DEU=Die Datenverschlüsselung ist nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is not activated. It is recommended that you encrypt data. \Do you want to open the Data Encryption Management window?';
+      CheckedEncryption@1008 : Boolean;
+
+    LOCAL PROCEDURE UpdateBasedOnEnable@2();
+    BEGIN
+      EditableByNotEnabled := NOT Enabled;
+      ShowEnableWarning := '';
+      IF CurrPage.EDITABLE AND Enabled THEN
+        ShowEnableWarning := EnabledWarningTok;
+    END;
+
+    LOCAL PROCEDURE DrilldownCode@1();
+    BEGIN
+      IF CONFIRM(DisableEnableQst,TRUE) THEN BEGIN
+        Enabled := FALSE;
+        UpdateBasedOnEnable;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateEncryptedField@3(InputGUID@1000 : GUID;VAR Text@1001 : Text[50]);
+    BEGIN
+      IF ISNULLGUID(InputGUID) THEN
+        Text := ''
+      ELSE
+        Text := '*************';
+    END;
+
+    LOCAL PROCEDURE CheckEncryption@6();
+    BEGIN
+      IF NOT CheckedEncryption AND NOT ENCRYPTIONENABLED THEN BEGIN
+        CheckedEncryption := TRUE;
+        IF NOT ENCRYPTIONENABLED THEN
+          IF CONFIRM(EncryptionIsNotActivatedQst) THEN
+            PAGE.RUN(PAGE::"Data Encryption Management");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

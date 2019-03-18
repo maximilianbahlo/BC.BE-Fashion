@@ -1,0 +1,93 @@
+﻿OBJECT Page 427 Payment Methods
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsformen;
+               ENU=Payment Methods];
+    SourceTable=Table289;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code zur Identifizierung der Zahlungsform an.;
+                           ENU=Specifies a code to identify this payment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen beschreibenden Text für die Zahlungsform an.;
+                           ENU=Specifies a text that describes the payment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Gegenkontoart an, die mit dieser Zahlungsform verwendet wird.;
+                           ENU=Specifies the code for the balancing account type that will be used with this payment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Gegenkontos an, das in Verbindung mit dieser Zahlungsform verwendet werden soll.;
+                           ENU=Specifies the number of the balancing account that will be used in connection with this payment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account No." }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob die Zahlungsform für Lastschriften verwendet wird.;
+                           ENU=Specifies if the payment method is used for direct debit collection.];
+                ApplicationArea=#Suite;
+                SourceExpr="Direct Debit" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Zahlungsbedingungen fest, die verwendet werden, wenn die Zahlungsform für Lastschriften verwendet wird.;
+                           ENU=Specifies the payment terms that will be used when the payment method is used for direct debit collection.];
+                ApplicationArea=#Suite;
+                SourceExpr="Direct Debit Pmt. Terms Code" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Datenaustauschdefinition im Datenaustauschframework fest, die zum Exportieren von Zahlungen verwendet wird.;
+                           ENU=Specifies the data exchange definition in the Data Exchange Framework that is used to export payments.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pmt. Export Line Definition" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zahlungsart je nach Anforderung durch den Bankdaten-Konvertierungsdienst beim Exportieren von Zahlungen mit der ausgewählten Zahlungsform an.;
+                           ENU=Specifies the payment type as required by the bank data conversion service when you export payments with the selected payment method.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Data Conversion Pmt. Type" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

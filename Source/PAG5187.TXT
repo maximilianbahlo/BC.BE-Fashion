@@ -1,0 +1,57 @@
+﻿OBJECT Page 5187 Inter. Log Entry Comment Sheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktiv.-Protokollpostenbemerk.;
+               ENU=Inter. Log Entry Comment Sheet];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5123;
+    DelayedInsert=Yes;
+    DataCaptionFields=Entry No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  SetUpNewLine;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
+                           ENU=Specifies the date on which the comment was created.];
+                SourceExpr=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die eigentliche Bemerkung an. Sie können bis zu 80 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
+                           ENU=Specifies the comment itself. You can enter a maximum of 80 characters, both numbers and letters.];
+                SourceExpr=Comment }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Bemerkung an.;
+                           ENU=Specifies the code for the comment.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

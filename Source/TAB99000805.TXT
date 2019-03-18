@@ -1,0 +1,87 @@
+﻿OBJECT Table 99000805 Routing Quality Measure
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arbeitsgang Prüfmaßnahme;
+               ENU=Routing Quality Measure];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Routing No.         ;Code20        ;TableRelation="Routing Header";
+                                                   CaptionML=[DEU=Arbeitsplannr.;
+                                                              ENU=Routing No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 9   ;   ;Qlty Measure Code   ;Code10        ;TableRelation="Quality Measure";
+                                                   OnValidate=BEGIN
+                                                                IF "Qlty Measure Code" = '' THEN
+                                                                  EXIT;
+
+                                                                QltyMeasure.GET("Qlty Measure Code");
+                                                                Description := QltyMeasure.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Prüfmaßnahmencode;
+                                                              ENU=Qlty Measure Code] }
+    { 10  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Min. Value          ;Decimal       ;CaptionML=[DEU=Minimalwert;
+                                                              ENU=Min. Value];
+                                                   DecimalPlaces=0:5 }
+    { 12  ;   ;Max. Value          ;Decimal       ;CaptionML=[DEU=Maximalwert;
+                                                              ENU=Max. Value];
+                                                   DecimalPlaces=0:5 }
+    { 13  ;   ;Mean Tolerance      ;Decimal       ;CaptionML=[DEU=Durchschnittstoleranz;
+                                                              ENU=Mean Tolerance];
+                                                   DecimalPlaces=0:5 }
+    { 20  ;   ;Version Code        ;Code20        ;TableRelation="Routing Version"."Version Code" WHERE (Routing No.=FIELD(Routing No.));
+                                                   CaptionML=[DEU=Versionscode;
+                                                              ENU=Version Code] }
+    { 21  ;   ;Operation No.       ;Code10        ;TableRelation="Routing Line"."Operation No." WHERE (Routing No.=FIELD(Routing No.),
+                                                                                                       Version Code=FIELD(Version Code));
+                                                   CaptionML=[DEU=Arbeitsgangnr.;
+                                                              ENU=Operation No.];
+                                                   NotBlank=Yes }
+  }
+  KEYS
+  {
+    {    ;Routing No.,Version Code,Operation No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      QltyMeasure@1000 : Record 99000785;
+
+    PROCEDURE Caption@1() : Text[100];
+    VAR
+      RtngHeader@1000 : Record 99000763;
+    BEGIN
+      IF GETFILTERS = '' THEN
+        EXIT('');
+
+      IF "Routing No." = '' THEN
+        EXIT('');
+
+      RtngHeader.GET("Routing No.");
+
+      EXIT(
+        STRSUBSTNO('%1 %2 %3',
+          "Routing No.",RtngHeader.Description,"Operation No."));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

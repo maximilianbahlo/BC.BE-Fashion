@@ -1,0 +1,53 @@
+﻿OBJECT Page 552 Gen. Prod. Posting Group Conv.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Konvertierung für Produktbuchungsgruppe;
+               ENU=Gen. Prod. Posting Group Conv.];
+    SourceTable=Table551;
+    DelayedInsert=Yes;
+    SourceTableView=WHERE(Type=CONST(Gen. Prod. Posting Group));
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die aktuelle Buchungsgruppe für die Konvertierung des MwSt.-Satzes fest.;
+                           ENU=Specifies the current posting group for VAT rate change conversion.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="From Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die neue Buchungsgruppe für die Konvertierung des MwSt.-Satzes fest.;
+                           ENU=Specifies the new posting group for VAT rate change conversion.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="To Code" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Konvertierung des MwSt.-Satzes durchgeführt wurde.;
+                           ENU=Specifies the date on which the VAT rate change conversion was performed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Converted Date" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

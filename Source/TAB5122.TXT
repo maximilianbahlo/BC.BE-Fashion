@@ -1,0 +1,117 @@
+﻿OBJECT Table 5122 Interaction Template Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitätenvorlage Einrichtung;
+               ENU=Interaction Template Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Sales Invoices      ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Verkaufsrechnungen;
+                                                              ENU=Sales Invoices] }
+    { 3   ;   ;Sales Cr. Memo      ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Verkaufsgutschrift;
+                                                              ENU=Sales Cr. Memo] }
+    { 4   ;   ;Sales Ord. Cnfrmn.  ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Auftragsbestätigung;
+                                                              ENU=Sales Ord. Cnfrmn.] }
+    { 5   ;   ;Sales Quotes        ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Angebote;
+                                                              ENU=Sales Quotes] }
+    { 6   ;   ;Purch Invoices      ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Einkaufsrechnungen;
+                                                              ENU=Purch Invoices] }
+    { 7   ;   ;Purch Cr Memos      ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Einkaufsgutschriften;
+                                                              ENU=Purch Cr Memos] }
+    { 8   ;   ;Purch. Orders       ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Bestellungen;
+                                                              ENU=Purch. Orders] }
+    { 9   ;   ;Purch. Quotes       ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Anfragen;
+                                                              ENU=Purch. Quotes] }
+    { 10  ;   ;E-Mails             ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=E-Mails;
+                                                              ENU=Emails] }
+    { 11  ;   ;Cover Sheets        ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Deckblätter;
+                                                              ENU=Cover Sheets] }
+    { 12  ;   ;Outg. Calls         ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Ausgehende Telefonate;
+                                                              ENU=Outg. Calls] }
+    { 13  ;   ;Sales Blnkt. Ord    ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Rahmenauftrag;
+                                                              ENU=Sales Blnkt. Ord] }
+    { 14  ;   ;Serv Ord Post       ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Serviceauftrag buchen;
+                                                              ENU=Serv Ord Post] }
+    { 15  ;   ;Sales Shpt. Note    ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Verkaufslieferschein;
+                                                              ENU=Sales Shpt. Note] }
+    { 16  ;   ;Sales Statement     ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Kontoauszug;
+                                                              ENU=Sales Statement] }
+    { 17  ;   ;Sales Rmdr.         ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Mahnung;
+                                                              ENU=Sales Rmdr.] }
+    { 18  ;   ;Serv Ord Create     ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Serviceauftrag erstellen;
+                                                              ENU=Serv Ord Create] }
+    { 19  ;   ;Purch Blnkt Ord     ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Rahmenbestellung;
+                                                              ENU=Purch Blnkt Ord] }
+    { 20  ;   ;Purch. Rcpt.        ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Einkaufslieferschein;
+                                                              ENU=Purch. Rcpt.] }
+    { 21  ;   ;Sales Return Order  ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Verkaufsreklamation;
+                                                              ENU=Sales Return Order] }
+    { 22  ;   ;Sales Return Receipt;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Rücksendung;
+                                                              ENU=Sales Return Receipt] }
+    { 23  ;   ;Sales Finance Charge Memo;Code10   ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Zinsrechnung;
+                                                              ENU=Sales Finance Charge Memo] }
+    { 24  ;   ;Purch. Return Shipment;Code10      ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Rücklieferung;
+                                                              ENU=Purch. Return Shipment] }
+    { 25  ;   ;Purch. Return Ord. Cnfrmn.;Code10  ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Eink.-Reklamationsbestätigung;
+                                                              ENU=Purch. Return Ord. Cnfrmn.] }
+    { 27  ;   ;Service Contract    ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Servicevertrag;
+                                                              ENU=Service Contract] }
+    { 28  ;   ;Service Contract Quote;Code10      ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Servicevertragsangebot;
+                                                              ENU=Service Contract Quote] }
+    { 29  ;   ;Service Quote       ;Code10        ;TableRelation="Interaction Template" WHERE (Attachment No.=CONST(0));
+                                                   CaptionML=[DEU=Serviceangebot;
+                                                              ENU=Service Quote] }
+    { 30  ;   ;Meeting Invitation  ;Code10        ;TableRelation="Interaction Template";
+                                                   CaptionML=[DEU=Besprechungseinladung;
+                                                              ENU=Meeting Invitation] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

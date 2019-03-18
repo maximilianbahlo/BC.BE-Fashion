@@ -1,0 +1,600 @@
+﻿OBJECT Table 21 Cust. Ledger Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorenposten;
+               ENU=Cust. Ledger Entry];
+    LookupPageID=Page25;
+    DrillDownPageID=Page25;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.] }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 6   ;   ;Document No.        ;Code20        ;OnLookup=VAR
+                                                              IncomingDocument@1000 : Record 130;
+                                                            BEGIN
+                                                              IncomingDocument.HyperlinkToDocument("Document No.","Posting Date");
+                                                            END;
+
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 13  ;   ;Amount              ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry".Amount WHERE (Ledger Entry Amount=CONST(Yes),
+                                                                                                              Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                              Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 14  ;   ;Remaining Amount    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry".Amount WHERE (Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                              Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Restbetrag;
+                                                              ENU=Remaining Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 15  ;   ;Original Amt. (LCY) ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                      Entry Type=FILTER(Initial Entry),
+                                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Ursprungsbetrag (MW);
+                                                              ENU=Original Amt. (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 16  ;   ;Remaining Amt. (LCY);Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Restbetrag (MW);
+                                                              ENU=Remaining Amt. (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 17  ;   ;Amount (LCY)        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Amount (LCY)" WHERE (Ledger Entry Amount=CONST(Yes),
+                                                                                                                      Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 18  ;   ;Sales (LCY)         ;Decimal       ;CaptionML=[DEU=Verkauf (MW);
+                                                              ENU=Sales (LCY)];
+                                                   AutoFormatType=1 }
+    { 19  ;   ;Profit (LCY)        ;Decimal       ;CaptionML=[DEU=DB (MW);
+                                                              ENU=Profit (LCY)];
+                                                   AutoFormatType=1 }
+    { 20  ;   ;Inv. Discount (LCY) ;Decimal       ;CaptionML=[DEU=Rechnungsrabatt (MW);
+                                                              ENU=Inv. Discount (LCY)];
+                                                   AutoFormatType=1 }
+    { 21  ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.] }
+    { 22  ;   ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+                                                   CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group] }
+    { 23  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 24  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 25  ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code] }
+    { 27  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 28  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 33  ;   ;On Hold             ;Code3         ;CaptionML=[DEU=Abwarten;
+                                                              ENU=On Hold] }
+    { 34  ;   ;Applies-to Doc. Type;Option        ;CaptionML=[DEU=Ausgleich mit Belegart;
+                                                              ENU=Applies-to Doc. Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 35  ;   ;Applies-to Doc. No. ;Code20        ;CaptionML=[DEU=Ausgleich mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.] }
+    { 36  ;   ;Open                ;Boolean       ;CaptionML=[DEU=Offen;
+                                                              ENU=Open] }
+    { 37  ;   ;Due Date            ;Date          ;OnValidate=VAR
+                                                                ReminderEntry@1000 : Record 300;
+                                                                ReminderIssue@1102601000 : Codeunit 393;
+                                                              BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                                IF "Due Date" <> xRec."Due Date" THEN BEGIN
+                                                                  ReminderEntry.SETCURRENTKEY("Customer Entry No.",Type);
+                                                                  ReminderEntry.SETRANGE("Customer Entry No.","Entry No.");
+                                                                  ReminderEntry.SETRANGE(Type,ReminderEntry.Type::Reminder);
+                                                                  ReminderEntry.SETRANGE("Reminder Level","Last Issued Reminder Level");
+                                                                  IF ReminderEntry.FINDLAST THEN
+                                                                    ReminderIssue.ChangeDueDate(ReminderEntry,"Due Date",xRec."Due Date");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 38  ;   ;Pmt. Discount Date  ;Date          ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Skontodatum;
+                                                              ENU=Pmt. Discount Date] }
+    { 39  ;   ;Original Pmt. Disc. Possible;Decimal;
+                                                   CaptionML=[DEU=Urspr. Skonto möglich;
+                                                              ENU=Original Pmt. Disc. Possible];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 40  ;   ;Pmt. Disc. Given (LCY);Decimal     ;CaptionML=[DEU=Skonto gewährt (MW);
+                                                              ENU=Pmt. Disc. Given (LCY)];
+                                                   AutoFormatType=1 }
+    { 43  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+                                                              ENU=Positive] }
+    { 44  ;   ;Closed by Entry No. ;Integer       ;TableRelation="Cust. Ledger Entry";
+                                                   CaptionML=[DEU=Geschlossen von Lfd. Nr.;
+                                                              ENU=Closed by Entry No.] }
+    { 45  ;   ;Closed at Date      ;Date          ;CaptionML=[DEU=Geschlossen am;
+                                                              ENU=Closed at Date] }
+    { 46  ;   ;Closed by Amount    ;Decimal       ;CaptionML=[DEU=Geschlossen mit Betrag;
+                                                              ENU=Closed by Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 47  ;   ;Applies-to ID       ;Code50        ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausgleichs-ID;
+                                                              ENU=Applies-to ID] }
+    { 49  ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 50  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 51  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+                                                              ENU=Bal. Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset }
+    { 52  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Bal. Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Bal. Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Bal. Account Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   CaptionML=[DEU=Gegenkontonr.;
+                                                              ENU=Bal. Account No.] }
+    { 53  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Transaction No.] }
+    { 54  ;   ;Closed by Amount (LCY);Decimal     ;CaptionML=[DEU=Geschlossen mit Betrag (MW);
+                                                              ENU=Closed by Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 58  ;   ;Debit Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Debit Amount" WHERE (Ledger Entry Amount=CONST(Yes),
+                                                                                                                      Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Sollbetrag;
+                                                              ENU=Debit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 59  ;   ;Credit Amount       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Credit Amount" WHERE (Ledger Entry Amount=CONST(Yes),
+                                                                                                                       Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                       Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Habenbetrag;
+                                                              ENU=Credit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 60  ;   ;Debit Amount (LCY)  ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Debit Amount (LCY)" WHERE (Ledger Entry Amount=CONST(Yes),
+                                                                                                                            Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                            Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Sollbetrag (MW);
+                                                              ENU=Debit Amount (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 61  ;   ;Credit Amount (LCY) ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry"."Credit Amount (LCY)" WHERE (Ledger Entry Amount=CONST(Yes),
+                                                                                                                             Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                                             Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Habenbetrag (MW);
+                                                              ENU=Credit Amount (LCY)];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 62  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 63  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 64  ;   ;Calculate Interest  ;Boolean       ;CaptionML=[DEU=Zins berechnen;
+                                                              ENU=Calculate Interest] }
+    { 65  ;   ;Closing Interest Calculated;Boolean;CaptionML=[DEU=Abschlusszinsen berechnet;
+                                                              ENU=Closing Interest Calculated] }
+    { 66  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 67  ;   ;Closed by Currency Code;Code10     ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Geschlossen von Währungscode;
+                                                              ENU=Closed by Currency Code] }
+    { 68  ;   ;Closed by Currency Amount;Decimal  ;AccessByPermission=TableData 4=R;
+                                                   CaptionML=[DEU=Geschlossen mit Währungsbetrag;
+                                                              ENU=Closed by Currency Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Closed by Currency Code" }
+    { 73  ;   ;Adjusted Currency Factor;Decimal   ;CaptionML=[DEU=Regul. Währungsfaktor;
+                                                              ENU=Adjusted Currency Factor];
+                                                   DecimalPlaces=0:15 }
+    { 74  ;   ;Original Currency Factor;Decimal   ;CaptionML=[DEU=Urspr. Währungsfaktor;
+                                                              ENU=Original Currency Factor];
+                                                   DecimalPlaces=0:15 }
+    { 75  ;   ;Original Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Detailed Cust. Ledg. Entry".Amount WHERE (Cust. Ledger Entry No.=FIELD(Entry No.),
+                                                                                                              Entry Type=FILTER(Initial Entry),
+                                                                                                              Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Ursprungsbetrag;
+                                                              ENU=Original Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 76  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 77  ;   ;Remaining Pmt. Disc. Possible;Decimal;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                                CALCFIELDS(Amount,"Original Amount");
+
+                                                                IF "Remaining Pmt. Disc. Possible" * Amount < 0 THEN
+                                                                  FIELDERROR("Remaining Pmt. Disc. Possible",STRSUBSTNO(Text000,FIELDCAPTION(Amount)));
+
+                                                                IF ABS("Remaining Pmt. Disc. Possible") > ABS("Original Amount") THEN
+                                                                  FIELDERROR("Remaining Pmt. Disc. Possible",STRSUBSTNO(Text001,FIELDCAPTION("Original Amount")));
+                                                              END;
+
+                                                   CaptionML=[DEU=Restskonto möglich;
+                                                              ENU=Remaining Pmt. Disc. Possible];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 78  ;   ;Pmt. Disc. Tolerance Date;Date     ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Skontotoleranzdatum;
+                                                              ENU=Pmt. Disc. Tolerance Date] }
+    { 79  ;   ;Max. Payment Tolerance;Decimal     ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                                CALCFIELDS(Amount,"Remaining Amount");
+
+                                                                IF "Max. Payment Tolerance" * Amount < 0 THEN
+                                                                  FIELDERROR("Max. Payment Tolerance",STRSUBSTNO(Text000,FIELDCAPTION(Amount)));
+
+                                                                IF ABS("Max. Payment Tolerance") > ABS("Remaining Amount") THEN
+                                                                  FIELDERROR("Max. Payment Tolerance",STRSUBSTNO(Text001,FIELDCAPTION("Remaining Amount")));
+                                                              END;
+
+                                                   CaptionML=[DEU=Max. Zahlungstoleranz;
+                                                              ENU=Max. Payment Tolerance];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 80  ;   ;Last Issued Reminder Level;Integer ;CaptionML=[DEU=Letzte registrierte Mahnstufe;
+                                                              ENU=Last Issued Reminder Level] }
+    { 81  ;   ;Accepted Payment Tolerance;Decimal ;CaptionML=[DEU=Akzeptierte Zahlungstoleranz;
+                                                              ENU=Accepted Payment Tolerance];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 82  ;   ;Accepted Pmt. Disc. Tolerance;Boolean;
+                                                   CaptionML=[DEU=Akzeptierte Skontotoleranz;
+                                                              ENU=Accepted Pmt. Disc. Tolerance] }
+    { 83  ;   ;Pmt. Tolerance (LCY);Decimal       ;CaptionML=[DEU=Zahlungstoleranz (MW);
+                                                              ENU=Pmt. Tolerance (LCY)];
+                                                   AutoFormatType=1 }
+    { 84  ;   ;Amount to Apply     ;Decimal       ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                                CALCFIELDS("Remaining Amount");
+
+                                                                IF "Amount to Apply" * "Remaining Amount" < 0 THEN
+                                                                  FIELDERROR("Amount to Apply",STRSUBSTNO(Text000,FIELDCAPTION("Remaining Amount")));
+
+                                                                IF ABS("Amount to Apply") > ABS("Remaining Amount") THEN
+                                                                  FIELDERROR("Amount to Apply",STRSUBSTNO(Text001,FIELDCAPTION("Remaining Amount")));
+                                                              END;
+
+                                                   CaptionML=[DEU=Ausgleichsbetrag;
+                                                              ENU=Amount to Apply];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 85  ;   ;IC Partner Code     ;Code20        ;TableRelation="IC Partner";
+                                                   CaptionML=[DEU=IC-Partnercode;
+                                                              ENU=IC Partner Code] }
+    { 86  ;   ;Applying Entry      ;Boolean       ;CaptionML=[DEU=Ausgleichsposten;
+                                                              ENU=Applying Entry] }
+    { 87  ;   ;Reversed            ;Boolean       ;CaptionML=[DEU=Storniert;
+                                                              ENU=Reversed];
+                                                   BlankZero=Yes }
+    { 88  ;   ;Reversed by Entry No.;Integer      ;TableRelation="Cust. Ledger Entry";
+                                                   CaptionML=[DEU=Storniert durch Lfd. Nr.;
+                                                              ENU=Reversed by Entry No.];
+                                                   BlankZero=Yes }
+    { 89  ;   ;Reversed Entry No.  ;Integer       ;TableRelation="Cust. Ledger Entry";
+                                                   CaptionML=[DEU=Stornierter Posten Lfd. Nr.;
+                                                              ENU=Reversed Entry No.];
+                                                   BlankZero=Yes }
+    { 90  ;   ;Prepayment          ;Boolean       ;CaptionML=[DEU=Vorauszahlung;
+                                                              ENU=Prepayment] }
+    { 172 ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method";
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungsformcode;
+                                                              ENU=Payment Method Code] }
+    { 173 ;   ;Applies-to Ext. Doc. No.;Code35    ;CaptionML=[DEU=Ausgleich ext. Belegnr.;
+                                                              ENU=Applies-to Ext. Doc. No.] }
+    { 288 ;   ;Recipient Bank Account;Code10      ;TableRelation="Customer Bank Account".Code WHERE (Customer No.=FIELD(Customer No.));
+                                                   CaptionML=[DEU=Bankkonto Empfänger;
+                                                              ENU=Recipient Bank Account] }
+    { 289 ;   ;Message to Recipient;Text140       ;OnValidate=BEGIN
+                                                                TESTFIELD(Open,TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachricht an Empfänger;
+                                                              ENU=Message to Recipient] }
+    { 290 ;   ;Exported to Payment File;Boolean   ;CaptionML=[DEU=In Zahlungsdatei exportiert;
+                                                              ENU=Exported to Payment File];
+                                                   Editable=No }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+    { 1200;   ;Direct Debit Mandate ID;Code35     ;TableRelation="SEPA Direct Debit Mandate" WHERE (Customer No.=FIELD(Customer No.));
+                                                   CaptionML=[DEU=Lastschrift-Mandat-ID;
+                                                              ENU=Direct Debit Mandate ID] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Customer No.,Posting Date,Currency Code ;SumIndexFields=Sales (LCY),Profit (LCY),Inv. Discount (LCY) }
+    { No ;Customer No.,Currency Code,Posting Date  }
+    {    ;Document No.                             }
+    {    ;External Document No.                    }
+    {    ;Customer No.,Open,Positive,Due Date,Currency Code }
+    {    ;Open,Due Date                            }
+    {    ;Document Type,Customer No.,Posting Date,Currency Code;
+                                                   SumIndexFields=Sales (LCY),Profit (LCY),Inv. Discount (LCY);
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+    {    ;Salesperson Code,Posting Date            }
+    {    ;Closed by Entry No.                      }
+    {    ;Transaction No.                          }
+    { No ;Customer No.,Open,Positive,Calculate Interest,Due Date }
+    { No ;Customer No.,Global Dimension 1 Code,Global Dimension 2 Code,Posting Date,Currency Code;
+                                                   SumIndexFields=Sales (LCY),Profit (LCY),Inv. Discount (LCY) }
+    { No ;Customer No.,Open,Global Dimension 1 Code,Global Dimension 2 Code,Positive,Due Date,Currency Code }
+    { No ;Open,Global Dimension 1 Code,Global Dimension 2 Code,Due Date }
+    { No ;Document Type,Customer No.,Global Dimension 1 Code,Global Dimension 2 Code,Posting Date,Currency Code }
+    {    ;Customer No.,Applies-to ID,Open,Positive,Due Date }
+    {    ;Document Type,Posting Date              ;SumIndexFields=Sales (LCY) }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Description,Customer No.,Posting Date,Document Type,Document No. }
+    { 2   ;Brick               ;Document No.,Description,Remaining Amt. (LCY),Due Date }
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=muss dasselbe Vorzeichen haben wie %1;ENU=must have the same sign as %1';
+      Text001@1001 : TextConst 'DEU=darf nicht größer sein als %1;ENU=must not be larger than %1';
+
+    PROCEDURE ShowDoc@7() : Boolean;
+    VAR
+      SalesInvoiceHdr@1003 : Record 112;
+      SalesCrMemoHdr@1002 : Record 114;
+      ServiceInvoiceHeader@1000 : Record 5992;
+      ServiceCrMemoHeader@1001 : Record 5994;
+    BEGIN
+      CASE "Document Type" OF
+        "Document Type"::Invoice:
+          BEGIN
+            IF SalesInvoiceHdr.GET("Document No.") THEN BEGIN
+              PAGE.RUN(PAGE::"Posted Sales Invoice",SalesInvoiceHdr);
+              EXIT(TRUE);
+            END;
+            IF ServiceInvoiceHeader.GET("Document No.") THEN BEGIN
+              PAGE.RUN(PAGE::"Posted Service Invoice",ServiceInvoiceHeader);
+              EXIT(TRUE);
+            END;
+          END;
+        "Document Type"::"Credit Memo":
+          BEGIN
+            IF SalesCrMemoHdr.GET("Document No.") THEN BEGIN
+              PAGE.RUN(PAGE::"Posted Sales Credit Memo",SalesCrMemoHdr);
+              EXIT(TRUE);
+            END;
+            IF ServiceCrMemoHeader.GET("Document No.") THEN BEGIN
+              PAGE.RUN(PAGE::"Posted Service Credit Memo",ServiceCrMemoHeader);
+              EXIT(TRUE);
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE DrillDownOnEntries@1(VAR DtldCustLedgEntry@1000 : Record 379);
+    VAR
+      CustLedgEntry@1001 : Record 21;
+    BEGIN
+      CustLedgEntry.RESET;
+      DtldCustLedgEntry.COPYFILTER("Customer No.",CustLedgEntry."Customer No.");
+      DtldCustLedgEntry.COPYFILTER("Currency Code",CustLedgEntry."Currency Code");
+      DtldCustLedgEntry.COPYFILTER("Initial Entry Global Dim. 1",CustLedgEntry."Global Dimension 1 Code");
+      DtldCustLedgEntry.COPYFILTER("Initial Entry Global Dim. 2",CustLedgEntry."Global Dimension 2 Code");
+      CustLedgEntry.SETCURRENTKEY("Customer No.","Posting Date");
+      CustLedgEntry.SETRANGE(Open,TRUE);
+      PAGE.RUN(0,CustLedgEntry);
+    END;
+
+    PROCEDURE DrillDownOnOverdueEntries@4(VAR DtldCustLedgEntry@1000 : Record 379);
+    VAR
+      CustLedgEntry@1001 : Record 21;
+    BEGIN
+      CustLedgEntry.RESET;
+      DtldCustLedgEntry.COPYFILTER("Customer No.",CustLedgEntry."Customer No.");
+      DtldCustLedgEntry.COPYFILTER("Currency Code",CustLedgEntry."Currency Code");
+      DtldCustLedgEntry.COPYFILTER("Initial Entry Global Dim. 1",CustLedgEntry."Global Dimension 1 Code");
+      DtldCustLedgEntry.COPYFILTER("Initial Entry Global Dim. 2",CustLedgEntry."Global Dimension 2 Code");
+      CustLedgEntry.SETCURRENTKEY("Customer No.","Posting Date");
+      CustLedgEntry.SETFILTER("Date Filter",'..%1',WORKDATE);
+      CustLedgEntry.SETFILTER("Due Date",'<%1',WORKDATE);
+      CustLedgEntry.SETFILTER("Remaining Amount",'<>%1',0);
+      PAGE.RUN(0,CustLedgEntry);
+    END;
+
+    PROCEDURE GetOriginalCurrencyFactor@2() : Decimal;
+    BEGIN
+      IF "Original Currency Factor" = 0 THEN
+        EXIT(1);
+      EXIT("Original Currency Factor");
+    END;
+
+    PROCEDURE ShowDimensions@3();
+    VAR
+      DimMgt@1000 : Codeunit 408;
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    PROCEDURE SetStyle@5() : Text;
+    BEGIN
+      IF Open THEN BEGIN
+        IF WORKDATE > "Due Date" THEN
+          EXIT('Unfavorable')
+      END ELSE
+        IF "Closed at Date" > "Due Date" THEN
+          EXIT('Attention');
+      EXIT('');
+    END;
+
+    PROCEDURE CopyFromGenJnlLine@6(GenJnlLine@1000 : Record 81);
+    BEGIN
+      "Customer No." := GenJnlLine."Account No.";
+      "Posting Date" := GenJnlLine."Posting Date";
+      "Document Date" := GenJnlLine."Document Date";
+      "Document Type" := GenJnlLine."Document Type";
+      "Document No." := GenJnlLine."Document No.";
+      "External Document No." := GenJnlLine."External Document No.";
+      Description := GenJnlLine.Description;
+      "Currency Code" := GenJnlLine."Currency Code";
+      "Sales (LCY)" := GenJnlLine."Sales/Purch. (LCY)";
+      "Profit (LCY)" := GenJnlLine."Profit (LCY)";
+      "Inv. Discount (LCY)" := GenJnlLine."Inv. Discount (LCY)";
+      "Sell-to Customer No." := GenJnlLine."Sell-to/Buy-from No.";
+      "Customer Posting Group" := GenJnlLine."Posting Group";
+      "Global Dimension 1 Code" := GenJnlLine."Shortcut Dimension 1 Code";
+      "Global Dimension 2 Code" := GenJnlLine."Shortcut Dimension 2 Code";
+      "Dimension Set ID" := GenJnlLine."Dimension Set ID";
+      "Salesperson Code" := GenJnlLine."Salespers./Purch. Code";
+      "Source Code" := GenJnlLine."Source Code";
+      "On Hold" := GenJnlLine."On Hold";
+      "Applies-to Doc. Type" := GenJnlLine."Applies-to Doc. Type";
+      "Applies-to Doc. No." := GenJnlLine."Applies-to Doc. No.";
+      "Due Date" := GenJnlLine."Due Date";
+      "Pmt. Discount Date" := GenJnlLine."Pmt. Discount Date";
+      "Applies-to ID" := GenJnlLine."Applies-to ID";
+      "Journal Batch Name" := GenJnlLine."Journal Batch Name";
+      "Reason Code" := GenJnlLine."Reason Code";
+      "Direct Debit Mandate ID" := GenJnlLine."Direct Debit Mandate ID";
+      "User ID" := USERID;
+      "Bal. Account Type" := GenJnlLine."Bal. Account Type";
+      "Bal. Account No." := GenJnlLine."Bal. Account No.";
+      "No. Series" := GenJnlLine."Posting No. Series";
+      "IC Partner Code" := GenJnlLine."IC Partner Code";
+      Prepayment := GenJnlLine.Prepayment;
+      "Recipient Bank Account" := GenJnlLine."Recipient Bank Account";
+      "Message to Recipient" := GenJnlLine."Message to Recipient";
+      "Applies-to Ext. Doc. No." := GenJnlLine."Applies-to Ext. Doc. No.";
+      "Payment Method Code" := GenJnlLine."Payment Method Code";
+      "Exported to Payment File" := GenJnlLine."Exported to Payment File";
+
+      OnAfterCopyCustLedgerEntryFromGenJnlLine(Rec,GenJnlLine);
+    END;
+
+    PROCEDURE CopyFromCVLedgEntryBuffer@10(VAR CVLedgerEntryBuffer@1000 : Record 382);
+    BEGIN
+      TRANSFERFIELDS(CVLedgerEntryBuffer);
+      Amount := CVLedgerEntryBuffer.Amount;
+      "Amount (LCY)" := CVLedgerEntryBuffer."Amount (LCY)";
+      "Remaining Amount" := CVLedgerEntryBuffer."Remaining Amount";
+      "Remaining Amt. (LCY)" := CVLedgerEntryBuffer."Remaining Amt. (LCY)";
+      "Original Amount" := CVLedgerEntryBuffer."Original Amount";
+      "Original Amt. (LCY)" := CVLedgerEntryBuffer."Original Amt. (LCY)";
+    END;
+
+    PROCEDURE RecalculateAmounts@26(FromCurrencyCode@1001 : Code[10];ToCurrencyCode@1002 : Code[10];PostingDate@1003 : Date);
+    VAR
+      CurrExchRate@1004 : Record 330;
+    BEGIN
+      IF ToCurrencyCode = FromCurrencyCode THEN
+        EXIT;
+
+      "Remaining Amount" :=
+        CurrExchRate.ExchangeAmount("Remaining Amount",FromCurrencyCode,ToCurrencyCode,PostingDate);
+      "Remaining Pmt. Disc. Possible" :=
+        CurrExchRate.ExchangeAmount("Remaining Pmt. Disc. Possible",FromCurrencyCode,ToCurrencyCode,PostingDate);
+      "Accepted Payment Tolerance" :=
+        CurrExchRate.ExchangeAmount("Accepted Payment Tolerance",FromCurrencyCode,ToCurrencyCode,PostingDate);
+      "Amount to Apply" :=
+        CurrExchRate.ExchangeAmount("Amount to Apply",FromCurrencyCode,ToCurrencyCode,PostingDate);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnAfterCopyCustLedgerEntryFromGenJnlLine@8(VAR CustLedgerEntry@1000 : Record 21;VAR GenJournalLine@1001 : Record 81);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

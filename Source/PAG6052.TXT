@@ -1,0 +1,217 @@
+﻿OBJECT Page 6052 Service Contract Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5964;
+    DelayedInsert=Yes;
+    SourceTableView=WHERE(Contract Type=FILTER(Contract));
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  SetupNewLine;
+                END;
+
+    OnDeleteRecord=BEGIN
+                     IF "Contract Status" = "Contract Status"::Signed THEN BEGIN
+                       ServContractLine.COPYFILTERS(Rec);
+                       CurrPage.SETSELECTIONFILTER(ServContractLine);
+                       NoOfSelectedLines := ServContractLine.COUNT;
+                       IF NoOfSelectedLines = 1 THEN
+                         CreateCreditfromContractLines.SetSelectionFilterNo(NoOfSelectedLines);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1901312904;2 ;Action    ;
+                      CaptionML=[DEU=&Bemerkungen;
+                                 ENU=&Comments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowComments;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der dem Servicevertrag unterliegt.;
+                           ENU=Specifies the number of the service item that is subject to the service contract.];
+                SourceExpr="Service Item No.";
+                OnLookup=VAR
+                           ServContractMgt@1002 : Codeunit 5940;
+                         BEGIN
+                           ServContractMgt.LookupServItemNo(Rec);
+                           IF xRec.GET("Contract Type","Contract No.","Line No.") THEN;
+                         END;
+                          }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Serviceartikels an, der dem Vertrag unterliegt.;
+                           ENU=Specifies the description of the service item that is subject to the contract.];
+                SourceExpr=Description }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den "Lief. an Code" für den Debitor an, der dem Servicevertrag oder dem Serviceartikel zugeordnet ist.;
+                           ENU=Specifies the ship-to code for the customer associated with the service contract or service item.];
+                SourceExpr="Ship-to Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Einheit an, die verwendet wurde, als dieser Serviceartikel verkauft wurde.;
+                           ENU=Specifies the code of the unit of measure used when the service item was sold.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der dem Vertrag unterliegt.;
+                           ENU=Specifies the serial number of the service item that is subject to the contract.];
+                SourceExpr="Serial No.";
+                OnAssistEdit=BEGIN
+                               CLEAR(ItemLedgerEntry);
+                               ItemLedgerEntry.SETRANGE("Item No.","Item No.");
+                               ItemLedgerEntry.SETRANGE("Variant Code","Variant Code");
+                               ItemLedgerEntry.SETRANGE("Serial No.","Serial No.");
+                               PAGE.RUN(PAGE::"Item Ledger Entries",ItemLedgerEntry);
+                             END;
+                              }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item No.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit diesem Serviceartikel im Servicevertrag verknüpft ist.;
+                           ENU=Specifies the number of the item linked to the service item in the service contract.];
+                SourceExpr="Item No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der die Variante des Serviceartikels in der Zeile festlegt.;
+                           ENU=Specifies the code that specifies the variant of the service item on this line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Reaktionszeit für den Serviceartikel an, die dem Servicevertrag zugeordnet ist.;
+                           ENU=Specifies the response time for the service item associated with the service contract.];
+                SourceExpr="Response Time (Hours)" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeileneinstandsbetrag der Serviceartikelzeile im Servicevertrag oder Vertragsangebot an.;
+                           ENU=Specifies the calculated cost of the service item line in the service contract or contract quote.];
+                SourceExpr="Line Cost" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert der Serviceartikelzeile im Vertrag oder Vertragsangebot an.;
+                           ENU=Specifies the value of the service item line in the contract or contract quote.];
+                SourceExpr="Line Value" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt an, der in der Serviceartikelzeile angegeben wird.;
+                           ENU=Specifies the line discount percentage that will be provided on the service item line.];
+                SourceExpr="Line Discount %" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Rabatts an, der in der Servicevertragszeile angegeben wird.;
+                           ENU=Specifies the amount of the discount that will be provided on the service contract line.];
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nettobetrag (vor Abzug des Rechnungsrabatts) der Serviceartikelzeile an.;
+                           ENU=Specifies the net amount (excluding the invoice discount amount) of the service item line.];
+                SourceExpr="Line Amount" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gewinn als Differenz zwischen den Feldern "Zeilenbetrag" und "Zeileneinstandspreis" der Servicevertragszeile an.;
+                           ENU=Specifies the profit, expressed as the difference between the Line Amount and Line Cost fields on the service contract line.];
+                SourceExpr=Profit }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeitraum an, der zwischen jedem Bearbeiten eines Artikels liegen muss.;
+                           ENU=Specifies the period of time that must pass between each servicing of an item.];
+                SourceExpr="Service Period" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des nächsten geplanten Service für den Artikel aus dem Vertrag an.;
+                           ENU=Specifies the date of the next planned service on the item included in the contract.];
+                SourceExpr="Next Planned Service Date" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des letzten geplanten Service in diesem Artikel an.;
+                           ENU=Specifies the date of the last planned service on this item.];
+                SourceExpr="Last Planned Service Date";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der letzten durchgeführten präventiven Serviceleistung für diesen Artikel an.;
+                           ENU=Specifies the date when the last time preventative service was performed on this item.];
+                SourceExpr="Last Preventive Maint. Date";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Serviceartikel zuletzt gepflegt wurde.;
+                           ENU=Specifies the date when the service item on the line was last serviced.];
+                SourceExpr="Last Service Date";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum des Servicevertrags an.;
+                           ENU=Specifies the starting date of the service contract.];
+                SourceExpr="Starting Date" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem ein Artikel aus dem Vertrag entfernt werden soll.;
+                           ENU=Specifies the date when an item should be removed from the contract.];
+                SourceExpr="Contract Expiration Date" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Erstellungsdatum der Gutschrift für den Serviceartikel an, der aus dem Servicevertrag entfernt werden muss.;
+                           ENU=Specifies the date when you can create a credit memo for the service item that needs to be removed from the service contract.];
+                SourceExpr="Credit Memo Date" }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wenn die Servicevertragszeile gutgeschrieben wurde.;
+                           ENU=Specifies if the service contract line has been credited.];
+                SourceExpr=Credited;
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Servicevertragszeile neu oder bereits vorhanden ist.;
+                           ENU=Specifies whether the service contract line is new or existing.];
+                SourceExpr="New Line" }
+
+  }
+  CODE
+  {
+    VAR
+      ItemLedgerEntry@1009 : Record 32;
+      ServContractLine@1007 : Record 5964;
+      CreateCreditfromContractLines@1005 : Codeunit 5945;
+      NoOfSelectedLines@1006 : Integer;
+
+    BEGIN
+    END.
+  }
+}
+

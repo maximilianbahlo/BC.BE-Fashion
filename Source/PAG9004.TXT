@@ -1,0 +1,512 @@
+﻿OBJECT Page 9004 Bookkeeper Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 34      ;1   ;Action    ;
+                      CaptionML=[DEU=Ko&ntenschema;
+                                 ENU=A&ccount Schedule];
+                      RunObject=Report 25;
+                      Image=Report }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Rohbilanz;
+                                 ENU=&Trial Balance];
+                      Image=Balance }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=&Fiburohbilanz;
+                                 ENU=&G/L Trial Balance];
+                      RunObject=Report 6;
+                      Image=Report }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Bank - De&tailkontoblatt;
+                                 ENU=Bank &Detail Trial Balance];
+                      RunObject=Report 1404;
+                      Image=Report }
+      { 36      ;2   ;Action    ;
+                      CaptionML=[DEU=R&ohbilanz/Budget;
+                                 ENU=T&rial Balance/Budget];
+                      RunObject=Report 9;
+                      Image=Report }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=Rohbilanz nach &Periode;
+                                 ENU=Trial Balance by &Period];
+                      RunObject=Report 38;
+                      Image=Report }
+      { 48      ;2   ;Action    ;
+                      CaptionML=[DEU=Rohbilanz abschli&eßen;
+                                 ENU=Closing Tria&l Balance];
+                      RunObject=Report 10;
+                      Image=Report }
+      { 1140000 ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkonto - Summen Saldenliste;
+                                 ENU=G/L Total-Balance];
+                      RunObject=Report 11002;
+                      Image=Report }
+      { 46      ;1   ;Action    ;
+                      CaptionML=[DEU=&Jahresbilanz;
+                                 ENU=&Fiscal Year Balance];
+                      RunObject=Report 36;
+                      Image=Report }
+      { 47      ;1   ;Action    ;
+                      CaptionML=[DEU=Saldenvergl&eich - Vorjahr;
+                                 ENU=Balance C&omp. . Prev. Year];
+                      RunObject=Report 37;
+                      Image=Report }
+      { 49      ;1   ;Separator  }
+      { 50      ;1   ;Action    ;
+                      CaptionML=[DEU=&Debitor - Saldenrückblick;
+                                 ENU=&Aged Accounts Receivable];
+                      RunObject=Report 120;
+                      Image=Report }
+      { 51      ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditor - S&aldenrückblick;
+                                 ENU=Aged Accou&nts Payable];
+                      RunObject=Report 322;
+                      Image=Report }
+      { 52      ;1   ;Action    ;
+                      CaptionML=[DEU=Deb.- & Kred.-Konten abst&immen;
+                                 ENU=Reconcile Cust. and &Vend. Accs];
+                      RunObject=Report 33;
+                      Image=Report }
+      { 1140001 ;1   ;Action    ;
+                      CaptionML=[DEU=Debitor - Summen Saldenliste;
+                                 ENU=Customer Total-Balance];
+                      RunObject=Report 11003;
+                      Image=Report }
+      { 1140002 ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditor - Summen Saldenliste;
+                                 ENU=Vendor Total-Balance];
+                      RunObject=Report 11004;
+                      Image=Report }
+      { 53      ;1   ;Separator  }
+      { 54      ;1   ;Action    ;
+                      CaptionML=[DEU=USt-IdNr. &prüfen;
+                                 ENU=VAT Reg&istration No. Check];
+                      RunObject=Report 32;
+                      Image=Report }
+      { 55      ;1   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Ausnahmefä&lle;
+                                 ENU=VAT E&xceptions];
+                      RunObject=Report 31;
+                      Image=Report }
+      { 56      ;1   ;Action    ;
+                      CaptionML=[DEU=MwSt.-A&brechnung;
+                                 ENU=VAT State&ment];
+                      RunObject=Report 11005;
+                      Image=Report }
+      { 1140003 ;1   ;Action    ;
+                      CaptionML=[DEU=UVA Kontennachweis;
+                                 ENU=Sales VAT Adv. Not. Acc];
+                      RunObject=Report 11009;
+                      Image=Report }
+      { 57      ;1   ;Action    ;
+                      CaptionML=[DEU=Zusammenfassende &Meldung;
+                                 ENU=VAT - VI&ES Declaration Tax Auth];
+                      RunObject=Report 11007;
+                      Image=Report }
+      { 58      ;1   ;Action    ;
+                      CaptionML=[DEU=Zusammenfassende Meldung Dis&k;
+                                 ENU=VAT - VIES Declaration Dis&k];
+                      RunObject=Report 88;
+                      Image=Report }
+      { 59      ;1   ;Action    ;
+                      CaptionML=[DEU=EU-&Verkaufsübersicht;
+                                 ENU=EC &Sales List];
+                      RunObject=Report 130;
+                      Image=Report }
+      { 1900000011;0 ;ActionContainer;
+                      ToolTipML=[DEU=Erfasst und verarbeitet Zahlungen, bereitet Auszüge vor und verwaltet Mahnungen.;
+                                 ENU=Collect and make payments, prepare statements, and manage reminders.];
+                      ActionContainerType=HomeItems }
+      { 2       ;1   ;Action    ;
+                      CaptionML=[DEU=Kontenplan;
+                                 ENU=Chart of Accounts];
+                      RunObject=Page 16 }
+      { 63      ;1   ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      RunObject=Page 371;
+                      Image=BankAccount }
+      { 12      ;1   ;Action    ;
+                      Name=Customers;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 20      ;1   ;Action    ;
+                      Name=CustomersBalance;
+                      CaptionML=[DEU=Saldo;
+                                 ENU=Balance];
+                      RunObject=Page 22;
+                      RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
+                      Image=Balance }
+      { 3       ;1   ;Action    ;
+                      Name=Vendors;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      RunObject=Page 27;
+                      Image=Vendor }
+      { 5       ;1   ;Action    ;
+                      Name=VendorsBalance;
+                      CaptionML=[DEU=Saldo;
+                                 ENU=Balance];
+                      RunObject=Page 27;
+                      RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
+                      Image=Balance }
+      { 83      ;1   ;Action    ;
+                      Name=VendorsPaymentonHold;
+                      CaptionML=[DEU=Zahlung abwarten;
+                                 ENU=Payment on Hold];
+                      RunObject=Page 27;
+                      RunPageView=WHERE(Blocked=FILTER(Payment)) }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung;
+                                 ENU=VAT Statements];
+                      RunObject=Page 320 }
+      { 91      ;1   ;Action    ;
+                      CaptionML=[DEU=Einkaufsrechnungen;
+                                 ENU=Purchase Invoices];
+                      RunObject=Page 9308 }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      RunObject=Page 9307 }
+      { 92      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnungen;
+                                 ENU=Sales Invoices];
+                      RunObject=Page 9301;
+                      Image=Invoice }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders];
+                      RunObject=Page 9305;
+                      Image=Order }
+      { 21      ;1   ;Action    ;
+                      CaptionML=[DEU=Genehmigungen;
+                                 ENU=Approvals];
+                      ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
+                                 ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
+                      RunObject=Page 654;
+                      Image=Approvals }
+      { 95      ;1   ;Action    ;
+                      Name=CashReceiptJournals;
+                      CaptionML=[DEU=Zlg.-Eing. Buch.-Blätter;
+                                 ENU=Cash Receipt Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Cash Receipts),
+                                        Recurring=CONST(No));
+                      Image=Journals }
+      { 96      ;1   ;Action    ;
+                      Name=PaymentJournals;
+                      CaptionML=[DEU=Zlg.-Ausg. Buch.-Blätter;
+                                 ENU=Payment Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Payments),
+                                        Recurring=CONST(No));
+                      Image=Journals }
+      { 97      ;1   ;Action    ;
+                      Name=GeneralJournals;
+                      CaptionML=[DEU=Fibu Buch.-Blätter;
+                                 ENU=General Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(No));
+                      Image=Journal }
+      { 98      ;1   ;Action    ;
+                      Name=RecurringGeneralJournals;
+                      CaptionML=[DEU=Wiederk. Fibu Buch.-Blätter;
+                                 ENU=Recurring General Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(Yes)) }
+      { 99      ;1   ;Action    ;
+                      CaptionML=[DEU=Intrastat Buch.-Blatt;
+                                 ENU=Intrastat Journals];
+                      RunObject=Page 327 }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 39      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents];
+                      ToolTipML=[DEU=Zeigt gebuchte Rechnungen und Gutschriften an und analysiert Fibujournale.;
+                                 ENU=View posted invoices and credit memos, and analyze G/L registers.];
+                      Image=FiledPosted }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufslieferungen;
+                                 ENU=Posted Sales Shipments];
+                      RunObject=Page 142;
+                      Image=PostedShipment }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices];
+                      RunObject=Page 143;
+                      Image=PostedOrder }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Rücksendungen;
+                                 ENU=Posted Return Receipts];
+                      RunObject=Page 6662;
+                      Image=PostedReturnReceipt }
+      { 26      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsgutschriften;
+                                 ENU=Posted Sales Credit Memos];
+                      RunObject=Page 144;
+                      Image=PostedOrder }
+      { 100     ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufslieferungen;
+                                 ENU=Posted Purchase Receipts];
+                      RunObject=Page 145 }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsrechnungen;
+                                 ENU=Posted Purchase Invoices];
+                      RunObject=Page 146 }
+      { 101     ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Rücklieferungen;
+                                 ENU=Posted Return Shipments];
+                      RunObject=Page 6652 }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsgutschriften;
+                                 ENU=Posted Purchase Credit Memos];
+                      RunObject=Page 147 }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Registrierte Mahnungen;
+                                 ENU=Issued Reminders];
+                      RunObject=Page 440;
+                      Image=OrderReminder }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Registrierte Zinsrechnungen;
+                                 ENU=Issued Fi. Charge Memos];
+                      RunObject=Page 452 }
+      { 102     ;2   ;Action    ;
+                      CaptionML=[DEU=Fibujournale;
+                                 ENU=G/L Registers];
+                      RunObject=Page 116;
+                      Image=GLRegisters }
+      { 22      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Genehmigungen;
+                                 ENU=Approvals];
+                      ToolTipML=[DEU=Fordert eine Genehmigung Ihrer Belege, Karten oder Buch.-Blattzeilen an oder genehmigt als Genehmiger Anforderungen von anderen Benutzern.;
+                                 ENU=Request approval of your documents, cards, or journal lines or, as the approver, approve requests made by other users.] }
+      { 24      ;2   ;Action    ;
+                      CaptionML=[DEU=Anforderungen zur Genehmigung gesendet;
+                                 ENU=Requests Sent for Approval];
+                      RunObject=Page 658;
+                      RunPageView=SORTING(Record ID to Approve,Workflow Step Instance ID,Sequence No.)
+                                  ORDER(Ascending)
+                                  WHERE(Status=FILTER(Open));
+                      Image=Approvals }
+      { 23      ;2   ;Action    ;
+                      Name=RequestsToApprove;
+                      CaptionML=[DEU=Zu genehmigende Anforderungen;
+                                 ENU=Requests to Approve];
+                      RunObject=Page 654;
+                      Image=Approvals }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration];
+                      Image=Administration }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Währungen;
+                                 ENU=Currencies];
+                      RunObject=Page 5;
+                      Image=Currency }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Buchhaltungsperioden;
+                                 ENU=Accounting Periods];
+                      RunObject=Page 100;
+                      Image=AccountingPeriods }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=Nummernserie;
+                                 ENU=Number Series];
+                      RunObject=Page 456 }
+      { 16      ;0   ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=D&ebitor;
+                                 ENU=C&ustomer];
+                      RunObject=Page 21;
+                      Promoted=No;
+                      Image=Customer;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 104     ;1   ;Action    ;
+                      CaptionML=[DEU=Verkauf&srechnung;
+                                 ENU=Sales &Invoice];
+                      RunObject=Page 43;
+                      Promoted=No;
+                      Image=NewSalesInvoice;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufs&gutschrift;
+                                 ENU=Sales Credit &Memo];
+                      RunObject=Page 44;
+                      Promoted=No;
+                      Image=CreditMemo;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufs&zinsrechnung;
+                                 ENU=Sales &Fin. Charge Memo];
+                      RunObject=Page 446;
+                      Promoted=No;
+                      Image=FinChargeMemo;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 1       ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsma&hnung;
+                                 ENU=Sales &Reminder];
+                      RunObject=Page 434;
+                      Promoted=No;
+                      Image=Reminder;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 554     ;1   ;Separator  }
+      { 555     ;1   ;Action    ;
+                      CaptionML=[DEU=Kr&editor;
+                                 ENU=&Vendor];
+                      RunObject=Page 26;
+                      Promoted=No;
+                      Image=Vendor;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 66      ;1   ;Action    ;
+                      CaptionML=[DEU=Einkaufs&rechnung;
+                                 ENU=&Purchase Invoice];
+                      RunObject=Page 51;
+                      Promoted=No;
+                      Image=NewPurchaseInvoice;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 67      ;1   ;Separator ;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks];
+                      IsHeader=Yes }
+      { 74      ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungse&ingangs Buch.-Blatt;
+                                 ENU=Cash Re&ceipt Journal];
+                      RunObject=Page 255;
+                      Image=CashReceiptJournal }
+      { 75      ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsausga&ngs Buch.-Blatt;
+                                 ENU=Payment &Journal];
+                      RunObject=Page 256;
+                      Image=PaymentJournal }
+      { 19      ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsregistrierung;
+                                 ENU=Payment Registration];
+                      RunObject=Page 981;
+                      Image=Payment }
+      { 77      ;1   ;Separator  }
+      { 135     ;1   ;Action    ;
+                      CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
+                                 ENU=Payment Reconciliation Journals];
+                      RunObject=Page 1294;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      RunPageMode=View }
+      { 78      ;1   ;Action    ;
+                      CaptionML=[DEU=B&ankkontoabstimmung;
+                                 ENU=B&ank Account Reconciliations];
+                      RunObject=Page 379;
+                      Image=BankAccountRec }
+      { 110     ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Wechselkurse regulieren;
+                                 ENU=Adjust E&xchange Rates];
+                      RunObject=Report 595;
+                      Image=AdjustExchangeRates }
+      { 112     ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Lagerregulierung bu&chen;
+                                 ENU=Post Inventor&y Cost to G/L];
+                      RunObject=Report 1002;
+                      Image=PostInventoryToGL }
+      { 113     ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=MwSt. a&brechnen und buchen;
+                                 ENU=Calc. and Pos&t VAT Settlement];
+                      RunObject=Report 20;
+                      Image=SettleOpenTransactions }
+      { 84      ;1   ;Separator ;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration];
+                      IsHeader=Yes }
+      { 86      ;1   ;Action    ;
+                      CaptionML=[DEU=&Debitoren && Verkauf Einr.;
+                                 ENU=Sa&les && Receivables Setup];
+                      RunObject=Page 459;
+                      Image=Setup }
+      { 89      ;1   ;Separator ;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      IsHeader=Yes }
+      { 90      ;1   ;Action    ;
+                      CaptionML=[DEU=Navi&gate;
+                                 ENU=Navi&gate];
+                      RunObject=Page 344;
+                      Image=Navigate }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 1901197008;2;Part   ;
+                PagePartID=Page9036;
+                PartType=Page }
+
+    { 1907692008;2;Part   ;
+                PagePartID=Page9150;
+                PartType=Page }
+
+    { 1900724708;1;Group   }
+
+    { 17  ;2   ;Part      ;
+                PagePartID=Page675;
+                Visible=false;
+                PartType=Page }
+
+    { 1902476008;2;Part   ;
+                PagePartID=Page9151;
+                PartType=Page }
+
+    { 18  ;2   ;Part      ;
+                PagePartID=Page681;
+                PartType=Page }
+
+    { 1903012608;2;Part   ;
+                PagePartID=Page9175;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

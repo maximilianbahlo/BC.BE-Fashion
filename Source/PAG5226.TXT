@@ -1,0 +1,152 @@
+﻿OBJECT Page 5226 Empl. Absences by Categories
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mitarbeiter Abw. n. Kategorien;
+               ENU=Empl. Absences by Categories];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5200;
+    DataCaptionExpr='';
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 MatrixCaptions := 32;
+                 MATRIX_GenerateColumnCaptions(SetWanted::Initial);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1       ;1   ;Action    ;
+                      Name=ShowMatrix;
+                      CaptionML=[DEU=&Matrix anzeigen;
+                                 ENU=&Show Matrix];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShowMatrix;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MatrixForm@1045 : Page 9269;
+                               BEGIN
+                                 EmployeeNoFilter := "No.";
+                                 MatrixForm.Load(MATRIX_CaptionSet,MatrixRecords,PeriodType,AbsenceAmountType,EmployeeNoFilter);
+                                 MatrixForm.RUNMODAL;
+                               END;
+                                }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_GenerateColumnCaptions(SetWanted::Next);
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
+                                 ENU=Go to the previous set of data.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_GenerateColumnCaptions(SetWanted::Previous);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Matrixoptionen;
+                           ENU=Matrix Options] }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Anzeigen nach;
+                           ENU=View by];
+                ToolTipML=[DEU=Legt fest, bis zu welchem Zeitraum die Beträge angezeigt werden.;
+                           ENU=Specifies by which period amounts are displayed.];
+                OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
+                                 ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                SourceExpr=PeriodType;
+                OnValidate=BEGIN
+                             MATRIX_GenerateColumnCaptions(SetWanted::Initial);
+                           END;
+                            }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Fehlzeit Betragsart;
+                           ENU=Absence Amount Type];
+                OptionCaptionML=[DEU=Bewegung,Saldo bis Datum;
+                                 ENU=Net Change,Balance at Date];
+                SourceExpr=AbsenceAmountType }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Spaltensatz;
+                           ENU=Column Set];
+                SourceExpr=MATRIX_CaptionRange;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixRecord@1011 : Record 5206;
+      MatrixRecords@1046 : ARRAY [32] OF Record 5206;
+      PeriodType@1002 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      AbsenceAmountType@1003 : 'Balance at Date,Net Change';
+      EmployeeNoFilter@1004 : Text[250];
+      MATRIX_CaptionSet@1009 : ARRAY [32] OF Text[1024];
+      PKFirstRecInCurrSet@1013 : Text[1024];
+      MATRIX_CaptionRange@1006 : Text[1024];
+      MatrixCaptions@1007 : Integer;
+      SetWanted@1014 : 'Initial,Previous,Same,Next';
+
+    LOCAL PROCEDURE MATRIX_GenerateColumnCaptions@1107(SetWanted@1001 : 'First,Previous,Same,Next');
+    VAR
+      MatrixMgt@1003 : Codeunit 9200;
+      RecRef@1002 : RecordRef;
+      CurrentMatrixRecordOrdinal@1000 : Integer;
+    BEGIN
+      CLEAR(MATRIX_CaptionSet);
+      CLEAR(MatrixRecords);
+      CurrentMatrixRecordOrdinal := 1;
+      RecRef.GETTABLE(MatrixRecord);
+      RecRef.SETTABLE(MatrixRecord);
+
+      MatrixMgt.GenerateMatrixData(RecRef,SetWanted,ARRAYLEN(MatrixRecords),1,PKFirstRecInCurrSet,
+        MATRIX_CaptionSet,MATRIX_CaptionRange,MatrixCaptions);
+      IF MatrixCaptions > 0 THEN BEGIN
+        MatrixRecord.SETPOSITION(PKFirstRecInCurrSet);
+        MatrixRecord.FIND;
+        REPEAT
+          MatrixRecords[CurrentMatrixRecordOrdinal].COPY(MatrixRecord);
+          CurrentMatrixRecordOrdinal := CurrentMatrixRecordOrdinal + 1;
+        UNTIL (CurrentMatrixRecordOrdinal > MatrixCaptions) OR (MatrixRecord.NEXT <> 1);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

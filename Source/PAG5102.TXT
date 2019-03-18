@@ -1,0 +1,59 @@
+﻿OBJECT Page 5102 Activity Step Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table5082;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Schritts an. Es sind drei Optionen verfügbar:;
+                           ENU=Specifies the type of the step. There are three options:];
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Schritts an.;
+                           ENU=Specifies the description of the step.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität des Schritts an. Es sind drei Optionen verfügbar:;
+                           ENU=Specifies the priority of the step. There are three options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Priority }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Datumsformel an, mit der das Datum berechnet wird, an dem der Schritt abgeschlossen sein soll.;
+                           ENU=Specifies the date formula that determines how to calculate when the step should be completed.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Date Formula" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

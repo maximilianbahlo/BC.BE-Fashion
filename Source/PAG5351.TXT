@@ -1,0 +1,114 @@
+﻿OBJECT Page 5351 CRM Quote List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Microsoft Dynamics CRM-Angebote;
+               ENU=Microsoft Dynamics CRM Quotes];
+    InsertAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5351;
+    SourceTableView=SORTING(Name);
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Berichte,Dynamics CRM;
+                                ENU=New,Process,Reports,Dynamics CRM];
+    OnInit=BEGIN
+             CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 11      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics CRM;
+                                 ENU=Dynamics CRM] }
+      { 9       ;2   ;Action    ;
+                      Name=CRMGoToQuote;
+                      CaptionML=[DEU=Angebot;
+                                 ENU=Quote];
+                      ToolTipML=[DEU=Öffnet das ausgewählte Dynamics CRM-Angebot.;
+                                 ENU=Open the selected Dynamics CRM quote.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Image=CoupledQuote;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 HYPERLINK(CRMIntegrationManagement.GetCRMEntityUrlFromCRMID(DATABASE::"CRM Quote",QuoteId));
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Suite;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                OptionCaptionML=[DEU=Entwurf,Aktiv,Gewonnen,Geschlossen;
+                                 ENU=Draft,Active,Won,Closed];
+                ApplicationArea=#Suite;
+                SourceExpr=StateCode }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Gesamtbetrag;
+                           ENU=Total Amount];
+                ApplicationArea=#Suite;
+                SourceExpr=TotalAmount }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Gültig ab;
+                           ENU=Effective From];
+                ToolTipML=[DEU=Gibt das Datum an, ab dem das Verkaufsangebot gilt.;
+                           ENU=Specifies which date the sales quote is valid from.];
+                ApplicationArea=#Suite;
+                SourceExpr=EffectiveFrom }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Gültig bis;
+                           ENU=Effective To];
+                ToolTipML=[DEU=Gibt das Datum an, bis zu dem das Verkaufsangebot gilt.;
+                           ENU=Specifies which date the sales quote is valid to.];
+                ApplicationArea=#Suite;
+                SourceExpr=EffectiveTo }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Geschlossen am;
+                           ENU=Closed On];
+                ToolTipML=[DEU=Gibt das Datum an, an dem das Angebot geschlossen wurde.;
+                           ENU=Specifies the date when quote was closed.];
+                ApplicationArea=#Suite;
+                SourceExpr=ClosedOn }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

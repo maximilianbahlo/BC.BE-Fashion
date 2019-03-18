@@ -1,0 +1,84 @@
+﻿OBJECT Page 9101 Untracked Plng. Elements Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Planungselemente ohne Bedarfsverursacher;
+               ENU=Untracked Planning Elements];
+    SourceTable=Table99000855;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels in der Bestellvorschlagszeile an, für die Planungsüberschuss ohne Bedarfsverursacher vorhanden ist.;
+                           ENU=Specifies the number of the item in the requisition line for which untracked planning surplus exists.];
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den diesem Artikel zugeordneten Variantencode in der Bestellvorschlagszeile an, für die Planungsüberschuss ohne Bedarfsverursacher vorhanden ist.;
+                           ENU=Specifies the variant code associated with the item in the requisition line, for which untracked planning surplus exists.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode in der Bestellvorschlagszeile an, die dem Planungsüberschuss ohne Bedarfsverursacher zugeordnet ist.;
+                           ENU=Specifies the location code in the requisition line associated with the untracked planning surplus.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunft dieser Überschussmenge ohne Bedarfsverursacher an.;
+                           ENU=Specifies what the source of this untracked surplus quantity is.];
+                SourceExpr=Source }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Identifikationscode für eine Herkunft des Planungsüberschusses ohne Bedarfsverursacher an.;
+                           ENU=Specifies the identification code for the source of the untracked planning quantity.];
+                SourceExpr="Source ID";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert dieses Planungsparameters an.;
+                           ENU=Specifies the value of this planning parameter.];
+                SourceExpr="Parameter Value" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtüberschussmenge an, einschließlich der Menge aus diesem Posten.;
+                           ENU=Specifies how much the total surplus quantity is, including the quantity from this entry.];
+                SourceExpr="Track Quantity From";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Beitrag dieses Planungsparameters zur Gesamtüberschussmenge an.;
+                           ENU=Specifies how much this planning parameter contributed to the total surplus quantity.];
+                SourceExpr="Untracked Quantity" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie hoch die Überschussmenge ohne die Menge aus diesem Posten wäre.;
+                           ENU=Specifies what the surplus quantity would be without the quantity from this entry.];
+                SourceExpr="Track Quantity To";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

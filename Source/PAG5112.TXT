@@ -1,0 +1,288 @@
+﻿OBJECT Page 5112 Profile Question Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Profilbefragungsdetails;
+               ENU=Profile Question Details];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5088;
+    PageType=Card;
+    OnInit=BEGIN
+             AnswerValuesEnable := TRUE;
+             SortingMethodEditable := TRUE;
+             NoOfDecimalsEditable := TRUE;
+             EndingDateFormulaEditable := TRUE;
+             ClassificationMethodEditable := TRUE;
+             StartingDateFormulaEditable := TRUE;
+             MinPctQuestionsAnsweredEditable := TRUE;
+             ContactClassFieldEditable := TRUE;
+             VendorClassFieldEditable := TRUE;
+             CustomerClassFieldEditable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 SETRANGE(Type,Type::Question);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       MinPctQuestionsAnsweredHideValue := FALSE;
+                       NoOfDecimalsHideValue := FALSE;
+                       SetEditable;
+                       NoofDecimalsOnFormat;
+                       Min37QuestionsAnsweredOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 26      ;1   ;Action    ;
+                      Name=AnswerValues;
+                      CaptionML=[DEU=&Antwortpunkte;
+                                 ENU=&Answer Points];
+                      ToolTipML=[DEU=Zeigt die Anzahl der Punkte an, die an eine Befragungsantwort vergeben werden, oder bearbeitet diese.;
+                                 ENU=View or edit the number of points a questionnaire answer gives.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      Enabled=AnswerValuesEnable;
+                      Image=Answers;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProfileManagement@1000 : Codeunit 5059;
+                               BEGIN
+                                 ProfileManagement.ShowAnswerPoints(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Profilfrage oder -antwort an.;
+                           ENU=Specifies the profile question or answer.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass es für die Frage mehr als eine mögliche Antwort gibt.;
+                           ENU=Specifies that the question has more than one possible answer.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Multiple Answers" }
+
+    { 1906546801;1;Group  ;
+                CaptionML=[DEU=Klassifizierung;
+                           ENU=Classification] }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Frage automatisch beantwortet wird, wenn Sie den Batchauftrag "Kontaktklassifizierung aktual." ausführen.;
+                           ENU=Specifies that the question is automatically answered when you run the Update Contact Classification batch job.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Auto Contact Classification";
+                OnValidate=BEGIN
+                             AutoContactClassificationOnAft;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Debitoreninformationen an, auf denen die automatische Klassifizierung basiert. Es sind sieben Optionen verfügbar: "Leer", "Verkauf (MW)", "DB (MW)", "Verkaufshäufigkeit (Rech./Jahr)", "Durchschn. Rechnungsbetrag (MW)", "Rabatt (%)" und "Durchschn. Überfälligkeit (Tage)".;
+                           ENU=Specifies the customer information that the automatic classification is based on. There are seven options: Blank, Sales (LCY), Profit (LCY), Sales Frequency (Invoices/Year), Avg. Invoice Amount (LCY), Discount (%), and Avg. Overdue (Day).];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Customer Class. Field";
+                Editable=CustomerClassFieldEditable;
+                OnValidate=BEGIN
+                             CustomerClassFieldOnAfterValid;
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kreditoreninformationen an, auf denen die automatische Klassifizierung basiert. Es sind sechs Optionen verfügbar:;
+                           ENU=Specifies the vendor information that the automatic classification is based on. There are six options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Vendor Class. Field";
+                Editable=VendorClassFieldEditable;
+                OnValidate=BEGIN
+                             VendorClassFieldOnAfterValidat;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontaktinformationen an, auf denen die automatische Klassifizierung basiert. Es sind sieben Optionen verfügbar:;
+                           ENU=Specifies the contact information on which the automatic classification is based. There are seven options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Class. Field";
+                Editable=ContactClassFieldEditable;
+                OnValidate=BEGIN
+                             ContactClassFieldOnAfterValida;
+                           END;
+                            }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Fragen in Prozent an, die für die Berechnung dieser Bewertung beantwortet werden müssen.;
+                           ENU=Specifies the number of questions in percentage that must be answered for this rating to be calculated.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Min. % Questions Answered";
+                Editable=MinPctQuestionsAnsweredEditable;
+                HideValue=MinPctQuestionsAnsweredHideValue }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum der automatischen Klassifizierung Ihrer Kontakte an.;
+                           ENU=Specifies the date to start the automatic classification of your contacts.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Starting Date Formula";
+                Editable=StartingDateFormulaEditable }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum der automatischen Klassifizierung Ihrer Kontakte an.;
+                           ENU=Specifies the date to stop the automatic classification of your contacts.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Ending Date Formula";
+                Editable=EndingDateFormulaEditable }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode zum Klassifizieren von Kontakten an. Es sind vier Optionen verfügbar: "Leer", "Definierter Wert", "Prozentsatz des Wertes" und "Prozentsatz der Kontakte".;
+                           ENU=Specifies the method you can use to classify contacts. There are four options: Blank, Defined Value, Percentage of Value and Percentage of Contacts.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Classification Method";
+                Editable=ClassificationMethodEditable;
+                OnValidate=BEGIN
+                             ClassificationMethodOnAfterVal;
+                           END;
+                            }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Sortiermethode der automatischen Klassifizierung an, auf der die Frage beruht. Dieses Feld ist nur gültig, wenn Sie im Feld "Klassifizierungsmethode" die Option "Prozentsatz des Wertes" oder "Prozentsatz der Kontakte" auswählen. Es zeigt die Richtung des Prozentsatzes an. Es sind zwei Optionen verfügbar:;
+                           ENU=Specifies the sorting method for the automatic classification on which the question is based. This field is only valid when you select Percentage of Value or Percentage of Contacts in the Classification Method field. It indicates the direction of the percentage. There are two options:];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Sorting Method";
+                Editable=SortingMethodEditable }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Dezimalstellen an, die beim Eingeben von Werten in den Feldern "Von Wert" und "Bis Wert" verwendet werden sollen.;
+                           ENU=Specifies the number of decimal places to use when entering values in the From Value and To Value fields.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="No. of Decimals";
+                Editable=NoOfDecimalsEditable;
+                HideValue=NoOfDecimalsHideValue }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      NoOfDecimalsHideValue@19019080 : Boolean INDATASET;
+      NoOfDecimalsEditable@19029336 : Boolean INDATASET;
+      MinPctQuestionsAnsweredHideValue@19054930 : Boolean INDATASET;
+      CustomerClassFieldEditable@19045139 : Boolean INDATASET;
+      VendorClassFieldEditable@19014428 : Boolean INDATASET;
+      ContactClassFieldEditable@19069695 : Boolean INDATASET;
+      MinPctQuestionsAnsweredEditable@19065254 : Boolean INDATASET;
+      StartingDateFormulaEditable@19011373 : Boolean INDATASET;
+      ClassificationMethodEditable@19023839 : Boolean INDATASET;
+      EndingDateFormulaEditable@19055628 : Boolean INDATASET;
+      SortingMethodEditable@19046145 : Boolean INDATASET;
+      AnswerValuesEnable@19000443 : Boolean INDATASET;
+
+    PROCEDURE SetEditable@6();
+    BEGIN
+      CustomerClassFieldEditable :=
+        "Auto Contact Classification" AND ("Vendor Class. Field" = "Vendor Class. Field"::" ") AND ("Contact Class. Field" =
+                                                                                                    "Contact Class. Field"::" ");
+      VendorClassFieldEditable :=
+        "Auto Contact Classification" AND ("Customer Class. Field" = "Customer Class. Field"::" ") AND ("Contact Class. Field" =
+                                                                                                        "Contact Class. Field"::" ");
+      ContactClassFieldEditable :=
+        "Auto Contact Classification" AND ("Customer Class. Field" = "Customer Class. Field"::" ") AND ("Vendor Class. Field" =
+                                                                                                        "Vendor Class. Field"::" ");
+
+      MinPctQuestionsAnsweredEditable := "Contact Class. Field" = "Contact Class. Field"::Rating;
+
+      StartingDateFormulaEditable :=
+        ("Customer Class. Field" <> "Customer Class. Field"::" ") OR
+        ("Vendor Class. Field" <> "Vendor Class. Field"::" ") OR
+        (("Contact Class. Field" <> "Contact Class. Field"::" ") AND ("Contact Class. Field" <> "Contact Class. Field"::Rating));
+
+      EndingDateFormulaEditable := StartingDateFormulaEditable;
+
+      ClassificationMethodEditable :=
+        ("Customer Class. Field" <> "Customer Class. Field"::" ") OR
+        ("Vendor Class. Field" <> "Vendor Class. Field"::" ") OR
+        (("Contact Class. Field" <> "Contact Class. Field"::" ") AND ("Contact Class. Field" <> "Contact Class. Field"::Rating));
+
+      SortingMethodEditable :=
+        ("Classification Method" = "Classification Method"::"Percentage of Value") OR
+        ("Classification Method" = "Classification Method"
+         ::"Percentage of Contacts");
+
+      NoOfDecimalsEditable := ClassificationMethodEditable;
+
+      AnswerValuesEnable := ("Contact Class. Field" = "Contact Class. Field"::Rating);
+    END;
+
+    LOCAL PROCEDURE AutoContactClassificationOnAft@19056889();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE CustomerClassFieldOnAfterValid@19061513();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE VendorClassFieldOnAfterValidat@19047388();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE ContactClassFieldOnAfterValida@19057736();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE ClassificationMethodOnAfterVal@19036625();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE NoofDecimalsOnFormat@19017973();
+    BEGIN
+      IF NOT NoOfDecimalsEditable THEN
+        NoOfDecimalsHideValue := TRUE;
+    END;
+
+    LOCAL PROCEDURE Min37QuestionsAnsweredOnFormat@19037905();
+    BEGIN
+      IF "Contact Class. Field" <> "Contact Class. Field"::Rating THEN
+        MinPctQuestionsAnsweredHideValue := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

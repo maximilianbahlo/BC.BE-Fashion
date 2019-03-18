@@ -1,0 +1,76 @@
+﻿OBJECT Page 5133 Close Opportunity Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufschancenabschlusscodes;
+               ENU=Close Opportunity Codes];
+    SourceTable=Table5094;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF GETFILTERS <> '' THEN
+                   CurrPage.EDITABLE(FALSE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Abschluss der Verkaufschance an.;
+                           ENU=Specifies the code for closing the opportunity.];
+                ApplicationArea=#All;
+                SourceExpr=Code }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Verkaufschance erfolgreich war oder fehlschlug.;
+                           ENU=Specifies whether the opportunity was a success or a failure.];
+                ApplicationArea=#All;
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Grundes für den Abschluss der Verkaufschance an.;
+                           ENU=Specifies the description of the reason for closing the opportunity.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Verkaufschancen an, die mit diesem Verkaufschancenabschlusscode geschlossen wurden. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the number of opportunities closed using this close opportunity code. This field is not editable.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="No. of Opportunities" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

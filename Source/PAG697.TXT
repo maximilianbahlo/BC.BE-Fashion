@@ -1,0 +1,292 @@
+﻿OBJECT Page 697 Manage Style Sheets - Pages
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Formatvorlagen verwalten;
+               ENU=Manage Style Sheets];
+    InsertAllowed=No;
+    SourceTable=Table2000000066;
+    SourceTableView=SORTING(Object Type,Object ID,Program ID)
+                    ORDER(Ascending);
+    PageType=Worksheet;
+    OnInit=BEGIN
+             PageNameEnable := TRUE;
+             PageNoEnable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF ObjectID = 0 THEN
+                   AppliesTo := AppliesTo::"All style sheets"
+                 ELSE
+                   AppliesTo := AppliesTo::"Style sheets for a specific page";
+                 SetObjectFilters;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF SendToProgram."Program ID" <> "Program ID" THEN
+                         IF SendToProgram.GET("Program ID") THEN;
+                       SendToProgramName := SendToProgram.Name;
+
+                       IF "Object ID" = 0 THEN BEGIN
+                         AllObjWithCaption."Object ID" := 0;
+                         AllObjWithCaption."Object Caption" := Text001;
+                       END ELSE
+                         IF NOT AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Page,"Object ID") THEN;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 17      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      Image=Import;
+                      OnAction=BEGIN
+                                 AddStyleSheet;
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E&xportieren;
+                                 ENU=E&xport];
+                      Image=Export;
+                      OnAction=VAR
+                                 AppLaunchMgt@1001 : Codeunit 403;
+                               BEGIN
+                                 AppLaunchMgt.ExportStylesheet(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Anzeigen;
+                           ENU=Show];
+                OptionCaptionML=[DEU=Alle Formatvorlagen,Auf allen Seiten verwendete Formatvorlagen,Formatvorlagen für eine bestimmte Seite;
+                                 ENU=All style sheets,Style sheets common to all pages,Style sheets for a specific page];
+                SourceExpr=AppliesTo;
+                OnValidate=BEGIN
+                             IF AppliesTo = AppliesTo::"Style sheets for a specific page" THEN
+                               StylesheetsfortAppliesToOnVali;
+                             IF AppliesTo = AppliesTo::"Style sheets common to all pages" THEN
+                               StylesheetscommAppliesToOnVali;
+                             IF AppliesTo = AppliesTo::"All style sheets" THEN
+                               AllstylesheetsAppliesToOnValid;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                Name=PageNo;
+                CaptionML=[DEU=Seitennr.;
+                           ENU=Page No.];
+                SourceExpr=ObjectID;
+                Enabled=PageNoEnable;
+                OnValidate=BEGIN
+                             SetObjectFilters;
+                             ObjectIDOnAfterValidate;
+                           END;
+
+                OnLookup=VAR
+                           Objects@1000 : Page 358;
+                         BEGIN
+                           AllObjWithCaption.SETRANGE("Object Type",AllObjWithCaption."Object Type"::Page);
+                           Objects.SETTABLEVIEW(AllObjWithCaption);
+                           IF ObjectID <> 0 THEN BEGIN
+                             AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Page,ObjectID);
+                             Objects.SETRECORD(AllObjWithCaption);
+                           END;
+                           Objects.LOOKUPMODE := TRUE;
+                           IF Objects.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             Objects.GETRECORD(AllObjWithCaption);
+                             ObjectID := AllObjWithCaption."Object ID";
+                             SetObjectFilters;
+                             Text := FORMAT(ObjectID);
+                             EXIT(TRUE);
+                           END;
+                           EXIT(FALSE);
+                         END;
+                          }
+
+    { 14  ;2   ;Field     ;
+                Name=PageName;
+                CaptionML=[DEU=Seitenname;
+                           ENU=Page Name];
+                SourceExpr=ObjectName;
+                Enabled=PageNameEnable;
+                Editable=FALSE }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Objektnr.;
+                           ENU=Object No.];
+                ToolTipML=[DEU=Gibt die ID des Objekts an, für das die Formatvorlage gilt.;
+                           ENU=Specifies the ID of the object that the style sheet applies to.];
+                SourceExpr="Object ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Objektname;
+                           ENU=Object Name];
+                SourceExpr=AllObjWithCaption."Object Caption";
+                Editable=FALSE }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Zielprogramm;
+                           ENU=Send-to Program];
+                SourceExpr=SendToProgramName;
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Formatvorlagenname;
+                           ENU=Style Sheet Name];
+                ToolTipML=[DEU=Gibt den Namen der Formatvorlage an, die Sie in ein anderes Programm importieren möchten.;
+                           ENU=Specifies the name of the style sheet that you want to import to another program.];
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                Name=HasStyleSheet;
+                CaptionML=[DEU=Formatvorlage vorhanden;
+                           ENU=Has Style Sheet];
+                SourceExpr="Style Sheet".HASVALUE;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem eine Formatvorlage der Tabelle hinzugefügt wurde.;
+                           ENU=Specifies the date that a style sheet was added to the table.];
+                SourceExpr=Date;
+                Visible=FALSE;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      SendToProgram@1006 : Record 2000000065;
+      AllObjWithCaption@1009 : Record 2000000058;
+      ObjectID@1000 : Integer;
+      ObjectName@1001 : Text[80];
+      SendToProgramName@1005 : Text[250];
+      Text001@1010 : TextConst 'DEU=<Common to all objects>;ENU=<Common to all objects>';
+      Text002@1007 : TextConst 'DEU=Es wurde keine Formatvorlage ausgewählt.;ENU=No style sheet has been selected.';
+      Text003@1008 : TextConst 'DEU=Es wurde keine Anwendung ausgewählt.;ENU=No application has been selected.';
+      AppliesTo@1004 : 'All style sheets,Style sheets common to all pages,Style sheets for a specific page';
+      Text004@1011 : TextConst 'DEU=Sie müssen entweder Formatvorlagen nur für dieses Objekt oder von allen Objekten verwendete Formatvorlagen auswählen.;ENU=You must select either Style sheets for this object only or Style sheets common to all objects.';
+      PageNoEnable@19038618 : Boolean INDATASET;
+      PageNameEnable@19037601 : Boolean INDATASET;
+
+    PROCEDURE SetObject@1(NewObjectID@1001 : Integer);
+    BEGIN
+      ObjectID := NewObjectID;
+    END;
+
+    LOCAL PROCEDURE SetObjectFilters@2();
+    BEGIN
+      PageNoEnable := AppliesTo = AppliesTo::"Style sheets for a specific page";
+      PageNameEnable := PageNoEnable;
+
+      FILTERGROUP(2);
+      SETRANGE("Object Type","Object Type"::Page);
+      CASE AppliesTo OF
+        AppliesTo::"All style sheets":
+          SETRANGE("Object ID");
+        AppliesTo::"Style sheets common to all pages":
+          SETRANGE("Object ID",0);
+        AppliesTo::"Style sheets for a specific page":
+          SETRANGE("Object ID",ObjectID);
+      END;
+      FILTERGROUP(0);
+    END;
+
+    LOCAL PROCEDURE AddStyleSheet@3();
+    VAR
+      StyleSheet@1001 : Record 2000000066;
+      ImportStyleSheet@1000 : Page 692;
+    BEGIN
+      CASE AppliesTo OF
+        AppliesTo::"Style sheets for a specific page":
+          ImportStyleSheet.SetObjectID("Object Type"::Page,ObjectID,"Program ID");
+        AppliesTo::"Style sheets common to all pages":
+          ImportStyleSheet.SetObjectID("Object Type"::Page,0,"Program ID");
+        AppliesTo::"All style sheets":
+          ERROR(Text004);
+      END;
+
+      IF ImportStyleSheet.RUNMODAL = ACTION::OK THEN BEGIN
+        ImportStyleSheet.GetStyleSheet(StyleSheet);
+        IF ISNULLGUID(StyleSheet."Program ID") THEN
+          ERROR(Text003);
+        StyleSheet.INSERT;
+        StyleSheet.CALCFIELDS("Style Sheet");
+        IF NOT StyleSheet."Style Sheet".HASVALUE THEN
+          ERROR(Text002);
+      END;
+    END;
+
+    LOCAL PROCEDURE AllstylesheetsAppliesToOnAfter@19055389();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE StylesheetscommAppliesToOnAfte@19002847();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE StylesheetsfortAppliesToOnAfte@19004002();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ObjectIDOnAfterValidate@19059060();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE AllstylesheetsAppliesToOnValid@19064213();
+    BEGIN
+      SetObjectFilters;
+      AllstylesheetsAppliesToOnAfter;
+    END;
+
+    LOCAL PROCEDURE StylesheetscommAppliesToOnVali@19061871();
+    BEGIN
+      SetObjectFilters;
+      StylesheetscommAppliesToOnAfte;
+    END;
+
+    LOCAL PROCEDURE StylesheetsfortAppliesToOnVali@19023300();
+    BEGIN
+      SetObjectFilters;
+      StylesheetsfortAppliesToOnAfte;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

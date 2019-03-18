@@ -1,0 +1,44 @@
+﻿OBJECT Table 2000000197 Token Cache
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Token-Cache;
+               ENU=Token Cache];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User Security ID    ;GUID          ;TableRelation=User."User Security ID";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzersicherheitskennung;
+                                                              ENU=User Security ID] }
+    { 2   ;   ;User Unique ID      ;GUID          ;CaptionML=[DEU=Eindeutige Benutzer-ID;
+                                                              ENU=User Unique ID] }
+    { 3   ;   ;Tenant ID           ;GUID          ;CaptionML=[DEU=Tenant-ID;
+                                                              ENU=Tenant ID] }
+    { 4   ;   ;Cache Write Time    ;DateTime      ;CaptionML=[DEU=Cache-Schreibezeit;
+                                                              ENU=Cache Write Time] }
+    { 5   ;   ;Cache Data          ;BLOB          ;CaptionML=[DEU=Cache-Daten;
+                                                              ENU=Cache Data] }
+  }
+  KEYS
+  {
+    {    ;User Security ID                        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

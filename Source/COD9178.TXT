@@ -1,0 +1,30 @@
+﻿OBJECT Codeunit 9178 Check App. Area Only Basic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            ApplicationAreaSetup@1000 : Record 9178;
+          BEGIN
+            IF ApplicationAreaSetup.IsBasicOnlyEnabled THEN BEGIN
+              MESSAGE(OnlyBasicAppAreaMsg);
+              ERROR('');
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OnlyBasicAppAreaMsg@1000 : TextConst 'DEU=Sie haben keinen Zugriff auf diese Seite, weil Ihre Erfahrungsoption auf "Standard" festgelegt ist.;ENU=You do not have access to this page, because your Experience option is set to Basic.';
+
+    BEGIN
+    END.
+  }
+}
+

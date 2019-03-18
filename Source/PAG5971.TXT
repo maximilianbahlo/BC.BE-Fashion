@@ -1,0 +1,282 @@
+﻿OBJECT Page 5971 Posted Service Credit Memos
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Servicegutschriften;
+               ENU=Posted Service Credit Memos];
+    SourceTable=Table5994;
+    PageType=List;
+    CardPageID=Posted Service Credit Memo;
+    OnOpenPage=BEGIN
+                 SetSecurityFilterOnRespCenter;
+               END;
+
+    OnAfterGetRecord=VAR
+                       ServiceCrMemoHeader@1000 : Record 5994;
+                     BEGIN
+                       DocExchStatusStyle := GetDocExchStatusStyle;
+
+                       ServiceCrMemoHeader.COPYFILTERS(Rec);
+                       ServiceCrMemoHeader.SETFILTER("Document Exchange Status",'<>%1',"Document Exchange Status"::"Not Sent");
+                       DocExchStatusVisible := NOT ServiceCrMemoHeader.ISEMPTY;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           DocExchStatusStyle := GetDocExchStatusStyle;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Gutschrift;
+                                 ENU=&Cr. Memo];
+                      Image=CreditMemo }
+      { 31      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 6034;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5911;
+                      RunPageLink=Type=CONST(General),
+                                  Table Name=CONST(Service Cr.Memo Header),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=SendCustom;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Senden;
+                                 ENU=Send];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendToMultiple;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ServCrMemoHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(ServCrMemoHeader);
+                                 ServCrMemoHeader.SendRecords;
+                               END;
+                                }
+      { 20      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ServCrMemoHeader);
+                                 ServCrMemoHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 25      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+      { 5       ;1   ;Action    ;
+                      Name=ActivityLog;
+                      CaptionML=[DEU=Aktivitätsprotokoll;
+                                 ENU=Activity Log];
+                      Image=Log;
+                      OnAction=VAR
+                                 ActivityLog@1002 : Record 710;
+                               BEGIN
+                                 ActivityLog.ShowEntries(RECORDID);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der gebuchten Gutschrift an.;
+                           ENU=Specifies the number of the posted credit memo.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der mit der Gutschrift verknüpft ist.;
+                           ENU=Specifies the number of the customer associated with the credit memo.];
+                SourceExpr="Customer No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie den Service auf der Gutschrift geliefert haben.;
+                           ENU=Specifies the name of the customer to whom you shipped the service on the credit memo.];
+                SourceExpr=Name }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge in der Gutschrift an.;
+                           ENU=Specifies the currency code for the amounts on the credit memo.];
+                SourceExpr="Currency Code" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Debitorenadresse an.;
+                           ENU=Specifies the country/region code of the customer address.];
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitorenunternehmen an.;
+                           ENU=Specifies the name of the contact person at the customer company.];
+                SourceExpr="Contact Name";
+                Visible=FALSE }
+
+    { 127 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den die Gutschrift gesendet wurde.;
+                           ENU=Specifies the number of the customer to whom the credit memo was sent.];
+                SourceExpr="Bill-to Customer No.";
+                Visible=FALSE }
+
+    { 125 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Gutschrift gesendet haben.;
+                           ENU=Specifies the name of the customer to whom you sent the credit memo.];
+                SourceExpr="Bill-to Name";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Bill-to Post Code";
+                Visible=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Rechnungsadresse des Debitors an.;
+                           ENU=Specifies the country/region code of the customer's billing address.];
+                SourceExpr="Bill-to Country/Region Code";
+                Visible=FALSE }
+
+    { 115 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an, an die Sie die Servicegutschrift gesendet haben.;
+                           ENU=Specifies the name of the contact person to whom you sent the service credit memo.];
+                SourceExpr="Bill-to Contact";
+                Visible=FALSE }
+
+    { 111 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Adresse des Debitors an.;
+                           ENU=Specifies the code of the customer' s address.];
+                SourceExpr="Ship-to Code";
+                Visible=FALSE }
+
+    { 109 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den der Service geliefert wurde.;
+                           ENU=Specifies the name of the customer to whom the service was shipped.];
+                SourceExpr="Ship-to Name";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Ship-to Post Code";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für das Land bzw. die Region an, in dem/der der Service ausgeliefert wurde.;
+                           ENU=Specifies the code of the country/region where the service was shipped.];
+                SourceExpr="Ship-to Country/Region Code";
+                Visible=FALSE }
+
+    { 99  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Lagerort an, an den der Service ausgeliefert wurde.;
+                           ENU=Specifies the name of the contact person at the location where the service was shipped.];
+                SourceExpr="Ship-to Contact";
+                Visible=FALSE }
+
+    { 97  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Gutschrift gebucht wurde.;
+                           ENU=Specifies the date when the credit memo was posted.];
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkäufers an, der mit der Gutschrift verknüpft ist.;
+                           ENU=Specifies the code of the salesperson associated with the credit memo.];
+                SourceExpr="Salesperson Code";
+                Visible=FALSE }
+
+    { 89  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Gutschrift verknüpft ist.;
+                           ENU=Specifies the dimension value code associated to the credit memo.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit der Gutschrift verknüpft ist.;
+                           ENU=Specifies the dimension value code associated to the credit memo.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 91  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Lagerort fest, wie etwa Lager oder Verteilungszentrum, an dem die Gutschrift erfasst wurde.;
+                           ENU=Specifies the location, such as warehouse or distribution center, where the credit memo was registered.];
+                SourceExpr="Location Code";
+                Visible=TRUE }
+
+    { 3   ;2   ;Field     ;
+                SourceExpr="Document Exchange Status";
+                Visible=DocExchStatusVisible;
+                StyleExpr=DocExchStatusStyle;
+                OnDrillDown=BEGIN
+                              DocExchStatusDrillDown;
+                            END;
+                             }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ServCrMemoHeader@1000 : Record 5994;
+      DocExchStatusStyle@1001 : Text;
+      DocExchStatusVisible@1002 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

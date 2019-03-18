@@ -1,0 +1,89 @@
+﻿OBJECT Page 783 Relationship Performance
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Top 5-Verkaufschancen;
+               ENU=Top 5 Opportunities];
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=Container;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Statustext;
+                           ENU=Status Text];
+                ToolTipML=[DEU=Gibt den Status des Diagramms an.;
+                           ENU=Specifies the status of the chart.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=StatusText;
+                Visible=FALSE;
+                Enabled=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 3   ;1   ;Field     ;
+                Name=BusinessChart;
+                CaptionML=[DEU=Geschäftsdiagramm;
+                           ENU=Business Chart];
+                ToolTipML=[DEU=Gibt an, ob das Diagramm ein Geschäftsdiagramm ist.;
+                           ENU=Specifies if the chart is of type Business Chart.];
+                ApplicationArea=#RelationshipMgmt;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35];
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      BusinessChartBuffer@1001 : Record 485;
+      TempOpportunity@1004 : TEMPORARY Record 5092;
+      RlshpPerformanceMgt@1002 : Codeunit 783;
+      StatusText@1000 : Text;
+      IsChartAddInReady@1003 : Boolean;
+
+    LOCAL PROCEDURE UpdateChart@2();
+    BEGIN
+      IF NOT IsChartAddInReady THEN
+        EXIT;
+
+      RlshpPerformanceMgt.UpdateData(BusinessChartBuffer,TempOpportunity);
+      BusinessChartBuffer.Update(CurrPage.BusinessChart);
+    END;
+
+    EVENT BusinessChart@-3::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    BEGIN
+      BusinessChartBuffer.SetDrillDownIndexes(point);
+      RlshpPerformanceMgt.DrillDown(BusinessChartBuffer,TempOpportunity);
+    END;
+
+    EVENT BusinessChart@-3::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    BEGIN
+    END;
+
+    EVENT BusinessChart@-3::AddInReady@3();
+    BEGIN
+      IsChartAddInReady := TRUE;
+      UpdateChart;
+    END;
+
+    EVENT BusinessChart@-3::Refresh@4();
+    BEGIN
+      IF IsChartAddInReady THEN
+        UpdateChart;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

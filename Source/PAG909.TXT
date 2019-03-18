@@ -1,0 +1,190 @@
+﻿OBJECT Page 909 Assembly Line Avail.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table901;
+    SourceTableView=SORTING(Document Type,Document No.,Type)
+                    ORDER(Ascending)
+                    WHERE(Document Type=CONST(Order),
+                          Type=CONST(Item),
+                          No.=FILTER(<>''));
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+    OnInit=BEGIN
+             SetItemFilter(Item);
+           END;
+
+    OnOpenPage=BEGIN
+                 RESET;
+                 SETRANGE(Type,Type::Item);
+                 SETFILTER("No.",'<>%1','');
+                 SETFILTER("Quantity per",'<>%1',0);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetItemFilter(Item);
+                       CalcAvailToAssemble(
+                         AssemblyHeader,
+                         Item,
+                         GrossRequirement,
+                         ScheduledRcpt,
+                         ExpectedInventory,
+                         Inventory,
+                         EarliestDate,
+                         AbleToAssemble);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den durch die Montageauftragszeile dargestellten Artikel oder die Ressource an.;
+                           ENU=Specifies the item or resource that is represented by the assembly order line.];
+                SourceExpr="No." }
+
+    { 13  ;2   ;Field     ;
+                Name=Inventory;
+                CaptionML=[DEU=Lager;
+                           ENU=Inventory];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente im Lagerbestand sind.;
+                           ENU=Specifies how many units of the assembly component are in inventory.];
+                DecimalPlaces=0:5;
+                SourceExpr=Inventory;
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                Name=GrossRequirement;
+                CaptionML=[DEU=Bruttobedarf;
+                           ENU=Gross Requirement];
+                ToolTipML=[DEU=Gibt den gesamten Bedarf für die Montagekomponente an.;
+                           ENU=Specifies the total demand for the assembly component.];
+                DecimalPlaces=0:5;
+                SourceExpr=GrossRequirement }
+
+    { 24  ;2   ;Field     ;
+                Name=ScheduledReceipt;
+                CaptionML=[DEU=Geplanter Zugang;
+                           ENU=Scheduled Receipt];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente in Aufträgen eingegangen sind.;
+                           ENU=Specifies how many units of the assembly component are inbound on orders.];
+                DecimalPlaces=0:5;
+                SourceExpr=ScheduledRcpt }
+
+    { 8   ;2   ;Field     ;
+                Name=ExpectedAvailableInventory;
+                CaptionML=[DEU=Voraussichtlich verfügbarer Lagerbestand;
+                           ENU=Expected Available Inventory];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente am Fälligkeitsdatum für den aktuellen Montageauftrag verfügbar sind.;
+                           ENU=Specifies how many units of the assembly component are available for the current assembly order on the due date.];
+                DecimalPlaces=0:5;
+                SourceExpr=ExpectedInventory;
+                Visible=True }
+
+    { 4   ;2   ;Field     ;
+                Name=CurrentQuantity;
+                CaptionML=[DEU=Aktuelle Menge;
+                           ENU=Current Quantity];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Komponente in der Montageauftragszeile erforderlich sind.;
+                           ENU=Specifies how many units of the component are required on the assembly order line.];
+                SourceExpr="Remaining Quantity" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente für die Montage eines Montageartikels erforderlich sind.;
+                           ENU=Specifies how many units of the assembly component are required to assemble one assembly item.];
+                SourceExpr="Quantity per" }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Aktuell reservierte Menge;
+                           ENU=Current Reserved Quantity];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente für die Montageauftragszeile reserviert wurden.;
+                           ENU=Specifies how many units of the assembly component have been reserved for this assembly order line.];
+                SourceExpr="Reserved Quantity";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                Name=EarliestAvailableDate;
+                CaptionML=[DEU=Frühestes verfügbares Datum;
+                           ENU=Earliest Available Date];
+                ToolTipML=[DEU=Gibt das verspätete Eingangsdatum eines eingehenden Beschaffungsauftrags an, der die benötigte Menge der Montagekomponente abdecken kann.;
+                           ENU=Specifies the late arrival date of an inbound supply order that can cover the needed quantity of the assembly component.];
+                SourceExpr=EarliestDate }
+
+    { 10  ;2   ;Field     ;
+                Name=AbleToAssemble;
+                CaptionML=[DEU=Montage möglich;
+                           ENU=Able to Assemble];
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels im Montageauftragskopf auf Basis der Verfügbarkeit der Komponente montiert werden können.;
+                           ENU=Specifies how many units of the assembly item on the assembly order header can be assembled, based on the availability of the component.];
+                DecimalPlaces=0:5;
+                SourceExpr=AbleToAssemble }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorlaufzeitverschiebung an, die in der Montagestückliste für die Montagekomponente definiert ist.;
+                           ENU=Specifies the lead-time offset that is defined for the assembly component on the assembly BOM.];
+                SourceExpr="Lead-Time Offset" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der die Montagekomponente im Montageauftrag verbraucht wird.;
+                           ENU=Specifies the unit of measure in which the assembly component is consumed on the assembly order.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, von dem der Verbrauch der Montagekomponente gebucht werden soll.;
+                           ENU=Specifies the location from which you want to post consumption of the assembly component.];
+                SourceExpr="Location Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikelvariante der Montagekomponente an.;
+                           ENU=Specifies the code of the item variant of the assembly component.];
+                SourceExpr="Variant Code" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Ersatzartikel für den Artikel in der Montageauftragszeile verfügbar ist.;
+                           ENU=Specifies if a substitute is available for the item on the assembly order line.];
+                SourceExpr="Substitution Available" }
+
+  }
+  CODE
+  {
+    VAR
+      AssemblyHeader@1001 : Record 900;
+      Item@1000 : Record 27;
+      ExpectedInventory@1013 : Decimal;
+      GrossRequirement@1016 : Decimal;
+      ScheduledRcpt@1018 : Decimal;
+      Inventory@1005 : Decimal;
+      EarliestDate@1002 : Date;
+      AbleToAssemble@1003 : Decimal;
+
+    PROCEDURE SetLinesRecord@1(VAR AssemblyLine@1000 : Record 901);
+    BEGIN
+      COPY(AssemblyLine,TRUE);
+    END;
+
+    PROCEDURE SetHeader@3(AssemblyHeader2@1000 : Record 900);
+    BEGIN
+      AssemblyHeader := AssemblyHeader2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

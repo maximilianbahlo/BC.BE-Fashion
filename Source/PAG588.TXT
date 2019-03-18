@@ -1,0 +1,150 @@
+﻿OBJECT Page 588 XBRL Schemas
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=XBRL-Schemata;
+               ENU=XBRL Schemas];
+    SourceTable=Table399;
+    DataCaptionFields=XBRL Taxonomy Name;
+    PageType=List;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Schema;
+                                 ENU=&Schema];
+                      Image=Template }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Linkbases;
+                                 ENU=Linkbases];
+                      ToolTipML=[DEU=Zeigt eine neue Taxonomy-Linkbase oder eine zuvor importierte Taxonomy-Linkbase an, die Sie aktualisieren oder exportieren möchten. Das Fenster enthält eine Zeile für jedes importierte Schema.;
+                                 ENU=View a new taxonomy linkbase or a previously imported taxonomy linkbase that you want to update or export. The window contains a line for each schema that you have imported.];
+                      RunObject=Page 589;
+                      RunPageLink=XBRL Taxonomy Name=FIELD(XBRL Taxonomy Name),
+                                  XBRL Schema Line No.=FIELD(Line No.);
+                      Promoted=Yes;
+                      Image=LinkWithExisting;
+                      PromotedCategory=Process }
+      { 13      ;2   ;Separator  }
+      { 14      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ToolTipML=[DEU=Importiert eine XBRL-Taxonomie in Ihre Unternehmensdatenbank, indem erst mindestens ein Schema im XSD-Format importiert wird. Wenn Sie den Import der Schemata und Linkbases durchgeführt und die Linkbases dem Schema zugewiesen haben, können Sie die Zeilen einrichten und die Sachkonten in Kontenplan den entsprechenden Taxonomiezeilen zuordnen.;
+                                 ENU=Import an XBRL taxonomy into your company database by first importing one or more schemas in .xsd format. After you have completed the import of both schemas and linkbases and have applied the linkbases to the schema, you can set up the lines and map the general ledger accounts in the chart of accounts to the appropriate taxonomy lines.];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 XMLExists@1000 : Boolean;
+                                 FileName@1002 : Text;
+                                 i@1003 : Integer;
+                               BEGIN
+                                 CALCFIELDS(XSD);
+                                 XMLExists := XSD.HASVALUE;
+                                 FileName := FileMgt.BLOBImport(TempBlob,'*.xsd');
+                                 IF FileName = '' THEN
+                                   EXIT;
+                                 XSD := TempBlob.Blob;
+                                 IF XMLExists THEN
+                                   IF NOT CONFIRM(Text001,FALSE) THEN
+                                     EXIT;
+                                 IF STRPOS(FileName,'\') <> 0 THEN BEGIN
+                                   i := STRLEN(FileName);
+                                   WHILE (i > 0) AND (FileName[i] <> '\') DO
+                                     i := i - 1;
+                                 END;
+                                 IF i > 0 THEN BEGIN
+                                   schemaLocation := CONVERTSTR(COPYSTR(FileName,i + 1),' ','_');
+                                   "Folder Name" := COPYSTR(FileName,1,i);
+                                 END ELSE
+                                   schemaLocation := CONVERTSTR(FileName,' ','_');
+                                 CurrPage.SAVERECORD;
+                                 CODEUNIT.RUN(CODEUNIT::"XBRL Import Taxonomy Spec. 2",Rec);
+                               END;
+                                }
+      { 15      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E&xportieren;
+                                 ENU=E&xport];
+                      ToolTipML=[DEU=Exportiert das XBRL-Schema in eine XSD-Datei zur Wiederverwendung in einer anderen Datenbank.;
+                                 ENU=Export the XBRL schema to an .xsd file for reuse in another database.];
+                      Image=Export;
+                      OnAction=BEGIN
+                                 CALCFIELDS(XSD);
+                                 IF XSD.HASVALUE THEN BEGIN
+                                   TempBlob.Blob := XSD;
+                                   FileMgt.BLOBExport(TempBlob,'*.xsd',TRUE);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des XBRL-Schemas an.;
+                           ENU=Specifies a description of the XBRL schema.];
+                SourceExpr=Description }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den URI (Uniform Resource Identifier) für den Namespace fest, wenn ein allgemeiner targetNamespace für diese Taxonomie vorhanden ist.;
+                           ENU=Specifies the uniform resource identifier (URI) for the namespace if there is an overall targetNamespace for this taxonomy.];
+                SourceExpr=targetNamespace;
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Uniform Resource Identifier (URI) für die Schemadatei an.;
+                           ENU=Specifies the uniform resource identifier (URI) of the schema file.];
+                SourceExpr=schemaLocation;
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=XSD-Datei importiert;
+                           ENU=XSD File Imported];
+                ToolTipML=[DEU=Gibt an, ob ein XBRL-Schema importiert wurde.;
+                           ENU=Specifies if an XBRL schema has been imported.];
+                SourceExpr=XSD.HASVALUE;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Möchten Sie die bestehende Definition ersetzen?;ENU=Do you want to replace the existing definition?';
+      TempBlob@1001 : Record 99008535;
+      FileMgt@1002 : Codeunit 419;
+
+    BEGIN
+    END.
+  }
+}
+

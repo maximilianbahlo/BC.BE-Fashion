@@ -1,0 +1,157 @@
+﻿OBJECT Table 5968 Service Contract Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnInsert=BEGIN
+               ServMgtSetup.GET;
+               IF "No." = '' THEN BEGIN
+                 ServMgtSetup.TESTFIELD("Contract Template Nos.");
+                 NoSeriesMgt.InitSeries(ServMgtSetup."Contract Template Nos.",xRec."No. Series",0D,
+                   "No.","No. Series");
+               END;
+             END;
+
+    OnDelete=BEGIN
+               DimMgt.DeleteDefaultDim(DATABASE::"Service Contract Header","No.");
+               ServContract.SETCURRENTKEY("Template No.");
+               ServContract.SETRANGE("Template No.","No.");
+               ServContract.MODIFYALL("Template No.",'');
+             END;
+
+    CaptionML=[DEU=Servicevertragsvorlage;
+               ENU=Service Contract Template];
+    LookupPageID=Page6056;
+    DrillDownPageID=Page6056;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  ServMgtSetup.GET;
+                                                                  NoSeriesMgt.TestManual(ServMgtSetup."Contract Template Nos.");
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Invoice Period      ;Option        ;CaptionML=[DEU=Fakturierungsintervall;
+                                                              ENU=Invoice Period];
+                                                   OptionCaptionML=[DEU=Ein Monat,Zwei Monate,Quartal,Halbjahr,Jahr,Kein;
+                                                                    ENU=Month,Two Months,Quarter,Half Year,Year,None];
+                                                   OptionString=Month,Two Months,Quarter,Half Year,Year,None }
+    { 4   ;   ;Max. Labor Unit Price;Decimal      ;CaptionML=[DEU=Max. VK-Preis (Arbeit);
+                                                              ENU=Max. Labor Unit Price];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=2 }
+    { 5   ;   ;Combine Invoices    ;Boolean       ;CaptionML=[DEU=Rechnungen zusammenfassen;
+                                                              ENU=Combine Invoices] }
+    { 6   ;   ;Prepaid             ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Invoice after Service" AND Prepaid THEN
+                                                                  ERROR(
+                                                                    Text001,
+                                                                    FIELDCAPTION("Invoice after Service"),
+                                                                    FIELDCAPTION(Prepaid));
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorausbezahlt;
+                                                              ENU=Prepaid] }
+    { 7   ;   ;Service Zone Code   ;Code10        ;TableRelation="Service Zone";
+                                                   CaptionML=[DEU=Servicegebietscode;
+                                                              ENU=Service Zone Code] }
+    { 8   ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 9   ;   ;Default Response Time (Hours);Decimal;
+                                                   CaptionML=[DEU=Vorg.-Reaktionszeit (Std.);
+                                                              ENU=Default Response Time (Hours)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 10  ;   ;Contract Lines on Invoice;Boolean  ;CaptionML=[DEU=Vertragszeilen auf Rechnung;
+                                                              ENU=Contract Lines on Invoice] }
+    { 11  ;   ;Default Service Period;DateFormula ;CaptionML=[DEU=Vorg.-Serviceintervall;
+                                                              ENU=Default Service Period] }
+    { 14  ;   ;Invoice after Service;Boolean      ;OnValidate=BEGIN
+                                                                IF NOT ServHeader.READPERMISSION AND
+                                                                   "Invoice after Service" = TRUE
+                                                                THEN
+                                                                  ERROR(Text000);
+                                                                IF "Invoice after Service" AND Prepaid THEN
+                                                                  ERROR(
+                                                                    Text001,
+                                                                    FIELDCAPTION("Invoice after Service"),
+                                                                    FIELDCAPTION(Prepaid));
+                                                              END;
+
+                                                   CaptionML=[DEU=Rechnung nach Service;
+                                                              ENU=Invoice after Service] }
+    { 15  ;   ;Allow Unbalanced Amounts;Boolean   ;CaptionML=[DEU=Nicht ausgegl. Betr. zulassen;
+                                                              ENU=Allow Unbalanced Amounts] }
+    { 16  ;   ;Contract Group Code ;Code10        ;TableRelation="Contract Group";
+                                                   CaptionML=[DEU=Vertragsgruppencode;
+                                                              ENU=Contract Group Code] }
+    { 17  ;   ;Service Order Type  ;Code10        ;TableRelation="Service Order Type";
+                                                   CaptionML=[DEU=Serviceauftragsart;
+                                                              ENU=Service Order Type] }
+    { 18  ;   ;Automatic Credit Memos;Boolean     ;CaptionML=[DEU=Autom. Gutschriften;
+                                                              ENU=Automatic Credit Memos] }
+    { 20  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 21  ;   ;Price Update Period ;DateFormula   ;CaptionML=[DEU=Preisaktualisierungsintervall;
+                                                              ENU=Price Update Period] }
+    { 22  ;   ;Price Inv. Increase Code;Code20    ;TableRelation="Standard Text";
+                                                   CaptionML=[DEU=Textcode für Preiserhöhung;
+                                                              ENU=Price Inv. Increase Code] }
+    { 23  ;   ;Serv. Contract Acc. Gr. Code;Code10;TableRelation="Service Contract Account Group".Code;
+                                                   CaptionML=[DEU=Servicevertragskontengrp.-Code;
+                                                              ENU=Serv. Contract Acc. Gr. Code] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ServHeader@1001 : Record 5900;
+      ServContractTmplt@1000 : Record 5968;
+      ServContract@1032 : Record 5965;
+      ServMgtSetup@1034 : Record 5911;
+      NoSeriesMgt@1045 : Codeunit 396;
+      DimMgt@1040 : Codeunit 408;
+      Text000@1002 : TextConst 'DEU=Sie können kein Häkchen in dieses Feld setzen, da Sie keine Berechtigung für den Bereich der Serviceauftragsverwaltung haben.;ENU=You cannot checkmark this field because you do not have permissions for the Service Order Management Area.';
+      Text001@1003 : TextConst 'DEU=Sie können entweder nur das Feld %1 oder das Feld %2 aktivieren.;ENU=You cannot select both %1 and %2 check boxes.';
+
+    PROCEDURE AssistEdit@1(OldServContractTmplt@1000 : Record 5968) : Boolean;
+    BEGIN
+      WITH ServContractTmplt DO BEGIN
+        ServContractTmplt := Rec;
+        ServMgtSetup.GET;
+        ServMgtSetup.TESTFIELD("Contract Template Nos.");
+        IF NoSeriesMgt.SelectSeries(ServMgtSetup."Contract Template Nos.",OldServContractTmplt."No. Series","No. Series") THEN BEGIN
+          NoSeriesMgt.SetSeries("No.");
+          Rec := ServContractTmplt;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

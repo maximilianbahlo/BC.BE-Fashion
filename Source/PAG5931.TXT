@@ -1,0 +1,106 @@
+﻿OBJECT Page 5931 Service Register
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Servicejournale;
+               ENU=Service Register];
+    SourceTable=Table5934;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Journal;
+                                 ENU=&Register];
+                      Image=Register }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Serviceposten;
+                                 ENU=Service Ledger];
+                      RunObject=Codeunit 5911;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ServiceLedger;
+                      PromotedCategory=Process }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=Garantieposten;
+                                 ENU=Warranty Ledger];
+                      RunObject=Codeunit 5919;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=WarrantyLedger;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Reihenfolge der Servicejournalposten an.;
+                           ENU=Specifies a sequence number of the service register entry.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Posten im Journal erstellt wurden.;
+                           ENU=Specifies the date when the entries in the register were created.];
+                SourceExpr="Creation Date" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der eine Servicerechnung, eine Servicegutschrift oder einen Serviceauftrag gebucht hat.;
+                           ENU=Specifies the ID of the user who posted a service invoice, service credit memo, or service order.];
+                SourceExpr="User ID" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Laufnummer aus dem Bereich der Serviceposten an, die für diese Registerzeile erstellt wurden.;
+                           ENU=Specifies the first sequence number from the range of service ledger entries created for this register line.];
+                SourceExpr="From Entry No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Laufnummer aus dem Bereich der Serviceposten an, die für diese Registerzeile erstellt wurden.;
+                           ENU=Specifies the last sequence number from the range of service ledger entries created for this register line.];
+                SourceExpr="To Entry No." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Laufnummer aus dem Bereich der Garantieposten an, die für diese Registerzeile erstellt wurden.;
+                           ENU=Specifies the first sequence number from the range of warranty ledger entries created for this register line.];
+                SourceExpr="From Warranty Entry No." }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Laufnummer aus dem Bereich der Garantieposten an, die für diese Registerzeile erstellt wurden.;
+                           ENU=Specifies the last sequence number from the range of warranty ledger entries created for this register line.];
+                SourceExpr="To Warranty Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

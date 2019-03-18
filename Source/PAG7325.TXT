@@ -1,0 +1,102 @@
+﻿OBJECT Page 7325 Warehouse Registers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Logistikjournale;
+               ENU=Warehouse Registers];
+    SourceTable=Table7313;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Journal;
+                                 ENU=&Register];
+                      Image=Register }
+      { 20      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      Image=BinLedger;
+                      OnAction=VAR
+                                 WhseEntry@1000 : Record 7312;
+                               BEGIN
+                                 WhseEntry.SETRANGE("Entry No.","From Entry No.","To Entry No.");
+                                 PAGE.RUN(PAGE::"Warehouse Entries",WhseEntry);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Lagerplatzjournals an.;
+                           ENU=Specifies the number of the warehouse register.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des ersten Lagerplatzpostens im Journal an.;
+                           ENU=Specifies the first warehouse entry number in the register.];
+                SourceExpr="From Entry No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Nummer des Lagerplatzpostens im Journal an.;
+                           ENU=Specifies the last warehouse entry number in the register.];
+                SourceExpr="To Entry No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Posten im Journal gebucht wurden.;
+                           ENU=Specifies the date on which the entries in the register were posted.];
+                SourceExpr="Creation Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode für die Posten im Journal an.;
+                           ENU=Specifies the source code for the entries in the register.];
+                SourceExpr="Source Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID des Benutzers an, der die Posten gebucht und das Lagerplatzjournal erstellt hat.;
+                           ENU=Specifies the user ID of the user who posted the entries and created the warehouse register.];
+                SourceExpr="User ID" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Logistik Buch.-Blattnamens an, aus dem die Posten gebucht wurden.;
+                           ENU=Specifies the name of the warehouse journal batch from which the entries were posted.];
+                SourceExpr="Journal Batch Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

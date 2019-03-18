@@ -1,0 +1,80 @@
+﻿OBJECT Page 1509 Workflow - Table Relations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Workflow - Tabellenrelationen;
+               ENU=Workflow - Table Relations];
+    SourceTable=Table1505;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabelle an, die im Workflow verwendet wird.;
+                           ENU=Specifies the table that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Table ID" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption der Tabelle an, die im Workflow verwendet wird.;
+                           ENU=Specifies the caption of the table that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Table Caption" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Feld an, das im Workflow verwendet wird.;
+                           ENU=Specifies the field that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Field ID" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption des Felds an, das im Workflow verwendet wird.;
+                           ENU=Specifies the caption of the field that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Field Caption" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zugehörige Tabelle an, die im Workflow verwendet wird.;
+                           ENU=Specifies the related table that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Related Table ID" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption des zugehörigen Felds an, das im Workflow verwendet wird.;
+                           ENU=Specifies the caption of the related field that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Related Table Caption" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das zugehörige Feld an, das im Workflow verwendet wird.;
+                           ENU=Specifies the related field that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Related Field ID" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption der zugehörigen Tabelle an, die im Workflow verwendet wird.;
+                           ENU=Specifies the caption of the related table that is used in the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr="Related Field Caption" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

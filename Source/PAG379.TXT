@@ -1,0 +1,333 @@
+﻿OBJECT Page 379 Bank Acc. Reconciliation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bankkontoabstimmung;
+               ENU=Bank Acc. Reconciliation];
+    SaveValues=No;
+    SourceTable=Table273;
+    SourceTableView=WHERE(Statement Type=CONST(Bank Reconciliation));
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bank,Abgleich;
+                                ENU=New,Process,Report,Bank,Matching];
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ab&stimmen;
+                                 ENU=&Recon.];
+                      Image=BankAccountRec }
+      { 26      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=&Karte;
+                                 ENU=&Card];
+                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den in der Buch.-Blattzeile verarbeiteten Datensatz an, oder ändern Sie sie.;
+                                 ENU=View or change detailed information about the record that is being processed on the journal line.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 370;
+                      RunPageLink=No.=FIELD(Bank Account No.);
+                      Image=EditLines }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 14      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 16      ;2   ;Action    ;
+                      Name=SuggestLines;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Vorschlagszeilen;
+                                 ENU=Suggest Lines];
+                      ToolTipML=[DEU=Erstellen Sie Vorschläge für Bankposten und geben Sie sie automatisch ein.;
+                                 ENU=Create bank account ledger entries suggestions and enter them automatically.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SuggestBankAccStatement.SetStmt(Rec);
+                                 SuggestBankAccStatement.RUNMODAL;
+                                 CLEAR(SuggestBankAccStatement);
+                               END;
+                                }
+      { 24      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Übertragung an Fibu Buch.-Blatt;
+                                 ENU=Transfer to General Journal];
+                      ToolTipML=[DEU=Übertragen Sie die Zeilen aus dem aktuellen Fenster in das Fibu Buch.-Blatt.;
+                                 ENU=Transfer the lines from the current window to the general journal.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=TransferToGeneralJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TransferToGLJnl.SetBankAccRecon(Rec);
+                                 TransferToGLJnl.RUN;
+                               END;
+                                }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ba&nkkonto;
+                                 ENU=Ba&nk];
+                      ActionContainerType=NewDocumentItems }
+      { 3       ;2   ;Action    ;
+                      Name=ImportBankStatement;
+                      CaptionML=[DEU=Bankauszug importieren;
+                                 ENU=Import Bank Statement];
+                      ToolTipML=[DEU=Importieren Sie elektronische Bankauszüge von Ihrer Bank, um sie mit Daten über tatsächliche Banktransaktionen auszufüllen.;
+                                 ENU=Import electronic bank statements from your bank to populate with data about actual bank transactions.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CurrPage.UPDATE;
+                                 ImportBankStatement;
+                               END;
+                                }
+      { 12      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ü&bereinstimmung;
+                                 ENU=M&atching] }
+      { 4       ;2   ;Action    ;
+                      Name=MatchAutomatically;
+                      CaptionML=[DEU=Automatisch abgleichen;
+                                 ENU=Match Automatically];
+                      ToolTipML=[DEU=Suchen Sie automatisch nach Bankauszugspositionen und gleichen Sie diese ab.;
+                                 ENU=Automatically search for and match bank statement lines.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MapAccounts;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 SETRANGE("Statement Type","Statement Type");
+                                 SETRANGE("Bank Account No.","Bank Account No.");
+                                 SETRANGE("Statement No.","Statement No.");
+                                 REPORT.RUN(REPORT::"Match Bank Entries",TRUE,TRUE,Rec);
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      Name=MatchManually;
+                      CaptionML=[DEU=Manuell abgleichen;
+                                 ENU=Match Manually];
+                      ToolTipML=[DEU=Passen Sie ausgewählte Zeilen in beiden Bereichen manuell an, um jede Bankauszugszeile mit mindestens einem dazugehörigen Bankposten zu verknüpfen.;
+                                 ENU=Manually match selected lines in both panes to link each bank statement line to one or more related bank account ledger entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckRulesSyntax;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 TempBankAccReconciliationLine@1001 : TEMPORARY Record 274;
+                                 TempBankAccountLedgerEntry@1000 : TEMPORARY Record 271;
+                                 MatchBankRecLines@1002 : Codeunit 1252;
+                               BEGIN
+                                 CurrPage.StmtLine.PAGE.GetSelectedRecords(TempBankAccReconciliationLine);
+                                 CurrPage.ApplyBankLedgerEntries.PAGE.GetSelectedRecords(TempBankAccountLedgerEntry);
+                                 MatchBankRecLines.MatchManually(TempBankAccReconciliationLine,TempBankAccountLedgerEntry);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=RemoveMatch;
+                      CaptionML=[DEU=Übereinstimmung entfernen;
+                                 ENU=Remove Match];
+                      ToolTipML=[DEU=Entfernen Sie eine Auswahl abgeglichener Bankauszugszeilen.;
+                                 ENU=Remove selection of matched bank statement lines.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RemoveContacts;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 TempBankAccReconciliationLine@1002 : TEMPORARY Record 274;
+                                 TempBankAccountLedgerEntry@1001 : TEMPORARY Record 271;
+                                 MatchBankRecLines@1000 : Codeunit 1252;
+                               BEGIN
+                                 CurrPage.StmtLine.PAGE.GetSelectedRecords(TempBankAccReconciliationLine);
+                                 CurrPage.ApplyBankLedgerEntries.PAGE.GetSelectedRecords(TempBankAccountLedgerEntry);
+                                 MatchBankRecLines.RemoveMatch(TempBankAccReconciliationLine,TempBankAccountLedgerEntry);
+                               END;
+                                }
+      { 10      ;2   ;Action    ;
+                      Name=All;
+                      CaptionML=[DEU=Alle anzeigen;
+                                 ENU=Show All];
+                      ToolTipML=[DEU=Zeigen Sie alle Bankauszugspositionen an.;
+                                 ENU=Show all bank statement lines.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=AddWatch;
+                      OnAction=BEGIN
+                                 CurrPage.StmtLine.PAGE.ToggleMatchedFilter(FALSE);
+                                 CurrPage.ApplyBankLedgerEntries.PAGE.ToggleMatchedFilter(FALSE);
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Name=NotMatched;
+                      CaptionML=[DEU=Nicht übereinstimmende anzeigen;
+                                 ENU=Show Nonmatched];
+                      ToolTipML=[DEU=Zeigen Sie alle Bankauszugspositionen an, die noch nicht abgeglichen wurden.;
+                                 ENU=Show all bank statement lines that have not yet been matched.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=AddWatch;
+                      OnAction=BEGIN
+                                 CurrPage.StmtLine.PAGE.ToggleMatchedFilter(TRUE);
+                                 CurrPage.ApplyBankLedgerEntries.PAGE.ToggleMatchedFilter(TRUE);
+                               END;
+                                }
+      { 1       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chung;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 15      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Testbericht;
+                                 ENU=&Test Report];
+                      ToolTipML=[DEU=Zeigt eine Vorschau der daraus entstehenden Bankkontoabstimmungen an, um die Ergebnisse vor der tatsächlichen Buchung anzuzeigen.;
+                                 ENU=Preview the resulting bank account reconciliations to see the consequences before you perform the actual posting.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintBankAccRecon(Rec);
+                               END;
+                                }
+      { 17      ;2   ;Action    ;
+                      Name=Post;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                                 ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 371;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process }
+      { 9       ;2   ;Action    ;
+                      Name=PostAndPrint;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 372;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5   ;2   ;Field     ;
+                Name=BankAccountNo;
+                CaptionML=[DEU=Bankkontonummer;
+                           ENU=Bank Account No.];
+                ToolTipML=[DEU=Legt die Nummer des Bankkontos fest, das mit dem Bankkontoauszug abgestimmt werden soll.;
+                           ENU=Specifies the number of the bank account that you want to reconcile with the bank's statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Account No." }
+
+    { 20  ;2   ;Field     ;
+                Name=StatementNo;
+                CaptionML=[DEU=Auszugsnr.;
+                           ENU=Statement No.];
+                ToolTipML=[DEU=Gibt die Nummer des Bankkontoauszugs an.;
+                           ENU=Specifies the number of the bank account statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Statement No." }
+
+    { 22  ;2   ;Field     ;
+                Name=StatementDate;
+                CaptionML=[DEU=Auszugsdatum;
+                           ENU=Statement Date];
+                ToolTipML=[DEU=Gibt das Datum des Bankkontoauszugs an.;
+                           ENU=Specifies the date on the bank account statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Statement Date" }
+
+    { 28  ;2   ;Field     ;
+                Name=BalanceLastStatement;
+                CaptionML=[DEU=Saldo letzter Auszug;
+                           ENU=Balance Last Statement];
+                ToolTipML=[DEU=Gibt den auf dem letzten Bankkontoauszug angegebenen Schlusssaldo an, der bei der zuletzt gebuchten Bankabstimmung dieses Bankkontos verwendet wurde.;
+                           ENU=Specifies the ending balance shown on the last bank statement, which was used in the last posted bank reconciliation for this bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance Last Statement" }
+
+    { 30  ;2   ;Field     ;
+                Name=StatementEndingBalance;
+                CaptionML=[DEU=Auszug Schluss-Saldo;
+                           ENU=Statement Ending Balance];
+                ToolTipML=[DEU=Legt den Schlusssaldo des Bankkontoauszugs fest, der mit dem Bankkonto abgestimmt werden soll.;
+                           ENU=Specifies the ending balance shown on the bank's statement that you want to reconcile with the bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Statement Ending Balance" }
+
+    { 8   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 11  ;2   ;Part      ;
+                Name=StmtLine;
+                CaptionML=[DEU=Bankauszugspositionen;
+                           ENU=Bank Statement Lines];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Bank Account No.=FIELD(Bank Account No.),
+                            Statement No.=FIELD(Statement No.);
+                PagePartID=Page380;
+                PartType=Page }
+
+    { 6   ;2   ;Part      ;
+                Name=ApplyBankLedgerEntries;
+                CaptionML=[DEU=Bankposten;
+                           ENU=Bank Account Ledger Entries];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Bank Account No.=FIELD(Bank Account No.),
+                            Open=CONST(Yes),
+                            Statement Status=FILTER(Open|Bank Acc. Entry Applied|Check Entry Applied);
+                PagePartID=Page381;
+                PartType=Page }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SuggestBankAccStatement@1000 : Report 1496;
+      TransferToGLJnl@1001 : Report 1497;
+      ReportPrint@1002 : Codeunit 228;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,45 @@
+﻿OBJECT Page 671 Job Queue Category List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kategorieübersicht für Aufgabenwarteschlange;
+               ENU=Job Queue Category List];
+    SourceTable=Table471;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Kategorie der Aufgabenwarteschlange an. Sie können bis zu 10 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
+                           ENU=Specifies a code for the category of job queue. You can enter a maximum of 10 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Aufgabenwarteschlangenkategorie an. Sie können bis zu 30 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
+                           ENU=Specifies a description of the job queue category. You can enter a maximum of 30 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,76 @@
+﻿OBJECT Page 1312 Office 365 Credentials
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1612=rimd;
+    CaptionML=[DEU=Office 365-Anmeldeinformationen;
+               ENU=Office 365 Credentials];
+    SourceTable=Table1612;
+    PageType=StandardDialog;
+    SourceTableTemporary=Yes;
+    OnAfterGetCurrRecord=BEGIN
+                           StatusText := GETLASTERRORTEXT;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 7   ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Ihre Office 365-E-Mail-Adresse und Kennwort:;
+                                     ENU=Provide your Office 365 email address and password:] }
+
+    { 3   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Gibt die mit dem Office 365-Konto verbundene E-Mail-Adresse an.;
+                           ENU=Specifies the email address that is associated with the Office 365 account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Email }
+
+    { 4   ;2   ;Field     ;
+                ExtendedDatatype=Masked;
+                ToolTipML=[DEU=Gibt das mit dem Office 365-Konto verbundene Kennwort an.;
+                           ENU=Specifies the password that is associated with the Office 365 account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Password }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=StatusText;
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=WhySignInIsNeededLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              MESSAGE(WhySignInIsNeededDescriptionMsg);
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      StatusText@1002 : Text;
+      WhySignInIsNeededLbl@1006 : TextConst 'DEU=Warum muss ich mich jetzt bei Office 365 anmelden?;ENU=Why do I have to sign in to Office 365 now?';
+      WhySignInIsNeededDescriptionMsg@1007 : TextConst 'DEU=Zum Einrichten des Unternehmenspostfachs in Outlook benötigen wir Ihre Berechtigung zum Installieren zweier Add-Ins in Office 365.;ENU=To set up the Business Inbox in Outlook, we need your permission to install two add-ins in Office 365.';
+
+    BEGIN
+    END.
+  }
+}
+

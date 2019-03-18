@@ -1,0 +1,37 @@
+﻿OBJECT Table 1312 Trial Balance Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung Rohbilanz;
+               ENU=Trial Balance Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Account Schedule Name;Code10       ;CaptionML=[DEU=Kontenschemaname;
+                                                              ENU=Account Schedule Name] }
+    { 3   ;   ;Column Layout Name  ;Code10        ;CaptionML=[DEU=Spaltenlayoutname;
+                                                              ENU=Column Layout Name] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

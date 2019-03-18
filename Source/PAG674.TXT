@@ -1,0 +1,188 @@
+﻿OBJECT Page 674 Job Queue Log Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Aufgabenwarteschlangen-Protokolleinträge;
+               ENU=Job Queue Log Entries];
+    SourceTable=Table474;
+    SourceTableView=SORTING(Start Date/Time,ID)
+                    ORDER(Descending);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF FINDFIRST THEN;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      CaptionML=[DEU=Protokollposten löschen;
+                                 ENU=Delete Log Entries];
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=Delete7days;
+                      CaptionML=[DEU=Posten löschen, die über 7 Tage alt sind;
+                                 ENU=Delete Entries Older Than 7 Days];
+                      ToolTipML=[DEU=Löscht die Liste der Protokolleinträge, die älter als sieben Tage sind.;
+                                 ENU=Clear the list of log entries that are older than 7 days.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ClearLog;
+                      OnAction=BEGIN
+                                 DeleteEntries(7);
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=Delete0days;
+                      CaptionML=[DEU=Alle Posten löschen;
+                                 ENU=Delete All Entries];
+                      ToolTipML=[DEU=Löscht die Liste aller Protokolleinträge.;
+                                 ENU=Clear the list of all log entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 DeleteEntries(0);
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      CaptionML=[DEU=Fehlermeldung anzeigen;
+                                 ENU=Show Error Message];
+                      ToolTipML=[DEU=Zeigt die Fehlermeldung an, durch die der Posten beendet wurde.;
+                                 ENU=Show the error message that has stopped the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Error;
+                      OnAction=BEGIN
+                                 ShowErrorMessage;
+                               END;
+                                }
+      { 18      ;1   ;Action    ;
+                      Name=SetStatusToError;
+                      CaptionML=[DEU=Status auf 'Fehler' festlegen;
+                                 ENU=Set Status to Error];
+                      ToolTipML=[DEU=Ändert den Status des Postens.;
+                                 ENU=Change the status of the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=DefaultFault;
+                      OnAction=BEGIN
+                                 IF CONFIRM(JobQueueEntryRunningQst,FALSE) THEN
+                                   MarkAsError;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Ausführung des Aufgabenwarteschlangenpostens in einem Protokoll an.;
+                           ENU=Specifies the status of the running of the job queue entry in a log.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Aufgabe in die Aufgabenwarteschlange eingefügt hat.;
+                           ENU=Specifies the ID of the user who inserted the job in the job queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Aufgabenwarteschlangenpostens im Protokoll an.;
+                           ENU=Specifies a description of the job queue entry in the log.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Objekts an, das für die Aufgabe ausgeführt werden soll.;
+                           ENU=Specifies the type of the object that is to be run for the job.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object Type to Run" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Objekts an, das für die Aufgabe ausgeführt werden soll.;
+                           ENU=Specifies the ID of the object that is to be run for the job.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object ID to Run" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen oder die Caption des Objekts an, das für die Aufgabe ausgeführt wurde.;
+                           ENU=Specifies the name or caption of the object that was run for the job.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object Caption to Run" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit des Starts der Aufgabe an.;
+                           ENU=Specifies the date and time when the job was started.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Start Date/Time" }
+
+    { 13  ;2   ;Field     ;
+                Name=Duration;
+                CaptionML=[DEU=Dauer;
+                           ENU=Duration];
+                SourceExpr=Duration }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit des Endes der Aufgabe an.;
+                           ENU=Specifies the date and time when the job ended.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="End Date/Time";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Fehlermeldung;
+                           ENU=Error Message];
+                ToolTipML=[DEU=Gibt einen Fehler an, der in der Aufgabenwarteschlange aufgetreten ist.;
+                           ENU=Specifies an error that occurred in the job queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetErrorMessage;
+                OnAssistEdit=BEGIN
+                               ShowErrorMessage;
+                             END;
+                              }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID des Aufgabenwarteschlangenposten-Bearbeiters an. Die Benutzer-ID stammt von der Karte für den Aufgabenwarteschlangenposten.;
+                           ENU=Specifies the user ID of the job queue entry processor. The user ID comes from the job queue entry card.];
+                SourceExpr="Processed by User ID";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kategoriecode für den Eintrag im Aufgabenwarteschlangenprotokoll an.;
+                           ENU=Specifies the category code for the entry in the job queue log.];
+                SourceExpr="Job Queue Category Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      JobQueueEntryRunningQst@1000 : TextConst 'DEU=Dieser Posten der Aufgabenwarteschlange wird möglicherweise noch ausgeführt. Wenn Sie den Status jetzt auf "Fehler" setzen, wird er möglicherweise im Hintergrund weiter ausgeführt. Möchten Sie den Status wirklich auf "Fehler" setzen?;ENU=This job queue entry may be still running. If you set the status to Error, it may keep running in the background. Are you sure you want to set the status to Error?';
+
+    BEGIN
+    END.
+  }
+}
+

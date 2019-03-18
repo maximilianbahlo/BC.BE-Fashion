@@ -1,0 +1,142 @@
+﻿OBJECT Page 9099 Job WIP/Recognition FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektdetails - WIP/Umsatzrealisierung;
+               ENU=Job Details - WIP/Recognition];
+    SourceTable=Table167;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Field     ;
+                CaptionML=[DEU=Projektnr.;
+                           ENU=Job No.];
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an.;
+                           ENU=Specifies the job number.];
+                ApplicationArea=#Jobs;
+                SourceExpr="No.";
+                OnDrillDown=BEGIN
+                              ShowDetails;
+                            END;
+                             }
+
+    { 1   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum an, das bei der letzten Ausführung der Stapelverarbeitung "WIP berechnen Projekt" eingegeben wurde.;
+                           ENU=Specifies the posting date that was entered when the Job Calculate WIP batch job was last run.];
+                ApplicationArea=#Jobs;
+                SourceExpr="WIP Posting Date" }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den gesamten WIP-Einstandsbetrag an, der zuletzt für das Projekt berechnet wurde. Bei dem WIP-Einstandsbetrag für das Projekt handelt es sich um den Wert der WIP-Projektposten für WIP-Kosten minus dem Wert der WIP-Projektposten für deaktivierte Kosten. Bei Projekten mit der WIP-Methode "Verkaufswert" oder "Prozentsatz der Fertigung" beträgt der WIP-Einstandsbetrag normalerweise 0.;
+                           ENU=Specifies the total WIP cost amount that was last calculated for the job. The WIP Cost Amount for the job is the value WIP Cost Job WIP Entries less the value of the Recognized Cost Job WIP Entries. For jobs with WIP Methods of Sales Value or Percentage of Completion, the WIP Cost Amount is normally 0.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total WIP Cost Amount" }
+
+    { 4   ;1   ;Field     ;
+                ToolTipML=[DEU=Legt die Summe aller ausgeglichenen Kosten des ausgewählten Projekts an.;
+                           ENU=Specifies the sum of all applied costs of the selected job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Applied Costs G/L Amount";
+                Visible=FALSE }
+
+    { 2   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den gesamten WIP-Rechnungswert an, der zuletzt für das Projekt berechnet wurde. Bei dem WIP-Rechnungswert für das Projekt handelt es sich um den Wert der WIP-Projektposten für den WIP-Verkauf minus dem Wert der WIP-Projektposten für deaktivierte Verkäufe. Bei Projekten mit der WIP-Methode "Einstandswert" oder "Vertriebskosten" beträgt der WIP-Rechnungswert normalerweise 0.;
+                           ENU=Specifies the total WIP Sales amount that was last calculated for the job. The WIP Sales Amount for the job is the value WIP Sales Job WIP Entries less the value of the Recognized Sales Job WIP Entries. For jobs with WIP Methods of Cost Value or Cost of Sales, the WIP Sales Amount is normally 0.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total WIP Sales Amount" }
+
+    { 7   ;1   ;Field     ;
+                ToolTipML=[DEU=Legt die Summe aller ausgeglichenen Kosten des ausgewählten Projekts an.;
+                           ENU=Specifies the sum of all applied costs of the selected job.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Applied Sales G/L Amount";
+                Visible=FALSE }
+
+    { 9   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den deaktivierten Einstandsbetrag an, der zuletzt für das Projekt berechnet wurde. Der deaktivierte Einstandsbetrag für das Projekt ist die Summe der WIP-Projektposten für deaktivierte Kosten.;
+                           ENU=Specifies the Recognized Cost amount that was last calculated for the job. The Recognized Cost Amount for the job is the sum of the Recognized Cost Job WIP Entries.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Recog. Costs Amount" }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag deklarierte Verkäufe an, der zuletzt für das Projekt berechnet wurde. Der deaktivierte Verkaufsbetrag für das Projekt ist die Summe der WIP-Projektposten für deaktivierte Verkäufe.;
+                           ENU=Specifies the recognized sales amount that was last calculated for the job. The Recog. Sales Amount for the job is the sum of the Recognized Sales Job WIP Entries.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Recog. Sales Amount" }
+
+    { 19  ;1   ;Field     ;
+                Name=Recog. Profit Amount;
+                CaptionML=[DEU=Deaktivierter DB;
+                           ENU=Recog. Profit Amount];
+                ToolTipML=[DEU=Gibt den deaktivierten DB für das Projekt an.;
+                           ENU=Specifies the recognized profit amount for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CalcRecognizedProfitAmount }
+
+    { 17  ;1   ;Field     ;
+                Name=Recog. Profit %;
+                CaptionML=[DEU=Deaktivierter DB %;
+                           ENU=Recog. Profit %];
+                ToolTipML=[DEU=Gibt den deaktivierten Deckungsbeitrag in Prozent für das Projekt an.;
+                           ENU=Specifies the recognized profit percentage for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CalcRecognizedProfitPercentage }
+
+    { 6   ;1   ;Field     ;
+                Name=Acc. WIP Costs Amount;
+                CaptionML=[DEU=Konto - WIP-Einstandsbetrag;
+                           ENU=Acc. WIP Costs Amount];
+                ToolTipML=[DEU=Gibt den WIP-Einstandsbetrag (gesamt) für das Projekt an.;
+                           ENU=Specifies the total WIP costs for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CalcAccWIPCostsAmount;
+                Visible=FALSE }
+
+    { 8   ;1   ;Field     ;
+                Name=Acc. WIP Sales Amount;
+                CaptionML=[DEU=Konto - WIP-Verkaufsbetrag;
+                           ENU=Acc. WIP Sales Amount];
+                ToolTipML=[DEU=Gibt den WIP-Rechnungswert gesamt für das Projekt an.;
+                           ENU=Specifies the total WIP sales for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CalcAccWIPSalesAmount;
+                Visible=FALSE }
+
+    { 10  ;1   ;Field     ;
+                ToolTipML=[DEU=Legt die Summe der deklarierten Kosten der beteiligten Projektaufgaben fest.;
+                           ENU=Specifies the sum of the recognized costs of the involved job tasks.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Calc. Recog. Sales Amount";
+                Visible=FALSE }
+
+    { 11  ;1   ;Field     ;
+                ToolTipML=[DEU=Legt die Summe der deklarierten Kosten der beteiligten Projektaufgaben fest.;
+                           ENU=Specifies the sum of the recognized costs of the involved job tasks.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Calc. Recog. Costs Amount";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowDetails@1();
+    BEGIN
+      PAGE.RUN(PAGE::"Job Card",Rec);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

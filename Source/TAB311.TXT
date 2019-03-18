@@ -1,0 +1,257 @@
+﻿OBJECT Table 311 Sales & Receivables Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitoren & Verkauf Einr.;
+               ENU=Sales & Receivables Setup];
+    LookupPageID=Page459;
+    DrillDownPageID=Page459;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Discount Posting    ;Option        ;CaptionML=[DEU=Rabattbuchung;
+                                                              ENU=Discount Posting];
+                                                   OptionCaptionML=[DEU=Keine Rabatte,Rechnungsrabatte,Zeilenrabatte,Alle Rabatte;
+                                                                    ENU=No Discounts,Invoice Discounts,Line Discounts,All Discounts];
+                                                   OptionString=No Discounts,Invoice Discounts,Line Discounts,All Discounts }
+    { 4   ;   ;Credit Warnings     ;Option        ;CaptionML=[DEU=Kreditlimitwarnung;
+                                                              ENU=Credit Warnings];
+                                                   OptionCaptionML=[DEU=Beide Warnungen,Kreditlimit,Fälliger Saldo,Keine Warnung;
+                                                                    ENU=Both Warnings,Credit Limit,Overdue Balance,No Warning];
+                                                   OptionString=Both Warnings,Credit Limit,Overdue Balance,No Warning }
+    { 5   ;   ;Stockout Warning    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bestandswarnung;
+                                                              ENU=Stockout Warning] }
+    { 6   ;   ;Shipment on Invoice ;Boolean       ;AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Lieferschein b. VK-Rechnung;
+                                                              ENU=Shipment on Invoice] }
+    { 7   ;   ;Invoice Rounding    ;Boolean       ;CaptionML=[DEU=Rechnungsrundung;
+                                                              ENU=Invoice Rounding] }
+    { 8   ;   ;Ext. Doc. No. Mandatory;Boolean    ;CaptionML=[DEU=Ext. Belegnr. erforderlich;
+                                                              ENU=Ext. Doc. No. Mandatory] }
+    { 9   ;   ;Customer Nos.       ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Debitorennummern;
+                                                              ENU=Customer Nos.] }
+    { 10  ;   ;Quote Nos.          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Angebotsnummern;
+                                                              ENU=Quote Nos.] }
+    { 11  ;   ;Order Nos.          ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Auftragsnummern;
+                                                              ENU=Order Nos.] }
+    { 12  ;   ;Invoice Nos.        ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Rechnungsnummern;
+                                                              ENU=Invoice Nos.] }
+    { 13  ;   ;Posted Invoice Nos. ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gebuchte Rechnungsnummern;
+                                                              ENU=Posted Invoice Nos.] }
+    { 14  ;   ;Credit Memo Nos.    ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gutschriftsnummern;
+                                                              ENU=Credit Memo Nos.] }
+    { 15  ;   ;Posted Credit Memo Nos.;Code10     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Gebuchte Gutschriftsnummern;
+                                                              ENU=Posted Credit Memo Nos.] }
+    { 16  ;   ;Posted Shipment Nos.;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Gebuchte Lieferungsnummern;
+                                                              ENU=Posted Shipment Nos.] }
+    { 17  ;   ;Reminder Nos.       ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Mahnungsnummern;
+                                                              ENU=Reminder Nos.] }
+    { 18  ;   ;Issued Reminder Nos.;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Registrierte Mahnungsnummern;
+                                                              ENU=Issued Reminder Nos.] }
+    { 19  ;   ;Fin. Chrg. Memo Nos.;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zinsrechnungsnummern;
+                                                              ENU=Fin. Chrg. Memo Nos.] }
+    { 20  ;   ;Issued Fin. Chrg. M. Nos.;Code10   ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Regist. Zinsrechnungsnummern;
+                                                              ENU=Issued Fin. Chrg. M. Nos.] }
+    { 21  ;   ;Posted Prepmt. Inv. Nos.;Code10    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Vorauszahlungs-Rechnungsnr.;
+                                                              ENU=Posted Prepmt. Inv. Nos.] }
+    { 22  ;   ;Posted Prepmt. Cr. Memo Nos.;Code10;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Vorauszahlungs-Gutschriftennr.;
+                                                              ENU=Posted Prepmt. Cr. Memo Nos.] }
+    { 23  ;   ;Blanket Order Nos.  ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Rahmenauftragsnummern;
+                                                              ENU=Blanket Order Nos.] }
+    { 24  ;   ;Calc. Inv. Discount ;Boolean       ;CaptionML=[DEU=Rechnungsrab. berechnen;
+                                                              ENU=Calc. Inv. Discount] }
+    { 25  ;   ;Appln. between Currencies;Option   ;AccessByPermission=TableData 4=R;
+                                                   CaptionML=[DEU=Währungsausgleich;
+                                                              ENU=Appln. between Currencies];
+                                                   OptionCaptionML=[DEU=Kein,EWU,Alle;
+                                                                    ENU=None,EMU,All];
+                                                   OptionString=None,EMU,All }
+    { 26  ;   ;Copy Comments Blanket to Order;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Bem. Rahmenauf. in Auftr. kop.;
+                                                              ENU=Copy Comments Blanket to Order] }
+    { 27  ;   ;Copy Comments Order to Invoice;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Bem. Auftrag in Rechnung kop.;
+                                                              ENU=Copy Comments Order to Invoice] }
+    { 28  ;   ;Copy Comments Order to Shpt.;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Bem. Auftrag in Lieferung kop.;
+                                                              ENU=Copy Comments Order to Shpt.] }
+    { 29  ;   ;Allow VAT Difference;Boolean       ;CaptionML=[DEU=MwSt.-Differenz zulassen;
+                                                              ENU=Allow VAT Difference] }
+    { 30  ;   ;Calc. Inv. Disc. per VAT ID;Boolean;CaptionML=[DEU=Rech.Rab. pro MwSt.Kennz. ber.;
+                                                              ENU=Calc. Inv. Disc. per VAT ID] }
+    { 31  ;   ;Logo Position on Documents;Option  ;CaptionML=[DEU=Logoposition auf Belegen;
+                                                              ENU=Logo Position on Documents];
+                                                   OptionCaptionML=[DEU=Kein Logo,Links,Mitte,Rechts;
+                                                                    ENU=No Logo,Left,Center,Right];
+                                                   OptionString=No Logo,Left,Center,Right }
+    { 32  ;   ;Check Prepmt. when Posting;Boolean ;CaptionML=[DEU=Vorauszahlung beim Buchen prüfen;
+                                                              ENU=Check Prepmt. when Posting] }
+    { 35  ;   ;Default Posting Date;Option        ;CaptionML=[DEU=Standardbuchungsdatum;
+                                                              ENU=Default Posting Date];
+                                                   OptionCaptionML=[DEU=Arbeitsdatum,Kein Datum;
+                                                                    ENU=Work Date,No Date];
+                                                   OptionString=Work Date,No Date }
+    { 36  ;   ;Default Quantity to Ship;Option    ;AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Zu liefernde Standardmenge;
+                                                              ENU=Default Quantity to Ship];
+                                                   OptionCaptionML=[DEU=Rest,Leer;
+                                                                    ENU=Remainder,Blank];
+                                                   OptionString=Remainder,Blank }
+    { 37  ;   ;Archive Quotes and Orders;Boolean  ;CaptionML=[DEU=Anfragen und Aufträge archivieren;
+                                                              ENU=Archive Quotes and Orders] }
+    { 38  ;   ;Post with Job Queue ;Boolean       ;CaptionML=[DEU=Mit Aufgabenwarteschlange buchen;
+                                                              ENU=Post with Job Queue] }
+    { 39  ;   ;Job Queue Category Code;Code10     ;TableRelation="Job Queue Category";
+                                                   CaptionML=[DEU=Aufgabenwarteschlange - Kategoriencode;
+                                                              ENU=Job Queue Category Code] }
+    { 40  ;   ;Job Queue Priority for Post;Integer;InitValue=1000;
+                                                   OnValidate=BEGIN
+                                                                IF "Job Queue Priority for Post" < 0 THEN
+                                                                  ERROR(Text001);
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange - Priorität für Buchung;
+                                                              ENU=Job Queue Priority for Post];
+                                                   MinValue=0 }
+    { 41  ;   ;Post & Print with Job Queue;Boolean;CaptionML=[DEU=Mit Aufgabenwarteschlange buchen & drucken;
+                                                              ENU=Post & Print with Job Queue] }
+    { 42  ;   ;Job Q. Prio. for Post & Print;Integer;
+                                                   InitValue=1000;
+                                                   OnValidate=BEGIN
+                                                                IF "Job Queue Priority for Post" < 0 THEN
+                                                                  ERROR(Text001);
+                                                              END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange für Buchen und Drucken;
+                                                              ENU=Job Q. Prio. for Post & Print];
+                                                   MinValue=0 }
+    { 43  ;   ;Notify On Success   ;Boolean       ;CaptionML=[DEU=Bei Erfolg benachrichtigen;
+                                                              ENU=Notify On Success] }
+    { 44  ;   ;VAT Bus. Posting Gr. (Price);Code10;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuch.-G.(Preis);
+                                                              ENU=VAT Bus. Posting Gr. (Price)] }
+    { 45  ;   ;Direct Debit Mandate Nos.;Code10   ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Lastschrift-Mandat-Nr.;
+                                                              ENU=Direct Debit Mandate Nos.] }
+    { 46  ;   ;Allow Document Deletion Before;Date;CaptionML=[DEU=Löschen des Belegs zulassen vor;
+                                                              ENU=Allow Document Deletion Before] }
+    { 50  ;   ;Default Item Quantity;Boolean      ;CaptionML=[DEU=Standardartikelmenge;
+                                                              ENU=Default Item Quantity] }
+    { 51  ;   ;Create Item from Description;Boolean;
+                                                   CaptionML=[DEU=Artikel aus Beschreibung erstellen;
+                                                              ENU=Create Item from Description] }
+    { 5800;   ;Posted Return Receipt Nos.;Code10  ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Gebuchte Rücksendungsnummern;
+                                                              ENU=Posted Return Receipt Nos.] }
+    { 5801;   ;Copy Cmts Ret.Ord. to Ret.Rcpt;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Bem. Rekl. in Rücksendung kop.;
+                                                              ENU=Copy Cmts Ret.Ord. to Ret.Rcpt] }
+    { 5802;   ;Copy Cmts Ret.Ord. to Cr. Memo;Boolean;
+                                                   InitValue=Yes;
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Bem. Rekl. in Gutschrift kop.;
+                                                              ENU=Copy Cmts Ret.Ord. to Cr. Memo] }
+    { 6600;   ;Return Order Nos.   ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Reklamationsnummern;
+                                                              ENU=Return Order Nos.] }
+    { 6601;   ;Return Receipt on Credit Memo;Boolean;
+                                                   AccessByPermission=TableData 6660=R;
+                                                   CaptionML=[DEU=Rücksendung bei Gutschrift;
+                                                              ENU=Return Receipt on Credit Memo] }
+    { 6602;   ;Exact Cost Reversing Mandatory;Boolean;
+                                                   CaptionML=[DEU=Einst.-Pr.-Rückverfolg. notw.;
+                                                              ENU=Exact Cost Reversing Mandatory] }
+    { 7101;   ;Customer Group Dimension Code;Code20;
+                                                   TableRelation=Dimension;
+                                                   CaptionML=[DEU=Debitorengruppen-Dim.-Code;
+                                                              ENU=Customer Group Dimension Code] }
+    { 7102;   ;Salesperson Dimension Code;Code20  ;TableRelation=Dimension;
+                                                   CaptionML=[DEU=Verkäufer-Dimensionscode;
+                                                              ENU=Salesperson Dimension Code] }
+    { 7103;   ;Freight G/L Acc. No.;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Sachkontonummer Fracht;
+                                                              ENU=Freight G/L Acc. No.] }
+    { 11500;  ;Block ship. when neg. invent.;Boolean;
+                                                   CaptionML=[DEU=Lief. bei neg. Lager sperren;
+                                                              ENU=Block ship. when neg. invent.] }
+    { 5005130;;Arch. Orders and Ret. Orders;Boolean;
+                                                   CaptionML=[DEU=Arch. Aufträge und Reklamationen;
+                                                              ENU=Arch. Orders and Ret. Orders] }
+    { 5005132;;Archiving Sales Quote;Option       ;CaptionML=[DEU=Angebot archivieren;
+                                                              ENU=Archiving Sales Quote];
+                                                   OptionCaptionML=[DEU=Niemals,Auf Nachfrage,Immer;
+                                                                    ENU=Never,Question,Always];
+                                                   OptionString=Never,Question,Always }
+    { 5005133;;Archiving Blanket Sales Order;Boolean;
+                                                   CaptionML=[DEU=Rahmenauftrag archivieren;
+                                                              ENU=Archiving Blanket Sales Order] }
+    { 5005134;;Batch Archiving Sales Quote;Boolean;InitValue=No;
+                                                   CaptionML=[DEU=Angebote stapelarchivieren;
+                                                              ENU=Batch Archiving Sales Quote];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Der Wert für die Aufgabenwarteschlangenpriorität muss null oder positiv sein.;ENU=Job Queue Priority must be zero or positive.';
+
+    PROCEDURE GetLegalStatement@11() : Text;
+    BEGIN
+      EXIT('');
+    END;
+
+    PROCEDURE JobQueueActive@1() : Boolean;
+    BEGIN
+      GET;
+      EXIT("Post with Job Queue" OR "Post & Print with Job Queue");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

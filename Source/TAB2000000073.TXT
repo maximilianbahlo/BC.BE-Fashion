@@ -1,0 +1,71 @@
+﻿OBJECT Table 2000000073 User Personalization
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Benutzeranpassung;
+               ENU=User Personalization];
+  }
+  FIELDS
+  {
+    { 3   ;   ;User SID            ;GUID          ;TableRelation=User."User Security ID";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-SID;
+                                                              ENU=User SID] }
+    { 6   ;   ;User ID             ;Code50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."User Name" WHERE (User Security ID=FIELD(User SID)));
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 9   ;   ;Profile ID          ;Code30        ;TableRelation=Profile."Profile ID";
+                                                   CaptionML=[DEU=Profil-ID;
+                                                              ENU=Profile ID] }
+    { 12  ;   ;Language ID         ;Integer       ;CaptionML=[DEU=Sprach-ID;
+                                                              ENU=Language ID] }
+    { 15  ;   ;Company             ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 18  ;   ;Debugger Break On Error;Boolean    ;InitValue=Yes;
+                                                   CaptionML=[DEU=Debugger - Abbruch bei Fehler;
+                                                              ENU=Debugger Break On Error] }
+    { 21  ;   ;Debugger Break On Rec Changes;Boolean;
+                                                   CaptionML=[DEU=Debugger - Abbr. bei DS-Änd.;
+                                                              ENU=Debugger Break On Rec Changes] }
+    { 24  ;   ;Debugger Skip System Triggers;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=Debugger - Sys.trigger üb.spr.;
+                                                              ENU=Debugger Skip System Triggers] }
+    { 27  ;   ;Locale ID           ;Integer       ;CaptionML=[DEU=Gebietsschema-ID;
+                                                              ENU=Locale ID] }
+    { 30  ;   ;Time Zone           ;Text180       ;CaptionML=[DEU=Zeitzone;
+                                                              ENU=Time Zone] }
+    { 31  ;   ;License Type        ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(User."License Type" WHERE (User Security ID=FIELD(User SID)));
+                                                   CaptionML=[DEU=Lizenztyp;
+                                                              ENU=License Type];
+                                                   OptionCaptionML=[DEU=Vollständiger Benutzer,Eingeschränkter Benutzer,Einziger Benutzer des Geräts,Windows-Gruppe,Externer Benutzer;
+                                                                    ENU=Full User,Limited User,Device Only User,Windows Group,External User];
+                                                   OptionString=Full User,Limited User,Device Only User,Windows Group,External User }
+  }
+  KEYS
+  {
+    {    ;User SID                                ;Clustered=Yes }
+    {    ;Profile ID                               }
+    {    ;Company                                  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

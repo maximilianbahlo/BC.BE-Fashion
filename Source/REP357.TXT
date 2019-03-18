@@ -1,0 +1,72 @@
+﻿OBJECT Report 357 Copy Company
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Unternehmen kopieren;
+               ENU=Copy Company];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1   ;    ;DataItem;                    ;
+               DataItemTable=Table2000000006;
+               DataItemTableView=SORTING(Name);
+               OnAfterGetRecord=BEGIN
+                                  COPYCOMPANY(Name,NewCompanyName);
+                                  CurrReport.BREAK;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1   ;    ;Container ;
+                  ContainerType=ContentArea }
+
+      { 2   ;1   ;Group     ;
+                  GroupType=Group }
+
+      { 3   ;2   ;Field     ;
+                  Name=New Company Name;
+                  CaptionML=[DEU=Neuer Mandantenname;
+                             ENU=New Company Name];
+                  ToolTipML=[DEU=Gibt den Namen des neuen Unternehmens an. Der Name darf höchstens 30 Zeichen umfassen. Wenn die Datenbank bei der Sortierreihenfolge die Groß-/Kleinschreibung berücksichtigt, können Sie ein Unternehmen namens "COMPANY" und ein anderes mit dem Namen "Company" haben. Falls die Datenbank die Groß-/Kleinschreibung jedoch nicht berücksichtigt, können Sie keine Unternehmen mit Namen erstellen, die sich nur anhand der Groß-/Kleinschreibung unterscheiden.;
+                             ENU=Specifies the name of the new company. The name can have a maximum of 30 characters. If the database collation is case-sensitive, you can have one company called COMPANY and another called Company. However, if the database is case-insensitive, you cannot create companies with names that differ only by case.];
+                  ApplicationArea=#Basic,#Suite;
+                  NotBlank=Yes;
+                  SourceExpr=NewCompanyName }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      NewCompanyName@1000 : Text[30];
+
+    PROCEDURE GetCompanyName@6() : Text[30];
+    BEGIN
+      EXIT(NewCompanyName);
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,81 @@
+﻿OBJECT Page 5927 Fault Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Probleme;
+               ENU=Fault Codes];
+    SourceTable=Table5918;
+    DataCaptionFields=Fault Area Code,Symptom Code;
+    PageType=List;
+    OnInit=BEGIN
+             SymptomCodeVisible := TRUE;
+             FaultAreaCodeVisible := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 FaultAreaCodeVisible := NOT CurrPage.LOOKUPMODE;
+                 SymptomCodeVisible := NOT CurrPage.LOOKUPMODE;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Problembereichs an, der dem Fehlercode zugeordnet ist.;
+                           ENU=Specifies the code of the fault area associated with the fault code.];
+                SourceExpr="Fault Area Code";
+                Visible=FaultAreaCodeVisible }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Symptoms an, das mit dem Problemcode verknüpft ist.;
+                           ENU=Specifies the code of the symptom linked to the fault code.];
+                SourceExpr="Symptom Code";
+                Visible=SymptomCodeVisible }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für das Problem an.;
+                           ENU=Specifies a code for the fault.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Problemcodes an.;
+                           ENU=Specifies a description of the fault code.];
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FaultAreaCodeVisible@19067961 : Boolean INDATASET;
+      SymptomCodeVisible@19078417 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

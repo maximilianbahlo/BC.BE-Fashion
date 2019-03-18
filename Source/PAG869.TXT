@@ -1,0 +1,409 @@
+﻿OBJECT Page 869 Cash Flow Forecast Chart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cashflowplanung;
+               ENU=Cash Flow Forecast];
+    SourceTable=Table485;
+    PageType=CardPart;
+    ShowFilter=No;
+    OnInit=BEGIN
+             IsCashFlowSetUp := CashFlowForecastSetupExists;
+           END;
+
+    OnFindRecord=BEGIN
+                   UpdateChart;
+                   IsChartDataReady := TRUE;
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 2       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 25      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Diagrammoptionen;
+                                 ENU=Chart Options];
+                      Visible=IsCashFlowSetUp }
+      { 9       ;2   ;ActionGroup;
+                      Name=Show;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=Show];
+                      Visible=IsCashFlowSetUp;
+                      Image=View }
+      { 20      ;3   ;Action    ;
+                      Name=AccumulatedCash;
+                      CaptionML=[DEU=Bargeld (kumuliert);
+                                 ENU=Accumulated Cash];
+                      ToolTipML=[DEU=Zeigt den kumulierten Cashflow im Laufe eines ausgewählten Zeitraums an. Die kumulierten Cashflowwerte werden in einem Liniendiagramm abgebildet. Im Liniendiagramm wird die Zeitachse auf der horizontalen Achse und alle Werte auf der vertikalen Achse abgebildet.;
+                                 ENU=View the accumulated cash flow over a selected time period. The accumulated cash flow values are plotted in a line chart. In the line chart, the timeline is distributed along the horizontal axis, and all values are distributed along the vertical axis.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetShow(CashFlowChartSetup.Show::"Accumulated Cash");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 19      ;3   ;Action    ;
+                      Name=ChangeInCash;
+                      CaptionML=[DEU=Bargeld (Veränderung);
+                                 ENU=Change in Cash];
+                      ToolTipML=[DEU=Zeigt den geänderten eingehenden und ausgehenden Cashflow im Laufe eines ausgewählten Zeitraums an. Die geänderten Werte für den eingehenden und ausgehenden Cashflow werden in einem Säulendiagramm abgebildet. Im Säulendiagramm wird die Zeitachse auf der horizontalen Achse abgebildet und alle Werte werden entlang der vertikalen Achse angeordnet.;
+                                 ENU=View the changed cash inflows and outflows over a selected time period. The changed cash inflows and outflows are plotted in a column chart. In the column chart, the timeline is distributed along the horizontal axis, and all values are organized along the vertical axis.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetShow(CashFlowChartSetup.Show::"Change in Cash");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 21      ;3   ;Action    ;
+                      Name=Combined;
+                      CaptionML=[DEU=Kombiniert;
+                                 ENU=Combined];
+                      ToolTipML=[DEU=Zeigt in einem Diagramm den kumulierten Cashflow und den geänderten Cashflow im Laufe eines ausgewählten Zeitraums.;
+                                 ENU=View, in one chart, the accumulated cash flow and changed cash flow over a selected time period.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetShow(CashFlowChartSetup.Show::Combined);
+                                 UpdateStatus;
+                               END;
+                                }
+      { 15      ;2   ;ActionGroup;
+                      Name=StartDate;
+                      CaptionML=[DEU=Startdatum;
+                                 ENU=Start Date];
+                      Visible=IsCashFlowSetUp;
+                      Image=Start }
+      { 11      ;3   ;Action    ;
+                      Name=FisrtEntryDate;
+                      CaptionML=[DEU=Datum des ersten Postens;
+                                 ENU=First Entry Date];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetStartDate(CashFlowChartSetup."Start Date"::"First Entry Date");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 10      ;3   ;Action    ;
+                      Name=WorkDate;
+                      CaptionML=[DEU=Arbeitsdatum;
+                                 ENU=Working Date];
+                      ToolTipML=[DEU=Zeigt das Arbeitsdatum an, auf dem das Diagramm basiert.;
+                                 ENU=View the work date that the chart is based on.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetStartDate(CashFlowChartSetup."Start Date"::"Working Date");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 14      ;2   ;ActionGroup;
+                      Name=PeriodLength;
+                      CaptionML=[DEU=Periodenlänge;
+                                 ENU=Period Length];
+                      Visible=IsCashFlowSetUp;
+                      Image=Period }
+      { 7       ;3   ;Action    ;
+                      Name=Day;
+                      CaptionML=[DEU=Tag;
+                                 ENU=Day];
+                      ToolTipML=[DEU=Jeder Stapel deckt einen Tag ab.;
+                                 ENU=Each stack covers one day.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetPeriodLength(CashFlowChartSetup."Period Length"::Day);
+                                 UpdateStatus;
+                               END;
+                                }
+      { 8       ;3   ;Action    ;
+                      Name=Week;
+                      CaptionML=[DEU=Woche;
+                                 ENU=Week];
+                      ToolTipML=[DEU=Zeigt die Planungsposten zusammengefasst für eine Woche an.;
+                                 ENU=Show forecast entries summed for one week.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetPeriodLength(CashFlowChartSetup."Period Length"::Week);
+                                 UpdateStatus;
+                               END;
+                                }
+      { 4       ;3   ;Action    ;
+                      Name=Month;
+                      CaptionML=[DEU=Monat;
+                                 ENU=Month];
+                      ToolTipML=[DEU=Jeder Stapel mit Ausnahme des letzten deckt einen Monat ab. Der letzte Stapel enthält Daten vom Monatsanfang bis zu dem mit der Option "Anzeigen" festgelegten Datum.;
+                                 ENU=Each stack except for the last stack covers one month. The last stack contains data from the start of the month until the date that is defined by the Show option.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetPeriodLength(CashFlowChartSetup."Period Length"::Month);
+                                 UpdateStatus;
+                               END;
+                                }
+      { 6       ;3   ;Action    ;
+                      Name=Quarter;
+                      CaptionML=[DEU=Quartal;
+                                 ENU=Quarter];
+                      ToolTipML=[DEU=Jeder Stapel mit Ausnahme des letzten deckt ein Quartal ab. Der letzte Stapel enthält Daten vom Quartalsanfang bis zu dem mit der Option "Anzeigen" festgelegten Datum.;
+                                 ENU=Each stack except for the last stack covers one quarter. The last stack contains data from the start of the quarter until the date that is defined by the Show option.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetPeriodLength(CashFlowChartSetup."Period Length"::Quarter);
+                                 UpdateStatus;
+                               END;
+                                }
+      { 3       ;3   ;Action    ;
+                      Name=Year;
+                      CaptionML=[DEU=Jahr;
+                                 ENU=Year];
+                      ToolTipML=[DEU=Zeigt ausstehende Zahlungen zusammengefasst für ein Jahr an. Überfällige Zahlungen werden als Beträge innerhalb spezifischer Jahre angezeigt, die vom Fälligkeitsdatum fünf Jahre ab dem heutigen Datum zurückreichen.;
+                                 ENU=Show pending payments summed for one year. Overdue payments are shown as amounts within specific years from the due date going back five years from today's date.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetPeriodLength(CashFlowChartSetup."Period Length"::Year);
+                                 UpdateStatus;
+                               END;
+                                }
+      { 16      ;2   ;ActionGroup;
+                      Name=GroupBy;
+                      CaptionML=[DEU=Gruppieren nach;
+                                 ENU=Group By];
+                      Visible=IsCashFlowSetUp;
+                      Image=Group }
+      { 17      ;3   ;Action    ;
+                      Name=PosNeg;
+                      CaptionML=[DEU=Positiv/Negativ;
+                                 ENU=Positive/Negative];
+                      ToolTipML=[DEU=Zeigt die positiven eingehenden Cashflows oberhalb der horizontalen Achse und die negativen ausgehenden Cashflow unterhalb der horizontalen Achse an.;
+                                 ENU=View the positive cash inflows above the horizontal axis and the negative cash outflows below the horizontal axis.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetGroupBy(CashFlowChartSetup."Group By"::"Positive/Negative");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 18      ;3   ;Action    ;
+                      Name=Account;
+                      CaptionML=[DEU=Kontonr.;
+                                 ENU=Account No.];
+                      ToolTipML=[DEU=Zeigt das verknüpfte Cashflowkonto an.;
+                                 ENU=Specifies the related cash flow account.];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetGroupBy(CashFlowChartSetup."Group By"::"Account No.");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 22      ;3   ;Action    ;
+                      Name=SourceType;
+                      CaptionML=[DEU=Herkunftsart;
+                                 ENU=Source Type];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 CashFlowChartSetup.SetGroupBy(CashFlowChartSetup."Group By"::"Source Type");
+                                 UpdateStatus;
+                               END;
+                                }
+      { 30      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Manuelle Anpassung;
+                                 ENU=Manual Adjustment];
+                      Visible=IsCashFlowSetUp }
+      { 29      ;2   ;Action    ;
+                      Name=Edit Manual Revenues;
+                      CaptionML=[DEU=Neutrale Einnahmen bearbeiten;
+                                 ENU=Edit Manual Revenues];
+                      ToolTipML=[DEU=Neutrale Einnahmen hinzufügen, bearbeiten oder löschen.;
+                                 ENU=Add, edit or delete manual revenues.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=IsCashFlowSetUp;
+                      Image=CashFlow;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"Cash Flow Manual Revenues");
+                               END;
+                                }
+      { 28      ;2   ;Action    ;
+                      Name=Edit Manual Expenses;
+                      CaptionML=[DEU=Neutrale Ausgaben bearbeiten;
+                                 ENU=Edit Manual Expenses];
+                      ToolTipML=[DEU=Neutrale Ausgaben hinzufügen, bearbeiten oder löschen.;
+                                 ENU=Add, edit or delete manual expenses.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=IsCashFlowSetUp;
+                      Image=CashFlow;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"Cash Flow Manual Expenses");
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      CaptionML=[DEU=Unterstützte Einrichtung öffnen;
+                                 ENU=Open Assisted Setup];
+                      ToolTipML=[DEU=Öffnet die unterstützte Einrichtung der Cashflowplanung;
+                                 ENU=Opens the assisted cash flow forecast setup];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=NOT IsCashFlowSetUp;
+                      Image=Setup;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"Cash Flow Forecast Wizard");
+                                 IsCashFlowSetUp := CashFlowForecastSetupExists;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 26      ;1   ;Action    ;
+                      Name=Recalculate Forecast;
+                      CaptionML=[DEU=Planung neu berechnen;
+                                 ENU=Recalculate Forecast];
+                      ToolTipML=[DEU=Aktualisiert das Diagramm mit Werten, die von anderen Benutzern erstellt wurden, seitdem Sie das Diagramm geöffnet haben.;
+                                 ENU=Update the chart with values created by other users since you opened the chart.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=IsCashFlowSetUp;
+                      Image=Refresh;
+                      OnAction=BEGIN
+                                 RecalculateAndUpdateChart;
+                               END;
+                                }
+      { 24      ;1   ;Action    ;
+                      Name=ChartInformation;
+                      CaptionML=[DEU=Diagramminformationen;
+                                 ENU=Chart Information];
+                      ToolTipML=[DEU=Zeigt eine Beschreibung des Diagramms an.;
+                                 ENU=View a description of the chart.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=AboutNav;
+                      OnAction=BEGIN
+                                 MESSAGE(ChartDescriptionMsg);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 12  ;1   ;Field     ;
+                Name=StatusText;
+                CaptionML=[DEU=Statustext;
+                           ENU=Status Text];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=StatusText;
+                Visible=IsCashFlowSetUp;
+                ShowCaption=No }
+
+    { 5   ;1   ;Field     ;
+                Name=BusinessChart;
+                ApplicationArea=#Basic,#Suite;
+                Visible=IsCashFlowSetUp;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.BusinessChart;PublicKeyToken=31bf3856ad364e35] }
+
+    { 23  ;1   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NotSetupLbl;
+                Visible=NOT IsCashFlowSetUp;
+                Editable=FALSE;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      CashFlowChartSetup@1002 : Record 869;
+      OldCashFlowChartSetup@1005 : Record 869;
+      CashFlowChartMgt@1000 : Codeunit 869;
+      StatusText@1003 : Text;
+      NeedsUpdate@1001 : Boolean;
+      IsChartDataReady@1006 : Boolean;
+      IsChartAddInReady@1004 : Boolean;
+      IsCashFlowSetUp@1007 : Boolean INDATASET;
+      NotSetupLbl@1009 : TextConst 'DEU=Eine Cashflowplanung wurde nicht eingerichtet. Zum einfachen Einrichten ist eine unterstützte Einrichtung verfügbar.;ENU=Cash Flow Forecast is not set up. An Assisted Setup is available for easy set up.';
+      ChartDescriptionMsg@1012 : TextConst 'DEU=Zeigt den erwarteten Geldfluss in Ihr Unternehmen und aus diesem an.;ENU=Shows the expected movement of money into or out of your company.';
+      ConfirmRecalculationQst@1022 : TextConst 'DEU=Sie sind im Begriff, die Informationen im Diagramm zu aktualisieren. Dies kann einige Zeit in Anspruch nehmen. Möchten Sie fortfahren?;ENU=You are about to update the information in the chart. This can take some time. Do you want to continue?';
+
+    LOCAL PROCEDURE UpdateChart@6();
+    BEGIN
+      IF NOT NeedsUpdate THEN
+        EXIT;
+      IF NOT IsChartAddInReady THEN
+        EXIT;
+      IF NOT IsCashFlowSetUp THEN
+        EXIT;
+
+      IF CashFlowChartMgt.UpdateData(Rec) THEN
+        Update(CurrPage.BusinessChart);
+      UpdateStatus;
+
+      NeedsUpdate := FALSE;
+    END;
+
+    LOCAL PROCEDURE UpdateStatus@8();
+    BEGIN
+      NeedsUpdate := NeedsUpdate OR IsSetupChanged;
+      IF NOT NeedsUpdate THEN
+        EXIT;
+
+      OldCashFlowChartSetup := CashFlowChartSetup;
+      StatusText := CashFlowChartSetup.GetCurrentSelectionText;
+    END;
+
+    LOCAL PROCEDURE IsSetupChanged@1() : Boolean;
+    BEGIN
+      EXIT(
+        (OldCashFlowChartSetup."Period Length" <> CashFlowChartSetup."Period Length") OR
+        (OldCashFlowChartSetup.Show <> CashFlowChartSetup.Show) OR
+        (OldCashFlowChartSetup."Start Date" <> CashFlowChartSetup."Start Date") OR
+        (OldCashFlowChartSetup."Group By" <> CashFlowChartSetup."Group By"));
+    END;
+
+    LOCAL PROCEDURE CashFlowForecastSetupExists@3() : Boolean;
+    VAR
+      CashFlowSetup@1000 : Record 843;
+    BEGIN
+      IF NOT CashFlowSetup.GET THEN
+        EXIT(FALSE);
+      EXIT(CashFlowSetup."CF No. on Chart in Role Center" <> '');
+    END;
+
+    LOCAL PROCEDURE RecalculateAndUpdateChart@2();
+    VAR
+      CashFlowSetup@1001 : Record 843;
+      CashFlowManagement@1000 : Codeunit 841;
+    BEGIN
+      IF NOT CONFIRM(ConfirmRecalculationQst) THEN
+        EXIT;
+      CashFlowSetup.GET;
+      CashFlowManagement.UpdateCashFlowForecast(CashFlowSetup."Cortana Intelligence Enabled");
+      CurrPage.UPDATE(FALSE);
+
+      NeedsUpdate := TRUE;
+      UpdateStatus;
+    END;
+
+    EVENT BusinessChart@-5::DataPointClicked@12(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    BEGIN
+      SetDrillDownIndexes(point);
+      CashFlowChartMgt.DrillDown(Rec);
+    END;
+
+    EVENT BusinessChart@-5::DataPointDoubleClicked@13(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
+    BEGIN
+    END;
+
+    EVENT BusinessChart@-5::AddInReady@14();
+    BEGIN
+      CashFlowChartMgt.OnOpenPage(CashFlowChartSetup);
+      UpdateStatus;
+      IsChartAddInReady := TRUE;
+      IF IsChartDataReady THEN
+        UpdateChart;
+    END;
+
+    EVENT BusinessChart@-5::Refresh@15();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

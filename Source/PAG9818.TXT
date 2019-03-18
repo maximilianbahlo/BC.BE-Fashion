@@ -1,0 +1,219 @@
+﻿OBJECT Page 9818 User Security Status List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Benutzersicherheits-Statusliste;
+               ENU=User Security Status List];
+    LinksAllowed=No;
+    SourceTable=Table9062;
+    SourceTableView=[WHERE(User Security ID=FILTER(<>{00000000-0000-0000-0000-000000000000}))];
+    PageType=List;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnInit=VAR
+             AzureADUserManagement@1000 : Codeunit 9010;
+             PermissionManager@1001 : Codeunit 9002;
+           BEGIN
+             SoftwareAsAService := PermissionManager.SoftwareAsAService;
+             IF SoftwareAsAService THEN
+               AzureADUserManagement.CreateNewUsersFromAzureAD;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 16      ;1   ;Action    ;
+                      Name=Get Users from Office 365;
+                      CaptionML=[DEU=Benutzer von Office 365 abrufen;
+                                 ENU=Get Users from Office 365];
+                      ToolTipML=[DEU=Erhält aktualisierte Informationen über Benutzer aus dem Office-Portal.;
+                                 ENU=Gets updated information about users from the Office portal.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=SoftwareAsAService;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 AzureADUserManagement@1000 : Codeunit 9010;
+                               BEGIN
+                                 AzureADUserManagement.CreateNewUsersFromAzureAD;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 11      ;1   ;Action    ;
+                      Name=Set as reviewed;
+                      CaptionML=[DEU=Als überprüft festlegen;
+                                 ENU=Set as reviewed];
+                      ToolTipML=[DEU=Dient zum Festlegen des Felds "Geprüft" auf "Ja" für den Benutzer.;
+                                 ENU=Set the Reviewed field to Yes for this user.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ToggleReviewStatus(TRUE);
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      Name=Set as not reviewed;
+                      CaptionML=[DEU=Als nicht überprüft festlegen;
+                                 ENU=Set as not reviewed];
+                      ToolTipML=[DEU=Dient zum Festlegen des Felds "Geprüft" auf "Nein" für den Benutzer.;
+                                 ENU=Set the Reviewed field to No for this user.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ToggleReviewStatus(FALSE);
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      CaptionML=[DEU=Benutzergruppenmitglieder;
+                                 ENU=User Group Members];
+                      ToolTipML=[DEU=Mitglieder der Benutzergruppe anzeigen oder bearbeiten;
+                                 ENU=View or edit the members of the user group.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9831;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      RunPageMode=View }
+      { 14      ;1   ;Action    ;
+                      Name=Manage plan assignments;
+                      CaptionML=[DEU=Planzuweisungen verwalten;
+                                 ENU=Manage plan assignments];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet den Serviceplan des Benutzers.;
+                                 ENU=View or edit the user's service plan.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=SoftwareAsAService;
+                      PromotedIsBig=Yes;
+                      Image=Reconcile;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 PermissionManager@1000 : Codeunit 9002;
+                               BEGIN
+                                 HYPERLINK(PermissionManager.GetOfficePortalUserAdminUrl);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Benutzers an. Falls der Benutzer Anmeldeinformationen angeben muss, wenn der Client gestartet wird, ist dies der Name, den der Benutzer angeben muss.;
+                           ENU=Specifies the user's name. If the user is required to present credentials when starting the client, this is the name that the user must present.];
+                ApplicationArea=#All;
+                SourceExpr="User Name";
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=NOT Reviewed }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den vollständigen Namen des Benutzers an.;
+                           ENU=Specifies the full name of the user.];
+                ApplicationArea=#All;
+                SourceExpr="Full Name";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob ein Administrator diesen neuen Benutzer überprüft hat. Wenn ein neuer Benutzer erstellt ist, ist dieses Feld leer und zeigt an, dass der Benutzer eingerichtet werden muss.;
+                           ENU=Specifies if an administrator has reviewed this new user. When a new user is created, this field is empty to indicate that the user must be set up.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Reviewed;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der Benutzer durch einen Abonnementplan abgedeckt ist.;
+                           ENU=Specifies that the user is covered by a subscription plan.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Belongs To Subscription Plan";
+                Visible=[SoftwareAsAService ];
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=NOT "Belongs To Subscription Plan" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer einer Benutzergruppe zugeordnet ist.;
+                           ENU=Specifies that the user is assigned to a user group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Belongs to User Group";
+                Editable=FALSE;
+                Style=Attention;
+                StyleExpr=NOT "Belongs to User Group" }
+
+    { 9   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 3   ;1   ;Part      ;
+                CaptionML=[DEU=Pläne;
+                           ENU=Plans];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=User Security ID=FIELD(User Security ID);
+                PagePartID=Page9823;
+                Visible=[SoftwareAsAService ];
+                PartType=Page }
+
+    { 15  ;1   ;Part      ;
+                CaptionML=[DEU=Benutzergruppen;
+                           ENU=User Groups];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=User Security ID=FIELD(User Security ID);
+                PagePartID=Page9833;
+                Editable=FALSE;
+                PartType=Page;
+                ShowFilter=No }
+
+  }
+  CODE
+  {
+    VAR
+      SoftwareAsAService@1000 : Boolean;
+
+    LOCAL PROCEDURE ToggleReviewStatus@2(ReviewStatus@1000 : Boolean);
+    VAR
+      UserSecurityStatus@1003 : Record 9062;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(UserSecurityStatus);
+      IF NOT UserSecurityStatus.FINDSET THEN
+        EXIT;
+      REPEAT
+        UserSecurityStatus.Reviewed := ReviewStatus;
+        UserSecurityStatus.MODIFY(TRUE);
+        UserSecurityStatus.LogUserReviewActivity;
+      UNTIL UserSecurityStatus.NEXT = 0;
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

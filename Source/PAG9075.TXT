@@ -1,0 +1,85 @@
+﻿OBJECT Page 9075 RapidStart Services Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9061;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Tabellen;
+                           ENU=Tables];
+                GroupType=CueGroup }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationstabellen an, die heraufgestuft wurden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of configuration tables that have been promoted. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Promoted;
+                DrillDownPageID=Config. Tables }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationstabellen an, die nicht gestartet wurden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of configuration tables that have not been started. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Not Started";
+                DrillDownPageID=Config. Tables }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationstabellen an, die in Bearbeitung sind. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of configuration tables that are in progress. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="In Progress";
+                DrillDownPageID=Config. Tables }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationstabellen an, die abgeschlossen wurden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of configuration tables that have been completed. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Completed;
+                DrillDownPageID=Config. Tables }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationstabellen an, die Sie als zu ignorieren gekennzeichnet haben. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of configuration tables that you have designated to be ignored. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Ignored;
+                DrillDownPageID=Config. Tables }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationstabellen an, die gesperrt sind. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of configuration tables that are blocked. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Blocked;
+                DrillDownPageID=Config. Tables }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

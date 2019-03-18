@@ -1,0 +1,250 @@
+﻿OBJECT Page 5086 Campaign Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kampagnenkarte;
+               ENU=Campaign Card];
+    SourceTable=Table5071;
+    PopulateAllFields=Yes;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 32      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Kampagne;
+                                 ENU=C&ampaign];
+                      Image=Campaign }
+      { 34      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=E&ntries];
+                      ToolTipML=[DEU=Zeigen Sie alle mit der Kampagne verknüpften Posten an. In diesem Fenster können keine neuen Kampagnenposten manuell erstellt werden.;
+                                 ENU=View all the entries linked to the campaign. In this window, you cannot manually create new campaign entries.];
+                      RunObject=Page 5089;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.);
+                      Image=Entries }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      RunObject=Page 5072;
+                      RunPageLink=Table Name=CONST(Campaign),
+                                  No.=FIELD(No.),
+                                  Sub No.=CONST(0);
+                      Image=ViewComments }
+      { 36      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigen Sie Kennzahlen für Ihre Kampagne an.;
+                                 ENU=View key figures concerning your campaign.];
+                      RunObject=Page 5088;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 37      ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5071),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Aufga&ben;
+                                 ENU=T&o-dos];
+                      RunObject=Page 5096;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.),
+                                  System To-do Type=FILTER(Organizer);
+                      Image=TaskList }
+      { 39      ;2   ;Action    ;
+                      CaptionML=[DEU=Se&gmente;
+                                 ENU=S&egments];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste aller offenen Segmente an. Segmente sind offen, wenn ihre Aktivität noch nicht protokolliert wurde.;
+                                 ENU=View a list of all the open segments. Open segments are those for which the interaction has not been logged yet.];
+                      RunObject=Page 5093;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Segment;
+                      PromotedCategory=Process }
+      { 31      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Verkaufs&chancen;
+                                 ENU=Oppo&rtunities];
+                      Image=OpportunityList }
+      { 40      ;3   ;Action    ;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      ToolTipML=[DEU=Zeigen Sie Verkaufschancen an, die von Verkäufern bearbeitet werden.;
+                                 ENU=View sales opportunities handled by salespeople.];
+                      RunObject=Page 5123;
+                      RunPageView=SORTING(Campaign No.);
+                      RunPageLink=Campaign No.=FIELD(No.);
+                      Image=OpportunitiesList }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=&VK-Preise;
+                                 ENU=Sales &Prices];
+                      RunObject=Page 7002;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Campaign),
+                                  Sales Code=FIELD(No.);
+                      Image=SalesPrices }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=VK-&Zeilenrabatte;
+                                 ENU=Sales &Line Discounts];
+                      RunObject=Page 7004;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Campaign),
+                                  Sales Code=FIELD(No.);
+                      Image=SalesLineDisc }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 25      ;1   ;ActionGroup;
+                      Name=Functions;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 26      ;2   ;Action    ;
+                      Name=ActivateSalesPricesLineDisc;
+                      CaptionML=[DEU=VK-Preise/Zeilenrabatte &aktivieren;
+                                 ENU=&Activate Sales Prices/Line Discounts];
+                      ToolTipML=[DEU=Aktivieren Sie Rabatte, die der Kampagne zugeordnet sind.;
+                                 ENU=Activate discounts that are associated with the campaign.];
+                      Promoted=Yes;
+                      Image=ActivateDiscounts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CampaignMgmt.ActivateCampaign(Rec);
+                               END;
+                                }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=VK-Preise/Zeilenrabatte &deaktivieren;
+                                 ENU=&Deactivate Sales Prices/Line Discounts];
+                      ToolTipML=[DEU=Deaktivieren Sie Rabatte, die der Kampagne zugeordnet sind.;
+                                 ENU=Deactivate discounts that are associated with the campaign.];
+                      Promoted=Yes;
+                      Image=DeactivateDiscounts;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CampaignMgmt.DeactivateCampaign(Rec,TRUE);
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1904094006;1 ;Action    ;
+                      CaptionML=[DEU=Kampagne Details;
+                                 ENU=Campaign Details];
+                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über die Kampagne an.;
+                                 ENU=Show detailed information about the campaign.];
+                      RunObject=Report 5060;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kampagnennummer an.;
+                           ENU=Specifies the campaign number.];
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Kampagne an.;
+                           ENU=Specifies the description of the campaign.];
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Statuscode für die Kampagne an.;
+                           ENU=Specifies the status code for the campaign.];
+                SourceExpr="Status Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Kampagne gültig ist. Bei der Eingabe von Datumsangaben müssen bestimmte Regeln beachtet werden.;
+                           ENU=Specifies the date on which the campaign is valid. There are certain rules for how dates should be entered.];
+                SourceExpr="Starting Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den letzten Tag an, an dem die Kampagne gültig ist.;
+                           ENU=Specifies the last day on which this campaign is valid.];
+                SourceExpr="Ending Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des für die Kampagne verantwortlichen Verkäufers an.;
+                           ENU=Specifies the code of the salesperson responsible for the campaign.];
+                SourceExpr="Salesperson Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Kampagnenkarte zuletzt geändert wurde. Dieses Feld kann nicht bearbeitet werden.;
+                           ENU=Specifies the date when the campaign card was last modified. This field is not editable.];
+                SourceExpr="Last Date Modified" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Verkaufszeilenpreisrabatt aktiviert wurde. Nach dem Einrichten einer Kampagne und dem Erstellen zugehöriger Segmente können Sie Rabatte für Zielgruppen erstellen.;
+                           ENU=Specifies if a sales lines price discount has been activated. After you set up a campaign and create segments for it, you can create discounts for targeted audiences.];
+                SourceExpr=Activated }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die globale Dimension 1 an, die Sie der Kampagne zugeordnet haben.;
+                           ENU=Specifies the dimension value code for the global dimension 1 you have assigned to the campaign.];
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die globale Dimension 2 an, die Sie der Kampagne zugeordnet haben.;
+                           ENU=Specifies the Dimension value code for the global dimension 2 you have assigned to the campaign.];
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CampaignMgmt@1000 : Codeunit 7030;
+
+    BEGIN
+    END.
+  }
+}
+

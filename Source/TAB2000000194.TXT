@@ -1,0 +1,48 @@
+﻿OBJECT Table 2000000194 Webhook Notification
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Webhook-Benachrichtigung;
+               ENU=Webhook Notification];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Sequence Number     ;Integer       ;CaptionML=[DEU=Laufende Nummer;
+                                                              ENU=Sequence Number] }
+    { 3   ;   ;Subscription ID     ;Text150       ;CaptionML=[DEU=Abonnement-ID;
+                                                              ENU=Subscription ID] }
+    { 4   ;   ;Resource ID         ;Text200       ;CaptionML=[DEU=Ressourcen-ID;
+                                                              ENU=Resource ID] }
+    { 5   ;   ;Change Type         ;Text50        ;CaptionML=[DEU=Art ändern;
+                                                              ENU=Change Type] }
+    { 6   ;   ;Resource Type Name  ;Text250       ;CaptionML=[DEU=Ressourcentypname;
+                                                              ENU=Resource Type Name] }
+    { 7   ;   ;Notification        ;BLOB          ;CaptionML=[DEU=Benachrichtigung;
+                                                              ENU=Notification];
+                                                   SubType=Json }
+  }
+  KEYS
+  {
+    {    ;ID,Resource Type Name,Sequence Number,Subscription ID;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

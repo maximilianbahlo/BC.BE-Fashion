@@ -1,0 +1,141 @@
+﻿OBJECT Page 7392 Posted Invt. Pick
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Lagerkommissionierung;
+               ENU=Posted Invt. Pick];
+    SaveValues=Yes;
+    SourceTable=Table7342;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnDeleteRecord=BEGIN
+                     CurrPage.UPDATE;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 100     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Kommissionierung;
+                                 ENU=P&ick];
+                      Image=CreateInventoryPickup }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Posted Invt. Pick),
+                                  Type=CONST(" "),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der gebuchten Kommissionierung an.;
+                           ENU=Specifies the posted inventory pick number.];
+                SourceExpr="No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die gebuchte Kommissionierung erfolgt ist.;
+                           ENU=Specifies the location code for where the posted inventory pick occurred.];
+                SourceExpr="Location Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des gebuchten Herkunftsbelegs an, auf dem die Lagerkommissionierung basiert.;
+                           ENU=Specifies the number of the posted source document that the inventory pick is based upon.];
+                SourceExpr="Source No." }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer oder den Code von Debitor, Kreditor, Lagerort, Artikel, Fertigungsfamilie oder Auftrag an, mit dem/der die gebuchte Lagerkommissionierung verknüpft ist.;
+                           ENU=Specifies the number or the code of the customer, vendor, location, item, family, or sales order linked to the posted inventory pick.];
+                SourceExpr="Destination No.";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",0));
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=WMSMgt.GetDestinationName("Destination Type","Destination No.");
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",1));
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum der Lagerkommissionierung an.;
+                           ENU=Specifies the posting date from the inventory pick.];
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Warenausgang für die Artikel aus der gebuchten Lagerkommissionierung erwartet wurde.;
+                           ENU=Specifies the date on which the items on the posted inventory pick were expected to be shipped.];
+                SourceExpr="Shipment Date" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die externe Belegnummer aus dem Herkunftsbeleg an, dem die gebuchte Lagerkommissionierung zugeordnet ist.;
+                           ENU=Specifies the external document number from the source document associated with the posted inventory pick.];
+                SourceExpr="External Document No.";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",2)) }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zweite externe Belegnummer an, die einer weiteren Referenzangabe dient.;
+                           ENU=Specifies a second external document number to be used for reference.];
+                SourceExpr="External Document No.2";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",3)) }
+
+    { 97  ;1   ;Part      ;
+                Name=WhseActivityLines;
+                SubPageView=SORTING(No.,Sorting Sequence No.);
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page7393 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      WMSMgt@1001 : Codeunit 7302;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,174 @@
+﻿OBJECT Page 11027 Data Export Record Fields
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenexport - Datensatzfelder;
+               ENU=Data Export Record Fields];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table11005;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       IF "Field Class" = "Field Class"::FlowField THEN
+                         FlowFieldStyle := 'StandardAccent'
+                       ELSE
+                         FlowFieldStyle := 'Normal';
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1140007 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140010 ;1   ;Action    ;
+                      Name=[Add ];
+                      CaptionML=[DEU=Hinzufügen;
+                                 ENU=Add];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Add;
+                      OnAction=VAR
+                                 Field@1140000 : Record 2000000041;
+                                 DataExportFieldList@1140001 : Page 11009;
+                                 DataExportCode@1140003 : Code[10];
+                                 DataExportRecTypeCode@1140004 : Code[10];
+                                 CurrGroup@1140002 : Integer;
+                                 TableNo@1140005 : Integer;
+                                 SelectedLineNo@1140006 : Integer;
+                                 SourceLineNo@1140008 : Integer;
+                               BEGIN
+                                 CurrGroup := FILTERGROUP;
+                                 FILTERGROUP(4);
+                                 EVALUATE(TableNo,GETFILTER("Table No."));
+                                 EVALUATE(SourceLineNo,GETFILTER("Source Line No."));
+                                 DataExportCode := GETRANGEMIN("Data Export Code");
+                                 DataExportRecTypeCode := GETRANGEMIN("Data Exp. Rec. Type Code");
+                                 FILTERGROUP(CurrGroup);
+                                 Field.FILTERGROUP(4);
+                                 Field.SETRANGE(TableNo,TableNo);
+                                 Field.SETFILTER(Type,'%1|%2|%3|%4|%5|%6|%7',
+                                   Field.Type::Option,Field.Type::Text,Field.Type::Code,Field.Type::Integer,Field.Type::Decimal,
+                                   Field.Type::Date,Field.Type::Boolean);
+                                 Field.FILTERGROUP(0);
+
+                                 CLEAR(DataExportFieldList);
+                                 DataExportFieldList.SETTABLEVIEW(Field);
+                                 DataExportFieldList.LOOKUPMODE := TRUE;
+                                 IF DataExportFieldList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   DataExportFieldList.SETSELECTIONFILTER(Field);
+                                   SelectedLineNo := GetSelectedFieldsLineNo(DataExportCode,DataExportRecTypeCode,SourceLineNo);
+                                   InsertSelectedFields(Field,DataExportCode,DataExportRecTypeCode,SourceLineNo,SelectedLineNo);
+                                 END;
+                               END;
+                                }
+      { 1140008 ;1   ;Action    ;
+                      Name=Delete;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Delete];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Delete;
+                      OnAction=VAR
+                                 DataExportRecordField@1140000 : Record 11005;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(DataExportRecordField);
+                                 DataExportRecordField.DELETEALL;
+                               END;
+                                }
+      { 1140011 ;1   ;Action    ;
+                      Name=MoveUp;
+                      CaptionML=[DEU=Nach oben;
+                                 ENU=Move Up];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=MoveUp;
+                      OnAction=BEGIN
+                                 MoveRecordUp(Rec);
+                               END;
+                                }
+      { 1140012 ;1   ;Action    ;
+                      Name=MoveDown;
+                      CaptionML=[DEU=Nach unten;
+                                 ENU=Move Down];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=MoveDown;
+                      OnAction=BEGIN
+                                 MoveRecordDown(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1140006;0;Container ;
+                ContainerType=ContentArea }
+
+    { 1140005;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt das Feld an, das Sie der Datensatzquelle hinzugefügt haben.;
+                           ENU=Specifies the field that you have added to the record source.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Field No.";
+                Editable=FALSE }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des im Feld "Feldnr." angegebenen Felds an.;
+                           ENU=Specifies the name of the field that is specified in the Field No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Field Name";
+                StyleExpr=FlowFieldStyle }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den Datentyp des ausgewählten Felds an.;
+                           ENU=Specifies the data type of the selected field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Field Type" }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Klasse für das angegebene Feld an.;
+                           ENU=Specifies the class of the specified field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Field Class";
+                StyleExpr=FlowFieldStyle }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[DEU=Legt fest, wie die Felder "Startdatum" und "Enddatum" in der Stapelverarbeitung "Geschäftsdaten exportieren" die Berechnung beeinflussen.;
+                           ENU=Specifies how the field Starting Date and Ending Date in the Export Business Data batch job, influence the calculation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Date Filter Handling" }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[DEU=Gibt einen Namen für die Daten aus diesem Feld an, der von den Tools des Prüfers akzeptiert werden kann.;
+                           ENU=Specifies a name for the data from this field that can be accepted by the auditor's tools.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Export Field Name" }
+
+  }
+  CODE
+  {
+    VAR
+      FlowFieldStyle@1140000 : Text[30];
+
+    PROCEDURE GetSelectedFieldsLineNo@1140015(DataExportCode@1140000 : Code[10];RecordCode@1140001 : Code[10];SourceLineNo@1140002 : Integer) SelectedLineNo : Integer;
+    VAR
+      DataExportRecordField@1140003 : Record 11005;
+    BEGIN
+      DataExportRecordField.SETRANGE("Data Export Code",DataExportCode);
+      DataExportRecordField.SETRANGE("Data Exp. Rec. Type Code",RecordCode);
+      DataExportRecordField.SETRANGE("Source Line No.",SourceLineNo);
+      IF DataExportRecordField.ISEMPTY THEN
+        SelectedLineNo := 0
+      ELSE
+        SelectedLineNo := "Line No.";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

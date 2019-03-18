@@ -1,0 +1,56 @@
+﻿OBJECT Page 912 Component - Resource Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Komponente - Ressourcendetails;
+               ENU=Component - Resource Details];
+    SourceTable=Table156;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Ressourcennr.;
+                           ENU=Resource No.];
+                ToolTipML=[DEU=Gibt eine Nummer für die Ressource an.;
+                           ENU=Specifies a number for the resource.];
+                SourceExpr="No." }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Ressource eine Person oder eine Maschine ist.;
+                           ENU=Specifies whether the resource is a person or a machine.];
+                SourceExpr=Type }
+
+    { 4   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Titel der Person an.;
+                           ENU=Specifies the person's job title.];
+                SourceExpr="Job Title" }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Basiseinheit für die Ressource an, z. B. Stunde, Stück oder Kilometer.;
+                           ENU=Specifies the base unit used to measure the resource, such as hour, piece, or kilometer.];
+                SourceExpr="Base Unit of Measure" }
+
+    { 6   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten einer Ressourceneinheit an.;
+                           ENU=Specifies the cost of one unit of the resource.];
+                SourceExpr="Unit Cost" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

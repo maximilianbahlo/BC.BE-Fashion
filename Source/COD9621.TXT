@@ -1,0 +1,36 @@
+﻿OBJECT Codeunit 9621 DesignerPageId
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      DesignerPageId@1000 : Integer;
+
+    PROCEDURE GetPageId@1() : Integer;
+    BEGIN
+      EXIT(DesignerPageId);
+    END;
+
+    PROCEDURE SetPageId@2(PageId@1000 : Integer) : Boolean;
+    BEGIN
+      DesignerPageId := PageId;
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,291 @@
+﻿OBJECT Page 404 Check Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Scheckansicht;
+               ENU=Check Preview];
+    LinksAllowed=No;
+    SourceTable=Table81;
+    DataCaptionExpr="Document No." + ' ' + CheckToAddr[1];
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 CompanyInfo.GET;
+                 FormatAddr.Company(CompanyAddr,CompanyInfo);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcCheck;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Zahlender;
+                           ENU=Payer] }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Mandantenname;
+                           ENU=Company Name];
+                ToolTipML=[DEU=Gibt den Unternehmensnamen an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the company name that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CompanyAddr[1] }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Mandantenadresse;
+                           ENU=Company Address];
+                ToolTipML=[DEU=Gibt die Unternehmensadresse an, die auf dem Scheck erscheint.;
+                           ENU=Specifies the company address that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CompanyAddr[2] }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Mandantenadresse 2;
+                           ENU=Company Address 2];
+                ToolTipML=[DEU=Gibt die erweiterte Unternehmensadresse an, die auf dem Scheck erscheint.;
+                           ENU=Specifies the extended company address that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CompanyAddr[3] }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Mandanten-PLZ-Code/Ort;
+                           ENU=Company Post Code/City];
+                ToolTipML=[DEU=Gibt die Postleitzahl und den Ort des Unternehmens an, die auf dem Scheck erscheinen.;
+                           ENU=Specifies the company post code and city that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CompanyAddr[4] }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Belegnummer für die Buch.-Blattzeile an.;
+                           ENU=Specifies a document number for the journal line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ToolTipML=[DEU=Legt fest, ob der Scheck gedruckt wird.;
+                           ENU=Specifies if the check is printed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CheckStatusText }
+
+    { 20  ;1   ;Group     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount] }
+
+    { 30  ;2   ;Group      }
+
+    { 13  ;3   ;Field     ;
+                Name=AmountText;
+                CaptionML=[DEU=Betragtext;
+                           ENU=Amount Text];
+                ToolTipML=[DEU=Gibt den Betrag in Buchstaben an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the amount in letters that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                CaptionClass=FORMAT(NumberText[1]) }
+
+    { 14  ;3   ;Field     ;
+                CaptionML=[DEU=Betragtext 2;
+                           ENU=Amount Text 2];
+                ToolTipML=[DEU=Gibt den Betrag in ausgedehnten Buchstaben an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the amount in extended letters that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                CaptionClass=FORMAT(NumberText[2]) }
+
+    { 23  ;1   ;Group     ;
+                CaptionML=[DEU=Zahlungsempfänger;
+                           ENU=Payee] }
+
+    { 1902115401;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1900724701;3;Group  ;
+                CaptionML=[DEU=Zahlung zu Gunsten von;
+                           ENU=Pay to the order of] }
+
+    { 2   ;4   ;Field     ;
+                CaptionML=[DEU=Zahlung an Name;
+                           ENU=Pay-to Name];
+                ToolTipML=[DEU=Gibt den Namen des Zahlungsempfängers an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the name of the payee that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CheckToAddr[1] }
+
+    { 8   ;4   ;Field     ;
+                CaptionML=[DEU=Zahlung an Adresse;
+                           ENU=Pay-to Address];
+                ToolTipML=[DEU=Gibt die Adresse des Zahlungsempfängers an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the address of the payee that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CheckToAddr[2] }
+
+    { 9   ;4   ;Field     ;
+                CaptionML=[DEU=Zahlung an Adresse 2;
+                           ENU=Pay-to Address 2];
+                ToolTipML=[DEU=Gibt die erweiterte Adresse des Zahlungsempfängers an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the extended address of the payee that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CheckToAddr[3] }
+
+    { 10  ;4   ;Field     ;
+                CaptionML=[DEU=Zahlung an PLZ-Code/Ort;
+                           ENU=Pay-to Post Code/City];
+                ToolTipML=[DEU=Gibt die Postleitzahl und den Ort des Zahlungsempfängers an, die auf dem Scheck erscheinen.;
+                           ENU=Specifies the post code and city of the payee that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CheckToAddr[4] }
+
+    { 1900724501;3;Group  ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date] }
+
+    { 6   ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date" }
+
+    { 24  ;4   ;Field     ;
+                SourceExpr=Text002;
+                Visible=FALSE }
+
+    { 26  ;4   ;Field     ;
+                SourceExpr=Text002;
+                Visible=FALSE }
+
+    { 28  ;4   ;Field     ;
+                SourceExpr=Text002;
+                Visible=FALSE }
+
+    { 1900724401;3;Group  ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount] }
+
+    { 7   ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der auf dem Scheck erscheint.;
+                           ENU=Specifies the amount that will appear on the check.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CheckAmount;
+                AutoFormatType=1;
+                AutoFormatExpr="Currency Code";
+                ShowCaption=No }
+
+    { 25  ;4   ;Field     ;
+                SourceExpr=Text002;
+                Visible=FALSE }
+
+    { 27  ;4   ;Field     ;
+                SourceExpr=Text002;
+                Visible=FALSE }
+
+    { 29  ;4   ;Field     ;
+                SourceExpr=Text002;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Scheck gedruckt;ENU=Printed Check';
+      Text001@1001 : TextConst 'DEU=Scheck nicht gedruckt;ENU=Not Printed Check';
+      GenJnlLine@1002 : Record 81;
+      Cust@1003 : Record 18;
+      Vend@1004 : Record 23;
+      BankAcc@1005 : Record 270;
+      CompanyInfo@1006 : Record 79;
+      CheckReport@1007 : Report 1401;
+      FormatAddr@1008 : Codeunit 365;
+      CheckToAddr@1009 : ARRAY [8] OF Text[50];
+      CompanyAddr@1010 : ARRAY [8] OF Text[50];
+      NumberText@1011 : ARRAY [2] OF Text[80];
+      CheckStatusText@1012 : Text[30];
+      CheckAmount@1013 : Decimal;
+      Text002@1014 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
+
+    LOCAL PROCEDURE CalcCheck@1();
+    BEGIN
+      IF "Check Printed" THEN BEGIN
+        GenJnlLine.RESET;
+        GenJnlLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+        GenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+        GenJnlLine.SETRANGE("Posting Date","Posting Date");
+        GenJnlLine.SETRANGE("Document No.","Document No.");
+        IF "Bal. Account No." = '' THEN
+          GenJnlLine.SETRANGE("Bank Payment Type","Bank Payment Type"::" ")
+        ELSE
+          GenJnlLine.SETRANGE("Bank Payment Type","Bank Payment Type"::"Computer Check");
+        GenJnlLine.SETRANGE("Check Printed",TRUE);
+        CheckStatusText := Text000;
+      END ELSE BEGIN
+        GenJnlLine.RESET;
+        GenJnlLine.SETCURRENTKEY("Journal Template Name","Journal Batch Name","Posting Date","Document No.");
+        GenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+        GenJnlLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+        GenJnlLine.SETRANGE("Posting Date","Posting Date");
+        GenJnlLine.SETRANGE("Document No.","Document No.");
+        GenJnlLine.SETRANGE("Account Type","Account Type");
+        GenJnlLine.SETRANGE("Account No.","Account No.");
+        GenJnlLine.SETRANGE("Bal. Account Type","Bal. Account Type");
+        GenJnlLine.SETRANGE("Bal. Account No.","Bal. Account No.");
+        GenJnlLine.SETRANGE("Bank Payment Type","Bank Payment Type");
+        CheckStatusText := Text001;
+      END;
+
+      CheckAmount := 0;
+      IF GenJnlLine.FIND('-') THEN
+        REPEAT
+          CheckAmount := CheckAmount + GenJnlLine.Amount;
+        UNTIL GenJnlLine.NEXT = 0;
+
+      IF CheckAmount < 0 THEN
+        CheckAmount := 0;
+
+      CheckReport.InitTextVariable;
+      CheckReport.FormatNoText(NumberText,CheckAmount,GenJnlLine."Currency Code");
+
+      CASE GenJnlLine."Account Type" OF
+        GenJnlLine."Account Type"::"G/L Account":
+          BEGIN
+            CLEAR(CheckToAddr);
+            CheckToAddr[1] := GenJnlLine.Description;
+          END;
+        GenJnlLine."Account Type"::Customer:
+          BEGIN
+            Cust.GET(GenJnlLine."Account No.");
+            Cust.Contact := '';
+            FormatAddr.Customer(CheckToAddr,Cust);
+          END;
+        GenJnlLine."Account Type"::Vendor:
+          BEGIN
+            Vend.GET(GenJnlLine."Account No.");
+            Vend.Contact := '';
+            FormatAddr.Vendor(CheckToAddr,Vend);
+          END;
+        GenJnlLine."Account Type"::"Bank Account":
+          BEGIN
+            BankAcc.GET(GenJnlLine."Account No.");
+            BankAcc.Contact := '';
+            FormatAddr.BankAcc(CheckToAddr,BankAcc);
+          END;
+        GenJnlLine."Account Type"::"Fixed Asset":
+          GenJnlLine.FIELDERROR("Account Type");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

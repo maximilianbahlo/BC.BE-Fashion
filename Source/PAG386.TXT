@@ -1,0 +1,227 @@
+﻿OBJECT Page 386 Extended Text
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Textbaustein;
+               ENU=Extended Text];
+    SourceTable=Table279;
+    DataCaptionExpr=GetCaption;
+    PopulateAllFields=Yes;
+    PageType=ListPlus;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Sprachcode des Textbausteins an.;
+                           ENU=Specifies the language code of the extended text.];
+                ApplicationArea=#Suite;
+                SourceExpr="Language Code" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der Text für alle Sprachcodes verwendet werden soll. Wenn im Feld "Sprachcode" ein Sprachcode ausgewählt wurde, wird er durch diese Funktion überschrieben.;
+                           ENU=Specifies whether the text should be used for all language codes. If a language code has been chosen in the Language Code field, it will be overruled by this function.];
+                ApplicationArea=#Suite;
+                SourceExpr="All Language Codes" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Inhalt der erweiterten Artikelbeschreibung fest.;
+                           ENU=Specifies the content of the extended item description.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Datum fest, ab dem der Text für den Artikel, das Konto, die Ressource oder den Standardtext verwendet wird.;
+                           ENU=Specifies a date from which the text will be used on the item, account, resource or standard text.];
+                ApplicationArea=#Suite;
+                SourceExpr="Starting Date" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Datum fest, an dem der Text für den Artikel, das Konto, die Ressource oder den Standardtext nicht mehr verwendet wird.;
+                           ENU=Specifies a date on which the text will no longer be used on the item, account, resource or standard text.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ending Date" }
+
+    { 25  ;1   ;Part      ;
+                ApplicationArea=#Suite;
+                SubPageLink=Table Name=FIELD(Table Name),
+                            No.=FIELD(No.),
+                            Language Code=FIELD(Language Code),
+                            Text No.=FIELD(Text No.);
+                PagePartID=Page387 }
+
+    { 1904305601;1;Group  ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales] }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsangeboten verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on sales quotes.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Quote";
+                Importance=Additional }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Rahmenaufträgen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on sales blanket orders.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Blanket Order";
+                Importance=Additional }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsaufträgen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on sales orders.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Order";
+                Importance=Additional }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsrechnungen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on sales invoices.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Invoice" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsreklamationen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on sales return orders.];
+                SourceExpr="Sales Return Order";
+                Importance=Additional }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsgutschriften verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on sales credit memos.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sales Credit Memo" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der erweiterte Text auf Mahnungen verfügbar sein soll.;
+                           ENU=Specifies whether the extended text will be available on reminders.];
+                SourceExpr=Reminder }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob ein Textbaustein auch auf Zinsrechnungen verfügbar sein soll.;
+                           ENU=Specifies whether the extended text will be available on finance charge memos.];
+                SourceExpr="Finance Charge Memo" }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsrechnungen zur Vorauszahlung verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on prepayment sales invoices.];
+                ApplicationArea=#Suite;
+                SourceExpr="Prepmt. Sales Invoice";
+                Importance=Additional }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Verkaufsgutschriften zur Vorauszahlung verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on prepayment sales credit memos.];
+                ApplicationArea=#Suite;
+                SourceExpr="Prepmt. Sales Credit Memo";
+                Importance=Additional }
+
+    { 1907458401;1;Group  ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchases] }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsangeboten verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on purchase quotes.];
+                SourceExpr="Purchase Quote" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Rahmenbestellungen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on purchase blanket orders.];
+                SourceExpr="Purchase Blanket Order" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Bestellungen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on purchase orders.];
+                SourceExpr="Purchase Order" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsrechnungen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on purchase invoices.];
+                SourceExpr="Purchase Invoice" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsreklamationen verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on purchase return orders.];
+                SourceExpr="Purchase Return Order" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsgutschriften verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on purchase credit memos.];
+                SourceExpr="Purchase Credit Memo" }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsrechnungen zur Vorauszahlung verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on prepayment purchase invoices.];
+                SourceExpr="Prepmt. Purchase Invoice" }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Text auf Einkaufsgutschriften zur Vorauszahlung verfügbar sein soll.;
+                           ENU=Specifies whether the text will be available on prepayment purchase credit memos.];
+                SourceExpr="Prepmt. Purchase Credit Memo" }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der erweiterte Text auf Lieferanmahnungen verfügbar sein soll.;
+                           ENU=Specifies whether the extended text will be available on delivery reminders.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Delivery Reminder" }
+
+    { 1902138501;1;Group  ;
+                CaptionML=[DEU=Service;
+                           ENU=Service] }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der erweiterte Text für einen Artikel, ein Konto oder ein anderer Faktor auf Servicezeilen in Servicebestellungen verfügbar ist.;
+                           ENU=Specifies that the extended text for an item, account or other factor will be available on service lines in service orders.];
+                SourceExpr="Service Quote" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der erweiterte Text für einen Artikel, ein Konto oder ein anderer Faktor auf Servicezeilen in Servicebestellungen verfügbar ist.;
+                           ENU=Specifies that the extended text for an item, account or other factor will be available on service lines in service orders.];
+                SourceExpr="Service Order" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der erweiterte Text für einen Artikel, ein Konto oder ein anderer Faktor auf Servicezeilen in Servicebestellungen verfügbar ist.;
+                           ENU=Specifies that the extended text for an item, account or other factor will be available on service lines in service orders.];
+                SourceExpr="Service Invoice" }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der erweiterte Text für einen Artikel, ein Konto oder ein anderer Faktor auf Servicezeilen in Servicebestellungen verfügbar ist.;
+                           ENU=Specifies that the extended text for an item, account or other factor will be available on service lines in service orders.];
+                SourceExpr="Service Credit Memo" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

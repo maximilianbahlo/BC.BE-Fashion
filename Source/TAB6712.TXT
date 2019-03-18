@@ -1,0 +1,61 @@
+﻿OBJECT Table 6712 Tenant Web Service Filter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Tenant-Webdienst-Filter;
+               ENU=Tenant Web Service Filter];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry ID            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Posten-ID;
+                                                              ENU=Entry ID] }
+    { 2   ;   ;Filter              ;BLOB          ;CaptionML=[DEU=Filter;
+                                                              ENU=Filter] }
+    { 3   ;   ;TenantWebServiceID  ;RecordID      ;CaptionML=[DEU=TenantWebServiceID;
+                                                              ENU=TenantWebServiceID] }
+    { 4   ;   ;Data Item           ;Integer       ;CaptionML=[DEU=Dateneintrag;
+                                                              ENU=Data Item] }
+  }
+  KEYS
+  {
+    {    ;Entry ID                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetFilter@1(FilterText@1000 : Text);
+    VAR
+      WriteStream@1001 : OutStream;
+    BEGIN
+      CLEAR(Filter);
+      Filter.CREATEOUTSTREAM(WriteStream);
+      WriteStream.WRITETEXT(FilterText);
+    END;
+
+    PROCEDURE GetFilter@2() : Text;
+    VAR
+      ReadStream@1000 : InStream;
+      FilterText@1001 : Text;
+    BEGIN
+      CALCFIELDS(Filter);
+      Filter.CREATEINSTREAM(ReadStream);
+      ReadStream.READTEXT(FilterText);
+      EXIT(FilterText);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

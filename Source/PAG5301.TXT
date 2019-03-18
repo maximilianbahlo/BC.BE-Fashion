@@ -1,0 +1,95 @@
+﻿OBJECT Page 5301 Outlook Synch. Entity Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table5301;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900206204;2 ;Action    ;
+                      CaptionML=[DEU=Felder;
+                                 ENU=Fields];
+                      Image=OutlookSyncFields;
+                      OnAction=BEGIN
+                                 ShowElementFields;
+                               END;
+                                }
+      { 1902759804;2 ;Action    ;
+                      CaptionML=[DEU=Abhängigkeiten;
+                                 ENU=Dependencies];
+                      OnAction=BEGIN
+                                 ShowDependencies;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Microsoft Dynamics NAV-Tabelle an, die dem Outlook-Element entspricht, von dem eine Sammlung im Feld "Outlook-Sammlung angegeben" ist.;
+                           ENU=Specifies the number of the Microsoft Dynamics NAV table which corresponds to the Outlook item a collection of which is specified in the Outlook Collection field.];
+                SourceExpr="Table No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Microsoft Dynamics NAV-Tabelle an, die synchronisiert werden soll. Dieses Feld wird automatisch ausgefüllt, wenn Sie eine Tabellennummer im Feld "Tabellennr." angeben.;
+                           ENU=Specifies the name of the Microsoft Dynamics NAV table to synchronize. The program fills in this field when you specify a table number in the Table No. field.];
+                SourceExpr="Table Caption" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Filterausdruck an, der festlegt, welche Microsoft Dynamics NAV-Posten für die Synchronisierung ausgewählt werden. Er wird zum Definieren von Beziehungen zwischen Tabellen verwendet, die in den Feldern "Tabellennr." angegeben sind.;
+                           ENU=Specifies a filter expression that defines which Microsoft Dynamics NAV entries will be selected for synchronization. It is used to define relations between tables specified in the Table No. fields.];
+                SourceExpr="Table Relation";
+                OnAssistEdit=BEGIN
+                               CALCFIELDS("Master Table No.");
+                               IF "Table No." <> 0 THEN BEGIN
+                                 IF ISNULLGUID("Record GUID") THEN
+                                   "Record GUID" := CREATEGUID;
+                                 VALIDATE("Table Relation",OSynchSetupMgt.ShowOSynchFiltersForm("Record GUID","Table No.","Master Table No."));
+                               END;
+                             END;
+                              }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Outlook-Sammlung an, die dem Satz von Microsoft Dynamics NAV-Datensätzen entspricht, die im Feld "Tabellennr." für die Synchronisierung ausgewählt wurden.;
+                           ENU=Specifies the name of the Outlook collection that corresponds to the set of Microsoft Dynamics NAV records selected for synchronization in the Table No. field.];
+                SourceExpr="Outlook Collection" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der abhängigen Einheiten an, die synchronisiert werden müssen. Wenn diese Einheiten synchronisiert werden, wird der Synchronisierungsprozess als für die aktuelle Einheit erfolgreich abgeschlossen betrachtet. Sie weisen diese abhängigen Einheiten in der Tabelle "Outlook-Synch.-Abhängigkeit" zu.;
+                           ENU=Specifies the number of dependent entities which must be synchronized. If these entities are synchronized, the synchronization process is considered to be completed successfully for the current entity. You assign these dependent entities on the Outlook Synch. Dependency table.];
+                SourceExpr="No. of Dependencies" }
+
+  }
+  CODE
+  {
+    VAR
+      OSynchSetupMgt@1000 : Codeunit 5300;
+
+    BEGIN
+    END.
+  }
+}
+

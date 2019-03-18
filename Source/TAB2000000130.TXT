@@ -1,0 +1,43 @@
+﻿OBJECT Table 2000000130 Device
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Gerät;
+               ENU=Device];
+  }
+  FIELDS
+  {
+    { 1   ;   ;MAC Address         ;Code20        ;CaptionML=[DEU=MAC-Adresse;
+                                                              ENU=MAC Address] }
+    { 2   ;   ;Name                ;Text80        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Device Type         ;Option        ;CaptionML=[DEU=Geräteyp;
+                                                              ENU=Device Type];
+                                                   OptionCaptionML=[DEU=Vollständig,Eingeschränkt,ISV,ISV funktional;
+                                                                    ENU=Full,Limited,ISV,ISV Functional];
+                                                   OptionString=Full,Limited,ISV,ISV Functional }
+    { 4   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
+                                                              ENU=Enabled] }
+  }
+  KEYS
+  {
+    {    ;MAC Address                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

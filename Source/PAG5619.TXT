@@ -1,0 +1,362 @@
+﻿OBJECT Page 5619 FA Depreciation Books
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anlagen-AfA-Bücher;
+               ENU=FA Depreciation Books];
+    SourceTable=Table5612;
+    DataCaptionFields=FA No.,Depreciation Book Code;
+    PageType=List;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 43      ;1   ;ActionGroup;
+                      CaptionML=[DEU=AfA-Bu&ch;
+                                 ENU=&Depr. Book];
+                      Image=DepreciationsBooks }
+      { 45      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Anl.-Posten für die Anlage an.;
+                                 ENU=View the ledger entries for the fixed asset.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5604;
+                      RunPageView=SORTING(FA No.,Depreciation Book Code);
+                      RunPageLink=FA No.=FIELD(FA No.),
+                                  Depreciation Book Code=FIELD(Depreciation Book Code);
+                      Promoted=No;
+                      Image=FixedAssetLedger;
+                      PromotedCategory=Process }
+      { 46      ;2   ;Action    ;
+                      CaptionML=[DEU=Stornoposten;
+                                 ENU=Error Ledger Entries];
+                      ToolTipML=[DEU=Zeigt die Posten an, die gebucht wurden, nachdem die Abbrechen-Funktion zum Abbrechen eines Postens verwendet wurde.;
+                                 ENU=View the entries that have been posted as a result of you using the Cancel function to cancel an entry.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5605;
+                      RunPageView=SORTING(Canceled from FA No.,Depreciation Book Code);
+                      RunPageLink=Canceled from FA No.=FIELD(FA No.),
+                                  Depreciation Book Code=FIELD(Depreciation Book Code);
+                      Image=ErrorFALedgerEntries }
+      { 47      ;2   ;Action    ;
+                      CaptionML=[DEU=Wartungsposten;
+                                 ENU=Maintenance Ledger Entries];
+                      ToolTipML=[DEU=Zeigt die Wartungsposten für die ausgewählte Anlage an.;
+                                 ENU=View the maintenance ledger entries for the selected fixed asset.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5641;
+                      RunPageView=SORTING(FA No.,Depreciation Book Code);
+                      RunPageLink=FA No.=FIELD(FA No.),
+                                  Depreciation Book Code=FIELD(Depreciation Book Code);
+                      Image=MaintenanceLedgerEntries }
+      { 65      ;2   ;Separator  }
+      { 59      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt detaillierte historische Informationen über die Anlage an.;
+                                 ENU=View detailed historical information about the fixed asset.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5602;
+                      RunPageLink=FA No.=FIELD(FA No.),
+                                  Depreciation Book Code=FIELD(Depreciation Book Code);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 66      ;2   ;Action    ;
+                      CaptionML=[DEU=Hauptanlagenstat&istik;
+                                 ENU=Main &Asset Statistics];
+                      ToolTipML=[DEU=Zeigt die Statistik für alle Komponenten an, aus denen die Hauptanlage für das ausgewählte Buch besteht. Die linke Seite des Inforegisters "Allgemein" zeigt den Buchwert der Hauptanlage, die AfA-Grundlage und alle Wartungskosten an, die auf die Komponenten gebucht wurden, aus denen die Hauptanlage besteht. Die rechte Seite zeigt die Anzahl der Komponenten für die Hauptanlage an sowie das erste Datum, an dem ein Anschaffungs- und/oder Verkaufsposten auf eine der Komponenten gebucht wurde, aus denen die Hauptanlage besteht.;
+                                 ENU=View statistics for all the components that make up the main asset for the selected book. The left side of the General FastTab displays the main asset's book value, depreciable basis and any maintenance expenses posted to the components that comprise the main asset. The right side shows the number of components for the main asset, the first date on which an acquisition and/or disposal entry was posted to one of the assets that comprise the main asset.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5603;
+                      RunPageLink=FA No.=FIELD(FA No.),
+                                  Depreciation Book Code=FIELD(Depreciation Book Code);
+                      Image=StatisticsDocument }
+      { 60      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagenbuchungsgruppen Übers.;
+                                 ENU=FA Posting Types Overview];
+                      ToolTipML=[DEU=Zeigt die Gesamtbeträge für jedes Feld, wie etwa Buchwert, Anschaffungskosten und Abschreibung, sowie für alle Anlagen an. Bei jeder Anlage wird für jedes verknüpfte AfA-Buch eine separate Zeile angezeigt.;
+                                 ENU=View accumulated amounts for each field, such as book value, acquisition cost, and depreciation, and for each fixed asset. For every fixed asset, a separate line is shown for each depreciation book linked to the fixed asset.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5662;
+                      Image=ShowMatrix }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Nummer der Anlage an. ";
+                           ENU="Specifies the number of the fixed asset. "];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das AfA-Buch an, das der Anlage zugeordnet ist.;
+                           ENU=Specifies the depreciation book that is assigned to the fixed asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Book Code" }
+
+    { 67  ;2   ;Field     ;
+                CaptionML=[DEU=Anlagenwährungscode (BW);
+                           ENU=FA Add.-Currency Code];
+                ToolTipML=[DEU=Gibt den Wechselkurs an, der beim Buchen in einer weiteren Währung verwendet wird.;
+                           ENU=Specifies the exchange rate to be used if you post in an additional currency.];
+                ApplicationArea=#Suite;
+                SourceExpr=GetAddCurrCode;
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameterFA("FA Add.-Currency Factor",GetAddCurrCode,WORKDATE);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN
+                                 "FA Add.-Currency Factor" := ChangeExchangeRate.GetParameter;
+
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsgruppe an, die beim Buchen von Anlagentransaktionen für das AfA-Buch verwendet wird.;
+                           ENU=Specifies which posting group is used for the depreciation book when posting fixed asset transactions.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Posting Group" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Abschreibung für das AfA-Buch berechnet wird.;
+                           ENU=Specifies how depreciation is calculated for the depreciation book.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Method" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Länge der Abschreibungsperiode fest, angegeben in Jahren.;
+                           ENU=Specifies the length of the depreciation period, expressed in years.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="No. of Depreciation Years" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem die Abschreibung der Anlage beginnt.;
+                           ENU=Specifies the date on which depreciation of the fixed asset starts.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Starting Date" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Länge der Abschreibungsperiode fest, angegeben in Monaten.;
+                           ENU=Specifies the length of the depreciation period, expressed in months.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="No. of Depreciation Months";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem die Abschreibung der Anlage endet.;
+                           ENU=Specifies the date on which depreciation of the fixed asset ends.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Ending Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Prozentsatz für die lineare Abschreibung der Anlage fest, jedoch mit einem festen jährlichen Prozentsatz.;
+                           ENU=Specifies the percentage to depreciate the fixed asset by the straight-line principle, but with a fixed yearly percentage.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Straight-Line %";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen festen jährlichen Betrag für die Abschreibung der Anlage an.;
+                           ENU=Specifies an amount to depreciate the fixed asset, by a fixed yearly amount.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Fixed Depr. Amount";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Prozentsatz für die degressive Abschreibung der Anlage fest, jedoch mit einem festen jährlichen Prozentsatz.;
+                           ENU=Specifies the percentage to depreciate the fixed asset by the declining-balance principle, but with a fixed yearly percentage.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Declining-Balance %";
+                Visible=FALSE }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Startdatum für die benutzerdefinierte Abschreibungstabelle fest, wenn Sie einen Code im Feld "Abschreibungstabellencode" eingegeben haben.;
+                           ENU=Specifies the starting date for the user-defined depreciation table if you have entered a code in the Depreciation Table Code field.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="First User-Defined Depr. Date";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den zu verwendenden Code der Abschreibungstabelle fest, wenn Sie im Feld "Abschreibungsmethode" die Option "Benutzerdefiniert" ausgewählt haben.;
+                           ENU=Specifies the code of the depreciation table to use if you have selected the User-Defined option in the Depreciation Method field.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Table Code";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den endgültigen Rundungsbetrag an, der verwendet werden soll.;
+                           ENU=Specifies the final rounding amount to use.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Final Rounding Amount";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der als Erinnerungswert verwendet werden soll.;
+                           ENU=Specifies the amount to use as the ending book value.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Ending Book Value";
+                Visible=FALSE }
+
+    { 75  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der standardmäßige Erinnerungswert ignoriert und der als Erinnerungswert angegebene Wert verwendet wird.;
+                           ENU=Specifies that the default ending book value is ignored, and the value in the Ending Book Value is used.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Ignore Def. Ending Book Value";
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt eine Dezimalzahl fest, die beim Kopieren von Buch.-Blattzeilen in dieses Abschreibungsbuch als Wechselkurs verwendet wird.;
+                           ENU=Specifies a decimal number, which will be used as an exchange rate when duplicating journal lines to this depreciation book.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Exchange Rate";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Prüfungen durchgeführt werden sollen, bevor eine Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies which checks to perform before posting a journal line.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Use FA Ledger Check";
+                Visible=FALSE }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Prozentsatz an, wenn Sie im Abschreibungsbuch das Feld "AfA unter 0 zulassen" ausgewählt haben.;
+                           ENU=Specifies a percentage if you have selected the Allow Depr. below Zero field in the depreciation book.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depr. below Zero %";
+                Visible=FALSE }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen positiven Betrag an, wenn Sie im Abschreibungsbuch das Feld "AfA unter 0 zulassen" ausgewählt haben.;
+                           ENU=Specifies a positive amount if you have selected the Allow Depr. below Zero field in the depreciation book.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Fixed Depr. Amount below Zero";
+                Visible=FALSE }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem Sie die Anlage verkaufen möchten.;
+                           ENU=Specifies the date on which you want to dispose of the fixed asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Projected Disposal Date";
+                Visible=FALSE }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den erwarteten Erlös des Verkaufs der Anlage an.;
+                           ENU=Specifies the expected proceeds from disposal of the fixed asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Projected Proceeds on Disposal";
+                Visible=FALSE }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum für die Abschreibung von Sonderabschreibungsposten an.;
+                           ENU=Specifies the starting date for depreciation of custom 1 entries.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depr. Starting Date (Custom 1)";
+                Visible=FALSE }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum für die Abschreibung von Sonderabschreibungsposten an.;
+                           ENU=Specifies the ending date for depreciation of custom 1 entries.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depr. Ending Date (Custom 1)";
+                Visible=FALSE }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtprozentsatz für die Abschreibung von Sonderabschreibungsposten an.;
+                           ENU=Specifies the total percentage for depreciation of custom 1 entries.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Accum. Depr. % (Custom 1)";
+                Visible=FALSE }
+
+    { 55  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz der Abschreibung für Sonder-AfA-Posten für das aktuelle Jahr an.;
+                           ENU=Specifies the percentage for depreciation of custom 1 entries for the current year.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depr. This Year % (Custom 1)";
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Eigenschaftenklasse der Anlage an.;
+                           ENU=Specifies the property class of the asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Property Class (Custom 1)";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die US-Halbjahresregel auf die ausgewählte Abschreibungsmethode angewendet werden soll.;
+                           ENU=Specifies that the Half-Year Convention is to be applied to the selected depreciation method.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Use Half-Year Convention";
+                Visible=FALSE }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Abschreibungsmethoden "Degr1/Linear" und "Degr2/Linear" die degressive Abschreibung im ersten Geschäftsjahr verwenden.;
+                           ENU=Specifies that the depreciation methods DB1/SL and DB2/SL use the declining balance depreciation amount in the first fiscal year.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Use DB% First Fiscal Year";
+                Visible=FALSE }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum der Periode an, während der ein temporärer fester Abschreibungsbetrag verwendet werden soll.;
+                           ENU=Specifies the ending date of the period during which a temporary fixed depreciation amount will be used.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Temp. Ending Date";
+                Visible=FALSE }
+
+    { 73  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen temporären festen Abschreibungsbetrag an.;
+                           ENU=Specifies a temporary fixed depreciation amount.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Temp. Fixed Depr. Amount";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1000 : Record 98;
+      ChangeExchangeRate@1001 : Page 511;
+      AddCurrCodeIsFound@1002 : Boolean;
+
+    LOCAL PROCEDURE GetAddCurrCode@1() : Code[10];
+    BEGIN
+      IF NOT AddCurrCodeIsFound THEN
+        GLSetup.GET;
+      EXIT(GLSetup."Additional Reporting Currency");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

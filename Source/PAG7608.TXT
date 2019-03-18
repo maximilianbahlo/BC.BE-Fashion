@@ -1,0 +1,84 @@
+﻿OBJECT Page 7608 Where-Used Base Calendar
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Basiskalenderverwendungen;
+               ENU=Where-Used Base Calendar];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table7604;
+    DataCaptionFields=Base Calendar Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Herkunftsart;
+                           ENU=Source Type];
+                ToolTipML=[DEU=Gibt an, ob dieser spezifische Kalenderposten für Ihre Firma, Ihren Kunden, Lieferanten, Lagerort, Zusteller oder Service angelegt wurde.;
+                           ENU=Specifies whether this customized calendar entry was set up for your company, a customer, vendor, location, shipping agent, or a service.];
+                SourceExpr="Source Type" }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Herkunftscode;
+                           ENU=Source Code];
+                ToolTipML=[DEU=Gibt die Quellidentität des Geschäftspartners an, für den der Kalender eingerichtet wurde.;
+                           ENU=Specifies the source identity of the business partner the customized calendar is set up for.];
+                SourceExpr="Source Code" }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Zusätzlicher Herkunftscode;
+                           ENU=Additional Source Code];
+                ToolTipML=[DEU=Legt den Code der Zustellertransportart fest, wenn das Feld "Herkunftsart" die Option "Zusteller" enthält.;
+                           ENU=Specifies the code of the shipping agent service if the Source Type field contains Shipping Agent.];
+                SourceExpr="Additional Source Code" }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Herkunftsname;
+                           ENU=Source Name];
+                ToolTipML=[DEU=Gibt den Herkunftsnamen an, der diesem Posten zugeordnet ist.;
+                           ENU=Specifies the source name associated with this entry.];
+                SourceExpr="Source Name" }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Spezifische Änderungen vorh.;
+                           ENU=Customized Changes Exist];
+                ToolTipML=[DEU=Gibt an, dass dieser Posten den Basiskalender verwendet hat, um einen spezifischen Kalender anzulegen.;
+                           ENU=Specifies that this entry has used the base calendar to create a customized calendar.];
+                SourceExpr="Customized Changes Exist" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

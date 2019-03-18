@@ -1,0 +1,54 @@
+﻿OBJECT Page 963 Time Sheet Arc. Comment Sheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comment Sheet];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table957;
+    DelayedInsert=Yes;
+    DataCaptionFields=No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem eine Bemerkung für eine archivierte Arbeitszeittabelle eingegeben wurde.;
+                           ENU=Specifies the date when a comment was entered for an archived time sheet.];
+                SourceExpr=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bemerkung an, die sich auf eine archivierte Arbeitszeittabelle oder Arbeitszeittabellenzeile bezieht.;
+                           ENU=Specifies the comment relating to an archived time sheet or time sheet line.];
+                SourceExpr=Comment }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für eine Bemerkung für eine archivierte Arbeitszeittabelle an.;
+                           ENU=Specifies a code for a comment for an archived time sheet.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

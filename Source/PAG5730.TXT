@@ -1,0 +1,101 @@
+﻿OBJECT Page 5730 Item Categories
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelkategorien;
+               ENU=Item Categories];
+    InsertAllowed=No;
+    SourceTable=Table5722;
+    SourceTableView=SORTING(Presentation Order);
+    PageType=List;
+    CardPageID=Item Category Card;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 ItemCategoryManagement@1000 : Codeunit 5722;
+               BEGIN
+                 ItemCategoryManagement.UpdatePresentationOrder;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       StyleTxt := GetStyleText;
+                     END;
+
+    OnInsertRecord=BEGIN
+                     StyleTxt := GetStyleText;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     StyleTxt := GetStyleText;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           StyleTxt := GetStyleText;
+                           CurrPage.ItemAttributesFactbox.PAGE.LoadCategoryAttributesData(Code);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ActionContainerType=NewDocumentItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                IndentationColumnName=Indentation;
+                IndentationControls=Code;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Artikelkategorie an.;
+                           ENU=Specifies the code for the item category.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code;
+                StyleExpr=StyleTxt;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(FALSE);
+                             CurrPage.ItemAttributesFactbox.PAGE.LoadCategoryAttributesData(Code);
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Artikelkategorie an.;
+                           ENU=Specifies a description of the item category.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 3   ;    ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5   ;1   ;Part      ;
+                Name=ItemAttributesFactbox;
+                CaptionML=[DEU=Attribute;
+                           ENU=Attributes];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9110;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      StyleTxt@1000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

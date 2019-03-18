@@ -1,0 +1,112 @@
+﻿OBJECT Page 9109 Item Warehouse FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikeldetails - Lager;
+               ENU=Item Details - Warehouse];
+    SourceTable=Table27;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       NetWeight;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 19  ;1   ;Field     ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item No.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                SourceExpr="No.";
+                OnDrillDown=BEGIN
+                              ShowDetails;
+                            END;
+                             }
+
+    { 1   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt einen eindeutigen Code für den Artikel an, mit dem die automatische Datenerfassung vereinfacht wird.;
+                           ENU=Specifies a unique code for the item in terms that are useful for automatic data capture.];
+                SourceExpr="Identifier Code" }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
+                           ENU=Specifies the unit in which the item is held in inventory.];
+                SourceExpr="Base Unit of Measure" }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikeleinheit an, der für die Einlagerung verwendet werden soll.;
+                           ENU=Specifies the code of the item unit of measure in which the program will put the item away.];
+                SourceExpr="Put-away Unit of Measure Code" }
+
+    { 7   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den beim Kauf des Artikels verwendeten Einheitencode an.;
+                           ENU=Specifies the unit of measure code used when you purchase the item.];
+                SourceExpr="Purch. Unit of Measure" }
+
+    { 9   ;1   ;Field     ;
+                ToolTipML=[DEU=Legt den Code fest, der angibt, wie der Artikel im Bestand verfolgt wird.;
+                           ENU=Specifies the code that indicates how the program will track the item in inventory.];
+                SourceExpr="Item Tracking Code";
+                OnDrillDown=VAR
+                              ItemTrackCode@1001 : Record 6502;
+                            BEGIN
+                              ItemTrackCode.SETFILTER(Code,"Item Tracking Code");
+
+                              PAGE.RUN(PAGE::"Item Tracking Code Card",ItemTrackCode);
+                            END;
+                             }
+
+    { 11  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Hilfsmittels an, das Lagermitarbeiter bei Arbeitsprozessen mit dem Artikel einsetzen müssen.;
+                           ENU=Specifies the code of the equipment that warehouse employees must use when handling the item.];
+                SourceExpr="Special Equipment Code" }
+
+    { 13  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem zuletzt die Ergebnisse einer Inventur für den Artikel in den Artikelposten gebucht wurden.;
+                           ENU=Specifies the date on which you last posted the results of a physical inventory for the item to the item ledger.];
+                SourceExpr="Last Phys. Invt. Date" }
+
+    { 15  ;1   ;Field     ;
+                CaptionML=[DEU=Nettogewicht;
+                           ENU=Net Weight];
+                SourceExpr=NetWeight }
+
+    { 17  ;1   ;Field     ;
+                CaptionML=[DEU=Lagerklassencode;
+                           ENU=Warehouse Class Code];
+                SourceExpr="Warehouse Class Code" }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowDetails@1102601001();
+    BEGIN
+      PAGE.RUN(PAGE::"Item Card",Rec);
+    END;
+
+    LOCAL PROCEDURE NetWeight@1102601000() : Decimal;
+    VAR
+      ItemBaseUOM@1102601000 : Record 5404;
+    BEGIN
+      IF ItemBaseUOM.GET("No.","Base Unit of Measure") THEN
+        EXIT(ItemBaseUOM.Weight);
+
+      EXIT(0);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

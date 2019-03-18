@@ -1,0 +1,115 @@
+﻿OBJECT Page 11019 Electronic VAT Decl. Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Elektronische Umsatzsteuererklärung - Einrichtung;
+               ENU=Electronic VAT Decl. Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table11013;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140010 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zertifikate;
+                                 ENU=&Certificates];
+                      Image=Certificate }
+      { 1140011 ;2   ;Action    ;
+                      CaptionML=[DEU=&Zertifikate;
+                                 ENU=&Certificates];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 11020;
+                      Image=Certificate }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob signierte Daten an die Steuerbehörde übertragen werden sollen. Zum Signieren von Daten wird das Zertifikat des Benutzers verwendet, der am System angemeldet ist.;
+                           ENU=Specifies whether to submit signed data to the tax authority. To sign data, the certificate of the user logged into the system will be used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use Authentication" }
+
+    { 1902768601;1;Group  ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Proxyserver zur Kommunikation verwendet wird.;
+                           ENU=Specifies whether to use a proxy server to communicate.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use Proxy Server" }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine dedizierte Proxyserverauthentifizierung erforderlich ist.;
+                           ENU=Specifies whether a dedicated proxy server authentication is needed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Proxy Server Authent. Required" }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die IP-Adresse und den Port für die Übertragung an, falls Sie einen Proxyserver verwenden.;
+                           ENU=Specifies the IP address and the port used for the transmission, if you use a proxy server.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Proxy Server IP-Address/Port" }
+
+    { 1140009;1;Group     ;
+                CaptionML=[DEU=HTTP-Server;
+                           ENU=HTTP Servers];
+                GroupType=Group }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[DEU=Gibt den Speicherort des ersten HTTP-Servers an, der für ELSTER-Übertragungen verwendet wird, wie etwa http://datenannahme1.elster.de/Elster2/EMS.;
+                           ENU=Specifies the location of the first HTTP server that is used for ELSTER transmissions, such as http://datenannahme1.elster.de/Elster2/EMS.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="HTTP Server URL 1" }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[DEU=Gibt den Speicherort des zweiten HTTP-Servers an, der für ELSTER-Übertragungen verwendet wird, wie etwa http://datenannahme2.elster.de/Elster2/EMS.;
+                           ENU=Specifies the location of the second HTTP server that is used for ELSTER transmissions, such as http://datenannahme2.elster.de/Elster2/EMS.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="HTTP Server URL 2" }
+
+    { 1140006;2;Field     ;
+                ToolTipML=[DEU=Gibt den Speicherort des dritten HTTP-Servers an, der für ELSTER-Übertragungen verwendet wird, wie etwa http://datenannahme3.elster.de/Elster2/EMS.;
+                           ENU=Specifies the location of the third HTTP server that is used for ELSTER transmissions, such as http://datenannahme3.elster.de/Elster2/EMS.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="HTTP Server URL 3" }
+
+    { 1140008;2;Field     ;
+                ToolTipML=[DEU=Gibt den Speicherort des vierten HTTP-Servers an, der für ELSTER-Übertragungen verwendet wird, wie etwa http://datenannahme4.elster.de/Elster2/EMS.;
+                           ENU=Specifies the location of the fourth HTTP server that is used for ELSTER transmissions, such as http://datenannahme4.elster.de/Elster2/EMS.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="HTTP Server URL 4" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

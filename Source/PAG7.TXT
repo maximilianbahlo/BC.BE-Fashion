@@ -1,0 +1,197 @@
+﻿OBJECT Page 7 Customer Price Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitorenpreisgruppen;
+               ENU=Customer Price Groups];
+    SourceTable=Table6;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CRMIntegrationEnabled := CRMIntegrationManagement.IsCRMIntegrationEnabled;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CRMIsCoupledToRecord :=
+                         CRMCouplingManagement.IsRecordCoupledToCRM(RECORDID) AND CRMIntegrationEnabled;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&ebitorenpreisgruppe;
+                                 ENU=Cust. &Price Group];
+                      Image=Group }
+      { 18      ;2   ;Action    ;
+                      Name=SalesPrices;
+                      CaptionML=[DEU=VK-&Preise;
+                                 ENU=Sales &Prices];
+                      ToolTipML=[DEU=Legt fest, wie Verkaufspreisvereinbarungen eingerichtet werden. Diese Verkaufspreise können für einen individuellen Debitor, für eine Gruppe von Debitoren, für alle Debitoren oder für eine Kampagne gelten.;
+                                 ENU=Define how to set up sales price agreements. These sales prices can be for individual customers, for a group of customers, for all customers, or for a campaign.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 7002;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Customer Price Group),
+                                  Sales Code=FIELD(Code);
+                      Image=SalesPrices }
+      { 13      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics CRM;
+                                 ENU=Dynamics CRM];
+                      Visible=CRMIntegrationEnabled }
+      { 11      ;2   ;Action    ;
+                      Name=CRMGoToPricelevel;
+                      CaptionML=[DEU=Preisstufe;
+                                 ENU=Pricelevel];
+                      ToolTipML=;
+                      ApplicationArea=#All;
+                      Image=CoupledItem;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.ShowCRMEntityFromRecordID(RECORDID);
+                               END;
+                                }
+      { 9       ;2   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Jetzt synchronisieren;
+                                 ENU=Synchronize Now];
+                      ToolTipML=[DEU=Senden Sie die aktualisierten Daten an Microsoft Dynamics CRM.;
+                                 ENU=Send updated data to Microsoft Dynamics CRM.];
+                      ApplicationArea=#All;
+                      Image=Refresh;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.UpdateOneNow(RECORDID);
+                               END;
+                                }
+      { 7       ;2   ;ActionGroup;
+                      Name=Coupling;
+                      CaptionML=[@@@=Coupling is a noun;
+                                 DEU=Kopplung;
+                                 ENU=Coupling];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      Image=LinkAccount }
+      { 5       ;3   ;Action    ;
+                      Name=ManageCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung einrichten;
+                                 ENU=Set Up Coupling];
+                      ToolTipML=[DEU=Erstellen oder ändern Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
+                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM product.];
+                      ApplicationArea=#All;
+                      Image=LinkAccount;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 CRMIntegrationManagement.DefineCoupling(RECORDID);
+                               END;
+                                }
+      { 3       ;3   ;Action    ;
+                      Name=DeleteCRMCoupling;
+                      AccessByPermission=TableData 5331=IM;
+                      CaptionML=[DEU=Kopplung löschen;
+                                 ENU=Delete Coupling];
+                      ToolTipML=[DEU=Löschen Sie die Kopplung mit einem Microsoft Dynamics CRM-Produkt.;
+                                 ENU=Delete the coupling to a Microsoft Dynamics CRM product.];
+                      ApplicationArea=#All;
+                      Enabled=CRMIsCoupledToRecord;
+                      Image=UnLinkAccount;
+                      OnAction=VAR
+                                 CRMCouplingManagement@1000 : Codeunit 5331;
+                               BEGIN
+                                 CRMCouplingManagement.RemoveCoupling(RECORDID);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code zur Kennzeichnung der Preisgruppe an.;
+                           ENU=Specifies a code to identify the price group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Debitorenpreisgruppe an.;
+                           ENU=Specifies the description of the customer price group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
+                           ENU=Specifies if a line discount will be calculated when the sales price is offered.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Line Disc." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob den Debitoren dieser Preisgruppe der übliche Rechnungsrabatt gewährt werden soll.;
+                           ENU=Specifies whether the ordinary invoice discount calculation will apply to customers in this price group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Invoice Disc." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die für diese Preisgruppe angegebenen Preise die Mehrwertsteuer enthalten.;
+                           ENU=Specifies whether the prices given for this price group will include VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Price Includes VAT" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Geschäftsbuchungsgruppencode für diese Preisgruppe an. Die Anwendung nutzt diesen Code, um den Mehrwertsteuerprozentsatz im Fenster "MwSt.-Buchungsmatrix Einr." zu finden, mit dem dann der VK-Preis berechnet wird.;
+                           ENU=Specifies the VAT business group code for this price group. The code to find the VAT percentage rate in the VAT Posting Setup window that it uses to calculate the unit price.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Gr. (Price)" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CRMIntegrationManagement@1001 : Codeunit 5330;
+      CRMCouplingManagement@1003 : Codeunit 5331;
+      CRMIntegrationEnabled@1000 : Boolean;
+      CRMIsCoupledToRecord@1002 : Boolean;
+
+    PROCEDURE GetSelectionFilter@4() : Text;
+    VAR
+      CustPriceGr@1001 : Record 6;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(CustPriceGr);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForCustomerPriceGroup(CustPriceGr));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

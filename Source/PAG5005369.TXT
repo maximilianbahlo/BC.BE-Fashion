@@ -1,0 +1,83 @@
+﻿OBJECT Page 5005369 Posted Phys. Invt. Track. List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Inventurverfolg.-Übers.;
+               ENU=Posted Phys. Invt. Track. List];
+    SourceTable=Table5005359;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Enthält das entsprechende Feld der Inventurverfolgungszeile.;
+                           ENU=Contains the appropriate field of the physical inventory tracking line.];
+                SourceExpr="Document No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Kopiert die Artikelverfolgungszeile durch Buchen des Inventurauftrags.;
+                           ENU=Copies the Item Tracking Line by posting the Inventory Order.];
+                SourceExpr="Item Tracking No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Item No." }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Variant Code" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Location Code" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Bin Code" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Serial No." }
+
+    { 1140015;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Lot No." }
+
+    { 1140017;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr="Entry Type" }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert desselben Felds in der Inventurverfolgungszeile an.;
+                           ENU=Specifies the value from the same field on the physical inventory tracking line.];
+                SourceExpr=Quantity }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

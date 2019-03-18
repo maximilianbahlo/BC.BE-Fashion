@@ -1,0 +1,58 @@
+﻿OBJECT Page 505 Reservation Summary
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Reservierungsübersicht;
+               ENU=Reservation Summary];
+    LinksAllowed=No;
+    SourceTable=Table338;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Art von Zeile oder Posten im Summenposten zusammengefasst wird.;
+                           ENU=Specifies which type of line or entry is summarized in the entry summary.];
+                SourceExpr="Summary Type" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge des Artikels im Lager an.;
+                           ENU=Specifies the total quantity of the item in inventory.];
+                SourceExpr="Total Quantity" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtmenge des relevanten Artikels an, die in Belegen oder Posten der Art in der Zeile reserviert ist.;
+                           ENU=Specifies the total quantity of the relevant item that is reserved on documents or entries of the type on the line.];
+                SourceExpr="Total Reserved Quantity" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die der Benutzer in Posten der Art in der Zeile anfordern kann.;
+                           ENU=Specifies the quantity available for the user to request, in entries of the type on the line.];
+                SourceExpr="Total Available Quantity" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der im Posten enthaltenen Artikel an, die für die Zeile reserviert sind, von der aus das Fenster "Reservierung" geöffnet wird.;
+                           ENU=Specifies the quantity of items in the entry that are reserved for the line that the Reservation window is opened from.];
+                SourceExpr="Current Reserved Quantity" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

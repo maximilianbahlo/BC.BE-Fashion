@@ -1,0 +1,48 @@
+﻿OBJECT Table 11007 Data Export Record Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.13;
+    Time=12:00:00;
+    Version List=NAVDACH7.10;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               DataExportRecordDefinition@1140000 : Record 11003;
+             BEGIN
+               DataExportRecordDefinition.SETRANGE("Data Exp. Rec. Type Code",Code);
+               IF DataExportRecordDefinition.FINDFIRST THEN
+                 ERROR(MustNotDeleteErr,Code);
+             END;
+
+    CaptionML=[DEU=Datenexport - Datensatztyp;
+               ENU=Data Export Record Type];
+    LookupPageID=Page11014;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Description                         }
+  }
+  CODE
+  {
+    VAR
+      MustNotDeleteErr@1140000 : TextConst 'DEU=Sie dürfen den Datensatztyp %1 für den Datenexport nicht löschen, wenn eine Datensatzdefinition für den Datenexport vorhanden ist.;ENU=You must not delete the Data Export Record Type %1 if there exists a Data Export Record Definition for it.';
+
+    BEGIN
+    END.
+  }
+}
+

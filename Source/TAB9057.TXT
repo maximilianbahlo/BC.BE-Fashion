@@ -1,0 +1,89 @@
+﻿OBJECT Table 9057 Job Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Projektstapel;
+               ENU=Job Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Jobs w/o Resource   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Scheduled Res. Qty.=FILTER(0)));
+                                                   CaptionML=[DEU=Projekt ohne Ressource;
+                                                              ENU=Jobs w/o Resource];
+                                                   Editable=No }
+    { 3   ;   ;Upcoming Invoices   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=FILTER(<>Completed),
+                                                                                Next Invoice Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Anstehende Rechnungen;
+                                                              ENU=Upcoming Invoices];
+                                                   Editable=No }
+    { 4   ;   ;Invoices Due - Not Created;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=CONST(Open),
+                                                                                Next Invoice Date=FIELD(Date Filter2)));
+                                                   CaptionML=[DEU=Fällige Rechnungen - Nicht erstellt;
+                                                              ENU=Invoices Due - Not Created];
+                                                   Editable=No }
+    { 5   ;   ;WIP Not Posted      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (WIP Entries Exist=CONST(Yes)));
+                                                   CaptionML=[DEU=WIP nicht gebucht;
+                                                              ENU=WIP Not Posted];
+                                                   Editable=No }
+    { 6   ;   ;Completed - WIP Not Calculated;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Status=FILTER(Completed),
+                                                                                WIP Completion Calculated=CONST(No),
+                                                                                WIP Completion Posted=CONST(No)));
+                                                   CaptionML=[DEU=Abgeschlossen - WIP nicht berechnet;
+                                                              ENU=Completed - WIP Not Calculated];
+                                                   Editable=No }
+    { 7   ;   ;Available Resources ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Resource WHERE (Qty. on Order (Job)=FILTER(0),
+                                                                                     Qty. Quoted (Job)=FILTER(0),
+                                                                                     Qty. on Service Order=FILTER(0),
+                                                                                     Date Filter=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Verfügbare Ressourcen;
+                                                              ENU=Available Resources];
+                                                   Editable=No }
+    { 8   ;   ;Unassigned Resource Groups;Integer ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Resource Group" WHERE (No. of Resources Assigned=FILTER(0)));
+                                                   CaptionML=[DEU=Nicht zugewiesene Ressourcengruppen;
+                                                              ENU=Unassigned Resource Groups];
+                                                   Editable=No }
+    { 9   ;   ;Jobs Over Budget    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Job WHERE (Over Budget=FILTER(=Yes)));
+                                                   CaptionML=[DEU=Projekte über dem Budget;
+                                                              ENU=Jobs Over Budget];
+                                                   Editable=No }
+    { 20  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter];
+                                                   Editable=No }
+    { 21  ;   ;Date Filter2        ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter2;
+                                                              ENU=Date Filter2];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

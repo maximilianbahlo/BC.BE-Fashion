@@ -1,0 +1,67 @@
+﻿OBJECT Table 7300 Zone
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.09.14;
+    Time=12:00:00;
+    Version List=NAVW18.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location Code,Code,Description;
+    OnDelete=VAR
+               Bin@1000 : Record 7354;
+             BEGIN
+               Bin.SETCURRENTKEY("Location Code","Zone Code");
+               Bin.SETRANGE("Location Code","Location Code");
+               Bin.SETRANGE("Zone Code",Code);
+               Bin.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Zone;
+               ENU=Zone];
+    LookupPageID=Page7301;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Bin Type Code       ;Code10        ;TableRelation="Bin Type";
+                                                   CaptionML=[DEU=Lagerplatzartencode;
+                                                              ENU=Bin Type Code] }
+    { 11  ;   ;Warehouse Class Code;Code10        ;TableRelation="Warehouse Class";
+                                                   CaptionML=[DEU=Lagerklassencode;
+                                                              ENU=Warehouse Class Code] }
+    { 20  ;   ;Special Equipment Code;Code10      ;TableRelation="Special Equipment";
+                                                   CaptionML=[DEU=Lagerhilfsmittelcode;
+                                                              ENU=Special Equipment Code] }
+    { 21  ;   ;Zone Ranking        ;Integer       ;CaptionML=[DEU=Zonenpriorität;
+                                                              ENU=Zone Ranking] }
+    { 40  ;   ;Cross-Dock Bin Zone ;Boolean       ;CaptionML=[DEU=Zuordnungslagerplatzzone;
+                                                              ENU=Cross-Dock Bin Zone] }
+  }
+  KEYS
+  {
+    {    ;Location Code,Code                      ;Clustered=Yes }
+    {    ;Code                                     }
+    {    ;Description                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

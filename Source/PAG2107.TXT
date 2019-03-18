@@ -1,0 +1,204 @@
+﻿OBJECT Page 2107 O365 Sales Customer Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Debitor;
+               ENU=Customer];
+    SourceTable=Table18;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Details;
+                                ENU=New,Process,Report,Details];
+    OnNewRecord=VAR
+                  MiniCustomerTemplate@1000 : Record 1300;
+                  Customer@1002 : Record 18;
+                  DocumentNoVisibility@1001 : Codeunit 1400;
+                BEGIN
+                  IF GUIALLOWED THEN BEGIN
+                    IF "No." = '' THEN BEGIN
+                      IF NOT DocumentNoVisibility.CustomerNoSeriesIsDefault THEN
+                        EXIT;
+
+                      IF NOT MiniCustomerTemplate.NewCustomerFromTemplate(Customer) THEN BEGIN
+                        CurrPage.CLOSE;
+                        EXIT;
+                      END;
+                    END;
+                    CurrPage.CLOSE;
+                    PAGE.RUN(PAGE::"O365 Sales Customer Card",Customer);
+                  END;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 11      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=NewSalesInvoice;
+                      CaptionML=[DEU=Neue Rechnung;
+                                 ENU=New Invoice];
+                      ToolTipML=[DEU=Erstellt eine neue Rechnung für den Debitor.;
+                                 ENU=Create a new invoice for the customer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewSalesInvoice;
+                      RunPageMode=Create;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 SalesHeader@1000 : Record 36;
+                               BEGIN
+                                 SalesHeader.INIT;
+                                 SalesHeader.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
+                                 SalesHeader.VALIDATE("Sell-to Customer No.","No.");
+                                 SalesHeader.INSERT(TRUE);
+                                 COMMIT;
+
+                                 PAGE.RUN(PAGE::"O365 Sales Invoice",SalesHeader);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name;
+                ShowMandatory=TRUE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
+                           ENU=Specifies the customer's email address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="E-Mail";
+                Importance=Promoted }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
+                           ENU=Specifies the customer's telephone number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phone No." }
+
+    { 5   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance (LCY)";
+                Importance=Additional }
+
+    { 6   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Fälliger Saldo;
+                           ENU=Balance Due];
+                ToolTipML=[DEU=Gibt Zahlungen des Debitors an, die nach dem heutigen Datum überfällig sind.;
+                           ENU=Specifies payments from the customer that are overdue per today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance Due (LCY)";
+                Importance=Additional }
+
+    { 8   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                ToolTipML=[DEU=Gibt den gesamten Nettobetrag der Verkäufe an den Debitor in MW an.;
+                           ENU=Specifies the total net amount of sales to the customer in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales (LCY)";
+                Importance=Additional }
+
+    { 22  ;1   ;Group     ;
+                CaptionML=[DEU=Adresse und Kontakt;
+                           ENU=Address & Contact];
+                GroupType=Group }
+
+    { 21  ;2   ;Group     ;
+                Name=AddressDetails;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                GroupType=Group }
+
+    { 20  ;3   ;Field     ;
+                Name=Address;
+                ToolTipML=[DEU=Gibt die Debitorenadresse an. Diese Adresse wird auf allen Verkaufsbelegen für den Debitor angezeigt.;
+                           ENU=Specifies the customer's address. This address will appear on all sales documents for the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Address }
+
+    { 18  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl an.;
+                           ENU=Specifies the postal code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Post Code";
+                Importance=Promoted }
+
+    { 17  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Debitors an.;
+                           ENU=Specifies the customer's city.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=City }
+
+    { 16  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code" }
+
+    { 15  ;3   ;Field     ;
+                Name=ShowMap;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors auf Ihrer bevorzugten Kartenwebsite an.;
+                           ENU=Specifies the customer's address on your preferred map website.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShowMapLbl;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              CurrPage.UPDATE(TRUE);
+                              DisplayMap;
+                            END;
+
+                ShowCaption=No }
+
+    { 12  ;1   ;Group     ;
+                Name=Tax Information;
+                CaptionML=[DEU=Steuerinformationen;
+                           ENU=Tax Information];
+                GroupType=Group }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tax Liable" }
+
+    { 19  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Tax Area Code" }
+
+  }
+  CODE
+  {
+    VAR
+      ShowMapLbl@1002 : TextConst 'DEU=Auf Karte anzeigen;ENU=Show on Map';
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,101 @@
+﻿OBJECT Page 5005272 Delivery Reminder List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lieferanmahnungenübersicht;
+               ENU=Delivery Reminder List];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5005270;
+    PageType=List;
+    CardPageID=Delivery Reminder;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140014 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Mahnung;
+                                 ENU=&Reminder];
+                      Image=Reminder }
+      { 1140016 ;2   ;Action    ;
+                      CaptionML=[DEU=Kr&editor;
+                                 ENU=V&endor];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 27;
+                      RunPageLink=No.=FIELD(Vendor No.);
+                      Image=Vendor }
+      { 1140017 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkung;
+                                 ENU=Co&mment];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5005277;
+                      RunPageView=SORTING(Document Type,No.,Line No.)
+                                  WHERE(Document Type=CONST(Delivery Reminder));
+                      RunPageLink=No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902007606;1 ;Action    ;
+                      CaptionML=[DEU=Lieferanmahnung - Test;
+                                 ENU=Delivery Reminder - Test];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 5005272;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Lieferanmahnungskopfes ein, den Sie erstellen.;
+                           ENU=Specifies the number of the delivery reminder header you are setting up.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den Sie eine Lieferanmahnung buchen möchten.;
+                           ENU=Specifies the number of the vendor who you want to post a delivery reminder for.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, für den die Lieferanmahnung bestimmt ist.;
+                           ENU=Specifies the name of the vendor who the delivery reminder is for.];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den Ortsnamen der Adresse an.;
+                           ENU=Specifies the city name of the address.];
+                SourceExpr=City;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

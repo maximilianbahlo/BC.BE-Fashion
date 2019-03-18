@@ -1,0 +1,401 @@
+﻿OBJECT Page 136 Posted Purchase Receipt
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15052;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Geb. Einkaufslieferung;
+               ENU=Posted Purchase Receipt];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table120;
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 SetSecurityFilterOnRespCenter;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 45      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Lieferung;
+                                 ENU=&Receipt];
+                      Image=Receipt }
+      { 8       ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 399;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 72      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 66;
+                      RunPageLink=Document Type=CONST(Receipt),
+                                  No.=FIELD(No.),
+                                  Document Line No.=CONST(0);
+                      Image=ViewComments }
+      { 77      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 99      ;2   ;Action    ;
+                      AccessByPermission=TableData 456=R;
+                      CaptionML=[DEU=Genehmigungen;
+                                 ENU=Approvals];
+                      ToolTipML=[DEU=Zeigt eine Liste der Datensätze an, die noch genehmigt werden müssen. Beispielsweise wird angezeigt, wer die Genehmigung des Datensatzes angefordert hat, wann er gesendet wurde und bis wann er genehmigt sein muss.;
+                                 ENU=View a list of the records that are waiting to be approved. For example, you can see who requested the record to be approved, when it was sent, and when it is due to be approved.];
+                      ApplicationArea=#Suite;
+                      Image=Approvals;
+                      OnAction=VAR
+                                 ApprovalsMgmt@1000 : Codeunit 1535;
+                               BEGIN
+                                 ApprovalsMgmt.ShowPostedApprovalEntries(RECORDID);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 47      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(PurchRcptHeader);
+                                 PurchRcptHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 48      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
+                           ENU=Specifies the number of a general ledger account, item, additional cost, or fixed asset, depending on what you selected in the Type field.];
+                ApplicationArea=#Suite;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Artikel liefert.;
+                           ENU=Specifies the number of the vendor who will delivers the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Vendor No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 102 ;2   ;Field     ;
+                SourceExpr="Buy-from Contact No.";
+                Editable=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Vendor Name";
+                Editable=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the address of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Address";
+                Editable=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Zusatz zur Adresse des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies an additional part of the address of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Address 2";
+                Editable=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the city of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from City";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the post code of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Post Code";
+                Editable=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
+                           ENU=Specifies the contact person at the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Contact";
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="No. Printed";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Datensatzes an.;
+                           ENU=Specifies the posting date of the record.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posting Date";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Einkaufsbeleg erstellt wurde.;
+                           ENU=Specifies the date when the purchase document was created.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Date";
+                Editable=FALSE }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor die Bestellung an die Lieferadresse liefern soll. Der Wert im Feld wird verwendet, um das späteste Datum zu berechnen, an dem Sie die Artikel bestellen können und diese am gewünschten Wareneingangsdatum geliefert werden. Wenn Sie keine Lieferung an einem bestimmten Tag benötigen, können Sie das Feld leer lassen.;
+                           ENU=Specifies the date that you want the vendor to deliver to the ship-to address. The value in the field is used to calculate the latest date you can order the items to have them delivered on the requested receipt date. If you do not need delivery on a specific date, you can leave the field blank.];
+                ApplicationArea=#Suite;
+                SourceExpr="Requested Receipt Date" }
+
+    { 84  ;2   ;Field     ;
+                SourceExpr="Promised Receipt Date" }
+
+    { 107 ;2   ;Field     ;
+                SourceExpr="Quote No." }
+
+    { 73  ;2   ;Field     ;
+                SourceExpr="Order No.";
+                Editable=FALSE }
+
+    { 97  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bestellnummer des Kreditors an.;
+                           ENU=Specifies the vendor's order number.];
+                ApplicationArea=#Suite;
+                SourceExpr="Vendor Order No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Vendor Shipment No.";
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                SourceExpr="Order Address Code";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkäufer an, der dem Wareneingang zugeordnet ist.;
+                           ENU=Specifies which purchaser is associated with the receipt.];
+                ApplicationArea=#Suite;
+                SourceExpr="Purchaser Code";
+                Editable=FALSE }
+
+    { 80  ;2   ;Field     ;
+                SourceExpr="Responsibility Center";
+                Editable=FALSE }
+
+    { 44  ;1   ;Part      ;
+                Name=PurchReceiptLines;
+                ApplicationArea=#Suite;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page137;
+                PartType=Page }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the number of the vendor that you received the invoice from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to Vendor No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 104 ;2   ;Field     ;
+                SourceExpr="Pay-to Contact no.";
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the name of the vendor that you received the invoice from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to Name";
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the address of the vendor that you received the invoice from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to Address";
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Zusatz zur Adresse des Kreditors an, von dem die Rechnung eingegangen ist.;
+                           ENU=Specifies an additional part of the address of the vendor that the invoice was received from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to Address 2";
+                Editable=FALSE }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die PLZ des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the post code of the vendor that you received the invoice from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to Post Code";
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Kreditors an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the city of the vendor that you received the invoice from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to City";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontaktperson beim Kreditor an, von dem Sie die Rechnung erhalten haben.;
+                           ENU=Specifies the contact person at the vendor that you received the invoice from.];
+                ApplicationArea=#Suite;
+                SourceExpr="Pay-to Contact";
+                Editable=FALSE }
+
+    { 61  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Editable=FALSE }
+
+    { 63  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Editable=FALSE }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors, an den die Artikel auf der Bestellung geliefert wurden, zur Direktlieferung an.;
+                           ENU=Specifies the name of the customer that items on the purchase order were shipped to, as a drop shipment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ship-to Name";
+                Editable=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse, an die die Artikel auf der Bestellung geliefert wurden, zur Direktlieferung an.;
+                           ENU=Specifies the address that items on the purchase order were shipped to, as a drop shipment..];
+                ApplicationArea=#Suite;
+                SourceExpr="Ship-to Address";
+                Editable=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Zusatz zur Adresse, an die die Artikel auf der Bestellung geliefert wurden, zur Direktlieferung an.;
+                           ENU=Specifies an additional part of the address that items on the purchase order were shipped to, as a drop shipment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ship-to Address 2";
+                Editable=FALSE }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die PLZ, an die die Artikel auf der Bestellung geliefert wurden, zur Direktlieferung an.;
+                           ENU=Specifies the post code that items on the purchase order were shipped to, as a drop shipment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ship-to Post Code";
+                Editable=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort, an die die Artikel auf der Bestellung geliefert wurden, zur Direktlieferung an.;
+                           ENU=Specifies the city that items on the purchase order were shipped to, as a drop shipment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ship-to City";
+                Editable=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontaktperson beim Debitor, an den die Artikel auf der Bestellung geliefert wurden, zur Direktlieferung an.;
+                           ENU=Specifies the contact person at the customer that items on the purchase order were shipped to, as a drop shipment.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ship-to Contact";
+                Editable=FALSE }
+
+    { 65  ;2   ;Field     ;
+                SourceExpr="Location Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 88  ;2   ;Field     ;
+                SourceExpr="Inbound Whse. Handling Time" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie der Kreditor Artikel an Sie liefern muss. Der Lieferbedingungscode wird aus diesem Feld kopiert, um Belege zu kaufen, die Sie an den Kreditor senden.;
+                           ENU=Specifies how the vendor must ship items to you. The shipment method code is copied from this field to purchase documents that you send to the vendor.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shipment Method Code";
+                Editable=FALSE }
+
+    { 90  ;2   ;Field     ;
+                SourceExpr="Lead Time Calculation" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU="Enthält das Datum, an dem die Artikel in Ihrem Lager voraussichtlich verfügbar sind. Wenn Sie das Feld leer lassen, wird es folgendermaßen berechnet: Geplantes Wareneingangsdatum + Sicherh.-Zuschl. Beschaff.-Zt. + Eingeh. Lagerdurchlaufzeit = Erwartetes Wareneingangsdatum.";
+                           ENU="Specifies the date you expect the items to be available in your warehouse. If you leave the field blank, it will be calculated as follows: Planned Receipt Date + Safety Lead Time + Inbound Warehouse Handling Time = Expected Receipt Date."];
+                ApplicationArea=#Suite;
+                SourceExpr="Expected Receipt Date";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PurchRcptHeader@1000 : Record 120;
+
+    BEGIN
+    END.
+  }
+}
+

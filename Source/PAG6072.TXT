@@ -1,0 +1,431 @@
+﻿OBJECT Page 6072 Filed Service Contract
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Archivierter Servicevertrag;
+               ENU=Filed Service Contract];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5970;
+    DataCaptionExpr=FORMAT("Contract Type") + ' ' + "Contract No.";
+    PageType=Document;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des archivierten Servicevertrags oder des Servicevertragsangebots an.;
+                           ENU=Specifies the number of the filed service contract or service contract quote.];
+                SourceExpr="Contract No.";
+                Editable=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des archivierten Servicevertrags oder Vertragsangebots an.;
+                           ENU=Specifies a description of the filed service contract or contract quote.];
+                SourceExpr=Description }
+
+    { 161 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Serviceartikel im archivierten Servicevertrag oder Vertragsangebot gehören.;
+                           ENU=Specifies the number of the customer who owns the items in the filed service contract or contract quote.];
+                SourceExpr="Customer No." }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, der die Servicevertragsbereitstellung erhalten wird.;
+                           ENU=Specifies the number of the contact who will receive the service contract delivery.];
+                SourceExpr="Contact No." }
+
+    { 120 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors in diesem archivierten Servicevertrag oder -Angebot an.;
+                           ENU=Specifies the name of the customer in the filed service contract or contract quote.];
+                SourceExpr=Name }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors in diesem archivierten Servicevertrag oder -Angebot an.;
+                           ENU=Specifies the address of the customer in the filed service contract or contract quote.];
+                SourceExpr=Address }
+
+    { 163 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Adresszeile an.;
+                           ENU=Specifies an additional address line.];
+                SourceExpr="Address 2" }
+
+    { 84  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code" }
+
+    { 86  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr=City }
+
+    { 165 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Person an, die normalerweise die Ansprechperson beim Debitor im archivierten Servicevertrag oder Serviceangebot ist.;
+                           ENU=Specifies the name of the person you regularly contact when you do business with the customer in the filed service contract or contract quote.];
+                SourceExpr="Contact Name" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
+                           ENU=Specifies the customer phone number.];
+                SourceExpr="Phone No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Debitors an.;
+                           ENU=Specifies the customer's email address.];
+                SourceExpr="E-Mail" }
+
+    { 167 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Vertragsgruppencode des archivierten Servicevertrags oder des Vertragsangebots an.;
+                           ENU=Specifies the contract group code of the filed service contract or contract quote.];
+                SourceExpr="Contract Group Code" }
+
+    { 169 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkäufercode an, der dem archivierten Servicevertrag oder Vertragsangebot zugeordnet ist.;
+                           ENU=Specifies the code of the salesperson assigned to the filed service contract or contract quote.];
+                SourceExpr="Salesperson Code" }
+
+    { 173 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum des archivierten Servicevertrags oder des Vertragsangebots an.;
+                           ENU=Specifies the starting date of the filed service contract or contract quote.];
+                SourceExpr="Starting Date" }
+
+    { 175 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der archivierte Servicevertrag abläuft.;
+                           ENU=Specifies the date when the filed service contract expires.];
+                SourceExpr="Expiration Date" }
+
+    { 177 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des archivierten Servicevertrags oder des Serviceangebots an.;
+                           ENU=Specifies the status of the filed service contract or contract quote.];
+                SourceExpr=Status }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zuständigkeitseinheitencode an, der mit dem Debitor im archivierten Servicevertrag, im Vertragsangebot oder mit Ihrem Unternehmen verknüpft ist.;
+                           ENU=Specifies the code of the responsibility center associated with the customer in the filed service contract or contract quote, or with your company.];
+                SourceExpr="Responsibility Center" }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Servicevertrag oder das Servicevertragsangebot zum Zeitpunkt der Archivierung für Änderungen geöffnet oder gesperrt war.;
+                           ENU=Specifies if the service contract or the service contract quote was open or locked for changes at the moment of filing.];
+                SourceExpr="Change Status" }
+
+    { 93  ;1   ;Part      ;
+                SubPageView=SORTING(Entry No.,Line No.);
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page6074;
+                Editable=FALSE }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Rechnungsdebitors an, an den Sie die Rechnung für den archivierten Servicevertrag oder das Vertragsangebot senden.;
+                           ENU=Specifies the number of the customer you send the invoice for the filed service contract or contract quote to.];
+                SourceExpr="Bill-to Customer No." }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den Sie eine Rechnung senden.;
+                           ENU=Specifies the number of the contact you have chosen to send an invoice to.];
+                SourceExpr="Bill-to Contact No." }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung für den archivierten Servicevertrag oder das Vertragsangebot senden.;
+                           ENU=Specifies the name of the customer you will send the invoice for the filed service contract or contract quote to.];
+                SourceExpr="Bill-to Name" }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den Sie die Rechnung für den archivierten Servicevertrag oder das Vertragsangebot senden.;
+                           ENU=Specifies the address of the customer you will send the invoice for the filed service contract or contract quote to.];
+                SourceExpr="Bill-to Address" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
+                           ENU=Specifies an additional line of the address.];
+                SourceExpr="Bill-to Address 2" }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Bill-to Post Code" }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr="Bill-to City" }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitor an, die die Rechnung für den Serviceauftrag erhält.;
+                           ENU=Specifies the name of the contact person from your customer's company who receives the invoice for the service order.];
+                SourceExpr="Bill-to Contact" }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Referenznummer des Debitors an.;
+                           ENU=Specifies the customer's reference number.];
+                SourceExpr="Your Reference" }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Servicevertragskontengruppe an, der der archivierte Servicevertrag zugeordnet ist.;
+                           ENU=Specifies the code of the service contract account group that the filed service contract is associated with.];
+                SourceExpr="Serv. Contract Acc. Gr. Code" }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für den Beleg an.;
+                           ENU=Specifies the dimension value code for the document.];
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Dimensionswertcode für die Belegzeile an.;
+                           ENU=Specifies a dimension value code for the document line.];
+                SourceExpr="Shortcut Dimension 2 Code" }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbedingungscode des Debitors im archivierten Servicevertrag oder Vertragsangebot an.;
+                           ENU=Specifies the payment terms code for the customer in the filed service contract or contract quote.];
+                SourceExpr="Payment Terms Code" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge im archivierten Servicevertrag oder Vertragsangebot an.;
+                           ENU=Specifies the currency code of the amounts in the filed service contract or contract quote.];
+                SourceExpr="Currency Code" }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lief. an Code des Debitors im archivierten Servicevertrag oder Vertragsangebot an.;
+                           ENU=Specifies the ship-to code for the customer in the filed service contract or contract quote.];
+                SourceExpr="Ship-to Code" }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an der Adresse an, an der sich die Serviceartikel des archivierten Servicevertrags oder Vertragsangebots befinden.;
+                           ENU=Specifies the name of the customer at the address where the service items in the filed contract or contract quote are located.];
+                SourceExpr="Ship-to Name" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse an, an der sich die Serviceartikel im archivierten Vertrag oder Angebot befinden.;
+                           ENU=Specifies the address where the service items in the filed contract or contract quote are located.];
+                SourceExpr="Ship-to Address" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
+                           ENU=Specifies an additional line of the address.];
+                SourceExpr="Ship-to Address 2" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Ship-to Post Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr="Ship-to City" }
+
+    { 1902138501;1;Group  ;
+                CaptionML=[DEU=Service;
+                           ENU=Service] }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Servicegebiets der Lieferadresse des Debitors an.;
+                           ENU=Specifies the code of the service zone of the customer's ship-to address.];
+                SourceExpr="Service Zone Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Vorg.-Serviceintervall der Serviceartikel im archivierten Servicevertrag oder -Angebot an.;
+                           ENU=Specifies the default service period for the service items in the filed service contract or contract quote.];
+                SourceExpr="Service Period" }
+
+    { 189 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des ersten erwarteten Service der Serviceartikel im archivierten Servicevertrag oder -Angebot an.;
+                           ENU=Specifies the date of the first expected service for the service items in the filed service contract or contract quote.];
+                SourceExpr="First Service Date" }
+
+    { 191 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorg.-Reaktionszeit der Serviceartikel im archivierten Servicevertrag oder -Angebot an.;
+                           ENU=Specifies the default response time for the service items in the filed service contract or contract quote.];
+                SourceExpr="Response Time (Hours)" }
+
+    { 193 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Serviceauftragsart an, die den Serviceaufträgen zugeordnet ist, die mit diesem archivierten Servicevertrag oder Vertragsangebot verknüpft sind.;
+                           ENU=Specifies the service order type assigned to service orders linked to this filed service contract or contract quote.];
+                SourceExpr="Service Order Type" }
+
+    { 1905361901;1;Group  ;
+                CaptionML=[DEU=Rechnungsdetails;
+                           ENU=Invoice Details] }
+
+    { 219 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der jährlich fakturiert wurde, bevor der Servicevertrag oder das Vertragsangebot archiviert wurde.;
+                           ENU=Specifies the amount that was invoiced annually before the service contract or contract quote was filed.];
+                SourceExpr="Annual Amount" }
+
+    { 233 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Feld "Zu fakturieren (Jahr)" des Vertrags oder des Angebots automatisch oder manuell geändert wird.;
+                           ENU=Specifies whether the Annual Amount field on the contract or quote is modified automatically or manually.];
+                SourceExpr="Allow Unbalanced Amounts" }
+
+    { 21  ;2   ;Field     ;
+                Name=Calcd. Annual Amount;
+                ToolTipML=[DEU=Gibt die Summe der Werte im Feld "Zeilenbetrag" aller Vertragszeilen an, die dem archivierten Servicevertrag oder Vertragsangebot zugeordnet sind.;
+                           ENU=Specifies the sum of the Line Amount field values on all contract lines associated with the filed service contract or contract quote.];
+                SourceExpr="Calcd. Annual Amount" }
+
+    { 223 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fakturierungsintervall für den archivierten Servicevertrag oder für das Serviceangebot an.;
+                           ENU=Specifies the invoice period for the filed service contract or contract quote.];
+                SourceExpr="Invoice Period" }
+
+    { 225 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das nächste Fakturierungsdatum für diesen archivierten Servicevertrag oder für das Serviceangebot an.;
+                           ENU=Specifies the next invoice date for this filed service contract or contract quote.];
+                SourceExpr="Next Invoice Date" }
+
+    { 227 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der für jedes Fakturierungsintervall für diesen archivierten Servicevertrag oder das Angebot fakturiert wird.;
+                           ENU=Specifies the amount that will be invoiced for each invoice period for the filed service contract or contract quote.];
+                SourceExpr="Amount per Period" }
+
+    { 221 ;2   ;Field     ;
+                CaptionML=[DEU=Nächstes Fakturierungsinterv.;
+                           ENU=Next Invoice Period];
+                SourceExpr=NextInvoicePeriod }
+
+    { 229 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fakturierungsdatum an, an dem der archivierte Servicevertrag zuletzt fakturiert wurde.;
+                           ENU=Specifies the invoice date when this filed service contract was last invoiced.];
+                SourceExpr="Last Invoice Date" }
+
+    { 245 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der archivierte Servicevertrag oder das Serviceangebot vorausbezahlt ist.;
+                           ENU=Specifies that this filed service contract or contract quote is prepaid.];
+                SourceExpr=Prepaid }
+
+    { 287 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Gutschrift erstellt werden soll, wenn Sie eine Vertragszeile aus dem archivierten Servicevertrag entfernen.;
+                           ENU=Specifies that you want a credit memo created when you remove a contract line from the filed service contract.];
+                SourceExpr="Automatic Credit Memos" }
+
+    { 239 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Sie einen Vertrag nur fakturieren können, wenn Sie einen Serviceauftrag gebucht haben, nachdem der Vertrag zuletzt fakturiert wurde.;
+                           ENU=Specifies you can only invoice the contract if you have posted a service order since last time you invoiced the contract.];
+                SourceExpr="Invoice after Service" }
+
+    { 237 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Sie Rechnungen für diesen archivierten Servicevertrag mit Rechnungen für andere Serviceverträge mit dem gleichen Rechnungsempfänger verknüpfen möchten.;
+                           ENU=Specifies you want to combine invoices for this filed service contract with invoices for other service contracts with the same bill-to customer.];
+                SourceExpr="Combine Invoices" }
+
+    { 235 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Vertragszeilen für diesen Servicevertrag als Text auf der Rechnung angezeigt werden, die erstellt wird, wenn Sie den Vertrag fakturieren.;
+                           ENU=Specifies that you want the contract lines for this service contract to appear as text on the invoice created when you invoice the contract.];
+                SourceExpr="Contract Lines on Invoice" }
+
+    { 1904390801;1;Group  ;
+                CaptionML=[DEU=Preisaktualisierung;
+                           ENU=Price Update] }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Preisaktualisierungsintervall für diesen archivierten Servicevertrag oder für das Serviceangebot an.;
+                           ENU=Specifies the price update period for this filed service contract or contract quote.];
+                SourceExpr="Price Update Period" }
+
+    { 257 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das nächste Datum an, an dem Vertragsbeträge aktualisiert werden sollen.;
+                           ENU=Specifies the next date when you want contract prices to be updated.];
+                SourceExpr="Next Price Update Date" }
+
+    { 259 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz an, der bei der letzten Aktualisierung der Vertragsbeträge verwendet wurde.;
+                           ENU=Specifies the price update percentage you used when you last updated the contract prices.];
+                SourceExpr="Last Price Update %" }
+
+    { 261 ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum der letzten Aktualisierung der Servicevertragspreise fest.;
+                           ENU=Specifies the date when you last updated the service contract prices.];
+                SourceExpr="Last Price Update Date" }
+
+    { 215 ;2   ;Field     ;
+                ToolTipML=[DEU=Druckt den Text für Preiserhöhungen, der auf Servicerechnungen für diesen Vertrag angegeben ist und den Debitor über aktualisierte Preise informiert.;
+                           ENU=Prints the price increase text specified on invoices for this contract, informing the customer which prices have been updated.];
+                SourceExpr="Print Increase Text" }
+
+    { 213 ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code für Standardtexte fest, die auf Servicerechnungen für diesen archivierten Servicevertrag gedruckt werden sollen und den Debitor über aktualisierte Preise informieren.;
+                           ENU=Specifies the standard text code to print on service invoices for this filed service contract, informing the customer which prices have been updated.];
+                SourceExpr="Price Inv. Increase Code" }
+
+    { 1906484701;1;Group  ;
+                CaptionML=[DEU=Detail;
+                           ENU=Detail] }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode bei Kündigung an, der in einem Servicevertrag oder einem Vertragsangebot bei der Ablage angezeigt wird.;
+                           ENU=Specifies the cancel reason code specified in a service contract or a contract quote at the moment of filing.];
+                SourceExpr="Cancel Reason Code" }
+
+    { 285 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den maximalen VK-Preis an, der für eine Ressource in allen Serviceauftragszeilen für den archivierten Serviceauftrag oder das Vertragsangebot festgelegt werden kann.;
+                           ENU=Specifies the maximum unit price that can be set for a resource on all service order lines for to the filed service contract or contract quote.];
+                SourceExpr="Max. Labor Unit Price" }
+
+    { 1904882701;1;Group  ;
+                CaptionML=[DEU=Archiviertes Detail;
+                           ENU=Filed Detail] }
+
+    { 289 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die die Servicevertrags- oder die Vertragsangebotsversion archiviert hat.;
+                           ENU=Specifies the user ID of the person who filed the copy of the service contract or contract quote.];
+                SourceExpr="Entry No." }
+
+    { 291 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der Archivierung des Servicevertrags oder des Serviceangebots an.;
+                           ENU=Specifies the date when service contract or contract quote is filed.];
+                SourceExpr="File Date" }
+
+    { 293 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit der Archivierung des Servicevertrags oder des Serviceangebots an.;
+                           ENU=Specifies the time when the service contract or contract quote is filed.];
+                SourceExpr="File Time" }
+
+    { 297 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Ursache für die Archivierung des Servicevertrags oder des Serviceangebots an.;
+                           ENU=Specifies the reason for filing the service contract or contract quote.];
+                SourceExpr="Reason for Filing" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,65 @@
+﻿OBJECT Page 11021 Proxy Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Proxykonto;
+               ENU=Proxy Account];
+    PageType=ConfirmationDialog;
+    OnQueryClosePage=BEGIN
+                       IF CloseAction IN [ACTION::Cancel,ACTION::LookupCancel] THEN
+                         CancelOnPush;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                CaptionClass=Text000 }
+
+    { 1140001;1;Field     ;
+                CaptionML=[DEU=Benutzer;
+                           ENU=User];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ProxyUser }
+
+    { 1140003;1;Field     ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort;
+                           ENU=Password];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ProxyPassword }
+
+  }
+  CODE
+  {
+    VAR
+      ProxyUser@1140001 : Text[30];
+      ProxyPassword@1140002 : Text[30];
+      Text000@1140000 : TextConst 'DEU=Bitte geben Sie Benutzer und Kennwort für den Proxyserver ein.;ENU=Please enter User and Password for Proxy Server';
+
+    PROCEDURE GetProxyUserAccount@1140000(VAR User@1140000 : Text[30];VAR Password@1140001 : Text[30]);
+    BEGIN
+      User := ProxyUser;
+      Password := ProxyPassword;
+    END;
+
+    LOCAL PROCEDURE CancelOnPush@19054690();
+    BEGIN
+      CurrPage.CLOSE
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

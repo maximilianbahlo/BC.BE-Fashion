@@ -1,0 +1,172 @@
+﻿OBJECT Page 9625 New Page
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung neue Seite;
+               ENU=New Page Setup];
+    PageType=NavigatePage;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             ChoosePatternVisible := TRUE;
+             NextVisible := TRUE;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Next;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#All;
+                      Visible=NextVisible;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 ChoosePatternVisible := FALSE;
+                                 NextVisible := FALSE;
+
+                                 ChooseSourceVisible := TRUE;
+                                 PreviousVisible := TRUE;
+                                 FinishVisible := TRUE;
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=Previous;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Previous];
+                      ApplicationArea=#All;
+                      Visible=PreviousVisible;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 ChooseSourceVisible := FALSE;
+                                 PreviousVisible := FALSE;
+                                 FinishVisible := FALSE;
+
+                                 ChoosePatternVisible := TRUE;
+                                 NextVisible := TRUE;
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=Finish;
+                      CaptionML=[DEU=Fertigstellen;
+                                 ENU=Finish];
+                      ApplicationArea=#All;
+                      Visible=FinishVisible;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 // Replace with call to created page when attached to compiler
+                                 PAGE.RUN(PAGE::"Customer List");
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Choose Pattern;
+                CaptionML=[DEU=Muster auswählen;
+                           ENU=Choose Pattern];
+                Visible=ChoosePatternVisible;
+                GroupType=Group }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Schritt 1 von 2: Seitenformat auswählen;
+                           ENU=Step 1 of 2: Choose a page style];
+                ApplicationArea=#All }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Das Gestalten einer Seite ist ganz einfach. Die geplante Verwendung der Seite ist dabei genauso wichtig wie ihr Aussehen. Wie möchten Sie die Seite verwenden?;
+                           ENU=Designing a page is easy. How you want to use your page is just as important as what it looks like. How are you planning to use it?];
+                ApplicationArea=#All }
+
+    { 8   ;2   ;Field     ;
+                Name=PageDesignTemplates;
+                ApplicationArea=#All;
+                SourceExpr=PageDesignTemplates;
+                ShowCaption=No }
+
+    { 9   ;2   ;Group     ;
+                Visible=PageDesignTemplates = PageDesignTemplates::"Card details";
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie die Kartendetails zum Verwalten oder Durchsuchen von Geschäftseinheiten oder Ereignisdetails aus. Elemente, Debitoren, Kunden, Details zur Servicegebühr und Lieferanten sind Beispiele für Details.;
+                                     ENU=Pick card details for managing or browsing business entities or event details. Items, customers, accounts, service charge details and suppliers are examples of details. This setup wizard will create a card details page, along with a list to manage them.] }
+
+    { 16  ;2   ;Group     ;
+                Visible=PageDesignTemplates = PageDesignTemplates::"Document";
+                GroupType=Group;
+                InstructionalTextML=[DEU=Eine Belegseite steht für eine Transaktion für das Unternehmen. Belegseiten sind die computerisierte Entsprechung zu Papierbelegen: Rechnungen, Aufträge, Angebote. Dieser Einrichtungsassistent erstellt eine Dokumentseite zusammen mit einer Liste für die Verwaltung.;
+                                     ENU=A Document page represents a transaction for the business. Document pages are the computerized counterpart to paper-based documents: Invoices, orders, quotes. This setup wizard will create a document page, along with a list to manage them.] }
+
+    { 17  ;2   ;Group     ;
+                Visible=PageDesignTemplates = PageDesignTemplates::"Role Center";
+                GroupType=Group;
+                InstructionalTextML=[DEU=Die Rollencenter-Seite ist eine Eintragshomepage für einen Benutzer oder eine Rolle in Ihrem Unternehmen. Rollencenter enthalten Informationen dazu, was zuerst zu erledigen ist und welche Aktionen zum Initiieren der häufigsten Aufgaben von Bedeutung sind.;
+                                     ENU=Role Center page is an entry homepage for a user or role in your business.  Role Centres  provide information about what to attend to first and prominent actions for initiating the most commonly used tasks.] }
+
+    { 4   ;2   ;Part      ;
+                ApplicationArea=#All;
+                PagePartID=Page9626;
+                Visible=FALSE;
+                Editable=FALSE;
+                PartType=Page }
+
+    { 13  ;1   ;Group     ;
+                Name=Choose Source;
+                CaptionML=[DEU=Quelle wählen;
+                           ENU=Choose Source];
+                Visible=ChooseSourceVisible;
+                GroupType=Group }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Schritt 2 von 2: Daten auswählen;
+                           ENU=Step 2 of 2: Pick your data];
+                ApplicationArea=#All }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Welche Informationen möchten Sie auf der Seite präsentieren?;
+                           ENU=What's the information you want to present on your page?];
+                ApplicationArea=#All }
+
+    { 18  ;2   ;Field     ;
+                Name=SourceTable;
+                ApplicationArea=#All;
+                SourceExpr=SourceTable;
+                ShowCaption=No }
+
+    { 6   ;2   ;Part      ;
+                ApplicationArea=#All;
+                PagePartID=Page9627;
+                Visible=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ChoosePatternVisible@1000 : Boolean;
+      ChooseSourceVisible@1001 : Boolean;
+      NextVisible@1002 : Boolean;
+      PreviousVisible@1003 : Boolean;
+      FinishVisible@1004 : Boolean;
+      PageDesignTemplates@1005 : 'Card details,Document,Role Center';
+      SourceTable@1006 : ',Activity,Case,Company,Document,Event,Invitee,KB Article,Meeting,Opportunity,Partner,Person,Preference,Solution,Task,User Profile';
+
+    BEGIN
+    END.
+  }
+}
+

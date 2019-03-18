@@ -1,0 +1,93 @@
+﻿OBJECT Page 7603 Customized Calendar Changes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Spezifische Kalenderänderungen;
+               ENU=Customized Calendar Changes];
+    SourceTable=Table7602;
+    DataCaptionExpr=GetCaption;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Herkunftsart für diesen Posten fest, wie etwa Unternehmen.;
+                           ENU=Specifies the source type, such as company, for this entry.];
+                SourceExpr="Source Type";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der diesem Posten zugeordnet ist.;
+                           ENU=Specifies the code associated with this entry.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Basiskalender als Grundlage für diesen spezifischen Kalender verwendet wurde.;
+                           ENU=Specifies which base calendar was used as the basis for this customized calendar.];
+                SourceExpr="Base Calendar Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Wiederholungsmuster;
+                           ENU=Recurring System];
+                ToolTipML=[DEU=Gibt ein Datum oder einen bestimmten Tag als wiederkehrenden freien Tag oder Arbeitstag an.;
+                           ENU=Specifies a date or day as a recurring nonworking or working day.];
+                SourceExpr="Recurring System" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, das diesem spezifischen Kalenderposten zugeordnet ist.;
+                           ENU=Specifies the date associated with this customized calendar entry.];
+                SourceExpr=Date }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wochentag an, der diesem Posten zugeordnet ist.;
+                           ENU=Specifies the day of the week associated with this entry.];
+                SourceExpr=Day }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung dieses Postens an.;
+                           ENU=Specifies a description of this entry.];
+                SourceExpr=Description }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Frei;
+                           ENU=Nonworking];
+                ToolTipML=[DEU=Wählt das Feld aus, wenn Sie einen Eintrag im Fenster "Spezifische Kalenderänderungen" vornehmen.;
+                           ENU=Selects the field when you make an entry in the Customized Calendar Changes window.];
+                SourceExpr=Nonworking }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

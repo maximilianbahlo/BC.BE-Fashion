@@ -1,0 +1,187 @@
+﻿OBJECT Page 7398 Internal Movement Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table7347;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    OnNewRecord=BEGIN
+                  SetUpNewLine(xRec);
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=Zei&le;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1901742304;2 ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhaltsübersicht;
+                                 ENU=Bin Contents List];
+                      Image=BinContent;
+                      OnAction=BEGIN
+                                 ShowBinContent;
+                               END;
+                                }
+      { 1903866904;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Ar&tikelverfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLinesForm;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der am Lagerplatz für eine Umlagerung zur Verfügung steht.;
+                           ENU=Specifies the number of the item that is available to move from the bin.];
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             ItemNoOnAfterValidate;
+                           END;
+                            }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                SourceExpr=Description }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zweite Beschreibung des Artikels an.;
+                           ENU=Specifies the second description of the item.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Lagerortcode, der auf die interne Umlagerungszeile angewendet wird.;
+                           ENU=This field contains the location code that applies to the internal movement line.];
+                SourceExpr="Location Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Regalnummer an, die auf der Artikelkarte oder auf der Lagerhaltungsdatenkarte des Artikels erfasst ist, der umgelagert wird.;
+                           ENU=Specifies the shelf number that is recorded on the item card or on the stockkeeping unit card of the item that is being moved.];
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem die Artikel bei der internen Umlagerung kommissioniert werden.;
+                           ENU=Specifies the code of the bin that the items on the internal movement are picked from.];
+                SourceExpr="From Bin Code";
+                OnValidate=BEGIN
+                             FromBinCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem die Artikel dieser internen Umlagerung bei der Kommissionierung abgelegt werden sollen.;
+                           ENU=Specifies the bin where you want items on this internal movement to be placed when they are picked.];
+                SourceExpr="To Bin Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die umgelagert werden sollen. Die Menge darf nicht höher als der Lagerplatzinhalt sein.;
+                           ENU=Specifies the quantity of items to be moved. The quantity must be lower than or equal to the bin content.];
+                SourceExpr=Quantity }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der umzulagernden Einheiten an.;
+                           ENU=Specifies the quantity of units to be moved.];
+                SourceExpr="Qty. (Base)";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                SourceExpr="Due Date";
+                OnValidate=BEGIN
+                             DueDateOnAfterValidate;
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Interne Einlag.-Anford.-Zeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Whse. Internal Put-away Line table.];
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      SortMethod@1000 : ' ,Item,Shelf/Bin No.,Due Date';
+
+    LOCAL PROCEDURE GetActualSortMethod@1() : Integer;
+    VAR
+      InternalMovementHeader@1000 : Record 7346;
+    BEGIN
+      IF InternalMovementHeader.GET("No.") THEN
+        EXIT(InternalMovementHeader."Sorting Method");
+    END;
+
+    LOCAL PROCEDURE ShowBinContent@2();
+    VAR
+      BinContent@1000 : Record 7302;
+    BEGIN
+      BinContent.ShowBinContents("Location Code","Item No.","Variant Code","From Bin Code");
+    END;
+
+    LOCAL PROCEDURE OpenItemTrackingLinesForm@4();
+    BEGIN
+      OpenItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE ItemNoOnAfterValidate@19061248();
+    BEGIN
+      IF GetActualSortMethod = SortMethod::Item THEN
+        CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE FromBinCodeOnAfterValidate@19011280();
+    BEGIN
+      IF GetActualSortMethod = SortMethod::"Shelf/Bin No." THEN
+        CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE DueDateOnAfterValidate@19011747();
+    BEGIN
+      IF GetActualSortMethod = SortMethod::"Due Date" THEN
+        CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,174 @@
+﻿OBJECT Page 9801 User Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzerberechtigungssätze;
+               ENU=User Permission Sets];
+    SourceTable=Table2000000053;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       IF User."User Name" <> '' THEN
+                         CurrPage.CAPTION := User."User Name";
+                       PermissionEditable := ISNULLGUID("App ID");
+                     END;
+
+    OnNewRecord=BEGIN
+                  IF User.GET("User Security ID") THEN;
+                  PermissionEditable := ISNULLGUID("App ID");
+                  CALCFIELDS("App Name","Role Name");
+                END;
+
+    OnInsertRecord=BEGIN
+                     User.TESTFIELD("User Name");
+                     PermissionEditable := ISNULLGUID("App ID");
+                     CALCFIELDS("App Name","Role Name");
+                   END;
+
+    OnModifyRecord=BEGIN
+                     PermissionEditable := ISNULLGUID("App ID");
+                     CALCFIELDS("App Name","Role Name");
+                   END;
+
+    OnDeleteRecord=VAR
+                     UserGroupAccessControl@1000 : Record 9002;
+                   BEGIN
+                     UserGroupAccessControl.SETFILTER("User Group Code",'<>%1','');
+                     UserGroupAccessControl.SETRANGE("User Security ID","User Security ID");
+                     UserGroupAccessControl.SETRANGE("Role ID","Role ID");
+                     UserGroupAccessControl.SETRANGE("Company Name","Company Name");
+                     IF UserGroupAccessControl.FINDFIRST THEN
+                       ERROR(InUserGroupErr,UserGroupAccessControl."User Group Code");
+                     PermissionEditable := ISNULLGUID("App ID");
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 7       ;    ;ActionContainer;
+                      Name=PermissionActions;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=Permissions;
+                      ShortCutKey=Shift+Ctrl+p;
+                      CaptionML=[DEU=Zugriffsrechte;
+                                 ENU=Permissions];
+                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
+                                 ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9803;
+                      RunPageLink=Role ID=FIELD(Role ID);
+                      Enabled=PermissionEditable;
+                      Image=Permission }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                CaptionML=[DEU=Benutzerzugriffsrechte;
+                           ENU=User Permissions];
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=PermissionSet;
+                CaptionML=[DEU=Berechtigungssatz;
+                           ENU=Permission Set];
+                ToolTipML=[DEU=Gibt die ID einer Sicherheitsrolle an, die dieser Windows-Anmeldung in der aktuellen Datenbank zugewiesen wurde.;
+                           ENU=Specifies the ID of a security role that has been assigned to this Windows login in the current database.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Role ID";
+                OnValidate=VAR
+                             AggregatePermissionSet@1000 : Record 2000000167;
+                           BEGIN
+                             // If the user used the lookup, skip validation
+                             IF SkipValidation THEN BEGIN
+                               SkipValidation := FALSE;
+                               EXIT;
+                             END;
+
+                             // Get the Scope and App ID for a matching Role ID
+                             AggregatePermissionSet.SETRANGE("Role ID","Role ID");
+                             AggregatePermissionSet.FINDFIRST;
+
+                             IF AggregatePermissionSet.COUNT > 1 THEN
+                               ERROR(MultipleRoleIDErr,"Role ID");
+
+                             Scope := AggregatePermissionSet.Scope;
+                             "App ID" := AggregatePermissionSet."App ID";
+
+                             CALCFIELDS("App Name","Role Name");
+
+                             SkipValidation := FALSE; // re-enable validation
+                           END;
+
+                OnLookup=VAR
+                           PermissionSetLookupRecord@1002 : Record 2000000167;
+                           PermissionSetLookup@1001 : Page 9841;
+                         BEGIN
+                           PermissionSetLookup.LOOKUPMODE := TRUE;
+                           IF PermissionSetLookup.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             PermissionSetLookup.GETRECORD(PermissionSetLookupRecord);
+                             Scope := PermissionSetLookupRecord.Scope;
+                             "App ID" := PermissionSetLookupRecord."App ID";
+                             "Role ID" := PermissionSetLookupRecord."Role ID";
+                             CALCFIELDS("App Name","Role Name");
+                             SkipValidation := TRUE;
+                           END;
+                         END;
+                          }
+
+    { 4   ;2   ;Field     ;
+                Name=Description;
+                DrillDown=No;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ToolTipML=[DEU=Gibt den Namen der Sicherheitsrolle an, die für diese Windows-Anmeldung in der aktuellen Datenbank vergeben wurde.;
+                           ENU=Specifies the name of the security role that has been given to this Windows login in the current database.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Role Name";
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                Name=Company;
+                CaptionML=[DEU=Mandant;
+                           ENU=Company];
+                ToolTipML=[DEU=Gibt den Namen des Unternehmens an, auf das die Rolle für diese Windows-Anmeldung beschränkt ist.;
+                           ENU=Specifies the name of the company that this role is limited to for this Windows login.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Company Name" }
+
+    { 6   ;2   ;Field     ;
+                Name=ExtensionName;
+                DrillDown=No;
+                CaptionML=[DEU=Erweiterungsname;
+                           ENU=Extension Name];
+                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
+                           ENU=Specifies the name of the extension.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="App Name";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      User@1000 : Record 2000000120;
+      InUserGroupErr@1001 : TextConst '@@@="%1=a user group code, e.g. ADMIN or SALESDEPT";DEU=Sie können diesen Berechtigungssatz nicht entfernen, da er Teil der Benutzergruppe %1 ist.;ENU=You cannot remove this permission set because it is included in user group %1.';
+      PermissionEditable@1002 : Boolean;
+      MultipleRoleIDErr@1003 : TextConst '@@@=%1 will be replaced with a Role ID code value from the Permission Set table;DEU=Der Berechtigungssatz %1 ist in diesem Kontext mehrfach definiert. Wählen Sie über die Suchschaltfläche den relevanten Berechtigungssatz aus.;ENU=The permission set %1 is defined multiple times in this context. Use the lookup button to select the relevant permission set.';
+      SkipValidation@1004 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

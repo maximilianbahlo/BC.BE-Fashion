@@ -1,0 +1,159 @@
+﻿OBJECT Page 1306 O365 Tour Complete
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tour abgeschlossen;
+               ENU=Tour Complete];
+    SourceTable=Table1309;
+    PageType=NavigatePage;
+    OnInit=BEGIN
+             SETRANGE("User ID",USERID);
+           END;
+
+    OnOpenPage=BEGIN
+                 CurrentPage := 1;
+                 IF UserTours.IsAvailable THEN BEGIN
+                   UserTours := UserTours.Create;
+                   UserTours.StopUserTour;
+                 END;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF ShowToursWizard THEN
+                         EXIT(TRUE);
+
+                       IF "Tour Completed" THEN BEGIN
+                         "Tour in Progress" := FALSE;
+                         MODIFY;
+                         EXIT(TRUE);
+                       END;
+
+                       EXIT(ConfirmClosingOfTheWizard);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateImageAndBodyText;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 19      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 14      ;1   ;Action    ;
+                      Name=ReturnToGettingStarted;
+                      CaptionML=[DEU=Zurück zu den ersten Schritten;
+                                 ENU=Return to Getting Started];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=VAR
+                                 DummyO365GettingStarted@1000 : Page 1309;
+                               BEGIN
+                                 ShowToursWizard := TRUE;
+                                 CurrPage.CLOSE;
+                                 "Current Page" := DummyO365GettingStarted.GetNextPageID(1,"Current Page");
+                                 MODIFY;
+
+                                 PAGE.RUN(PAGE::"O365 Getting Started");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Visible=CurrentPage = 1;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 35  ;2   ;Field     ;
+                Name=Image1;
+                CaptionML=[DEU=Bild1;
+                           ENU=Image1];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ImageO365GettingStartedPageData.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 5   ;2   ;Group     ;
+                Name=Page1Group;
+                CaptionML=[DEU=Das war's schon!;
+                           ENU=That's it];
+                GroupType=Group }
+
+    { 16  ;3   ;Field     ;
+                Name=BodyText1;
+                CaptionML=[DEU=Text1;
+                           ENU=BodyText1];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      ImageO365GettingStartedPageData@1000 : Record 1308;
+      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      BodyText@1005 : BigText;
+      ExitWizardQst@1002 : TextConst 'DEU=Möchten Sie die Erste-Schritte-Tour wirklich beenden?;ENU=Are you sure that you want to exit the Getting Started tour?';
+      ExitWizardInstructionTxt@1016 : TextConst 'DEU=\\Sie können die Erste Schritte-Tour später jederzeit über die Startseite fortsetzen.;ENU=\\You can always resume the Getting Started tour later from the Home page.';
+      ShowToursWizard@1001 : Boolean;
+      CurrentPage@1003 : Integer;
+
+    LOCAL PROCEDURE MarkWizardAsDone@7();
+    BEGIN
+      "Tour in Progress" := FALSE;
+      "Tour Completed" := TRUE;
+      MODIFY;
+
+      IF UserTours.IsAvailable THEN BEGIN
+        UserTours := UserTours.Create;
+        UserTours.StopNotifyShowTourWizard;
+      END;
+    END;
+
+    LOCAL PROCEDURE ConfirmClosingOfTheWizard@38() : Boolean;
+    VAR
+      ConfirmQst@1000 : Text;
+    BEGIN
+      ConfirmQst := ExitWizardQst + ExitWizardInstructionTxt;
+      IF NOT CONFIRM(ConfirmQst) THEN
+        EXIT(FALSE);
+
+      MarkWizardAsDone;
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE UpdateImageAndBodyText@25();
+    VAR
+      BodyTextO365GettingStartedPageData@1000 : Record 1308;
+      TextInStream@1001 : InStream;
+    BEGIN
+      ImageO365GettingStartedPageData.GetPageImage(
+        ImageO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete");
+      IF BodyTextO365GettingStartedPageData.GetPageBodyText(
+           BodyTextO365GettingStartedPageData,CurrentPage,PAGE::"O365 Tour Complete")
+      THEN BEGIN
+        BodyTextO365GettingStartedPageData."Body Text".CREATEINSTREAM(TextInStream,TEXTENCODING::UTF8);
+        BodyText.READ(TextInStream);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,213 @@
+﻿OBJECT Page 5134 Contact Duplicates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontaktdubletten;
+               ENU=Contact Duplicates];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5085;
+    DataCaptionFields=Contact No.;
+    PageType=List;
+    OnAfterGetCurrRecord=BEGIN
+                           Cont.GET("Contact No.");
+                           Cont2.GET("Duplicate Contact No.");
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, für den eine Dublette gefunden wurde.;
+                           ENU=Specifies the number of the contact for which a duplicate has been found.];
+                ApplicationArea=#All;
+                SourceExpr="Contact No." }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an, für den eine Dublette gefunden wurde.;
+                           ENU=Specifies the name of the contact for which a duplicate has been found.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Contact Name" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontaktnummer der Dublette an, die gefunden wurde.;
+                           ENU=Specifies the contact number of the duplicate that was found.];
+                ApplicationArea=#All;
+                SourceExpr="Duplicate Contact No." }
+
+    { 8   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an, der als mögliche Dublette erkannt wurde.;
+                           ENU=Specifies the name of the contact that has been identified as a possible duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Duplicate Contact Name";
+                DrillDownPageID=Contact Card }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die beiden Kontakte keine tatsächlichen Dubletten, sondern akzeptierte Kontakte sind.;
+                           ENU=Specifies that the two contacts are not true duplicates, but separate contacts.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Separate Contacts";
+                OnValidate=BEGIN
+                             SeparateContactsOnAfterValidat;
+                           END;
+                            }
+
+    { 18  ;1   ;Group      }
+
+    { 1902205101;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1900206201;3;Group  ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address] }
+
+    { 19  ;4   ;Field     ;
+                CaptionML=[DEU=Kontakt;
+                           ENU=Contact];
+                ToolTipML=[DEU=Gibt den Kontakt an.;
+                           ENU=Specifies the contact.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont.Address;
+                Editable=FALSE }
+
+    { 21  ;4   ;Field     ;
+                CaptionML=[DEU=Dublette;
+                           ENU=Duplicate];
+                ToolTipML=[DEU=Gibt Informationen für die Dublette an.;
+                           ENU=Specifies information for the duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont2.Address;
+                Editable=FALSE }
+
+    { 1900545401;3;Group  ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code] }
+
+    { 27  ;4   ;Field     ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Kontaktdublette an.;
+                           ENU=Specifies the post code of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont."Post Code";
+                Editable=FALSE }
+
+    { 28  ;4   ;Field     ;
+                CaptionML=[DEU=PLZ-Code;
+                           ENU=Post Code];
+                ToolTipML=[DEU=Gibt die Postleitzahl der Kontaktdublette an.;
+                           ENU=Specifies the post code of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont2."Post Code";
+                Editable=FALSE }
+
+    { 1903098901;3;Group  ;
+                CaptionML=[DEU=Ort;
+                           ENU=City] }
+
+    { 36  ;4   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                ToolTipML=[DEU=Gibt den Ort der Kontaktdublette an.;
+                           ENU=Specifies the city of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont.City;
+                Editable=FALSE }
+
+    { 37  ;4   ;Field     ;
+                CaptionML=[DEU=Ort;
+                           ENU=City];
+                ToolTipML=[DEU=Gibt den Ort der Kontaktdublette an.;
+                           ENU=Specifies the city of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont2.City;
+                Editable=FALSE }
+
+    { 1901742201;3;Group  ;
+                CaptionML=[DEU=Telefonnr.;
+                           ENU=Phone No.] }
+
+    { 30  ;4   ;Field     ;
+                CaptionML=[DEU=Telefonnr.;
+                           ENU=Phone No.];
+                ToolTipML=[DEU=Gibt die Telefonnummer der Kontaktdublette an.;
+                           ENU=Specifies the phone number of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont."Phone No.";
+                Editable=FALSE }
+
+    { 31  ;4   ;Field     ;
+                CaptionML=[DEU=Telefonnr.;
+                           ENU=Phone No.];
+                ToolTipML=[DEU=Gibt die Telefonnummer der Kontaktdublette an.;
+                           ENU=Specifies the phone number of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont2."Phone No.";
+                Editable=FALSE }
+
+    { 1903867001;3;Group  ;
+                CaptionML=[DEU=USt-IdNr.;
+                           ENU=VAT Registration No.] }
+
+    { 22  ;4   ;Field     ;
+                CaptionML=[DEU=USt-IdNr.;
+                           ENU=VAT Registration No.];
+                ToolTipML=[DEU=Gibt die USt-IdNr. der Kontaktdublette an.;
+                           ENU=Specifies the VAT registration number of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont."VAT Registration No.";
+                Editable=FALSE }
+
+    { 32  ;4   ;Field     ;
+                CaptionML=[DEU=USt-IdNr.;
+                           ENU=VAT Registration No.];
+                ToolTipML=[DEU=Gibt die USt-IdNr. der Kontaktdublette an.;
+                           ENU=Specifies the VAT registration number of the contact duplicate.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=Cont2."VAT Registration No.";
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Cont@1000 : Record 5050;
+      Cont2@1001 : Record 5050;
+
+    LOCAL PROCEDURE SeparateContactsOnAfterValidat@19026038();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

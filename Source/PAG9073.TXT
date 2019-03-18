@@ -1,0 +1,207 @@
+﻿OBJECT Page 9073 Small Business Owner Act.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9060;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+                 SETFILTER("Due Date Filter",'<=%1',WORKDATE);
+                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CalculateCueFieldValues;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 10  ;1   ;Group     ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 8       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Debitor;
+                                             ENU=New Customer];
+                                  ToolTipML=[DEU=Registriert einen neuen Debitor.;
+                                             ENU=Register a new customer.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 21;
+                                  RunPageMode=Create }
+                  { 9       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Verkaufsauftrag;
+                                             ENU=New Sales Order];
+                                  ToolTipML=[DEU=Verkauft Waren oder Dienste an einen Debitor.;
+                                             ENU=Sell goods or services to a customer.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 42;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl freigegebener Verkaufsangebote an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of released sales quotes that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Released Sales Quotes";
+                DrillDownPageID=Sales Quotes }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl offener Verkaufsaufträge an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of open sales orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Open Sales Orders";
+                DrillDownPageID=Sales Order List }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl freigegebener Verkaufsaufträge an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of released sales orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Released Sales Orders";
+                DrillDownPageID=Sales Order List }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchase];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 15      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Bestellung;
+                                             ENU=New Purchase Order];
+                                  ToolTipML=[DEU=Kauft Waren oder Dienste von einem Kreditor.;
+                                             ENU=Purchase goods or services from a vendor.];
+                                  RunObject=Page 50;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl freigegebener Bestellungen an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of released purchase orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Released Purchase Orders";
+                DrillDownPageID=Purchase Order List }
+
+    { 16  ;1   ;Group     ;
+                CaptionML=[DEU=Forderungen;
+                           ENU=Receivables];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 24      ;0   ;Action    ;
+                                  CaptionML=[DEU=Zahlungseingangs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Cash Receipt Journal];
+                                  ToolTipML=[DEU=Registriert erhaltene Zahlungen in einem Zahlungseingangs Buch.-Blatt, das bereits Buch.-Blattzeilen enthalten kann.;
+                                             ENU=Register received payments in a cash receipt journal that may already contain journal lines.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 255 }
+                  { 25      ;0   ;Action    ;
+                                  CaptionML=[DEU=Navigate;
+                                             ENU=Navigate];
+                                  ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
+                                             ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 344;
+                                  Image=Navigate }
+                }
+                 }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl überfälliger Verkaufsrechnungen an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of overdue sales invoices that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Overdue Sales Documents";
+                DrillDownPageID=Customer Ledger Entries }
+
+    { 20  ;2   ;Field     ;
+                Name=SOShippedNotInvoiced;
+                CaptionML=[DEU=Verkaufsaufträge - Nicht fakt. Lieferungen;
+                           ENU=SOs Shipped Not Invoiced];
+                ToolTipML=[DEU=Gibt die Anzahl gelieferter und nicht fakturierter Verkaufsaufträge an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of shipped and not invoiced sales orders that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="SOs Shipped Not Invoiced";
+                DrillDownPageID=Sales Order List;
+                OnDrillDown=BEGIN
+                              ShowSalesOrdersShippedNotInvoiced;
+                            END;
+                             }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl gesperrter Debitoren an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of blocked customers that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Customers - Blocked";
+                DrillDownPageID=Customer List }
+
+    { 26  ;1   ;Group     ;
+                CaptionML=[DEU=Verbindlichkeiten;
+                           ENU=Payables];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 32      ;0   ;Action    ;
+                                  CaptionML=[DEU=Zahlungsausgangs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Payment Journal];
+                                  ToolTipML=[DEU=Bezahlt Ihre Kreditoren durch das automatische Ausfüllen des Zahlungsausgangs Buch.-Blatt entsprechend den fälligen Zahlungen und exportiert unter Umständen alle Zahlungen zur automatischen Verarbeitung an Ihre Bank.;
+                                             ENU=Pay your vendors by filling the payment journal automatically according to payments due, and potentially export all payment to your bank for automatic processing.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 256 }
+                  { 33      ;0   ;Action    ;
+                                  CaptionML=[DEU=Bankkontoabstimmung bearbeiten;
+                                             ENU=Edit Bank Acc. Reconciliation];
+                                  ToolTipML=[DEU=Stimmt Banktransaktionen mit Bankposten ob, um sicherzustellen, dass Ihr Bankkonto in Dynamics NAV Ihre tatsächliche Liquidität anzeigt.;
+                                             ENU=Reconcile bank transactions with bank account ledger entries to ensure that your bank account in Dynamics NAV reflects your actual liquidity.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 379 }
+                }
+                 }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einkaufsrechnungen an, die im Rollencenter "Geschäftsführer" im Stapel "Auftrag" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of purchase invoices that are displayed in the Order Cue in the Business Manager Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Purchase Documents Due Today";
+                DrillDownPageID=Vendor Ledger Entries }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Kreditoren mit wartenden Zahlungen an, die im Rollencenter im Stapel "Besitzer eines kleinen Unternehmens" angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of vendors with payments on hold that are displayed in the Small Business Owner Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendors - Payment on Hold";
+                DrillDownPageID=Vendor List }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CalculateCueFieldValues@6();
+    BEGIN
+      IF FIELDACTIVE("SOs Shipped Not Invoiced") THEN
+        "SOs Shipped Not Invoiced" := CountSalesOrdersShippedNotInvoiced;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

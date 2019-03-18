@@ -1,0 +1,273 @@
+﻿OBJECT Page 6645 Purch Return Order Arc Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5110;
+    SourceTableView=WHERE(Document Type=CONST(Return Order));
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1906874004;2 ;Action    ;
+                      Name=Dimensions;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1907838004;2 ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowLineComments;
+                               END;
+                                }
+      { 1905483604;2 ;Action    ;
+                      CaptionML=[DEU=&Belegzeilenverfolgung;
+                                 ENU=Document &Line Tracking];
+                      Image=Navigate;
+                      OnAction=BEGIN
+                                 ShowDocumentLineTracking;
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Name=DeferralSchedule;
+                      CaptionML=[DEU=Abgrenzungsplan;
+                                 ENU=Deferral Schedule];
+                      Image=PaymentPeriod;
+                      OnAction=BEGIN
+                                 ShowDeferrals;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Cross-Reference No.";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr=Nonstock;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Drop Shipment";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Return Reason Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 22  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Unit of Measure Code" }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Direct Unit Cost" }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Indirect Cost %";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                SourceExpr="Unit Price (LCY)";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Line Amount" }
+
+    { 40  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Line Discount %" }
+
+    { 42  ;2   ;Field     ;
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                SourceExpr="Inv. Discount Amount";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Receive" }
+
+    { 50  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quantity Received" }
+
+    { 52  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Qty. to Invoice" }
+
+    { 54  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Quantity Invoiced" }
+
+    { 56  ;2   ;Field     ;
+                SourceExpr="Allow Item Charge Assignment";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                SourceExpr="Requested Receipt Date";
+                Visible=FALSE }
+
+    { 64  ;2   ;Field     ;
+                SourceExpr="Promised Receipt Date";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                SourceExpr="Planned Receipt Date" }
+
+    { 68  ;2   ;Field     ;
+                SourceExpr="Expected Receipt Date" }
+
+    { 70  ;2   ;Field     ;
+                SourceExpr="Order Date" }
+
+    { 72  ;2   ;Field     ;
+                SourceExpr="Lead Time Calculation";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 76  ;2   ;Field     ;
+                SourceExpr="Planning Flexibility";
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                SourceExpr="Prod. Order Line No.";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                SourceExpr="Prod. Order No.";
+                Visible=FALSE }
+
+    { 82  ;2   ;Field     ;
+                SourceExpr="Operation No.";
+                Visible=FALSE }
+
+    { 84  ;2   ;Field     ;
+                SourceExpr="Work Center No.";
+                Visible=FALSE }
+
+    { 86  ;2   ;Field     ;
+                SourceExpr=Finished;
+                Visible=FALSE }
+
+    { 90  ;2   ;Field     ;
+                SourceExpr="Inbound Whse. Handling Time";
+                Visible=FALSE }
+
+    { 92  ;2   ;Field     ;
+                SourceExpr="Blanket Order No.";
+                Visible=FALSE }
+
+    { 94  ;2   ;Field     ;
+                SourceExpr="Blanket Order Line No.";
+                Visible=FALSE }
+
+    { 96  ;2   ;Field     ;
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                SourceExpr="Deferral Code" }
+
+    { 5   ;2   ;Field     ;
+                SourceExpr="Returns Deferral Start Date" }
+
+    { 98  ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 100 ;2   ;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      DocumentLineTracking@1140000 : Page 5005399;
+
+    PROCEDURE ShowDocumentLineTracking@1140000();
+    BEGIN
+      CLEAR(DocumentLineTracking);
+      DocumentLineTracking.SetDoc(9,"Document No.","Line No.","Blanket Order No.","Blanket Order Line No.",'',0);
+      DocumentLineTracking.RUNMODAL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

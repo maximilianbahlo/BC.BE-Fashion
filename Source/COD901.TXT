@@ -1,0 +1,40 @@
+﻿OBJECT Codeunit 901 Assembly-Post (Yes/No)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    TableNo=900;
+    OnRun=BEGIN
+            AssemblyHeader.COPY(Rec);
+            Code;
+            Rec := AssemblyHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      AssemblyHeader@1000 : Record 900;
+      Text000@1002 : TextConst 'DEU=Möchten Sie die %1 buchen?;ENU=Do you want to post the %1?';
+
+    LOCAL PROCEDURE Code@1();
+    BEGIN
+      WITH AssemblyHeader DO BEGIN
+        IF NOT CONFIRM(Text000,FALSE,"Document Type") THEN
+          EXIT;
+
+        CODEUNIT.RUN(CODEUNIT::"Assembly-Post",AssemblyHeader);
+        COMMIT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

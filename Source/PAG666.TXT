@@ -1,0 +1,196 @@
+﻿OBJECT Page 666 Overdue Approval Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 458=d;
+    Editable=No;
+    CaptionML=[DEU=Überfällige Genehmigungsposten;
+               ENU=Overdue Approval Entries];
+    SourceTable=Table458;
+    PageType=List;
+    OnOpenPage=VAR
+                 UserSetup@1000 : Record 91;
+                 Filterstring@1001 : Text;
+               BEGIN
+                 IF UserSetup.GET(USERID) THEN
+                   IF NOT UserSetup."Approval Administrator" THEN BEGIN
+                     FILTERGROUP(2);
+                     Filterstring := GETFILTERS;
+                     FILTERGROUP(0);
+                     IF STRLEN(Filterstring) = 0 THEN BEGIN
+                       FILTERGROUP(2);
+                       SETCURRENTKEY("Approver ID");
+                       SETRANGE("Approver ID",UserSetup."User ID");
+                       FILTERGROUP(0);
+                     END ELSE
+                       SETCURRENTKEY("Table ID","Document Type","Document No.");
+                   END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 4       ;1   ;ActionGroup;
+                      CaptionML=[DEU=An&zeigen;
+                                 ENU=&Show];
+                      Image=View }
+      { 5       ;2   ;Action    ;
+                      CaptionML=[DEU=&Datensatz;
+                                 ENU=&Record];
+                      ToolTipML=[DEU=Öffnet den Beleg, das Buch.-Blatt oder die Karte, für den/das/die die Genehmigungsanforderung gilt.;
+                                 ENU=Open the document, journal, or card that the approval request applies to.];
+                      ApplicationArea=#Suite;
+                      Image=Document;
+                      OnAction=BEGIN
+                                 ShowRecord;
+                               END;
+                                }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Posten &ausgleichen;
+                                 ENU=&App. Entry];
+                      ToolTipML=[DEU=Öffnet den Genehmigungsposten.;
+                                 ENU=Open the approval entry.];
+                      ApplicationArea=#Suite;
+                      Image=Approvals;
+                      OnAction=BEGIN
+                                 DisplayEntry(Rec);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 28      ;1   ;Action    ;
+                      CaptionML=[DEU=Post&en löschen;
+                                 ENU=&Delete Entries];
+                      ToolTipML=[DEU=Löscht die überfälligen Genehmigungsposten.;
+                                 ENU=Delete the overdue approval entries.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserSetup@1001 : Record 91;
+                                 OverdueEntry@1000 : Record 458;
+                               BEGIN
+                                 UserSetup.GET(USERID);
+                                 IF NOT UserSetup."Approval Administrator" THEN
+                                   ERROR(MustBeAdminErr);
+                                 CurrPage.SETSELECTIONFILTER(OverdueEntry);
+                                 IF OverdueEntry.FINDFIRST THEN
+                                   OverdueEntry.DELETEALL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Genehmigung des Belegs fällig ist.;
+                           ENU=Specifies the date when the document is due for approval.];
+                ApplicationArea=#Suite;
+                SourceExpr="Due Date" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss.;
+                           ENU=Specifies the ID of the user who must approve the document.];
+                ApplicationArea=#Suite;
+                SourceExpr="Approver ID" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Genehmiger per E-Mail darüber informiert hat, dass für ihn zur Genehmigung fällige Belege vorhanden sind.;
+                           ENU=Specifies the ID of the user who sent the mail notifying the approver that they has document approvals that are overdue.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sent to ID" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Genehmiger, der den Beleg genehmigen soll, per E-Mail über die fällige Genehmigung informiert wurde.;
+                           ENU=Specifies the date when the overdue notification mail was sent to the approver who should approve the document.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sent Date" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der der Genehmiger, der den Beleg genehmigen soll, per E-Mail über die fällige Genehmigung informiert wurde.;
+                           ENU=Specifies the time when the overdue notification mail was sent to the approver who should approve the document.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sent Time" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, in der der zu genehmigende Datensatz gespeichert ist.;
+                           ENU=Specifies the ID of the table where the record that is subject to approval is stored.];
+                ApplicationArea=#Suite;
+                SourceExpr="Table ID" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ist die Art des Belegs an, für den ein Genehmigungsposten erstellt wurde. Genehmigungsposten können für die folgenden sechs unterschiedlichen Arten von Verkaufs- oder Einkaufsbelegen erstellt werden:;
+                           ENU=Specifies the type of document that an approval entry has been created for. Approval entries can be created for six different types of sales or purchase documents:];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Belegs an, der zur Genehmigung eingesendet wurde. Die Nummer wird aus dem entsprechenden Verkaufs- oder Einkaufsbeleg (z. B. eine Bestellung oder ein Verkaufsangebot) kopiert.;
+                           ENU=Specifies the number of the document that was sent for approval. The number is copied from the relevant sales or purchase document, such as a purchase order or a sales quote.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document No." }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Reihenfolge der Genehmiger fest, wenn mehrere Genehmiger an einem Genehmigungsworkflow beteiligt sind.;
+                           ENU=Specifies the order of approvers when an approval workflow involves more than one approver.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sequence No." }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Benutzers an, an den die Fälligkeitsbenachrichtigung gesendet wurde.;
+                           ENU=Specifies the email address of the user to whom the overdue notification was sent.];
+                ApplicationArea=#Suite;
+                SourceExpr="E-Mail" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      MustBeAdminErr@1002 : TextConst 'DEU=Sie müssen ein Genehmigungsadministrator sein, um diesen Eintrag zu löschen.;ENU=You must be an Approval Administrator to delete this entry.';
+
+    LOCAL PROCEDURE DisplayEntry@1(OverdueApprovalEntry@1000 : Record 458);
+    VAR
+      ApprovalEntry@1001 : Record 454;
+      AppEntryForm@1002 : Page 658;
+    BEGIN
+      ApprovalEntry.SETRANGE("Table ID",OverdueApprovalEntry."Table ID");
+      ApprovalEntry.SETRANGE("Record ID to Approve",OverdueApprovalEntry."Record ID to Approve");
+      ApprovalEntry.SETRANGE("Sequence No.",OverdueApprovalEntry."Sequence No.");
+
+      AppEntryForm.CalledFrom;
+      AppEntryForm.SETTABLEVIEW(ApprovalEntry);
+      AppEntryForm.RUN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

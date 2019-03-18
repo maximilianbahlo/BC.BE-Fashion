@@ -1,0 +1,51 @@
+﻿OBJECT Table 291 Shipping Agent
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code,Name;
+    OnDelete=VAR
+               ShippingAgentServices@1000 : Record 5790;
+             BEGIN
+               ShippingAgentServices.SETRANGE("Shipping Agent Code",Code);
+               ShippingAgentServices.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Zusteller;
+               ENU=Shipping Agent];
+    LookupPageID=Page428;
+    DrillDownPageID=Page428;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Internet Address    ;Text250       ;ExtendedDatatype=URL;
+                                                   CaptionML=[DEU=Internet Adresse;
+                                                              ENU=Internet Address] }
+    { 4   ;   ;Account No.         ;Text30        ;CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

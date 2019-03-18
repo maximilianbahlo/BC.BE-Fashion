@@ -1,0 +1,198 @@
+﻿OBJECT Page 9014 Job Resource Manager RC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 7       ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcen&statistik;
+                                 ENU=Resource &Statistics];
+                      RunObject=Report 1105;
+                      Image=Report }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcen&verwendung;
+                                 ENU=Resource &Utilization];
+                      RunObject=Report 1106;
+                      Image=Report }
+      { 9       ;1   ;Action    ;
+                      CaptionML=[DEU=Ressource - VK-&Preisliste;
+                                 ENU=Resource - &Price List];
+                      RunObject=Report 1101;
+                      Image=Report }
+      { 11      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressource - K&ostenanalyse;
+                                 ENU=Resource - Cost &Breakdown];
+                      RunObject=Report 1107;
+                      Image=Report }
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 13      ;1   ;Action    ;
+                      Name=Resources;
+                      CaptionML=[DEU=Ressourcen;
+                                 ENU=Resources];
+                      RunObject=Page 77 }
+      { 14      ;1   ;Action    ;
+                      Name=ResourcesPeople;
+                      CaptionML=[DEU=Personen;
+                                 ENU=People];
+                      RunObject=Page 77;
+                      RunPageView=WHERE(Type=FILTER(Person)) }
+      { 15      ;1   ;Action    ;
+                      Name=ResourcesMachines;
+                      CaptionML=[DEU=Maschinen;
+                                 ENU=Machines];
+                      RunObject=Page 77;
+                      RunPageView=WHERE(Type=FILTER(Machine)) }
+      { 20      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcengruppen;
+                                 ENU=Resource Groups];
+                      RunObject=Page 72 }
+      { 35      ;1   ;Action    ;
+                      Name=ResourceJournals;
+                      CaptionML=[DEU=Ressourcen Buch.-Blätter;
+                                 ENU=Resource Journals];
+                      RunObject=Page 272;
+                      RunPageView=WHERE(Recurring=CONST(No)) }
+      { 36      ;1   ;Action    ;
+                      Name=RecurringResourceJournals;
+                      CaptionML=[DEU=Wiederk. Ressource Buch.-Blätter;
+                                 ENU=Recurring Resource Journals];
+                      RunObject=Page 272;
+                      RunPageView=WHERE(Recurring=CONST(Yes)) }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=Projekte;
+                                 ENU=Jobs];
+                      RunObject=Page 89;
+                      Image=Job }
+      { 1       ;1   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen;
+                                 ENU=Time Sheets];
+                      RunObject=Page 951 }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen für Manager;
+                                 ENU=Manager Time Sheets];
+                      RunObject=Page 953 }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 61      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration];
+                      Image=Administration }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen Einst.-Pr.;
+                                 ENU=Resource Costs];
+                      RunObject=Page 203 }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen VK-Preise;
+                                 ENU=Resource Prices];
+                      RunObject=Page 204 }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenservicegebiete;
+                                 ENU=Resource Service Zones];
+                      RunObject=Page 6021;
+                      Image=Resource }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenlagerorte;
+                                 ENU=Resource Locations];
+                      RunObject=Page 6015;
+                      Image=Resource }
+      { 34      ;2   ;Action    ;
+                      CaptionML=[DEU=Arbeitstypen;
+                                 ENU=Work Types];
+                      RunObject=Page 208 }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;Separator ;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks];
+                      IsHeader=Yes }
+      { 2       ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcenpreise ju&stieren;
+                                 ENU=Adjust R&esource Costs/Prices];
+                      RunObject=Report 1195;
+                      Image=Report }
+      { 16      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcen-VK-Preisv&orschläge;
+                                 ENU=Resource P&rice Changes];
+                      RunObject=Page 493;
+                      Image=ResourcePrice }
+      { 3       ;1   ;Action    ;
+                      CaptionML=[DEU=Res.-VK-Pre&isvorschlag von Ressource;
+                                 ENU=Resource Pr&ice Chg from Resource];
+                      RunObject=Report 1191;
+                      Image=Report }
+      { 5       ;1   ;Action    ;
+                      CaptionML=[DEU=Res.-VK-Preisvorschlag &von VK-Preisen;
+                                 ENU=Resource Pri&ce Chg from Prices];
+                      RunObject=Report 1192;
+                      Image=Report }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=Res.-VK-Preisvorschläge übern&ehmen;
+                                 ENU=I&mplement Resource Price Changes];
+                      RunObject=Report 1193;
+                      Image=ImplementPriceChange }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                                 ENU=Create Time Sheets];
+                      RunObject=Report 950;
+                      Image=NewTimesheet }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 1904257908;2;Part   ;
+                PagePartID=Page9067;
+                PartType=Page }
+
+    { 1907692008;2;Part   ;
+                PagePartID=Page9150;
+                PartType=Page }
+
+    { 1900724708;1;Group   }
+
+    { 19  ;2   ;Part      ;
+                PagePartID=Page675;
+                Visible=false;
+                PartType=Page }
+
+    { 18  ;2   ;Part      ;
+                PagePartID=Page972;
+                PartType=Page }
+
+    { 22  ;2   ;Part      ;
+                PagePartID=Page681;
+                PartType=Page }
+
+    { 1903012608;2;Part   ;
+                PagePartID=Page9175;
+                PartType=Page }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

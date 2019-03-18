@@ -1,0 +1,50 @@
+﻿OBJECT Page 69 Sales Comment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bemerkungsübersicht;
+               ENU=Comment List];
+    LinksAllowed=No;
+    SourceTable=Table44;
+    DataCaptionFields=Document Type,No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Angebots, Auftrags, der Rechnung oder der Gutschrift an, auf die sich die Bemerkung bezieht.;
+                           ENU=Specifies the document number of the quote, order, invoice, or credit memo to which the comment applies.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
+                           ENU=Specifies the date the comment was created.];
+                SourceExpr=Date }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die eigentliche Bemerkung an.;
+                           ENU=Specifies the comment itself.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

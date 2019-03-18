@@ -1,0 +1,174 @@
+﻿OBJECT Page 7338 Posted Whse. Shipment Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table7323;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1903098904;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Herkunftsbeleg;
+                                 ENU=Posted Source Document];
+                      Image=PostedOrder;
+                      OnAction=BEGIN
+                                 ShowPostedSourceDoc;
+                               END;
+                                }
+      { 1900545304;2 ;Action    ;
+                      CaptionML=[DEU=Logistikbelegzeile;
+                                 ENU=Whse. Document Line];
+                      Image=Line;
+                      OnAction=BEGIN
+                                 ShowWhseLine;
+                               END;
+                                }
+      { 1901991704;2 ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhaltsübersicht;
+                                 ENU=Bin Contents List];
+                      Image=BinContent;
+                      OnAction=BEGIN
+                                 ShowBinContents;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Zeile bezieht.;
+                           ENU=Specifies the type of document to which the line relates.];
+                SourceExpr="Source Document";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsnummer des Belegs an, aus dem die Zeile stammt.;
+                           ENU=Specifies the source number of the document from which the line originates.];
+                SourceExpr="Source No.";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftszeilennummer des Belegs an, aus dem der Posten stammt.;
+                           ENU=Specifies the source line number of the document from which the entry originates.];
+                SourceExpr="Source Line No.";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Ziels an, das mit der gebuchten Warenausgangszeile verknüpft ist.;
+                           ENU=Specifies the type of destination associated with the posted warehouse shipment line.];
+                SourceExpr="Destination Type";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors, Kreditors oder Lagerorts an, an den die Artikel geliefert wurden.;
+                           ENU=Specifies the number of the customer, vendor, or location to which the items have been shipped.];
+                SourceExpr="Destination No.";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, die versendet wurde.;
+                           ENU=Specifies the number of the item that has been shipped.];
+                SourceExpr="Item No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variantennummer des Artikels in der Zeile an, wenn vorhanden.;
+                           ENU=Specifies the variant number of the item on the line, if any.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies the description of the item on the line.];
+                SourceExpr=Description }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zweite Beschreibung des Artikels in der Zeile an, falls vorhanden.;
+                           ENU=Specifies the a second description of the item on the line, if any.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz für diese gebuchte Lieferzeile befindet.;
+                           ENU=Specifies the code of the zone where the bin on this posted shipment line is located.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes der gebuchten Warenausgangszeile an.;
+                           ENU=Specifies the code of the bin on the posted warehouse shipment line.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
+                           ENU=Specifies the shelf number of the item for informational use.];
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die geliefert wurde.;
+                           ENU=Specifies the quantity that was shipped.];
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode der Zeile an.;
+                           ENU=Specifies the unit of measure code of the line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Versandanweisung für die gebuchte Warenausgangszeile an.;
+                           ENU=Specifies the shipping advice for the posted warehouse shipment line.];
+                SourceExpr="Shipping Advice";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      WMSMgt@1000 : Codeunit 7302;
+
+    LOCAL PROCEDURE ShowPostedSourceDoc@1();
+    BEGIN
+      WMSMgt.ShowPostedSourceDoc("Posted Source Document","Posted Source No.");
+    END;
+
+    LOCAL PROCEDURE ShowBinContents@7301();
+    VAR
+      BinContent@1000 : Record 7302;
+    BEGIN
+      BinContent.ShowBinContents("Location Code","Item No.","Variant Code","Bin Code");
+    END;
+
+    LOCAL PROCEDURE ShowWhseLine@3();
+    BEGIN
+      WMSMgt.ShowWhseDocLine(2,"Whse. Shipment No.","Whse Shipment Line No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

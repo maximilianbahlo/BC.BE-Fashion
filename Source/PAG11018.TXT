@@ -1,0 +1,92 @@
+﻿OBJECT Page 11018 Transmission Log Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Übertragungsprotokollposten;
+               ENU=Transmission Log Entries];
+    SourceTable=Table11012;
+    DataCaptionFields=Sales VAT Adv. Notif. No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140018 ;1   ;Action    ;
+                      CaptionML=[DEU=An&zeigen;
+                                 ENU=&Show];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Show;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Umsatzsteuervoranmeldung an, für die der Eintrag erstellt wurde.;
+                           ENU=Specifies the number of the Sales VAT Advance Notification for which the entry was created.];
+                SourceExpr="Sales VAT Adv. Notif. No.";
+                Visible=FALSE }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der Übertragung an. Der Eintrag wurde zu diesem Datum erstellt.;
+                           ENU=Specifies the date of the transmission. The entry was created on this date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Transmission Date" }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt die Kennung des Benutzers an, der die Übertragung der in diesem Eintrag erfassten Umsatzsteuervoranmeldung vorgenommen hat.;
+                           ENU=Specifies the ID of the user who performed the transmission of the sales VAT advance notification that is recorded in this entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID" }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Übertragung erfolgreich war oder nicht.;
+                           ENU=Specifies whether the transmission was successful or not.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Transmission successful" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den ersten Fehlercode an, der von der Steuerbehörde oder der externen Komponente, mit der die Übertragung verarbeitet wird, zurückgegeben wurde.;
+                           ENU=Specifies the first error code returned from the tax authority or the external component that handles the transmission.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Return Code" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt die erste Textbeschreibung an, die von der Steuerbehörde oder der externen Komponente, mit der die Übertragung verarbeitet wird, zurückgegeben wurde.;
+                           ENU=Specifies the first error text description returned from the tax authority or the external component that handles the transmission.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Return Text" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die dem Posten zugewiesene Nummer an.;
+                           ENU=Specifies the number assigned to the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

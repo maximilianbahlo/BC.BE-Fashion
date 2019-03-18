@@ -1,0 +1,60 @@
+﻿OBJECT Codeunit 5915 Customer-Notify by Email
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5900;
+    OnRun=BEGIN
+            ServHeader := Rec;
+            NotifyByEMailWhenServiceIsDone;
+            Rec := ServHeader;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Wir haben die Ausführung des Serviceauftrags %1 abgeschlossen.;ENU=We have finished carrying out service order %1.';
+      Text001@1001 : TextConst 'DEU=Sie können Ihre gewarteten Artikel zu jedem beliebigen Zeitpunkt wieder abholen.;ENU=You can collect your serviced items when it is convenient for you.';
+      Text002@1002 : TextConst 'DEU=Der Debitor wird wie gewünscht benachrichtigt, da der Serviceauftrag %1 nun den Status %2 hat.;ENU=The customer will be notified as requested because service order %1 is now %2.';
+      ServHeader@1003 : Record 5900;
+
+    LOCAL PROCEDURE NotifyByEMailWhenServiceIsDone@1();
+    VAR
+      ServEmailQueue@1000 : Record 5935;
+    BEGIN
+      IF ServHeader."Notify Customer" <> ServHeader."Notify Customer"::"By Email" THEN
+        EXIT;
+
+      ServEmailQueue.INIT;
+      IF ServHeader."Ship-to Code" <> '' THEN
+        ServEmailQueue."To Address" := ServHeader."Ship-to E-Mail";
+      IF ServEmailQueue."To Address" = '' THEN
+        ServEmailQueue."To Address" := ServHeader."E-Mail";
+      IF ServEmailQueue."To Address" = '' THEN
+        EXIT;
+
+      ServEmailQueue."Copy-to Address" := '';
+      ServEmailQueue."Subject Line" := STRSUBSTNO(Text000,ServHeader."No.");
+      ServEmailQueue."Body Line" := Text001;
+      ServEmailQueue."Attachment Filename" := '';
+      ServEmailQueue."Document Type" := ServEmailQueue."Document Type"::"Service Order";
+      ServEmailQueue."Document No." := ServHeader."No.";
+      ServEmailQueue.Status := ServEmailQueue.Status::" ";
+      ServEmailQueue.INSERT(TRUE);
+      ServEmailQueue.ScheduleInJobQueue;
+      MESSAGE(
+        Text002,
+        ServHeader."No.",ServHeader.Status);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

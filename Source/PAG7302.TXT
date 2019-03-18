@@ -1,0 +1,170 @@
+﻿OBJECT Page 7302 Bins
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerplätze;
+               ENU=Bins];
+    SourceTable=Table7354;
+    DataCaptionExpr=GetCaption;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  IF GETFILTER("Zone Code") <> '' THEN
+                    "Zone Code" := GETFILTER("Zone Code");
+                  SetUpNewLine;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 29      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Lagerplatz;
+                                 ENU=&Bin];
+                      Image=Bins }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=&Inhalt;
+                                 ENU=&Contents];
+                      RunObject=Page 7304;
+                      RunPageLink=Location Code=FIELD(Location Code),
+                                  Zone Code=FIELD(Zone Code),
+                                  Bin Code=FIELD(Code);
+                      Image=BinContent }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, von dem aus Sie das Fenster "Lagerplätze" geöffnet haben.;
+                           ENU=Specifies the location from which you opened the Bins window.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der den Lagerplatz eindeutig beschreibt.;
+                           ENU=Specifies a code that uniquely describes the bin.];
+                SourceExpr=Code }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz befindet.;
+                           ENU=Specifies the code of the zone in which the bin is located.];
+                SourceExpr="Zone Code";
+                Visible=FALSE;
+                Editable=TRUE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Lagerplatzes an.;
+                           ENU=Specifies a description of the bin.];
+                SourceExpr=Description }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerplatzart an, die für den Lagerplatz gilt.;
+                           ENU=Specifies the code of the bin type that applies to the bin.];
+                SourceExpr="Bin Type Code";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerklasse an, die sich auf den Lagerplatz bezieht.;
+                           ENU=Specifies the code of the warehouse class that applies to the bin.];
+                SourceExpr="Warehouse Class Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Umlagerung eines Artikels oder Lagerplatzinhalts in oder von diesem Lagerplatz gesperrt ist.;
+                           ENU=Specifies how the movement of an item, or bin content, into or out of this bin, is blocked.];
+                SourceExpr="Block Movement";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             IF "Block Movement" <> xRec."Block Movement" THEN
+                               IF NOT CONFIRM(Text004,FALSE) THEN
+                                 ERROR('');
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Hilfsmittels an, das bei der Arbeit in diesem Lagerplatz erforderlich ist.;
+                           ENU=Specifies the code of the equipment needed when working in the bin.];
+                SourceExpr="Special Equipment Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität des Lagerplatzes an. Artikel in Lagerplätzen mit der höchsten Priorität (also diejenigen mit der höchsten Zahl im Feld) werden somit zuerst in die Kommissionierung einbezogen.;
+                           ENU=Specifies the ranking of the bin. Items in the highest-ranking bins (with the highest number in the field) will be picked first.];
+                SourceExpr="Bin Ranking";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das maximale Volumen an, das sich an diesem Lagerplatz befinden kann.;
+                           ENU=Specifies the maximum cubage (volume) that the bin can hold.];
+                SourceExpr="Maximum Cubage";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das maximale Gewicht an, das sich an diesem Lagerplatz befinden kann.;
+                           ENU=Specifies the maximum weight that this bin can hold.];
+                SourceExpr="Maximum Weight";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Lagerplatz keine Artikel enthält.;
+                           ENU=Specifies that the bin Specifies no items.];
+                SourceExpr=Empty }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerplatz als Zuordnungslagerplatz betrachtet wird.;
+                           ENU=Specifies if the bin is considered a cross-dock bin.];
+                SourceExpr="Cross-Dock Bin";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Mengen im Lagerplatz vor der Kommissionierung für andere Bedarfsanforderungen geschützt sind.;
+                           ENU=Specifies that quantities in the bin are protected from being picked for other demands.];
+                SourceExpr=Dedicated }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text004@1000 : TextConst 'DEU=Möchten Sie den Lagerplatzinhalt aktualisieren?;ENU=Do you want to update the bin contents?';
+
+    LOCAL PROCEDURE GetCaption@3() : Text[250];
+    VAR
+      ObjTransl@1000 : Record 377;
+      FormCaption@1005 : Text[250];
+      SourceTableName@1002 : Text[30];
+    BEGIN
+      SourceTableName := ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,14);
+      FormCaption := STRSUBSTNO('%1 %2',SourceTableName,"Location Code");
+      EXIT(FormCaption);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

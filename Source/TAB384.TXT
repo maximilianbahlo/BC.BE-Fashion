@@ -1,0 +1,45 @@
+﻿OBJECT Table 384 Reconcile CV Acc Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Deb/Kred.-Kontoabstimm.-Puffer;
+               ENU=Reconcile CV Acc Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table ID] }
+    { 2   ;   ;Currency code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency code] }
+    { 3   ;   ;Posting Group       ;Code10        ;CaptionML=[DEU=Buchungsgruppe;
+                                                              ENU=Posting Group] }
+    { 6   ;   ;Field No.           ;Integer       ;CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.] }
+    { 7   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Sachkontonr.;
+                                                              ENU=G/L Account No.] }
+  }
+  KEYS
+  {
+    {    ;Table ID,Currency code,Posting Group,Field No.;
+                                                   Clustered=Yes }
+    {    ;G/L Account No.                          }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

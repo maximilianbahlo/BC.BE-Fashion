@@ -1,0 +1,88 @@
+﻿OBJECT Page 747 VAT Clauses
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Klauseln;
+               ENU=VAT Clauses];
+    SourceTable=Table560;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      CaptionML=[DEU=&Einrichtung;
+                                 ENU=&Setup];
+                      ToolTipML=[DEU=Zeigt Kombinationen aus MwSt.-Geschäftsbuchungsgruppen und MwSt.-Produktbuchungsgruppen an oder bearbeitet sie. Füllt für jede Kombination aus MwSt.-Geschäftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe eine Zeile aus.;
+                                 ENU=View or edit combinations of Tax business posting groups and Tax product posting groups.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 472;
+                      RunPageLink=VAT Clause Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=Übe&rsetzung;
+                                 ENU=T&ranslation];
+                      ToolTipML=[DEU=Dient zum Anzeigen oder Bearbeiten von Übersetzungen für jede MwSt.-Klauselbeschreibung in verschiedenen Sprachen.;
+                                 ENU=View or edit translations for each Tax clause description in different languages.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 748;
+                      RunPageLink=VAT Clause Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Translation;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für eine MwSt.-Klausel an. Dieser wird verwendet, um eine MwSt.-Beschreibung, die einer Verkaufsrechnung, einer Gutschrift oder einem anderen Verkaufsbeleg zugeordnet ist, bereitzustellen.;
+                           ENU=Specifies the code for a VAT clause, which is used to provide a VAT description associated with a sales line on a sales invoice, credit memo, or other sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den beschreibenden Text an, der einer MwSt.-Klausel zugeordnet ist.;
+                           ENU=Specifies the descriptive text that is associated with a VAT clause.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung einer MwSt.-Klausel an.;
+                           ENU=Specifies an additional description of a VAT clause.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Description 2" }
+
+    { 6   ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 7   ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,609 @@
+﻿OBJECT Page 9015 Job Project Manager RC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 12      ;1   ;Action    ;
+                      Name=Jobs;
+                      CaptionML=[DEU=Projekte;
+                                 ENU=Jobs];
+                      ToolTipML=[DEU=Zeigt alle Projekte an.;
+                                 ENU=View all jobs.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 89;
+                      Image=Job }
+      { 53      ;1   ;Action    ;
+                      Name=JobsOnOrder;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Zeigt alle in Auftrag gegebenen Projekte an.;
+                                 ENU=View all jobs on order.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Open)) }
+      { 54      ;1   ;Action    ;
+                      Name=JobsPlannedAndQuoted;
+                      CaptionML=[DEU=Geplant und angeboten;
+                                 ENU=Planned and Quoted];
+                      ToolTipML=[DEU=Zeigt alle geplanten und angebotenen Projekte an.;
+                                 ENU=View all planned and quoted jobs.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Quote|Planning)) }
+      { 35      ;1   ;Action    ;
+                      Name=JobsCompleted;
+                      CaptionML=[DEU=Abgeschlossen;
+                                 ENU=Completed];
+                      ToolTipML=[DEU=Zeigt alle abgeschlossenen Projekte an.;
+                                 ENU=View all completed jobs.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Status=FILTER(Completed)) }
+      { 55      ;1   ;Action    ;
+                      Name=JobsUnassigned;
+                      CaptionML=[DEU=Nicht zugewiesen;
+                                 ENU=Unassigned];
+                      ToolTipML=[DEU=Zeigt alle nicht zugewiesenen Projekte an.;
+                                 ENU=View all unassigned jobs.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 89;
+                      RunPageView=WHERE(Person Responsible=FILTER('')) }
+      { 36      ;1   ;Action    ;
+                      CaptionML=[DEU=Projektaufgaben;
+                                 ENU=Job Tasks];
+                      ToolTipML=[DEU=Zeigt alle Projektaufgaben an.;
+                                 ENU=View all job tasks.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1004 }
+      { 37      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnungen;
+                                 ENU=Sales Invoices];
+                      ToolTipML=[DEU=Zeigt alle Verkaufsrechnungen an.;
+                                 ENU=View all sales invoices.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 9301;
+                      Image=Invoice }
+      { 38      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsgutschriften;
+                                 ENU=Sales Credit Memos];
+                      ToolTipML=[DEU=Zeigt alle Verkaufsgutschriften an.;
+                                 ENU=View all sales credit memos.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 9302 }
+      { 39      ;1   ;Action    ;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      ToolTipML=[DEU=Zeigt alle Bestellungen an.;
+                                 ENU=View all purchase orders.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9307 }
+      { 40      ;1   ;Action    ;
+                      CaptionML=[DEU=Einkaufsrechnungen;
+                                 ENU=Purchase Invoices];
+                      ToolTipML=[DEU=Zeigt alle Einkaufsrechnungen an.;
+                                 ENU=View all purchase invoices.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9308 }
+      { 41      ;1   ;Action    ;
+                      CaptionML=[DEU=Einkaufsgutschriften;
+                                 ENU=Purchase Credit Memos];
+                      ToolTipML=[DEU=Zeigt alle Einkaufsgutschriften an.;
+                                 ENU=View all purchase credit memos.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9309 }
+      { 42      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcen;
+                                 ENU=Resources];
+                      ToolTipML=[DEU=Zeigt alle Ressourcen an.;
+                                 ENU=View all resources.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 77 }
+      { 43      ;1   ;Action    ;
+                      CaptionML=[DEU=Ressourcengruppen;
+                                 ENU=Resource Groups];
+                      ToolTipML=[DEU=Zeigt alle Ressourcengruppen an.;
+                                 ENU=View all resource groups.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 72 }
+      { 44      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      ToolTipML=[DEU=Zeigt alle Artikel an.;
+                                 ENU=View all items.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 31;
+                      Image=Item }
+      { 45      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Zeigt alle Debitoren an.;
+                                 ENU=View all customers.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen;
+                                 ENU=Time Sheets];
+                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
+                                 ENU=View all time sheets.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 951 }
+      { 11      ;1   ;Action    ;
+                      Name=Page Manager Time Sheets;
+                      CaptionML=[DEU=Arbeitszeittabellen für Manager;
+                                 ENU=Manager Time Sheets];
+                      ToolTipML=[DEU=Öffnet die Übersicht "Arbeitszeittabelle für Manager".;
+                                 ENU=Open the Manager Time Sheet list.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 953 }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Buch.-Blätter;
+                                 ENU=Journals];
+                      Image=Journals }
+      { 18      ;2   ;Action    ;
+                      Name=JobJournals;
+                      CaptionML=[DEU=Projekt Buch.-Blätter;
+                                 ENU=Job Journals];
+                      ToolTipML=[DEU=Zeigt alle Projektbuchungsblätter an.;
+                                 ENU=View all job journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 276;
+                      RunPageView=WHERE(Recurring=CONST(No)) }
+      { 19      ;2   ;Action    ;
+                      Name=JobGLJournals;
+                      CaptionML=[DEU=Fibu Buch.-Blätter Projekt;
+                                 ENU=Job G/L Journals];
+                      ToolTipML=[DEU=Zeigt alle Fibu Buch.-Blätter an.;
+                                 ENU=View all job G/L journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Jobs),
+                                        Recurring=CONST(No)) }
+      { 20      ;2   ;Action    ;
+                      Name=ResourceJournals;
+                      CaptionML=[DEU=Ressourcen Buch.-Blätter;
+                                 ENU=Resource Journals];
+                      ToolTipML=[DEU=Zeigt alle Ressourcen Buch.-Blätter an.;
+                                 ENU=View all resource journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 272;
+                      RunPageView=WHERE(Recurring=CONST(No)) }
+      { 22      ;2   ;Action    ;
+                      Name=ItemJournals;
+                      CaptionML=[DEU=Artikel Buch.-Blätter;
+                                 ENU=Item Journals];
+                      ToolTipML=[DEU=Zeigt alle Artikelbuchungsblätter an.;
+                                 ENU=View all item journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 262;
+                      RunPageView=WHERE(Template Type=CONST(Item),
+                                        Recurring=CONST(No)) }
+      { 23      ;2   ;Action    ;
+                      Name=RecurringJobJournals;
+                      CaptionML=[DEU=Wiederk. Projekt Buch.-Blätter;
+                                 ENU=Recurring Job Journals];
+                      ToolTipML=[DEU=Zeigt alle wiederk. Projekt Buch.-Blätter an.;
+                                 ENU=View all recurring job journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 276;
+                      RunPageView=WHERE(Recurring=CONST(Yes)) }
+      { 46      ;2   ;Action    ;
+                      Name=RecurringResourceJournals;
+                      CaptionML=[DEU=Wiederk. Ressource Buch.-Blätter;
+                                 ENU=Recurring Resource Journals];
+                      ToolTipML=[DEU=Zeigt alle wiederk. Ressource Buch.-Blätter an.;
+                                 ENU=View all recurring resource journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 272;
+                      RunPageView=WHERE(Recurring=CONST(Yes)) }
+      { 47      ;2   ;Action    ;
+                      Name=RecurringItemJournals;
+                      CaptionML=[DEU=Wiederk. Artikel Buch.-Blätter;
+                                 ENU=Recurring Item Journals];
+                      ToolTipML=[DEU=Zeigt alle wiederk. Artikel Buch.-Blätter an.;
+                                 ENU=View all recurring item journals.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 262;
+                      RunPageView=WHERE(Template Type=CONST(Item),
+                                        Recurring=CONST(Yes)) }
+      { 62      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents];
+                      ToolTipML=[DEU=Zeigt die Historie für Verkäufe, Lieferungen und Lager an.;
+                                 ENU=View history for sales, shipments, and inventory.];
+                      Image=FiledPosted }
+      { 67      ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Lieferungen;
+                                 ENU=Posted Shipments];
+                      ToolTipML=[DEU=Zeigt alle gebuchten Verkaufslieferungen an.;
+                                 ENU=View all posted sales shipments.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 142 }
+      { 68      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices];
+                      ToolTipML=[DEU=Zeigt alle gebuchten Verkaufsrechnungen an.;
+                                 ENU=View all posted sales invoices.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 143;
+                      Image=PostedOrder }
+      { 69      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsgutschriften;
+                                 ENU=Posted Sales Credit Memos];
+                      ToolTipML=[DEU=Zeigt alle gebuchten Verkaufsgutschriften an.;
+                                 ENU=View all posted sales credit memos.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 144;
+                      Image=PostedOrder }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufslieferungen;
+                                 ENU=Posted Purchase Receipts];
+                      ToolTipML=[DEU=Zeigt alle Einkaufslieferungen an.;
+                                 ENU=View all purchase receipts.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 145 }
+      { 71      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsrechnungen;
+                                 ENU=Posted Purchase Invoices];
+                      ToolTipML=[DEU=Zeigt alle gebuchten Einkaufsrechnungen an.;
+                                 ENU=View all posted purchase invoices.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 146 }
+      { 72      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsgutschriften;
+                                 ENU=Posted Purchase Credit Memos];
+                      ToolTipML=[DEU=Zeigt alle gebuchten Einkaufsgutschriften an.;
+                                 ENU=View all posted purchase credit memos.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 147 }
+      { 73      ;2   ;Action    ;
+                      CaptionML=[DEU=Fibujournale;
+                                 ENU=G/L Registers];
+                      ToolTipML=[DEU=Zeigt alle Sachkontenjournale an.;
+                                 ENU=View all G/L registers.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 116;
+                      Image=GLRegisters }
+      { 74      ;2   ;Action    ;
+                      CaptionML=[DEU=Projektjournale;
+                                 ENU=Job Registers];
+                      ToolTipML=[DEU=Zeigt alle Projektjournale an.;
+                                 ENU=View all job registers.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 278;
+                      Image=JobRegisters }
+      { 75      ;2   ;Action    ;
+                      CaptionML=[DEU=Artikeljournale;
+                                 ENU=Item Registers];
+                      ToolTipML=[DEU=Zeigt alle Artikeljournale an.;
+                                 ENU=View all item registers.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 117;
+                      Image=ItemRegisters }
+      { 76      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenjournale;
+                                 ENU=Resource Registers];
+                      ToolTipML=[DEU=Zeigt alle Ressourcenjournale an.;
+                                 ENU=View all resource registers.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 274;
+                      Image=ResourceRegisters }
+      { 85      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Self-Service;
+                                 ENU=Self-Service];
+                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeittabellen und Zuweisungen.;
+                                 ENU=Manage your time sheets and assignments.];
+                      Image=HumanResources }
+      { 82      ;2   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen;
+                                 ENU=Time Sheets];
+                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
+                                 ENU=View all time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      Gesture=None }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 58      ;1   ;ActionGroup;
+                      Name=NewGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ActionContainerType=NewDocumentItems }
+      { 59      ;2   ;Action    ;
+                      Name=Page Job;
+                      CaptionML=[DEU=Projekt;
+                                 ENU=Job];
+                      ToolTipML=[DEU=Erstellt ein neues Projekt.;
+                                 ENU=Create a new job.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 1816;
+                      Promoted=Yes;
+                      Image=Job;
+                      PromotedCategory=New;
+                      RunPageMode=Create }
+      { 57      ;2   ;Action    ;
+                      CaptionML=[DEU=Projekt Buch.-&Blatt;
+                                 ENU=Job J&ournal];
+                      ToolTipML=[DEU=Öffnet die Seite "Projekt Buch.-Blatt bearbeiten".;
+                                 ENU=Open the Edit Job Journal page.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 201;
+                      Promoted=Yes;
+                      Image=JobJournal;
+                      PromotedCategory=New }
+      { 52      ;2   ;Action    ;
+                      CaptionML=[DEU=Fibu Buch.-Blatt Pro&jekt;
+                                 ENU=Job G/L &Journal];
+                      ToolTipML=[DEU=Öffnet die Seite "Fibu Buch.-Blatt Projekt bearbeiten".;
+                                 ENU=Open the Edit Job G/L Journal page.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 1020;
+                      Promoted=Yes;
+                      Image=GLJournal;
+                      PromotedCategory=New }
+      { 51      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcen Buch.-Bla&tt;
+                                 ENU=R&esource Journal];
+                      ToolTipML=[DEU=Öffnet die Seite "Ressourcen Buch.-Blatt bearbeiten".;
+                                 ENU=Open the Edit Resource Journal page.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 207;
+                      Promoted=Yes;
+                      Image=ResourceJournal;
+                      PromotedCategory=New }
+      { 48      ;2   ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnung er&stellen Projekt;
+                                 ENU=Job &Create Sales Invoice];
+                      ToolTipML=[DEU=Führt den Bericht "Verkaufsrechnung erstellen Projekt" aus.;
+                                 ENU=Run the Job Create Sales Invoice report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1093;
+                      Image=CreateJobSalesInvoice }
+      { 49      ;2   ;Action    ;
+                      CaptionML=[DEU=Projektartikelpreise aktu&alisieren;
+                                 ENU=Update Job I&tem Cost];
+                      ToolTipML=[DEU=Führt den Bericht "Projektartikelpreise aktualisieren" aus.;
+                                 ENU=Run Update Job Item Cost report.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 1095;
+                      Image=Report }
+      { 50      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Berichte;
+                                 ENU=Reports] }
+      { 30      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Projektberichte;
+                                 ENU=Job Reports];
+                      Image=ReferenceData }
+      { 29      ;3   ;Action    ;
+                      CaptionML=[DEU=Pro&jektanalyse;
+                                 ENU=Job &Analysis];
+                      ToolTipML=[DEU=Zeigt den Bericht "Projektanalyse" an.;
+                                 ENU=View the Job Analysis report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1008;
+                      Image=Report }
+      { 26      ;3   ;Action    ;
+                      CaptionML=[DEU=Budgetverg&leich Projekt;
+                                 ENU=Job Actual To &Budget];
+                      ToolTipML=[DEU=Zeigt den Bericht "Budgetvergleich Projekt" an.;
+                                 ENU=View the Job Actual to Budget report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1009;
+                      Image=Report }
+      { 25      ;3   ;Action    ;
+                      CaptionML=[DEU=Projekt - Plan&zeile;
+                                 ENU=Job - Pla&nning Line];
+                      ToolTipML=[DEU=Zeigt den Bericht "Projektplanungszeile" an.;
+                                 ENU=View the Job Planning Line report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1006;
+                      Image=Report }
+      { 16      ;3   ;Separator  }
+      { 15      ;3   ;Action    ;
+                      CaptionML=[DEU=Akont&vorschlag Projekt;
+                                 ENU=Job Su&ggested Billing];
+                      ToolTipML=[DEU=Zeigt den Bericht "Akontovorschlag Projekt" an.;
+                                 ENU=View the Job Suggested Billing report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1011;
+                      Image=Report }
+      { 14      ;3   ;Action    ;
+                      CaptionML=[DEU=Projekte p&ro Debitor;
+                                 ENU=Jobs per &Customer];
+                      ToolTipML=[DEU=Zeigt den Bericht "Projekte pro Debitor" an.;
+                                 ENU=View the Jobs per Customer report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1012;
+                      Image=Report }
+      { 8       ;3   ;Action    ;
+                      CaptionML=[DEU=Artikel pro Pr&ojekt;
+                                 ENU=Items per &Job];
+                      ToolTipML=[DEU=Zeigt den Bericht "Artikel pro Projekt" an.;
+                                 ENU=View the Items per Job report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1013;
+                      Image=Report }
+      { 6       ;3   ;Action    ;
+                      CaptionML=[DEU=Projekte pro Arti&kel;
+                                 ENU=Jobs per &Item];
+                      ToolTipML=[DEU=Zeigt den Bericht "Projekte pro Artikel" an.;
+                                 ENU=View the Jobs per Item report.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1014;
+                      Image=Report }
+      { 60      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwalten;
+                                 ENU=Manage] }
+      { 61      ;2   ;ActionGroup;
+                      Name=Timesheet;
+                      CaptionML=[DEU=Arbeitszeittabelle;
+                                 ENU=Time Sheet];
+                      Image=Worksheets }
+      { 65      ;3   ;Action    ;
+                      Name=Create Time Sheets;
+                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                                 ENU=Create Time Sheets];
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeittabellen für ausgewählte Ressourcen.;
+                                 ENU=Create new time sheets for selected resources.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 950;
+                      Image=JobTimeSheet }
+      { 66      ;3   ;Action    ;
+                      Name=Manage Time Sheets;
+                      CaptionML=[DEU=Arbeitszeittabellen für Manager;
+                                 ENU=Manager Time Sheets];
+                      ToolTipML=[DEU=Öffnet eine Liste von Arbeitszeittabellen nach Ressource.;
+                                 ENU=Open a list of time sheets by resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 952;
+                      Image=JobTimeSheet }
+      { 1       ;3   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabelle für Manager nach Projekt;
+                                 ENU=Manager Time Sheet by Job];
+                      ToolTipML=[DEU=Öffnet eine Liste von Arbeitszeittabellen nach Projekt.;
+                                 ENU=Open a list of time sheets by job.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Page 954;
+                      Image=JobTimeSheet }
+      { 5       ;3   ;Separator  }
+      { 7       ;3   ;Separator  }
+      { 63      ;2   ;ActionGroup;
+                      Name=WIP;
+                      CaptionML=[DEU=Projektabschluss;
+                                 ENU=Job Closing];
+                      Image=Job }
+      { 9       ;3   ;Action    ;
+                      CaptionML=[DEU=WIP berec&hnen Projekt;
+                                 ENU=Job Calculate &WIP];
+                      ToolTipML=[DEU=Berechnet die erforderlichen Sachposten zum Aktualisieren oder Abschließen des Projekts.;
+                                 ENU=Calculate the general ledger entries needed to update or close the job.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1086;
+                      Image=CalculateWIP }
+      { 10      ;3   ;Action    ;
+                      CaptionML=[DEU=WIP nach Sa&chkonten Projekt;
+                                 ENU=Jo&b Post WIP to G/L];
+                      ToolTipML=[DEU=Bucht die für Ihre Projekte berechneten Posten in die Finanzbuchhaltung.;
+                                 ENU=Post to the general ledger the entries calculated for your jobs.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 1085;
+                      Image=PostOrder }
+      { 27      ;3   ;Action    ;
+                      CaptionML=[DEU=Projekt-WIP;
+                                 ENU=Job WIP];
+                      ToolTipML=[DEU=Überblick über Projekt-WIP;
+                                 ENU=Overview of Job WIP];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1027;
+                      Image=WIP }
+      { 64      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 24      ;2   ;Action    ;
+                      CaptionML=[DEU=Navi&gate;
+                                 ENU=Navi&gate];
+                      ToolTipML=[DEU=Öffnet die Seite "Navigieren".;
+                                 ENU=Open the Navigate page.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 344;
+                      Image=Navigate }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 33  ;2   ;Part      ;
+                ApplicationArea=#Jobs;
+                PagePartID=Page9068;
+                PartType=Page }
+
+    { 77  ;2   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
+                PartType=Page }
+
+    { 34  ;2   ;Part      ;
+                ApplicationArea=#Jobs;
+                PagePartID=Page9154;
+                PartType=Page }
+
+    { 56  ;2   ;Part      ;
+                Name=Job Actual Price to Budget Price;
+                CaptionML=[DEU=Budgetvergleich Projektpreis;
+                           ENU=Job Actual Price to Budget Price];
+                ApplicationArea=#Jobs;
+                PagePartID=Page731;
+                PartType=Page }
+
+    { 1900724708;1;Group   }
+
+    { 32  ;2   ;Part      ;
+                Name=Job Profitability;
+                CaptionML=[DEU=Projektrentabilität;
+                           ENU=Job Profitability];
+                ApplicationArea=#Jobs;
+                PagePartID=Page759;
+                PartType=Page }
+
+    { 28  ;2   ;Part      ;
+                Name=Job Actual Cost to Budget Cost;
+                CaptionML=[DEU=Budgetvergleich Projektkosten;
+                           ENU=Job Actual Cost to Budget Cost];
+                ApplicationArea=#Jobs;
+                PagePartID=Page730;
+                PartType=Page }
+
+    { 1907692008;2;Part   ;
+                PagePartID=Page9150;
+                Visible=false;
+                Enabled=false;
+                Editable=false;
+                PartType=Page }
+
+    { 21  ;2   ;Part      ;
+                PagePartID=Page675;
+                Visible=false;
+                PartType=Page }
+
+    { 1903012608;2;Part   ;
+                PagePartID=Page9175;
+                Visible=false;
+                PartType=Page }
+
+    { 31  ;2   ;Part      ;
+                PagePartID=Page681;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1901377608;2;Part   ;
+                Visible=False;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

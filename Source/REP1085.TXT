@@ -1,0 +1,145 @@
+﻿OBJECT Report 1085 Job Post WIP to G/L
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=WIP auf Sachkonten buchen Projekt;
+               ENU=Job Post WIP to G/L];
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  NewNoSeriesCode@1000 : Code[10];
+                BEGIN
+                  JobsSetup.GET;
+
+                  IF DocNo = '' THEN BEGIN
+                    JobsSetup.TESTFIELD("Job Nos.");
+                    NoSeriesMgt.InitSeries(JobsSetup."Job WIP Nos.",JobsSetup."Job WIP Nos.",0D,DocNo,NewNoSeriesCode);
+                  END;
+
+                  IF PostingDate = 0D THEN
+                    PostingDate := WORKDATE;
+
+                  JobCalculateBatches.BatchError(PostingDate,DocNo);
+                END;
+
+    OnPostReport=BEGIN
+                   COMMIT;
+                   MESSAGE(WIPSuccessfullyPostedMsg);
+                 END;
+
+  }
+  DATASET
+  {
+    { 8019;    ;DataItem;                    ;
+               DataItemTable=Table167;
+               DataItemTableView=SORTING(No.);
+               OnAfterGetRecord=BEGIN
+                                  JobCalculateWIP.CalcGLWIP("No.",JustReverse,DocNo,PostingDate,ReplacePostDate);
+                                END;
+
+               ReqFilterFields=No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=VAR
+                   NewNoSeriesCode@1000 : Code[10];
+                 BEGIN
+                   IF PostingDate = 0D THEN
+                     PostingDate := WORKDATE;
+                   DocNo := '';
+
+                   JobsSetup.GET;
+
+                   JobsSetup.TESTFIELD("Job Nos.");
+                   NoSeriesMgt.InitSeries(JobsSetup."Job WIP Nos.",JobsSetup."Job WIP Nos.",0D,DocNo,NewNoSeriesCode);
+
+                   ReplacePostDate := FALSE;
+                   JustReverse := FALSE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1   ;2   ;Field     ;
+                  Name=ReversalPostingDate;
+                  CaptionML=[DEU=Stornobuchungsdatum;
+                             ENU=Reversal Posting Date];
+                  ToolTipML=[DEU=Gibt das Buchungsdatum für die Sachposten an, die von dieser Funktion gebucht werden.;
+                             ENU=Specifies the posting date for the general ledger entries that are posted by this function.];
+                  ApplicationArea=#Jobs;
+                  SourceExpr=PostingDate }
+
+      { 5   ;2   ;Field     ;
+                  Name=ReversalDocumentNo;
+                  CaptionML=[DEU=Stornobelegnr.;
+                             ENU=Reversal Document No.];
+                  ToolTipML=[DEU=Gibt eine Belegnummer für die Sachposten an, die von dieser Funktion gebucht werden.;
+                             ENU=Specifies a document number for the general ledger entries that are posted by this function.];
+                  ApplicationArea=#Jobs;
+                  SourceExpr=DocNo }
+
+      { 7   ;2   ;Field     ;
+                  Name=ReverseOnly;
+                  CaptionML=[DEU=Nur stornieren;
+                             ENU=Reverse Only];
+                  ToolTipML=[DEU=Gibt an, dass Sie zuvor gebuchte WIP-Posten stornieren möchten, aber keine neuen WIP-Posten in die Finanzbuchhaltung gebucht werden sollen. Dies ist z. B. dann nützlich, wenn Sie WIP für ein Projekt mit einem falschen Datum berechnet und gebucht haben und nun die fehlerhaften Buchungen stornieren möchten, ohne dass neue WIP-Posten gebucht werden.;
+                             ENU=Specifies that you want to reverse previously posted WIP, but not to post new WIP to the general ledger. This is useful, for example, when you have calculated and posted WIP for a job with an incorrect date and want to reverse the incorrect postings without posting new WIP entries.];
+                  ApplicationArea=#Jobs;
+                  SourceExpr=JustReverse }
+
+      { 4   ;2   ;Field     ;
+                  Name=UseReversalDate;
+                  CaptionML=[DEU=Stornodatum verwenden;
+                             ENU=Use Reversal Date];
+                  ToolTipML=[DEU=Legt fest, ob Sie das Stornodatum als Buchungsdatum für die Stornierung der vorherigen WIP-Berechnung und das Buchungsdatum für die neue WIP-Berechnung verwenden möchten. Dies ist dann nützlich, wenn Sie die historischen WIP-Posten für eine bereits geschlossene Periode berechnen und buchen möchten. Sie können die früheren Buchungen stornieren und das Ergebnis der neuen Berechnung in einer offenen Periode buchen, indem Sie ein Stornodatum in der offenen Periode wählen.;
+                             ENU=Specifies if you want to use the reversal date as the posting date for both the reversal of the previous WIP calculation and the posting date for the new WIP calculation. This is useful when you want to calculate and post the historical WIP for a period that is already closed. You can reverse the old postings and post the new calculation in an open period by choosing a reversal date in the open period.];
+                  ApplicationArea=#Jobs;
+                  SourceExpr=ReplacePostDate }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      JobsSetup@1008 : Record 315;
+      JobCalculateWIP@1002 : Codeunit 1000;
+      JobCalculateBatches@1004 : Codeunit 1005;
+      NoSeriesMgt@1007 : Codeunit 396;
+      PostingDate@1001 : Date;
+      DocNo@1003 : Code[20];
+      JustReverse@1000 : Boolean;
+      WIPSuccessfullyPostedMsg@1005 : TextConst 'DEU=WIP wurde auf Sachkonten gebucht.;ENU=WIP was successfully posted to G/L.';
+      ReplacePostDate@1006 : Boolean;
+
+    PROCEDURE InitializeRequest@1(NewDocNo@1000 : Code[20]);
+    BEGIN
+      DocNo := NewDocNo;
+      PostingDate := WORKDATE
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

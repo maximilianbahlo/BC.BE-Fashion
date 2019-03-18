@@ -1,0 +1,76 @@
+﻿OBJECT Page 203 Resource Costs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ressourcen Einst.-Pr.;
+               ENU=Resource Costs];
+    SourceTable=Table202;
+    DataCaptionFields=Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art an.;
+                           ENU=Specifies the type.];
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an.;
+                           ENU=Specifies the code.];
+                SourceExpr=Code }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Arbeitstyp an. Sie können außerdem einem Arbeitstyp einen VK-Preis zuweisen.;
+                           ENU=Specifies the code for the type of work. You can also assign a unit price to a work type.];
+                SourceExpr="Work Type Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kostenart an.;
+                           ENU=Specifies the type of cost.];
+                SourceExpr="Cost Type" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EK-Preis an. Der Eintrag in diesem Feld hängt von Ihrer Auswahl im Feld "Kostenart" ab.;
+                           ENU=Specifies the direct unit cost. The entry in this field depends on your selection in the Cost Type field.];
+                SourceExpr="Direct Unit Cost" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Der Eintrag in diesem Feld hängt von Ihrer Auswahl im Feld "Kostenart" ab.;
+                           ENU=The entry in this field depends on your selection in the Cost Type field.];
+                SourceExpr="Unit Cost" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

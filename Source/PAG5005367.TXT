@@ -1,0 +1,54 @@
+﻿OBJECT Page 5005367 Phys. Inventory Comment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Inventurbemerkungsübersicht;
+               ENU=Phys. Inventory Comment List];
+    SourceTable=Table5005358;
+    DataCaptionFields=Document Type,Order No.,Recording No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Enthält die Belegnummer des Inventurauftrags, auf den sich die Bemerkung bezieht.;
+                           ENU=Contains the document number of the physical inventory order to which the comment applies.];
+                SourceExpr="Order No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Enthält die Belegnummer der Inventurerfassung, auf die sich die Bemerkung bezieht.;
+                           ENU=Contains the document number of the physical inventory recording to which the comment applies.];
+                SourceExpr="Recording No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
+                           ENU=Specifies the date when the comment was created.];
+                SourceExpr=Date }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die eigentliche Bemerkung an.;
+                           ENU=Specifies the comment itself.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

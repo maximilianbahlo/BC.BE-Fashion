@@ -1,0 +1,132 @@
+﻿OBJECT Report 5005341 Issue Delivery Reminder
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lieferanmahnung registrieren;
+               ENU=Issue Delivery Reminder];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  IF ReplacePostingDate AND (PostingDateReq = 0D) THEN
+                    ERROR(Text1140000);
+                END;
+
+    OnPostReport=BEGIN
+                   COMMIT;
+
+                   IF PrintDoc THEN BEGIN
+                     IssuedDeliveryReminderHeader.MARKEDONLY := TRUE;
+                     IF IssuedDeliveryReminderHeader.FIND('-') THEN
+                       REPEAT
+                         PrintDocumentProfessional.IssuedDeliveryRemindPrint(IssuedDeliveryReminderHeader,FALSE);
+                       UNTIL IssuedDeliveryReminderHeader.NEXT = 0;
+                   END;
+
+                   COMMIT;
+
+                   "Delivery Reminder Header".MARKEDONLY := TRUE;
+                   IF (NoOfRecords <> 1) AND "Delivery Reminder Header".FIND('-') THEN
+                     IF CONFIRM(
+                          Text1140001 +
+                          Text1140002,
+                          TRUE)
+                     THEN
+                       PAGE.RUNMODAL(0,"Delivery Reminder Header");
+                 END;
+
+  }
+  DATASET
+  {
+    { 3066;    ;DataItem;                    ;
+               DataItemTable=Table5005270;
+               OnPreDataItem=BEGIN
+                               NoOfRecords := COUNT;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IssueDeliveryReminder.Set("Delivery Reminder Header",ReplacePostingDate,PostingDateReq);
+
+                                  IF NoOfRecords = 1 THEN BEGIN
+                                    IssueDeliveryReminder.RUN;
+                                    MARK := FALSE;
+                                    IssueDeliveryReminder.GetIssDelivReminHeader(IssuedDeliveryReminderHeader);
+                                    IssuedDeliveryReminderHeader.MARK := TRUE;
+                                  END ELSE BEGIN
+                                    IF IssueDeliveryReminder.RUN THEN BEGIN
+                                      IssueDeliveryReminder.GetIssDelivReminHeader(IssuedDeliveryReminderHeader);
+                                      IssuedDeliveryReminderHeader.MARK := TRUE;
+                                    END ELSE
+                                      MARK := TRUE;
+                                  END;
+                                END;
+
+               ReqFilterFields=No.,Vendor No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 3   ;2   ;Field     ;
+                  Name=PrintDoc;
+                  CaptionML=[DEU=Drucken;
+                             ENU=Print];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PrintDoc }
+
+      { 2   ;2   ;Field     ;
+                  Name=ReplacePostingDate;
+                  CaptionML=[DEU=Buchungsdatum ersetzen;
+                             ENU=Replace Posting Date];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=ReplacePostingDate }
+
+      { 1   ;2   ;Field     ;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=PostingDateReq }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1140000@1140000 : TextConst 'DEU=Bitte das Buchungsdatum eingeben.;ENU=Please enter the posting date.';
+      Text1140001@1140001 : TextConst 'DEU=Es war nicht möglich, einige der ausgewählten Lieferanmahnungen zu registrieren\\;ENU=It wa not possible to issue some of the selected Delivery Reminders.\\';
+      Text1140002@1140002 : TextConst 'DEU=Möchten Sie diese Lieferanmahnungen sehen?;ENU=Would you like to see these Delivery Reminders?';
+      IssuedDeliveryReminderHeader@1140003 : Record 5005272;
+      IssueDeliveryReminder@1140004 : Codeunit 5005270;
+      PrintDocumentProfessional@1140005 : Codeunit 5005396;
+      PostingDateReq@1140006 : Date;
+      ReplacePostingDate@1140007 : Boolean;
+      PrintDoc@1140008 : Boolean;
+      NoOfRecords@1140009 : Integer;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

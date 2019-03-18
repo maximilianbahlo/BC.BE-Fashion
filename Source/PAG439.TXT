@@ -1,0 +1,107 @@
+﻿OBJECT Page 439 Issued Reminder Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table298;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Nummer des Sachkontos fest, für das diese Mahnzeile vorgesehen ist.;
+                           ENU=Specifies the number of the general ledger account this reminder line is for.];
+                SourceExpr="No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the posting date of the customer ledger entry that this reminder line is for.];
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Belegdatum des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the document date of the customer ledger entry this reminder line is for.];
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the document type of the customer ledger entry this reminder line is for.];
+                SourceExpr="Document Type" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the document number of the customer ledger entry this reminder line is for.];
+                SourceExpr="Document No." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fälligkeitsdatum des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the due date of the customer ledger entry this reminder line is for.];
+                SourceExpr="Due Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an, die auf dem Inhalt des Felds "Art" basiert.;
+                           ENU=Specifies an entry description, based on the contents of the Type field.];
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursprungsbetrag des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the original amount of the customer ledger entry that this reminder line is for.];
+                SourceExpr="Original Amount";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag des Debitorenpostens an, zu dem diese Mahnungszeile gehört.;
+                           ENU=Specifies the remaining amount of the customer ledger entry this reminder line is for.];
+                SourceExpr="Remaining Amount" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag in der Währung der Mahnung an.;
+                           ENU=Specifies the amount in the currency of the reminder.];
+                SourceExpr=Amount }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Mahnstufe anzeigt.;
+                           ENU=Specifies a number that indicates the reminder level.];
+                SourceExpr="No. of Reminders";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Applies-To Document Type";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr="Applies-To Document No.";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

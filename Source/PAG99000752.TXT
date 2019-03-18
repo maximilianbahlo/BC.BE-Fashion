@@ -1,0 +1,66 @@
+﻿OBJECT Page 99000752 Shop Calendar Working Days
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Betriebskalenderarbeitstage;
+               ENU=Shop Calendar Working Days];
+    SourceTable=Table99000752;
+    DataCaptionFields=Shop Calendar Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Arbeitstage der Woche an.;
+                           ENU=Specifies your working days of the week.];
+                SourceExpr=Day }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Startzeit der Schicht an diesem Arbeitstag an.;
+                           ENU=Specifies the starting time of the shift for this working day.];
+                SourceExpr="Starting Time" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Endzeit der Schicht an diesem Arbeitstag an.;
+                           ENU=Specifies the ending time of the shift for this working day.];
+                SourceExpr="Ending Time" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Schicht an, mit der dieser Arbeitstag verknüpft ist.;
+                           ENU=Specifies the work shift that this working day refers to.];
+                SourceExpr="Work Shift Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

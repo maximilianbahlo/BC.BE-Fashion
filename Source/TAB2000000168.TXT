@@ -1,0 +1,45 @@
+﻿OBJECT Table 2000000168 Tenant Web Service
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Tenant-Webdienst;
+               ENU=Tenant Web Service];
+  }
+  FIELDS
+  {
+    { 3   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=,,,,,Codeunit,,,Seite,Abfrage;
+                                                                    ENU=,,,,,Codeunit,,,Page,Query];
+                                                   OptionString=,,,,,Codeunit,,,Page,Query }
+    { 6   ;   ;Object ID           ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=FIELD(Object Type));
+                                                   CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID] }
+    { 9   ;   ;Service Name        ;Text240       ;CaptionML=[DEU=Servicename;
+                                                              ENU=Service Name] }
+    { 12  ;   ;Published           ;Boolean       ;CaptionML=[DEU=Veröffentlicht;
+                                                              ENU=Published] }
+  }
+  KEYS
+  {
+    {    ;Object Type,Service Name                ;Clustered=Yes }
+    {    ;Object Type,Object ID                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

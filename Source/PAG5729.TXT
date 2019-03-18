@@ -1,0 +1,66 @@
+﻿OBJECT Page 5729 Purchasing Code List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einkaufscodeübersicht;
+               ENU=Purchasing Code List];
+    SourceTable=Table5721;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für eine Einkaufsaktivität an.;
+                           ENU=Specifies a code for a purchasing activity.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Einkaufsaktivität an, die im Code festgelegt ist.;
+                           ENU=Specifies a description of the purchasing activity specified by the code.];
+                SourceExpr=Description }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Einkaufsaktivität beinhaltet, dass eine Direktlieferung veranlasst wird.;
+                           ENU=Specifies that the purchasing activity includes arranging for a drop shipment.];
+                SourceExpr="Drop Shipment" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass diese Einkaufsaktivität beinhaltet, dass ein Spezialauftrag veranlasst wird.;
+                           ENU=Specifies that this purchase activity includes arranging for a special order.];
+                SourceExpr="Special Order" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

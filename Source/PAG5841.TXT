@@ -1,0 +1,377 @@
+﻿OBJECT Page 5841 Standard Cost Worksheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einst.-Preis (fest) Vorschlag;
+               ENU=Standard Cost Worksheet];
+    SaveValues=Yes;
+    SourceTable=Table5841;
+    DelayedInsert=Yes;
+    DataCaptionFields=Standard Cost Worksheet Name;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 IF NOT StdCostWkshName.GET("Standard Cost Worksheet Name") THEN BEGIN
+                   IF StdCostWkshName.FINDFIRST THEN BEGIN
+                     IF CurrWkshName = '' THEN
+                       CurrWkshName := StdCostWkshName.Name
+                   END ELSE BEGIN
+                     StdCostWkshName.Name := Text001;
+                     StdCostWkshName.Description := Text001;
+                     StdCostWkshName.INSERT;
+                     CurrWkshName := StdCostWkshName.Name;
+                   END;
+                 END ELSE
+                   CurrWkshName := "Standard Cost Worksheet Name";
+
+                 FILTERGROUP := 2;
+                 SETRANGE("Standard Cost Worksheet Name",CurrWkshName);
+                 FILTERGROUP := 0;
+               END;
+
+    OnNewRecord=BEGIN
+                  StdCostWkshName.GET("Standard Cost Worksheet Name");
+                  Type := xRec.Type;
+                  "Replenishment System" := "Replenishment System"::Assembly;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 76      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 77      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=A&rtikel Einst.-Preis (fest) vorschlagen;
+                                 ENU=Suggest I&tem Standard Cost];
+                      Promoted=Yes;
+                      Image=SuggestItemCost;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Item@1001 : Record 27;
+                                 SuggItemStdCost@1002 : Report 5851;
+                               BEGIN
+                                 Item.SETRANGE("Replenishment System",Item."Replenishment System"::Purchase);
+                                 SuggItemStdCost.SETTABLEVIEW(Item);
+                                 SuggItemStdCost.SetCopyToWksh(CurrWkshName);
+                                 SuggItemStdCost.RUNMODAL;
+                               END;
+                                }
+      { 78      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einstandspreis (fest) für Kapazität vors&chlagen;
+                                 ENU=Suggest &Capacity Standard Cost];
+                      Promoted=Yes;
+                      Image=SuggestCapacity;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 SuggWorkMachCtrStdWksh@1002 : Report 5852;
+                               BEGIN
+                                 SuggWorkMachCtrStdWksh.SetCopyToWksh(CurrWkshName);
+                                 SuggWorkMachCtrStdWksh.RUNMODAL;
+                               END;
+                                }
+      { 80      ;2   ;Separator  }
+      { 81      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einst.-Preis (fest) Vorschlag kopieren;
+                                 ENU=Copy Standard Cost Worksheet];
+                      Image=CopyWorksheet;
+                      OnAction=VAR
+                                 CopyStdCostWksh@1002 : Report 5853;
+                               BEGIN
+                                 CopyStdCostWksh.SetCopyToWksh(CurrWkshName);
+                                 CopyStdCostWksh.RUNMODAL;
+                               END;
+                                }
+      { 82      ;2   ;Separator  }
+      { 83      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mehrstufigen Einstandspreis berechnen;
+                                 ENU=Roll Up Standard Cost];
+                      Promoted=Yes;
+                      Image=RollUpCosts;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Item@1002 : Record 27;
+                                 RollUpStdCost@1000 : Report 5854;
+                               BEGIN
+                                 CLEAR(RollUpStdCost);
+                                 Item.SETRANGE("Costing Method",Item."Costing Method"::Standard);
+                                 RollUpStdCost.SETTABLEVIEW(Item);
+                                 RollUpStdCost.SetStdCostWksh(CurrWkshName);
+                                 RollUpStdCost.RUNMODAL;
+                               END;
+                                }
+      { 84      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einst.-Preis (fest) &Vorschlag übernehmen;
+                                 ENU=&Implement Standard Cost Changes];
+                      Promoted=Yes;
+                      Image=ImplementCostChanges;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ImplStdCostChg@1001 : Report 5855;
+                               BEGIN
+                                 CLEAR(ImplStdCostChg);
+                                 ImplStdCostChg.SetStdCostWksh(CurrWkshName);
+                                 ImplStdCostChg.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 65  ;1   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Einstandspreis (fest) Vorschlags an.;
+                           ENU=Specifies the name of the Standard Cost Worksheet.];
+                SourceExpr=CurrWkshName;
+                OnValidate=BEGIN
+                             CurrWkshNameOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           COMMIT;
+                           IF PAGE.RUNMODAL(0,StdCostWkshName) = ACTION::LookupOK THEN BEGIN
+                             CurrWkshName := StdCostWkshName.Name;
+                             FILTERGROUP := 2;
+                             SETRANGE("Standard Cost Worksheet Name",CurrWkshName);
+                             FILTERGROUP := 0;
+                             IF FIND('-') THEN;
+                           END;
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 61  ;2   ;Field     ;
+                CaptionML=[DEU=Art;
+                           ENU=Type];
+                ToolTipML=[DEU=Gibt den Typ der Arbeitsblattzeile an.;
+                           ENU=Specifies the type of worksheet line.];
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels, der Arbeitsplatzgruppe oder des Arbeitsplatzes an, abhängig von der Art der Vorschlagszeile.;
+                           ENU=Specifies the item number, work center number or machine center number, depending on the Type of the worksheet line.];
+                SourceExpr="No." }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Arbeitsblattzeile an.;
+                           ENU=Specifies the description of the worksheet line.];
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis an.;
+                           ENU=Specifies the standard cost.];
+                SourceExpr="Standard Cost" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Standard Cost" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz der indirekten Kosten an.;
+                           ENU=Specifies the indirect cost percentage.];
+                SourceExpr="Indirect Cost %" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Indirect Cost %" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gemeinkostensatz an.;
+                           ENU=Specifies the overhead rate.];
+                SourceExpr="Overhead Rate" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Overhead Rate" }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Sie den Batchauftrag "Einst.-Preis (fest) Vorschlag übernehmen" ausgeführt haben.;
+                           ENU=Specifies that you have run the Implement Standard Cost Changes batch job.];
+                SourceExpr=Implemented }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschaffungsmethode der Artikel, z. B. "Einkauf" oder "Fertigungsauftrag" an.;
+                           ENU=Specifies the replenishment method for the items, for example, purchase or prod. order.];
+                SourceExpr="Replenishment System" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die einstufigen Materialkosten des Artikels an.;
+                           ENU=Specifies the single-level material cost of the item.];
+                SourceExpr="Single-Lvl Material Cost";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Single-Lvl Material Cost";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die einstufigen Kapazitätskosten des Artikels an.;
+                           ENU=Specifies the single-level capacity cost of the item.];
+                SourceExpr="Single-Lvl Cap. Cost";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Single-Lvl Cap. Cost";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die einstufigen Fremdarbeitskosten des Artikels an.;
+                           ENU=Specifies the single-level subcontracted cost of the item.];
+                SourceExpr="Single-Lvl Subcontrd Cost";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Single-Lvl Subcontrd Cost";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die einstufigen Kapazitätsgemeinkosten des Artikels an.;
+                           ENU=Specifies the single-level capacity overhead cost of the item.];
+                SourceExpr="Single-Lvl Cap. Ovhd Cost";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Single-Lvl Cap. Ovhd Cost";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die einstufigen Produktionsgemeinkosten des Artikels an.;
+                           ENU=Specifies the single-level manufacturing overhead cost of the item.];
+                SourceExpr="Single-Lvl Mfg. Ovhd Cost";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Single-Lvl Mfg. Ovhd Cost";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mehrstufigen Materialkosten des Artikels an.;
+                           ENU=Specifies the rolled-up material cost of the item.];
+                SourceExpr="Rolled-up Material Cost";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die aktualisierten mehrstufigen Materialkosten an, die entweder durch eine Stapelverarbeitung ermittelt wurden oder die Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated rolled-up material cost based on either the batch job or what you have entered manually.];
+                SourceExpr="New Rolled-up Material Cost";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mehrstufigen Kapazitätskosten des Artikels an.;
+                           ENU=Specifies the rolled-up capacity cost of the item.];
+                SourceExpr="Rolled-up Cap. Cost";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Rolled-up Cap. Cost";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mehrstufigen Fremdarbeitskosten des Artikels an.;
+                           ENU=Specifies the rolled-up subcontracted cost of the item.];
+                SourceExpr="Rolled-up Subcontrd Cost";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Rolled-up Subcontrd Cost";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mehrstufigen Gemeinkosten des Artikels an.;
+                           ENU=Specifies the rolled-up capacity overhead cost of the item.];
+                SourceExpr="Rolled-up Cap. Ovhd Cost";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Rolled-up Cap. Ovhd Cost";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mehrstufigen Produktionsgemeinkosten des Artikels an.;
+                           ENU=Specifies the rolled-up manufacturing overhead cost of the item.];
+                SourceExpr="Rolled-up Mfg. Ovhd Cost";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den aktualisierten Wert an, der entweder durch eine Stapelverarbeitung ermittelt wurde oder den Sie manuell eingegeben haben.;
+                           ENU=Specifies the updated value based on either the batch job or what you have entered manually.];
+                SourceExpr="New Rolled-up Mfg. Ovhd Cost";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      StdCostWkshName@1002 : Record 5840;
+      CurrWkshName@1000 : Code[10];
+      Text001@1004 : TextConst 'DEU=Standard;ENU=Default';
+
+    LOCAL PROCEDURE CurrWkshNameOnAfterValidate@19031315();
+    BEGIN
+      CurrPage.SAVERECORD;
+      COMMIT;
+      FILTERGROUP := 2;
+      SETRANGE("Standard Cost Worksheet Name",CurrWkshName);
+      FILTERGROUP := 0;
+      IF FIND('-') THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,327 @@
+﻿OBJECT Page 9008 Whse. Basic Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerplatzü&bersicht;
+                                 ENU=Warehouse &Bin List];
+                      RunObject=Report 7319;
+                      Image=Report }
+      { 51      ;1   ;Separator  }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Inventur&liste;
+                                 ENU=Physical &Inventory List];
+                      RunObject=Report 722;
+                      Image=Report }
+      { 54      ;1   ;Separator  }
+      { 50      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitor - &Etiketten;
+                                 ENU=Customer &Labels];
+                      RunObject=Report 110;
+                      Image=Report }
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 47      ;1   ;Action    ;
+                      Name=SalesOrders;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders];
+                      RunObject=Page 9305;
+                      Image=Order }
+      { 79      ;1   ;Action    ;
+                      Name=SalesOrdersReleased;
+                      CaptionML=[DEU=Freigegeben;
+                                 ENU=Released];
+                      RunObject=Page 9305;
+                      RunPageView=WHERE(Status=FILTER(Released)) }
+      { 81      ;1   ;Action    ;
+                      Name=SalesOrdersPartShipped;
+                      CaptionML=[DEU=Teilweise geliefert;
+                                 ENU=Partially Shipped];
+                      RunObject=Page 9305;
+                      RunPageView=WHERE(Status=FILTER(Released),
+                                        Completely Shipped=FILTER(No)) }
+      { 82      ;1   ;Action    ;
+                      CaptionML=[DEU=Einkaufsreklamationen;
+                                 ENU=Purchase Return Orders];
+                      RunObject=Page 9311;
+                      RunPageView=WHERE(Document Type=FILTER(Return Order)) }
+      { 83      ;1   ;Action    ;
+                      CaptionML=[DEU=Umlagerungsaufträge;
+                                 ENU=Transfer Orders];
+                      RunObject=Page 5742;
+                      Image=Document }
+      { 31      ;1   ;Action    ;
+                      CaptionML=[DEU=Freigegebene Fertigungsaufträge;
+                                 ENU=Released Production Orders];
+                      RunObject=Page 9326 }
+      { 55      ;1   ;Action    ;
+                      Name=PurchaseOrders;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      RunObject=Page 9307 }
+      { 33      ;1   ;Action    ;
+                      Name=PurchaseOrdersReleased;
+                      CaptionML=[DEU=Freigegeben;
+                                 ENU=Released];
+                      RunObject=Page 9307;
+                      RunPageView=WHERE(Status=FILTER(Released)) }
+      { 34      ;1   ;Action    ;
+                      Name=PurchaseOrdersPartReceived;
+                      CaptionML=[DEU=Teilweise empfangen;
+                                 ENU=Partially Received];
+                      RunObject=Page 9307;
+                      RunPageView=WHERE(Status=FILTER(Released),
+                                        Completely Received=FILTER(No)) }
+      { 16      ;1   ;Action    ;
+                      CaptionML=[DEU=Montageaufträge;
+                                 ENU=Assembly Orders];
+                      RunObject=Page 902 }
+      { 35      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsreklamationen;
+                                 ENU=Sales Return Orders];
+                      RunObject=Page 9304;
+                      Image=ReturnOrder }
+      { 85      ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerkommissionierungen;
+                                 ENU=Inventory Picks];
+                      RunObject=Page 9316 }
+      { 88      ;1   ;Action    ;
+                      CaptionML=[DEU=Lagereinlagerungen;
+                                 ENU=Inventory Put-aways];
+                      RunObject=Page 9315 }
+      { 1       ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerbestandsumlagerungen;
+                                 ENU=Inventory Movements];
+                      RunObject=Page 9330 }
+      { 5       ;1   ;Action    ;
+                      CaptionML=[DEU=Interne Umlagerungen;
+                                 ENU=Internal Movements];
+                      RunObject=Page 7400 }
+      { 1140002 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventuraufträge;
+                                 ENU=Physical Inventory Orders];
+                      RunObject=Page 5005351 }
+      { 1140003 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventurerfassungen;
+                                 ENU=Physical Inventory Recordings];
+                      RunObject=Page 5005355 }
+      { 94      ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhalt;
+                                 ENU=Bin Contents];
+                      RunObject=Page 7305;
+                      Image=BinContent }
+      { 22      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      RunObject=Page 31;
+                      Image=Item }
+      { 23      ;1   ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 24      ;1   ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      RunObject=Page 27;
+                      Image=Vendor }
+      { 25      ;1   ;Action    ;
+                      CaptionML=[DEU=Zusteller;
+                                 ENU=Shipping Agents];
+                      RunObject=Page 428 }
+      { 27      ;1   ;Action    ;
+                      Name=ItemReclassificationJournals;
+                      CaptionML=[DEU=Artikel Umlag. Buch.-Blätter;
+                                 ENU=Item Reclassification Journals];
+                      RunObject=Page 262;
+                      RunPageView=WHERE(Template Type=CONST(Transfer),
+                                        Recurring=CONST(No)) }
+      { 28      ;1   ;Action    ;
+                      Name=PhysInventoryJournals;
+                      CaptionML=[DEU=Inventur Buch.-Blätter;
+                                 ENU=Phys. Inventory Journals];
+                      RunObject=Page 262;
+                      RunPageView=WHERE(Template Type=CONST(Phys. Inventory),
+                                        Recurring=CONST(No)) }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 39      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents];
+                      Image=FiledPosted }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Lagerkommissionierungen;
+                                 ENU=Posted Invt. Picks];
+                      RunObject=Page 7395 }
+      { 136     ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufslieferung;
+                                 ENU=Posted Sales Shipment];
+                      RunObject=Page 142 }
+      { 137     ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Umlag.-Ausgänge;
+                                 ENU=Posted Transfer Shipments];
+                      RunObject=Page 5752 }
+      { 138     ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Rücklieferungen;
+                                 ENU=Posted Return Shipments];
+                      RunObject=Page 6652 }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Lagereinlagerungen;
+                                 ENU=Posted Invt. Put-aways];
+                      RunObject=Page 7394 }
+      { 6       ;2   ;Action    ;
+                      CaptionML=[DEU=Registrierte Lagerbestandsumlagerungen;
+                                 ENU=Registered Invt. Movements];
+                      RunObject=Page 7386 }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Umlag.-Eingänge;
+                                 ENU=Posted Transfer Receipts];
+                      RunObject=Page 5753 }
+      { 139     ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufslieferungen;
+                                 ENU=Posted Purchase Receipts];
+                      RunObject=Page 145 }
+      { 141     ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Rücksendungen;
+                                 ENU=Posted Return Receipts];
+                      RunObject=Page 6662;
+                      Image=PostedReturnReceipt }
+      { 1140004 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Inventuraufträge;
+                                 ENU=Posted Phys. Invt. Orders];
+                      RunObject=Page 5005359 }
+      { 1140005 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Inventurerfassungen;
+                                 ENU=Posted Phys. Invt. Recordings];
+                      RunObject=Page 5005363 }
+      { 17      ;2   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Montageaufträge;
+                                 ENU=Posted Assembly Orders];
+                      RunObject=Page 922 }
+      { 7       ;0   ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 13      ;1   ;Action    ;
+                      CaptionML=[DEU=U&mlagerungsauftrag;
+                                 ENU=T&ransfer Order];
+                      RunObject=Page 5740;
+                      Promoted=No;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 11      ;1   ;Action    ;
+                      CaptionML=[DEU=Einkaufs&bestellung;
+                                 ENU=&Purchase Order];
+                      RunObject=Page 50;
+                      Promoted=No;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 1140000 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventurauftrag;
+                                 ENU=Phys. Inv. Order];
+                      RunObject=Page 5005350 }
+      { 1140001 ;1   ;Action    ;
+                      CaptionML=[DEU=Gebuchte Inventurerfassung;
+                                 ENU=Phys. Inv. Recording];
+                      RunObject=Page 5005362 }
+      { 9       ;1   ;Separator  }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerk&ommissionierung;
+                                 ENU=Inventory Pi&ck];
+                      RunObject=Page 7377;
+                      Promoted=No;
+                      Image=CreateInventoryPickup;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 2       ;1   ;Action    ;
+                      CaptionML=[DEU=Lager&einlagerung;
+                                 ENU=Inventory P&ut-away];
+                      RunObject=Page 7375;
+                      Promoted=No;
+                      Image=CreatePutAway;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 52      ;1   ;Separator ;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks];
+                      IsHeader=Yes }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel &Umlag. Buch.-Blatt bearbeiten;
+                                 ENU=Edit Item Reclassification &Journal];
+                      RunObject=Page 393;
+                      Image=OpenWorksheet }
+      { 53      ;1   ;Separator ;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      IsHeader=Yes }
+      { 84      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikelablauf&verfolgung;
+                                 ENU=Item &Tracing];
+                      RunObject=Page 6520;
+                      Image=ItemTracing }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 1906245608;2;Part   ;
+                PagePartID=Page9050;
+                PartType=Page }
+
+    { 1907692008;2;Part   ;
+                PagePartID=Page9150;
+                PartType=Page }
+
+    { 1900724708;1;Group   }
+
+    { 4   ;2   ;Part      ;
+                PagePartID=Page760;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 18  ;2   ;Part      ;
+                PagePartID=Page675;
+                Visible=false;
+                PartType=Page }
+
+    { 19  ;2   ;Part      ;
+                PagePartID=Page681;
+                PartType=Page }
+
+    { 1903012608;2;Part   ;
+                PagePartID=Page9175;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

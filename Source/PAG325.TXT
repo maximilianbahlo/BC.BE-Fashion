@@ -1,0 +1,98 @@
+﻿OBJECT Page 325 Intrastat Journal Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Intrastat Buch.-Blattvorlagen;
+               ENU=Intrastat Journal Templates];
+    SourceTable=Table261;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Vorlage;
+                                 ENU=Te&mplate];
+                      Image=Template }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Buch.-Blattnamen;
+                                 ENU=Batches];
+                      RunObject=Page 327;
+                      RunPageLink=Journal Template Name=FIELD(Name);
+                      Image=Description }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Intrastat Buch.-Blattvorlage an.;
+                           ENU=Specifies the name of the Intrastat journal template.];
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Intrastat Buch.-Blattvorlage an.;
+                           ENU=Specifies a description of the Intrastat journal template.];
+                SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Fensters (bzw. Formulars) an, in dem die Intrastat Buch.-Blattzeilen angezeigt werden.;
+                           ENU=Specifies the number of the window (form) in which the program displays the Intrastat journal lines.];
+                SourceExpr="Page ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 13  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Fensters (bzw. Formulars) an, in dem die Intrastat Buch.-Blattvorlage angezeigt wird.;
+                           ENU=Specifies the name of the window (form) in which the program displays the intrastate journal template.];
+                SourceExpr="Page Caption";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Testbericht an, der ausgedruckt werden kann, wenn Sie im Fenster "Intrastat Buch.-Blatt" auf "Aktionen" und dann auf "Drucken" klicken und anschließend "Testbericht" auswählen.;
+                           ENU=Specifies the checklist that can be printed if you click Actions, Print in the Intrastat journal window and then select Checklist Report.];
+                SourceExpr="Checklist Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 15  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Testberichts an, der ausgedruckt werden kann.;
+                           ENU=Specifies the name of the test report that you can print.];
+                SourceExpr="Checklist Report Caption";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

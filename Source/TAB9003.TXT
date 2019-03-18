@@ -1,0 +1,75 @@
+﻿OBJECT Table 9003 User Group Permission Set
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    OnInsert=VAR
+               UserGroupAccessControl@1000 : Record 9002;
+             BEGIN
+               UserGroupAccessControl.AddUserGroupPermissionSet("User Group Code","Role ID","App ID",Scope);
+             END;
+
+    OnDelete=VAR
+               UserGroupAccessControl@1000 : Record 9002;
+             BEGIN
+               UserGroupAccessControl.RemoveUserGroupPermissionSet("User Group Code","Role ID","App ID",Scope);
+             END;
+
+    OnRename=VAR
+               UserGroupAccessControl@1000 : Record 9002;
+             BEGIN
+               UserGroupAccessControl.RemoveUserGroupPermissionSet(xRec."User Group Code",xRec."Role ID",xRec."App ID",xRec.Scope);
+               UserGroupAccessControl.AddUserGroupPermissionSet("User Group Code","Role ID","App ID",Scope);
+             END;
+
+    CaptionML=[DEU=Benutzergruppen-Berechtigungssatz;
+               ENU=User Group Permission Set];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User Group Code     ;Code20        ;TableRelation="User Group";
+                                                   CaptionML=[DEU=Benutzergruppencode;
+                                                              ENU=User Group Code] }
+    { 2   ;   ;Role ID             ;Code20        ;TableRelation="Permission Set";
+                                                   CaptionML=[DEU=Rollen-ID;
+                                                              ENU=Role ID];
+                                                   Editable=No }
+    { 3   ;   ;User Group Name     ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("User Group".Name WHERE (Code=FIELD(User Group Code)));
+                                                   CaptionML=[DEU=Name der Benutzergruppe;
+                                                              ENU=User Group Name];
+                                                   Editable=No }
+    { 4   ;   ;Role Name           ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Permission Set".Name WHERE (Role ID=FIELD(Role ID)));
+                                                   CaptionML=[DEU=Rollenname;
+                                                              ENU=Role Name];
+                                                   Editable=No }
+    { 5   ;   ;App ID              ;GUID          ;CaptionML=[DEU=App-ID;
+                                                              ENU=App ID] }
+    { 6   ;   ;Scope               ;Option        ;CaptionML=[DEU=Bereich;
+                                                              ENU=Scope];
+                                                   OptionCaptionML=[DEU=System,Tenant;
+                                                                    ENU=System,Tenant];
+                                                   OptionString=System,Tenant }
+  }
+  KEYS
+  {
+    {    ;User Group Code,Role ID,Scope,App ID    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

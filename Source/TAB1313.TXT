@@ -1,0 +1,141 @@
+﻿OBJECT Table 1313 Activities Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stapel für Aktivitäten;
+               ENU=Activities Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Due Date Filter     ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Fälligkeitsdatumsfilter;
+                                                              ENU=Due Date Filter];
+                                                   Editable=No }
+    { 3   ;   ;Overdue Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Überfälligkeits-Datumsfilter;
+                                                              ENU=Overdue Date Filter] }
+    { 4   ;   ;Ongoing Sales Invoices;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Invoice)));
+                                                   CaptionML=[DEU=Laufende Verkaufsrechnungen;
+                                                              ENU=Ongoing Sales Invoices] }
+    { 5   ;   ;Ongoing Purchase Invoices;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Invoice)));
+                                                   CaptionML=[DEU=Laufende Einkaufsrechnungen;
+                                                              ENU=Ongoing Purchase Invoices] }
+    { 6   ;   ;Sales This Month    ;Decimal       ;CaptionML=[DEU=Umsatz diesen Monat;
+                                                              ENU=Sales This Month];
+                                                   DecimalPlaces=0:0;
+                                                   AutoFormatType=10;
+                                                   AutoFormatExpr=GetAmountFormat }
+    { 7   ;   ;Top 10 Customer Sales YTD;Decimal  ;CaptionML=[DEU=Top 10 Kundenumsatz seit Jahresbeginn;
+                                                              ENU=Top 10 Customer Sales YTD];
+                                                   AutoFormatType=10;
+                                                   AutoFormatExpr='<Precision,1:1><Standard Format,9>%' }
+    { 8   ;   ;Overdue Purch. Invoice Amount;Decimal;
+                                                   CaptionML=[DEU=Betrag überfällige Einkaufsrechnung;
+                                                              ENU=Overdue Purch. Invoice Amount];
+                                                   DecimalPlaces=0:0;
+                                                   AutoFormatType=10;
+                                                   AutoFormatExpr=GetAmountFormat }
+    { 9   ;   ;Overdue Sales Invoice Amount;Decimal;
+                                                   CaptionML=[DEU=Betrag überfällige Verkaufsrechnung;
+                                                              ENU=Overdue Sales Invoice Amount];
+                                                   DecimalPlaces=0:0;
+                                                   AutoFormatType=10;
+                                                   AutoFormatExpr=GetAmountFormat }
+    { 10  ;   ;Average Collection Days;Decimal    ;CaptionML=[DEU=Durchschn. Zahlungsfrist (Tage);
+                                                              ENU=Average Collection Days];
+                                                   DecimalPlaces=1:1 }
+    { 11  ;   ;Ongoing Sales Quotes;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Quote)));
+                                                   CaptionML=[DEU=Laufende Verkaufsangebote;
+                                                              ENU=Ongoing Sales Quotes] }
+    { 12  ;   ;Requests to Approve ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Approval Entry" WHERE (Approver ID=FIELD(User ID Filter),
+                                                                                             Status=FILTER(Open)));
+                                                   CaptionML=[DEU=Zu genehmigende Anforderungen;
+                                                              ENU=Requests to Approve] }
+    { 13  ;   ;Sales Inv. - Pending Doc.Exch.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Invoice Header" WHERE (Document Exchange Status=FILTER(Sent to Document Exchange Service|Delivery Failed)));
+                                                   CaptionML=[DEU=Verkaufsrechnungen - Belegaustausch ausstehend;
+                                                              ENU=Sales Invoices - Pending Document Exchange];
+                                                   Editable=No }
+    { 14  ;   ;Sales CrM. - Pending Doc.Exch.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Cr.Memo Header" WHERE (Document Exchange Status=FILTER(Sent to Document Exchange Service|Delivery Failed)));
+                                                   CaptionML=[DEU=Verkaufsgutschriften - Belegaustausch ausstehend;
+                                                              ENU=Sales Credit Memos - Pending Document Exchange];
+                                                   Editable=No }
+    { 15  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Benutzer-ID-Filter;
+                                                              ENU=User ID Filter] }
+    { 17  ;   ;Due Next Week Filter;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Filter 'Nächste Woche fällig';
+                                                              ENU=Due Next Week Filter] }
+    { 20  ;   ;My Incoming Documents;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Incoming Document" WHERE (Processed=CONST(No)));
+                                                   CaptionML=[DEU=Meine eingehenden Dokumente;
+                                                              ENU=My Incoming Documents] }
+    { 21  ;   ;Non-Applied Payments;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Bank Acc. Reconciliation" WHERE (Statement Type=CONST(Payment Application)));
+                                                   CaptionML=[DEU=Nicht zugeordnete Zahlungen;
+                                                              ENU=Non-Applied Payments] }
+    { 22  ;   ;Purch. Invoices Due Next Week;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Vendor Ledger Entry" WHERE (Document Type=FILTER(Invoice|Credit Memo),
+                                                                                                  Due Date=FIELD(Due Next Week Filter),
+                                                                                                  Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Nächste Woche fällige Einkaufsrechnungen;
+                                                              ENU=Purch. Invoices Due Next Week];
+                                                   Editable=No }
+    { 23  ;   ;Sales Invoices Due Next Week;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Cust. Ledger Entry" WHERE (Document Type=FILTER(Invoice|Credit Memo),
+                                                                                                 Due Date=FIELD(Due Next Week Filter),
+                                                                                                 Open=CONST(Yes)));
+                                                   CaptionML=[DEU=Nächste Woche fällige Verkaufsrechnungen;
+                                                              ENU=Sales Invoices Due Next Week];
+                                                   Editable=No }
+    { 24  ;   ;Ongoing Sales Orders;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Order)));
+                                                   CaptionML=[DEU=Laufende Verkaufsaufträge;
+                                                              ENU=Ongoing Sales Orders] }
+    { 25  ;   ;Inc. Doc. Awaiting Verfication;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Incoming Document" WHERE (OCR Status=CONST(Awaiting Verification)));
+                                                   CaptionML=[DEU=Einfacher Beleg wartet auf Verifizierung;
+                                                              ENU=Inc. Doc. Awaiting Verfication] }
+    { 26  ;   ;Purchase Orders     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Purchase Header" WHERE (Document Type=FILTER(Order)));
+                                                   CaptionML=[DEU=Bestellungen;
+                                                              ENU=Purchase Orders] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetAmountFormat@1() : Text;
+    BEGIN
+      EXIT('<Precision,0:0><Standard Format,0>');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

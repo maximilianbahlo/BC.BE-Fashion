@@ -1,0 +1,144 @@
+﻿OBJECT Page 9057 Service Dispatcher Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9052;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SetRespCenterFilter;
+                 SETRANGE("Date Filter",0D,WORKDATE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 12  ;1   ;Group     ;
+                CaptionML=[DEU=Serviceaufträge;
+                           ENU=Service Orders];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 4       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Serviceauftrag;
+                                             ENU=New Service Order];
+                                  RunObject=Page 5900;
+                                  Image=Document;
+                                  RunPageMode=Create }
+                  { 1       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Serviceartikel;
+                                             ENU=New Service Item];
+                                  RunObject=Page 5980;
+                                  RunPageMode=Create }
+                  { 3       ;0   ;Action    ;
+                                  CaptionML=[DEU=Einsatzplanung bearbeiten;
+                                             ENU=Edit Dispatch Board];
+                                  RunObject=Page 6000 }
+                  { 11      ;0   ;Action    ;
+                                  CaptionML=[DEU=Serviceaufgaben bearbeiten;
+                                             ENU=Edit Service Tasks];
+                                  RunObject=Page 5915 }
+                }
+                 }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl von Serviceaufträgen in Bearbeitung an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of in process service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Service Orders - in Process";
+                DrillDownPageID=Service Orders }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl fertig gestellter Serviceaufträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the finished service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Service Orders - Finished";
+                DrillDownPageID=Service Orders }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl inaktiver Serviceaufträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of inactive service orders that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Service Orders - Inactive";
+                DrillDownPageID=Service Orders }
+
+    { 18  ;1   ;Group     ;
+                CaptionML=[DEU=Serviceangebote;
+                           ENU=Service Quotes];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 16      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neues Serviceangebot;
+                                             ENU=New Service Quote];
+                                  RunObject=Page 5964;
+                                  RunPageMode=Create }
+                  { 17      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Serviceauftrag;
+                                             ENU=New Service Order];
+                                  RunObject=Page 5900;
+                                  Image=Document;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl offener Serviceangebote an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of open service quotes that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Open Service Quotes";
+                DrillDownPageID=Service Quotes }
+
+    { 19  ;1   ;Group     ;
+                CaptionML=[DEU=Serviceverträge;
+                           ENU=Service Contracts];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 25      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neues Servicevertragsangebot;
+                                             ENU=New Service Contract Quote];
+                                  RunObject=Page 6053;
+                                  RunPageMode=Create }
+                  { 26      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Servicevertrag;
+                                             ENU=New Service Contract];
+                                  RunObject=Page 6050;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl offener Servicevertragsangebote an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of open service contract quotes that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Open Service Contract Quotes";
+                DrillDownPageID=Service Contract Quotes }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl ablaufender Serviceverträge an, die im Rollencenter im Servicestapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of service contracts set to expire that are displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Service Contracts to Expire";
+                DrillDownPageID=Service Contracts }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

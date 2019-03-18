@@ -1,0 +1,111 @@
+﻿OBJECT Page 9090 Item Replenishment FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikeldetails - Beschaffung;
+               ENU=Item Details - Replenishment];
+    SourceTable=Table27;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Field     ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item No.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                SourceExpr="No.";
+                OnDrillDown=BEGIN
+                              ShowDetails;
+                            END;
+                             }
+
+    { 1   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn der Artikel aufgefüllt werden muss.;
+                           ENU=Specifies the type of supply order that is created by the planning system when the item needs to be replenished.];
+                SourceExpr="Replenishment System" }
+
+    { 17  ;1   ;Group     ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchase] }
+
+    { 5   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt den Code des Kreditors an, von dem dieser Artikel standardmäßig geliefert wird.;
+                           ENU=Specifies the code of the vendor from whom this item is supplied by default.];
+                SourceExpr="Vendor No.";
+                OnDrillDown=VAR
+                              Vendor@1001 : Record 23;
+                            BEGIN
+                              Vendor.SETFILTER("No.","Vendor No.");
+
+                              PAGE.RUN(PAGE::"Vendor Card",Vendor);
+                            END;
+                             }
+
+    { 7   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer an, die der Kreditor für diesen Artikel verwendet.;
+                           ENU=Specifies the number that the vendor uses for this item.];
+                SourceExpr="Vendor Item No." }
+
+    { 18  ;1   ;Group     ;
+                CaptionML=[DEU=Produktion;
+                           ENU=Production] }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob zusätzliche Aufträge für verknüpfte Komponenten berechnet werden.;
+                           ENU=Defines whether additional orders for any related components are calculated.];
+                SourceExpr="Manufacturing Policy" }
+
+    { 13  ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer des Arbeitsplans an.;
+                           ENU=Specifies the number of the routing.];
+                SourceExpr="Routing No.";
+                OnDrillDown=VAR
+                              RoutingHeader@1001 : Record 99000763;
+                            BEGIN
+                              RoutingHeader.SETFILTER("No.","Routing No.");
+
+                              PAGE.RUN(PAGE::Routing,RoutingHeader);
+                            END;
+                             }
+
+    { 15  ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer der Fertigungsstückliste an.;
+                           ENU=Specifies the number of the production BOM.];
+                SourceExpr="Production BOM No.";
+                OnDrillDown=VAR
+                              ProdBomHeader@1001 : Record 99000771;
+                            BEGIN
+                              ProdBomHeader.SETFILTER("No.","Production BOM No.");
+
+                              PAGE.RUN(PAGE::"Production BOM",ProdBomHeader);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowDetails@1102601000();
+    BEGIN
+      PAGE.RUN(PAGE::"Item Card",Rec);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

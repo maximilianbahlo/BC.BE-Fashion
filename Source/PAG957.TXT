@@ -1,0 +1,114 @@
+﻿OBJECT Page 957 Time Sheet Status FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arbeitszeittabellenstatus;
+               ENU=Time Sheet Status];
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Field     ;
+                CaptionML=[DEU=Bemerkung;
+                           ENU=Comment];
+                SourceExpr=Comment }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für geöffnete Arbeitszeittabellen an.;
+                           ENU=Specifies the sum of time sheet hours for open time sheets.];
+                ApplicationArea=#Jobs;
+                SourceExpr=OpenQty;
+                Editable=FALSE }
+
+    { 3   ;1   ;Field     ;
+                CaptionML=[DEU=Übermittelt;
+                           ENU=Submitted];
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für eingereichte Arbeitszeittabellen an.;
+                           ENU=Specifies the sum of time sheet hours for submitted time sheets.];
+                ApplicationArea=#Jobs;
+                SourceExpr=SubmittedQty;
+                Editable=FALSE }
+
+    { 5   ;1   ;Field     ;
+                CaptionML=[DEU=Abgelehnt;
+                           ENU=Rejected];
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für abgelehnte Arbeitszeittabellen an.;
+                           ENU=Specifies the sum of time sheet hours for rejected time sheets.];
+                ApplicationArea=#Jobs;
+                SourceExpr=RejectedQty;
+                Editable=FALSE }
+
+    { 7   ;1   ;Field     ;
+                CaptionML=[DEU=Genehmigt;
+                           ENU=Approved];
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für genehmigte Arbeitszeittabellen an.;
+                           ENU=Specifies the sum of time sheet hours for approved time sheets.];
+                ApplicationArea=#Jobs;
+                SourceExpr=ApprovedQty;
+                Editable=FALSE }
+
+    { 9   ;1   ;Field     ;
+                CaptionML=[DEU=Gesamt;
+                           ENU=Total];
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für alle Status an.;
+                           ENU=Specifies the sum of time sheet hours for time sheets of all statuses.];
+                ApplicationArea=#Jobs;
+                SourceExpr=TotalQuantity;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 11  ;1   ;Field     ;
+                CaptionML=[DEU=Gebucht;
+                           ENU=Posted];
+                ToolTipML=[DEU=Gibt die Summe der Stunden in Arbeitszeittabellen für gebuchte Arbeitszeittabellen an.;
+                           ENU=Specifies the sum of time sheet hours for posted time sheets.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PostedQty;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      TimeSheetMgt@1000 : Codeunit 950;
+      OpenQty@1001 : Decimal;
+      SubmittedQty@1005 : Decimal;
+      RejectedQty@1006 : Decimal;
+      ApprovedQty@1007 : Decimal;
+      PostedQty@1008 : Decimal;
+      TotalQuantity@1004 : Decimal;
+      Comment@1002 : Boolean;
+
+    PROCEDURE UpdateData@1(TimeSheetHeader@1001 : Record 950);
+    BEGIN
+      TimeSheetMgt.CalcStatusFactBoxData(
+        TimeSheetHeader,
+        OpenQty,
+        SubmittedQty,
+        RejectedQty,
+        ApprovedQty,
+        PostedQty,
+        TotalQuantity);
+
+      TimeSheetHeader.CALCFIELDS(Comment);
+      Comment := TimeSheetHeader.Comment;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

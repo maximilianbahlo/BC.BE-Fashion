@@ -1,0 +1,41 @@
+﻿OBJECT Table 2000000163 NAV App Object Prerequisites
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=NAV-App-Objektvoraussetzungen;
+               ENU=NAV App Object Prerequisites];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Package ID          ;GUID          ;CaptionML=[DEU=Paket-ID;
+                                                              ENU=Package ID] }
+    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=TableData,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage;
+                                                                    ENU=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query];
+                                                   OptionString=TableData,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query }
+    { 3   ;   ;ID                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+  }
+  KEYS
+  {
+    {    ;Package ID,Type,ID                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

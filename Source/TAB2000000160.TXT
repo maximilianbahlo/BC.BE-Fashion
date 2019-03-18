@@ -1,0 +1,87 @@
+﻿OBJECT Table 2000000160 NAV App
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=NAV-App;
+               ENU=NAV App];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Package ID          ;GUID          ;CaptionML=[DEU=Paket-ID;
+                                                              ENU=Package ID] }
+    { 2   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 3   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 4   ;   ;Publisher           ;Text250       ;CaptionML=[DEU=Herausgeber;
+                                                              ENU=Publisher] }
+    { 5   ;   ;Version Major       ;Integer       ;CaptionML=[DEU=Hauptversion;
+                                                              ENU=Version Major] }
+    { 6   ;   ;Version Minor       ;Integer       ;CaptionML=[DEU=Nebenversion;
+                                                              ENU=Version Minor] }
+    { 7   ;   ;Version Build       ;Integer       ;CaptionML=[DEU=Versions-Build;
+                                                              ENU=Version Build] }
+    { 8   ;   ;Version Revision    ;Integer       ;CaptionML=[DEU=Versionsüberarbeitung;
+                                                              ENU=Version Revision] }
+    { 9   ;   ;Compatibility Major ;Integer       ;CaptionML=[DEU=Kompatibilität (Haupt);
+                                                              ENU=Compatibility Major] }
+    { 10  ;   ;Compatibility Minor ;Integer       ;CaptionML=[DEU=Kompatibilität (Neben);
+                                                              ENU=Compatibility Minor] }
+    { 11  ;   ;Compatibility Build ;Integer       ;CaptionML=[DEU=Kompatibilität (Build);
+                                                              ENU=Compatibility Build] }
+    { 12  ;   ;Compatibility Revision;Integer     ;CaptionML=[DEU=Kompatibilität (Überarbeitung);
+                                                              ENU=Compatibility Revision] }
+    { 13  ;   ;Brief               ;Text250       ;CaptionML=[DEU=Kurz;
+                                                              ENU=Brief] }
+    { 14  ;   ;Description         ;BLOB          ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 15  ;   ;Privacy Statement   ;Text250       ;CaptionML=[DEU=Datenschutzbestimmungen;
+                                                              ENU=Privacy Statement] }
+    { 16  ;   ;EULA                ;Text250       ;CaptionML=[DEU=EULA;
+                                                              ENU=EULA] }
+    { 17  ;   ;Url                 ;Text250       ;CaptionML=[DEU=URL;
+                                                              ENU=Url] }
+    { 18  ;   ;Help                ;Text250       ;CaptionML=[DEU=Hilfe;
+                                                              ENU=Help] }
+    { 19  ;   ;Logo                ;Media         ;CaptionML=[DEU=Logo;
+                                                              ENU=Logo] }
+    { 20  ;   ;Screenshots         ;MediaSet      ;CaptionML=[DEU=Screenshots;
+                                                              ENU=Screenshots] }
+    { 21  ;   ;Blob                ;BLOB          ;CaptionML=[DEU=Blob;
+                                                              ENU=Blob] }
+    { 22  ;   ;responseUrl         ;Text250       ;FieldClass=FlowField;
+                                                   CaptionML=[DEU=responseUrl;
+                                                              ENU=responseUrl] }
+    { 23  ;   ;requestId           ;Text250       ;FieldClass=FlowField;
+                                                   CaptionML=[DEU=requestId;
+                                                              ENU=requestId] }
+    { 24  ;   ;Installed           ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("NAV App Installed App" WHERE (Package ID=FIELD(Package ID)));
+                                                   CaptionML=[DEU=Installiert;
+                                                              ENU=Installed] }
+  }
+  KEYS
+  {
+    {    ;Package ID                              ;Clustered=Yes }
+    {    ;Name                                     }
+    {    ;Publisher                                }
+    {    ;Name,Version Major,Version Minor,Version Build,Version Revision }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,111 @@
+﻿OBJECT Page 5631 FA Journal Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Anl. Buch.-Blattvorl.-Übers.;
+               ENU=FA Journal Template List];
+    SourceTable=Table5619;
+    PageType=List;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage an, die Sie erstellen.;
+                           ENU=Specifies the name of the journal template you are creating.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Buch.-Blattvorlage an, die Sie erstellen.;
+                           ENU=Specifies the journal template you are creating.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Description }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattvorlage ein wiederkehrendes Buch.-Blatt ist.;
+                           ENU=Specifies whether the journal template will be a recurring journal.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Recurring;
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit der Buch.-Blattvorlage verknüpft ist.;
+                           ENU=Specifies the source code linked to the journal template.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, der mit der Buch.-Blattvorlage verknüpft ist.;
+                           ENU=Specifies the reason code linked to the journal template.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Fensters an, das für Buch.-Blattnamen unter dieser Buch.-Blattvorlage verwendet wird.;
+                           ENU=Specifies the ID of the window for batches under this journal template.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Page ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bericht an, der bei Auswahl des Druckens eines Testberichts von einem Buch.-Blattnamen gedruckt wird.;
+                           ENU=Specifies the report that will be printed if you choose to print a test report from a journal batch.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Test Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bericht an, der gedruckt wird, wenn Sie in einem Buch.-Blattnamen auf "Buchen und drucken" klicken.;
+                           ENU=Specifies the report that is printed when you click Post and Print from a journal batch.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Posting Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Bericht bei der Buchung automatisch gedruckt wird.;
+                           ENU=Specifies whether a report is printed automatically when you post.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Force Posting Report";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

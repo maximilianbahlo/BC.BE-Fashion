@@ -1,0 +1,62 @@
+﻿OBJECT Page 7703 Miniforms
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Miniforms;
+               ENU=Miniforms];
+    SourceTable=Table7700;
+    PageType=List;
+    CardPageID=Miniform;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen eindeutigen Code für eine bestimmte Miniform an.;
+                           ENU=Specifies a unique code for a specific miniform.];
+                SourceExpr=Code }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Miniform mit dem Code auf dem Kopf an.;
+                           ENU=Specifies your description of the miniform with the code on the header.];
+                SourceExpr=Description }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze an, die an das Endgerät gesendet werden, wenn die Miniform im Kopf "Selection List" oder "Data List" aufweist.;
+                           ENU=Specifies the number of records that will be sent to the handheld if the miniform on the header is either Selection List or Data List.];
+                SourceExpr="No. of Records in List" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

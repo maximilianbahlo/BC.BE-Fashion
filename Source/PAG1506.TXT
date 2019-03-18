@@ -1,0 +1,96 @@
+﻿OBJECT Page 1506 Workflow Event Hierarchies
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Workflowereignishierarchien;
+               ENU=Workflow Event Hierarchies];
+    PageType=ListPlus;
+    OnOpenPage=BEGIN
+                 SetColumns(SetWanted::Initial);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=PreviousSet;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
+                                 ENU=Go to the previous set of data.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted::Previous);
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Name=NextSet;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(SetWanted::Next);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 3   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 4   ;1   ;Part      ;
+                Name=MatrixEventSubpage;
+                CaptionML=[DEU=Unterstützte Ereignisse;
+                           ENU=Supported Events];
+                ApplicationArea=#Suite;
+                PagePartID=Page1542;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixManagement@1001 : Codeunit 9200;
+      SetWanted@1002 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
+      ColumnSetEvents@1000 : Text[1024];
+      MATRIX_ColumnCaptions_Events@1003 : ARRAY [12] OF Text[1024];
+      PKFirstRecInCurrSetEvents@1004 : Text[1024];
+      ColumnSetLengthEvents@1005 : Integer;
+
+    LOCAL PROCEDURE SetColumns@1(SetWanted@1000 : Option);
+    VAR
+      WorkflowEvent@1001 : Record 1520;
+      EventRecRef@1002 : RecordRef;
+    BEGIN
+      EventRecRef.OPEN(DATABASE::"Workflow Event");
+      MatrixManagement.GenerateMatrixData(EventRecRef,SetWanted,ARRAYLEN(MATRIX_ColumnCaptions_Events),
+        WorkflowEvent.FIELDNO(Description),PKFirstRecInCurrSetEvents,MATRIX_ColumnCaptions_Events,
+        ColumnSetEvents,ColumnSetLengthEvents);
+
+      CurrPage.MatrixEventSubpage.PAGE.SetMatrixColumns(MATRIX_ColumnCaptions_Events,ColumnSetLengthEvents);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

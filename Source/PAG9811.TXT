@@ -1,0 +1,129 @@
+﻿OBJECT Page 9811 User ACS Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ACS-Benutzereinrichtung;
+               ENU=User ACS Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table2000000120;
+    DataCaptionExpr="Full Name";
+    PageType=Card;
+    OnAfterGetRecord=BEGIN
+                       NameID := IdentityManagement.GetNameIdentifier("User Security ID");
+                       ACSStatus := IdentityManagement.GetACSStatus("User Security ID");
+                       AuthenticationID := IdentityManagement.GetAuthenticationKey("User Security ID");
+                     END;
+
+    OnModifyRecord=BEGIN
+                     IdentityManagement.SetAuthenticationKey("User Security ID",AuthenticationID);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 7       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=Auth.schlüssel generieren;
+                                 ENU=Generate Auth Key];
+                      ToolTipML=[DEU=Authentifizierungsschlüssel für Access Control Service-Authentifizierung generieren;
+                                 ENU=Generate an authentication key for Access Control Service authentication.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Convert@1001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+                                 UTF8Encoding@1002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.UTF8Encoding";
+                                 CreatedGuid@1003 : Text;
+                               BEGIN
+                                 CreatedGuid := CREATEGUID;
+                                 UTF8Encoding := UTF8Encoding.UTF8Encoding;
+
+                                 AuthenticationID := Convert.ToBase64String(UTF8Encoding.GetBytes(CreatedGuid));
+
+                                 IdentityManagement.SetAuthenticationKey("User Security ID",AuthenticationID);
+
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                Name=ACS;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Benutzers an. Falls der Benutzer Anmeldeinformationen angeben muss, wenn der Client gestartet wird, ist dies der Name, den der Benutzer angeben muss.;
+                           ENU=Specifies the user's name. If the user is required to present credentials when starting the client, this is the name that the user must present.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Name";
+                Editable=FALSE }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=ACS-Name - ID;
+                           ENU=ACS Name ID];
+                ToolTipML=[DEU=Gibt die Namenskennung an, die vom ACS-Sicherheitstoken bereitgestellt wird. Sie können keinen Wert in dieses Feld eingeben. Es wird automatisch ausgefüllt, wenn der Benutzer sich das erste Mal anmeldet.;
+                           ENU="Specifies the name identifier provided by the ACS security token. You cannot enter a value in this field; it is populated automatically when the user logs on for the first time.."];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NameID;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Authentifizierungsschlüssel;
+                           ENU=Authentication Key];
+                ToolTipML=[DEU=Gibt den Authentifizierungsschlüssel an, der generiert wird, nachdem Sie im Dialogfeld "ACS-Benutzereinrichtung" die Option "Auth.schlüssel generieren" gewählt haben. Senden Sie diesen Wert und den Wert von "Benutzername" an den Benutzer, nachdem Sie die Azure-Bereitstellung und die Microsoft Dynamics NAV-Komponenten für ACS konfiguriert haben. Fordern Sie den Benutzer dann zum Angeben dieser Werte auf, wenn er sich an einem Microsoft Dynamics NAV-Client anmelden möchte.;
+                           ENU=Specifies the authentication key that is generated after you choose Generate Auth Key in the User ACS Setup dialog box. After you configure your Azure deployment and your Microsoft Dynamics NAV components for ACS, send this value and the User Name value to the user, and then direct the user to provide these values when they log on to a Microsoft Dynamics NAV client.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=AuthenticationID;
+                OnValidate=BEGIN
+                             IF NOT (AuthenticationID = '') THEN BEGIN
+                               IF NOT IdentityManagement.ValidateAuthKeyStrength(AuthenticationID) THEN
+                                 ERROR(WeakAuthKeyErr);
+                             END;
+
+                             IdentityManagement.SetAuthenticationKey("User Security ID",AuthenticationID);
+                             ACSStatus := IdentityManagement.GetACSStatus("User Security ID");
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=ACS-Status;
+                           ENU=ACS Status];
+                ToolTipML=[DEU=Gibt den aktuellen Authentifizierungsstatus des Benutzers an.;
+                           ENU=Specifies the current authentication status of the user.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ACSStatus;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      IdentityManagement@1005 : Codeunit 9801;
+      NameID@1000 : Text[250] INDATASET;
+      AuthenticationID@1001 : Text[80] INDATASET;
+      ACSStatus@1002 : 'Disabled,Pending,Registered,Unknown';
+      WeakAuthKeyErr@1003 : TextConst 'DEU=Der eingegebene Authentifizierungsschlüssel ist zu unsicher. Er muss mindestens acht Zeichen lang sein und Großbuchstaben, Kleinbuchstaben und Zahlen enthalten. Wählen Sie "Auth.schlüssel generieren" für die Generierung.;ENU=The authentication key you entered is too weak. It must be at least 8 characters long and contain both upper case and lower case letters and numbers. Choose the Generate Auth Key action to generate one for you.';
+
+    BEGIN
+    END.
+  }
+}
+

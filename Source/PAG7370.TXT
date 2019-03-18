@@ -1,0 +1,89 @@
+﻿OBJECT Page 7370 Bin Creation Wksh. Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerp. Erst.-Vorsch.-Vorlagen;
+               ENU=Bin Creation Wksh. Templates];
+    SourceTable=Table7336;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Vorlage;
+                                 ENU=Te&mplate];
+                      Image=Template }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=Namen;
+                                 ENU=Names];
+                      RunObject=Page 7369;
+                      RunPageLink=Worksheet Template Name=FIELD(Name);
+                      Image=Description }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Vorschlagsvorlage für die Lagerplatzerstellung an, die Sie erstellen.;
+                           ENU=Specifies the name of the bin creation worksheet template you are creating.];
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Logistikvorschlagsvorlage an, die Sie erstellen.;
+                           ENU=Specifies a description of the warehouse worksheet template you are creating.];
+                SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Lagerplatzerstellung an, die mit dieser Logistikvorschlagsvorlage verwendet werden soll.;
+                           ENU=Specifies which type of bin creation will be used with this warehouse worksheet template.];
+                SourceExpr=Type }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Fensters an, das für den Logistikvorschlag verwendet werden soll.;
+                           ENU=Specifies the number of the window used by the program for the warehouse worksheet.];
+                SourceExpr="Page ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 13  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen der in der Seiten-ID eingegebenen Seite an.;
+                           ENU=Specifies the name of the page entered in the Page ID.];
+                SourceExpr="Page Caption";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

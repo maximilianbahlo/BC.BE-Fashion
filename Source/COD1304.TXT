@@ -1,0 +1,46 @@
+﻿OBJECT Codeunit 1304 Sales-Quote to Invoice Yes/No
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    TableNo=36;
+    OnRun=VAR
+            InvoiceSalesHeader@1001 : Record 36;
+            SalesQuoteToInvoice@1000 : Codeunit 1305;
+            OfficeMgt@1002 : Codeunit 1630;
+          BEGIN
+            TESTFIELD("Document Type","Document Type"::Quote);
+            IF GUIALLOWED THEN
+              IF NOT CONFIRM(ConfirmConvertToInvoiceQst,FALSE) THEN
+                EXIT;
+
+            SalesQuoteToInvoice.RUN(Rec);
+            SalesQuoteToInvoice.GetSalesInvoiceHeader(InvoiceSalesHeader);
+
+            COMMIT;
+
+            IF GUIALLOWED THEN
+              IF OfficeMgt.AttachAvailable THEN
+                PAGE.RUN(PAGE::"Sales Invoice",InvoiceSalesHeader)
+              ELSE
+                IF CONFIRM(STRSUBSTNO(OpenNewInvoiceQst,InvoiceSalesHeader."No."),TRUE) THEN
+                  PAGE.RUN(PAGE::"Sales Invoice",InvoiceSalesHeader);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ConfirmConvertToInvoiceQst@1000 : TextConst 'DEU=Möchten Sie die Anfrage in eine Rechnung übernehmen?;ENU=Do you want to convert the quote to an invoice?';
+      OpenNewInvoiceQst@1001 : TextConst 'DEU=Die Anfrage wurde in die Rechnung %1 übernommen. Möchten Sie die neue Rechnung öffnen?;ENU=The quote has been converted to invoice %1. Do you want to open the new invoice?';
+
+    BEGIN
+    END.
+  }
+}
+

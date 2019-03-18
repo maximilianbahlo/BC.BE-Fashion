@@ -1,0 +1,176 @@
+﻿OBJECT Page 850 Cash Flow Forecast Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Cashflowplanungsposten;
+               ENU=Cash Flow Forecast Entries];
+    SourceTable=Table847;
+    PageType=List;
+    OnFindRecord=BEGIN
+                   EXIT(FIND(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(NEXT(Steps));
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1051    ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 1052    ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1053    ;2   ;Action    ;
+                      Name=GLDimensionOverview;
+                      CaptionML=[DEU=Sachposten-Dimensionsmatrix;
+                                 ENU=G/L Dimension Overview];
+                      ToolTipML=[DEU=Zeigt einen Überblick über Sachposten und Dimensionen an.;
+                                 ENU=View an overview of general ledger entries and dimensions.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"CF Entries Dim. Overview",Rec);
+                               END;
+                                }
+      { 1       ;1   ;Action    ;
+                      Name=ShowSource;
+                      CaptionML=[DEU=&Anzeigen;
+                                 ENU=&Show];
+                      ToolTipML=[DEU=Zeigt die tatsächlichen Cashflow-Planungsposten an.;
+                                 ENU=View the actual cash flow forecast entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      RunPageMode=View;
+                      OnAction=BEGIN
+                                 ShowSource(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1001;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt das Cashflowdatum an, an dem der Posten gebucht wurde.;
+                           ENU=Specifies the cash flow date that the entry is posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cash Flow Date" }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Overdue }
+
+    { 1005;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für die Cashflowplanung an.;
+                           ENU=Specifies a number for the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cash Flow Forecast No." }
+
+    { 1007;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Cashflowkontos an, in das der Planungsposten gebucht wird.;
+                           ENU=Specifies the number of the cash flow account that the forecast entry is posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cash Flow Account No." }
+
+    { 1011;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Beleg an, der für den Planungsposten steht.;
+                           ENU=Specifies the document that represents the forecast entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 1013;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Cashflow-Planungspostens an.;
+                           ENU=Specifies a description of the cash flow forecast entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                OnDrillDown=BEGIN
+                              ShowSource(FALSE);
+                            END;
+                             }
+
+    { 1003;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsart für die Herkunftsnummer an, die im Feld "Herkunftsnr." angezeigt wird.;
+                           ENU=Specifies the source type that applies to the source number that is shown in the Source No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source Type" }
+
+    { 1017;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunft des Postens an.;
+                           ENU=Specifies where the entry originated.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source No.";
+                OnDrillDown=BEGIN
+                              ShowSource(TRUE);
+                            END;
+                             }
+
+    { 1025;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den für die Cashflow-Planung möglichen Skonto an.;
+                           ENU=Specifies the possible payment discount for the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Payment Discount" }
+
+    { 1027;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
+                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 1029;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag der Planungszeile in MW an. Geldeingänge werden ohne Vorzeichen eingegeben. Geldausgänge werden mit negativem Vorzeichen eingegeben.;
+                           ENU=Specifies the amount of the forecast line in LCY. Revenues are entered without a plus or minus sign. Expenses are entered with a minus sign.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount (LCY)" }
+
+    { 1033;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
+                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 1043;2   ;Field     ;
+                SourceExpr="User ID" }
+
+    { 1045;2   ;Field     ;
+                SourceExpr="Entry No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

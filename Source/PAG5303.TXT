@@ -1,0 +1,133 @@
+﻿OBJECT Page 5303 Outlook Synch. Filters
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Outlook-Synch.-Filter;
+               ENU=Outlook Synch. Filters];
+    SourceTable=Table5303;
+    DelayedInsert=Yes;
+    DataCaptionFields=Filter Type;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             ValueEditable := TRUE;
+           END;
+
+    OnNewRecord=BEGIN
+                  SetTablesNo(TableLeftNo,TableRightNo);
+                  CheckValueAvailability;
+                END;
+
+    OnInsertRecord=VAR
+                     ExistentFilterExpression@1000 : Text[250];
+                   BEGIN
+                     ExistentFilterExpression := OSynchSetupMgt.ComposeFilterExpression("Record GUID","Filter Type");
+                     IF (STRLEN(ExistentFilterExpression) +
+                         STRLEN(GetFieldCaption) +
+                         STRLEN(FORMAT(Type)) +
+                         STRLEN(Value)) > MAXSTRLEN(ExistentFilterExpression)
+                     THEN
+                       ERROR(Text001);
+                     EXIT(TRUE);
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CheckValueAvailability;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filter] }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Filterausdruck;
+                           ENU=Filtering Expression];
+                ToolTipML=[DEU=Gibt einen Filter an, der für die Zeilen des Fensters "Outlook-Synch.-Filter" definiert ist. Der Ausdruck in diesem Feld wird gemäß der Microsoft Dynamics NAV-Filtersyntax zusammengestellt.;
+                           ENU=Specifies a filter defined on the lines of the Outlook Synch. Filters window. The expression in this field is composed according to Microsoft Dynamics NAV filter syntax.];
+                SourceExpr=RecomposeFilterExpression;
+                Editable=FALSE }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Felds mit Werten an, die im Filterausdruck verwendet werden. Ein Wert in diesem Feld ist geeignet, wenn Sie die Nummer der Tabelle im Feld "Tabellennr." angegeben haben.;
+                           ENU=Specifies the number of the field with values that are used in the filter expression. A value in this field is appropriate if you specified the number of the table in the Table No. field.];
+                SourceExpr="Field No." }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Feldname;
+                           ENU=Field Name];
+                ToolTipML=[DEU=Gibt den Namen des Felds an, dessen Werte im Filterausdruck verwendet werden. Dieses Feld wird automatisch ausgefüllt, wenn Sie die Nummer der Felds im Feld "Feldnr." angeben.;
+                           ENU=Specifies the name of the field whose values will be used in the filter expression. The program fills in this field when you specify the number of the field in the Field No. field.];
+                SourceExpr=GetFieldCaption }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Filtertyp angewendet wird. Es sind drei Optionen verfügbar:;
+                           ENU=Specifies what type of filtration is applied. There are three options you can choose from:];
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             CheckValueAvailability;
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert an, der mit dem Wert im Feld "Feldnr." verglichen wird.;
+                           ENU=Specifies the value that is compared with the value in the Field No. field.];
+                SourceExpr=Value;
+                Editable=ValueEditable }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OSynchSetupMgt@1000 : Codeunit 5300;
+      TableLeftNo@1001 : Integer;
+      TableRightNo@1002 : Integer;
+      Text001@1003 : TextConst 'DEU=Der Filter kann nicht verarbeitet werden, weil der Ausdruck zu lang ist. Definieren Sie die Kriterien neu.;ENU=The filter cannot be processed because the expression is too long. Redefine your criteria.';
+      ValueEditable@19072790 : Boolean INDATASET;
+
+    PROCEDURE SetTables@2(LeftNo@1000 : Integer;RightNo@1001 : Integer);
+    BEGIN
+      TableLeftNo := LeftNo;
+      TableRightNo := RightNo;
+    END;
+
+    PROCEDURE CheckValueAvailability@1();
+    BEGIN
+      IF Type = Type::FIELD THEN
+        ValueEditable := FALSE
+      ELSE
+        ValueEditable := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,119 @@
+﻿OBJECT Page 99000922 Production Forecast Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Absatzplanungsposten;
+               ENU=Production Forecast Entries];
+    InsertAllowed=No;
+    SourceTable=Table99000852;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  "Production Forecast Name" := xRec."Production Forecast Name";
+                  "Item No." := xRec."Item No.";
+                  "Forecast Date" := xRec."Forecast Date";
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Absatzplans an, zu dem der Posten gehört.;
+                           ENU=Specifies the name of the production forecast to which the entry belongs.];
+                SourceExpr="Production Forecast Name";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer des Postens an.;
+                           ENU=Specifies the item identification number of the entry.];
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine kurze Beschreibung Ihrer Planung an.;
+                           ENU=Specifies a brief description of your forecast.];
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des angegebenen Postens in Basiseinheiten an.;
+                           ENU=Specifies the quantity of the entry stated, in base units of measure.];
+                SourceExpr="Forecast Quantity (Base)";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des Absatzplans an, zu dem der Posten gehört.;
+                           ENU=Specifies the date of the production forecast to which the entry belongs.];
+                SourceExpr="Forecast Date";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mengen an, die Sie in den Produktionsplan in dem gewählten Zeitintervall eingegeben haben.;
+                           ENU=Specifies the quantities you have entered in the production forecast within the selected time interval.];
+                SourceExpr="Forecast Quantity";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an, der für den Absatzplanungsposten gilt.;
+                           ENU=Specifies the unit of measure code that is valid for the production forecast entry.];
+                SourceExpr="Unit of Measure Code";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die derzeit gültige Anzahl von Einheiten an, die der Einheitencode für den Absatzplanungsposten darstellt.;
+                           ENU=Specifies the valid number of units that the unit of measure code represents for the production forecast entry.];
+                SourceExpr="Qty. per Unit of Measure";
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the code for the location that is linked to the entry.];
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Absatzplanungsposten für einen Komponentenartikel gilt.;
+                           ENU=Specifies that the forecast entry is for a component item.];
+                SourceExpr="Component Forecast";
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lfd. Nr. der Absatzplanzeile an.;
+                           ENU=Specifies the entry number of the production forecast line.];
+                SourceExpr="Entry No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,89 @@
+﻿OBJECT Table 5097 Segment Criteria Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.13;
+    Time=12:00:00;
+    Version List=NAVW17.10;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Segmentkriterienzeile;
+               ENU=Segment Criteria Line];
+    DrillDownPageID=Page5143;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Segment No.         ;Code20        ;TableRelation="Segment Header";
+                                                   CaptionML=[DEU=Segmentnr.;
+                                                              ENU=Segment No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Aktion,Filter;
+                                                                    ENU=Action,Filter];
+                                                   OptionString=Action,Filter }
+    { 4   ;   ;Action              ;Option        ;CaptionML=[DEU=Aktion;
+                                                              ENU=Action];
+                                                   OptionCaptionML=[DEU=" ,Kontakte hinzufügen,Kontakte entfernen (entfernen),Kontakte entfernen (neu definieren)";
+                                                                    ENU=" ,Add Contacts,Remove Contacts (Reduce),Remove Contacts (Refine)"];
+                                                   OptionString=[ ,Add Contacts,Remove Contacts (Reduce),Remove Contacts (Refine)] }
+    { 5   ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 7   ;   ;View                ;Text250       ;CaptionML=[DEU=Ansicht;
+                                                              ENU=View] }
+    { 8   ;   ;Allow Existing Contacts;Boolean    ;CaptionML=[DEU=Bestehende Kontakte zulassen;
+                                                              ENU=Allow Existing Contacts] }
+    { 9   ;   ;Expand Contact      ;Boolean       ;CaptionML=[DEU=Kontakte erweitern;
+                                                              ENU=Expand Contact] }
+    { 10  ;   ;Allow Company with Persons;Boolean ;CaptionML=[DEU=Unternehmen m. Personen zul.;
+                                                              ENU=Allow Company with Persons] }
+    { 11  ;   ;Ignore Exclusion    ;Boolean       ;CaptionML=[DEU=Ausschlüsse ignorieren;
+                                                              ENU=Ignore Exclusion] }
+    { 12  ;   ;Entire Companies    ;Boolean       ;CaptionML=[DEU=Gesamte Unternehmen;
+                                                              ENU=Entire Companies] }
+    { 13  ;   ;Table Caption       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Tabellencaption;
+                                                              ENU=Table Caption];
+                                                   Editable=No }
+    { 14  ;   ;No. of Filters      ;Integer       ;CaptionML=[DEU=Anzahl Filter;
+                                                              ENU=No. of Filters] }
+  }
+  KEYS
+  {
+    {    ;Segment No.,Line No.                    ;Clustered=Yes }
+    {    ;Segment No.,Type                         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE ActionTable@1() : Text[250];
+    VAR
+      ObjTransl@1000 : Record 377;
+    BEGIN
+      CASE Type OF
+        Type::Action:
+          EXIT(FORMAT(Action));
+        Type::Filter:
+          EXIT(ObjTransl.TranslateObject(Type,"Table No."));
+      END;
+    END;
+
+    PROCEDURE Filter@2() : Text[250];
+    VAR
+      SegCriteriaManagement@1000 : Codeunit 5062;
+    BEGIN
+      EXIT(SegCriteriaManagement.SegCriteriaFilter("Table No.",View));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

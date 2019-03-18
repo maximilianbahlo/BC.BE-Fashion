@@ -1,0 +1,211 @@
+﻿OBJECT Page 675 My Job Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Meine Aufgabenwarteschlange;
+               ENU=My Job Queue];
+    SourceTable=Table472;
+    SourceTableView=SORTING(Priority,Last Ready State);
+    PageType=ListPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 SETRANGE("User ID",USERID);
+                 AddInReady := FALSE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       StatusIsError := Status = Status::Error;
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF AddInReady THEN
+                         CurrPage.PingPong.Stop;
+                       EXIT(TRUE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      CaptionML=[DEU=Aktionen;
+                                 ENU=Actions];
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=ShowError;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Error];
+                      ToolTipML=[DEU=Zeigt die Fehlermeldung an, durch die der Posten beendet wurde.;
+                                 ENU=Show the error message that has stopped the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Error;
+                      OnAction=BEGIN
+                                 ShowErrorMessage;
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=Cancel;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Delete];
+                      ToolTipML=[DEU=Löscht den Datensatz.;
+                                 ENU=Delete the record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 Cancel;
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=Restart;
+                      CaptionML=[DEU=Neu starten;
+                                 ENU=Restart];
+                      ToolTipML=[DEU=Beendet und startet den Posten.;
+                                 ENU=Stop and start the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Start;
+                      OnAction=BEGIN
+                                 Restart;
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      Name=ShowRecord;
+                      CaptionML=[DEU=Datensatz anzeigen;
+                                 ENU=Show Record];
+                      ToolTipML=[DEU=Zeigt den Datensatz für den Posten an.;
+                                 ENU=Show the record for the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ViewDetails;
+                      OnAction=BEGIN
+                                 LookupRecordToProcess;
+                               END;
+                                }
+      { 15      ;1   ;Action    ;
+                      Name=ScheduleReport;
+                      CaptionML=[DEU=Bericht planen;
+                                 ENU=Schedule a Report];
+                      ToolTipML=[DEU=Fügt einer Aufgabenwarteschlange einen Bericht hinzu. Sie müssen bereits eine Aufgabenwarteschlange für geplante Berichte eingerichtet haben.;
+                                 ENU=Add a report to a job queue. You must already have set up a job queue for scheduled reports.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=report;
+                      OnAction=BEGIN
+                                 CurrPage.PingPong.Stop;
+                                 PAGE.RUNMODAL(PAGE::"Schedule a Report");
+                                 CurrPage.PingPong.Ping(1000);
+                               END;
+                                }
+      { 14      ;1   ;Action    ;
+                      Name=EditJob;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Projekt bearbeiten;
+                                 ENU=Edit Job];
+                      ToolTipML=[DEU=Dient zum Ändern der Einstellungen für den Aufgabenwarteschlangenposten.;
+                                 ENU=Change the settings for the job queue entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 673;
+                      RunPageOnRec=Yes;
+                      Image=Edit }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des im Feld "ID des auszuführenden Objekts" ausgewählten Objekts an.;
+                           ENU=Specifies the name of the object that is selected in the Object ID to Run field.];
+                SourceExpr="Object Caption to Run";
+                Visible=false;
+                Style=Attention;
+                StyleExpr=StatusIsError }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Textzeichenfolge an, die bei der Ausführung von der Aufgabenwarteschlange als Parameter verwendet wird.;
+                           ENU=Specifies a text string that is used as a parameter by the job queue when it is run.];
+                SourceExpr="Parameter String";
+                Visible=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Aufgabenwarteschlangenpostens an. Sie können die Beschreibung auf der Karte für den Aufgabenwarteschlangenposten bearbeiten und aktualisieren. Die Beschreibung wird auch im Fenster "Aufgabenwarteschlangenposten" angezeigt, kann dort aber nicht aktualisiert werden. Sie können bis zu 50 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
+                           ENU=Specifies a description of the job queue entry. You can edit and update the description on the job queue entry card. The description is also displayed in the Job Queue Entries window, but it cannot be updated there. You can enter a maximum of 50 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Style=Attention;
+                StyleExpr=StatusIsError }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Aufgabenwarteschlangenpostens an. Wenn Sie einen Aufgabenwarteschlangenposten erstellen, wird der Status auf "Abwarten" gesetzt. Sie können den Status in "Bereit" und wieder in "Abwarten" ändern. Andernfalls werden die Statusinformationen in diesem Feld automatisch aktualisiert.;
+                           ENU=Specifies the status of the job queue entry. When you create a job queue entry, its status is set to On Hold. You can set the status to Ready and back to On Hold. Otherwise, status information in this field is updated automatically.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status;
+                Style=Attention;
+                StyleExpr=StatusIsError }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das früheste Datum und die früheste Uhrzeit für die Ausführung des Aufgabenwarteschlangenpostens an.;
+                           ENU=Specifies the earliest date and time when the job queue entry should be run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Earliest Start Date/Time" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann (Datum und Uhrzeit) der Aufgabenwarteschlangenposten abläuft. Nach diesem Zeitpunkt wird der Aufgabenwarteschlangenposten nicht mehr ausgeführt.;
+                           ENU=Specifies the date and time when the job queue entry is to expire, after which the job queue entry will not be run.];
+                SourceExpr="Expiration Date/Time";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Aufgabenwarteschlangenkategorie an, zu der der Aufgabenwarteschlangenposten gehört. Wählen Sie das Feld aus, um einen Code in der Liste auszuwählen.;
+                           ENU=Specifies the code of the job queue category to which the job queue entry belongs. Choose the field to select a code from the list.];
+                SourceExpr="Job Queue Category Code";
+                Visible=false }
+
+    { 18  ;1   ;Group     ;
+                GroupType=Group }
+
+    { 17  ;2   ;Field     ;
+                Name=PingPong;
+                ApplicationArea=#Basic,#Suite;
+                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
+
+  }
+  CODE
+  {
+    VAR
+      PrevLastJobQueueEntry@1001 : Record 472;
+      StatusIsError@1000 : Boolean INDATASET;
+      AddInReady@1002 : Boolean;
+
+    EVENT PingPong@-17::AddInReady@2();
+    BEGIN
+      AddInReady := TRUE;
+      IF NOT PrevLastJobQueueEntry.FINDLAST THEN
+        CLEAR(PrevLastJobQueueEntry);
+      CurrPage.PingPong.Ping(10000);
+    END;
+
+    EVENT PingPong@-17::Pong@3();
+    VAR
+      CurrLastJobQueueEntry@1001 : Record 472;
+    BEGIN
+      IF NOT CurrLastJobQueueEntry.FINDLAST THEN
+        CLEAR(CurrLastJobQueueEntry);
+      IF (CurrLastJobQueueEntry.ID <> PrevLastJobQueueEntry.ID) OR (CurrLastJobQueueEntry.Status <> PrevLastJobQueueEntry.Status) THEN
+        CurrPage.UPDATE(FALSE);
+      PrevLastJobQueueEntry := CurrLastJobQueueEntry;
+      CurrPage.PingPong.Ping(10000);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

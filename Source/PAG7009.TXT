@@ -1,0 +1,112 @@
+﻿OBJECT Page 7009 Get Sales Line Disc.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verkaufszeilenrabatt holen;
+               ENU=Get Sales Line Disc.];
+    SourceTable=Table7004;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Verkaufsart des Verkaufszeilenrabatts an. Die Verkaufsart bestimmt, ob der Verkaufspreis für einen einzelnen Debitor, eine Debitorenrabattgruppe, alle Debitoren oder für eine Kampagne gilt.;
+                           ENU=Specifies the sales type of the sales line discount. The sales type defines whether the sales price is for an individual customer, customer discount group, all customers, or for a campaign.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales Type" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen der folgenden Werte an, abhängig vom Wert im Feld "Verkaufsart".;
+                           ENU=Specifies one of the following values, depending on the value in the Sales Type field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales Code" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode des Verkaufszeilenrabattpreises an.;
+                           ENU=Specifies the currency code of the sales line discount price.];
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Artikels an, für den die Verkaufsrabattzeile gilt, d. h. entweder einen Artikel oder eine Artikelrabattgruppe.;
+                           ENU=Specifies the type of item that the sales discount line is valid for. That is, either an item or an item discount group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen von zwei Werten an, abhängig vom Wert im Feld "Verkaufsart".;
+                           ENU=Specifies one of two values, depending on the value in the Type field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
+                           ENU=Specifies the variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an, für den der Verkaufszeilenrabatt gilt.;
+                           ENU=Specifies the unit of measure code that the sales line discount is valid for.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit of Measure Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mindestmenge an, die der Debitor kaufen muss, um den vereinbarten Rabatt zu erhalten.;
+                           ENU=Specifies the minimum quantity that the customer must purchase in order to gain the agreed discount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Minimum Quantity" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabattprozentsatz zum Berechnen des Verkaufszeilenrabatts an.;
+                           ENU=Specifies the discount percentage to use to calculate the sales line discount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Line Discount %" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem der Verkaufszeilenrabatt gilt.;
+                           ENU=Specifies the date from which the sales line discount is valid.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Date" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, bis zu dem der Verkaufszeilenrabatt gilt.;
+                           ENU=Specifies the date to which the sales line discount is valid.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ending Date" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

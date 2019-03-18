@@ -1,0 +1,389 @@
+﻿OBJECT Page 5856 Get Post.Doc - P.RcptLn Sbfrm
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SaveValues=Yes;
+    LinksAllowed=No;
+    SourceTable=Table121;
+    PageType=ListPart;
+    OnFindRecord=BEGIN
+                   IF NOT Visible THEN
+                     EXIT(FALSE);
+
+                   IF FIND(Which) THEN BEGIN
+                     PurchRcptLine := Rec;
+                     WHILE TRUE DO BEGIN
+                       ShowRec := IsShowRec(Rec);
+                       IF ShowRec THEN
+                         EXIT(TRUE);
+                       IF NEXT(1) = 0 THEN BEGIN
+                         Rec := PurchRcptLine;
+                         IF FIND(Which) THEN
+                           WHILE TRUE DO BEGIN
+                             ShowRec := IsShowRec(Rec);
+                             IF ShowRec THEN
+                               EXIT(TRUE);
+                             IF NEXT(-1) = 0 THEN
+                               EXIT(FALSE);
+                           END;
+                       END;
+                     END;
+                   END;
+                   EXIT(FALSE);
+                 END;
+
+    OnNextRecord=VAR
+                   RealSteps@1001 : Integer;
+                   NextSteps@1000 : Integer;
+                 BEGIN
+                   IF Steps = 0 THEN
+                     EXIT;
+
+                   PurchRcptLine := Rec;
+                   REPEAT
+                     NextSteps := NEXT(Steps / ABS(Steps));
+                     ShowRec := IsShowRec(Rec);
+                     IF ShowRec THEN BEGIN
+                       RealSteps := RealSteps + NextSteps;
+                       PurchRcptLine := Rec;
+                     END;
+                   UNTIL (NextSteps = 0) OR (RealSteps = Steps);
+                   Rec := PurchRcptLine;
+                   FIND;
+                   EXIT(RealSteps);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       DocumentNoHideValue := FALSE;
+                       DocumentNoOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1902759804;2 ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      Image=View;
+                      OnAction=BEGIN
+                                 ShowDocument;
+                               END;
+                                }
+      { 1900206204;2 ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1901652604;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 ItemTrackingLines;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer des Wareneingangs an.;
+                           ENU=Specifies the receipt number.];
+                SourceExpr="Document No.";
+                HideValue=DocumentNoHideValue;
+                StyleExpr='Strong' }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Artikel erwartet wurden.;
+                           ENU=Specifies the date the items were expected.];
+                SourceExpr="Expected Receipt Date" }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Lieferung fakturiert hat.;
+                           ENU=Specifies the number of the vendor who invoiced the shipment.];
+                SourceExpr="Pay-to Vendor No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie die Artikel gekauft haben.;
+                           ENU=Specifies the number of the vendor that you bought the items from.];
+                SourceExpr="Buy-from Vendor No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Artikelnummer an, mit der der beim Buchen verwendete Artikel oder die Nummer des Sachkontos identifiziert wird.;
+                           ENU=Specifies an item number that identifies the item or a general ledger account number for the general ledger account used when posting.];
+                SourceExpr="No." }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit dem Artikel verbundene Referenznummer an.;
+                           ENU=Specifies the cross-reference number related to the item.];
+                SourceExpr="Cross-Reference No.";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
+                           ENU=Specifies the variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
+                           ENU=Specifies that this item is a nonstock item.];
+                SourceExpr=Nonstock;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt entweder den Namen oder eine Beschreibung des Artikels bzw. Sachkontos an.;
+                           ENU=Specifies either the name of or a description of the item or general ledger account.];
+                SourceExpr=Description }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der erklärt, warum der Artikel zurückgesendet wird.;
+                           ENU=Specifies a code that explains why the item is returned.];
+                SourceExpr="Return Reason Code";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem die Wareneingangszeile registriert ist.;
+                           ENU=Specifies the code for the location where the receipt line is registered.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzcode für die gekauften Artikel an.;
+                           ENU=Specifies the bin code for the purchased items.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der dem Wareneingang zugeordnet ist.;
+                           ENU=Specifies the code for the dimension value associated with the receipt.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an, der dem Wareneingang zugeordnet ist.;
+                           ENU=Specifies the code for the dimension value associated with the receipt.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode für den Artikel an.;
+                           ENU=Specifies the unit of measure code for the item.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Zeile an.;
+                           ENU=Specifies the number of units of the item specified on the line.];
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des zurückgesendeten Artikels an, die als eingegangen, aber noch nicht als fakturiert gebucht wurde.;
+                           ENU=Specifies the quantity of the returned item that has been posted as received but that has not yet been posted as invoiced.];
+                SourceExpr="Qty. Rcd. Not Invoiced" }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Restmenge;
+                           ENU=Remaining Quantity];
+                ToolTipML=[DEU=Gibt die Menge aus der gebuchten Belegzeile an, die im Lager verbleibt.;
+                           ENU=Specifies the quantity from the posted document line that remains in inventory.];
+                DecimalPlaces=0:5;
+                SourceExpr=RemainingQty }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Ausgeglichene Menge;
+                           ENU=Applied Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels in der Zeile an, die für ausgehende Transaktionen verwendet wurde.;
+                           ENU=Specifies the quantity of the item in the line that has been used for outbound transactions.];
+                DecimalPlaces=0:5;
+                SourceExpr=CalcAppliedQty }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikeleinheit (z. B. Flasche oder Stück) an.;
+                           ENU=Specifies the unit of measure for the item (bottle or piece, for example).];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten einer Einheit des Artikels in der Zeile in MW an.;
+                           ENU=Specifies the cost, in LCY, of one unit of the item on the line.];
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Einstandspreis stornieren (MW);
+                           ENU=Reverse Unit Cost (LCY)];
+                ToolTipML=[DEU=Gibt den Einstandspreis an, der in den neuen Belegzeilen angezeigt wird.;
+                           ENU=Specifies the unit cost that will appear on the new document lines.];
+                SourceExpr=RevUnitCostLCY;
+                AutoFormatType=2;
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an, das dem Einkaufsbeleg (Angebot, Auftrag, Rechnung oder Gutschrift) entspricht.;
+                           ENU=Specifies the job number corresponding to the purchase document (quote, order, invoice, or credit memo).];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem die Einkaufslieferung stammt.;
+                           ENU=Specifies the number of the blanket order that the purchase receipt originates from.];
+                SourceExpr="Blanket Order No.";
+                Visible=FALSE }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der die Einkaufslieferzeile stammt.;
+                           ENU=Specifies the number of the blanket order line that the purchase receipt line originates from.];
+                SourceExpr="Blanket Order Line No.";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      PurchRcptLine@1003 : Record 121;
+      TempPurchRcptLine@1002 : TEMPORARY Record 121;
+      RemainingQty@1004 : Decimal;
+      RevUnitCostLCY@1000 : Decimal;
+      RevQtyFilter@1005 : Boolean;
+      FillExactCostReverse@1007 : Boolean;
+      Visible@1010 : Boolean;
+      ShowRec@1001 : Boolean;
+      DocumentNoHideValue@19020538 : Boolean INDATASET;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    VAR
+      PurchRcptLine2@1000 : Record 121;
+      RemainingQty2@1001 : Decimal;
+      RevUnitCostLCY2@1002 : Decimal;
+    BEGIN
+      TempPurchRcptLine.RESET;
+      TempPurchRcptLine.COPYFILTERS(Rec);
+      TempPurchRcptLine.SETRANGE("Document No.","Document No.");
+      IF NOT TempPurchRcptLine.FINDFIRST THEN BEGIN
+        RemainingQty2 := RemainingQty;
+        RevUnitCostLCY2 := RevUnitCostLCY;
+        PurchRcptLine2.COPYFILTERS(Rec);
+        PurchRcptLine2.SETRANGE("Document No.","Document No.");
+        IF NOT PurchRcptLine2.FINDSET THEN
+          EXIT(FALSE);
+        REPEAT
+          ShowRec := IsShowRec(PurchRcptLine2);
+          IF ShowRec THEN BEGIN
+            TempPurchRcptLine := PurchRcptLine2;
+            TempPurchRcptLine.INSERT;
+          END;
+        UNTIL (PurchRcptLine2.NEXT = 0) OR ShowRec;
+        RemainingQty := RemainingQty2;
+        RevUnitCostLCY := RevUnitCostLCY2;
+      END;
+
+      EXIT("Line No." = TempPurchRcptLine."Line No.");
+    END;
+
+    LOCAL PROCEDURE IsShowRec@3(PurchRcptLine2@1000 : Record 121) : Boolean;
+    BEGIN
+      WITH PurchRcptLine2 DO BEGIN
+        RemainingQty := 0;
+        IF RevQtyFilter AND (Type = Type::" ") THEN
+          EXIT("Attached to Line No." = 0);
+        IF Type <> Type::Item THEN
+          EXIT(TRUE);
+        IF ("Job No." <> '') OR ("Prod. Order No." <> '') THEN
+          EXIT(NOT RevQtyFilter);
+        CalcReceivedPurchNotReturned(RemainingQty,RevUnitCostLCY,FillExactCostReverse);
+        IF NOT RevQtyFilter THEN
+          EXIT(TRUE);
+        EXIT(RemainingQty > 0);
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcAppliedQty@6() : Decimal;
+    BEGIN
+      IF (Type = Type::Item) AND (Quantity - RemainingQty > 0) THEN
+        EXIT(Quantity - RemainingQty);
+      EXIT(0);
+    END;
+
+    PROCEDURE Initialize@4(NewRevQtyFilter@1000 : Boolean;NewFillExactCostReverse@1001 : Boolean;NewVisible@1003 : Boolean);
+    BEGIN
+      RevQtyFilter := NewRevQtyFilter;
+      FillExactCostReverse := NewFillExactCostReverse;
+      Visible := NewVisible;
+
+      IF Visible THEN BEGIN
+        TempPurchRcptLine.RESET;
+        TempPurchRcptLine.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE GetSelectedLine@1(VAR FromPurchRcptLine@1000 : Record 121);
+    BEGIN
+      FromPurchRcptLine.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(FromPurchRcptLine);
+    END;
+
+    LOCAL PROCEDURE ShowDocument@5();
+    VAR
+      PurchRcptHeader@1000 : Record 120;
+    BEGIN
+      IF NOT PurchRcptHeader.GET("Document No.") THEN
+        EXIT;
+      PAGE.RUN(PAGE::"Posted Purchase Receipt",PurchRcptHeader);
+    END;
+
+    LOCAL PROCEDURE ItemTrackingLines@8();
+    VAR
+      FromPurchRcptLine@1000 : Record 121;
+    BEGIN
+      GetSelectedLine(FromPurchRcptLine);
+      FromPurchRcptLine.ShowItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE DocumentNoOnFormat@19001080();
+    BEGIN
+      IF NOT IsFirstDocLine THEN
+        DocumentNoHideValue := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

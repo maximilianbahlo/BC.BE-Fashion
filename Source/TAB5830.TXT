@@ -1,0 +1,92 @@
+﻿OBJECT Table 5830 Availability Calc. Overview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verfügbarkeitsberechnung - Übersicht;
+               ENU=Availability Calc. Overview];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Artikel,Stand (Datum),Lager,Vorrat,Vorratsplanung,Bedarf;
+                                                                    ENU=Item,As of Date,Inventory,Supply,Supply Forecast,Demand];
+                                                   OptionString=Item,As of Date,Inventory,Supply,Supply Forecast,Demand }
+    { 3   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 5   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 6   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 7   ;   ;Unit of Measure Code;Code10        ;CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 11  ;   ;Attached to Entry No.;Integer      ;TableRelation="Item Ledger Entry";
+                                                   CaptionML=[DEU=Gehört zu Postennr.;
+                                                              ENU=Attached to Entry No.] }
+    { 13  ;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
+                                                              ENU=Level] }
+    { 21  ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type] }
+    { 22  ;   ;Source Order Status ;Integer       ;CaptionML=[DEU=Herkunftsstatus;
+                                                              ENU=Source Order Status] }
+    { 23  ;   ;Source ID           ;Code20        ;CaptionML=[DEU=Herkunfts-ID;
+                                                              ENU=Source ID] }
+    { 24  ;   ;Source Batch Name   ;Code10        ;CaptionML=[DEU=Herkunftsbuch.-Blattname;
+                                                              ENU=Source Batch Name] }
+    { 25  ;   ;Source Ref. No.     ;Integer       ;CaptionML=[DEU=Herkunftsref.-Nr.;
+                                                              ENU=Source Ref. No.] }
+    { 26  ;   ;Source Prod. Order Line;Integer    ;CaptionML=[DEU=Herkunfts-FA-Zeile;
+                                                              ENU=Source Prod. Order Line] }
+    { 27  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 41  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 42  ;   ;Reserved Quantity   ;Decimal       ;CaptionML=[DEU=Reservierte Menge;
+                                                              ENU=Reserved Quantity];
+                                                   DecimalPlaces=0:5 }
+    { 45  ;   ;Inventory Running Total;Decimal    ;CaptionML=[DEU=Lagerergebnis;
+                                                              ENU=Inventory Running Total];
+                                                   DecimalPlaces=0:5 }
+    { 46  ;   ;Supply Running Total;Decimal       ;CaptionML=[DEU=Vorratsergebnis;
+                                                              ENU=Supply Running Total];
+                                                   DecimalPlaces=0:5 }
+    { 47  ;   ;Demand Running Total;Decimal       ;CaptionML=[DEU=Bedarfsergebnis;
+                                                              ENU=Demand Running Total];
+                                                   DecimalPlaces=0:5 }
+    { 48  ;   ;Running Total       ;Decimal       ;CaptionML=[DEU=Ergebnis;
+                                                              ENU=Running Total];
+                                                   DecimalPlaces=0:5 }
+    { 50  ;   ;Matches Criteria    ;Boolean       ;CaptionML=[DEU=Entspricht Kriterien;
+                                                              ENU=Matches Criteria] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Item No.,Date,Attached to Entry No.,Type }
+    {    ;Item No.,Variant Code,Location Code      }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,256 @@
+﻿OBJECT Table 550 VAT Rate Change Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung der MwSt.-Satzänderung;
+               ENU=VAT Rate Change Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 10  ;   ;Update Gen. Prod. Post. Groups;Option;
+                                                   InitValue=VAT Prod. Posting Group;
+                                                   CaptionML=[DEU=Produktbuchungsgruppen aktualisieren;
+                                                              ENU=Update Gen. Prod. Post. Groups];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,,,Nein;
+                                                                    ENU=VAT Prod. Posting Group,,,No];
+                                                   OptionString=VAT Prod. Posting Group,,,No }
+    { 15  ;   ;Update G/L Accounts ;Option        ;InitValue=Both;
+                                                   CaptionML=[DEU=Sachkonten aktualisieren;
+                                                              ENU=Update G/L Accounts];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 17  ;   ;Update Items        ;Option        ;InitValue=Both;
+                                                   AccessByPermission=TableData 27=R;
+                                                   CaptionML=[DEU=Artikel aktualisieren;
+                                                              ENU=Update Items];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 18  ;   ;Update Item Templates;Option       ;InitValue=Both;
+                                                   AccessByPermission=TableData 27=R;
+                                                   CaptionML=[DEU=Artikelvorlagen aktualisieren;
+                                                              ENU=Update Item Templates];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 19  ;   ;Update Item Charges ;Option        ;InitValue=Both;
+                                                   AccessByPermission=TableData 5800=R;
+                                                   CaptionML=[DEU=Artikel Zu-/Abschläge aktualisieren;
+                                                              ENU=Update Item Charges];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 21  ;   ;Update Resources    ;Option        ;InitValue=Both;
+                                                   AccessByPermission=TableData 156=R;
+                                                   CaptionML=[DEU=Ressourcen aktualisieren;
+                                                              ENU=Update Resources];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 30  ;   ;Update Gen. Journal Lines;Option   ;InitValue=Both;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattzeilen aktualisieren;
+                                                              ENU=Update Gen. Journal Lines];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 31  ;   ;Update Gen. Journal Allocation;Option;
+                                                   InitValue=Both;
+                                                   AccessByPermission=TableData 221=R;
+                                                   CaptionML=[DEU=Fibu Buch.-Blattzuordnung aktualisieren;
+                                                              ENU=Update Gen. Journal Allocation];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 32  ;   ;Update Std. Gen. Jnl. Lines;Option ;InitValue=Both;
+                                                   CaptionML=[DEU=Std. Fibu Buch.-Blattzeilen aktualisieren;
+                                                              ENU=Update Std. Gen. Jnl. Lines];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 33  ;   ;Update Res. Journal Lines;Option   ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 156=R;
+                                                   CaptionML=[DEU=Res. Buch.-Blattzeilen aktualisieren;
+                                                              ENU=Update Res. Journal Lines];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 35  ;   ;Update Job Journal Lines;Option    ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 167=R;
+                                                   CaptionML=[DEU=Projekt Buch.-Blattzeilen aktualisieren;
+                                                              ENU=Update Job Journal Lines];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 37  ;   ;Update Requisition Lines;Option    ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 244=R;
+                                                   CaptionML=[DEU=Bestellvorschlagszeilen aktualisieren;
+                                                              ENU=Update Requisition Lines];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 39  ;   ;Update Std. Item Jnl. Lines;Option ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 27=R;
+                                                   CaptionML=[DEU=Std. Artikel Buch.-Blattzeilen aktualisieren;
+                                                              ENU=Update Std. Item Jnl. Lines];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 41  ;   ;Update Service Docs.;Option        ;InitValue=Both;
+                                                   AccessByPermission=TableData 5900=R;
+                                                   CaptionML=[DEU=Servicebelege aktualisieren;
+                                                              ENU=Update Service Docs.];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 43  ;   ;Update Serv. Price Adj. Detail;Option;
+                                                   InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 5900=R;
+                                                   CaptionML=[DEU=Details für Servicepreiskorrektur aktualisieren;
+                                                              ENU=Update Serv. Price Adj. Detail];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 50  ;   ;Update Sales Documents;Option      ;InitValue=Both;
+                                                   AccessByPermission=TableData 36=R;
+                                                   CaptionML=[DEU=Verkaufsbelege aktualisieren;
+                                                              ENU=Update Sales Documents];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 55  ;   ;Update Purchase Documents;Option   ;InitValue=Both;
+                                                   AccessByPermission=TableData 38=R;
+                                                   CaptionML=[DEU=Einkaufsbelege aktualisieren;
+                                                              ENU=Update Purchase Documents];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,Produktbuchungsgruppe,Beides,Nein;
+                                                                    ENU=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No];
+                                                   OptionString=VAT Prod. Posting Group,Gen. Prod. Posting Group,Both,No }
+    { 60  ;   ;Update Production Orders;Option    ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 5405=R;
+                                                   CaptionML=[DEU=Fertigungsaufträge aktualisieren;
+                                                              ENU=Update Production Orders];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 62  ;   ;Update Work Centers ;Option        ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Arbeitsplatzgruppen aktualisieren;
+                                                              ENU=Update Work Centers];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 64  ;   ;Update Machine Centers;Option      ;InitValue=Gen. Prod. Posting Group;
+                                                   AccessByPermission=TableData 99000758=R;
+                                                   CaptionML=[DEU=Arbeitsplätze aktualisieren;
+                                                              ENU=Update Machine Centers];
+                                                   OptionCaptionML=[DEU=,Produktbuchungsgruppe,,Nein;
+                                                                    ENU=,Gen. Prod. Posting Group,,No];
+                                                   OptionString=,Gen. Prod. Posting Group,,No }
+    { 70  ;   ;Update Reminders    ;Option        ;InitValue=VAT Prod. Posting Group;
+                                                   AccessByPermission=TableData 36=R;
+                                                   CaptionML=[DEU=Mahnungen aktualisieren;
+                                                              ENU=Update Reminders];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,,,Nein;
+                                                                    ENU=VAT Prod. Posting Group,,,No];
+                                                   OptionString=VAT Prod. Posting Group,,,No }
+    { 75  ;   ;Update Finance Charge Memos;Option ;InitValue=VAT Prod. Posting Group;
+                                                   CaptionML=[DEU=Zinsrechnungen aktualisieren;
+                                                              ENU=Update Finance Charge Memos];
+                                                   OptionCaptionML=[DEU=MwSt.-Produktbuchungsgruppe,,,Nein;
+                                                                    ENU=VAT Prod. Posting Group,,,No];
+                                                   OptionString=VAT Prod. Posting Group,,,No }
+    { 90  ;   ;VAT Rate Change Tool Completed;Boolean;
+                                                   InitValue=No;
+                                                   CaptionML=[DEU=Tool zum Ändern des MwSt.-Satzes abgeschlossen;
+                                                              ENU=VAT Rate Change Tool Completed] }
+    { 91  ;   ;Ignore Status on Sales Docs.;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=Status in Verkaufsbelegen ignorieren;
+                                                              ENU=Ignore Status on Sales Docs.] }
+    { 92  ;   ;Ignore Status on Purch. Docs.;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=Status in Einkaufsbelegen ignorieren;
+                                                              ENU=Ignore Status on Purch. Docs.] }
+    { 93  ;   ;Perform Conversion  ;Boolean       ;CaptionML=[DEU=Konvertierung durchführen;
+                                                              ENU=Perform Conversion] }
+    { 100 ;   ;Item Filter         ;Text250       ;ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Artikelfilter;
+                                                              ENU=Item Filter] }
+    { 101 ;   ;Account Filter      ;Text250       ;ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Kontofilter;
+                                                              ENU=Account Filter] }
+    { 102 ;   ;Resource Filter     ;Text250       ;ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Ressourcenfilter;
+                                                              ENU=Resource Filter] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE LookUpItemFilter@57(VAR Text@1001 : Text[250]) : Boolean;
+    VAR
+      Item@1000 : Record 27;
+      ItemList@1003 : Page 31;
+    BEGIN
+      ItemList.LOOKUPMODE(TRUE);
+      ItemList.SETTABLEVIEW(Item);
+      IF ItemList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        ItemList.GETRECORD(Item);
+        Text := ItemList.GetSelectionFilter;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE)
+    END;
+
+    PROCEDURE LookUpResourceFilter@1(VAR Text@1001 : Text[250]) : Boolean;
+    VAR
+      Resource@1000 : Record 156;
+      ResourceList@1003 : Page 77;
+    BEGIN
+      ResourceList.LOOKUPMODE(TRUE);
+      ResourceList.SETTABLEVIEW(Resource);
+      IF ResourceList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        ResourceList.GETRECORD(Resource);
+        Text := Resource."No.";
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE)
+    END;
+
+    PROCEDURE LookUpGLAccountFilter@2(VAR Text@1001 : Text[250]) : Boolean;
+    VAR
+      GLAccount@1000 : Record 15;
+      GLAccountList@1003 : Page 18;
+    BEGIN
+      GLAccountList.LOOKUPMODE(TRUE);
+      GLAccountList.SETTABLEVIEW(GLAccount);
+      IF GLAccountList.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GLAccountList.GETRECORD(GLAccount);
+        Text := GLAccountList.GetSelectionFilter;
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE)
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

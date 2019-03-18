@@ -1,0 +1,37 @@
+﻿OBJECT Table 1311 Last Used Chart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zuletzt verwendetes Diagramm;
+               ENU=Last Used Chart];
+  }
+  FIELDS
+  {
+    { 1   ;   ;UID                 ;Code50        ;CaptionML=[DEU=UID;
+                                                              ENU=UID] }
+    { 2   ;   ;Code Unit ID        ;Integer       ;CaptionML=[DEU=Codeunit-ID;
+                                                              ENU=Code Unit ID] }
+    { 3   ;   ;Chart Name          ;Text60        ;CaptionML=[DEU=Diagrammname;
+                                                              ENU=Chart Name] }
+  }
+  KEYS
+  {
+    {    ;UID                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

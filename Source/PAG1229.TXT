@@ -1,0 +1,49 @@
+﻿OBJECT Page 1229 Payment File Error Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Fehlerdetails Zahlungsdatei;
+               ENU=Payment File Error Details];
+    SourceTable=Table1228;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Fehler an, der im Fenster "Zahlungsausgangs Buch.-Blatt" angezeigt wird, wenn Zahlungszeilen nicht exportiert werden können.;
+                           ENU=Specifies the error that is shown in the Payment Journal window in case payment lines cannot be exported.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Error Text" }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt weitere Informationen an, die zum Beheben des Fehlers hilfreich sein können.;
+                           ENU=Specifies more information that may help you resolve the error.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Additional Information" }
+
+    { 4   ;1   ;Field     ;
+                ExtendedDatatype=URL;
+                ToolTipML=[DEU=Gibt eine Webseite mit Informationen an, die zum Beheben des Fehlers hilfreich sein können.;
+                           ENU=Specifies a web page containing information that may help you resolve the error.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Support URL" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,243 @@
+﻿OBJECT Page 99000765 Routing Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table99000764;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1904648904;1 ;ActionGroup;
+                      CaptionML=[DEU=Arbeits&gang;
+                                 ENU=&Operation];
+                      Image=Task }
+      { 1901652604;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowComment;
+                               END;
+                                }
+      { 1901991804;2 ;Action    ;
+                      CaptionML=[DEU=&Werkzeuge;
+                                 ENU=&Tools];
+                      Image=Tools;
+                      OnAction=BEGIN
+                                 ShowTools;
+                               END;
+                                }
+      { 1900295804;2 ;Action    ;
+                      CaptionML=[DEU=Pers&onal;
+                                 ENU=&Personnel];
+                      Image=User;
+                      OnAction=BEGIN
+                                 ShowPersonnel;
+                               END;
+                                }
+      { 1901742204;2 ;Action    ;
+                      CaptionML=[DEU=&Prüfmaßnahmen;
+                                 ENU=&Quality Measures];
+                      OnAction=BEGIN
+                                 ShowQualityMeasures;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Arbeitsgangnummer für diese Arbeitsgangzeile an.;
+                           ENU=Specifies the operation number for this routing line.];
+                SourceExpr="Operation No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die vorherige Arbeitsgangnummer an, die automatisch zugeordnet wird.;
+                           ENU=Specifies the previous operation number, which is automatically assigned.];
+                SourceExpr="Previous Operation No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die nächste Arbeitsgangnummer an. Verwenden Sie dieses Feld, wenn Sie mit parallelen Arbeitsgängen arbeiten.;
+                           ENU=Specifies the next operation number. You use this field if you use parallel routings.];
+                SourceExpr="Next Operation No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kapazitätsart an, die für den tatsächlichen Vorgang verwendet werden soll.;
+                           ENU=Specifies the kind of capacity type to use for the actual operation.];
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Arbeitsplatzgruppen- oder eine Arbeitsplatznummer an, je nachdem, welche Option Sie im Feld "Art" ausgewählt haben.;
+                           ENU=Specifies a work center or machine number depending on the type that you selected in the Type field.];
+                SourceExpr="No." }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Standardaufgabe an.;
+                           ENU=Specifies a standard task.];
+                SourceExpr="Standard Task Code";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verbindungscode an.;
+                           ENU=Specifies the routing link code.];
+                SourceExpr="Routing Link Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Rüstzeit des Vorgangs an.;
+                           ENU=Specifies the setup time of the operation.];
+                SourceExpr="Setup Time" }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Rüstzeit des Vorgangs gilt.;
+                           ENU=Specifies the unit of measure code that applies to the setup time of the operation.];
+                SourceExpr="Setup Time Unit of Meas. Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Laufzeit des Auftrags an.;
+                           ENU=Specifies the run time of the operation.];
+                SourceExpr="Run Time" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Laufzeit des Vorgangs gilt.;
+                           ENU=Specifies the unit of measure code that applies to the run time of the operation.];
+                SourceExpr="Run Time Unit of Meas. Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Wartezeit an. Die Wartezeit ist abhängig vom Eintrag im Feld "Wartezeiteinheitencode" zu betrachten.;
+                           ENU=Specifies the wait time according to the value in the Wait Time Unit of Measure field.];
+                SourceExpr="Wait Time" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Wartezeit gilt.;
+                           ENU=Specifies the unit of measure code that applies to the wait time.];
+                SourceExpr="Wait Time Unit of Meas. Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Transportzeit an. Die Transportzeit ist abhängig vom Eintrag im Feld "Transportzeiteinheitencode" zu betrachten.;
+                           ENU=Specifies the move time according to the value in the Move Time Unit of Measure field.];
+                SourceExpr="Move Time" }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode an, der für die Transportzeit gilt.;
+                           ENU=Specifies the unit of measure code that applies to the move time.];
+                SourceExpr="Move Time Unit of Meas. Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die fixe Ausschussmenge an.;
+                           ENU=Specifies the fixed scrap quantity.];
+                SourceExpr="Fixed Scrap Quantity" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ausschussfaktor in Prozent an.;
+                           ENU=Specifies the scrap factor in percent.];
+                SourceExpr="Scrap Factor %" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine minimale Prozesszeit an.;
+                           ENU=Specifies a minimum process time.];
+                SourceExpr="Minimum Process Time";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine maximale Prozesszeit an.;
+                           ENU=Specifies a maximum process time.];
+                SourceExpr="Maximum Process Time";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Maschinen oder Personen an, die gleichzeitig arbeiten.;
+                           ENU=Specifies the number of machines or persons that are working concurrently.];
+                SourceExpr="Concurrent Capacities" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Weitergabemenge fest.;
+                           ENU=Specifies the send-ahead quantity.];
+                SourceExpr="Send-Ahead Quantity" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die aufgabenbezogenen Produktionskosten an.;
+                           ENU=Specifies the task-related production costs.];
+                SourceExpr="Unit Cost per" }
+
+  }
+  CODE
+  {
+    VAR
+      RtngComment@1000 : Record 99000775;
+
+    LOCAL PROCEDURE ShowComment@1();
+    BEGIN
+      RtngComment.SETRANGE("Routing No.","Routing No.");
+      RtngComment.SETRANGE("Operation No.","Operation No.");
+      RtngComment.SETRANGE("Version Code","Version Code");
+
+      PAGE.RUN(PAGE::"Routing Comment Sheet",RtngComment);
+    END;
+
+    LOCAL PROCEDURE ShowTools@2();
+    VAR
+      RtngTool@1000 : Record 99000802;
+    BEGIN
+      RtngTool.SETRANGE("Routing No.","Routing No.");
+      RtngTool.SETRANGE("Version Code","Version Code");
+      RtngTool.SETRANGE("Operation No.","Operation No.");
+
+      PAGE.RUN(PAGE::"Routing Tools",RtngTool);
+    END;
+
+    LOCAL PROCEDURE ShowPersonnel@3();
+    VAR
+      RtngPersonnel@1000 : Record 99000803;
+    BEGIN
+      RtngPersonnel.SETRANGE("Routing No.","Routing No.");
+      RtngPersonnel.SETRANGE("Version Code","Version Code");
+      RtngPersonnel.SETRANGE("Operation No.","Operation No.");
+
+      PAGE.RUN(PAGE::"Routing Personnel",RtngPersonnel);
+    END;
+
+    LOCAL PROCEDURE ShowQualityMeasures@4();
+    VAR
+      RtngQltyMeasure@1000 : Record 99000805;
+    BEGIN
+      RtngQltyMeasure.SETRANGE("Routing No.","Routing No.");
+      RtngQltyMeasure.SETRANGE("Version Code","Version Code");
+      RtngQltyMeasure.SETRANGE("Operation No.","Operation No.");
+
+      PAGE.RUN(PAGE::"Routing Quality Measures",RtngQltyMeasure);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

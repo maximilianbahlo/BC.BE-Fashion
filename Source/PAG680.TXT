@@ -1,0 +1,62 @@
+﻿OBJECT Page 680 Report Inbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtseingang;
+               ENU=Report Inbox];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table477;
+    SourceTableView=SORTING(User ID,Created Date-Time)
+                    ORDER(Descending);
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Microsoft Dynamics NAV-Benutzer an, der die Ausführung des Berichts geplant hat.;
+                           ENU=Specifies the Microsoft Dynamics NAV user who scheduled the report to run.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Verarbeitung des geplanten Berichts aus der Aufgabenwarteschlange an.;
+                           ENU=Specifies the date and time that the scheduled report was processed from the job queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created Date-Time" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Berichts an, der geplant und von der Aufgabenwarteschlange ausgeführt wurde.;
+                           ENU=Specifies the ID of the report that was scheduled and processed by job queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des geplanten Berichts an, der von der Aufgabenwarteschlange verarbeitet wurde.;
+                           ENU=Specifies the name of the scheduled report that was processed from the job queue.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

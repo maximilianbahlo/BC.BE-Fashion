@@ -1,0 +1,80 @@
+﻿OBJECT Page 99000753 Shop Calendar Holidays
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Betriebskalenderfeiertage;
+               ENU=Shop Calendar Holidays];
+    SourceTable=Table99000753;
+    DelayedInsert=Yes;
+    DataCaptionFields=Shop Calendar Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, das als Betriebskalenderfeiertag eingerichtet werden soll.;
+                           ENU=Specifies the date to set up as a shop calendar holiday.];
+                SourceExpr=Date;
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Startzeit zusammen in einem als "Startdatum/-zeit" bezeichnetem Format an.;
+                           ENU=Specifies the date and the starting time, which are combined in a format called "starting date-time".];
+                SourceExpr="Starting Date-Time" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Startzeit der Betriebskalenderfeiertage an.;
+                           ENU=Specifies the starting time of the shop calendar holiday.];
+                SourceExpr="Starting Time";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Endzeit zusammen in einem als "Enddatum/-Zeit" bezeichneten Format an.;
+                           ENU=Specifies the date and the ending time, which are combined in a format called "ending date-time".];
+                SourceExpr="Ending Date-Time";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Endzeit der Betriebskalenderfeiertage an.;
+                           ENU=Specifies the ending time of the shop calendar holiday.];
+                SourceExpr="Ending Time" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Betriebskalenderfeiertage an.;
+                           ENU=Specifies the description of the shop calendar holiday.];
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

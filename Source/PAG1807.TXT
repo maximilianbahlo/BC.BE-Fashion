@@ -1,0 +1,66 @@
+﻿OBJECT Page 1807 Data Migration Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenmigrationseinstellungen;
+               ENU=Data Migration Settings];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table1806;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Standardvorlagen für Datenmigration auswählen;
+                           ENU=Select default Templates for data migration];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorlage an, die bei der Migration von Daten für Debitoren standardmäßig verwendet werden soll. Die Vorlage definiert die Datenstruktur und stellt sicher, dass Debitoren genau erstellt werden.;
+                           ENU=Specifies the template to use by default when migrating data for customers. The template defines the data structure and ensures customers are created accurately.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Customer Template";
+                LookupPageID=Config Templates }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorlage an, die bei der Migration von Daten für Kreditoren standardmäßig verwendet werden soll. Die Vorlage definiert die Datenstruktur und stellt sicher, dass Kreditoren genau erstellt werden.;
+                           ENU=Specifies the template to use by default when migrating data for vendors. The template defines the data structure and ensures vendors are created accurately.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Vendor Template";
+                LookupPageID=Config Templates }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorlage an, die bei der Migration von Daten für Artikel standardmäßig verwendet werden soll. Die Vorlage definiert die Datenstruktur und stellt sicher, dass Artikel genau erstellt werden.;
+                           ENU=Specifies the template to use by default when migrating data for items. The template defines the data structure and ensures items are created accurately.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Item Template";
+                LookupPageID=Config Templates }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

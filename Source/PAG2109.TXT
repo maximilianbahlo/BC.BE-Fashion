@@ -1,0 +1,202 @@
+﻿OBJECT Page 2109 O365 Customer Sales Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Rechnungen für Debitor;
+               ENU=Invoices for Customer];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2103;
+    SourceTableView=SORTING(Sell-to Customer Name);
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnFindRecord=BEGIN
+                   EXIT(OnFind(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(OnNext(Steps));
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 16      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Basic, #Suite;
+                      Image=DocumentEdit;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 SalesHeader@1000 : Record 36;
+                                 SalesInvoiceHeader@1001 : Record 112;
+                               BEGIN
+                                 IF Posted THEN BEGIN
+                                   IF NOT SalesInvoiceHeader.GET("No.") THEN
+                                     EXIT;
+                                   SalesInvoiceHeader.SETRECFILTER;
+                                   PAGE.RUN(PAGE::"O365 Posted Sales Invoice",SalesInvoiceHeader);
+                                 END ELSE BEGIN
+                                   IF NOT SalesHeader.GET("Document Type","No.") THEN
+                                     EXIT;
+                                   SalesHeader.SETRECFILTER;
+                                   PAGE.RUN(PAGE::"O365 Sales Invoice",SalesHeader);
+                                 END;
+                               END;
+                                }
+      { 22      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungen;
+                                 ENU=Payments] }
+      { 20      ;2   ;Action    ;
+                      Name=ShowPayments;
+                      CaptionML=[DEU=Zahlungen anzeigen;
+                                 ENU=Show Payments];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste der Zahlungen für diese Rechnung an.;
+                                 ENU=Show a list of payments made for this invoice.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=Posted;
+                      Image=Payment;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 O365SalesInvoicePayment.ShowHistory("No.");
+                               END;
+                                }
+      { 19      ;2   ;Action    ;
+                      Name=MarkAsPaid;
+                      CaptionML=[DEU=Als bezahlt markieren;
+                                 ENU=Mark as paid];
+                      ToolTipML=[DEU=Die Rechnung wird so gezahlt, wie es in der Standardeinrichtung der Zahlungsregistrierung festgelegt ist.;
+                                 ENU=Pay the invoice as specified in the default Payment Registration Setup.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=Posted AND ("outstanding amount" > 0);
+                      Image=Payment;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 O365SalesInvoicePayment.MarkAsPaid("No.");
+                               END;
+
+                      Gesture=RightSwipe }
+      { 18      ;2   ;Action    ;
+                      Name=MarkAsUnpaid;
+                      CaptionML=[DEU=Als nicht bezahlt markieren;
+                                 ENU=Mark as unpaid];
+                      ToolTipML=[DEU=Markiert die Rechnung als nicht bezahlt.;
+                                 ENU=Mark the invoice as unpaid.];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=Posted AND ("outstanding amount" = 0);
+                      Image=Cancel;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 O365SalesInvoicePayment.CancelSalesInvoicePayment("No.");
+                               END;
+
+                      Gesture=RightSwipe }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an.;
+                           ENU=Specifies the type of the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an, die auf den Beleg verweist.;
+                           ENU=Specifies the document number that references the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird.;
+                           ENU=Specifies the number of the customer who will receive the products and be billed by default.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Customer No." }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird.;
+                           ENU=Specifies the name of the customer who will receive the products and be billed by default.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Customer Name" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kunden an, an die die Artikel verkauft wurden.;
+                           ENU=Specifies the name of the person to contact at the customer that the items were sold to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sell-to Contact" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie den Verkaufsbeleg erstellt haben.;
+                           ENU=Specifies the date on which you created the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Date" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Währung von Beträgen im Verkaufsbeleg an.;
+                           ENU=Specifies the currency of amounts on the sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Currency Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die Währung mit ihrem Symbol an, beispielsweise $ für Dollar. ";
+                           ENU="Specifies the currency with its symbol, such as $ for Dollar. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Currency Symbol" }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Posted }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Belegs an, der für den Planungsposten steht.;
+                           ENU=Specifies the status of the document that represents the forecast entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Status" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtrechnungsbetrag an, angezeigt in der Ziegelansicht.;
+                           ENU=Specifies the total invoices amount, displayed in Brick view.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Brick Total" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den ausstehenden Betrag an, sprich den nicht bezahlten Betrag, angezeigt in der Ziegelansicht.;
+                           ENU=Specifies the outstanding amount, meaning the amount not paid, displayed in Brick view.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Brick Outstanding" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den visuellen Bezeichner des Belegformats an.;
+                           ENU=Specifies the visual identifier of the document format.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Icon" }
+
+  }
+  CODE
+  {
+    VAR
+      O365SalesInvoicePayment@1000 : Codeunit 2105;
+
+    BEGIN
+    END.
+  }
+}
+

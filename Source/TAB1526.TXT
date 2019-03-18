@@ -1,0 +1,48 @@
+﻿OBJECT Table 1526 Workflow Record Change Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Workflow Datensatzänderungsarchiv;
+               ENU=Workflow Record Change Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 3   ;   ;Field No.           ;Integer       ;CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.] }
+    { 4   ;   ;Old Value           ;Text250       ;CaptionML=[DEU=Alter Wert;
+                                                              ENU=Old Value] }
+    { 5   ;   ;New Value           ;Text250       ;CaptionML=[DEU=Neuer Wert;
+                                                              ENU=New Value] }
+    { 6   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=Record ID] }
+    { 7   ;   ;Workflow Step Instance ID;GUID     ;CaptionML=[DEU=ID der Workflowschritt-Instanz;
+                                                              ENU=Workflow Step Instance ID] }
+    { 9   ;   ;Inactive            ;Boolean       ;CaptionML=[DEU=Inaktiv;
+                                                              ENU=Inactive] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

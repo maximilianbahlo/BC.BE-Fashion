@@ -1,0 +1,63 @@
+﻿OBJECT Report 5005230 Del. Bl. Purch. Order Versions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVDACH7.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arch. Rahmenbest.-Versionen löschen;
+               ENU=Delete Archived Blanket Purchase Order Versions];
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   MESSAGE(Text1140000);
+                 END;
+
+  }
+  DATASET
+  {
+    { 6075;    ;DataItem;                    ;
+               DataItemTable=Table5109;
+               DataItemTableView=SORTING(Document Type,No.,Doc. No. Occurrence,Version No.)
+                                 WHERE(Document Type=CONST(Blanket Order),
+                                       Interaction Exist=CONST(No));
+               OnAfterGetRecord=VAR
+                                  PurchHeader@1140000 : Record 38;
+                                BEGIN
+                                  PurchHeader.SETRANGE("Document Type",PurchHeader."Document Type"::"Blanket Order");
+                                  PurchHeader.SETRANGE("No.","No.");
+                                  PurchHeader.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+                                  IF NOT PurchHeader.FINDFIRST THEN
+                                    DELETE(TRUE);
+                                END;
+
+               ReqFilterFields=No.,Date Archived,Buy-from Vendor No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text1140000@1140000 : TextConst 'DEU=Archivierte Versionen wurden gelöscht.;ENU=Archived versions deleted.';
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

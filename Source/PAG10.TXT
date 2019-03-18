@@ -1,0 +1,104 @@
+﻿OBJECT Page 10 Countries/Regions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Länder/Regionen;
+               ENU=Countries/Regions];
+    SourceTable=Table9;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Land/Region;
+                                 ENU=&Country/Region];
+                      Image=CountryRegion }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=USt-IdNr.-Formate;
+                                 ENU=VAT Reg. No. Formats];
+                      ToolTipML=[DEU=Geben Sie an, dass die Steuernummer für ein Konto wie z. B. ein Debitorenkonto dem Standardformat des Landes bzw. der Region entspricht.;
+                                 ENU=Specify that the tax registration number for an account, such as a customer, corresponds to the standard format for tax registration numbers in an account's country/region.];
+                      RunObject=Page 575;
+                      RunPageLink=Country/Region Code=FIELD(Code);
+                      Image=NumberSetup }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Format der Adresse an, die auf Ausdrucken verwendet wird.;
+                           ENU=Specifies the format of the address, which is used on printouts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Address Format" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, an welcher Stelle in einer Postanschrift der Name der Kontaktperson erscheinen soll.;
+                           ENU=Specifies where you want the contact name to appear in mailing addresses.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Contact Address Format" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EU-Code für das Land bzw. die Region des jeweiligen Geschäftspartners an.;
+                           ENU=Specifies the EU code for the country/region you are doing business with.];
+                SourceExpr="EU Country/Region Code";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den INTRASTAT-Code für das Land bzw. die Region des jeweiligen Geschäftspartners an.;
+                           ENU=Specifies an INTRASTAT code for the country/region you are trading with.];
+                SourceExpr="Intrastat Code";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die nationale Behörde an, die die USt-IdNr. für das Land bzw. die Region ausgibt, die zum Senden des elektronischen Belegs erforderlich ist.;
+                           ENU=Specifies the national body that issues the VAT registration number for the country/region in connection with electronic document sending.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Scheme" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

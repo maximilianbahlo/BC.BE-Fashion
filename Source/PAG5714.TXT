@@ -1,0 +1,114 @@
+﻿OBJECT Page 5714 Responsibility Center Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zuständigkeitseinheiten-Karte;
+               ENU=Responsibility Center Card];
+    SourceTable=Table5714;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 34      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zst-Einh.;
+                                 ENU=&Resp. Ctr.];
+                      Image=Dimensions }
+      { 30      ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5714),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Address }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Address 2" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Post Code" }
+
+    { 33  ;2   ;Field     ;
+                SourceExpr=City }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Country/Region Code" }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr=Contact }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 1902768601;1;Group  ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 24  ;2   ;Field     ;
+                SourceExpr="Phone No." }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Fax No." }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="E-Mail" }
+
+    { 36  ;2   ;Field     ;
+                SourceExpr="Home Page" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

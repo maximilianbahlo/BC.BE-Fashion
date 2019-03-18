@@ -1,0 +1,94 @@
+﻿OBJECT Page 1518 My Notifications
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15052;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1518=rimd;
+    CaptionML=[DEU=Meine Benachrichtigungen;
+               ENU=My Notifications];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table1518;
+    DataCaptionExpr='';
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 OnInitializingNotificationWithDefaultState;
+                 SETRANGE("User Id",USERID);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       Filters := GetFiltersAsDisplayText;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den kurzen Namen für die Benachrichtigung an. Wählen Sie den Namen aus, um eine Beschreibung der Benachrichtigung anzuzeigen.;
+                           ENU=Specifies the short name of the notification. To see a description of the notfication, choose the name.];
+                ApplicationArea=#All;
+                SourceExpr=Name;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              MESSAGE(GetDescription);
+                            END;
+                             }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#All;
+                SourceExpr=Enabled;
+                OnValidate=BEGIN
+                             IF Enabled <> xRec.Enabled THEN BEGIN
+                               Filters := GetFiltersAsDisplayText;
+                               CurrPage.UPDATE;
+                             END;
+                           END;
+                            }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Bedingungen;
+                           ENU=Conditions];
+                ApplicationArea=#All;
+                SourceExpr=Filters;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              IF OpenFilterSettings THEN BEGIN
+                                Filters := GetFiltersAsDisplayText;
+                                CurrPage.UPDATE;
+                              END;
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      Filters@1003 : Text;
+
+    PROCEDURE InitializeNotificationsWithDefaultState@1();
+    BEGIN
+      OnInitializingNotificationWithDefaultState;
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnInitializingNotificationWithDefaultState@10();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

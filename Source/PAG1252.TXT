@@ -1,0 +1,98 @@
+﻿OBJECT Page 1252 Payment Application Rules
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsausgleichsvorschriften;
+               ENU=Payment Application Rules];
+    SourceTable=Table1252;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SETCURRENTKEY(Score);
+                 ASCENDING(FALSE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 9       ;1   ;Action    ;
+                      Name=RestoreDefaultRules;
+                      CaptionML=[DEU=Standardregeln wiederherstellen;
+                                 ENU=Restore Default Rules];
+                      ToolTipML=[DEU=Löschen Sie die Ausgleichsregeln und ersetzen Sie sie durch die Standardregeln, die steuern, ob Zahlungen automatisch mit offenen Posten ausgeglichen werden.;
+                                 ENU=Delete the application rules and replace them with the default rules, which control whether payments are automatically applied to open ledger entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Restore;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(ResetToDefaultsQst) THEN
+                                   EXIT;
+
+                                 DELETEALL;
+                                 InsertDefaultMatchingRules;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Rules;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Genauigkeit in der Ausgleichsregel an, die Sie durch die Werte in den Feldern "Übereinstimmende zugehörige Partei", "Belegnummer/übereinstimmende ext. Belegnummer" und "Übereinstimmender Betrag einschließlich Toleranz" für die Zeile im Fenster "Zahlungsausgleichsvorschriften" festgelegt haben.;
+                           ENU=Specifies your confidence in the application rule that you defined by the values in the Related Party Matched, Doc. No./Ext. Doc. No. Matched, and Amount Incl. Tolerance Matched fields on the line in the Payment Application Rules window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Match Confidence" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Priorität der Ausgleichsregel in Bezug zu anderen Ausgleichsregeln an, die als Zeilen im Fenster "Zahlungsausgleichsvorschriften" definiert sind. "1" stellt die höchste Priorität dar.;
+                           ENU=Specifies the priority of the application rule in relation to other application rules that are defined as lines in the Payment Application Rules window. 1 represents the highest priority.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Priority }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Informationen in der Zahlungsabstimmungsbuch.-Blattzeile mit dem offenen Posten übereinstimmen müssen, bevor die Ausgleichsregel die Zahlung des offenen Postens ausgleicht.;
+                           ENU=Specifies how much information on the payment reconciliation journal line must match the open entry before the application rule will apply the payment to the open entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Related Party Matched" }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Belegnr./übereinstimmende ext. Belegnr.;
+                           ENU=Document No./Ext. Document No. Matched];
+                ToolTipML=[DEU=Gibt an, ob der Text in der Zahlungsabstimmungsbuch.-Blattzeile mit dem Wert im Feld "Belegnr." oder im Feld "Externe Belegnummer" für den offenen Posten übereinstimmen muss, bevor die Ausgleichsregel zum automatischen Ausgleich der Zahlung des offenen Postens verwendet wird.;
+                           ENU=Specifies if text on the payment reconciliation journal line must match with the value in the Document No. field or the External Document No. field on the open entry before the application rule will be used to automatically apply the payment to the open entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Doc. No./Ext. Doc. No. Matched" }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Anzahl gefundener Posten innerhalb Betragstoleranz;
+                           ENU=Number of Entries Within Amount Tolerance Found];
+                ToolTipML=[DEU=Gibt an, wie viele Posten mit dem Betrag einschließlich Zahlungstoleranz übereinstimmen müssen, bevor mithilfe der Ausgleichsregel eine Zahlung des offenen Postens ausgeglichen wird.;
+                           ENU=Specifies how many entries must match the amount including payment tolerance, before the application rule will be used to apply a payment to the open entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Incl. Tolerance Matched" }
+
+  }
+  CODE
+  {
+    VAR
+      ResetToDefaultsQst@1000 : TextConst 'DEU=Alle aktuellen Zahlungsausgleichsregeln werden gelöscht und durch die standardmäßigen Zahlungsausgleichsregeln ersetzt.\\Möchten Sie fortfahren?;ENU=All current payment application rules will be deleted and replaced with the default payment application rules.\\Do you want to continue?';
+
+    BEGIN
+    END.
+  }
+}
+

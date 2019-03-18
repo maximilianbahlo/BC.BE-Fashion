@@ -1,0 +1,81 @@
+﻿OBJECT Page 5005363 Posted Phys. Invt. Rec. List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Inventurerfassungsübersicht;
+               ENU=Posted Phys. Invt. Rec. List];
+    SourceTable=Table5005356;
+    PageType=List;
+    CardPageID=Posted Phys. Invt. Recording;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902051106;1 ;Action    ;
+                      CaptionML=[DEU=Geb. Inventurerfassung;
+                                 ENU=Posted Phys. Invt. Recording];
+                      RunObject=Report 5005354;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Enthält die Bestellnummer der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Order No. of the table physical inventory recording header.];
+                SourceExpr="Order No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Enthält die Erfassungsnr. der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Recording No. of the table physical inventory recording header.];
+                SourceExpr="Recording No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Description of the table physical inventory recording header.];
+                SourceExpr=Description }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Person Responsible of the table physical inventory recording header.];
+                SourceExpr="Person Responsible" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Enthält das Erfassungsdatum der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Date Recorded of the table physical inventory recording header.];
+                SourceExpr="Date Recorded" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Enthält die Erfassungszeit der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Time Recorded of the table physical inventory recording header.];
+                SourceExpr="Time Recorded" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Enthält "Erfasst von" der Tabelle "Inventurerfassungskopf".;
+                           ENU=Contains the Person Recorded of the table physical inventory recording header.];
+                SourceExpr="Person Recorded" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
