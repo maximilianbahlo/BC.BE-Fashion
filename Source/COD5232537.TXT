@@ -1,0 +1,1010 @@
+﻿OBJECT Codeunit 5232537 HttpHelperFunctions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01;
+  }
+  PROPERTIES
+  {
+    TableNo=823;
+    OnRun=BEGIN
+            //BEDAV-GH 07.01.16..
+            CASE TRUE OF
+              Name = 'IsUrlAvailable' :
+                IF NOT IsUrlAvailable(Value) THEN
+                  ERROR(GETLASTERRORTEXT);
+            END;
+            //..BEDAV-GH 07.01.16
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text0001@1117300007 : TextConst 'DEU=Fehler bei der Base64-Dekodierung!\\Text bzw. Textlänge ist ungültig.\(%1);ENU=Error Base64 decoding string.\\(%1)';
+      Text0002@1117300000 : TextConst 'DEU=Automation Server "%1" konnte nicht gefunden werden.;ENU=Automation Server %1 not found.';
+      TmpRqstHdrNameValueBuffer_GTT@1117300012 : TEMPORARY Record 823;
+      DotNetFunctions@1117300011 : Codeunit 5232533;
+      XmlDOMDoc_G@1117300006 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{F6D90F11-9C73-11D3-B32E-00C04F990BB4}:'Microsoft XML, v3.0'.DOMDocument";
+      AdoDbStream_G@1117300005 : Automation "{2A75196C-D9EB-4129-B803-931327F72D5C} 2.8:{00000566-0000-0010-8000-00AA006D2EA4}:'Microsoft ActiveX Data Objects 2.8 Library'.Stream";
+      ProxyServer_G@1117300004 : Text[30];
+      ProxyBypassList_G@1117300003 : Text[250];
+      ProxyUser_G@1117300002 : Text[50];
+      ProxyPassword_G@1117300001 : Text[30];
+      DontConvertCp_G@1117300008 : Boolean;
+      HideMessages_G@1140000 : Boolean;
+      LastHttpStatus_G@1117300010 : Integer;
+      RequestBody_G@1117300013 : Text[1024];
+      ContentType_G@1117300014 : Text[50];
+      RequestHeaderSingleValueName@1117300015 : Text[250];
+      RequestHeaderSingleValue@1117300016 : Text[1024];
+      CheckIsUrlAvailable_G@1117300017 : Boolean;
+      RaiseError_G@1117300009 : Boolean;
+
+    PROCEDURE ClearVariables@1117300018();
+    BEGIN
+      ClearRequestHeaderValues;
+      ClearRequestBody;
+    END;
+
+    PROCEDURE ClearRequestHeaderValues@1117300009();
+    BEGIN
+      TmpRqstHdrNameValueBuffer_GTT.RESET;
+      TmpRqstHdrNameValueBuffer_GTT.DELETEALL;
+      CLEAR(TmpRqstHdrNameValueBuffer_GTT);
+
+      RequestHeaderSingleValueName := '';
+      RequestHeaderSingleValue := '';
+    END;
+
+    PROCEDURE SetRequestHeaderValue@1117300008(Name@1117300000 : Text[250];Value@1117300001 : Text[250]);
+    BEGIN
+      IF (Name = '') OR (Value = '') THEN
+        EXIT;
+
+      TmpRqstHdrNameValueBuffer_GTT.RESET;
+      IF TmpRqstHdrNameValueBuffer_GTT.FINDLAST THEN;
+      TmpRqstHdrNameValueBuffer_GTT.INIT;
+      TmpRqstHdrNameValueBuffer_GTT.ID := TmpRqstHdrNameValueBuffer_GTT.ID + 1;
+      TmpRqstHdrNameValueBuffer_GTT.Name := Name;
+      TmpRqstHdrNameValueBuffer_GTT.Value := Value;
+      TmpRqstHdrNameValueBuffer_GTT.INSERT;
+    END;
+
+    PROCEDURE SetRequestHeaderSingleValue@1117300010(Name@1117300001 : Text[250];Value@1117300000 : Text[1024]);
+    BEGIN
+      IF (Name = '') OR (Value = '') THEN
+        EXIT;
+
+      RequestHeaderSingleValueName := Name;
+      RequestHeaderSingleValue := Value;
+    END;
+
+    PROCEDURE ClearRequestBody@1117300017();
+    BEGIN
+      RequestBody_G := '';
+      ContentType_G := '';
+    END;
+
+    PROCEDURE SetRequestBody@1117300016(RequestBody_P@1117300001 : Text[1024];ContentType_P@1117300000 : Text[50]);
+    BEGIN
+      RequestBody_G := RequestBody_P;
+      ContentType_G := ContentType_P;
+    END;
+
+    PROCEDURE SendHttpRequest@1140001(URL_P@1140006 : Text[512];VAR Response_P@1117300000 : BigText;User_P@1119402000 : Text[50];Pwd_P@1119402001 : Text[30];BasicAuth_P@1119402004 : Boolean;HttpMethod_P@1119402011 : 'GET,POST') : Boolean;
+    VAR
+      WinHTTP_L@1119402007 : Automation "{662901FC-6951-4854-9EB2-D9A2570F2B2E} 5.1:{2087C2F4-2CEF-4953-A8AB-66779B670495}:'Microsoft WinHTTP Services, version 5.1'.WinHttpRequest";
+      ClientHttpStatus_L@1140002 : Integer;
+      Text001@1140007 : TextConst 'DEU=Die URL %1 konnte leider nicht erreicht werden.;ENU=Unfortunately your requested URL %1 could not be found.';
+      Text002@1140008 : TextConst 'DEU=Fehler:;ENU=Error:';
+      Text003@1119402002 : TextConst 'DEU=Nicht authorisiert./Zugriff auf %1 verweigert.;ENU=Not authorized./Access to %1 denied.';
+      Text004@1119402003 : TextConst 'DEU=Interner Server-Fehler.;ENU=Internal Server Error.';
+      HTTPREQUEST_PROXYSETTING@1119402005 : 'DEFAULT,DIRECT,PROXY';
+      HTTPREQUEST_SETCREDENTIALS_FOR@1119402006 : 'SERVER,PROXY';
+      FailedAutomServerName_L@1119402009 : Text[250];
+      SpaceAsPlus_L@1119402010 : Boolean;
+      i@1119402008 : Integer;
+    BEGIN
+      LastHttpStatus_G := 0;
+      IF URL_P = '' THEN
+        EXIT;
+
+      IF NOT (HttpMethod_P IN [HttpMethod_P::GET,HttpMethod_P::POST]) THEN
+        EXIT;
+
+      //IF ISSERVICETIER THEN BEGIN
+      //  EXIT(SendHttpRequestDotNet(URL_P,Response_P,User_P,Pwd_P,BasicAuth_P,HttpMethod_P))
+      //END ELSE
+      //  IF NOT AutomationServerFound(FailedAutomServerName_L) THEN
+      //    EXIT(SendHttpRequestXmlHttp(URL_P,Response_P,User_P,Pwd_P,BasicAuth_P,HttpMethod_P));
+      //    ERROR(Text0002,FailedAutomServerName_L);
+
+      SpaceAsPlus_L := FALSE;
+      URL_P := UrlEncode(URL_P,SpaceAsPlus_L);
+
+      IF ISCLEAR(WinHTTP_L) THEN
+        CREATE(WinHTTP_L,FALSE,TRUE);
+
+      IF ProxyServer_G <> '' THEN
+        WinHTTP_L.SetProxy(HTTPREQUEST_PROXYSETTING::PROXY,ProxyServer_G,ProxyBypassList_G)
+      ELSE
+        WinHTTP_L.SetProxy(HTTPREQUEST_PROXYSETTING::DEFAULT);
+      WinHTTP_L.Open(FORMAT(HttpMethod_P),URL_P,FALSE);
+      IF TmpRqstHdrNameValueBuffer_GTT.FINDSET THEN
+        REPEAT
+          WinHTTP_L.SetRequestHeader(TmpRqstHdrNameValueBuffer_GTT.Name,TmpRqstHdrNameValueBuffer_GTT.Value);
+        UNTIL TmpRqstHdrNameValueBuffer_GTT.NEXT = 0;
+      IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN BEGIN
+        WinHTTP_L.SetRequestHeader(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+      END;
+
+      IF RequestBody_G <> '' THEN BEGIN
+        IF ContentType_G <> '' THEN
+          WinHTTP_L.SetRequestHeader('Content-Type',ContentType_G);
+        WinHTTP_L.Send(RequestBody_G);
+      END ELSE
+        WinHTTP_L.Send;
+
+      FOR i := 1 TO 3 DO
+        CASE WinHTTP_L.Status OF
+          200 :
+            i := 3;
+          401 :
+            IF User_P <> '' THEN BEGIN
+              WinHTTP_L.Open(FORMAT(HttpMethod_P),URL_P,FALSE);
+              IF NOT BasicAuth_P THEN
+                WinHTTP_L.SetCredentials(User_P,Pwd_P,HTTPREQUEST_SETCREDENTIALS_FOR::SERVER)
+              ELSE
+                WinHTTP_L.SetRequestHeader('Authorization','Basic ' + EncodeBase64(User_P + ':' + Pwd_P));
+
+              IF TmpRqstHdrNameValueBuffer_GTT.FINDSET THEN
+                REPEAT
+                  WinHTTP_L.SetRequestHeader(TmpRqstHdrNameValueBuffer_GTT.Name,TmpRqstHdrNameValueBuffer_GTT.Value);
+                UNTIL TmpRqstHdrNameValueBuffer_GTT.NEXT = 0;
+              IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN BEGIN
+                WinHTTP_L.SetRequestHeader(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+              END;
+
+              IF RequestBody_G <> '' THEN BEGIN
+                IF ContentType_G <> '' THEN
+                  WinHTTP_L.SetRequestHeader('Content-Type',ContentType_G);
+                WinHTTP_L.Send(RequestBody_G);
+              END ELSE
+                WinHTTP_L.Send;
+              i := 3;
+            END ELSE BEGIN
+              IF NOT HideMessages_G THEN
+                MESSAGE(Text002 + ' ' + FORMAT(WinHTTP_L.Status) + ' ' + COPYSTR(WinHTTP_L.StatusText,1,250) + '\');
+              LastHttpStatus_G := WinHTTP_L.Status;
+              CLEAR(WinHTTP_L);
+              EXIT(FALSE);
+            END;
+          407 :
+            IF ProxyUser_G <> '' THEN BEGIN
+              WinHTTP_L.Open(FORMAT(HttpMethod_P),URL_P,FALSE);
+              WinHTTP_L.SetCredentials(ProxyUser_G,ProxyPassword_G,HTTPREQUEST_SETCREDENTIALS_FOR::PROXY);
+
+              IF TmpRqstHdrNameValueBuffer_GTT.FINDSET THEN
+                REPEAT
+                  WinHTTP_L.SetRequestHeader(TmpRqstHdrNameValueBuffer_GTT.Name,TmpRqstHdrNameValueBuffer_GTT.Value);
+                UNTIL TmpRqstHdrNameValueBuffer_GTT.NEXT = 0;
+              IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN BEGIN
+                WinHTTP_L.SetRequestHeader(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+              END;
+
+              IF RequestBody_G <> '' THEN BEGIN
+                IF ContentType_G <> '' THEN
+                  WinHTTP_L.SetRequestHeader('Content-Type',ContentType_G);
+                WinHTTP_L.Send(RequestBody_G);
+              END ELSE
+                WinHTTP_L.Send;
+            END ELSE BEGIN
+              IF NOT HideMessages_G THEN
+                MESSAGE(Text002 + ' ' + FORMAT(WinHTTP_L.Status) + ' ' + COPYSTR(WinHTTP_L.StatusText,1,250) + '\');
+              LastHttpStatus_G := WinHTTP_L.Status;
+              CLEAR(WinHTTP_L);
+              EXIT(FALSE);
+            END;
+          ELSE BEGIN
+            IF NOT HideMessages_G THEN
+              MESSAGE(Text002 + ' ' + FORMAT(WinHTTP_L.Status) + ' ' + COPYSTR(WinHTTP_L.StatusText,1,250) + '\');
+            LastHttpStatus_G := WinHTTP_L.Status;
+            CLEAR(WinHTTP_L);
+            EXIT(FALSE);
+          END;
+        END;
+
+      ClientHttpStatus_L := WinHTTP_L.Status;
+      LastHttpStatus_G := ClientHttpStatus_L;
+      IF ClientHttpStatus_L <> 200 THEN BEGIN
+        IF NOT HideMessages_G THEN
+          IF WinHTTP_L.StatusText <> '' THEN
+            MESSAGE(Text002 + ' ' + FORMAT(WinHTTP_L.Status) + ' ' + COPYSTR(WinHTTP_L.StatusText,1,250) + '\')
+          ELSE
+            CASE ClientHttpStatus_L OF
+              403 :
+                MESSAGE(Text003,URL_P);
+              404 :
+                MESSAGE(Text001,URL_P);
+              500 :
+                MESSAGE(Text004);
+              ELSE
+                MESSAGE(Text002 + ' ' + FORMAT(WinHTTP_L.Status) + ' ' + COPYSTR(WinHTTP_L.StatusText,1,250) + '\')
+            END;
+
+        CLEAR(WinHTTP_L);
+        EXIT(FALSE);
+      END;
+
+      IF DontConvertCp_G THEN BEGIN
+        Response_P.ADDTEXT(WinHTTP_L.ResponseText);
+        DontConvertCp_G := FALSE;
+      END ELSE BEGIN
+        IF ISCLEAR(AdoDbStream_G) THEN
+          CREATE(AdoDbStream_G,FALSE,TRUE);
+
+        AdoDbStream_G.Type := 1; //1=adTypeBinary, 2=adTypeText
+        AdoDbStream_G.Open;
+        AdoDbStream_G.Write(WinHTTP_L.ResponseBody);
+        AdoDbStream_G.Position := 0;
+        AdoDbStream_G.Type := 2;
+        AdoDbStream_G.Charset := 'cp850';
+        AdoDbStream_G.Position := 0;
+        WHILE NOT AdoDbStream_G.EOS DO
+          Response_P.ADDTEXT := AdoDbStream_G.ReadText(1024);
+
+        AdoDbStream_G.Close;
+        CLEAR(AdoDbStream_G);
+      END;
+
+      CLEAR(WinHTTP_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SendHttpRequestXmlHttp@1117300005(URL_P@1140006 : Text[512];VAR Response_P@1117300000 : BigText;User_P@1119402000 : Text[50];Pwd_P@1119402001 : Text[30];BasicAuth_P@1119402004 : Boolean;HttpMethod_P@1119402011 : 'GET,POST') : Boolean;
+    VAR
+      XmlHTTP_L@1117300001 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 6.0:{88D96A0A-F192-11D4-A65F-0040963251E5}:'Microsoft XML, v6.0'.XMLHTTP60";
+      ClientHttpStatus_L@1140002 : Integer;
+      Text001@1140007 : TextConst 'DEU=Die URL %1 konnte leider nicht erreicht werden.';
+      Text002@1140008 : TextConst 'DEU=Fehler:';
+      Text003@1119402002 : TextConst 'DEU=Nicht authorisiert./Zugriff auf %1 verweigert.;ENU=Not authorized./Access to %1 denied.';
+      Text004@1119402003 : TextConst 'DEU=Interner Server-Fehler.;ENU=Internal Server Error.';
+      HTTPREQUEST_PROXYSETTING@1119402005 : 'DEFAULT,DIRECT,PROXY';
+      HTTPREQUEST_SETCREDENTIALS_FOR@1119402006 : 'SERVER,PROXY';
+      FailedAutomServerName_L@1119402009 : Text[250];
+      SpaceAsPlus_L@1119402010 : Boolean;
+      i@1119402008 : Integer;
+    BEGIN
+      LastHttpStatus_G := 0;
+      IF URL_P = '' THEN
+        EXIT;
+
+      IF NOT (HttpMethod_P IN [HttpMethod_P::GET,HttpMethod_P::POST]) THEN
+        EXIT;
+
+      SpaceAsPlus_L := FALSE;
+      URL_P := UrlEncode(URL_P,SpaceAsPlus_L);
+
+      IF ISCLEAR(XmlHTTP_L) THEN
+        CREATE(XmlHTTP_L,FALSE,TRUE);
+
+      XmlHTTP_L.open(FORMAT(HttpMethod_P),URL_P,FALSE);
+
+      IF TmpRqstHdrNameValueBuffer_GTT.FINDSET THEN
+        REPEAT
+          XmlHTTP_L.setRequestHeader(TmpRqstHdrNameValueBuffer_GTT.Name,TmpRqstHdrNameValueBuffer_GTT.Value);
+        UNTIL TmpRqstHdrNameValueBuffer_GTT.NEXT = 0;
+      IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN BEGIN
+        XmlHTTP_L.setRequestHeader(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+      END;
+
+      IF RequestBody_G <> '' THEN BEGIN
+        IF ContentType_G <> '' THEN
+          XmlHTTP_L.setRequestHeader('Content-Type',ContentType_G);
+        XmlHTTP_L.send(RequestBody_G);
+      END ELSE
+        XmlHTTP_L.send;
+
+      FOR i := 1 TO 3 DO
+        CASE XmlHTTP_L.status OF
+          200 :
+            i := 3;
+          401 :
+            IF User_P <> '' THEN BEGIN
+              IF NOT BasicAuth_P THEN
+                XmlHTTP_L.open(FORMAT(HttpMethod_P),URL_P,FALSE,User_P,Pwd_P)
+              ELSE BEGIN
+                XmlHTTP_L.open(FORMAT(HttpMethod_P),URL_P,FALSE);
+                XmlHTTP_L.setRequestHeader('Authorization','Basic ' + EncodeBase64(User_P + ':' + Pwd_P));
+              END;
+
+              IF TmpRqstHdrNameValueBuffer_GTT.FINDSET THEN
+                REPEAT
+                  XmlHTTP_L.setRequestHeader(TmpRqstHdrNameValueBuffer_GTT.Name,TmpRqstHdrNameValueBuffer_GTT.Value);
+                UNTIL TmpRqstHdrNameValueBuffer_GTT.NEXT = 0;
+              IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN BEGIN
+                XmlHTTP_L.setRequestHeader(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+              END;
+
+              IF RequestBody_G <> '' THEN BEGIN
+                IF ContentType_G <> '' THEN
+                  XmlHTTP_L.setRequestHeader('Content-Type',ContentType_G);
+                XmlHTTP_L.send(RequestBody_G);
+              END ELSE
+                XmlHTTP_L.send;
+              i := 3;
+            END ELSE BEGIN
+              IF NOT HideMessages_G THEN
+                MESSAGE(Text002 + ' ' + FORMAT(XmlHTTP_L.status) + ' ' + COPYSTR(XmlHTTP_L.statusText,1,250) + '\');
+              LastHttpStatus_G := XmlHTTP_L.status;
+              CLEAR(XmlHTTP_L);
+              EXIT(FALSE);
+            END;
+          ELSE BEGIN
+            IF NOT HideMessages_G THEN
+              MESSAGE(Text002 + ' ' + FORMAT(XmlHTTP_L.status) + ' ' + COPYSTR(XmlHTTP_L.statusText,1,250) + '\');
+            LastHttpStatus_G := XmlHTTP_L.status;
+            CLEAR(XmlHTTP_L);
+            EXIT(FALSE);
+          END;
+        END;
+
+      ClientHttpStatus_L := XmlHTTP_L.status;
+      LastHttpStatus_G := ClientHttpStatus_L;
+      IF ClientHttpStatus_L <> 200 THEN BEGIN
+        IF NOT HideMessages_G THEN
+          IF XmlHTTP_L.statusText <> '' THEN
+            MESSAGE(Text002 + ' ' + FORMAT(XmlHTTP_L.status) + ' ' + COPYSTR(XmlHTTP_L.statusText,1,250) + '\')
+          ELSE
+            CASE ClientHttpStatus_L OF
+              403 :
+                MESSAGE(Text003,URL_P);
+              404 :
+                MESSAGE(Text001,URL_P);
+              500 :
+                MESSAGE(Text004);
+              ELSE
+                MESSAGE(Text002 + ' ' + FORMAT(XmlHTTP_L.status) + ' ' + COPYSTR(XmlHTTP_L.statusText,1,250) + '\')
+            END;
+
+        CLEAR(XmlHTTP_L);
+        EXIT(FALSE);
+      END;
+
+      IF DontConvertCp_G THEN BEGIN
+        Response_P.ADDTEXT(XmlHTTP_L.responseText);
+        DontConvertCp_G := FALSE;
+      END ELSE BEGIN
+        IF ISCLEAR(AdoDbStream_G) THEN
+          CREATE(AdoDbStream_G,FALSE,TRUE);
+
+        AdoDbStream_G.Type := 1; //1=adTypeBinary, 2=adTypeText
+        AdoDbStream_G.Open;
+        AdoDbStream_G.Write(XmlHTTP_L.responseBody);
+        AdoDbStream_G.Position := 0;
+        AdoDbStream_G.Type := 2;
+        AdoDbStream_G.Charset := 'cp850';
+        AdoDbStream_G.Position := 0;
+        WHILE NOT AdoDbStream_G.EOS DO
+          Response_P.ADDTEXT := AdoDbStream_G.ReadText(1024);
+
+        AdoDbStream_G.Close;
+        CLEAR(AdoDbStream_G);
+      END;
+
+      CLEAR(XmlHTTP_L);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SendHttpRequestDotNet@1117300006(URL_P@1117300009 : Text[512];VAR Response_P@1117300008 : BigText;User_P@1117300007 : Text[50];Pwd_P@1117300006 : Text[30];BasicAuth_P@1117300005 : Boolean;HttpMethod_P@1117300004 : 'GET,POST') : Boolean;
+    VAR
+      NameValueBuffer_LTT@1117300035 : TEMPORARY Record 823;
+      WebRequest@1117300002 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      NetworkCredential@1117300026 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.NetworkCredential";
+      CredentialCache@1117300003 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.CredentialCache";
+      WebResponse@1117300001 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpStatusCode@1117300011 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
+      DefaultProxySettings@1117300027 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebProxy";
+      WebProxy@1117300010 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.WebProxy";
+      StringBuilder@1117300028 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.StringBuilder";
+      BypassListString@1117300016 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      BypassList@1117300013 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      Separator@1117300030 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Char";
+      Separators@1117300029 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      SeparatorString@1117300025 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.String";
+      RequestStream@1117300033 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      ResponseStream@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      StreamReader@1117300021 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      GZipStream@1117300022 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.GZipStream";
+      DeflateStream@1117300023 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.DeflateStream";
+      CompressionMode@1117300024 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.CompressionMode";
+      Encoding@1117300015 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      Convert@1117300014 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      SystemArray@1117300032 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+      ArrayList@1117300034 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList";
+      SpaceAsPlus_L@1117300012 : Boolean;
+      Text001@1117300020 : TextConst 'DEU=Die URL %1 konnte leider nicht erreicht werden.';
+      Text002@1117300019 : TextConst 'DEU=Fehler:';
+      Text003@1117300018 : TextConst 'DEU=Nicht authorisiert./Zugriff auf %1 verweigert.;ENU=Not authorized./Access to %1 denied.';
+      Text004@1117300017 : TextConst 'DEU=Interner Server-Fehler.;ENU=Internal Server Error.';
+      ProxyBypassList_L@1117300031 : Variant;
+    BEGIN
+      LastHttpStatus_G := 0;
+      IF URL_P = '' THEN
+        EXIT;
+
+      IF NOT (HttpMethod_P IN [HttpMethod_P::GET,HttpMethod_P::POST]) THEN
+        EXIT;
+
+      SpaceAsPlus_L := FALSE;
+      URL_P := UrlEncode(URL_P,SpaceAsPlus_L);
+
+      //BEDAV-GH 07.01.16..
+      IF CheckIsUrlAvailable_G THEN BEGIN
+        NameValueBuffer_LTT.INIT;
+        NameValueBuffer_LTT.Name := 'IsUrlAvailable';
+        NameValueBuffer_LTT.Value := URL_P;
+        IF NOT CODEUNIT.RUN(CODEUNIT::HttpHelperFunctions,NameValueBuffer_LTT) THEN
+          EXIT;
+      END;
+      //..BEDAV-GH 07.01.16
+
+      WebRequest := WebRequest.Create(URL_P);
+      IF TmpRqstHdrNameValueBuffer_GTT.FINDSET THEN
+        REPEAT
+          WebRequest.Headers.Add(TmpRqstHdrNameValueBuffer_GTT.Name,TmpRqstHdrNameValueBuffer_GTT.Value);
+        UNTIL TmpRqstHdrNameValueBuffer_GTT.NEXT = 0;
+      IF (RequestHeaderSingleValueName <> '') AND (RequestHeaderSingleValue <> '') THEN BEGIN
+        WebRequest.Headers.Add(RequestHeaderSingleValueName,RequestHeaderSingleValue);
+      END;
+
+      CASE HttpMethod_P OF
+        HttpMethod_P::GET :
+          WebRequest.Method := 'GET';
+        HttpMethod_P::POST :
+          BEGIN
+            WebRequest.Method := 'POST';
+            //die URL enthält die Parameter bereits.
+            //Wenn die POST-Methode trotzdem verwendet werden soll, dann muss zumindest die Property ContentLength gesetzt werden.
+            //
+            //Alternativ könnten die Parameterdaten mit einem RequestStream übermittelt werden.
+            //(was eigentlich das normale Vorgehen bei POST wäre)
+            //  Vorteil: es könnten mehr Daten übermittelt werden (Dies könnte aber bei der normalen Pufferung
+            //           zu Problemen bzgl. RAM-Auslastung führen.)
+            //  Nachteil: evtl. erleichtertes Sniffen
+            WebRequest.ContentLength := 0; //s. URL
+          END;
+      END;
+
+      IF User_P <> '' THEN BEGIN
+        IF BasicAuth_P THEN BEGIN
+          CredentialCache := CredentialCache.CredentialCache;
+          CredentialCache.Add(WebRequest.Address,'Basic',NetworkCredential.NetworkCredential(User_P,Pwd_P));
+          WebRequest.Credentials := CredentialCache;
+        END ELSE
+          WebRequest.Credentials := NetworkCredential.NetworkCredential(User_P,Pwd_P);
+      END ELSE
+        WebRequest.UseDefaultCredentials := TRUE;
+
+      IF ProxyServer_G <> '' THEN BEGIN //Funktioniert noch nicht.
+        DefaultProxySettings := WebProxy.GetDefaultProxy;
+
+        WebProxy := WebProxy.WebProxy(ProxyServer_G);
+        WebProxy.BypassProxyOnLocal := DefaultProxySettings.BypassProxyOnLocal;
+
+        IF ProxyBypassList_G <> '' THEN BEGIN
+      {
+          BypassList := WebProxy.BypassList;
+          BypassList := SystemArray.CreateInstance(Convert.GetTypeCode(WebProxy.ToString),1);
+          BypassList.SetValue(StringBuilder.StringBuilder(ProxyBypassList_G).ToString,0);
+          BypassListString := BypassList.GetValue(0);
+      //    BypassList := BypassListString.Split(';');
+          WebProxy.BypassList := BypassList;
+      }
+          BypassListString := ProxyBypassList_G;
+          SeparatorString := ';';
+          WebProxy.BypassList := BypassListString.Split(SeparatorString.ToCharArray);
+        END ELSE
+          WebProxy.BypassList := DefaultProxySettings.BypassList;
+
+        IF ProxyUser_G <> '' THEN
+          WebProxy.Credentials := NetworkCredential.NetworkCredential(ProxyUser_G,ProxyPassword_G);
+        WebRequest.Proxy := WebProxy;
+      END;
+
+      IF RequestBody_G <> '' THEN BEGIN
+        IF ContentType_G <> '' THEN
+          WebRequest.ContentType := ContentType_G;
+        WebRequest.ContentLength := STRLEN(RequestBody_G);
+        RequestStream := WebRequest.GetRequestStream;
+        RequestStream.Write(Encoding.ASCII.GetBytes(RequestBody_G),0,STRLEN(RequestBody_G));
+      END;
+
+      WebResponse := WebRequest.GetResponse;
+      HttpStatusCode := WebResponse.StatusCode;
+      LastHttpStatus_G := Convert.ToInt32(HttpStatusCode);
+      IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        IF NOT HideMessages_G THEN
+          MESSAGE(Text002 + ' ' + FORMAT(LastHttpStatus_G) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250) + '\');
+        WebResponse.Close;
+        EXIT(FALSE);
+      END;
+
+      IF WebResponse.ContentLength > 0 THEN BEGIN
+        ResponseStream := WebResponse.GetResponseStream;
+
+        CompressionMode := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'gzip') > 0) THEN
+          ResponseStream := GZipStream.GZipStream(ResponseStream,CompressionMode)
+        ELSE IF (STRPOS(LOWERCASE(WebResponse.ContentEncoding),'deflate') > 0) THEN
+          ResponseStream := DeflateStream.DeflateStream(ResponseStream,CompressionMode);
+
+        IF DontConvertCp_G THEN
+          StreamReader := StreamReader.StreamReader(ResponseStream)
+        ELSE
+          StreamReader := StreamReader.StreamReader(ResponseStream,Encoding.GetEncoding(DotNetFunctions.OEMCodePageServer));
+        Response_P.ADDTEXT(StreamReader.ReadToEnd);
+
+        StreamReader.Close;
+        ResponseStream.Close;
+        StreamReader.Dispose;
+        ResponseStream.Dispose;
+      END;
+
+      WebResponse.Close;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ClearProxySettings@1119402006();
+    BEGIN
+      ProxyServer_G := '';
+      ProxyBypassList_G := '';
+      ProxyUser_G := '';
+      ProxyPassword_G := '';
+    END;
+
+    PROCEDURE SetProxySettings@1119402007(ProxyServer_P@1119402003 : Text[30];ProxyBypassList_P@1119402002 : Text[250];ProxyUser_P@1119402001 : Text[50];ProxyPassword_P@1119402000 : Text[30]);
+    BEGIN
+      //siehe "ProxyCfg.exe"
+      //bzw. "netsh winhttp>set proxy /?"
+      //Bsp:
+      //c:\>netsh <Enter>
+      //netsh>winhttp <Enter>
+      //netsh winhttp>set proxy proxy-server="http=myproxy;https=sproxy:88" bypass-list="<local>;127.*;*.foo.com"
+
+      ProxyServer_G := ProxyServer_P;
+      IF ProxyBypassList_P <> '' THEN
+        ProxyBypassList_G := ProxyBypassList_P
+      ELSE
+        ProxyBypassList_G := '<local>';
+      ProxyUser_G := ProxyUser_P;
+      ProxyPassword_G := ProxyPassword_P;
+    END;
+
+    PROCEDURE EncodeBase64@1119402001(InputString_P@1119402000 : Text[250]) : Text[1024];
+    VAR
+      XmlNode_L@1119402004 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{2933BF80-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v3.0'.IXMLDOMNode";
+      VariantData_L@1119402005 : Variant;
+    BEGIN
+      IF InputString_P = '' THEN
+        EXIT;
+
+      IF ISCLEAR(AdoDbStream_G) THEN
+        CREATE(AdoDbStream_G,FALSE,TRUE);
+
+      AdoDbStream_G.Type := 2; //1=adTypeBinary, 2=adTypeText
+      AdoDbStream_G.Charset := 'cp850';
+      AdoDbStream_G.Open;
+      AdoDbStream_G.WriteText(InputString_P);
+      AdoDbStream_G.Position := 0;
+      AdoDbStream_G.Type := 1;
+      VariantData_L := AdoDbStream_G.Read;
+      AdoDbStream_G.Close;
+
+      IF ISCLEAR(XmlDOMDoc_G) THEN
+        CREATE(XmlDOMDoc_G,FALSE,TRUE);
+
+      XmlNode_L := XmlDOMDoc_G.createElement('Encoder');
+      XmlNode_L.dataType := 'bin.base64';
+      XmlNode_L.nodeTypedValue := VariantData_L;
+      EXIT(XmlNode_L.text);
+    END;
+
+    PROCEDURE DecodeBase64@1119402000(InputString_P@1119402000 : Text[250]) : Text[1024];
+    VAR
+      XmlNode_L@1119402004 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{2933BF80-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v3.0'.IXMLDOMNode";
+      VariantData_L@1119402005 : Variant;
+      TextData_L@1119402003 : Text[1024];
+      TabChar_L@1119402001 : Char;
+      CRChar_L@1119402002 : Char;
+      LFChar_L@1119402006 : Char;
+    BEGIN
+      TabChar_L := 9;
+      CRChar_L := 13;
+      LFChar_L := 10;
+      InputString_P := DELCHR(DELCHR(InputString_P,'=',FORMAT(TabChar_L)+FORMAT(CRChar_L)+FORMAT(LFChar_L)+ ' '),'<>');
+      IF InputString_P = '' THEN
+        EXIT;
+
+      IF (STRLEN(InputString_P) MOD 4) <> 0 THEN
+        ERROR(Text0001,COPYSTR(InputString_P,1,1024-STRLEN(Text0001)));
+
+      IF ISCLEAR(XmlDOMDoc_G) THEN
+        CREATE(XmlDOMDoc_G,FALSE,TRUE);
+
+      XmlNode_L := XmlDOMDoc_G.createElement('Decoder');
+      XmlNode_L.dataType := 'bin.base64';
+      XmlNode_L.text := InputString_P;
+      VariantData_L := XmlNode_L.nodeTypedValue;
+
+      IF ISCLEAR(AdoDbStream_G) THEN
+        CREATE(AdoDbStream_G,FALSE,TRUE);
+
+      AdoDbStream_G.Type := 1; //1=adTypeBinary, 2=adTypeText
+      AdoDbStream_G.Open;
+      AdoDbStream_G.Write(VariantData_L);
+      AdoDbStream_G.Position := 0;
+      AdoDbStream_G.Type := 2;
+      AdoDbStream_G.Charset := 'cp850';
+      TextData_L := FORMAT(AdoDbStream_G.ReadText);
+      AdoDbStream_G.Close;
+
+      CLEAR(XmlNode_L);
+      EXIT(TextData_L);
+    END;
+
+    PROCEDURE EncodeHex@1119402005(InputData_P@1119402000 : Variant) : Text[1024];
+    VAR
+      XmlNode_L@1119402004 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{2933BF80-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v3.0'.IXMLDOMNode";
+      VariantData_L@1119402005 : Variant;
+    BEGIN
+      IF FORMAT(InputData_P) = '' THEN
+        EXIT;
+
+      IF ISCLEAR(AdoDbStream_G) THEN
+        CREATE(AdoDbStream_G,FALSE,TRUE);
+
+      AdoDbStream_G.Type := 2; //1=adTypeBinary, 2=adTypeText
+      AdoDbStream_G.Charset := 'cp850';
+      AdoDbStream_G.Open;
+      AdoDbStream_G.WriteText(InputData_P);
+      AdoDbStream_G.Position := 0;
+      AdoDbStream_G.Type := 1;
+      VariantData_L := AdoDbStream_G.Read;
+      AdoDbStream_G.Close;
+
+      IF ISCLEAR(XmlDOMDoc_G) THEN
+        CREATE(XmlDOMDoc_G,FALSE,TRUE);
+
+      XmlNode_L := XmlDOMDoc_G.createElement('Encoder');
+      XmlNode_L.dataType := 'bin.hex';
+      XmlNode_L.nodeTypedValue := VariantData_L;
+      EXIT(XmlNode_L.text);
+    END;
+
+    PROCEDURE DecodeHex@1119402002(InputString_P@1119402000 : Text[250]) : Text[1024];
+    VAR
+      XmlNode_L@1119402004 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{2933BF80-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v3.0'.IXMLDOMNode";
+      VariantData_L@1119402001 : Variant;
+      TextData_L@1119402003 : Text[1024];
+    BEGIN
+      IF InputString_P = '' THEN
+        EXIT;
+
+      IF ISCLEAR(XmlDOMDoc_G) THEN
+        CREATE(XmlDOMDoc_G,FALSE,TRUE);
+
+      VariantData_L := InputString_P;
+      XmlNode_L := XmlDOMDoc_G.createElement('Encoder');
+      XmlNode_L.dataType := 'bin.hex';
+      XmlNode_L.text := VariantData_L;
+      VariantData_L := XmlNode_L.nodeTypedValue;
+
+      IF ISCLEAR(AdoDbStream_G) THEN
+        CREATE(AdoDbStream_G,FALSE,TRUE);
+
+      AdoDbStream_G.Type := 1; //1=adTypeBinary, 2=adTypeText
+      AdoDbStream_G.Open;
+      AdoDbStream_G.Write(VariantData_L);
+      AdoDbStream_G.Position := 0;
+      AdoDbStream_G.Type := 2;
+      AdoDbStream_G.Charset := 'cp850';
+      TextData_L := FORMAT(AdoDbStream_G.ReadText);
+      AdoDbStream_G.Close;
+
+      CLEAR(XmlNode_L);
+      EXIT(TextData_L);
+    END;
+
+    PROCEDURE UrlEncode@1119402003(InputString_P@1119402000 : Text[512];SpaceAsPlus_P@1119402001 : Boolean) : Text[1024];
+    VAR
+      i@1119402002 : Integer;
+      NewString_L@1119402003 : Text[1024];
+      Byte_L@1119402004 : Integer;
+    BEGIN
+      IF InputString_P = '' THEN
+        EXIT;
+
+      NewString_L := '';
+      IF STRPOS(InputString_P,'://') > 0 THEN
+        NewString_L := COPYSTR(InputString_P,1,STRPOS(InputString_P,'://')+2);
+
+      FOR i := STRLEN(NewString_L)+1 TO STRLEN(InputString_P) DO BEGIN
+        Byte_L := InputString_P[i];
+        IF Byte_L IN [38,43..57,61,63..90,95,97..122] THEN
+          NewString_L := NewString_L + FORMAT(InputString_P[i])
+        ELSE
+          IF (Byte_L = 32) AND SpaceAsPlus_P THEN
+            NewString_L := NewString_L + '+'
+          ELSE
+            CASE Byte_L OF
+              228, 132 :
+                NewString_L := NewString_L + '%E4';
+              246, 148 :
+                NewString_L := NewString_L + '%F6';
+              252, 129 :
+                NewString_L := NewString_L + '%FC';
+              196, 142 :
+                NewString_L := NewString_L + '%C4';
+              214, 153 :
+                NewString_L := NewString_L + '%D6';
+              220, 154 :
+                NewString_L := NewString_L + '%DC';
+              223, 225 :
+                NewString_L := NewString_L + '%DF';
+              128, 176 :
+                NewString_L := NewString_L + '%80';
+              ELSE
+                NewString_L := NewString_L + '%' + EncodeHex(FORMAT(InputString_P[i]));
+            END;
+      END;
+
+      EXIT(NewString_L);
+    END;
+
+    PROCEDURE UrlDecode@1117300004(InputString_P@1119402000 : Text[250];FromAnsi_P@1117300001 : Boolean) : Text[1024];
+    VAR
+      NewChar_L@1119402003 : Char;
+      Byte_L@1119402004 : Integer;
+      Pos_L@1117300000 : Integer;
+    BEGIN
+      IF InputString_P = '' THEN
+        EXIT;
+
+      Pos_L := STRPOS(InputString_P,'%');
+      WHILE Pos_L <> 0 DO BEGIN
+        IF EVALUATE(NewChar_L,DecodeHex(COPYSTR(InputString_P,Pos_L+1,2))) THEN BEGIN
+          InputString_P := DELSTR(InputString_P,Pos_L,3);
+          IF NOT FromAnsi_P THEN
+            InputString_P := INSSTR(InputString_P,FORMAT(NewChar_L),Pos_L)
+          ELSE
+            InputString_P := INSSTR(InputString_P,FORMAT(NewChar_L),Pos_L);
+        END ELSE BEGIN
+          InputString_P := DELSTR(InputString_P,Pos_L,1);
+          InputString_P := INSSTR(InputString_P,'<~>',Pos_L)
+        END;
+        Pos_L := STRPOS(InputString_P,'%');
+      END;
+      InputString_P := ConvertStrings(InputString_P,'<~>','%');
+      EXIT(InputString_P);
+    END;
+
+    PROCEDURE HtmlEncode@1119402004(InputString_P@1119402000 : Text[250]) : Text[1024];
+    VAR
+      NewString_L@1119402001 : Text[1024];
+    BEGIN
+      NewString_L := InputString_P;
+
+      //XML bzw. HTML - reservierte Zeichen mit spez. Bedeutung
+      NewString_L := ConvertStrings(NewString_L,'&','&amp;');
+      NewString_L := ConvertStrings(NewString_L,'<','&lt;');
+      NewString_L := ConvertStrings(NewString_L,'>','&gt;');
+
+      //Umlaute
+      NewString_L := ConvertStrings(NewString_L,'ä','&auml;');
+      NewString_L := ConvertStrings(NewString_L,'ö','&ouml;');
+      NewString_L := ConvertStrings(NewString_L,'ü','&uuml;');
+      NewString_L := ConvertStrings(NewString_L,'ß','&szlig;');
+      NewString_L := ConvertStrings(NewString_L,'Ä','&Auml;');
+      NewString_L := ConvertStrings(NewString_L,'Ö','&Ouml;');
+      NewString_L := ConvertStrings(NewString_L,'Ü','&Uuml;');
+
+      EXIT(NewString_L);
+    END;
+
+    PROCEDURE XmlEncode@1117300000(InputString_P@1119402000 : Text[250]) : Text[1024];
+    VAR
+      NewString_L@1119402001 : Text[1024];
+    BEGIN
+      NewString_L := InputString_P;
+
+      //XML bzw. HTML - reservierte Zeichen mit spez. Bedeutung
+      NewString_L := ConvertStrings(NewString_L,'&','&amp;');
+      NewString_L := ConvertStrings(NewString_L,'<','&lt;');
+      NewString_L := ConvertStrings(NewString_L,'>','&gt;');
+
+      EXIT(NewString_L);
+    END;
+
+    PROCEDURE XmlDecode@1117300003(InputString_P@1119402000 : Text[512];FromAnsi_P@1117300002 : Boolean) : Text[1024];
+    VAR
+      NewChar_L@1119402003 : Char;
+      Byte_L@1119402004 : Integer;
+      StartPos_L@1117300000 : Integer;
+      EndPos_L@1117300001 : Integer;
+    BEGIN
+      IF InputString_P = '' THEN
+        EXIT;
+
+      StartPos_L := STRPOS(InputString_P,'&amp;');
+      IF StartPos_L > 0 THEN BEGIN
+        InputString_P := DELSTR(InputString_P,StartPos_L,1);
+        InputString_P := INSSTR(InputString_P,'_',StartPos_L);
+        InputString_P := ConvertStrings(InputString_P,'_amp;','&');
+      END;
+      InputString_P := ConvertStrings(InputString_P,'&lt;','<');
+      InputString_P := ConvertStrings(InputString_P,'&gt;','>');
+
+      StartPos_L := STRPOS(InputString_P,'&#x');
+      WHILE StartPos_L <> 0 DO BEGIN
+        EndPos_L := STRPOS(COPYSTR(InputString_P,StartPos_L),';');
+        IF EndPos_L <> 0 THEN
+          EndPos_L := StartPos_L + EndPos_L -1;
+        IF (EndPos_L <> 0) AND EVALUATE(NewChar_L,DecodeHex(COPYSTR(InputString_P,StartPos_L+3,EndPos_L-(StartPos_L+3)))) THEN BEGIN
+          InputString_P := DELSTR(InputString_P,StartPos_L,EndPos_L-StartPos_L+1);
+          IF NOT FromAnsi_P THEN
+            InputString_P := INSSTR(InputString_P,FORMAT(NewChar_L),StartPos_L)
+          ELSE
+            InputString_P := INSSTR(InputString_P,FORMAT(NewChar_L),StartPos_L);
+        END ELSE BEGIN
+          InputString_P := DELSTR(InputString_P,StartPos_L,1);
+          InputString_P := INSSTR(InputString_P,'<~>',StartPos_L);
+        END;
+        StartPos_L := STRPOS(InputString_P,'&#x');
+      END;
+      InputString_P := ConvertStrings(InputString_P,'<~>','&');
+      EXIT(InputString_P);
+    END;
+
+    PROCEDURE EncodeSpecialChars@1117300002(InputString_P@1117300000 : Text[250]) : Text[1024];
+    VAR
+      NewString_L@1117300001 : Text[1024];
+    BEGIN
+      NewString_L := InputString_P;
+
+      NewString_L := ConvertStrings(NewString_L,'&nbsp;',' ');
+
+      NewString_L := ConvertStrings(NewString_L,'ä','ae');
+      NewString_L := ConvertStrings(NewString_L,'ö','oe');
+      NewString_L := ConvertStrings(NewString_L,'ü','ue');
+      NewString_L := ConvertStrings(NewString_L,'Ä','Ae');
+      NewString_L := ConvertStrings(NewString_L,'Ö','Oe');
+      NewString_L := ConvertStrings(NewString_L,'Ü','Ue');
+      NewString_L := ConvertStrings(NewString_L,'ß','ss');
+
+      EXIT(NewString_L);
+    END;
+
+    LOCAL PROCEDURE ConvertStrings@1000000001(InputString_P@1000000000 : Text[512];FromString_P@1000000001 : Text[10];ToString_P@1000000002 : Text[10]) OutputString : Text[1024];
+    VAR
+      Pos_L@1000000003 : Integer;
+    BEGIN
+      IF (InputString_P = '') OR (FromString_P = '') OR (ToString_P = '') THEN
+        EXIT(InputString_P);
+
+      Pos_L := STRPOS(InputString_P,FromString_P);
+      IF (Pos_L = 0) OR (Pos_L = STRPOS(InputString_P,ToString_P)) THEN
+        EXIT(InputString_P)
+      ELSE BEGIN
+        WHILE Pos_L > 0 DO BEGIN
+          IF Pos_L > 1 THEN
+            OutputString := OutputString + COPYSTR(InputString_P,1,Pos_L-1)+ToString_P
+          ELSE
+            OutputString := OutputString + ToString_P;
+
+          //Der Ausgangs-String muss schrittweise abgebaut werden, da der "FromString" im "ToString" enthalten sein kann.
+          IF Pos_L < STRLEN(InputString_P) THEN
+            InputString_P := COPYSTR(InputString_P,Pos_L+STRLEN(FromString_P))
+          ELSE
+            InputString_P := '';
+
+          Pos_L := STRPOS(InputString_P,FromString_P);
+        END;
+        IF InputString_P <> '' THEN
+          OutputString := OutputString + InputString_P;
+      END;
+    END;
+
+    PROCEDURE SetDontConvertCP@1117300001();
+    BEGIN
+      DontConvertCp_G := TRUE;
+    END;
+
+    PROCEDURE SetHideMessages@1140000();
+    BEGIN
+      HideMessages_G := TRUE;
+    END;
+
+    PROCEDURE GetLastHttpStatus@1117300007() : Integer;
+    BEGIN
+      EXIT(LastHttpStatus_G);
+    END;
+
+    PROCEDURE SetCheckIsUrlAvailable@1117300012(CheckIsUrlAvailable_P@1117300001 : Boolean;RaiseError_P@1117300000 : Boolean);
+    BEGIN
+      //BEDAV-GH 07.01.16..
+      CheckIsUrlAvailable_G := CheckIsUrlAvailable_P;
+      RaiseError_G := RaiseError_P;
+      //..BEDAV-GH 07.01.16
+    END;
+
+    PROCEDURE IsUrlAvailable@1117300011(URL_P@1117300000 : Text[250]) : Boolean;
+    VAR
+      WebRequest@1117300006 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      WebResponse@1117300005 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpStatusCode@1117300004 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
+      ErrCnst_L@1117300003 : TextConst 'DEU=Fehler:;ENU=Error:';
+      Convert@1117300008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      LastHttpStatus_L@1117300007 : Integer;
+      IsOK_L@1117300001 : Boolean;
+      ErrMsg_L@1117300002 : Text;
+    BEGIN
+      //BEDAV-GH 07.01.16..
+      //Der direkte Aufruf dieser Funktion bringt leider nicht das gewünschte Ergebnis, da von WebRequest.GetResponse
+      //u.U. eine Exception ausgelöst wird. => Aufruf über OnRun mittels IF CODEUNIT.RUN ...
+
+      IF URL_P = '' THEN
+        EXIT;
+
+      WebRequest := WebRequest.Create(URL_P);
+      WebRequest.Method := 'GET';
+      WebResponse := WebRequest.GetResponse;
+      IF ISNULL(WebResponse) THEN
+        EXIT;
+      HttpStatusCode := WebResponse.StatusCode;
+      LastHttpStatus_L := Convert.ToInt32(HttpStatusCode);
+      IF UPPERCASE(HttpStatusCode.ToString) <> 'OK' THEN BEGIN
+        ErrMsg_L := ErrCnst_L + ' ' + FORMAT(LastHttpStatus_L) + ' ' + COPYSTR(WebResponse.StatusDescription,1,250);
+        IsOK_L := FALSE;
+      END ELSE
+        IsOK_L := TRUE;
+
+      WebResponse.Close;
+      WebResponse.Dispose;
+
+      CASE TRUE OF
+        NOT IsOK_L AND RaiseError_G :
+          BEGIN
+            IF ErrMsg_L <> '' THEN
+              ERROR(ErrMsg_L)
+            ELSE
+              ERROR(ErrCnst_L + ' ' + FORMAT(LastHttpStatus_L))
+          END;
+        NOT IsOK_L AND NOT HideMessages_G :
+          BEGIN
+            IF ErrMsg_L <> '' THEN
+              MESSAGE(ErrMsg_L)
+            ELSE
+              MESSAGE(ErrCnst_L + ' ' + FORMAT(LastHttpStatus_L))
+          END;
+      END;
+      EXIT(IsOK_L);
+      //..BEDAV-GH 07.01.16
+    END;
+
+    EVENT XmlDOMDoc_G@1117300006::ondataavailable@198();
+    BEGIN
+    END;
+
+    EVENT XmlDOMDoc_G@1117300006::onreadystatechange@-609();
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

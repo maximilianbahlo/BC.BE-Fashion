@@ -1,0 +1,59 @@
+﻿OBJECT Table 93091 UPG User Setup OPplus 11
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,Upgrade Tool;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPG Benutzer Einrichtung OPplus 11;
+               ENU=UPG User Setup OPplus 11];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=VAR
+                                                                UserMgt@1000 : Codeunit 418;
+                                                              BEGIN
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID];
+                                                   NotBlank=Yes }
+    { 5157802;;Payment Release allowed;Boolean    ;CaptionML=[DEU=Zahlungsverkehr Freigabe erlaubt;
+                                                              ENU=Payment Approval allowed];
+                                                   Description=PMT }
+  }
+  KEYS
+  {
+    {    ;User ID                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   All Modules
+                      - Update Functions
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

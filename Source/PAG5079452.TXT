@@ -1,0 +1,207 @@
+﻿OBJECT Page 5079452 IN PRICAT List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN PRICAT Übersicht;
+               ENU=IN PRICAT List];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079450;
+    PageType=List;
+    CardPageID=IN PRICAT;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Mapping;
+                                ENU=New,Process,Report,Mapping];
+    ActionList=ACTIONS
+    {
+      { 71501   ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 71500   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+1;
+                      CaptionML=[DEU=1 - Prüfe PRICAT (Auswahl);
+                                 ENU=1 - Check &PRICAT (Selection)];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INPRICATHeader_LT@71500 : Record 5079450;
+                                 INPRICATMgt_LC@1117300000 : Codeunit 5079464;
+                                 Text001_L@1117300001 : TextConst 'DEU=Wollen Sie %1 IN PRICAT Belege prüfen und eventuelle Konvertierungen errichten?;ENU=Check %1 IN PRICAT Documents and create possible conversions?';
+                               BEGIN
+                                 INPRICATHeader_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(INPRICATHeader_LT);
+                                 IF CONFIRM(Text001_L,FALSE,INPRICATHeader_LT.COUNT,"No.") THEN
+                                   INPRICATMgt_LC.BatchCheckInPricat(INPRICATHeader_LT);
+                               END;
+                                }
+      { 71502   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+2;
+                      CaptionML=[DEU=2 - Verarbeite IN PRICAT (Auswahl);
+                                 ENU=2 - Process IN PRICAT (Selection)];
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INPRICATHeader_LT@71501 : Record 5079450;
+                                 INPRICATMgt_LC@71500 : Codeunit 5079464;
+                                 Text001_L@71502 : TextConst 'DEU=Wollen Sie %1 IN PRICAT Belege verarbeiten?;ENU=Do you want to process %1 IN PRICAT Documents?';
+                               BEGIN
+                                 INPRICATHeader_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(INPRICATHeader_LT);
+                                 IF CONFIRM(Text001_L,FALSE,INPRICATHeader_LT.COUNT,"No.") THEN
+                                   INPRICATMgt_LC.ProcessBatchInPricat(INPRICATHeader_LT,FALSE,FALSE);
+                               END;
+                                }
+      { 71505   ;1   ;Action    ;
+                      CaptionML=DEU=&Belege manuell archivieren;
+                      Image=DeleteAllBreakpoints;
+                      OnAction=VAR
+                                 INPRICATHeader_LT@71502 : Record 5079450;
+                                 RecRef_LTR@71500 : RecordRef;
+                                 EDIMgt_LC@71501 : Codeunit 5079459;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INPRICATHeader_LT);
+                                 RecRef_LTR.GETTABLE(INPRICATHeader_LT);
+                                 EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                               END;
+                                }
+      { 72305   ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 72304   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+3;
+                      CaptionML=[DEU=3 - Artikelkategorien Mapping;
+                                 ENU=&Item Categories];
+                      RunObject=Page 5079443;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Item Category Code,BTE Item Category Code,MODA Item Category Code);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemGroup;
+                      PromotedCategory=Category4 }
+      { 72302   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+4;
+                      CaptionML=[DEU=4 - Größen Mapping;
+                                 ENU=&Sizes];
+                      RunObject=Page 5079444;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Size Run,Vendor Size);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Segment;
+                      PromotedCategory=Category4 }
+      { 72303   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+5;
+                      CaptionML=[DEU=5 - Marken Mapping;
+                                 ENU=&Brands];
+                      RunObject=Page 5079449;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Brand);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Category4 }
+      { 72301   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+6;
+                      CaptionML=[DEU=6 - Saison Mapping;
+                                 ENU=Seas&ons];
+                      RunObject=Page 5079446;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Season);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Calendar;
+                      PromotedCategory=Category4 }
+      { 72300   ;1   ;Action    ;
+                      ShortCutKey=Ctrl+7;
+                      CaptionML=[DEU=7 - Farben Mapping;
+                                 ENU=&Colours];
+                      RunObject=Page 5079445;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Colour,Vendor Colour Text);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Category;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Import Date" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Import Time" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 72306;2  ;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 71503;2  ;Field     ;
+                SourceExpr="GLN Participant Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna BL 10.05.2017 : Page nicht editierbar
+    }
+    END.
+  }
+}
+

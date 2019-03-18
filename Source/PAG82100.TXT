@@ -1,0 +1,175 @@
+﻿OBJECT Page 82100 Scouring
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.06.13;
+    Time=11:12:12;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scouring;
+               ENU=Scouring];
+    SourceTable=Table82100;
+    PageType=ListPlus;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 68      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300002;2 ;Action    ;
+                      CaptionML=DEU=Insert &all Tables;
+                      Promoted=Yes;
+                      Image=Allocations;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InsertTables.SetDocument(Rec,TRUE);
+                                 InsertTables.RUNMODAL;
+                                 CLEAR(InsertTables);
+                               END;
+                                }
+      { 1117300003;2 ;Action    ;
+                      CaptionML=DEU=Insert &used Tables;
+                      Promoted=Yes;
+                      Image=Allocations;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InsertTables.SetDocument(Rec,FALSE);
+                                 InsertTables.RUNMODAL;
+                                 CLEAR(InsertTables);
+                               END;
+                                }
+      { 1117300006;2 ;Action    ;
+                      CaptionML=DEU=R&ecalculate Entries;
+                      Promoted=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RecalculateTables.SetDocument(Rec);
+                                 RecalculateTables.RUNMODAL;
+                                 CLEAR(RecalculateTables);
+                               END;
+                                }
+      { 1117300008;2 ;Action    ;
+                      CaptionML=DEU=Set all on "to &delete";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 SL.SETRANGE("Document No.","No.");
+                                 SL.MODIFYALL("to delete",TRUE);
+                               END;
+                                }
+      { 1117300009;2 ;Action    ;
+                      CaptionML=DEU=Set all on "use &trigger";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 SL.SETRANGE("Document No.","No.");
+                                 SL.MODIFYALL("use trigger",TRUE);
+                               END;
+                                }
+      { 1117300015;2 ;Action    ;
+                      CaptionML=DEU=Set all on "all companies";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 SL.SETRANGE("Document No.","No.");
+                                 SL.MODIFYALL("all companies",TRUE);
+                               END;
+                                }
+      { 1117300012;2 ;Action    ;
+                      CaptionML=DEU=Set all on NOT "to &delete";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 SL.SETRANGE("Document No.","No.");
+                                 SL.MODIFYALL("to delete",FALSE);
+                               END;
+                                }
+      { 1117300011;2 ;Action    ;
+                      CaptionML=DEU=Set all on NOT "use &trigger";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 SL.SETRANGE("Document No.","No.");
+                                 SL.MODIFYALL("use trigger",FALSE);
+                               END;
+                                }
+      { 1117300014;2 ;Action    ;
+                      CaptionML=DEU=Set all on NOT "all companies";
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SL.RESET;
+                                 SL.SETRANGE("Document No.","No.");
+                                 SL.MODIFYALL("all companies",FALSE);
+                               END;
+                                }
+      { 1117300004;2 ;Action    ;
+                      CaptionML=DEU=Start S&couring;
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ScouringTables.SetDocument(Rec);
+                                 ScouringTables.RUNMODAL;
+                                 CLEAR(ScouringTables);
+                               END;
+                                }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=DEU=Scoure Table by Filter;
+                      Promoted=Yes;
+                      Visible=TRUE;
+                      Image=RemoveLine;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ScouringFilterfieldContainer_LP@1117300000 : Page 82103;
+                               BEGIN
+                                 CurrPage.ScouringLines.PAGE.CallScouringLine;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=DEU=Allgemein }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Description }
+
+    { 60  ;1   ;Part      ;
+                Name=ScouringLines;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page82101;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      InsertTables@1117300000 : Report 82100;
+      ScouringTables@1117300001 : Report 82101;
+      RecalculateTables@1117300002 : Report 82102;
+      SL@1117300003 : Record 82101;
+
+    BEGIN
+    END.
+  }
+}
+

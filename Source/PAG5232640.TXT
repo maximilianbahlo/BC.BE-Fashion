@@ -1,0 +1,125 @@
+﻿OBJECT Page 5232640 Adv. Text Mgt. Tables
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,TB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Textverwaltung Tabellen;
+               ENU=Text Management Tables];
+    SourceTable=Table5232602;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       GetTableCaption;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079210 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079212 ;1   ;Action    ;
+                      Name=TextCategories;
+                      CaptionML=[DEU=Textkategorien;
+                                 ENU=Text Categories];
+                      RunObject=Page 5232641;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckDuplicates;
+                      PromotedCategory=Process }
+      { 5079211 ;1   ;Action    ;
+                      Name=AssignTextCategories;
+                      CaptionML=[DEU=Textkategorien zuordnen;
+                                 ENU=Assign Text Categories];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AssemblyBOM;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AdvTextMgtTableCatAss_LT@5079201 : Record 5232604;
+                                 AdvTextMgtTablesCatAss_LP@5079200 : Page 5232642;
+                               BEGIN
+                                 IF "Table No." = 0 THEN
+                                   EXIT;
+
+                                 AdvTextMgtTableCatAss_LT.RESET;
+                                 AdvTextMgtTableCatAss_LT.SETRANGE("Source Table","Table No.");
+                                 AdvTextMgtTablesCatAss_LP.SetSourceTable("Table No.");
+                                 AdvTextMgtTablesCatAss_LP.ManageColumns;
+                                 AdvTextMgtTablesCatAss_LP.SETTABLEVIEW(AdvTextMgtTableCatAss_LT);
+                                 AdvTextMgtTablesCatAss_LP.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Table No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079209;2;Field     ;
+                Name=TableCaption;
+                CaptionML=[DEU=Tabellenname;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Enabled=FALSE;
+                Editable=FALSE }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Sale }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Purchase }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Service }
+
+    { 5079206;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079207;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079208;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      TableCaption_G@5079200 : Text[250];
+
+    PROCEDURE GetTableCaption@5079205();
+    VAR
+      Object_LT@5079200 : Record 2000000001;
+    BEGIN
+      CLEAR(TableCaption_G);
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+      Object_LT.SETRANGE(ID,"Table No.");
+      IF Object_LT.FINDFIRST THEN BEGIN
+        Object_LT.CALCFIELDS(Caption);
+        TableCaption_G := Object_LT.Caption;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

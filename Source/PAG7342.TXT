@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=10.12.17;
     Time=12:00:00;
     Version List=NAVW110.00;
   }
@@ -17,15 +17,14 @@
     {
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
-      { 30      ;1   ;ActionGroup;
-                      CaptionML=[DEU=&Zeile;
-                                 ENU=&Line];
-                      Image=Line }
-      { 31      ;2   ;Action    ;
+      { 31      ;1   ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Logistikbeleg anzeigen;
                                  ENU=Show &Whse. Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ViewOrder;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  WhseRcptHeader@1000 : Record 7316;
                                BEGIN
@@ -33,10 +32,13 @@
                                  PAGE.RUN(PAGE::"Warehouse Receipt",WhseRcptHeader);
                                END;
                                 }
-      { 55      ;2   ;Action    ;
+      { 55      ;1   ;Action    ;
                       CaptionML=[DEU=&Herkunftsbeleg anzeigen;
                                  ENU=&Show Source Document Line];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
                       Image=ViewDocumentLine;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  WMSMgt@1000 : Codeunit 7302;
                                BEGIN
@@ -190,6 +192,11 @@
   {
 
     BEGIN
+    {
+      Fashion
+
+      beterna Actions modifiziert (ohne übergreordnete Gruppe)
+    }
     END.
   }
 }

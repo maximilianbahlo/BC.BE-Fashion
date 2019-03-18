@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=31.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
+    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177,FN10.03,IC;
   }
   PROPERTIES
   {
@@ -35,24 +35,43 @@
     VAR
       SalesSetup@1002 : Record 311;
       SalesPostViaJobQueue@1000 : Codeunit 88;
+      Text001_L@507201 : TextConst 'DEU=Möchten Sie die Umlagerung von %1 an %2 buchen?;ENU=Post Transfer from %1 to %2?';
+      ReleaseSalesDocument_LC@5079200 : Codeunit 414;
     BEGIN
+      ReleaseSalesDocument_LC.CheckICDoc_FN(SalesHeader);  // Fashion IC
       WITH SalesHeader DO BEGIN
         CASE "Document Type" OF
           "Document Type"::Order:
             BEGIN
-              Selection := STRMENU(Text000,3);
-              Ship := Selection IN [1,3];
-              Invoice := Selection IN [2,3];
-              IF Selection = 0 THEN
-                EXIT;
+              // Fashion...
+              IF "Transfer Customer" THEN BEGIN
+                IF NOT CONFIRM(Text001_L,FALSE,"Location Code","Transfer Cust. Location Code") THEN
+                  EXIT;
+              END ELSE BEGIN
+                // ...Fashion
+                Selection := STRMENU(Text000,3);
+                Ship := Selection IN [1,3];
+                Invoice := Selection IN [2,3];
+                IF Selection = 0 THEN
+                  EXIT;
+              END;  // Fashion
             END;
           "Document Type"::"Return Order":
             BEGIN
-              Selection := STRMENU(Text002,3);
-              IF Selection = 0 THEN
-                EXIT;
-              Receive := Selection IN [1,3];
-              Invoice := Selection IN [2,3];
+              TESTFIELD("IC Source Company",'');  // Fashion IC
+
+              // Fashion...
+              IF "Transfer Customer" THEN BEGIN
+                IF NOT CONFIRM(Text001_L,FALSE,"Transfer Cust. Location Code","Location Code") THEN
+                  EXIT;
+              END ELSE BEGIN
+                // ...Fashion
+                Selection := STRMENU(Text002,3);
+                IF Selection = 0 THEN
+                  EXIT;
+                Receive := Selection IN [1,3];
+                Invoice := Selection IN [2,3];
+              END;  // Fashion
             END
           ELSE
             IF NOT CONFIRM(Text001,FALSE,FORMAT("Document Type")) THEN

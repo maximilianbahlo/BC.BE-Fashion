@@ -1,0 +1,1748 @@
+﻿OBJECT Report 5138632 Planning Document Comparison
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungsvergleichsliste;
+               ENU=Planning Document Comparison];
+  }
+  DATASET
+  {
+    { 7511;    ;DataItem;                    ;
+               DataItemTable=Table5138649;
+               DataItemTableView=SORTING(View Entry No.);
+               OnPreDataItem=VAR
+                               PlanDocLevel_LT@1117300004 : Record 5138643;
+                               RR@1117300003 : RecordRef;
+                               FR@1117300002 : FieldRef;
+                               i@1117300001 : Integer;
+                               FilterText@1117300000 : Text[100];
+                             BEGIN
+                               PlanDocLevel_LT.RESET;
+                               PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDocNo1_G);
+                               PlanDocLevel_LT.SETRANGE("Index Code", PlanDocLevelCode_G);
+                               IF PlanDocLevel_LT.FINDFIRST THEN BEGIN
+
+                                 "Planning View".SETRANGE("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
+                                 "Planning View".SETRANGE("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
+                                 IF UseDate_G THEN
+                                   "Planning View".SETFILTER(Date, '<>%1', 0D)
+                                 ELSE
+                                   "Planning View".SETRANGE(Date, 0D);
+
+                                 IndexLabels[1] := PlanDocLevel_LT."Index Description 1";
+                                 IndexLabels[2] := PlanDocLevel_LT."Index Description 2";
+                                 IndexLabels[3] := PlanDocLevel_LT."Index Description 3";
+                                 IndexLabels[4] := PlanDocLevel_LT."Index Description 4";
+                                 IndexLabels[5] := PlanDocLevel_LT."Index Description 5";
+                                 IndexLabels[6] := PlanDocLevel_LT."Index Description 6";
+
+                                 RR.GETTABLE(PlanDocLevel_LT);
+                                 FOR i := 1 TO 10 DO BEGIN
+                                   FR := RR.FIELD(1002 + (i*10));     // ### Tabellennummern statt Code verwenden
+                                   IF FORMAT(FR.VALUE) <> '0' THEN BEGIN
+                                     CASE FORMAT(FR.VALUE) OF
+                                             '9' : ;   // Land
+                                            '13' : ;   // Vertreter (Salesperson/Purchaser)
+                                            '14' : FilterText := LocFilter_G;   // Filiale
+                                            '18' : ;   // Debitor/Kunde
+                                            '23' : FilterText := VendorFilter_G;   // Kreditor/Lieferant
+                                            '27' : ;   // Artikel
+                                          '5722' : FilterText := ItemCatFilter_G;   // Warengruppe = Lager
+                                         '55200' : ;   // Material
+                                         '55201' : ;   // Qualität
+                                         '55214' : ;   // Thema
+                                       '5079207' : ;   // Größe
+                                       '5079215' : ;   // Farbe
+                                       '5079224' : FilterText := DivisFilter_G;   // Abteilung = Lagerhauptgruppe
+                                       '5079226' : ;   // Marke
+                                       '5079230' : FilterText := SeasonFilter_G;   // Saison
+                                       '5079241' : ;   // Preislage
+                                       '5079281' : FilterText := MainWGFilter_G;   // Hauptwarengruppe
+                                     END;
+
+                                     CASE i OF
+                                       1 : "Planning View".SETFILTER("Index 1", FilterText);
+                                       2 : "Planning View".SETFILTER("Index 2", FilterText);
+                                       3 : "Planning View".SETFILTER("Index 3", FilterText);
+                                       4 : "Planning View".SETFILTER("Index 4", FilterText);
+                                       5 : "Planning View".SETFILTER("Index 5", FilterText);
+                                       6 : "Planning View".SETFILTER("Index 6", FilterText);
+                                     END;
+                                   END;
+                                 END; // for
+                               END ELSE
+                                 CurrReport.QUIT;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  PlanView_LT@1117300000 : Record 5138649;
+                                BEGIN
+                                  UmsatzEKVorgabe_G := "Planning View"."Plan Cost of Sales";
+                                  LimitEKVorgabe_G := "Planning View"."Plan Cost Am. Purchase";
+
+                                  PlanView_LT.RESET;
+                                  PlanView_LT.SETRANGE("Planning Document No.", PlanDocNo2_G);
+                                  PlanView_LT.SETRANGE("Index 1", "Planning View"."Index 1");
+                                  PlanView_LT.SETRANGE("Index 2", "Planning View"."Index 2");
+                                  PlanView_LT.SETRANGE("Index 3", "Planning View"."Index 3");
+                                  PlanView_LT.SETRANGE("Index 4", "Planning View"."Index 4");
+                                  PlanView_LT.SETRANGE("Index 5", "Planning View"."Index 5");
+                                  PlanView_LT.SETRANGE("Index 6", "Planning View"."Index 6");
+                                  PlanView_LT.SETRANGE(Date, "Planning View".Date);
+
+                                  IF PlanView_LT.FINDFIRST THEN BEGIN
+                                    UmsatzEKPlan_G := PlanView_LT."Plan Cost of Sales";
+                                    IF (UmsatzEKVorgabe_G <> 0) THEN
+                                      UmsatzEKAbweichung_G := (UmsatzEKPlan_G - UmsatzEKVorgabe_G) / UmsatzEKVorgabe_G * 100
+                                    ELSE
+                                      UmsatzEKAbweichung_G := 0;
+
+                                    LimitEKPlan_G := PlanView_LT."Plan Cost Am. Purchase";
+                                    IF (LimitEKVorgabe_G <> 0) THEN
+                                      LimitEKAbweichung_G := (LimitEKPlan_G - LimitEKVorgabe_G) / LimitEKVorgabe_G * 100
+                                    ELSE
+                                      LimitEKAbweichung_G := 0;
+
+                                  END ELSE
+                                    CurrReport.SKIP;
+                                END;
+                                 }
+
+    { 1117300002;1;Column;PlanDocNo1_G       ;
+               SourceExpr=PlanDocNo1_G }
+
+    { 1117300001;1;Column;PlanDocNo2_G       ;
+               SourceExpr=PlanDocNo2_G }
+
+    { 1117300000;1;Column;Planning_View__GETFILTERS;
+               SourceExpr="Planning View".GETFILTERS }
+
+    { 1117300007;1;Column;CREATEDATETIME_TODAY_TIME_;
+               SourceExpr=CREATEDATETIME(TODAY,TIME) }
+
+    { 1117300008;1;Column;IndexLabels_1_     ;
+               SourceExpr=IndexLabels[1] }
+
+    { 1117300009;1;Column;IndexLabels_2_     ;
+               SourceExpr=IndexLabels[2] }
+
+    { 1117300010;1;Column;IndexLabels_3_     ;
+               SourceExpr=IndexLabels[3] }
+
+    { 1117300011;1;Column;IndexLabels_4_     ;
+               SourceExpr=IndexLabels[4] }
+
+    { 1117300012;1;Column;IndexLabels_5_     ;
+               SourceExpr=IndexLabels[5] }
+
+    { 1117300013;1;Column;IndexLabels_6_     ;
+               SourceExpr=IndexLabels[6] }
+
+    { 1117300016;1;Column;Planning_View__Planning_View___Index_1_;
+               SourceExpr="Planning View"."Index 1" }
+
+    { 1117300019;1;Column;Planning_View__Planning_View___Index_2_;
+               SourceExpr="Planning View"."Index 2" }
+
+    { 1117300020;1;Column;Planning_View__Planning_View___Index_3_;
+               SourceExpr="Planning View"."Index 3" }
+
+    { 1117300021;1;Column;Planning_View__Planning_View___Index_4_;
+               SourceExpr="Planning View"."Index 4" }
+
+    { 1117300022;1;Column;Planning_View__Planning_View___Index_5_;
+               SourceExpr="Planning View"."Index 5" }
+
+    { 1117300023;1;Column;Planning_View__Planning_View___Index_6_;
+               SourceExpr="Planning View"."Index 6" }
+
+    { 1117300017;1;Column;Planning_View__Planning_View__Date;
+               SourceExpr="Planning View".Date }
+
+    { 1117300028;1;Column;UmsatzEKVorgabe_G  ;
+               DecimalPlaces=0:0;
+               SourceExpr=UmsatzEKVorgabe_G }
+
+    { 1117300029;1;Column;UmsatzEKPlan_G     ;
+               DecimalPlaces=0:0;
+               SourceExpr=UmsatzEKPlan_G }
+
+    { 1117300030;1;Column;UmsatzEKAbweichung_G;
+               SourceExpr=UmsatzEKAbweichung_G }
+
+    { 1117300037;1;Column;LimitEKVorgabe_G   ;
+               DecimalPlaces=0:0;
+               SourceExpr=LimitEKVorgabe_G }
+
+    { 1117300038;1;Column;LimitEKPlan_G      ;
+               DecimalPlaces=0:0;
+               SourceExpr=LimitEKPlan_G }
+
+    { 1117300039;1;Column;LimitEKAbweichung_G;
+               SourceExpr=LimitEKAbweichung_G }
+
+    { 1117300005;1;Column;Target_Document_Caption;
+               SourceExpr=Target_Document_CaptionLbl }
+
+    { 1117300004;1;Column;Planning_Doc__Comparison_ListCaption;
+               SourceExpr=Planning_Doc__Comparison_ListCaptionLbl }
+
+    { 1117300006;1;Column;Comparison_DocumentCaption;
+               SourceExpr=Comparison_DocumentCaptionLbl }
+
+    { 1117300003;1;Column;FilterCaption      ;
+               SourceExpr=FilterCaptionLbl }
+
+    { 1117300014;1;Column;DateCaption        ;
+               SourceExpr=DateCaptionLbl }
+
+    { 1117300018;1;Column;Sales_Cost_TargetCaption;
+               SourceExpr=Sales_Cost_TargetCaptionLbl }
+
+    { 1117300024;1;Column;Sales_Cost_PlanCaption;
+               SourceExpr=Sales_Cost_PlanCaptionLbl }
+
+    { 1117300025;1;Column;Sales_Cost_Diff___Caption;
+               SourceExpr=Sales_Cost_Diff___CaptionLbl }
+
+    { 1117300031;1;Column;Limit_Purch__TargetCaption;
+               SourceExpr=Limit_Purch__TargetCaptionLbl }
+
+    { 1117300033;1;Column;Limit_Purch__PlanCaption;
+               SourceExpr=Limit_Purch__PlanCaptionLbl }
+
+    { 1117300034;1;Column;Lkmit_Purch__Diff___Caption;
+               SourceExpr=Lkmit_Purch__Diff___CaptionLbl }
+
+    { 4408;1   ;Column  ;Planning_View_View_Entry_No_;
+               SourceExpr="View Entry No." }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnInit=BEGIN
+               DateControlEnable := TRUE;
+             END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=ENU=Options }
+
+      { 1117300000;2;Field  ;
+                  CaptionML=[DEU=Vorgabebeleg:;
+                             ENU=Target Document:];
+                  SourceExpr=PlanDocNo1_G;
+                  OnLookup=VAR
+                             PlanDoc_LT@1117300000 : Record 5138642;
+                           BEGIN
+                             PlanDoc_LT.RESET;
+                             IF PAGE.RUNMODAL(5138643, PlanDoc_LT) = ACTION::LookupOK THEN BEGIN
+                               PlanDocNo1_G := PlanDoc_LT."No.";
+                             END;
+                           END;
+                            }
+
+      { 1117300003;2;Field  ;
+                  SourceExpr=PlanDocNo2_G;
+                  OnLookup=VAR
+                             PlanDoc_LT@1117300000 : Record 5138642;
+                             Text001_L@1117300003 : TextConst 'DEU=1. Beleg ungültig.;ENU=1. Document is invalid.';
+                           BEGIN
+                             IF NOT PlanDoc_LT.GET(PlanDocNo1_G) THEN
+                               ERROR(Text001_L);
+
+                             PlanDoc_LT.RESET;
+                             IF PAGE.RUNMODAL(5138643, PlanDoc_LT) = ACTION::LookupOK THEN BEGIN
+                               PlanDocNo2_G := PlanDoc_LT."No.";
+                             END;
+                           END;
+                            }
+
+      { 1117300005;2;Field  ;
+                  SourceExpr=PlanDocLevelCode_G;
+                  OnLookup=VAR
+                             PlanDoc_LT@1117300000 : Record 5138642;
+                             PlanDocLevel_LT@1117300002 : Record 5138643;
+                             PlanDocNo@1117300001 : Code[20];
+                             Text002_L@1117300005 : TextConst 'DEU=2. Beleg ungültig.;ENU=2. Document is invalid.';
+                             Text001_L@1117300006 : TextConst 'DEU=1. Beleg ungültig.;ENU=1. Document is invalid.';
+                           BEGIN
+                             IF NOT PlanDoc_LT.GET(PlanDocNo1_G) THEN
+                               ERROR(Text001_L);
+                             IF NOT PlanDoc_LT.GET(PlanDocNo2_G) THEN
+                               ERROR(Text002_L);
+
+                             PlanDocNo := CheckLevelParity(PlanDocNo1_G, PlanDocNo2_G);
+                             IF (PlanDocNo <> '') THEN BEGIN
+                               // ### öffne Übersicht der Ebenen mit dem Beleg, der die geringere Anzahl an Ebenen hat:
+                               PlanDocLevel_LT.RESET;
+                               PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDocNo);
+                               IF PAGE.RUNMODAL(5138644, PlanDocLevel_LT) = ACTION::LookupOK THEN BEGIN
+                                 PlanDocLevelCode_G := PlanDocLevel_LT."Index Code";
+                                 DateControlEnable := PlanDocLevel_LT."Activate Date Level";
+                               END;
+                             END;
+                           END;
+                            }
+
+      { 1117300011;2;Field  ;
+                  Name=DateControl;
+                  CaptionML=[DEU=Datumsebene verwenden;
+                             ENU=Use Date Level];
+                  SourceExpr=UseDate_G;
+                  Enabled=DateControlEnable }
+
+      { 1117300012;2;Field  ;
+                  CaptionML=[DEU=Datum;
+                             ENU=Date];
+                  SourceExpr=DateFilter_G }
+
+      { 1117300010;2;Field  ;
+                  SourceExpr=LocFilter_G;
+                  TableRelation=Location }
+
+      { 1117300016;2;Field  ;
+                  CaptionML=[DEU=Lagerhauptgruppe;
+                             ENU=Division];
+                  SourceExpr=DivisFilter_G;
+                  TableRelation=Division }
+
+      { 1117300015;2;Field  ;
+                  SourceExpr=MainWGFilter_G;
+                  TableRelation="Main Waregroup" }
+
+      { 1117300020;2;Field  ;
+                  CaptionML=[DEU=Lager;
+                             ENU=Item Category];
+                  SourceExpr=ItemCatFilter_G;
+                  TableRelation="Item Category" }
+
+      { 1117300019;2;Field  ;
+                  SourceExpr=VendorFilter_G;
+                  TableRelation=Vendor }
+
+      { 1117300024;2;Field  ;
+                  SourceExpr=SeasonFilter_G;
+                  TableRelation=Season }
+
+      { 1117300025;2;Field  ;
+                  CaptionClass=Text19069603 }
+
+      { 1117300022;2;Field  ;
+                  CaptionClass=Text19021009 }
+
+      { 1117300018;2;Field  ;
+                  CaptionClass=Text19055282 }
+
+      { 1117300014;2;Field  ;
+                  CaptionClass=Text19037993 }
+
+      { 1117300004;2;Field  ;
+                  CaptionClass=Text19036196 }
+
+      { 1117300002;2;Field  ;
+                  CaptionClass=Text19047485 }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      PlanDocNo1_G@1117300000 : Code[20];
+      PlanDocNo2_G@1117300001 : Code[20];
+      PlanDocLevelCode_G@1117300002 : Code[10];
+      ViewFilter_G@1117300003 : Text[1024];
+      Text001@1117300004 : TextConst 'DEU=Verzweigung in %1 gefunden.;ENU=Intersection in %1 found.';
+      UseDate_G@1117300005 : Boolean;
+      DateFilter_G@1117300006 : Text[100];
+      LocFilter_G@1117300007 : Text[100];
+      MainWGFilter_G@1117300008 : Text[100];
+      SeasonFilter_G@1117300009 : Text[100];
+      ItemCatFilter_G@1117300010 : Text[100];
+      VendorFilter_G@1117300011 : Text[100];
+      DivisFilter_G@1117300012 : Text[100];
+      IndexLabels@1117300013 : ARRAY [10] OF Text[30];
+      UmsatzEKVorgabe_G@1117300015 : Decimal;
+      UmsatzEKPlan_G@1117300016 : Decimal;
+      UmsatzEKAbweichung_G@1117300017 : Decimal;
+      LimitEKVorgabe_G@1117300014 : Decimal;
+      LimitEKPlan_G@1117300018 : Decimal;
+      LimitEKAbweichung_G@1117300019 : Decimal;
+      DateControlEnable@19032732 : Boolean INDATASET;
+      Text19047485@19022601 : TextConst 'DEU=Vergleichsbeleg;ENU=Comparison Document';
+      Text19036196@19000741 : TextConst 'DEU=Ebene;ENU=Level';
+      Text19037993@19018340 : TextConst 'DEU=Filiale;ENU=Location';
+      Text19055282@19066951 : TextConst 'DEU=Lagergruppe;ENU=Main Waregroup';
+      Text19021009@19077539 : TextConst 'DEU=Lieferant;ENU=Vendor';
+      Text19069603@19039019 : TextConst 'DEU=Saison;ENU=Season';
+      Target_Document_CaptionLbl@1112932409 : TextConst 'DEU=Vorgabebeleg:;ENU=Target Document:';
+      Planning_Doc__Comparison_ListCaptionLbl@1181980226 : TextConst 'DEU=Planungsbelegvergleichsliste;ENU=Planning Doc. Comparison List';
+      Comparison_DocumentCaptionLbl@1148815186 : TextConst 'DEU=Vergleichsbeleg:;ENU=Comparison Document';
+      FilterCaptionLbl@1118723515 : TextConst 'DEU=Filter:;ENU=Filter';
+      DateCaptionLbl@1117640051 : TextConst 'DEU=Datum;ENU=Date';
+      Sales_Cost_TargetCaptionLbl@1186376204 : TextConst 'DEU=Umsatz EK Vorgabe;ENU=Sales Cost Target';
+      Sales_Cost_PlanCaptionLbl@1159339377 : TextConst 'DEU=Umsatz EK Plan;ENU=Sales Cost Plan';
+      Sales_Cost_Diff___CaptionLbl@1121640307 : TextConst 'DEU=Umsatz EK Abw. %;ENU=Sales Cost Diff. %';
+      Limit_Purch__TargetCaptionLbl@1103487143 : TextConst 'DEU=Limit EK Vorgabe;ENU=Limit Purch. Target';
+      Limit_Purch__PlanCaptionLbl@1178320658 : TextConst 'DEU=Limit EK Plan;ENU=Limit Purch. Plan';
+      Lkmit_Purch__Diff___CaptionLbl@1117994782 : TextConst 'DEU=Limit EK Abw. %;ENU=Lkmit Purch. Diff. %';
+
+    PROCEDURE CheckLevelParity@1117300007(PlanDocNo1_P@1117300000 : Code[20];PlanDocNo2_P@1117300001 : Code[20]) : Code[20];
+    VAR
+      PlanDoc1_LT@1117300002 : Record 5138642;
+      PlanDoc2_LT@1117300003 : Record 5138642;
+      SrcPlanDocLevel_LT@1117300004 : Record 5138643;
+      DestPlanDocLevel_LT@1117300005 : Record 5138643;
+      SrcLevelBuffer_LT@1117300010 : Record 5138645;
+      DestLevelBuffer_LT@1117300009 : Record 5138645;
+      level_vert@1117300006 : Integer;
+      buffer_counter@1117300008 : Integer;
+      stop@1117300007 : Boolean;
+      Text001_L@1117300012 : TextConst 'DEU=1. Belegnummer ungültig.;ENU=1. Document No. invalid.';
+      Text002_L@1117300011 : TextConst 'DEU=2. Belegnummer ungültig.;ENU=2. Document No. invalid.';
+      Text003_L@1117300013 : TextConst 'DEU=Die Belege %1 und %2 haben verschiedene Datumsbereiche.;ENU=Document %1 and %2 have different date areas.';
+      Text004_L@1117300014 : TextConst 'DEU=Die Belege enthalten auf der ausgewählten \Ebene keine vergleichbaren Daten.;ENU=Documents do not have comparable data on chosed level.';
+    BEGIN
+      IF NOT PlanDoc1_LT.GET(PlanDocNo1_P) THEN
+        ERROR(Text001_L);
+      IF NOT PlanDoc2_LT.GET(PlanDocNo2_P) THEN
+        ERROR(Text002_L);
+
+      // ### Datumsbereich beider Belege prüfen (muß identisch sein)
+      IF (PlanDoc1_LT."Start Date" <> PlanDoc2_LT."Start Date") OR
+         (PlanDoc1_LT."End Date" <> PlanDoc2_LT."End Date") THEN
+        ERROR(Text003_L, PlanDoc1_LT."No.", PlanDoc2_LT."No.");
+
+        SrcPlanDocLevel_LT.RESET;
+        SrcPlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc1_LT."No.");
+        level_vert := 0;
+        stop := FALSE;
+
+        DestPlanDocLevel_LT.RESET;
+        DestPlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc2_LT."No.");
+
+        REPEAT
+          level_vert += 1;
+
+          // ### Abbruch bei Verzweigung (Quellbeleg)
+          SrcPlanDocLevel_LT.SETRANGE("Planning Document Level Index", level_vert);
+          IF SrcPlanDocLevel_LT.COUNT > 1 THEN
+            ERROR(Text001, PlanDoc1_LT."No.");
+
+          // ### Abbruch bei Verzweigung (Zielbeleg)
+          DestPlanDocLevel_LT.SETRANGE("Planning Document Level Index", level_vert);
+          IF DestPlanDocLevel_LT.COUNT > 1 THEN
+            ERROR(Text001, PlanDoc2_LT."No.");
+
+          // ### Repeatschleife abbrechen, wenn das Pfadende bei einem der Belege erreicht ist:
+          IF (SrcPlanDocLevel_LT.COUNT = 0) OR
+             (DestPlanDocLevel_LT.COUNT = 0) THEN
+            stop := TRUE;
+
+          // ### jetzt prüfen, ob Quell und Zielebene identisch sind:
+          IF SrcPlanDocLevel_LT.FINDFIRST AND
+             DestPlanDocLevel_LT.FINDFIRST AND
+             (SrcPlanDocLevel_LT."Index Code" = DestPlanDocLevel_LT."Index Code") THEN BEGIN
+
+            buffer_counter := 0;
+
+            // ### mind. 1 Datensatz der Zielebene muß in der Quellebene vorhanden sein:
+            // ###  --> Puffertabellen vergleichen!
+            DestLevelBuffer_LT.RESET;
+            DestLevelBuffer_LT.SETRANGE("Planning Document No.", DestPlanDocLevel_LT."Planning Document No.");
+            DestLevelBuffer_LT.SETRANGE("Planning Document Level", DestPlanDocLevel_LT."Planning Document Level Index");
+            DestLevelBuffer_LT.SETRANGE(Active, TRUE);
+            SrcLevelBuffer_LT.RESET;
+            SrcLevelBuffer_LT.SETRANGE("Planning Document No.", SrcPlanDocLevel_LT."Planning Document No.");
+            SrcLevelBuffer_LT.SETRANGE("Planning Document Level", SrcPlanDocLevel_LT."Planning Document Level Index");
+            SrcLevelBuffer_LT.SETRANGE(Active, TRUE);
+
+            IF DestLevelBuffer_LT.FIND('-') THEN REPEAT
+              SrcLevelBuffer_LT.SETRANGE("Index Code", DestLevelBuffer_LT."Index Code");
+              IF SrcLevelBuffer_LT.FINDFIRST THEN
+                buffer_counter += 1;
+            UNTIL DestLevelBuffer_LT.NEXT = 0;
+
+            // ### wenn Zeile 'SONSTIGE' existiert, dann separat behandeln (alle anderen Pufferzeilen _müssen_ identisch sein!!!)
+          END;
+
+        UNTIL stop;
+
+        // ### wenn die Quellebene keine relevanten Datensätze enthält: abbrechen
+        IF buffer_counter = 0 THEN
+          ERROR(Text004_L);
+
+      IF (SrcPlanDocLevel_LT.COUNT = 0) THEN
+        EXIT(PlanDoc1_LT."No.")
+      ELSE
+        EXIT(PlanDoc2_LT."No.");
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>85958266-09db-47ad-ba72-b57e36dee994</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="PlanDocNo1_G">
+          <DataField>PlanDocNo1_G</DataField>
+        </Field>
+        <Field Name="PlanDocNo2_G">
+          <DataField>PlanDocNo2_G</DataField>
+        </Field>
+        <Field Name="Planning_View__GETFILTERS">
+          <DataField>Planning_View__GETFILTERS</DataField>
+        </Field>
+        <Field Name="CREATEDATETIME_TODAY_TIME_">
+          <DataField>CREATEDATETIME_TODAY_TIME_</DataField>
+        </Field>
+        <Field Name="IndexLabels_1_">
+          <DataField>IndexLabels_1_</DataField>
+        </Field>
+        <Field Name="IndexLabels_2_">
+          <DataField>IndexLabels_2_</DataField>
+        </Field>
+        <Field Name="IndexLabels_3_">
+          <DataField>IndexLabels_3_</DataField>
+        </Field>
+        <Field Name="IndexLabels_4_">
+          <DataField>IndexLabels_4_</DataField>
+        </Field>
+        <Field Name="IndexLabels_5_">
+          <DataField>IndexLabels_5_</DataField>
+        </Field>
+        <Field Name="IndexLabels_6_">
+          <DataField>IndexLabels_6_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View___Index_1_">
+          <DataField>Planning_View__Planning_View___Index_1_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View___Index_2_">
+          <DataField>Planning_View__Planning_View___Index_2_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View___Index_3_">
+          <DataField>Planning_View__Planning_View___Index_3_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View___Index_4_">
+          <DataField>Planning_View__Planning_View___Index_4_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View___Index_5_">
+          <DataField>Planning_View__Planning_View___Index_5_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View___Index_6_">
+          <DataField>Planning_View__Planning_View___Index_6_</DataField>
+        </Field>
+        <Field Name="Planning_View__Planning_View__Date">
+          <DataField>Planning_View__Planning_View__Date</DataField>
+        </Field>
+        <Field Name="UmsatzEKVorgabe_G">
+          <DataField>UmsatzEKVorgabe_G</DataField>
+        </Field>
+        <Field Name="UmsatzEKVorgabe_GFormat">
+          <DataField>UmsatzEKVorgabe_GFormat</DataField>
+        </Field>
+        <Field Name="UmsatzEKPlan_G">
+          <DataField>UmsatzEKPlan_G</DataField>
+        </Field>
+        <Field Name="UmsatzEKPlan_GFormat">
+          <DataField>UmsatzEKPlan_GFormat</DataField>
+        </Field>
+        <Field Name="UmsatzEKAbweichung_G">
+          <DataField>UmsatzEKAbweichung_G</DataField>
+        </Field>
+        <Field Name="UmsatzEKAbweichung_GFormat">
+          <DataField>UmsatzEKAbweichung_GFormat</DataField>
+        </Field>
+        <Field Name="LimitEKVorgabe_G">
+          <DataField>LimitEKVorgabe_G</DataField>
+        </Field>
+        <Field Name="LimitEKVorgabe_GFormat">
+          <DataField>LimitEKVorgabe_GFormat</DataField>
+        </Field>
+        <Field Name="LimitEKPlan_G">
+          <DataField>LimitEKPlan_G</DataField>
+        </Field>
+        <Field Name="LimitEKPlan_GFormat">
+          <DataField>LimitEKPlan_GFormat</DataField>
+        </Field>
+        <Field Name="LimitEKAbweichung_G">
+          <DataField>LimitEKAbweichung_G</DataField>
+        </Field>
+        <Field Name="LimitEKAbweichung_GFormat">
+          <DataField>LimitEKAbweichung_GFormat</DataField>
+        </Field>
+        <Field Name="Target_Document_Caption">
+          <DataField>Target_Document_Caption</DataField>
+        </Field>
+        <Field Name="Planning_Doc__Comparison_ListCaption">
+          <DataField>Planning_Doc__Comparison_ListCaption</DataField>
+        </Field>
+        <Field Name="Comparison_DocumentCaption">
+          <DataField>Comparison_DocumentCaption</DataField>
+        </Field>
+        <Field Name="FilterCaption">
+          <DataField>FilterCaption</DataField>
+        </Field>
+        <Field Name="DateCaption">
+          <DataField>DateCaption</DataField>
+        </Field>
+        <Field Name="Sales_Cost_TargetCaption">
+          <DataField>Sales_Cost_TargetCaption</DataField>
+        </Field>
+        <Field Name="Sales_Cost_PlanCaption">
+          <DataField>Sales_Cost_PlanCaption</DataField>
+        </Field>
+        <Field Name="Sales_Cost_Diff___Caption">
+          <DataField>Sales_Cost_Diff___Caption</DataField>
+        </Field>
+        <Field Name="Limit_Purch__TargetCaption">
+          <DataField>Limit_Purch__TargetCaption</DataField>
+        </Field>
+        <Field Name="Limit_Purch__PlanCaption">
+          <DataField>Limit_Purch__PlanCaption</DataField>
+        </Field>
+        <Field Name="Lkmit_Purch__Diff___Caption">
+          <DataField>Lkmit_Purch__Diff___Caption</DataField>
+        </Field>
+        <Field Name="Planning_View_View_Entry_No_">
+          <DataField>Planning_View_View_Entry_No_</DataField>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSet</rd:DataSetName>
+        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
+        <rd:TableName>Result</rd:TableName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="Target_Document_Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Target_Document_Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PlanDocNo1_G">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PlanDocNo1_G.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0cm</Top>
+            <Left>1.8cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.95cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Planning_Doc__Comparison_ListCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Planning_Doc__Comparison_ListCaption.Value)</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0cm</Top>
+            <Left>11.7cm</Left>
+            <Height>0.423cm</Height>
+            <Width>4.95cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Comparison_DocumentCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Comparison_DocumentCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.423cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.8cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PlanDocNo2_G">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!PlanDocNo2_G.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.423cm</Top>
+            <Left>1.8cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.95cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Planning_View__GETFILTERS">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Planning_View__GETFILTERS.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.846cm</Top>
+            <Left>0.9cm</Left>
+            <Height>0.423cm</Height>
+            <Width>28.05cm</Width>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="FilterCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!FilterCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.846cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>0.9cm</Width>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="CREATEDATETIME_TODAY_TIME_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!CREATEDATETIME_TODAY_TIME_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.423cm</Top>
+            <Left>13.2cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.1cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IndexLabels_1_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!IndexLabels_1_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>1.65cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IndexLabels_2_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!IndexLabels_2_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>3.3cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IndexLabels_3_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!IndexLabels_3_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>4.95cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IndexLabels_4_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!IndexLabels_4_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>6.6cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IndexLabels_5_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!IndexLabels_5_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>8.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="IndexLabels_6_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!IndexLabels_6_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>9.9cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="DateCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!DateCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>0cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Sales_Cost_TargetCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Sales_Cost_TargetCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>11.85cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.4cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Sales_Cost_PlanCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Sales_Cost_PlanCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>14.4cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.95cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Sales_Cost_Diff___Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Sales_Cost_Diff___Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>16.5cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.55cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Limit_Purch__TargetCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Limit_Purch__TargetCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>19.35cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.4cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Limit_Purch__PlanCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Limit_Purch__PlanCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>21.9cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.95cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Lkmit_Purch__Diff___Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value>=First(Fields!Lkmit_Purch__Diff___Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.289cm</Top>
+            <Left>24cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.55cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.575cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.8cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.475cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.475cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.925cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.65cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View__Date">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View__Date.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>d</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>0cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View___Index_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View___Index_1_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>1.65cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View___Index_2_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View___Index_2_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>3.3cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View___Index_3_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View___Index_3_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>4.95cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View___Index_4_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View___Index_4_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>6.6cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View___Index_5_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View___Index_5_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>8.25cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Planning_View__Planning_View___Index_6_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!Planning_View__Planning_View___Index_6_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Center</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>9.9cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.225cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UmsatzEKVorgabe_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!UmsatzEKVorgabe_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!UmsatzEKVorgabe_GFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>11.85cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.95cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.225cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UmsatzEKPlan_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!UmsatzEKPlan_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!UmsatzEKPlan_GFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>14.4cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.3cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UmsatzEKAbweichung_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!UmsatzEKAbweichung_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!UmsatzEKAbweichung_GFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>16.5cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.3cm</PaddingLeft>
+                            <PaddingRight>0.675cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LimitEKVorgabe_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!LimitEKVorgabe_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!LimitEKVorgabe_GFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>19.35cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.95cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.675cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LimitEKPlan_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!LimitEKPlan_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!LimitEKPlan_GFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>21.9cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.5cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.3cm</PaddingLeft>
+                            <PaddingRight>0.3cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LimitEKAbweichung_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value>=Fields!LimitEKAbweichung_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!LimitEKAbweichung_GFormat.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Top>0cm</Top>
+                          <Left>24cm</Left>
+                          <Height>0.423cm</Height>
+                          <Width>1.35cm</Width>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.3cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Table1_Details_Group">
+                    <DataElementName>Detail</DataElementName>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember />
+                  </TablixMembers>
+                  <DataElementName>Detail_Collection</DataElementName>
+                  <DataElementOutput>Output</DataElementOutput>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Top>1.732cm</Top>
+            <Height>0.423cm</Height>
+          </Tablix>
+        </ReportItems>
+        <Height>2.155cm</Height>
+      </Body>
+      <Width>28.95cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>31.75cm</PageWidth>
+        <LeftMargin>2.1cm</LeftMargin>
+        <RightMargin>0cm</RightMargin>
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Invalid</rd:ReportUnitType>
+  <rd:ReportID>5a774871-e690-49df-afab-eb12d8508441</rd:ReportID>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

@@ -1,0 +1,50 @@
+﻿OBJECT Table 93015 UPG G/L Account OPplus 11
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,Upgrade Tool;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=UPG Sachkonto OPplus 11;
+               ENU=UPG G/L Account OPplus 11];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 5157855;;Alt. Application Method;Option     ;CaptionML=[DEU=Abw. Ausgleichsmethode;
+                                                              ENU=Alt. Application Method];
+                                                   OptionCaptionML=[DEU=" ,Standard,Erweitert,Erweitert auf Posten";
+                                                                    ENU=" ,Standard,Extended,Extended on Entries"];
+                                                   OptionString=[ ,Standard,Extended,Extended on Entries];
+                                                   Description=GLOE }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   All Modules
+                      - Update Functions
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

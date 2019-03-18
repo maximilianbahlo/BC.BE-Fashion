@@ -1,0 +1,69 @@
+﻿OBJECT Query 5407678 Whse. Activity Req. Sou.Compr.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 5079203; ;DataItem;                    ;
+               DataItemTable=Table5766 }
+
+    { 5079201;1;Filter  ;Activity_Type_Filter;
+               DataSource=Type }
+
+    { 5079202;1;Filter  ;Whse_Activity_No_Filter;
+               DataSource=No. }
+
+    { 5079205;1;Column  ;                    ;
+               DataSource=Type }
+
+    { 5079204;1;Column  ;Whse_Activity_No    ;
+               DataSource=No. }
+
+    { 5079206;1;Column  ;                    ;
+               DataSource=Location Code }
+
+    { 5079200;1;DataItem;                    ;
+               DataItemTable=Table5407674;
+               DataItemLink=Activity Type=Warehouse_Activity_Header.Type,
+                            No.=Warehouse_Activity_Header."No.";
+               DataItemLinkType=Exclude Row If No Match }
+
+    { 5079207;2;Filter  ;Source_Type_Filter  ;
+               DataSource=Source Type }
+
+    { 5079208;2;Filter  ;Source_Subtype_Filter;
+               DataSource=Source Subtype }
+
+    { 5079209;2;Filter  ;Source_No_Filter    ;
+               DataSource=Source No. }
+
+    { 5079210;2;Column  ;                    ;
+               DataSource=Source Type }
+
+    { 5079211;2;Column  ;                    ;
+               DataSource=Source Subtype }
+
+    { 5079212;2;Column  ;                    ;
+               DataSource=Source No. }
+
+    { 5079213;2;Column  ;                    ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

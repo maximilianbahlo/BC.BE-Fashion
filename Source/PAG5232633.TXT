@@ -1,0 +1,61 @@
+﻿OBJECT Page 5232633 Agents Assigned List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugeordnete Vertreter;
+               ENU=Agents Assigned];
+    SourceTable=Table5079237;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Main Agent No.";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Sub Agent No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Name (Sub Agent)" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Commission Code (Sub Agent)" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Commission % (Sub Agent)" }
+
+    { 5079209; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079208;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079207;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

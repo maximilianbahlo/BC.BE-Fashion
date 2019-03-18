@@ -1,0 +1,515 @@
+﻿OBJECT Page 5138673 Calculation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kalkulation;
+               ENU=Calculation];
+    SourceTable=Table5138666;
+    PopulateAllFields=Yes;
+    SourceTableView=SORTING(Item No.,Season);
+    PageType=Document;
+    OnInit=BEGIN
+             "Base Amount SourceEditable" := TRUE;
+             DescriptionCalculation5Editabl := TRUE;
+             DescriptionCalculation4Editabl := TRUE;
+             DescriptionCalculation3Editabl := TRUE;
+             DescriptionCalculation2Editabl := TRUE;
+             DescriptionCalculation1Editabl := TRUE;
+             "Compare Code 5Editable" := TRUE;
+             "Compare Code 4Editable" := TRUE;
+             "Compare Code 3Editable" := TRUE;
+             "Compare Code 2Editable" := TRUE;
+             "Compare Code 1Editable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       SetFieldsEditable();
+                       OnAfterGetCurrRecord;
+                     END;
+
+    OnNewRecord=BEGIN
+                  OnAfterGetCurrRecord;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300034;1 ;ActionGroup;
+                      CaptionML=[DEU=&Druck;
+                                 ENU=Print];
+                      Visible=FALSE }
+      { 1117300035;2 ;Action    ;
+                      CaptionML=[DEU=Kalkulationsblatt;
+                                 ENU=Calculationsheet];
+                      OnAction=VAR
+                                 CalcHeader_LT@1117300000 : Record 5138666;
+                               BEGIN
+                                 CalcHeader_LT.RESET;
+                                 CalcHeader_LT.SETRANGE("No.","No.");
+                                 REPORT.RUN(REPORT::"BOM Selector",TRUE,TRUE,CalcHeader_LT);
+                               END;
+                                }
+      { 1117300017;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1140005 ;2   ;Action    ;
+                      CaptionML=[DEU=Fert. Stückliste in Kalk. Stückliste übernehmen;
+                                 ENU=Fill Calculation BOM from BOM];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalculationMgt_LC@1140000 : Codeunit 5138651;
+                               BEGIN
+                                 CalculationMgt_LC.FillCalculationBOMFromBOM(Rec);
+                               END;
+                                }
+      { 1140013 ;2   ;Action    ;
+                      CaptionML=[DEU=Vorlage importieren;
+                                 ENU=Import Template];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalcTempl_LT@1140002 : Record 5138668;
+                                 CalcMgt_LC@1140001 : Codeunit 5138651;
+                               BEGIN
+                                 TESTFIELD(Status,Status::Preparation);
+                                 IF NOT CONFIRM(Text001) THEN
+                                   EXIT;
+                                 CalcTempl_LT.RESET;
+                                 IF PAGE.RUNMODAL(PAGE::"Calculation Templates",CalcTempl_LT) = ACTION::LookupOK THEN BEGIN
+                                   CLEAR(CalcMgt_LC);
+                                   CalcMgt_LC.CalculateTemplImpToCalculation(Rec,CalcTempl_LT);
+                                 END;
+                               END;
+                                }
+      { 1117300023;2 ;Separator  }
+      { 1117300012;2 ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Kalkulation aktualisieren;
+                                 ENU=Actualize Calculation];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalculationMgt_LC@1117300000 : Codeunit 5138651;
+                               BEGIN
+                                 CLEAR(CalculationMgt_LC);
+                                 CalculationMgt_LC.CalculateTopDown(Rec);
+                                 CurrPage.Subform.PAGE.SetUncalculatedFromForm();
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+      { 1140003 ;2   ;Separator  }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=VK-Preise anlegen;
+                                 ENU=Create Sales Prices];
+                      Promoted=Yes;
+                      Image=SalesPrices;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CalculationMgt_LC@66000 : Codeunit 5138651;
+                               BEGIN
+                                 //BEDAV SF 18.07.16 ...
+                                 CLEAR(CalculationMgt_LC);
+                                 CalculationMgt_LC.CreateSalesPrice(Rec,TRUE);
+                                 //...BEDAV SF 18.07.16
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300005;2;Field  ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300010;2;Field  ;
+                CaptionML=[DEU=Saison;
+                           ENU=Season];
+                SourceExpr=Season;
+                OnValidate=BEGIN
+                             SeasonOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Season Description" }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item no.];
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             ItemNoOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300008;2;Field  ;
+                CaptionML=[DEU=Artikel Beschreibung;
+                           ENU=Item description];
+                SourceExpr="Item Description" }
+
+    { 1117300013;2;Field  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Description }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Start Date for Sales Price" }
+
+    { 1117300014;2;Field  ;
+                CaptionML=[DEU=Erstellt von User;
+                           ENU=Created by user];
+                SourceExpr="Create from User";
+                Editable=FALSE }
+
+    { 1117300036;2;Field  ;
+                CaptionML=[DEU=Erstellt am;
+                           ENU=Created on];
+                SourceExpr="Create Date";
+                Editable=FALSE }
+
+    { 1117300032;2;Field  ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                SourceExpr=Status }
+
+    { 1117300001;2;Field  ;
+                CaptionML=[DEU=Anz. Kalk. Artikel Saison;
+                           ENU=Nr. of calc. item season];
+                SourceExpr="No. of Calc. per Item Season" }
+
+    { 1117300042;2;Field  ;
+                CaptionML=[DEU=Kalkulation von Vorlage;
+                           ENU=Calculation from template];
+                SourceExpr="Calculation from Template" }
+
+    { 1117300047;2;Field  ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Calculation Templ. Descr." }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Item Size Run";
+                Visible=FALSE }
+
+    { 1117300025;1;Part   ;
+                Name=CalcBOM;
+                CaptionML=[DEU=Kalkulationstückliste;
+                           ENU=Calculation BOM];
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5138678 }
+
+    { 1000000010;1;Part   ;
+                Name=Subform;
+                CaptionML=[DEU=Zuschläge;
+                           ENU=Surcharges];
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page5138674 }
+
+    { 1900480201;1;Group  ;
+                CaptionML=[DEU=Alternativen;
+                           ENU=Alternatives] }
+
+    { 1900145301;2;Group  ;
+                GroupType=GridLayout;
+                Layout=Columns }
+
+    { 1907834601;3;Group  ;
+                CaptionML=[DEU=Alternative;
+                           ENU=Alternative];
+                Editable=false }
+
+    { 1140029;4;Field     ;
+                SourceExpr="Compare Code 1";
+                Editable="Compare Code 1Editable";
+                ShowCaption=No }
+
+    { 1140031;4;Field     ;
+                SourceExpr="Compare Code 2";
+                Editable="Compare Code 2Editable";
+                ShowCaption=No }
+
+    { 1140033;4;Field     ;
+                SourceExpr="Compare Code 3";
+                Editable="Compare Code 3Editable";
+                ShowCaption=No }
+
+    { 1140035;4;Field     ;
+                SourceExpr="Compare Code 4";
+                Editable="Compare Code 4Editable";
+                ShowCaption=No }
+
+    { 1140037;4;Field     ;
+                SourceExpr="Compare Code 5";
+                Editable="Compare Code 5Editable";
+                ShowCaption=No }
+
+    { 5079214;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 5079208;4;Field     ;
+                SourceExpr="Compare Type";
+                OnValidate=BEGIN
+                             CompareTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 5079210;4;Field     ;
+                SourceExpr="Base Amount Source";
+                Editable="Base Amount SourceEditable" }
+
+    { 1907745001;3;Group  ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                Editable=false }
+
+    { 1140001;4;Field     ;
+                SourceExpr="Description Calculation 1";
+                Editable=DescriptionCalculation1Editabl;
+                ShowCaption=No }
+
+    { 1140012;4;Field     ;
+                SourceExpr="Description Calculation 2";
+                Editable=DescriptionCalculation2Editabl;
+                ShowCaption=No }
+
+    { 1140014;4;Field     ;
+                SourceExpr="Description Calculation 3";
+                Editable=DescriptionCalculation3Editabl;
+                ShowCaption=No }
+
+    { 1140016;4;Field     ;
+                SourceExpr="Description Calculation 4";
+                Editable=DescriptionCalculation4Editabl;
+                ShowCaption=No }
+
+    { 1140018;4;Field     ;
+                SourceExpr="Description Calculation 5";
+                Editable=DescriptionCalculation5Editabl;
+                ShowCaption=No }
+
+    { 5079215;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 5079211;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 1117300026;4;Field  ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 1902649401;3;Group  ;
+                CaptionML=[DEU=Materialkosten aus Kalkulationsstückliste;
+                           ENU=Material Costs from Calculation BOM];
+                Editable=false }
+
+    { 1140006;4;Field     ;
+                SourceExpr="Total BOM Amount (LCY) 1";
+                ShowCaption=No }
+
+    { 1140008;4;Field     ;
+                SourceExpr="Total BOM Amount (LCY) 2";
+                ShowCaption=No }
+
+    { 1140021;4;Field     ;
+                SourceExpr="Total BOM Amount (LCY) 3";
+                ShowCaption=No }
+
+    { 1140002;4;Field     ;
+                SourceExpr="Total BOM Amount (LCY) 4";
+                ShowCaption=No }
+
+    { 1140004;4;Field     ;
+                SourceExpr="Total BOM Amount (LCY) 5";
+                ShowCaption=No }
+
+    { 5079216;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 5079212;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 1117300024;4;Field  ;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 5079200;3;Group     ;
+                CaptionML=[DEU=VK Preis erstellen;
+                           ENU=Create Sales Price];
+                Editable=true;
+                GroupType=Group }
+
+    { 5079207;4;Field     ;
+                SourceExpr="Create Sales Price Calc 1";
+                Editable=true;
+                ShowCaption=No }
+
+    { 5079205;4;Field     ;
+                SourceExpr="Create Sales Price Calc 2";
+                ShowCaption=No }
+
+    { 5079206;4;Field     ;
+                SourceExpr="Create Sales Price Calc 3";
+                ShowCaption=No }
+
+    { 5079204;4;Field     ;
+                SourceExpr="Create Sales Price Calc 4";
+                ShowCaption=No }
+
+    { 5079203;4;Field     ;
+                SourceExpr="Create Sales Price Calc 5";
+                ShowCaption=No }
+
+    { 5079217;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 5079213;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE;
+                ShowCaption=No }
+
+    { 5079209;4;Field     ;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300000 : TextConst 'DEU=Kalkulationsvorschrift von Vorlage importieren? \ACHTUNG: Bestehende Zeilen werden zuvor gelöscht.;ENU=Import calculation rule from default? Attention: Existing line sill be deleted.';
+      VendorName_G@1117300001 : Text;
+      Text000@1117300002 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
+      "Compare Code 1Editable"@19053897 : Boolean INDATASET;
+      "Compare Code 2Editable"@19015780 : Boolean INDATASET;
+      "Compare Code 3Editable"@19028011 : Boolean INDATASET;
+      "Compare Code 4Editable"@19037190 : Boolean INDATASET;
+      "Compare Code 5Editable"@19037901 : Boolean INDATASET;
+      DescriptionCalculation1Editabl@19014529 : Boolean INDATASET;
+      DescriptionCalculation2Editabl@19077528 : Boolean INDATASET;
+      DescriptionCalculation3Editabl@19057995 : Boolean INDATASET;
+      DescriptionCalculation4Editabl@19033698 : Boolean INDATASET;
+      DescriptionCalculation5Editabl@19075613 : Boolean INDATASET;
+      "Base Amount SourceEditable"@19028310 : Boolean INDATASET;
+
+    PROCEDURE SetTextValues@1117300000();
+    VAR
+      Vendor_LT@1117300000 : Record 23;
+    BEGIN
+      VendorName_G := '';
+
+      CALCFIELDS("Vendor No.");
+      IF Vendor_LT.GET("Vendor No.") THEN
+        VendorName_G := Vendor_LT.Name;
+    END;
+
+    PROCEDURE SetFieldsEditable@1140000();
+    BEGIN
+      IF "Compare Type" <> "Compare Type"::" " THEN BEGIN
+        "Compare Code 1Editable" := TRUE;
+        "Compare Code 2Editable" := TRUE;
+        "Compare Code 3Editable" := TRUE;
+        "Compare Code 4Editable" := TRUE;
+        "Compare Code 5Editable" := TRUE;
+        DescriptionCalculation1Editabl := FALSE;
+        DescriptionCalculation2Editabl := FALSE;
+        DescriptionCalculation3Editabl := FALSE;
+        DescriptionCalculation4Editabl := FALSE;
+        DescriptionCalculation5Editabl := FALSE;
+      END ELSE BEGIN
+        "Compare Code 1Editable" := FALSE;
+        "Compare Code 2Editable" := FALSE;
+        "Compare Code 3Editable" := FALSE;
+        "Compare Code 4Editable" := FALSE;
+        "Compare Code 5Editable" := FALSE;
+        DescriptionCalculation1Editabl := TRUE;
+        DescriptionCalculation2Editabl := TRUE;
+        DescriptionCalculation3Editabl := TRUE;
+        DescriptionCalculation4Editabl := TRUE;
+        DescriptionCalculation5Editabl := TRUE;
+      END;
+
+      IF "Compare Type" = "Compare Type"::Vendor THEN
+        "Base Amount SourceEditable" := TRUE
+      ELSE
+        "Base Amount SourceEditable" := FALSE;
+    END;
+
+    LOCAL PROCEDURE ItemNoOnAfterValidate@19061248();
+    BEGIN
+      SetTextValues;
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE SeasonOnAfterValidate@19054546();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE CompareTypeOnAfterValidate@19048209();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetCurrRecord@19077479();
+    BEGIN
+      xRec := Rec;
+      SetTextValues;
+    END;
+
+    BEGIN
+    {
+      BEDAV THK 09.05.16 - Global Var. VendorName_G: Length 30 -> leer
+      BEDAV SF 18.07.16 #852 VK PReis angelegen
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,139 @@
+﻿OBJECT Page 5053338 POS Contact-Selection-SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Kontakt-Auswahl-SubPage;
+               ENU=POS Contact-Selection-SubPage;
+               ESP=POS Contacto SubPage selección;
+               FRA=POS Contact Sélection SubPage;
+               ITA=POS Contatto selezione SubPage;
+               DES=POS Kontakt-Auswahl-SubPage;
+               DEA=POS Kontakt-Auswahl-SubPage];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5050;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="First Name" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Surname }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Post Code" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=City }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Address }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Country/Region Code" }
+
+  }
+  CODE
+  {
+    VAR
+      MeinText@1117300000 : Text[80];
+
+    PROCEDURE FilterungReset@2() : Integer;
+    BEGIN
+      RESET;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungName@4(FilterText@1000 : Text[80];"GroßParameter"@1001 : Code[1]) : Integer;
+    BEGIN
+      MeinText:=FilterText;
+      SETFILTER(Name,"GroßParameter" + '*'+MeinText+'*');
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungVorname@5(FilterText@1000 : Text[80];"GroßParameter"@1001 : Code[1]) : Integer;
+    BEGIN
+
+      MeinText:=FilterText;
+      SETFILTER("First Name","GroßParameter" + '*'+MeinText+'*');
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungOrt@3(FilterText@1000 : Text[80];"GroßParameter"@1001 : Code[1]) : Integer;
+    BEGIN
+      MeinText:=FilterText;
+      SETFILTER(City,"GroßParameter" + '*'+MeinText+'*');
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungPLZ@6(FilterText@1000 : Text[80];"GroßParameter"@1001 : Code[1]) : Integer;
+    BEGIN
+      MeinText:=FilterText;
+      SETFILTER("Post Code","GroßParameter" + '*'+MeinText+'*');
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungStrasse@1(FilterText@1000 : Text[80];"GroßParameter"@1001 : Code[1]) : Integer;
+    BEGIN
+      MeinText:=FilterText;
+      SETFILTER(Address,"GroßParameter" + '*'+MeinText+'*');
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungNr@13(FilterText@1000 : Text[80]) : Integer;
+    BEGIN
+      MeinText:=FilterText;
+      SETCURRENTKEY("No.");
+      SETFILTER("No.",MeinText);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE FilterungGebDatum@7() : Integer;
+    BEGIN
+    END;
+
+    PROCEDURE FilterungLand@10(FilterText@1000 : Text[80];"GroßParameter"@1001 : Code[1]) : Integer;
+    BEGIN
+      MeinText:=FilterText;
+      SETFILTER("Country/Region Code","GroßParameter" + '*'+MeinText+'*');
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE HoleDebitor@8() : Code[10];
+    BEGIN
+      EXIT("No.");
+    END;
+
+    PROCEDURE HoleInter@9() : Code[20];
+    BEGIN
+      EXIT("No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

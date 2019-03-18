@@ -1,0 +1,72 @@
+﻿OBJECT Report 99507 Assign Test Profile
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.01.12;
+    Time=10:31:14;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=VAR
+                  TestProfileRec@1000 : Record 99501;
+                BEGIN
+                  IF TestProfileNo = '' THEN
+                    ERROR(Text001);
+                  TestProfileRec.GET(TestProfileNo);
+                  TestProfileRec.TESTFIELD(Status,1);
+                END;
+
+  }
+  DATASET
+  {
+    { 1117300000;;DataItem;                  ;
+               DataItemTable=Table99509;
+               OnAfterGetRecord=BEGIN
+                                  TESTFIELD(Configured,FALSE);
+                                  Client."Test Profile No." := TestProfileNo;
+                                  MODIFY;
+                                END;
+
+               ReqFilterFields=Session No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=ENU=Options }
+
+      { 3   ;2   ;Field     ;
+                  CaptionML=ENU=Test Profile No.;
+                  SourceExpr=TestProfileNo;
+                  TableRelation="Test Profile" }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'ENU=Test Profile No. must be selected';
+      TestProfileNo@1001 : Code[20];
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

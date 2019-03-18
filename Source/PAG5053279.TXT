@@ -1,0 +1,128 @@
+﻿OBJECT Page 5053279 POS Services
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Serviceleistungen;
+               ENU=POS Services;
+               ESP=servicios;
+               FRA=services;
+               ITA=servizi;
+               DES=Serviceleistungen;
+               DEA=Serviceleistungen];
+    SourceTable=Table5053267;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300012;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300020;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Ressourcen überne&hmen;
+                                 ENU=Take& ressources;
+                                 ESP=überne recursos;
+                                 FRA=ressources überne;
+                                 ITA=risorse überne;
+                                 DES=Ressourcen überne&hmen;
+                                 DEA=Ressourcen überne&hmen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ResourceGroup;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSFunctions_LC@1117300000 : Codeunit 5053261;
+                               BEGIN
+                                 POSFunctions_LC.TransferResources();
+                               END;
+                                }
+      { 1117300014;2 ;Action    ;
+                      Name=<Action1117300001>;
+                      CaptionML=[DEU=Übersetzung;
+                                 ENU=Translation;
+                                 ESP=Traducción;
+                                 FRA=Traduction;
+                                 ITA=Traduzione;
+                                 DES=Übersetzung;
+                                 DEA=Übersetzung];
+                      RunObject=Page 5053396;
+                      RunPageLink=Table No.=FILTER(5053267),
+                                  Code 1=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Translation;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Function" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Look for Description" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Button No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Button Caption" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Button Caption 2" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Option }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Account Type" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Account }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Price }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Customer Assets" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Allow Invoice Disc." }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Allow Line Disc." }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="POS Resource Type" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

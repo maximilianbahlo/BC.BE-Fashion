@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -48,6 +48,11 @@
                                BEGIN
                                  TESTFIELD("No.");
                                  SalesVATAdvNotif.SETRANGE("No.","No.");
+                                 // gbedv AFF -------------------------------------------------- BEGIN
+                                 IF Affiliation THEN
+                                   REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.N.Aff.",TRUE,FALSE,SalesVATAdvNotif)
+                                 ELSE
+                                 // gbedv AFF -------------------------------------------------- END
                                  REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.Notif.",TRUE,FALSE,SalesVATAdvNotif);
                                END;
                                 }
@@ -96,6 +101,14 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  VATStmtName.GET("Statement Template Name","Statement Name");
+                                 // gbedv AFF -------------------------------------------------- BEGIN
+                                 IF Affiliation THEN BEGIN
+                                   VATStmtName.SETRECFILTER;
+                                   VATStmtName.SETRANGE(Affiliation,TRUE);
+                                   REPORT.RUNMODAL(REPORT::"Sales VAT Advance Notif. Aff.",TRUE,FALSE,VATStmtName);
+                                   VATStmtName.RESET;
+                                 END ELSE
+                                 // gbedv AFF -------------------------------------------------- END
                                  ReportPrint.PrintVATStmtName(VATStmtName);
                                END;
                                 }
@@ -266,6 +279,13 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Contact E-Mail" }
 
+    { 5157804;1;Group     ;
+                CaptionML=[DEU=Organschaft;
+                           ENU=Affiliation] }
+
+    { 5157802;2;Field     ;
+                SourceExpr=Affiliation }
+
   }
   CODE
   {
@@ -276,6 +296,17 @@
       ReportPrint@1140003 : Codeunit 228;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AFF  01.11.08   Affiliation VAT Statement
+                      - New Fields added
+                      - Item "XML Datei erstellen" changed
+      -----------------------------------------------------
+    }
     END.
   }
 }

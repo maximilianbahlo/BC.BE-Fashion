@@ -1,0 +1,177 @@
+﻿OBJECT Page 5079270 Redistribution Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umschichtung Beleg;
+               ENU=Redistribution Document];
+    SourceTable=Table5079270;
+    DataCaptionFields=No.;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Um&schichtung;
+                                 ENU=Re&distribution] }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=&Alle Umschichtungen;
+                                 ENU=&All Redistributions];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.RedistrSubform.PAGE.ShowAllRedistributions;
+                               END;
+                                }
+      { 1119402000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 1119402002;2 ;Action    ;
+                      CaptionML=[DEU=&Rang;
+                                 ENU=&Ranking];
+                      OnAction=BEGIN
+                                 CurrPage.RedistrSubform.PAGE.ShowRanking;
+                               END;
+                                }
+      { 1119402003;2 ;Action    ;
+                      CaptionML=[DEU=&Varianten;
+                                 ENU=&Variants];
+                      OnAction=BEGIN
+                                 CurrPage.RedistrSubform.PAGE.ShowVariant;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 27      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 28      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Umschichtung vorbereiten;
+                                 ENU=Prepare Redistribution];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PrepareRedistribution_GR.DefDoc(Rec);
+                                 PrepareRedistribution_GR.RUNMODAL;
+                                 CLEAR(PrepareRedistribution_GR);
+                               END;
+                                }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print] }
+      { 16      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Umschichtungsanweisung;
+                                 ENU=&Redistribution Document];
+                      RunObject=Report 5079271;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintDocument;
+                      PromotedCategory=Report }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300006;2;Group   }
+
+    { 2   ;3   ;Field     ;
+                SourceExpr="No.";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 4   ;3   ;Field     ;
+                SourceExpr="Redistribution Date";
+                Importance=Promoted }
+
+    { 1117300003;3;Field  ;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 6   ;3   ;Field     ;
+                SourceExpr="No. of Items" }
+
+    { 1117300001;3;Field  ;
+                SourceExpr=Status;
+                Importance=Promoted }
+
+    { 1117300005;2;Group   }
+
+    { 19  ;3   ;Field     ;
+                SourceExpr="Warehouse redistributed" }
+
+    { 21  ;3   ;Field     ;
+                SourceExpr="Surplus redistributed" }
+
+    { 23  ;3   ;Field     ;
+                SourceExpr="Branches redistributed" }
+
+    { 25  ;3   ;Field     ;
+                SourceExpr="Surplus fetch back" }
+
+    { 9   ;1   ;Part      ;
+                Name=RedistrSubform;
+                SubPageView=SORTING(Document No.,Item No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079272 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1902175407;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                ProviderID=9;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1903326807;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page9090;
+                ProviderID=9;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PrepareRedistribution_GR@1000 : Report 5079270;
+
+    BEGIN
+    END.
+  }
+}
+

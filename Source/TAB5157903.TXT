@@ -1,0 +1,493 @@
+﻿OBJECT Table 5157903 Bundesbank Report
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    OnModify=BEGIN
+               TESTFIELD(Status,Status::Open);
+             END;
+
+    OnDelete=BEGIN
+               Rec2.SETCURRENTKEY("Report Type","Account Type",
+                 "Country/Region Code","Trading Type","Service No.","Chapter No. Goods",ISIN);
+               SetFilterBundesbankReport(Rec2,Rec);
+               Rec2.SETFILTER("Gen. Journal Line",'>=0');
+               Rec2.SETFILTER("Line No.",'<>%1',"Line No.");
+               IF "Gen. Journal Line" < 0 THEN BEGIN
+                 IF Rec2.FINDSET THEN Rec2.DELETEALL;
+               END ELSE BEGIN
+                 IF NOT Rec2.FINDFIRST THEN BEGIN
+                   Rec2.SETFILTER("Gen. Journal Line",'<0');
+                   IF Rec2.FINDSET THEN Rec2.DELETEALL;
+                 END;
+               END;
+             END;
+
+    CaptionML=[DEU=Meldung Bundesbank;
+               ENU=Report Bundesbank];
+    LookupPageID=Page5157920;
+    DrillDownPageID=Page5157916;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Gen. Journal Template;Code10       ;CaptionML=[DEU=Fibu Buch.-Blattvorlage;
+                                                              ENU=Gen. Journal Template];
+                                                   Editable=No }
+    { 2   ;   ;Gen. Journal Batch  ;Code10        ;CaptionML=[DEU=Fibu Buch.-Blattname;
+                                                              ENU=Gen. Journal Batch];
+                                                   Editable=No }
+    { 3   ;   ;Gen. Journal Line   ;Integer       ;CaptionML=[DEU=Fibu Buch.-Blattzeile;
+                                                              ENU=Gen. Journal Line];
+                                                   Editable=No }
+    { 4   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 5   ;   ;Trading Type        ;Option        ;OnValidate=BEGIN
+                                                                ModifyField(Rec,xRec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Handelsart;
+                                                              ENU=Trading Type];
+                                                   OptionCaptionML=[DEU=Transithandel,Dienstleistung,Kapitalverkehr;
+                                                                    ENU=Transit Trade,Service,Capital Trade];
+                                                   OptionString=Transit,Service,Capital }
+    { 6   ;   ;Service No.         ;Code10        ;TableRelation="Bundesbank Code";
+                                                   OnValidate=BEGIN
+                                                                IF BundesbankCode.GET("Service No.") THEN
+                                                                  "Service Description" := BundesbankCode.Description;
+
+                                                                ModifyField(Rec,xRec);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Leistungsnummer;
+                                                              ENU=Service No.] }
+    { 7   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Gemeldet;
+                                                                    ENU=Open,Reported];
+                                                   OptionString=Open,Reported;
+                                                   Description=Reserve;
+                                                   Editable=No }
+    { 9   ;   ;Pmt. Amount         ;Decimal       ;CaptionML=[DEU=Zahlungsbetrag;
+                                                              ENU=Pmt. Amount];
+                                                   Editable=No }
+    { 10  ;   ;Country/Region Code ;Code10        ;TableRelation="Bundesbank Country";
+                                                   OnValidate=BEGIN
+                                                                ModifyField(Rec,xRec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Einkaufsland;
+                                                              ENU=Vendor Country];
+                                                   Editable=No }
+    { 12  ;   ;Pmt. Currency Code  ;Code10        ;CaptionML=[DEU=Währungcode Zahlung;
+                                                              ENU=Pmt. Currency Code];
+                                                   Editable=No }
+    { 13  ;   ;Reported Amount     ;Decimal       ;OnValidate=VAR
+                                                                PmtAmt@5157802 : Decimal;
+                                                                Amt@5157803 : Decimal;
+                                                              BEGIN
+                                                                Rec2.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                                                Rec2.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                                                Rec2.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                                                Rec2.SETRANGE("Line No.","Line No.");
+                                                                Amt := "Reported Amount";
+                                                                IF Rec2.FINDSET THEN REPEAT
+                                                                  PmtAmt += Rec2."Pmt. Amount";
+                                                                  IF Rec2."Line No. Detail" <> "Line No. Detail" THEN
+                                                                    Amt += Rec2."Reported Amount";
+                                                                UNTIL Rec2.NEXT = 0;
+
+                                                                IF PmtAmt > 0 THEN BEGIN
+                                                                  IF (Amt > PmtAmt) OR (Amt < 0) THEN
+                                                                    ERROR(Text001,FIELDCAPTION("Reported Amount"), FIELDCAPTION("Pmt. Amount"));
+                                                                END ELSE BEGIN
+                                                                  IF (Amt < PmtAmt) OR (Amt > 0) THEN
+                                                                    ERROR(Text001,FIELDCAPTION("Reported Amount"), FIELDCAPTION("Pmt. Amount"));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Meldebetrag;
+                                                              ENU=Reported Amount] }
+    { 20  ;   ;Goods Stored Abroad ;Boolean       ;CaptionML=[DEU=Unverk. auf Lager im Ausland;
+                                                              ENU=Goods stored abroad] }
+    { 22  ;   ;Itemname Goods      ;Code27        ;CaptionML=[DEU=Bez. Transithandelsware;
+                                                              ENU=Item Name Trading Goods] }
+    { 23  ;   ;Chapter No. Goods   ;Code3         ;TableRelation="Bundesbank Code";
+                                                   OnValidate=BEGIN
+                                                                IF BundesbankCode.GET("Chapter No. Goods") THEN
+                                                                  "Itemname Goods" := COPYSTR(BundesbankCode.Description,1,MAXSTRLEN("Itemname Goods"));
+
+                                                                ModifyField(Rec,xRec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kapitel-Nr. Warenverzeichnis;
+                                                              ENU=Capitel No. Goods] }
+    { 24  ;   ;Broken Transit      ;Boolean       ;CaptionML=[DEU=Gebrochenes Transitgeschäft;
+                                                              ENU=Broken transit] }
+    { 27  ;   ;Due Date Transit    ;Date          ;CaptionML=[DEU=Fälligkeit Verkaufserl. Transit JJMM;
+                                                              ENU=Due Date Transit YYMM] }
+    { 28  ;   ;Add. Information Transit;Text40    ;CaptionML=[DEU=Ergänzungsangaben;
+                                                              ENU=Add. Information] }
+    { 30  ;   ;Service Description ;Text140       ;CaptionML=[DEU=Beschreibung Leistung;
+                                                              ENU=Service Description] }
+    { 32  ;   ;Transit Customer Country Code;Code10;
+                                                   TableRelation="Bundesbank Country";
+                                                   CaptionML=[DEU=Käuferland;
+                                                              ENU=Customer Country] }
+    { 33  ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=Verkaufspreis;
+                                                              ENU=Unit Price] }
+    { 53  ;   ;Country of Investment;Code10       ;TableRelation="Bundesbank Country";
+                                                   CaptionML=[DEU=Anlageland Kapitalverkehr;
+                                                              ENU=Country Capital Investment] }
+    { 54  ;   ;Itemname Sold Goods ;Code27        ;CaptionML=[DEU=Bez. verk. Transithandelsware;
+                                                              ENU=Itemname Sold Goods] }
+    { 55  ;   ;Chapter No. Sold Goods;Code3       ;TableRelation="Bundesbank Code";
+                                                   OnValidate=BEGIN
+                                                                IF BundesbankCode.GET("Chapter No. Sold Goods") THEN
+                                                                  "Itemname Sold Goods" := COPYSTR(BundesbankCode.Description,1,MAXSTRLEN("Itemname Sold Goods"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Kapitel-Nr. verk. Transithandelsware;
+                                                              ENU=Chapter No.Sold Goods] }
+    { 60  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.];
+                                                   Editable=No }
+    { 61  ;   ;Applies-to Doc. No. ;Code20        ;CaptionML=[DEU=Ausgleich-mit Belegnr.;
+                                                              ENU=Applies-to Doc. No.];
+                                                   Editable=No }
+    { 62  ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kontonummer;
+                                                              ENU=Account No.];
+                                                   Editable=No }
+    { 63  ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=,Debitor,Kreditor;
+                                                                    ENU=,Customer,Vendor];
+                                                   OptionString=,Customer,Vendor;
+                                                   Editable=No }
+    { 70  ;   ;Reported at Date    ;Date          ;CaptionML=[DEU=Meldung am;
+                                                              ENU=Reported at Date];
+                                                   Editable=No }
+    { 71  ;   ;Reported atTme      ;Time          ;CaptionML=[DEU=Meldung um;
+                                                              ENU=Reported atTme];
+                                                   Editable=No }
+    { 72  ;   ;Reported by         ;Code50        ;CaptionML=[DEU=Meldung durch;
+                                                              ENU=Reported by];
+                                                   Editable=No }
+    { 73  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+                                                              ENU=Positive];
+                                                   Editable=No }
+    { 74  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   Editable=No }
+    { 75  ;   ;Posting Month       ;Integer       ;CaptionML=[DEU=Buchungsmonat;
+                                                              ENU=Posting Date];
+                                                   Editable=No }
+    { 76  ;   ;Line No. Detail     ;Integer       ;CaptionML=[DEU=Zeilennr. Detail;
+                                                              ENU=Line No. Detail] }
+    { 77  ;   ;Report Type         ;Option        ;OnValidate=BEGIN
+                                                                ModifyField(Rec,xRec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Meldungstyp;
+                                                              ENU=Reporttype];
+                                                   OptionCaptionML=[DEU=Z4,,Z10;
+                                                                    ENU=Z4,,Z10];
+                                                   OptionString=Z4,,Z10 }
+    { 78  ;   ;ISIN                ;Code12        ;OnValidate=BEGIN
+                                                                ModifyField(Rec,xRec);
+                                                              END;
+
+                                                   CaptionML=[DEU=ISIN;
+                                                              ENU=ISIN] }
+    { 79  ;   ;ISIN Description    ;Text35        ;CaptionML=[DEU=Beschreibung ISIN;
+                                                              ENU=ISIN Description] }
+    { 80  ;   ;Source Gen. Journal Template;Code10;CaptionML=[DEU=Herkunft Fibu Buch.-Blattvorlage;
+                                                              ENU=Source Gen. Journal Template];
+                                                   Editable=No }
+    { 81  ;   ;Source Gen. Journal Batch;Code10   ;CaptionML=[DEU=Herkunft Fibu Buch.-Blattname;
+                                                              ENU=Source Gen. Journal Batch];
+                                                   Editable=No }
+    { 82  ;   ;Reporting Date      ;Date          ;CaptionML=[DEU=Meldedatum;
+                                                              ENU=Reporting Date] }
+    { 90  ;   ;Sum Pmt. Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Bundesbank Report"."Pmt. Amount" WHERE (Gen. Journal Template=FIELD(Gen. Journal Template),
+                                                                                                            Gen. Journal Batch=FIELD(Gen. Journal Batch),
+                                                                                                            Gen. Journal Line=FILTER(>=0),
+                                                                                                            Report Type=FIELD(Report Type),
+                                                                                                            Trading Type=FIELD(Trading Type),
+                                                                                                            Service No.=FIELD(Service No.),
+                                                                                                            Country/Region Code=FIELD(Country/Region Code),
+                                                                                                            Account Type=FIELD(Account Type),
+                                                                                                            ISIN=FIELD(ISIN),
+                                                                                                            Status=FIELD(Status),
+                                                                                                            Reporting Date=FIELD(Reporting Date)));
+                                                   CaptionML=[DEU=Summe Zahlungsbetrag;
+                                                              ENU=Sum Pmt. Amount];
+                                                   Editable=No }
+    { 91  ;   ;Sum Reported Amount ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Bundesbank Report"."Reported Amount" WHERE (Gen. Journal Template=FIELD(Gen. Journal Template),
+                                                                                                                Gen. Journal Batch=FIELD(Gen. Journal Batch),
+                                                                                                                Gen. Journal Line=FILTER(>=0),
+                                                                                                                Report Type=FIELD(Report Type),
+                                                                                                                Trading Type=FIELD(Trading Type),
+                                                                                                                Service No.=FIELD(Service No.),
+                                                                                                                Country/Region Code=FIELD(Country/Region Code),
+                                                                                                                Account Type=FIELD(Account Type),
+                                                                                                                ISIN=FIELD(ISIN),
+                                                                                                                Status=FIELD(Status),
+                                                                                                                Reporting Date=FIELD(Reporting Date)));
+                                                   CaptionML=[DEU=Summe Meldebetrag;
+                                                              ENU=Sum Reported Amount];
+                                                   Editable=No }
+    { 92  ;   ;Sum Reported Amount Detail;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Bundesbank Report"."Reported Amount" WHERE (Gen. Journal Template=FIELD(Gen. Journal Template),
+                                                                                                                Gen. Journal Batch=FIELD(Gen. Journal Batch),
+                                                                                                                Gen. Journal Line=FILTER(>=0),
+                                                                                                                Report Type=FIELD(Report Type),
+                                                                                                                Trading Type=FIELD(Trading Type),
+                                                                                                                Service No.=FIELD(Service No.),
+                                                                                                                Country/Region Code=FIELD(Country/Region Code),
+                                                                                                                Account Type=FIELD(Account Type),
+                                                                                                                ISIN=FIELD(ISIN),
+                                                                                                                Status=FIELD(Status),
+                                                                                                                Chapter No. Goods=FIELD(Chapter No. Goods),
+                                                                                                                Reporting Date=FIELD(Reporting Date)));
+                                                   CaptionML=[DEU=Summe Meldebetrag Detail;
+                                                              ENU=Sum Reported Amount Detail];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Gen. Journal Template,Gen. Journal Batch,Gen. Journal Line,Line No.,Line No. Detail;
+                                                   Clustered=Yes }
+    {    ;Trading Type,Service No.,Country/Region Code,Positive }
+    {    ;Report Type,Account Type,Country/Region Code,Trading Type,Service No.,Chapter No. Goods,ISIN,Status,Reporting Date;
+                                                   SumIndexFields=Pmt. Amount,Reported Amount }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Rec2@5157803 : Record 5157903;
+      BundesbankCode@5157802 : Record 5157905;
+      Text001@5157805 : TextConst 'DEU=Gesamter %1 darf %2 nicht überschreiten.;ENU=Total %1 must not exceed %2.';
+
+    PROCEDURE CheckReport@5157802(VAR PmtHead@5157803 : Record 5157896);
+    VAR
+      BC@5157802 : Record 5157904;
+      TextMissed@5157804 : TextConst 'DEU="%1:  %2 fehlt in %3. ";ENU="%1:  %2 missing in %3. "';
+      Text002@5157805 : TextConst 'DEU=%1, %2: kein Länderkürzel in %3.;ENU=%1, %2: no shortcut in %3.';
+      PmtError@5157806 : Record 5157898;
+      Text003@5157807 : TextConst 'DEU=" [-AWV-]";ENU=" [-AWV-]"';
+      ErrorStr@5157808 : Text[1024];
+      Max@5157809 : Integer;
+      CountryRegion@5157810 : Record 9;
+    BEGIN
+      PmtError.RESET;
+      PmtError.SETRANGE("Journal Template Name",PmtHead."Gen. Journal Template");
+      PmtError.SETRANGE("Journal Batch Name",PmtHead."Gen. Journal Batch");
+      PmtError.SETRANGE("Journal Line No.",PmtHead."Gen. Journal Line");
+      IF PmtError.FINDSET(TRUE,FALSE) THEN REPEAT
+        IF STRPOS(Text003,PmtError."Error Description") > 0 THEN BEGIN
+          PmtError."Error Description" := '';
+          PmtError.MODIFY;
+        END;
+      UNTIL PmtError.NEXT = 0;
+      PmtError.SETFILTER("Error Description",'%1','');
+      IF NOT PmtError.ISEMPTY THEN
+        PmtError.DELETEALL;
+
+      CLEAR(ErrorStr);
+      Max := MAXSTRLEN(PmtError."Error Description");
+      IF NOT BC.GET("Country/Region Code") THEN BEGIN
+        CountryRegion.SETRANGE("ISO Bank Code","Country/Region Code");
+        IF CountryRegion.FINDFIRST THEN
+          IF NOT BC.GET(CountryRegion.Code) THEN
+            ErrorStr := STRSUBSTNO(TextMissed,TABLECAPTION,FIELDCAPTION("Country/Region Code"),BC.TABLECAPTION) +
+              Text003
+          ELSE IF BC.Shortcut = '' THEN
+            ErrorStr := STRSUBSTNO(Text002,TABLECAPTION,FIELDCAPTION("Country/Region Code"),BC.TABLECAPTION) +
+              Text003;
+      END ELSE IF BC.Shortcut = '' THEN
+        ErrorStr := STRSUBSTNO(Text002,TABLECAPTION,FIELDCAPTION("Country/Region Code"),BC.TABLECAPTION) +
+          Text003;
+      IF ErrorStr <> '' THEN BEGIN
+        PmtHead.AddError(RightStr(ErrorStr,Max));
+        CLEAR(ErrorStr);
+      END;
+
+      IF "Trading Type" = "Trading Type"::Capital THEN BEGIN
+        IF NOT BC.GET("Country of Investment") THEN
+          ErrorStr := STRSUBSTNO(TextMissed,TABLECAPTION,FIELDCAPTION("Country of Investment"),BC.TABLECAPTION) +
+            Text003
+        ELSE IF BC.Shortcut = '' THEN
+          ErrorStr := STRSUBSTNO(Text002,TABLECAPTION,FIELDCAPTION("Country of Investment"),BC.TABLECAPTION) +
+            Text003;
+        IF ErrorStr <> '' THEN BEGIN
+          PmtHead.AddError(RightStr(ErrorStr,Max));
+          CLEAR(ErrorStr);
+        END;
+      END;
+
+      IF "Trading Type" = "Trading Type"::Transit THEN BEGIN
+        IF NOT BC.GET("Transit Customer Country Code") THEN
+          ErrorStr := STRSUBSTNO(TextMissed,TABLECAPTION,FIELDCAPTION("Transit Customer Country Code"),BC.TABLECAPTION) +
+            Text003
+        ELSE IF BC.Shortcut = '' THEN
+          ErrorStr := STRSUBSTNO(Text002,TABLECAPTION,FIELDCAPTION("Transit Customer Country Code"),BC.TABLECAPTION) +
+            Text003;
+        IF ErrorStr <> '' THEN BEGIN
+          PmtHead.AddError(RightStr(ErrorStr,Max));
+          CLEAR(ErrorStr);
+        END;
+      END;
+    END;
+
+    PROCEDURE RightStr@5157804(TextPara@5157802 : Text[1024];Max@5157804 : Integer) : Text[1024];
+    VAR
+      Len@5157803 : Integer;
+    BEGIN
+      Len := STRLEN(TextPara);
+      IF Len > Max THEN
+        TextPara := COPYSTR(TextPara,Len - Max + 1,Max);
+      EXIT(TextPara);
+    END;
+
+    PROCEDURE SetFilterBundesbankReport@5157803(VAR BRFilter@5157802 : Record 5157903;BR@5157803 : Record 5157903);
+    BEGIN
+      BRFilter.RESET;
+      BRFilter.SETRANGE("Gen. Journal Template",BR."Gen. Journal Template");
+      BRFilter.SETRANGE("Gen. Journal Batch",BR."Gen. Journal Batch");
+      BRFilter.SETRANGE("Report Type",BR."Report Type");
+      BRFilter.SETRANGE("Trading Type",BR."Trading Type");
+      BRFilter.SETRANGE("Chapter No. Goods",BR."Chapter No. Goods");
+      BRFilter.SETRANGE("Service No.",BR."Service No.");
+      BRFilter.SETRANGE("Country/Region Code",BR."Country/Region Code");
+      BRFilter.SETRANGE("Account Type",BR."Account Type");
+      BRFilter.SETRANGE(ISIN,BR.ISIN);
+      BRFilter.SETRANGE("Reporting Date",BR."Reporting Date");
+    END;
+
+    PROCEDURE ModifyField@5157805(BR@5157802 : Record 5157903;XBR@5157803 : Record 5157903);
+    VAR
+      BRFilter@5157804 : Record 5157903;
+      BRFilter2@5157805 : Record 5157903;
+    BEGIN
+      IF BR.Status <> BR.Status::Open THEN EXIT;
+
+      IF BR."Gen. Journal Line" >= 0 THEN BEGIN
+        // maybe insert new header
+        InsertHeader(BR);
+
+        // or delete existing header
+        SetFilterBundesbankReport(BRFilter,XBR);
+        BRFilter.SETFILTER("Gen. Journal Line",'>=0');
+        BRFilter.SETFILTER("Line No.",'<>%1',"Line No.");
+        BRFilter.SETRANGE(Status,BRFilter.Status::Open);
+        IF NOT BRFilter.FINDFIRST THEN BEGIN
+          BRFilter.SETFILTER("Gen. Journal Line",'<0');
+          IF BRFilter.FINDSET THEN BRFilter.DELETEALL;
+        END;
+      END ELSE BEGIN
+        SetFilterBundesbankReport(BRFilter,XBR);
+        BRFilter.SETFILTER("Gen. Journal Line",'>=0');
+        BRFilter.SETRANGE(Status,BRFilter.Status::Open);
+
+        IF BRFilter.FINDSET THEN BEGIN
+          REPEAT
+            BRFilter2.GET(BRFilter."Gen. Journal Template", BRFilter."Gen. Journal Batch", BRFilter."Gen. Journal Line",
+              BRFilter."Line No.", BRFilter."Line No. Detail");
+            BRFilter2."Report Type" := BR."Report Type";
+            BRFilter2."Trading Type" := BR."Trading Type";
+            BRFilter2."Service No." := BR."Service No.";
+            IF BundesbankCode.GET(BR."Service No.") THEN
+              BRFilter2."Service Description" := BundesbankCode.Description;
+            BRFilter2."Chapter No. Goods" := BR."Chapter No. Goods";
+            IF BundesbankCode.GET(BR."Chapter No. Goods") THEN
+              BRFilter2."Itemname Goods" := COPYSTR(BundesbankCode.Description,1,MAXSTRLEN("Itemname Goods"));
+            BRFilter2."Country/Region Code" := BR."Country/Region Code";
+            BRFilter2.ISIN := BR.ISIN;
+            BRFilter2.MODIFY;
+
+          UNTIL BRFilter.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE InsertHeader@5157811(BR@5157803 : Record 5157903) : Boolean;
+    VAR
+      BRHeader@5157802 : Record 5157903;
+      LastEntryNo@5157804 : Integer;
+    BEGIN
+      BRHeader.RESET;
+      BRHeader.SETRANGE("Gen. Journal Template",BR."Gen. Journal Template");
+      BRHeader.SETRANGE("Gen. Journal Batch",BR."Gen. Journal Batch");
+      BRHeader.SETFILTER("Gen. Journal Line",'<0');
+      IF NOT BRHeader.FINDFIRST THEN BEGIN
+        LastEntryNo := -10000;
+      END ELSE BEGIN
+        LastEntryNo := BRHeader."Gen. Journal Line" - 10000;
+      END;
+      SetFilterBundesbankReport(BRHeader,BR);
+      BRHeader.SETFILTER("Gen. Journal Line",'<0');
+      BRHeader.SETRANGE(Status,BRHeader.Status::Open);
+
+      // if no header exist, insert first one
+      IF NOT BRHeader.FINDFIRST THEN BEGIN
+        CLEAR(BRHeader);
+        BRHeader."Gen. Journal Template" := BR."Gen. Journal Template";
+        BRHeader."Gen. Journal Batch" := BR."Gen. Journal Batch";
+        BRHeader."Gen. Journal Line" := LastEntryNo;
+        BRHeader."Report Type" := BR."Report Type";
+        BRHeader."Account Type" := BR."Account Type";
+        BRHeader."Posting Month" := BR."Posting Month";
+        BRHeader."Country/Region Code" := BR."Country/Region Code";
+        BRHeader."Trading Type" := BR."Trading Type";
+        BRHeader."Service No." := BR."Service No.";
+        IF BundesbankCode.GET(BR."Service No.") THEN
+          BRHeader."Service Description" := BundesbankCode.Description;
+        BRHeader."Chapter No. Goods" := BR."Chapter No. Goods";
+        IF BundesbankCode.GET(BR."Chapter No. Goods") THEN
+          BRHeader."Itemname Goods" := COPYSTR(BundesbankCode.Description,1,MAXSTRLEN("Itemname Goods"));
+        BRHeader.ISIN := BR.ISIN;
+        BRHeader."Reporting Date" := BR."Reporting Date";
+        BRHeader.INSERT;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE Navi@5157806();
+    VAR
+      Navigate@5157802 : Page 344;
+    BEGIN
+      CLEAR(Navigate);
+      Navigate.SetDoc("Posting Date","Applies-to Doc. No.");
+      Navigate.RUN;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AZV  13.01.10   OPplus DTAZV
+                      - Object created
+           28.08.11   Added Service No. OnValidate()
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

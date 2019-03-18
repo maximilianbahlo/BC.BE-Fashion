@@ -1,0 +1,48 @@
+﻿OBJECT Table 55994 Standardmodulobjekte
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.05.12;
+    Time=12:16:08;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Projekt             ;Code20         }
+    { 2   ;   ;Granulenummer       ;Integer       ;TableRelation=Standardmodule.Granulenummer WHERE (Projekt=FIELD(Projekt)) }
+    { 3   ;   ;Unternummer         ;Integer       ;TableRelation=Standardmodule.Unternummer WHERE (Projekt=FIELD(Projekt),
+                                                                                                   Granulenummer=FIELD(Granulenummer)) }
+    { 4   ;   ;Art                 ;Option        ;OptionString=Table,Page,Report,XMLport,Codeunit,Query }
+    { 5   ;   ;Nummer              ;Integer       ;NotBlank=Yes }
+    { 6   ;   ;Funktionsbereich    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Standardmodule.Funktionsbereich WHERE (Projekt=FIELD(Projekt),
+                                                                                                             Granulenummer=FIELD(Granulenummer),
+                                                                                                             Unternummer=FIELD(Unternummer)));
+                                                   Editable=No }
+    { 7   ;   ;Modul               ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Standardmodule.Modul WHERE (Projekt=FIELD(Projekt),
+                                                                                                  Granulenummer=FIELD(Granulenummer),
+                                                                                                  Unternummer=FIELD(Unternummer)));
+                                                   Editable=No }
+    { 8   ;   ;Rechte              ;Code6          }
+  }
+  KEYS
+  {
+    {    ;Projekt,Granulenummer,Unternummer,Art,Nummer;
+                                                   Clustered=Yes }
+    {    ;Projekt,Art,Nummer                       }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

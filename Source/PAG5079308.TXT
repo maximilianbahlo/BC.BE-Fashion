@@ -1,0 +1,417 @@
+﻿OBJECT Page 5079308 Whole Sale Avail. Subf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verfügbarkeit;
+               ENU=Availability];
+    SourceTable=Table5079306;
+    PageType=ListPart;
+    OnInit=BEGIN
+             DestinationNoVisible := TRUE;
+             SourceDocumentNoVisible := TRUE;
+             KWAngabeVisible := TRUE;
+             DatumSpalteVisible := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       IF Date = 0D THEN
+                         Week_G := ''
+                       ELSE
+                         Week_G := Text001_G+' '+ FORMAT(DATE2DWY(Date,2));
+                       DateOnFormat;
+                       WeekGOnFormat;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           Matrix_GT.RESET;
+                           Matrix_GT.SETRANGE("Source Type",Matrix_GT."Source Type"::"Master Record");
+                           Matrix_GT.SETRANGE("User ID",USERID);
+                           Matrix_GT.SETRANGE("Item No.","Item No.");
+                           Matrix_GT.SETRANGE(Colour,Colour);
+                           Matrix_GT.SETRANGE("Size Run","Size Run");
+                           Matrix_GT.SETRANGE("Line Type","Line Type"::Size);
+                           IF Matrix_GT.FIND('-') THEN
+                             ShowSize(Matrix_GT)
+                           ELSE
+                             CLEAR(SizeCaption_G);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 66000   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 66001   ;1   ;Action    ;
+                      CaptionML=[DEU=Beleg öffnen;
+                                 ENU=Document Open];
+                      Promoted=Yes;
+                      Image=Document;
+                      OnAction=VAR
+                                 FashionSalesOrder_LP@66000 : Page 5079400;
+                                 SalesHeader_LT@66001 : Record 36;
+                                 FashionPurchaseOrder_LP@66002 : Page 5079403;
+                                 PurchaseHeader_LT@66003 : Record 38;
+                                 SalesLines_LP@66004 : Page 516;
+                                 SalesLine_LT@66005 : Record 37;
+                                 PurchaseLine_LT@66006 : Record 39;
+                                 PurchaseLines_LP@66007 : Page 518;
+                               BEGIN
+                                 //BEDAV bg SF 13.04.15...
+                                 CASE "Line Type" OF
+                                   "Line Type" :: Order:
+                                     BEGIN
+                                       IF "Source Document No." <> '' THEN BEGIN
+                                         CLEAR(FashionSalesOrder_LP);
+                                         SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,"Source Document No.");
+                                         FashionSalesOrder_LP.SETRECORD(SalesHeader_LT);
+                                         FashionSalesOrder_LP.RUNMODAL;
+                                       END ELSE BEGIN
+                                         SalesLine_LT.RESET;
+                                         SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type" :: Order);
+                                         SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type :: Item);
+                                         SalesLine_LT.SETRANGE("No.","Item No.");
+                                         SalesLine_LT.SETRANGE(Colour,Colour);
+                                         SalesLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+
+                                         SalesLines_LP.SETTABLEVIEW(SalesLine_LT);
+                                         SalesLines_LP.RUNMODAL;
+
+                                       END;
+                                     END;
+
+                                   "Line Type" :: PurchOrder:
+                                     BEGIN
+                                       IF "Source Document No." <> '' THEN BEGIN
+                                         CLEAR(FashionPurchaseOrder_LP);
+                                         PurchaseHeader_LT.GET(PurchaseHeader_LT."Document Type"::Order,"Source Document No.");
+                                         FashionPurchaseOrder_LP.SETRECORD(PurchaseHeader_LT);
+                                         FashionPurchaseOrder_LP.RUNMODAL;
+                                       END ELSE BEGIN
+                                         PurchaseLine_LT.RESET;
+                                         PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type" :: Order);
+                                         PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type :: Item);
+                                         PurchaseLine_LT.SETRANGE("No.","Item No.");
+                                         PurchaseLine_LT.SETRANGE(Colour,Colour);
+                                         PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+
+                                         PurchaseLines_LP.SETTABLEVIEW(PurchaseLine_LT);
+                                         PurchaseLines_LP.RUNMODAL;
+
+                                       END;
+
+                                     END;
+
+                                 END;
+
+                                 //...BEDAV bg SF 13.04.15
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300006;2;Field  ;
+                Width=6;
+                SourceExpr="Location Code" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Source Document Type";
+                Visible=FALSE }
+
+    { 1117300010;2;Field  ;
+                Name=SourceDocumentNo;
+                SourceExpr="Source Document No.";
+                Visible=SourceDocumentNoVisible }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1000000005;2;Field  ;
+                SourceExpr=Colour;
+                Visible=FALSE }
+
+    { 1000000007;2;Field  ;
+                SourceExpr="Line Type";
+                Visible=FALSE }
+
+    { 1000000009;2;Field  ;
+                Name=DatumSpalte;
+                SourceExpr=Date;
+                Visible=DatumSpalteVisible;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=DatumSpalteEmphasize }
+
+    { 1000000055;2;Field  ;
+                Name=VonDatumSpalte;
+                SourceExpr="Start Date";
+                Visible=VonDatumSpalteVisible;
+                Editable=FALSE }
+
+    { 1000000057;2;Field  ;
+                Name=BisDatumSpalte;
+                SourceExpr="End Date";
+                Visible=BisDatumSpalteVisible;
+                Editable=FALSE }
+
+    { 1000000053;2;Field  ;
+                Name=KWAngabe;
+                Width=5;
+                CaptionML=[DEU=Woche;
+                           ENU=Week_G];
+                SourceExpr=Week_G;
+                Visible=KWAngabeVisible;
+                Style=Strong;
+                StyleExpr=KWAngabeEmphasize }
+
+    { 1117300012;2;Field  ;
+                Name=DestinationNo;
+                SourceExpr="Destination No.";
+                Visible=DestinationNoVisible }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Text;
+                Editable=FALSE }
+
+    { 1117300002;2;Field  ;
+                Name=<Line Type2>;
+                SourceExpr="Line Type";
+                Visible=FALSE }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1000000011;2;Field  ;
+                Width=8;
+                BlankZero=Yes;
+                SourceExpr="Total Quantity" }
+
+    { 1000000013;2;Field  ;
+                Width=5;
+                SourceExpr="Field 1";
+                CaptionClass=GetCaptionClassValue(1) }
+
+    { 1000000015;2;Field  ;
+                Width=5;
+                SourceExpr="Field 2";
+                CaptionClass=GetCaptionClassValue(2) }
+
+    { 1000000017;2;Field  ;
+                Width=5;
+                SourceExpr="Field 3";
+                CaptionClass=GetCaptionClassValue(3) }
+
+    { 1000000019;2;Field  ;
+                Width=5;
+                SourceExpr="Field 4";
+                CaptionClass=GetCaptionClassValue(4) }
+
+    { 1000000021;2;Field  ;
+                Width=5;
+                SourceExpr="Field 5";
+                CaptionClass=GetCaptionClassValue(5) }
+
+    { 1000000023;2;Field  ;
+                Width=5;
+                SourceExpr="Field 6";
+                CaptionClass=GetCaptionClassValue(6) }
+
+    { 1000000025;2;Field  ;
+                Width=5;
+                SourceExpr="Field 7";
+                CaptionClass=GetCaptionClassValue(7) }
+
+    { 1000000027;2;Field  ;
+                Width=5;
+                SourceExpr="Field 8";
+                CaptionClass=GetCaptionClassValue(8) }
+
+    { 1000000029;2;Field  ;
+                Width=5;
+                SourceExpr="Field 9";
+                CaptionClass=GetCaptionClassValue(9) }
+
+    { 1000000031;2;Field  ;
+                Width=5;
+                SourceExpr="Field 10";
+                CaptionClass=GetCaptionClassValue(10) }
+
+    { 1000000033;2;Field  ;
+                Width=5;
+                SourceExpr="Field 11";
+                CaptionClass=GetCaptionClassValue(11) }
+
+    { 1000000035;2;Field  ;
+                Width=5;
+                SourceExpr="Field 12";
+                CaptionClass=GetCaptionClassValue(12) }
+
+    { 1000000037;2;Field  ;
+                Width=5;
+                SourceExpr="Field 13";
+                CaptionClass=GetCaptionClassValue(13) }
+
+    { 1000000039;2;Field  ;
+                Width=5;
+                SourceExpr="Field 14";
+                CaptionClass=GetCaptionClassValue(14) }
+
+    { 1000000041;2;Field  ;
+                Width=5;
+                SourceExpr="Field 15";
+                CaptionClass=GetCaptionClassValue(15) }
+
+    { 1000000043;2;Field  ;
+                SourceExpr="Field 16";
+                CaptionClass=GetCaptionClassValue(16) }
+
+    { 1000000045;2;Field  ;
+                SourceExpr="Field 17";
+                CaptionClass=GetCaptionClassValue(17) }
+
+    { 1000000047;2;Field  ;
+                Width=5;
+                SourceExpr="Field 18";
+                CaptionClass=GetCaptionClassValue(18) }
+
+    { 1000000049;2;Field  ;
+                Width=5;
+                SourceExpr="Field 19";
+                CaptionClass=GetCaptionClassValue(19) }
+
+    { 1000000051;2;Field  ;
+                Width=5;
+                SourceExpr="Field 20";
+                CaptionClass=GetCaptionClassValue(20) }
+
+  }
+  CODE
+  {
+    VAR
+      Matrix_GT@1117300001 : Record 5079306;
+      Week_G@1000000000 : Text[30];
+      SizeCaption_G@1117300000 : ARRAY [30] OF Text[30];
+      Text001_G@1117300003 : TextConst 'DEU=KW;ENU=CW';
+      DatumSpalteEmphasize@19028834 : Boolean INDATASET;
+      KWAngabeEmphasize@19078852 : Boolean INDATASET;
+      DatumSpalteVisible@19026463 : Boolean INDATASET;
+      VonDatumSpalteVisible@19057763 : Boolean INDATASET;
+      BisDatumSpalteVisible@19076282 : Boolean INDATASET;
+      KWAngabeVisible@19016677 : Boolean INDATASET;
+      SourceDocumentNoVisible@19033969 : Boolean INDATASET;
+      DestinationNoVisible@19036101 : Boolean INDATASET;
+
+    PROCEDURE ShowSize@1117300000(SizeRunLine_PT@1117300003 : Record 5079306);
+    BEGIN
+      CLEAR(SizeCaption_G);
+
+      SizeCaption_G[1] := SizeRunLine_PT."Field 1";
+      SizeCaption_G[2] := SizeRunLine_PT."Field 2";
+      SizeCaption_G[3] := SizeRunLine_PT."Field 3";
+      SizeCaption_G[4] := SizeRunLine_PT."Field 4";
+      SizeCaption_G[5] := SizeRunLine_PT."Field 5";
+      SizeCaption_G[6] := SizeRunLine_PT."Field 6";
+      SizeCaption_G[7] := SizeRunLine_PT."Field 7";
+      SizeCaption_G[8] := SizeRunLine_PT."Field 8";
+      SizeCaption_G[9] := SizeRunLine_PT."Field 9";
+      SizeCaption_G[10] := SizeRunLine_PT."Field 10";
+      SizeCaption_G[11] := SizeRunLine_PT."Field 11";
+      SizeCaption_G[12] := SizeRunLine_PT."Field 12";
+      SizeCaption_G[13] := SizeRunLine_PT."Field 13";
+      SizeCaption_G[14] := SizeRunLine_PT."Field 14";
+      SizeCaption_G[15] := SizeRunLine_PT."Field 15";
+      SizeCaption_G[16] := SizeRunLine_PT."Field 16";
+      SizeCaption_G[17] := SizeRunLine_PT."Field 17";
+      SizeCaption_G[18] := SizeRunLine_PT."Field 18";
+      SizeCaption_G[19] := SizeRunLine_PT."Field 19";
+      SizeCaption_G[20] := SizeRunLine_PT."Field 20";
+    END;
+
+    PROCEDURE ShowColumn@1117300001(Type_P@1117300000 : 'Inventory,Availability,TheoInventory,SalesOrder');
+    BEGIN
+      CASE Type_P OF
+        Type_P::Inventory:
+          BEGIN
+            DatumSpalteVisible := FALSE;
+            VonDatumSpalteVisible := FALSE;
+            BisDatumSpalteVisible := FALSE;
+            KWAngabeVisible := FALSE;
+            SourceDocumentNoVisible := FALSE;
+            DestinationNoVisible := FALSE;
+          END;
+        Type_P::Availability:
+          BEGIN
+            DatumSpalteVisible := TRUE;
+            VonDatumSpalteVisible := TRUE;
+            BisDatumSpalteVisible := TRUE;
+            KWAngabeVisible := TRUE;
+            SourceDocumentNoVisible := FALSE;
+            DestinationNoVisible := FALSE;
+          END;
+        Type_P::TheoInventory:
+          BEGIN
+            DatumSpalteVisible := TRUE;
+            VonDatumSpalteVisible := TRUE;
+            BisDatumSpalteVisible := TRUE;
+            KWAngabeVisible := TRUE;
+            SourceDocumentNoVisible := FALSE;
+            DestinationNoVisible := FALSE;
+          END;
+        Type_P::SalesOrder:
+          BEGIN
+            DatumSpalteVisible := TRUE;
+            VonDatumSpalteVisible := FALSE;
+            BisDatumSpalteVisible := FALSE;
+            KWAngabeVisible := TRUE;
+            SourceDocumentNoVisible := TRUE;
+            DestinationNoVisible := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetCaptionClassValue@1117300004(FieldNo_P@1117300000 : Integer) : Text[30];
+    BEGIN
+      IF SizeCaption_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(SizeCaption_G[FieldNo_P]);
+    END;
+
+    LOCAL PROCEDURE DateOnFormat@19073410();
+    BEGIN
+      IF "Line Type" = "Line Type"::Order THEN
+        DatumSpalteEmphasize := TRUE
+      ELSE
+        DatumSpalteEmphasize := FALSE;
+    END;
+
+    LOCAL PROCEDURE WeekGOnFormat@19048130();
+    BEGIN
+      IF "Line Type" = "Line Type"::Order THEN
+        KWAngabeEmphasize := TRUE
+      ELSE
+        KWAngabeEmphasize := FALSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

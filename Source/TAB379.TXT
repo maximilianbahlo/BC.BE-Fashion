@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -146,6 +146,36 @@
     { 43  ;   ;Ledger Entry Amount ;Boolean       ;CaptionML=[DEU=Postenbetrag;
                                                               ENU=Ledger Entry Amount];
                                                    Editable=No }
+    { 5157802;;VAT Entry Global Dim. 1;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 1;
+                                                              ENU=VAT Entry Global Dim. 1];
+                                                   Description=EA }
+    { 5157803;;VAT Entry Global Dim. 2;Code20     ;CaptionML=[DEU=MwSt. Global Dim. 2;
+                                                              ENU=VAT Entry Global Dim. 2];
+                                                   Description=EA }
+    { 5157804;;VAT Entry No.       ;Integer       ;CaptionML=[DEU=MwSt. Posten Lfd. Nr.;
+                                                              ENU=VAT Entry No.];
+                                                   Description=EA }
+    { 5157805;;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=VAR
+                                                              "+++OPplus+++"@5157802 : Integer;
+                                                              DimMgt@5157803 : Codeunit 408;
+                                                            BEGIN
+                                                              // gbedv EA --------------------------------------------------- BEGIN
+                                                              DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+                                                              // gbedv EA --------------------------------------------------- END
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157806;;Unapply this Block  ;Boolean       ;CaptionML=[DEU=Ausgleich für Block aufheben;
+                                                              ENU=Unapply this block];
+                                                   Description=EA }
+    { 5157807;;Single Application unapplied;Boolean;
+                                                   CaptionML=[DEU=Ausgleich einzeln aufgehoben;
+                                                              ENU=Single Application unapplied];
+                                                   Description=EA }
   }
   KEYS
   {
@@ -225,6 +255,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

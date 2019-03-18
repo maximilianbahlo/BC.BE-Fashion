@@ -1,0 +1,99 @@
+﻿OBJECT Table 5053749 POS Debugger Table
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Debugger Tabelle;
+               ENU=POS Debugger Table;
+               ESP=Tabla depurador TPV;
+               FRA=Table débogueur caisse;
+               ITA=Tabella debugger POS;
+               DES=POS Debugger Tabelle;
+               DEA=POS Debugger Tabelle];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Entry No.;
+                                                              ESP=Nº Serv.;
+                                                              FRA=Nº de série;
+                                                              ITA=Num. di serie;
+                                                              DES=Lfd.-Nr.;
+                                                              DEA=Lfd.-Nr.] }
+    { 2   ;   ;Function            ;Text100       ;CaptionML=[DEU=Funktion;
+                                                              ENU=Function;
+                                                              ESP=Función;
+                                                              FRA=Fonction;
+                                                              ITA=Funzione;
+                                                              DES=Funktion;
+                                                              DEA=Funktion] }
+    { 3   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description;
+                                                              ESP=Descripción;
+                                                              FRA=Description;
+                                                              ITA=Descrizione;
+                                                              DES=Beschreibung;
+                                                              DEA=Beschreibung] }
+    { 4   ;   ;POS Date            ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 5   ;   ;POS Time            ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+    { 6   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 7   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 8   ;   ;Receipt No.         ;Integer       ;OnValidate=VAR
+                                                                Receipt_LT@1117300000 : Record 5053252;
+                                                                POSCountingHeader_LT@1117300001 : Record 5053283;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

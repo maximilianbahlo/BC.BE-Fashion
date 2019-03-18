@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN10.02;
   }
   PROPERTIES
   {
@@ -56,10 +56,18 @@
     VAR
       ReportSelections@1001 : Record 77;
     BEGIN
+      // Fashion...
+      // Angleich an SalesHeader-Funktionen
+      // statt:
+      {
       PurchHeader.SETRANGE("No.",PurchHeader."No.");
       CalcPurchDisc(PurchHeader);
 
       ReportSelections.Print(GetPurchDocTypeUsage(PurchHeader),PurchHeader,'');
+      }
+
+      DoPrintPurchHeader_FN(PurchHeader,FALSE);
+      // ... Fashion
     END;
 
     PROCEDURE PrintBankAccStmt@10(BankAccStmt@1000 : Record 275);
@@ -442,7 +450,46 @@
       END;
     END;
 
+    LOCAL PROCEDURE "###FASHION###"@5079200();
     BEGIN
+    END;
+
+    PROCEDURE EmailPurchOrder_FN@5079201(PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      DoPrintPurchHeader_FN(PurchaseHeader_PT,TRUE);  // Fashion
+    END;
+
+    LOCAL PROCEDURE DoPrintPurchHeader_FN@5079202(PurchHeader_PT@1000 : Record 38;SendAsEmail_P@5079200 : Boolean);
+    VAR
+      ReportSelection_LT@1001 : Record 77;
+      DocName_L@5079203 : Text[10];
+    BEGIN
+      // Fashion...
+      PurchHeader_PT.SETRANGE("No.",PurchHeader_PT."No.");
+      CalcPurchDisc(PurchHeader_PT);
+      IF SendAsEmail_P THEN BEGIN
+        CASE PurchHeader_PT."Document Type" OF
+          PurchHeader_PT."Document Type"::Quote:
+            DocName_L := QuoteTxt;
+          PurchHeader_PT."Document Type"::"Blanket Order":
+            DocName_L := '';
+          PurchHeader_PT."Document Type"::Order:
+            DocName_L := OrderTxt;
+          PurchHeader_PT."Document Type"::"Return Order":
+            DocName_L := '';
+        END;
+        ReportSelection_LT.SendEmailToVendor(
+          GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."No.",DocName_L,TRUE,PurchHeader_PT."Buy-from Vendor No.")
+      END ELSE
+        ReportSelection_LT.Print(GetPurchDocTypeUsage(PurchHeader_PT),PurchHeader_PT,PurchHeader_PT."Buy-from Vendor No.");
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion
+      - Erweiterungen für E-Mail-Versand von Einkaufsbelegen auf Basis der Sales-Funktionen
+    }
     END.
   }
 }

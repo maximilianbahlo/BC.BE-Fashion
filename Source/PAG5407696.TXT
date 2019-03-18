@@ -1,0 +1,105 @@
+﻿OBJECT Page 5407696 Whs. Ship. Details Info MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=WA Information Detail MDE;
+               ENU=Whs. Ship. Details Info MDE];
+    SourceTable=Table7321;
+    DataCaptionExpr=DataCaptionExpr_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Quantity in Package");
+
+                       QtyToPickInfoStyleExpression_G := 'Standard';
+
+                       ItemInfo_G := Text002_G + "Item No." + Text003_G + Colour + Text004_G + Size;
+                       QtyInfo_G := Text005_G + FORMAT("Qty. Outstanding");
+                       QtyToPickInfo_G := Text006_G + FORMAT("Qty. Outstanding" - "Quantity in Package");
+
+                       IF ("Qty. Outstanding" - "Quantity in Package") > 0 THEN
+                         QtyToPickInfoStyleExpression_G := 'Attention';
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079207;1;Group     ;
+                GroupType=Group }
+
+    { 5079203;2;Field     ;
+                SourceExpr="No.";
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Item];
+                SourceExpr=ItemInfo_G }
+
+    { 5079205;2;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                SourceExpr=QtyInfo_G }
+
+    { 5079206;2;Field     ;
+                CaptionML=[DEU=Zu packen;
+                           ENU=To pick];
+                SourceExpr=QtyToPickInfo_G;
+                StyleExpr=QtyToPickInfoStyleExpression_G }
+
+    { 5079212;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079211;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079210;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      DataCaptionExpr_G@5079200 : Text;
+      Text001_G@5079201 : TextConst 'DEU=Warenausgang Info Det.;ENU=Whs. Shipment Info Det.';
+      ItemInfo_G@5079202 : Text;
+      Text002_G@5079203 : TextConst 'DEU="Artikel ";ENU="Item "';
+      Text003_G@5079204 : TextConst 'DEU=" Farbe ";ENU=" Colour "';
+      Text004_G@5079205 : TextConst 'DEU=" Größe ";ENU=" Size "';
+      QtyInfo_G@5079206 : Text;
+      Text005_G@5079207 : TextConst 'DEU="Menge ";ENU=Quantity';
+      Text006_G@5079208 : TextConst 'DEU="Zu packen ";ENU="To Pick "';
+      QtyToPickInfo_G@5079209 : Text;
+      QtyToPickInfoStyleExpression_G@5079210 : Text;
+
+    PROCEDURE SetWhsShipNo@5079203(WhsShipNo_P@5079200 : Code[20]);
+    BEGIN
+      SETRANGE("No.",WhsShipNo_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

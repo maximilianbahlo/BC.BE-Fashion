@@ -4,7 +4,7 @@
   {
     Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,OPP7.01;
   }
   PROPERTIES
   {
@@ -192,6 +192,8 @@
     PROCEDURE LookupName@6(VAR CurrentJnlBatchName@1000 : Code[10];VAR GenJnlLine@1001 : Record 81);
     VAR
       GenJnlBatch@1002 : Record 232;
+      "+++OPplus+++"@5157802 : Integer;
+      GenJnlTemplate@5157803 : Record 80;
     BEGIN
       COMMIT;
       GenJnlBatch."Journal Template Name" := GenJnlLine.GETRANGEMAX("Journal Template Name");
@@ -199,6 +201,15 @@
       GenJnlBatch.FILTERGROUP(2);
       GenJnlBatch.SETRANGE("Journal Template Name",GenJnlBatch."Journal Template Name");
       GenJnlBatch.FILTERGROUP(0);
+      // gbedv EA -------------------------------------------------- BEGIN
+      GenJnlTemplate.GET(GenJnlBatch."Journal Template Name");
+      IF GenJnlTemplate."Application Method" = GenJnlTemplate."Application Method"::Extended THEN BEGIN
+        IF PAGE.RUNMODAL(PAGE::"Ext. General Journal Batches",GenJnlBatch) = ACTION::LookupOK THEN BEGIN
+          CurrentJnlBatchName := GenJnlBatch.Name;
+          SetName(CurrentJnlBatchName,GenJnlLine);
+        END;
+      END ELSE
+      // gbedv EA -------------------------------------------------- END
       IF PAGE.RUNMODAL(0,GenJnlBatch) = ACTION::LookupOK THEN BEGIN
         CurrentJnlBatchName := GenJnlBatch.Name;
         SetName(CurrentJnlBatchName,GenJnlLine);
@@ -302,6 +313,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.12.12   Function LookupName
+      -----------------------------------------------------
+    }
     END.
   }
 }

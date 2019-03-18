@@ -1,0 +1,107 @@
+﻿OBJECT Table 5407800 File Transfer Log Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,FT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dateiübertragungen-Protokolleintrag;
+               ENU=File Transfers Log Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;BigInteger    ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Transfer Type       ;Option        ;CaptionML=[DEU=Übertragungsart;
+                                                              ENU=Transfer Type];
+                                                   OptionCaptionML=[DEU=" ,Lokal,FTP,FTPS,SFTP";
+                                                                    ENU=" ,Local,FTP,FTPS,SFTP"];
+                                                   OptionString=[ ,Local,FTP,FTPS,SFTP] }
+    { 3   ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 4   ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
+                                                              ENU=Line No.] }
+    { 5   ;   ;Server              ;Text30        ;CaptionML=[DEU=Server;
+                                                              ENU=Server] }
+    { 6   ;   ;Port                ;Integer       ;CaptionML=[DEU=Port;
+                                                              ENU=Port];
+                                                   MinValue=0;
+                                                   MaxValue=65535 }
+    { 8   ;   ;Local Folder        ;Text250       ;CaptionML=[DEU=Lokales Verzeichnis;
+                                                              ENU=Local Folder] }
+    { 9   ;   ;Remote Folder       ;Text250       ;CaptionML=[DEU=Entferntes Verzeichnis;
+                                                              ENU=Remote Folder] }
+    { 10  ;   ;Filename            ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename] }
+    { 11  ;   ;File Date           ;Date          ;CaptionML=[DEU=Dateidatum;
+                                                              ENU=File Date] }
+    { 12  ;   ;File Time           ;Time          ;CaptionML=[DEU=Dateizeit;
+                                                              ENU=File Time] }
+    { 13  ;   ;File Moved          ;Boolean       ;CaptionML=[DEU=Datei verschoben;
+                                                              ENU="File moved "] }
+    { 14  ;   ;Event Date          ;Date          ;CaptionML=[DEU=Vorgangsdatum;
+                                                              ENU=Event Date] }
+    { 15  ;   ;Event Time          ;Time          ;CaptionML=[DEU=Vorgangszeit;
+                                                              ENU=Event Time] }
+    { 16  ;   ;Locale MD5-Checksum ;Code32        ;CaptionML=[DEU=Lokale Prüfsumme (MD5);
+                                                              ENU=Locale MD5-Checksum] }
+    { 17  ;   ;Remote MD5-Checksum ;Code32        ;CaptionML=[DEU=Entfernte Prüfsumme (MD5);
+                                                              ENU=Remote MD5-Checksum] }
+    { 19  ;   ;Start Time          ;DateTime      ;CaptionML=[DEU=Startzeit;
+                                                              ENU=Start Time] }
+    { 20  ;   ;End Time            ;DateTime      ;CaptionML=[DEU=Endzeit;
+                                                              ENU=End Time] }
+    { 21  ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 22  ;   ;Error Text          ;Text250       ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 23  ;   ;Successfully Transfered;Boolean    ;CaptionML=[DEU=Erfolgreich übertragen;
+                                                              ENU=Successfully transfered] }
+    { 24  ;   ;Transfered by User ID;Code50       ;CaptionML=[DEU=Übertragen von Benutzer;
+                                                              ENU=Transfered by User ID];
+                                                   Editable=No }
+    { 25  ;   ;Target Type         ;Integer       ;CaptionML=[DEU=Zielart;
+                                                              ENU=Target Type] }
+    { 26  ;   ;Target Subtype      ;Option        ;CaptionML=[DEU=Zielunterart;
+                                                              ENU=Target Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9 }
+    { 27  ;   ;Target No.          ;Code20        ;CaptionML=[DEU=Zielnr.;
+                                                              ENU=Target No.] }
+    { 28  ;   ;Event No.           ;Integer       ;CaptionML=DEU=Vorgangsnr. }
+    { 29  ;   ;Processed           ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Processed] }
+    { 30  ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Senden,Empfangen;
+                                                                    ENU=Send,Receive];
+                                                   OptionString=Send,Receive }
+    { 31  ;   ;Overwrite Allowed   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Überschreiben erlaubt;
+                                                              ENU=Overwrite Allowed] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Source No.,Source Line No.,Event Date,Has Error }
+    {    ;Target Type,Target Subtype,Target No.    }
+    {    ;Event No.,Event Date                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

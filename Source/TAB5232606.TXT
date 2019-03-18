@@ -1,0 +1,44 @@
+﻿OBJECT Table 5232606 FREE TABLE 1
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,IC;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company             ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 11  ;   ;Errors              ;Integer       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Errors];
+                                                   BlankZero=Yes }
+    { 12  ;   ;Queue               ;Integer       ;CaptionML=[DEU=Warteschlange;
+                                                              ENU=Queue];
+                                                   BlankZero=Yes }
+    { 13  ;   ;Handled Transactions;Integer       ;CaptionML=[DEU=Bearb. Transaktionen;
+                                                              ENU=Handled Transactions];
+                                                   BlankZero=Yes }
+  }
+  KEYS
+  {
+    {    ;Company                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Objekt kann gelöscht / neu verwendet werden, da dies in der Tabelle 5232609 aufgegangen ist
+    }
+    END.
+  }
+}
+

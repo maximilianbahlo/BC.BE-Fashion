@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.17501,OPP11.00;
   }
   PROPERTIES
   {
@@ -67,7 +67,48 @@
         UNTIL TempCustLedgEntry.NEXT = 0;
     END;
 
+    PROCEDURE "++++OPplus++++"@5157803();
     BEGIN
+    END;
+
+    PROCEDURE SetReopenID@5157802(VAR CustLedgEntry@5157803 : Record 21;AppliesToID@5157802 : Code[50]);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      CustLedgEntry.LOCKTABLE;
+      IF CustLedgEntry.FINDSET(TRUE) THEN BEGIN
+        // Make Reopen-to ID
+        IF CustLedgEntry."Reopen-to ID" <> '' THEN
+          CustEntryApplID := ''
+        ELSE BEGIN
+          CustEntryApplID := AppliesToID;
+          IF CustEntryApplID = '' THEN BEGIN
+            CustEntryApplID := USERID;
+            IF CustEntryApplID = '' THEN
+              CustEntryApplID := '***';
+          END;
+        END;
+
+        // Set Reopen-to ID
+        REPEAT
+          CustLedgEntry.TESTFIELD(Open,FALSE);
+          CustLedgEntry."Reopen-to ID" := CustEntryApplID;
+          CustLedgEntry.MODIFY;
+        UNTIL CustLedgEntry.NEXT = 0;
+      END;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   29.04.10   Extended Application
+                      - New Function
+      -----------------------------------------------------
+    }
     END.
   }
 }

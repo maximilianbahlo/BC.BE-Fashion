@@ -1,0 +1,112 @@
+﻿OBJECT Page 5053540 JSON Data Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.08.17;
+    Time=15:18:22;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=JSON Daten Karte;
+               ENU=JSON Data Card;
+               DES=JSON Daten Karte;
+               DEA=JSON Daten Karte];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053538;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 // TC100041
+                 ParseJson();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300004;1 ;Action    ;
+                      Name=ParseJson;
+                      CaptionML=[DEU=JSON-Text auswerten;
+                                 ENU=Parse JSON text;
+                                 DES=JSON-Text auswerten;
+                                 DEA=JSON-Text auswerten];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Process;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 // TC100041 +++
+                                 //IF NOT CurrPage.JSONDataSubPage.PAGE.Populate(Json_G, ErrorMessage_L) THEN BEGIN
+                                 //  ERROR(ErrorMessage_L);
+                                 //END;
+                                 ParseJson();
+                                 // TC100041 ---
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                Name=Json;
+                CaptionML=[DEU=JSON-Text;
+                           ENU=JSON String;
+                           DES=JSON-Text;
+                           DEA=JSON-Text];
+                SourceExpr=Json_G;
+                MultiLine=Yes }
+
+    { 1117300006;1;Part   ;
+                Name=JSONDataSubPage;
+                CaptionML=[DEU=Ergebnis;
+                           ENU=Result;
+                           DES=Ergebnis;
+                           DEA=Ergebnis];
+                PagePartID=Page5053541;
+                Editable=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      Json_G@1117300000 : Text;
+
+    PROCEDURE SetJson@1117300000(Json_P@1117300000 : Text);
+    BEGIN
+      // @SetJson()
+      // TC100041
+      Json_G := Json_P;
+    END;
+
+    LOCAL PROCEDURE ParseJson@1117300001();
+    VAR
+      JsonDataTemp_LT@1117300001 : TEMPORARY Record 5053538;
+      ErrorMessage_L@1117300000 : Text;
+    BEGIN
+      // @ParseJson()
+      // TC100041
+      IF NOT CurrPage.JSONDataSubPage.PAGE.Populate(Json_G, ErrorMessage_L) THEN BEGIN
+        ERROR(ErrorMessage_L);
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100039
+      TC100041
+    }
+    END.
+  }
+}
+

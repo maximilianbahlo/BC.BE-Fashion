@@ -4,7 +4,7 @@
   {
     Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,FN;
   }
   PROPERTIES
   {
@@ -26,7 +26,9 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      Image=EditLines;
+                      Promoted=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process;
                       OnAction=VAR
                                  PageManagement@1000 : Codeunit 700;
                                BEGIN
@@ -43,9 +45,6 @@
     { 1   ;1   ;Group     ;
                 GroupType=Repeater }
 
-    { 3   ;2   ;Field     ;
-                SourceExpr="No." }
-
     { 2   ;2   ;Field     ;
                 SourceExpr="Version No." }
 
@@ -60,6 +59,12 @@
 
     { 57  ;2   ;Field     ;
                 SourceExpr="Interaction Exist" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Deleted manually" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No." }
 
     { 12  ;2   ;Field     ;
                 SourceExpr="Sell-to Customer No." }

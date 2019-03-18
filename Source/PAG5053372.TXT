@@ -1,0 +1,85 @@
+﻿OBJECT Page 5053372 POS Import Tender Ln SubPage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Import Zahlungsmittel SubPage;
+               ENU=POS Import Tender Ln SubPage;
+               ESP=POS importación SubPage efectivo;
+               FRA=POS importation en espèces SubPage;
+               ITA=POS Import contanti SubPage;
+               DES=POS Import Zahlungsmittel SubPage;
+               DEA=POS Import Zahlungsmittel SubPage];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053256;
+    PageType=ListPart;
+    RefreshOnActivate=No;
+    ShowFilter=No;
+    OnOpenPage=VAR
+                 Tender_LT@1117300000 : Record 5053256;
+               BEGIN
+               END;
+
+    OnAfterGetRecord=VAR
+                       Tender_LT@1117300000 : Record 5053256;
+                     BEGIN
+                       SETRANGE("Tender-Filter",FORMAT(Tender));
+                       CALCFIELDS("Tender-Turnover (Day)");
+                       "Tender-Turnover (Day)" *= -1;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Tender }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Tender Group" }
+
+    { 1117300005;2;Field  ;
+                CaptionML=[DEU=Umsatz (Tag);
+                           ENU=Turnover (Day);
+                           ESP=Volumen de negocios (días);
+                           FRA=Chiffre d'affaires (jours);
+                           ITA=Turnover (giorni);
+                           DES=Umsatz (Tag);
+                           DEA=Umsatz (Tag)];
+                SourceExpr="Tender-Turnover (Day)" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="G/L Account" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Withdrawal G/L Account" }
+
+  }
+  CODE
+  {
+    VAR
+      DateFilter_G@1117300001 : Date;
+      POSProcessNo_G@1117300000 : Integer;
+      Sum@1117300002 : Decimal;
+
+    BEGIN
+    END.
+  }
+}
+

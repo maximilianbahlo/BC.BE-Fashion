@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,OPP11.00;
   }
   PROPERTIES
   {
@@ -143,6 +143,14 @@
                                                               ENU=Certificate of Supply Required] }
     { 17  ;   ;Tax Category        ;Code10        ;CaptionML=[DEU=Steuerkategorie;
                                                               ENU=Tax Category] }
+    { 5157882;;Income Date VAT Post. Grp.;Code10  ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MwSt. Prod. Grp. Folgemonat;
+                                                              ENU=Income Date VAT Post. Grp.];
+                                                   Description=TAX }
+    { 5157883;;Shift Posting Type Sales/Purch;Boolean;
+                                                   CaptionML=[DEU=Buchungsart Einkauf/Verkauf drehen;
+                                                              ENU=Shift Posting Type Sales/Purch];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -258,6 +266,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

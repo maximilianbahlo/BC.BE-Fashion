@@ -1,0 +1,319 @@
+﻿OBJECT Page 5407540 Transfer Order Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umlagerungsstatistik;
+               ENU=Transfer Order Statistik];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407540;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 RESET;
+               END;
+
+    OnFindRecord=VAR
+                   Found_L@71500 : Boolean;
+                 BEGIN
+                   TransferOrderStatistic_GTT.COPY(Rec);
+                   Found_L := TransferOrderStatistic_GTT.FIND(Which);
+                   Rec := TransferOrderStatistic_GTT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@71500 : Integer;
+                 BEGIN
+                   TransferOrderStatistic_GTT.COPY(Rec);
+                   ResultSteps_L := TransferOrderStatistic_GTT.NEXT(Steps);
+                   Rec := TransferOrderStatistic_GTT;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       CalcValues;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079253 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079252 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einkaufsbestellungsstatistik;
+                                 ENU=&Purchase Order Statistic] }
+      { 5079251 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Umlagerung;
+                                 ENU=Transfer Order];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenReleatedTransferDocument(Rec);
+                               END;
+                                }
+      { 5079250 ;2   ;Action    ;
+                      CaptionML=[DEU=Umlagerungszeilen;
+                                 ENU=Transfer Order Lines];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SourceDocLine;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OpenReleatedTransferLines(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079249;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079248;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079247;2;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Transfer-from Code" }
+
+    { 5079245;2;Field     ;
+                SourceExpr="Transfer-from Name";
+                Visible=FALSE }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Transfer-from Name 2";
+                Visible=FALSE }
+
+    { 5079243;2;Field     ;
+                SourceExpr="Transfer-from Address";
+                Visible=FALSE }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Transfer-from Address 2";
+                Visible=FALSE }
+
+    { 5079241;2;Field     ;
+                SourceExpr="Transfer-from Post Code";
+                Visible=FALSE }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Transfer-from City" }
+
+    { 5079239;2;Field     ;
+                SourceExpr="Trsf.-from Country/Region Code" }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Transfer-to Code" }
+
+    { 5079237;2;Field     ;
+                SourceExpr="Transfer-to Name";
+                Visible=FALSE }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Transfer-to Name 2";
+                Visible=FALSE }
+
+    { 5079235;2;Field     ;
+                SourceExpr="Transfer-to Address";
+                Visible=FALSE }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Transfer-to Address 2";
+                Visible=FALSE }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Transfer-to Post Code";
+                Visible=FALSE }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Transfer-to City" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Trsf.-to Country/Region Code" }
+
+    { 5079230;2;Field     ;
+                SourceExpr=Status;
+                Visible=FALSE }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Order Season";
+                Visible=FALSE }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Item Description 2";
+                Visible=FALSE }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079223;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Shipment Date" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Receipt Date" }
+
+    { 5079219;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Outstanding Quantity" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Quantity Shipped" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Quantity Received" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Quantity in Whs. Shipment" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Quantity in Whs. Receipt" }
+
+    { 5079213;1;Group     ;
+                CaptionML=[DEU=Summe;
+                           ENU=Total];
+                GroupType=Group }
+
+    { 5079212;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5079211;3;Group     ;
+                CaptionML=[DEU=Gesamt;
+                           ENU=Total] }
+
+    { 5079210;4;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityTotal_G;
+                Editable=FALSE }
+
+    { 5079209;4;Field     ;
+                Name=TempValue1;
+                CaptionML=DEU=Betrag;
+                BlankZero=Yes;
+                SourceExpr=TempValue_G;
+                Editable=false }
+
+    { 5079208;3;Group     ;
+                CaptionML=[DEU=Rest Umlagerung;
+                           ENU=Outst. Transfer Order];
+                GroupType=Group }
+
+    { 5079207;4;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityOutstanding_G;
+                Editable=FALSE }
+
+    { 5079206;4;Field     ;
+                Name=TempValue2;
+                CaptionML=DEU=Betrag;
+                BlankZero=Yes;
+                SourceExpr=TempValue_G;
+                Editable=false }
+
+    { 5079205;3;Group     ;
+                CaptionML=[DEU=geb. Umlagerungsausgang;
+                           ENU=Posted Transfer Shipment] }
+
+    { 5079204;4;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityShipped_G;
+                Editable=FALSE }
+
+    { 5079203;4;Field     ;
+                Name=TempValue3;
+                CaptionML=DEU=Betrag;
+                BlankZero=Yes;
+                SourceExpr=TempValue_G;
+                Editable=false }
+
+    { 5079202;3;Group     ;
+                CaptionML=[DEU=geb. Umlagerungseingang;
+                           ENU=geb. Umlagerungseingang] }
+
+    { 5079201;4;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=QuantityReceived_G;
+                Editable=FALSE }
+
+    { 5079200;4;Field     ;
+                Name=TempValue4;
+                CaptionML=DEU=Betrag;
+                BlankZero=Yes;
+                SourceExpr=TempValue_G;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      TransferOrderStatistic_GTT@5079205 : TEMPORARY Record 5407540;
+      QuantityTotal_G@5079204 : Decimal;
+      QuantityOutstanding_G@5079203 : Decimal;
+      QuantityShipped_G@5079202 : Decimal;
+      QuantityReceived_G@5079201 : Decimal;
+      TempValue_G@5079200 : Decimal;
+
+    PROCEDURE CopyTempRec@5079201(VAR TransferOrderStatistic_PT@5079200 : Record 5407540);
+    BEGIN
+      TransferOrderStatistic_GTT.COPY(TransferOrderStatistic_PT,TRUE);
+    END;
+
+    PROCEDURE CalcValues@5079200();
+    BEGIN
+      TransferOrderStatistic_GTT.CALCSUMS(Quantity,"Outstanding Quantity","Quantity Shipped","Quantity Received");
+
+      QuantityTotal_G := Quantity;
+      QuantityOutstanding_G := "Outstanding Quantity";
+      QuantityShipped_G := "Quantity Shipped";
+      QuantityReceived_G := "Quantity Received";
+    END;
+
+    BEGIN
+    {
+      BEDAV OL FL 10.11.14 Objekt NEU
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=01.05.16;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,FN9.02,WHS;
   }
   PROPERTIES
   {
@@ -187,6 +187,47 @@
     { 7312;   ;Special Equipment Code;Code10      ;TableRelation="Special Equipment";
                                                    CaptionML=[DEU=Lagerhilfsmittelcode;
                                                               ENU=Special Equipment Code] }
+    { 5232650;;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Text001_L@1117300001 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig!;ENU=No. 2 is not unique!';
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2];
+                                                   Description=FN WHS }
+    { 5232651;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=colore];
+                                                   Description=FN WHS BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5232652;;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=unità di misura];
+                                                   Description=FN WHS }
+    { 5232653;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN WHS }
+    { 5232654;;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=FN WHS BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 5232655;;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code];
+                                                   Description=FN WHS }
+    { 5232659;;Process Type        ;Option        ;CaptionML=[DEU=Prozesstyp;
+                                                              ENU=Process Type];
+                                                   OptionCaptionML=[DEU=Einlagerung,Nachschub;
+                                                                    ENU=Storage,Whse. Replenishment];
+                                                   OptionString=Storage,Whse. Replenishment;
+                                                   Description=FN WHS }
+    { 5232660;;Container No.       ;Code20        ;CaptionML=[DEU=Behälter Nr.;
+                                                              ENU=Container No.];
+                                                   Description=FN WHS FL 19.02.16 }
   }
   KEYS
   {
@@ -323,6 +364,12 @@
     END;
 
     BEGIN
+    {
+      Fashion WHS
+
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
     END.
   }
 }

@@ -1,0 +1,64 @@
+﻿OBJECT XMLport 76002 OV Objects
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.07.13;
+    Time=10:47:07;
+    Version List=BSF;
+  }
+  PROPERTIES
+  {
+    Direction=Export;
+    OnPreXMLport=VAR
+                   Object_LT@1117300003 : Record 2000000001;
+                   FileName_L@1117300005 : Text;
+                   File_L@1117300002 : File;
+                   InStream_L@1117300004 : InStream;
+                 BEGIN
+                   File_L.CREATETEMPFILE;
+                   File_L.TEXTMODE(TRUE);
+                   Object_LT.SETRANGE(Type,Object_LT.Type::Table,Object_LT.Type::Query);
+                   IF Object_LT.FINDSET THEN REPEAT
+                     File_L.WRITE('^*~'+FORMAT(Object_LT.Type)       +'^*~,'+
+                                  '^*~'+FORMAT(Object_LT.ID)         +'^*~,'+
+                                  '^*~'+Object_LT.Name               +'^*~,'+
+                                  '^*~'+FORMAT(Object_LT.Modified)   +'^*~,'+
+                                  '^*~'+FORMAT(Object_LT."BLOB Size")+'^*~,'+
+                                  '^*~'+FORMAT(Object_LT.Date)       +'^*~,'+
+                                  '^*~'+FORMAT(Object_LT.Time)       +'^*~,'+
+                                  '^*~'+Object_LT."Version List"     +'^*~,'+
+                                  '^*~'+Object_LT.Caption            +'^*~');
+                   UNTIL Object_LT.NEXT=0;
+                   File_L.CREATEINSTREAM(InStream_L);
+                   FileName_L := COPYSTR(currXMLport.FILENAME,1,STRLEN(currXMLport.FILENAME)-3)+'TXT';
+                   DOWNLOADFROMSTREAM(InStream_L,'Download OV File','','Text File *.txt| *.txt',FileName_L);
+                   File_L.CLOSE;
+                   currXMLport.QUIT;
+                 END;
+
+  }
+  ELEMENTS
+  {
+    { [{731B0129-B1A6-494B-BFA8-73E8B545AF0F}];  ;Code                ;Element ;Text     }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

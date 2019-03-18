@@ -1,0 +1,336 @@
+﻿OBJECT Page 5053371 Open POS Import List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=offene Kassen-Importe;
+               ENU=open POS Import;
+               ESP=las importaciones de caja abierta;
+               FRA=Ouvert les importations en espèces;
+               ITA=le importazioni di cassa Aperte;
+               DES=offene Kassen-Importe;
+               DEA=offene Kassen-Importe];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5053308;
+    SourceTableView=SORTING(Location,POS,Date,POS Document No.)
+                    ORDER(Ascending)
+                    WHERE(Status=FILTER(<>Processed));
+    PageType=List;
+    CardPageID=POS Import Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Archiv,Navigate;
+                                ENU=new,Process,Reports,Archive,Navigate;
+                                ESP=Nueva operación, informes, archivos, navegar;
+                                FRA=De nouvelles opérations, des rapports, des archives, Navigation;
+                                ITA=Nuove, funzionamento, relazioni, archivi, Naviga;
+                                DES=Neu,Vorgang,Berichte,Archiv,Navigate;
+                                DEA=Neu,Vorgang,Berichte,Archiv,Navigate];
+    OnOpenPage=VAR
+                 POSGenJnlErrorText_LT@1117300000 : Record 5053347;
+                 POSFinanceManagement_LC@1117300001 : Codeunit 5053340;
+               BEGIN
+                 SELECTLATESTVERSION;
+                 POSFinanceManagement_LC.ValidateList(FALSE);
+
+                 POSFinanceManagement_LC.SetNoteExist;
+
+                 SELECTLATESTVERSION;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetColor;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     CurrPage.UPDATE;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300012;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300013;1 ;Action    ;
+                      Name=Posting;
+                      CaptionML=[DEU=Buchen (automatisch);
+                                 ENU=Posting (automatic);
+                                 ESP=Libro (automático);
+                                 FRA=Livre (automatique);
+                                 ITA=Libro (automatico);
+                                 DES=Buchen (automatisch);
+                                 DEA=Buchen (automatisch)];
+                      Promoted=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PostPOSImportJournal_LC@72301 : Codeunit 5053347;
+                                 POSImportPosting_LC@1117300000 : Codeunit 5053344;
+                                 Text001_L@1117300001 : TextConst 'DEU=Möchten Sie wirklich alle fehlerfreien Kassen-Importe buchen?;ENU=Do you really want to post the correct imports?;ESP=¿Seguro que deseas reservar todos los depósitos importaciones claras?;FRA=Voulez-vous vraiment réserver toutes les importations de trésorerie claires?;ITA=╘ certo di voler prenotare tutti i cash-importazioni chiare?;DES=Möchten Sie wirklich alle fehlerfreien Kassen-Importe buchen?;DEA=Möchten Sie wirklich alle fehlerfreien Kassen-Importe buchen?';
+                               BEGIN
+
+                                 SELECTLATESTVERSION;
+                                 IF NOT CONFIRM(Text001_L,FALSE) THEN
+                                   EXIT;
+                                 POSImportPosting_LC.RUN;
+                               END;
+                                }
+      { 1117300030;1 ;Action    ;
+                      Name=Post Batch;
+                      CaptionML=[DEU=&Stapelbuchen;
+                                 ENU=Post &Batch;
+                                 ESP=pila de libro;
+                                 FRA=pile de livre;
+                                 ITA=pila di libro;
+                                 DES=&Stapelbuchen;
+                                 DEA=&Stapelbuchen];
+                      Promoted=Yes;
+                      Image=PostBatch;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSImportPosting_LC@1117300000 : Codeunit 5053344;
+                                 Text001_L@1117300001 : TextConst 'DEU=Möchten Sie wirklich die ausgewählten Kassen-Importe buchen?;ENU=Do you really want to post the selected imports?;ESP=¿Seguro que deseas reservar las importaciones de punto de venta seleccionados?;FRA=Voulez-vous vraiment réserver les importations de point de vente sélectionnés?;ITA=╘ certo di voler prenotare le importazioni POS selezionati?;DES=Möchten Sie wirklich die ausgewählten Kassen-Importe buchen?;DEA=Möchten Sie wirklich die ausgewählten Kassen-Importe buchen?';
+                                 POSImportJournalonlinePOS_LT@1117300002 : Record 5053308;
+                                 POSImportJournalonlinePOS2_LT@1117300004 : Record 5053308;
+                                 POSImportJournalonlinePOS3_LT@1117300005 : Record 5053308;
+                               BEGIN
+                                 IF Rec.GETFILTERS() <> '' THEN
+                                   POSImportJournalonlinePOS_LT.COPYFILTERS(Rec)
+                                 ELSE
+                                   CurrPage.SETSELECTIONFILTER(POSImportJournalonlinePOS_LT);
+
+                                 IF NOT CONFIRM(Text001_L,FALSE) THEN
+                                   EXIT;
+
+                                 WITH POSImportJournalonlinePOS_LT DO BEGIN
+                                   IF FINDSET THEN BEGIN
+                                     REPEAT
+                                       IF POSImportJournalonlinePOS2_LT.GET(Location,POS,Date,"POS Document No.") THEN BEGIN
+                                         POSImportJournalonlinePOS2_LT.ValidateStatus(TRUE,TRUE);
+                                         IF (POSImportJournalonlinePOS3_LT.GET(Location,POS,Date,"POS Document No.")) AND (POSImportJournalonlinePOS3_LT.Status <> POSImportJournalonlinePOS3_LT.Status::Error) THEN
+                                           POSImportPosting_LC.Posting(POSImportJournalonlinePOS3_LT);
+                                       END;
+                                     UNTIL POSImportJournalonlinePOS_LT.NEXT = 0;
+                                   END;
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300020;1 ;Action    ;
+                      Name=ValidateStatus;
+                      CaptionML=[DEU=Status prüfen;
+                                 ENU=Validate Status;
+                                 ESP=Verificar estado;
+                                 FRA=Vérifier l'état;
+                                 ITA=Verifica stato;
+                                 DES=Status prüfen;
+                                 DEA=Status prüfen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Completed;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSFinanceManagement_LC@1117300000 : Codeunit 5053340;
+                               BEGIN
+                                 POSFinanceManagement_LC.ValidateList(TRUE);
+                               END;
+                                }
+      { 1117300019;1 ;Action    ;
+                      Name=WWS Check;
+                      CaptionML=[DEU=ERP Buchungsübersicht;
+                                 ENU=ERP Checklist;
+                                 ESP=ERP resumen de la reserva;
+                                 FRA=Résumé de la réservation ERP;
+                                 ITA=ERP sintesi di prenotazione;
+                                 DES=ERP Buchungsübersicht;
+                                 DEA=ERP Buchungsübersicht];
+                      RunObject=Report 5053342;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1117300021;1 ;Action    ;
+                      Name=SetBalanceforPOSInvoices;
+                      CaptionML=[DEU=Fibu Ausgleich mit Beleg setzen;
+                                 ENU=Set Balance for POS Invoices;
+                                 ESP=poner equilibrio FIBU con la evidencia;
+                                 FRA=mettre l'équilibre FIBU avec des preuves;
+                                 ITA=mettere equilibrio Fibu con evidenza;
+                                 DES=Fibu Ausgleich mit Beleg setzen;
+                                 DEA=Fibu Ausgleich mit Beleg setzen];
+                      Promoted=Yes;
+                      Image=ChangeBatch;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 POSImportJournalonlinePOS_LT@1117300000 : Record 5053308;
+                               BEGIN
+                                 POSImportJournalonlinePOS_LT.RESET;
+                                 REPORT.RUNMODAL(5053263,FALSE,FALSE,POSImportJournalonlinePOS_LT);
+                               END;
+                                }
+      { 1117300028;1 ;ActionGroup;
+                      CaptionML=[DEU=Suche;
+                                 ENU=Search;
+                                 ESP=búsqueda;
+                                 FRA=recherche;
+                                 ITA=ricerca;
+                                 DES=Suche;
+                                 DEA=Suche] }
+      { 1117300027;1 ;Action    ;
+                      CaptionML=[DEU=Konten Schnellsuche;
+                                 ENU=Account Search;
+                                 ESP=Cuentas Búsqueda Rápida;
+                                 FRA=Comptes Recherche rapide;
+                                 ITA=Conti Ricerca veloce;
+                                 DES=Konten Schnellsuche;
+                                 DEA=Konten Schnellsuche];
+                      RunObject=Page 5053390;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShowMatrix;
+                      PromotedCategory=Category4 }
+      { 1117300026;1 ;ActionGroup;
+                      CaptionML=[DEU=Berichte;
+                                 ENU=Reports;
+                                 ESP=informes;
+                                 FRA=rapports;
+                                 ITA=rapporti;
+                                 DES=Berichte;
+                                 DEA=Berichte] }
+      { 1117300025;2 ;Action    ;
+                      Name=Besides Jorunal Report;
+                      CaptionML=[DEU=Nebenbuch Bericht;
+                                 ENU=Besides Journal Report;
+                                 ESP=Informe del libro subridor;
+                                 FRA=Prochain rapport du livre;
+                                 ITA=Prossimo rapporto book;
+                                 DES=Nebenbuch Bericht;
+                                 DEA=Nebenbuch Bericht];
+                      RunObject=Report 5053343;
+                      Promoted=Yes;
+                      Image=report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 POSBesidesJournalLine_LT@1117300000 : Record 5053341;
+                               BEGIN
+                               END;
+                                }
+      { 1117300024;2 ;Action    ;
+                      Name=Difference Report;
+                      CaptionML=[DEU=Differenzbericht;
+                                 ENU=Difference Report;
+                                 ESP=informe de diferencias;
+                                 FRA=rapport de différence;
+                                 ITA=rapporto di differenza;
+                                 DES=Differenzbericht;
+                                 DEA=Differenzbericht];
+                      RunObject=Report 5053344;
+                      Promoted=Yes;
+                      Image=report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 POSImportJournalonlinePOS_LT@1117300000 : Record 5053308;
+                               BEGIN
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location;
+                StyleExpr=StyleText_G }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS;
+                StyleExpr=StyleText_G }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Date;
+                StyleExpr=StyleText_G }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Clock Time";
+                StyleExpr=StyleText_G }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="POS Document No.";
+                StyleExpr=StyleText_G }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Created (Date)";
+                StyleExpr=StyleText_G }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Created (Time)";
+                StyleExpr=StyleText_G }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Balance;
+                StyleExpr=StyleText_G }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Balance Paymenttypes";
+                StyleExpr=StyleText_G }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Reset Status";
+                Visible=false;
+                StyleExpr=StyleText_G }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Posting Error";
+                StyleExpr=StyleText_G }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=ErrorLines;
+                StyleExpr=StyleText_G }
+
+    { 1117300023;2;Field  ;
+                SourceExpr=ErrorLinesPOSCheck;
+                StyleExpr=StyleText_G }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Note exist" }
+
+    { 1117300009;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300010;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 1117300011;1;Part   ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      StyleText_G@1117300000 : Text;
+
+    PROCEDURE SetColor@1117300000();
+    BEGIN
+      CASE Status OF
+        Status::Error : StyleText_G := 'Unfavorable';
+        Status::Check : StyleText_G := 'StrongAccent';
+        Status::Open  : StyleText_G := 'Favorable';
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

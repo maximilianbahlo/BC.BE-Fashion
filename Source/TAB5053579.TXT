@@ -1,0 +1,146 @@
+﻿OBJECT Table 5053579 Archiv EnterpriseStoreManager
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               ArchivEnterpriseStoreManager_Last.RESET();
+               IF ArchivEnterpriseStoreManager_Last.FINDLAST() THEN
+                 "Entry No." := ArchivEnterpriseStoreManager_Last."Entry No." + 1
+               ELSE
+                 "Entry No." := 1;
+             END;
+
+    CaptionML=[DEU=Archiv EnterpriseStoreManager;
+               ENU=Archiv EnterpriseStoreManager;
+               ESP=Archiv EnterpriseStoreManager;
+               FRA=Archiv EnterpriseStoreManager;
+               ITA=Archiv EnterpriseStoreManager;
+               DES=Archiv EnterpriseStoreManager;
+               DEA=Archiv EnterpriseStoreManager];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.;
+                                                              ESP=Ser.;
+                                                              FRA=Ser.;
+                                                              ITA=Ser.;
+                                                              DES=Lfd. Nr.;
+                                                              DEA=Lfd. Nr.] }
+    { 2   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 3   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 4   ;   ;Table ID            ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
+                                                   OnValidate=VAR
+                                                                AllObj_LT@1117300000 : Record 2000000038;
+                                                              BEGIN
+                                                                IF "Table ID" <> 0 THEN BEGIN
+                                                                  AllObj_LT.RESET();
+                                                                  AllObj_LT.SETRANGE("Object Type",AllObj_LT."Object Type"::Table);
+                                                                  AllObj_LT.SETRANGE("Object ID","Table ID");
+                                                                  IF AllObj_LT.FINDFIRST() THEN
+                                                                    "Table Name" := AllObj_LT."Object Name";
+                                                                END;
+                                                              END;
+                                                               }
+    { 5   ;   ;Field ID            ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table ID),
+                                                                                  Enabled=CONST(Yes),
+                                                                                  Class=CONST(Normal));
+                                                   OnValidate=VAR
+                                                                Field_LT@1117300000 : Record 2000000041;
+                                                              BEGIN
+                                                                IF "Field ID" <> 0 THEN BEGIN
+                                                                  IF Field_LT.GET("Table ID","Field ID") THEN
+                                                                    "Field Name"  := Field_LT.FieldName
+                                                                  ELSE
+                                                                  "Field Name"  := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Feld;
+                                                              ENU=Field;
+                                                              ESP=campo;
+                                                              FRA=terrain;
+                                                              ITA=campo;
+                                                              DES=Feld;
+                                                              DEA=Feld] }
+    { 6   ;   ;Table Name          ;Text100        }
+    { 7   ;   ;Field Name          ;Text100        }
+    { 8   ;   ;Old Value           ;Text250       ;CaptionML=[DEU=alter Wert;
+                                                              ENU=Old Value;
+                                                              ESP=valor antiguo;
+                                                              FRA=ancienne valeur;
+                                                              ITA=vecchio valore;
+                                                              DES=alter Wert;
+                                                              DEA=alter Wert] }
+    { 9   ;   ;New Value           ;Text250       ;CaptionML=[DEU=neuer Wert;
+                                                              ENU=New Value;
+                                                              ESP=nuevo valor;
+                                                              FRA=nouvelle valeur;
+                                                              ITA=nuovo valore;
+                                                              DES=neuer Wert;
+                                                              DEA=neuer Wert] }
+    { 10  ;   ;User ID             ;Text50        ;CaptionML=[DEU=Benutzer ID;
+                                                              ENU=User ID;
+                                                              ESP=ID de usuario;
+                                                              FRA=ID utilisateur;
+                                                              ITA=ID utente;
+                                                              DES=Benutzer ID;
+                                                              DEA=Benutzer ID] }
+    { 11  ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 12  ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time;
+                                                              ESP=Hora reloj;
+                                                              FRA=Heure;
+                                                              ITA=Orario;
+                                                              DES=Zeit;
+                                                              DEA=Zeit] }
+    { 13  ;   ;ID                  ;Integer        }
+    { 14  ;   ;Reversal            ;Boolean       ;CaptionML=[DEU=Storno;
+                                                              ENU=Reversal;
+                                                              ESP=Anulación;
+                                                              FRA=Annulation;
+                                                              ITA=Storno;
+                                                              DES=Storno;
+                                                              DEA=Storno] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ArchivEnterpriseStoreManager_Last@1117300000 : Record 5053579;
+
+    BEGIN
+    END.
+  }
+}
+

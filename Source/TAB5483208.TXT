@@ -1,0 +1,60 @@
+﻿OBJECT Table 5483208 Installment Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=DELETE;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               InstallmentTemplateLines@5157802 : Record 5483209;
+             BEGIN
+               InstallmentTemplateLines.SETRANGE("Installment Template Type",Type);
+               InstallmentTemplateLines.SETRANGE("Installment Template",Code);
+               InstallmentTemplateLines.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Ratenzahlungsvorlage;
+               ENU=Installment Template];
+    LookupPageID=Page5483208;
+    DrillDownPageID=Page5483208;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Allgemein,Debitor,Kreditor;
+                                                                    ENU=General,Customer,Vendor];
+                                                   OptionString=General,Customer,Vendor }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code,Type                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

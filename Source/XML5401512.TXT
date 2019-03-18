@@ -1,0 +1,255 @@
+﻿OBJECT XMLport 5401512 BEM Item Variant Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.02.16;
+    Time=10:52:25;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    TransactionType=Browse;
+    CaptionML=[DEU=Artikelvariantenexport;
+               ENU=Item Variant Export];
+    Direction=Export;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+  }
+  ELEMENTS
+  {
+    { [{104EBDC2-9219-434E-B2AF-723FB4542956}];  ;ItemVariantsExport  ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{08AD9A8C-716B-4DE6-964E-5624D674D8D2}];1 ;ItemVariantExport   ;Element ;Table   ;
+                                                  SourceTable=Table5401;
+                                                  SourceTableView=SORTING(Field2,Field5079215,Field5079205,Field5079208);
+                                                  Temporary=Yes;
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             Item_LT@1117300000 : Record 27;
+                                                                             ColoursAssigned_LT@1117300002 : Record 5079216;
+                                                                             SizeRunsAssigned_LT@1117300001 : Record 5079206;
+                                                                             FashionSetup_LT@64201 : Record 5079200;
+                                                                             SalesPriceCalcMgt_LC@64203 : Codeunit 7000;
+                                                                             SalesLine_LTT@64202 : TEMPORARY Record 37;
+                                                                             ItemLedgerEntry_LT@5079200 : Record 32;
+                                                                             Convert_LN@5079201 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+                                                                             MemoryStream_LN@5079202 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+                                                                             Array_LN@5079204 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+                                                                             InStream_L@5079203 : InStream;
+                                                                           BEGIN
+                                                                             CLEAR(Item_LT);
+
+                                                                             //Item
+                                                                             Item_LT.SETRANGE("No.","Item Variant"."Item No.");
+                                                                             Item_LT.SETRANGE("Location Filter",LocationCode_G);
+                                                                             Item_LT.SETRANGE("Variant Filter","Item Variant".Code);
+                                                                             IF Item_LT.FINDFIRST THEN;
+                                                                             Item_LT.CALCFIELDS(Inventory);
+
+                                                                             //Internes Bild als Base64 ausgeben
+                                                                             {
+                                                                             Picture_G := '';
+                                                                             Item_LT.CALCFIELDS(Picture);
+                                                                             IF Item_LT.Picture.HASVALUE THEN BEGIN
+                                                                               Item_LT.Picture.CREATEINSTREAM(InStream_L);
+                                                                               MemoryStream_LN := MemoryStream_LN.MemoryStream();
+                                                                               COPYSTREAM(MemoryStream_LN,InStream_L);
+                                                                               Array_LN := MemoryStream_LN.GetBuffer();
+                                                                               Picture_G := Convert_LN.ToBase64String(Array_LN);
+                                                                             END;
+                                                                             }
+                                                                             //externen Bildpfad holen und eintragen (Artikelfarbe, wenn vorhanden, sonst Artikel, welcher auf der Karte angezeigt wird)
+                                                                             ImagePath_G := '';
+
+                                                                             Inventory_G := FORMAT(Item_LT.Inventory,0,'<Precision,0:0><Standard Format,1>');
+
+                                                                             Description_G := Item_LT.Description;
+                                                                             Brand_G := Item_LT.Brand;
+                                                                             Season_G := Item_LT.Season;
+                                                                             SeasonType_G := FORMAT(Item_LT."Season Type");
+                                                                             VendorItemNo_G := Item_LT."Vendor Item No.";
+
+                                                                             LastInventoryDate_G := FORMAT(Item_LT."Last Phys. Invt. Date");
+
+                                                                             //Colour
+                                                                             ColoursAssigned_LT.RESET;
+                                                                             ColoursAssigned_LT.SETRANGE("Item No.","Item Variant"."Item No.");
+                                                                             ColoursAssigned_LT.SETRANGE("Colour Code","Item Variant".Colour);
+                                                                             IF ColoursAssigned_LT.FINDFIRST THEN;
+
+                                                                             ColourDescription_G := ColoursAssigned_LT."Colour Description";
+
+                                                                             //SizeRun
+                                                                             SizeRunsAssigned_LT.RESET;
+                                                                             SizeRunsAssigned_LT.SETRANGE("Item No.","Item Variant"."Item No.");
+                                                                             SizeRunsAssigned_LT.SETRANGE("Size Run","Item Variant"."Size Run");
+                                                                             IF SizeRunsAssigned_LT.FINDFIRST THEN;
+
+                                                                             SizeRunDescription_G := SizeRunsAssigned_LT.Description;
+
+                                                                             //Price
+                                                                             FashionSetup_LT.GET;
+                                                                             SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,'',"Item Variant"."Item No.","Item Variant",'','',FashionSetup_LT."Retail Price Group",WORKDATE);
+                                                                             SalesPrice_G := FORMAT(SalesLine_LTT."Unit Price");
+                                                                             OriginGrossSalesPrice_G := FORMAT(SalesPriceCalcMgt_LC.GetGrossSalesPriceForLocation_FN(2{Item},"Item Variant"."Item No.","Item Variant".Code,LocationCode_G,WORKDATE));
+
+                                                                             FirstReceiptDate_G := '';
+                                                                             ItemLedgerEntry_LT.RESET;
+                                                                             ItemLedgerEntry_LT.SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Location Code","Posting Date");
+                                                                             ItemLedgerEntry_LT.SETRANGE("Item No.", "Item Variant"."Item No.");
+                                                                             ItemLedgerEntry_LT.SETRANGE("Variant Code","Item Variant".Code);
+                                                                             ItemLedgerEntry_LT.SETRANGE("Location Code", LocationCode_G);
+
+                                                                             IF ItemLedgerEntry_LT.FINDFIRST THEN
+                                                                               FirstReceiptDate_G := FORMAT(ItemLedgerEntry_LT."Posting Date");
+                                                                           END;
+                                                                            }
+
+    { [{B8737BB8-DA1C-4216-830C-F8CBD5B68E3F}];2 ;ItemNo              ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Item No. }
+
+    { [{8E4FDC23-D1BA-473F-B9D1-A758E985CBFE}];2 ;VariantCode         ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Code }
+
+    { [{C42E71FB-FD2A-49BD-81B0-3C5F212EE89F}];2 ;IsLot               ;Attribute;Text   ;
+                                                  VariableName=IsLot_G;
+                                                  Occurrence=Required }
+
+    { [{26D568FE-C35E-4C3C-B28B-A713D000B184}];2 ;SizeRunCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Size Run }
+
+    { [{9C6CB8C0-5324-4252-8178-D89904570C12}];2 ;SizeRunDescription  ;Element ;Text    ;
+                                                  VariableName=SizeRunDescription_G;
+                                                  MaxOccurs=Once }
+
+    { [{F65F83DA-BB80-40DC-9D12-0862EBC9CFA6}];2 ;SizeCode            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Size }
+
+    { [{07894524-36C6-47DE-936F-F8AC75D17479}];2 ;ColourCode          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Item Variant::Colour }
+
+    { [{FE2912BA-C9B1-47BC-BE1A-2A247770AD42}];2 ;ColourDescription   ;Element ;Text    ;
+                                                  VariableName=ColourDescription_G;
+                                                  MaxOccurs=Once }
+
+    { [{D8295139-F952-4654-B5F8-050DE546607F}];2 ;Description         ;Element ;Text    ;
+                                                  VariableName=Description_G;
+                                                  DataType=Text;
+                                                  MaxOccurs=Once }
+
+    { [{3D3EA290-B4DB-4A87-9208-EC78A2BF287E}];2 ;ImagePath           ;Element ;Text    ;
+                                                  VariableName=ImagePath_G;
+                                                  MaxOccurs=Once }
+
+    { [{86420A12-5713-48A7-BDB0-EE3536688657}];2 ;VendorItemNo        ;Element ;Text    ;
+                                                  VariableName=VendorItemNo_G;
+                                                  MaxOccurs=Once }
+
+    { [{E43F0499-A8EA-4814-BF96-72BBB7891CB6}];2 ;SeasonType          ;Element ;Text    ;
+                                                  VariableName=SeasonType_G;
+                                                  MaxOccurs=Once }
+
+    { [{23B3F67F-A82B-4006-BCFE-445562AD0CDF}];2 ;Season              ;Element ;Text    ;
+                                                  VariableName=Season_G;
+                                                  MaxOccurs=Once }
+
+    { [{B9BB91F9-E6E8-4715-95AB-37CEDCAF74A4}];2 ;Brand               ;Element ;Text    ;
+                                                  VariableName=Brand_G;
+                                                  MaxOccurs=Once }
+
+    { [{11FA7B22-63CF-4931-8254-A8F4369DE904}];2 ;InventoryByLocationCode;Element;Text  ;
+                                                  VariableName=LocationName_G }
+
+    { [{D78FAEEC-2A6C-44F8-83C9-C83170D2E094}];3 ;InventoryByLocation ;Attribute;Text   ;
+                                                  VariableName=Inventory_G }
+
+    { [{3492C6B5-9E21-461B-8AC3-B2B83C8B7F31}];2 ;SalesPrice          ;Element ;Text    ;
+                                                  VariableName=SalesPrice_G;
+                                                  MaxOccurs=Once }
+
+    { [{6020161C-50E8-4919-BD42-300046D2BDC7}];2 ;OriginGrossSalesPrice;Element;Text    ;
+                                                  VariableName=OriginGrossSalesPrice_G;
+                                                  MaxOccurs=Once }
+
+    { [{0A20F519-0F25-4EB4-B8D8-982ACFFBC44A}];2 ;FirstReceiptDate    ;Element ;Text    ;
+                                                  VariableName=FirstReceiptDate_G;
+                                                  MaxOccurs=Once }
+
+    { [{4A9AAC84-3F86-47C6-90E9-2C6A86F9311D}];2 ;LastInventoryDate   ;Element ;Text    ;
+                                                  VariableName=LastInventoryDate_G;
+                                                  MaxOccurs=Once }
+
+    { [{67AC272B-856F-430C-B002-947BA8B898C5}];2 ;Picture             ;Element ;Text    ;
+                                                  VariableName=Picture_G;
+                                                  MaxOccurs=Once }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      BEMGenericInput_GTT@1117300000 : TEMPORARY Record 5401507;
+      Item_GT@1117300002 : Record 27;
+      LocationCode_G@64200 : Text[250];
+      Text001_G@64201 : TextConst 'DEU=Unbekannter Barcode;ENU=Unknown barcode';
+      Text002_G@64202 : TextConst 'DEU=Unbekannter Artikel;ENU=Unknown item';
+
+    PROCEDURE SetItemVariants@1117300002(VAR BEMGenericInput_PTT@1117300000 : Record 5401507);
+    VAR
+      ItemVariant_LT@1117300001 : Record 5401;
+      EAN_LT@1117300002 : Record 5079220;
+      Location_LT@64200 : Record 14;
+      Text001_L@5079200 : TextConst 'DEU=Falsche Parameter in VariantInfo;ENU=Wrong parameter in Variant Info';
+    BEGIN
+      Location_LT.GET(BEMGenericInput_PTT.LocationCode);
+
+      BEMGenericInput_PTT.RESET;
+      IF NOT BEMGenericInput_PTT.FINDSET THEN
+        ERROR(Text001_L);
+
+      REPEAT
+        LocationCode_G := BEMGenericInput_PTT.LocationCode;
+        LocationName_G := Location_LT.Name;
+
+        IF BEMGenericInput_PTT.Barcode = '' THEN BEGIN
+          IF NOT ItemVariant_LT.GET(BEMGenericInput_PTT.ItemNo,BEMGenericInput_PTT.VariantCode) THEN
+            ERROR(Text002_G)
+        END ELSE BEGIN
+          IF NOT EAN_LT.GET(BEMGenericInput_PTT.Barcode) THEN
+            ERROR(Text001_G);
+
+          ItemVariant_LT.GET(EAN_LT."Item No.",EAN_LT."Variant Code");
+        END;
+
+        IF NOT "Item Variant".GET(ItemVariant_LT."Item No.",ItemVariant_LT.Code) THEN BEGIN
+          "Item Variant".INIT;
+          "Item Variant" := ItemVariant_LT;
+          "Item Variant".INSERT;
+        END;
+
+
+      UNTIL BEMGenericInput_PTT.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,1808 @@
+﻿OBJECT Codeunit 5053530 EFSTA Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.08.17;
+    Time=09:03:20;
+    Version List=BE.POS 10.00 SIL,EFSTA;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Die EFSTA-Schnittstelle konnte nicht initialisiert werden.;ENU=Could not initialize the EFSTA Interface.;ESP=La interfaz EFSTA No se pudo inicializar.;FRA=L''interface EFSTA n''a pas pu être initialisé.;ITA=L''interfaccia EFSTA non può essere inizializzato.;DES=Die EFSTA-Schnittstelle konnte nicht initialisiert werden.;DEA=Die EFSTA-Schnittstelle konnte nicht initialisiert werden.';
+      Text002_G@1117300001 : TextConst 'DEU=Eine Anfrage an die EFSTA-Schnittstelle konnte nicht erstellt werden.;ENU=Could not create a request for the EFSTA Interface.;ESP=Una petición a la interfaz EFSTA no se pudo crear.;FRA=Une demande à l''interface EFSTA n''a pas pu être créé.;ITA=Una richiesta all''interfaccia EFSTA non può essere creata.;DES=Eine Anfrage an die EFSTA-Schnittstelle konnte nicht erstellt werden.;DEA=Eine Anfrage an die EFSTA-Schnittstelle konnte nicht erstellt werden.';
+      Text003_G@1117300002 : TextConst 'DEU=EFSTA-Information:;ENU=EFSTA information:;ESP=EFSTA información:;FRA=Informations EFSTA:;ITA=Informazioni EFSTA:;DES=EFSTA-Information:;DEA=EFSTA-Information:';
+      Text004_G@1117300003 : TextConst 'DEU=EFSTA-Fehler:;ENU=EFSTA error:;ESP=EFSTA de error:;FRA=erreur EFSTA:;ITA=Errore di EFSTA:;DES=EFSTA-Fehler:;DEA=EFSTA-Fehler:';
+      Text005_G@1117300004 : TextConst 'DEU=Die Transaktionsdaten sind bereits vorhanden.;ENU=The transaction data already exists.;ESP=Los datos de transacción ya existe.;FRA=Les données de transaction sont déjà disponibles.;ITA=I dati di transazione sono già disponibili.;DES=Die Transaktionsdaten sind bereits vorhanden.;DEA=Die Transaktionsdaten sind bereits vorhanden.';
+      Text006_G@1117300005 : TextConst 'DEU=Die Sicherheitseinrichtung ist ausgefallen. Bitte beheben Sie den Fehler.;ENU=The signature device is out of order. Please fix the error.;ESP=El dispositivo de seguridad ha fallado.;FRA=Le dispositif de sécurité a échoué.;ITA=Il dispositivo di sicurezza non è riuscito.;DES=Die Sicherheitseinrichtung ist ausgefallen. Bitte beheben Sie den Fehler.;DEA=Die Sicherheitseinrichtung ist ausgefallen. Bitte beheben Sie den Fehler.';
+      Text007_G@1117300006 : TextConst 'DEU=Es ist keine Sicherheitseinrichtung angeschlossen bzw. eingerichtet.;ENU=No signature device is connected or setup.;ESP=No es un dispositivo de seguridad conectado o conjunto.;FRA=Il n''est pas un dispositif de sécurité connecté ou un ensemble.;ITA=Non è un dispositivo collegato o impostare.;DES=Es ist keine Sicherheitseinrichtung angeschlossen bzw. eingerichtet.;DEA=Es ist keine Sicherheitseinrichtung angeschlossen bzw. eingerichtet.';
+      Text008_G@1117300007 : TextConst 'DEU=Die Sicherheitseinrichtung ist für die USt.-IdNr. nicht zugelassen und wurde abgelehnt.;ENU=The signature device is not allowed for the U-ID and was declined.;ESP=El dispositivo de seguridad es para el CIF.;FRA=Le dispositif de sécurité est le numéro de TVA.;ITA=Il dispositivo di sicurezza è per il numero di partita IVA.;DES=Die Sicherheitseinrichtung ist für die USt.-IdNr. nicht zugelassen und wurde abgelehnt.;DEA=Die Sicherheitseinrichtung ist für die USt.-IdNr. nicht zugelassen und wurde abgelehnt.';
+      Text009_G@1117300008 : TextConst 'DEU=Die EFSTA-Schnittstelle meldet Warnungen:;ENU=Received warnings from EFSTA interface:;ESP=La interfaz EFSTA informa advertencias:;FRA=L''interface EFSTA signale les avertissements:;ITA=L''interfaccia EFSTA riporta avvertenze:;DES=Die EFSTA-Schnittstelle meldet Warnungen:;DEA=Die EFSTA-Schnittstelle meldet Warnungen:';
+      Text010_G@1117300009 : TextConst 'DEU=Die EFSTA-Schnittstelle ist nicht initialisiert.;ENU=The EFSTA interface is not initialized.;ESP=La interfaz EFSTA no se ha inicializado.;FRA=L''interface EFSTA est pas initialisé.;ITA=L''interfaccia EFSTA non è inizializzata.;DES=Die EFSTA-Schnittstelle ist nicht initialisiert.;DEA=Die EFSTA-Schnittstelle ist nicht initialisiert.';
+      Text011_G@1117300010 : TextConst 'DEU=Für den Kassenstamm ''%1''-''%2'' sind bereits Belege vorhanden. Soll dennoch ein Startbeleg erstellt werden?;ENU=There already exist documents for cash register ''%1''-''%2''. Are you sure you want to create a start document?;ESP=Para la cepa de caja %1 - %2 documentos ya están disponibles.;FRA=Pour la souche de trésorerie %1 - %2 documents sont déjà disponibles.;ITA=Per il ceppo di cassa %1 - %2 documenti sono già disponibili.;DES=Für den Kassenstamm ''%1''-''%2'' sind bereits Belege vorhanden. Soll dennoch ein Startbeleg erstellt werden?;DEA=Für den Kassenstamm ''%1''-''%2'' sind bereits Belege vorhanden. Soll dennoch ein Startbeleg erstellt werden?';
+      Text012_G@1117300011 : TextConst 'DEU=Kassenabschluss;ENU=POS Close;ESP=saldo en efectivo;FRA=encaisse;ITA=saldo di cassa;DES=Kassenabschluss;DEA=Kassenabschluss';
+      Text013_G@1117300012 : TextConst 'DEU=Sollbestand;ENU=Debitbalance;ESP=stock objetivo;FRA=stock cible;ITA=destinazione stock;DES=Sollbestand;DEA=Sollbestand';
+      Text014_G@1117300013 : TextConst 'DEU=Istbestand;ENU=Actual balance;ESP=de valores reales;FRA=stock réel;ITA=vero e proprio magazzino;DES=Istbestand;DEA=Istbestand';
+      Text015_G@1117300014 : TextConst 'DEU=Differenz;ENU=Difference;ESP=diferencia;FRA=différence;ITA=differenza;DES=Differenz;DEA=Differenz';
+      Text016_G@1117300016 : TextConst 'DEU=Signatur;ENU=Signature;ESP=firma;FRA=signature;ITA=firma;DES=Signatur;DEA=Signatur';
+      Text017_G@1117300015 : TextConst 'DEU=Anmerkungen;ENU=Remarks;ESP=observaciones;FRA=remarques;ITA=Osservazioni;DES=Anmerkungen;DEA=Anmerkungen';
+      Text018_G@1117300017 : TextConst 'DEU=Der aktuelle Kassenstamm wird bereits für EFSTA verwendet und wird durch die Initialisierung unbrauchbar. Möchten Sie dennoch fortfahren?;ENU=The current cash register is already in use for EFSTA and will be unusable after initialization. Do you still want to continue?;ESP=El tronco de caja actual ya se utiliza para EFSTA e inutilizable por la inicialización.;FRA=Le tronc de trésorerie actuelle est déjà utilisée pour EFSTA et inutilisable par l''initialisation.;ITA=Il tronco di cassa corrente è già utilizzato per EFSTA e inutilizzabile dal inizializzazione.;DES=Der aktuelle Kassenstamm wird bereits für EFSTA verwendet und wird durch die Initialisierung unbrauchbar. Möchten Sie dennoch fortfahren?;DEA=Der aktuelle Kassenstamm wird bereits für EFSTA verwendet und wird durch die Initialisierung unbrauchbar. Möchten Sie dennoch fortfahren?';
+      Text019_G@1117300018 : TextConst 'DEU=Sie können den Kassenstamm ''%1''-''%2'' nicht initialisieren, da dieser bereits für EFSTA verwendet wird.;ENU=You can not initialize the cash register ''%1''-''%2'', because it''s already in use for EFSTA.;ESP=Puedes retirar el tronco '' %1'' - '' %2'' no inicializar debido a que ya se utiliza para EFSTA.;FRA=Vous pouvez la caisse trunk « %1 » - « %2 » n''initialise pas parce qu''il est déjà utilisé pour EFSTA.;ITA=╘ possibile checkout tronco '' %1'' - '' %2'' non inizializza perché è già utilizzato per EFSTA.;DES=Sie können den Kassenstamm ''%1''-''%2'' nicht initialisieren, da dieser bereits für EFSTA verwendet wird.;DEA=Sie können den Kassenstamm ''%1''-''%2'' nicht initialisieren, da dieser bereits für EFSTA verwendet wird.';
+      Text020_G@1117300019 : TextConst 'DEU=Kassenbuch;ENU=Cash Account Book;ESP=libro de caja;FRA=livre de caisse;ITA=libro di cassa;DES=Kassenbuch;DEA=Kassenbuch';
+      Text021_G@1117300020 : TextConst 'DEU=Die Transaktion wurde nicht akzeptiert. (HTTP-Status: %1);ENU=The transaction was not accepted. (HTTP-Status: %1);ESP=La transacción no fue aceptada.;FRA=La transaction n''a pas été acceptée.;ITA=L''operazione non è stata accettata.;DES=Die Transaktion wurde nicht akzeptiert. (HTTP-Status: %1);DEA=Die Transaktion wurde nicht akzeptiert. (HTTP-Status: %1)';
+      Text022_G@1117300021 : TextConst 'DEU=Unerwarteter Laufzeitfehler. (HTTP-Status: %1);ENU=Unexpected runtime error. (HTTP-Status: %1);ESP=error de ejecución inesperado.;FRA=erreur d''exécution inattendue.;ITA=errore di runtime imprevisto.;DES=Unerwarteter Laufzeitfehler. (HTTP-Status: %1);DEA=Unerwarteter Laufzeitfehler. (HTTP-Status: %1)';
+      Text023_G@1117300022 : TextConst 'DEU=Unbekannter Fehler. (HTTP-Status: %1);ENU=Unknown error. (HTTP-Status: %1);ESP=error desconocido.;FRA=Erreur inconnue.;ITA=Errore sconosciuto.;DES=Unbekannter Fehler. (HTTP-Status: %1);DEA=Unbekannter Fehler. (HTTP-Status: %1)';
+      Text024_G@1117300036 : TextConst 'DEU=Die Einrichtung der Steuerklassen ist ungültig. Es existiert keine Standard Steuerklasse. Für diesen Bon wird deshalb EFSTA Steuerklasse ''%1'' als Standard verwendet. Bitte vervollständigen Sie die EFSTA Einrichtung.;ENU=The tax group setup is invalid. There is no default tax group. Because of that the EFSTA tax group ''%1'' is used as the default tax group for this receipt. Please complete the EFSTA setup.;ESP=El interior de los tramos del impuesto no es válido.;FRA=L''intérieur des tranches d''imposition est invalide.;ITA=L''interno delle staffe di imposta non è valido.;DES=Die Einrichtung der Steuerklassen ist ungültig. Es existiert keine Standard Steuerklasse. Für diesen Bon wird deshalb EFSTA Steuerklasse ''%1'' als Standard verwendet. Bitte vervollständigen Sie die EFSTA Einrichtung.;DEA=Die Einrichtung der Steuerklassen ist ungültig. Es existiert keine Standard Steuerklasse. Für diesen Bon wird deshalb EFSTA Steuerklasse ''%1'' als Standard verwendet. Bitte vervollständigen Sie die EFSTA Einrichtung.';
+      Text025_G@1117300025 : TextConst 'DEU=Es wurden keine RKSV Steuerklassen eingerichtet.;ENU=No RKSV tax groups were setup.;ESP=No se estableció tramos del impuesto RKSV.;FRA=Il n''a pas été mis en place des tranches d''imposition de RKSV.;ITA=Non è stato istituito staffe di imposta RKSV.;DES=Es wurden keine RKSV Steuerklassen eingerichtet.;DEA=Es wurden keine RKSV Steuerklassen eingerichtet.';
+      Text026_G@1117300024 : TextConst 'DEU=Fehler bei der Datenübermittlung für die Signierung. Soll der Vorgang wiederholt werden?;ENU=Error while sending the data for the signature. Do you want to try again?;ESP=Los errores en la transmisión de datos para la firma.;FRA=Les erreurs de transmission de données pour la signature.;ITA=Gli errori nella trasmissione dei dati per la firma.;DES=Fehler bei der Datenübermittlung für die Signierung. Soll der Vorgang wiederholt werden?;DEA=Fehler bei der Datenübermittlung für die Signierung. Soll der Vorgang wiederholt werden?';
+      Text027_G@1117300026 : TextConst 'DEU=Es wurden keine Änderungen vorgenommen.;ENU=No changes were made.;ESP=No se han producido cambios.;FRA=Il n''y a eu aucun changement.;ITA=Non ci sono stati cambiamenti.;DES=Es wurden keine Änderungen vorgenommen.;DEA=Es wurden keine Änderungen vorgenommen.';
+      Text028_G@1117300027 : TextConst 'DEU=Gutschein: %1;ENU=Voucher: %1;ESP=Cupón: %1;FRA=Coupon: %1;ITA=Cedola: %1;DES=Gutschein: %1;DEA=Gutschein: %1';
+      Text029_G@1117300028 : TextConst 'DEU=Gutschein;ENU=Voucher;ESP=cupón;FRA=coupon;ITA=buono;DES=Gutschein;DEA=Gutschein';
+      Text030_G@1117300031 : TextConst 'DEU=Ausnahmefehler beim Erstellen des Starbelegs für die EFSTA-Schnittstelle: Es konnte kein Startbeleg erstellt werden.;ENU=Exception while creating the start document for the EFSTA interface: The start document could not be created.;ESP=Error de excepción creación de estrella comprobante de compra para la interfaz EFSTA: Error al crear un documento de no arranque.;FRA=Erreur d''exception créant une preuve Étoile d''achat pour l''interface EFSTA: Impossible de créer un aucun document de départ.;ITA=Errore di eccezione creando Stella prova di acquisto per l''interfaccia EFSTA: Impossibile creare un documento senza inizio.;DES=Ausnahmefehler beim Erstellen des Starbelegs für die EFSTA-Schnittstelle: Es konnte kein Startbeleg erstellt werden.;DEA=Ausnahmefehler beim Erstellen des Starbelegs für die EFSTA-Schnittstelle: Es konnte kein Startbeleg erstellt werden.';
+      Text031_G@1117300030 : TextConst 'DEU=Startbeleg;ENU=Start Document;ESP=comenzar documento;FRA=commencer le document;ITA=inizio documento;DES=Startbeleg;DEA=Startbeleg';
+      Text032_G@1117300029 : TextConst 'DEU=Es ist kein Bondrucker angeschlossen. Zur Initialisierung der EFSTA-Schnittstelle ist das Erstellen und Ausdrucken eines Startbeleges zwingend erforderlich.;ENU=A printer is not connected. To initialize the EFSTA interface a start document needs to be created and printed.;ESP=No está conectada impresoras de recibos.;FRA=Il n''est pas connecté imprimantes de réception.;ITA=Non è collegato stampanti per ricevute.;DES=Es ist kein Bondrucker angeschlossen. Zur Initialisierung der EFSTA-Schnittstelle ist das Erstellen und Ausdrucken eines Startbeleges zwingend erforderlich.;DEA=Es ist kein Bondrucker angeschlossen. Zur Initialisierung der EFSTA-Schnittstelle ist das Erstellen und Ausdrucken eines Startbeleges zwingend erforderlich.';
+      Text033_G@1117300033 : TextConst 'DEU=Auszahlung;ENU=Expense;ESP=pagar;FRA=payer des;ITA=sborsando;DES=Auszahlung;DEA=Auszahlung';
+      Text034_G@1117300032 : TextConst 'DEU=Einzahlung;ENU=Income;ESP=depósito;FRA=dépôt;ITA=deposito;DES=Einzahlung;DEA=Einzahlung';
+      Text035_G@1117300034 : TextConst 'DEU=EFSTA Startbeleg;ENU=EFSTA Startdocument;ESP=el documento inicial EFSTA;FRA=Document à partir EFSTA;ITA=EFSTA documento di partenza;DES=EFSTA Startbeleg;DEA=EFSTA Startbeleg';
+      Text036_G@1117300035 : TextConst 'DEU=Es ist kein Bondrucker angeschlossen. Bitte drucken Sie den Bon %1 nach und bewahren Sie den Beleg für Ihre Unterlagen auf.;ENU=A printer is not connected. Please reprint receipt %1 and keep it for your records.;ESP=No está conectada impresoras de recibos.;FRA=Il n''est pas connecté imprimantes de réception.;ITA=Non è collegato stampanti per ricevute.;DES=Es ist kein Bondrucker angeschlossen. Bitte drucken Sie den Bon %1 nach und bewahren Sie den Beleg für Ihre Unterlagen auf.;DEA=Es ist kein Bondrucker angeschlossen. Bitte drucken Sie den Bon %1 nach und bewahren Sie den Beleg für Ihre Unterlagen auf.';
+      Text037_G@1117300023 : TextConst 'DEU=Rechnung;ENU=Invoice;ESP=proyecto de ley;FRA=facture;ITA=fattura;DES=Rechnung;DEA=Rechnung';
+      Text038_G@1117300037 : TextConst 'DEU=Kd.-Nr.: %1;ENU=Cust. No.: %1;ESP=ningún cliente:. %1;FRA=pas de client:. %1;ITA=nessun cliente:. %1;DES=Kd.-Nr.: %1;DEA=Kd.-Nr.: %1';
+      Text039_G@1117300038 : TextConst 'DEU=Bonabbruch;ENU=Receipt Cancel;ESP=Bonabbruch;FRA=Bonabbruch;ITA=Bonabbruch;DES=Bonabbruch;DEA=Bonabbruch';
+      Text040_G@1117300039 : TextConst 'DEU=OP-Ausgleich;ENU=Open Item Balance;ESP=OP-balanceo;FRA=OP-équilibrage;ITA=OP-equilibratura;DES=OP-Ausgleich;DEA=OP-Ausgleich';
+      Text041_G@1117300040 : TextConst 'DEU=Zählung;ENU=Cash Counting;ESP=contar;FRA=compter;ITA=contare;DES=Zählung;DEA=Zählung';
+      Text042_G@1117300043 : TextConst 'DEU=Sollbestand;ENU=Estimated balance;ESP=stock objetivo;FRA=stock cible;ITA=destinazione stock;DES=Sollbestand;DEA=Sollbestand';
+      Text043_G@1117300042 : TextConst 'DEU=Zählbestand;ENU=Cash money balance;ESP=de contado;FRA=Stock compté;ITA=magazzino contati;DES=Zählbestand;DEA=Zählbestand';
+      Text044_G@1117300041 : TextConst 'DEU=Differenz;ENU=Difference;ESP=diferencia;FRA=différence;ITA=differenza;DES=Differenz;DEA=Differenz';
+      Text045_G@1117300044 : TextConst 'DEU=Ext. Beleg-Nr.: ''%1'';ENU=Ext. Doc. No.: ''%1'';ESP=Ext documento nº:.. '' %1'';FRA=Ext Document No:.. '' %1'';ITA=Ext documento n:.. '' %1'';DES=Ext. Beleg-Nr.: ''%1'';DEA=Ext. Beleg-Nr.: ''%1''';
+      Text046_G@1117300045 : TextConst 'DEU=Monats-/Jahresbeleg;ENU=Monthly / Yearly Statement;ESP=documento mensual / anual;FRA=Document mensuel / annuel;ITA=Mensile documento / annuale;DES=Monats-/Jahresbeleg;DEA=Monats-/Jahresbeleg';
+      Text047_G@1117300046 : TextConst 'DEU=Vorauszahlung;ENU=Prepayment;ESP=anticipo;FRA=paiement anticipé;ITA=pagamento anticipato;DES=Vorauszahlung;DEA=Vorauszahlung';
+      Text048_G@1117300049 : TextConst 'DEU=Es wurde kein Kassenstamm initialisiert.;ENU=Cash register is not initialized.;ESP=Éste fue inicializado ninguna base de efectivo.;FRA=Il a été initialisé aucune base de trésorerie.;ITA=E ''stato inizializzato nessuna base di cassa.;DES=Es wurde kein Kassenstamm initialisiert.;DEA=Es wurde kein Kassenstamm initialisiert.';
+      Text049_G@1117300048 : TextConst 'DEU=Für den Druckmodus ''%1'' wurde keine Druckart festgelegt.;ENU=For print mode ''%1'' was no print type set.;ESP=Para el modo de impresión '' %1'' Ninguna impresión se ha establecido.;FRA=Pour le mode d''impression « %1 » Aucune impression n''a été défini.;ITA=Per la modalità di stampa '' %1'' Nessuna stampa è stata impostata.;DES=Für den Druckmodus ''%1'' wurde keine Druckart festgelegt.;DEA=Für den Druckmodus ''%1'' wurde keine Druckart festgelegt.';
+      Text050_G@1117300047 : TextConst 'DEU=Es wurden keine Druckdaten gefunden.;ENU=Could not find print data.;ESP=No hay datos de impresión.;FRA=Il n''y a pas de données d''impression.;ITA=Non ci sono dati di stampa.;DES=Es wurden keine Druckdaten gefunden.;DEA=Es wurden keine Druckdaten gefunden.';
+      Text051_G@1117300051 : TextConst 'DEU=Nullbeleg;ENU=Zero Document;ESP=pruebas de cero;FRA=zéro preuve;ITA=prova a zero;DES=Nullbeleg;DEA=Nullbeleg';
+      Text052_G@1117300050 : TextConst 'DEU=Nicht definiert;ENU=Undefined;ESP=indefinido;FRA=non défini;ITA=indefinito;DES=Nicht definiert;DEA=Nicht definiert';
+      Text053_G@1117300053 : TextConst 'DEU=Zum Erstellen einer EFSTA-Anfrage ist eine EFSTA Einrichtung erforderlich.;ENU=To create an EFSTA request a EFSTA setup is required.;ESP=Para crear una solicitud EFSTA se requiere un dispositivo EFSTA.;FRA=Pour créer une demande de EFSTA un dispositif de EFSTA est nécessaire.;ITA=Per creare una richiesta EFSTA è richiesto un dispositivo EFSTA.;DES=Zum Erstellen einer EFSTA-Anfrage ist eine EFSTA Einrichtung erforderlich.;DEA=Zum Erstellen einer EFSTA-Anfrage ist eine EFSTA Einrichtung erforderlich.';
+      Text054_G@1117300052 : TextConst 'DEU=EFSTA-Ausnahmefehler:;ENU=EFSTA exception:;ESP=Excepción EFSTA:;FRA=EFSTA Exception:;ITA=Eccezione EFSTA:;DES=EFSTA-Ausnahmefehler:;DEA=EFSTA-Ausnahmefehler:';
+      Text055_G@1117300054 : TextConst 'DEU=Möchten Sie eine EFSTA Einrichtung für diesen Kassenstamm anlegen?;ENU=Do you want to create an EFSTA setup for this cash register?;ESP=¿Le crear un EFSTA Sus medios tribu efectivo?;FRA=Voulez-vous créer un EFSTA signifie à cet effet tribu en espèces?;ITA=Volete creare un EFSTA significa Perciò tribù di cassa?;DES=Möchten Sie eine EFSTA Einrichtung für diesen Kassenstamm anlegen?;DEA=Möchten Sie eine EFSTA Einrichtung für diesen Kassenstamm anlegen?';
+      Text056_G@1117300055 : TextConst 'DEU=Der Startbeleg ist ungültig.;ENU=The start document is invalid.;ESP=El documento de lanzamiento no es válido.;FRA=Le document de lancement est invalide.;ITA=Il documento di lancio non è valido.;DES=Der Startbeleg ist ungültig.;DEA=Der Startbeleg ist ungültig.';
+      Text057_G@1117300056 : TextConst 'DEU=Signatur konnte nicht erstellt werden.;ENU=Could not create a signature.;ESP=La firma no se ha podido crear.;FRA=Signature n''a pas pu être créé.;ITA=Firma non può essere creata.;DES=Signatur konnte nicht erstellt werden.;DEA=Signatur konnte nicht erstellt werden.';
+      Text058_G@1117300057 : TextConst 'DEU=Die Anfrage wurde erneut gesendet. Der Beleg wurde nacherzeugt.;ENU=The request was send again. The document was re-generated.;ESP=La solicitud ha sido enviado de nuevo.;FRA=La demande a été envoyée à nouveau.;ITA=La richiesta è stata inviata di nuovo.;DES=Die Anfrage wurde erneut gesendet. Der Beleg wurde nacherzeugt.;DEA=Die Anfrage wurde erneut gesendet. Der Beleg wurde nacherzeugt.';
+      Text059_G@1117300058 : TextConst 'DEU=Für die Umsatzsteuer-ID wurde kein Zertifikat gefunden.;ENU=Certificate for TaxId not found.;ESP=Para la identificación fiscal se encontró ningún certificado.;FRA=Pour l''identification fiscale aucun certificat n''a été trouvé.;ITA=Per il codice fiscale è stato trovato alcun certificato.;DES=Für die Umsatzsteuer-ID wurde kein Zertifikat gefunden.;DEA=Für die Umsatzsteuer-ID wurde kein Zertifikat gefunden.';
+      Text060_G@1117300059 : TextConst 'DEU=Es existiert keine Umsatzsteuer-ID für das Zertifikat.;ENU=Certificate without TaxId.;ESP=No hay ningún número de identificación fiscal para el certificado.;FRA=Il n''y a pas numéro d''identification fiscale pour le certificat.;ITA=Non v''è alcun ID fiscale per il certificato.;DES=Es existiert keine Umsatzsteuer-ID für das Zertifikat.;DEA=Es existiert keine Umsatzsteuer-ID für das Zertifikat.';
+      Text061_G@1117300060 : TextConst 'DEU=Unerwarteter Laufzeitfehler.;ENU=Unexpected runtime error.;ESP=error de ejecución inesperado.;FRA=erreur d''exécution inattendue.;ITA=errore di runtime imprevisto.;DES=Unerwarteter Laufzeitfehler.;DEA=Unerwarteter Laufzeitfehler.';
+      Text062_G@1117300061 : TextConst 'DEU=Die Fiskalisierung konnte nicht durchgeführt werden. Erneuter Versuch steht aus.;ENU=Could not fiscalize with fiscal system. Retry pending.;ESP=La fiscalización no pudo realizarse.;FRA=La fiscalisation ne peut être réalisée.;ITA=La fiscalizzazione non è stata eseguita.;DES=Die Fiskalisierung konnte nicht durchgeführt werden. Erneuter Versuch steht aus.;DEA=Die Fiskalisierung konnte nicht durchgeführt werden. Erneuter Versuch steht aus.';
+      Text063_G@1117300062 : TextConst 'DEU=Die Antwort des Fiskalsystems konnte nicht analysiert werden.;ENU=Cannot parse the reponse of fiscal system.;ESP=La respuesta del sistema fiscal no se pudo analizar.;FRA=La réponse du système fiscal ne pouvait être analysé.;ITA=La risposta del sistema fiscale non può essere analizzato.;DES=Die Antwort des Fiskalsystems konnte nicht analysiert werden.;DEA=Die Antwort des Fiskalsystems konnte nicht analysiert werden.';
+      Text064_G@1117300063 : TextConst 'DEU=Nicht definierte Steuergruppe.;ENU=Tax group is not defined.;ESP=grupo de control Indefinido.;FRA=groupe témoin non défini.;ITA=gruppo di controllo non definito.;DES=Nicht definierte Steuergruppe.;DEA=Nicht definierte Steuergruppe.';
+      Text065_G@1117300064 : TextConst 'DEU=Die URL ist ungültig.;ENU=URL is not valid.;ESP=La URL no es válida.;FRA=L''URL est invalide.;ITA=L''URL non è valido.;DES=Die URL ist ungültig.;DEA=Die URL ist ungültig.';
+      Text066_G@1117300065 : TextConst 'DEU=Die Anfrage erfüllt nicht die im Profil hinterlegten Anforderungen.;ENU=The request data does not fulfill the profile requirements.;ESP=La solicitud no cumple con los requisitos almacenadas en el perfil.;FRA=La demande ne satisfait pas aux exigences stockées dans le profil.;ITA=La richiesta non soddisfa i requisiti memorizzati nel profilo.;DES=Die Anfrage erfüllt nicht die im Profil hinterlegten Anforderungen.;DEA=Die Anfrage erfüllt nicht die im Profil hinterlegten Anforderungen.';
+      Text067_G@1117300066 : TextConst 'DEU=Formaler Fehler in den Daten der Anfrage.;ENU=Request data formal error.;ESP=Los errores de forma en los datos de la solicitud.;FRA=Les erreurs formelles dans les données de la demande.;ITA=errori formali nei dati della richiesta.;DES=Formaler Fehler in den Daten der Anfrage.;DEA=Formaler Fehler in den Daten der Anfrage.';
+      Text068_G@1117300068 : TextConst 'DEU=Gewerberaum-ID: %1;ENU=Business Premises ID: %1;ESP=sala de identificación comercial: %1;FRA=Local commercial ID: %1;ITA=Commerciale ID camera: %1;DES=Gewerberaum-ID: %1;DEA=Gewerberaum-ID: %1';
+      Text100_G@1117300069 : TextConst 'DEU=Testbeleg;ENU=Test Document;ESP=espécimen de prueba;FRA=éprouvette;ITA=provino;DES=Testbeleg;DEA=Testbeleg';
+      Text101_G@1117300070 : TextConst 'DEU=Die Übertragung war erfolgreich.;ENU=The transmission was successfull.;ESP=La transferencia se ha realizado correctamente.;FRA=Le transfert a réussi.;ITA=Il trasferimento ha avuto successo.;DES=Die Übertragung war erfolgreich.;DEA=Die Übertragung war erfolgreich.';
+      Text102_G@1117300071 : TextConst 'DEU=Http-Status:;ENU=Http-Status:;ESP=Http-Status:;FRA=Http-Status:;ITA=Http-Status:;DES=Http-Status:;DEA=Http-Status:';
+      Text103_G@1117300072 : TextConst 'DEU=EFSTA-Wrapper-Fehlermeldung:;ENU=EFSTA-Wrapper-Errormessage:;ESP=EFSTA mensaje de error envoltorio:;FRA=wrapper EFSTA message d''erreur:;ITA=messaggio di errore involucro EFSTA:;DES=EFSTA-Wrapper-Fehlermeldung:;DEA=EFSTA-Wrapper-Fehlermeldung:';
+      Text104_G@1117300073 : TextConst 'DEU=EFSTA-Ergebniscode:;ENU=EFSTA-Resultcode:;ESP=EFSTA código de resultado:;FRA=EFSTA code de résultat:;ITA=codice risultato EFSTA:;DES=EFSTA-Ergebniscode:;DEA=EFSTA-Ergebniscode:';
+      Text300_G@1117300067 : TextConst 'DEU=Nicht implementiert;ENU=Not implemented;ESP=no se han aplicado;FRA=pas mis en ouvre;ITA=non implementato;DES=Nicht implementiert;DEA=Nicht implementiert';
+
+    PROCEDURE SignReceipt@1117300002(Receipt_PT@1117300000 : Record 5053252) Success_R : Boolean;
+    VAR
+      EfstaLog_LT@1117300006 : Record 5053530;
+      EfstaLog2_LT@1117300003 : Record 5053530;
+      EfstaSetup_LT@1117300014 : Record 5053532;
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      ReceiptPrint_LC@1117300008 : Codeunit 5053254;
+      Wrapper_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT;
+      BigText_L@1117300010 : BigText;
+      TransactionNumber_L@1117300005 : Text[50];
+      Header_L@1117300007 : Text[1024];
+      NewLine_L@1117300011 : Text[2];
+      InvoiceCashAmount_L@1117300012 : Decimal;
+      FillDefaultRequest_L@1117300002 : Boolean;
+      IsInvoice_L@1117300013 : Boolean;
+    BEGIN
+      // @SignReceipt()
+
+      IF NOT HasValidStartDocument(Receipt_PT.Location, Receipt_PT.POS) THEN BEGIN
+        IF (Receipt_PT."Receipt Type" <> Receipt_PT."Receipt Type"::"Cash Account Book") OR
+           (Receipt_PT."Cash Account Type" <> Receipt_PT."Cash Account Type"::LogEfstaStartDocument)
+        THEN BEGIN
+          EXIT;
+        END;
+      END;
+
+      Wrapper_LD := Wrapper_LD.EfstaWrapper();
+      IF NOT ISNULL(Wrapper_LD) THEN BEGIN
+        EfstaSetup_LT.GET(Receipt_PT.Location, Receipt_PT.POS);
+
+        CASE Receipt_PT."Receipt Type" OF
+          Receipt_PT."Receipt Type"::"Standard Receipt":
+            BEGIN
+              CashRegisterSetup_LT.GET(Receipt_PT.Location, Receipt_PT.POS);
+              FillDefaultRequest_L := TRUE;
+              CASE TRUE OF
+                Receipt_PT.Reversal:
+                  BEGIN
+                    CreateNewRequest(EfstaSetup_LT, Wrapper_LD);
+                    Wrapper_LD.SetNonfiscal(Text039_G, FALSE);
+                  END;
+                ReceiptPrint_LC.CheckForOpenItemBalance(Receipt_PT):
+                  BEGIN
+                    Receipt_PT.CALCFIELDS("Receipt Total#");
+                    CreateNewRequest2(EfstaSetup_LT, Receipt_PT."Receipt Total#", Wrapper_LD);
+                    CLEAR(Header_L);
+                    Header_L := GetCustomerHeader(Receipt_PT);
+                    IF Header_L <> '' THEN BEGIN
+                      Wrapper_LD.AddHeaderLine(Header_L);
+                    END;
+                  END;
+                ReceiptPrint_LC.CheckForInvoice(Receipt_PT, CashRegisterSetup_LT):
+                  BEGIN
+                    IsInvoice_L := TRUE;
+                    Receipt_PT.CALCFIELDS("Receipt Total#");
+                    CreateNewRequest2(EfstaSetup_LT, Receipt_PT."Receipt Total#", Wrapper_LD);
+                    Wrapper_LD.SetNonfiscal(Text037_G, FALSE);
+                  END;
+                ELSE
+                  Receipt_PT.CALCFIELDS("Receipt Total#");
+                  CreateNewRequest2(EfstaSetup_LT, Receipt_PT."Receipt Total#", Wrapper_LD);
+              END;
+            END;
+          Receipt_PT."Receipt Type"::"Selection Slip":
+            BEGIN
+              CreateNewRequest(EfstaSetup_LT, Wrapper_LD);
+              Wrapper_LD.SetNonfiscal(FORMAT(Receipt_PT."Receipt Type"), FALSE);
+
+              CLEAR(Header_L);
+              Header_L := GetCustomerHeader(Receipt_PT);
+              IF Header_L <> '' THEN BEGIN
+                Wrapper_LD.AddHeaderLine(Header_L);
+              END;
+              FillDefaultRequest_L := TRUE;
+            END;
+          Receipt_PT."Receipt Type"::"Cash Account Book":
+            BEGIN
+              CASE Receipt_PT."Cash Account Type" OF
+                Receipt_PT."Cash Account Type"::LogEfstaStartDocument:
+                  BEGIN
+                    FillZeroDocumentRequest(Receipt_PT.Location, Receipt_PT.POS, Receipt_PT.Date, Receipt_PT."Clock Time", Wrapper_LD);
+                  END;
+                Receipt_PT."Cash Account Type"::PosClosing:
+                  BEGIN
+                    FillPosProcessRequest(Receipt_PT, Wrapper_LD);
+                  END;
+                Receipt_PT."Cash Account Type"::CashCounting:
+                  BEGIN
+                    FillCashCountingRequest(Receipt_PT, Wrapper_LD);
+                  END;
+                ELSE
+                  CreateNewRequest(EfstaSetup_LT, Wrapper_LD);
+                  Wrapper_LD.SetNonfiscal(FORMAT(Receipt_PT."Cash Account Type"), FALSE);
+                  FillDefaultRequest_L := TRUE;
+              END;
+            END;
+          ELSE
+            CreateNewRequest(EfstaSetup_LT, Wrapper_LD);
+            Wrapper_LD.SetNonfiscal(FORMAT(Receipt_PT."Receipt Type"), FALSE);
+            FillDefaultRequest_L := TRUE;
+        END;
+
+        IF FillDefaultRequest_L THEN BEGIN
+          TransactionNumber_L := FORMAT(EfstaLog_LT.GetNextSerNo(Receipt_PT.Location, Receipt_PT.POS));
+          Wrapper_LD.SetRequestAttributes(FormatDateTime(CREATEDATETIME(Receipt_PT.Date, Receipt_PT."Clock Time")), TransactionNumber_L);
+          FillRequest(EfstaSetup_LT, Receipt_PT, Wrapper_LD);
+          AddTaxLines(Receipt_PT, EfstaSetup_LT."Default Tax Rate", Wrapper_LD);
+        END;
+
+        Success_R := ProcessEfsta(Receipt_PT.Location, Receipt_PT.POS, Receipt_PT.Location, Receipt_PT.POS,
+                                  Receipt_PT."POS Process No.", Receipt_PT."Receipt No.", Wrapper_LD);
+
+        CASE Receipt_PT."Receipt Type" OF
+          Receipt_PT."Receipt Type"::"Standard Receipt":
+            BEGIN
+              IF IsInvoice_L THEN BEGIN
+                // Ermitteln, ob bei Rechnungserstellung bereits ein Teil Bar beglichen wurde.
+                InvoiceCashAmount_L := GetInvoiceCashAmount(Receipt_PT);
+                IF InvoiceCashAmount_L <> 0 THEN BEGIN
+                  FillInvoicePrepaymentRequest(Receipt_PT, InvoiceCashAmount_L, Wrapper_LD);
+                  Success_R := Success_R AND ProcessEfsta(Receipt_PT.Location, Receipt_PT.POS, Receipt_PT.Location, Receipt_PT.POS,
+                                                          Receipt_PT."POS Process No.", Receipt_PT."Receipt No.", Wrapper_LD);
+                END;
+              END;
+            END;
+        END;
+      END ELSE BEGIN
+        ERROR(Text001_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE FillRequest@1117300030(EfstaSetup_PT@1117300008 : Record 5053532;Receipt_PT@1117300000 : Record 5053252;VAR Wrapper_PD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      ReceiptLine_LT@1117300003 : Record 5053251;
+      Description_L@1117300009 : Text[250];
+    BEGIN
+      // @FillRequest()
+
+      ReceiptLine_LT.SETRANGE(Location, Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS, Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE(Reversal, FALSE);
+      IF ReceiptLine_LT.FINDSET() THEN BEGIN
+        REPEAT
+          CASE ReceiptLine_LT."Action Type" OF
+            ReceiptLine_LT."Action Type"::Sale,
+            ReceiptLine_LT."Action Type"::"Selection Slip":
+              BEGIN
+                CASE ReceiptLine_LT."Line Type" OF
+                  ReceiptLine_LT."Line Type"::"V-No.":
+                    Description_L := STRSUBSTNO(Text028_G, ReceiptLine_LT.Name);
+                  ELSE
+                    Description_L := ReceiptLine_LT.Name;
+                END;
+
+                CASE TRUE OF
+                  (EfstaSetup_PT.Module = EfstaSetup_PT.Module::Czechia)
+                  AND (ReceiptLine_LT."Line Type" = ReceiptLine_LT."Line Type"::"V-No."):
+                    BEGIN
+                      Wrapper_PD.AddPositionLineCzech(
+                        FORMAT(ReceiptLine_LT."Entry No."),
+                        ReceiptLine_LT."Item No.",
+                        ReceiptLine_LT."Ident No.",
+                        Description_L,
+                        FormatPercent(ReceiptLine_LT."VAT %"),
+                        FormatCurrency(ReceiptLine_LT."Amount (LCY)"),
+                        FormatQuantity(ReceiptLine_LT.Quantity),
+                        '',  // Mengeneinheit
+                        '',  // Preis pro Einheit
+                        '23' // CZ-Detailfeld
+                      );
+                    END;
+                  ELSE
+                    Wrapper_PD.AddPositionLine(
+                      FORMAT(ReceiptLine_LT."Entry No."),
+                      ReceiptLine_LT."Item No.",
+                      ReceiptLine_LT."Ident No.",
+                      Description_L,
+                      FormatPercent(ReceiptLine_LT."VAT %"),
+                      FormatCurrency(ReceiptLine_LT."Amount (LCY)"),
+                      FormatQuantity(ReceiptLine_LT.Quantity),
+                      '', // Mengeneinheit
+                      ''  // Preis pro Einheit
+                    );
+                END;
+              END;
+            ReceiptLine_LT."Action Type"::"Open Item Balance":
+              BEGIN
+                Wrapper_PD.AddPositionLine(
+                  FORMAT(ReceiptLine_LT."Entry No."),
+                  '',
+                  '',
+                  ReceiptLine_LT.Description,
+                  FormatPercent(ReceiptLine_LT."VAT %"),
+                  FormatCurrency(ReceiptLine_LT."Amount (LCY)")
+                );
+                Description_L := GetInvoiceReferenceDescription(ReceiptLine_LT);
+                Wrapper_PD.AddPrintLine(FORMAT(ReceiptLine_LT."Entry No."), Description_L, '');
+              END;
+            ReceiptLine_LT."Action Type"::Discount:
+              BEGIN
+                Wrapper_PD.AddModifierLine(FORMAT(ReceiptLine_LT."Entry No."),
+                                           STRSUBSTNO('%1 %2%', ReceiptLine_LT."Action Type", ReceiptLine_LT."Discount %"),
+                                           FormatCurrency(ReceiptLine_LT."Amount (LCY)"));
+              END;
+            ReceiptLine_LT."Action Type"::Reduce:
+              BEGIN
+                Wrapper_PD.AddModifierLine(FORMAT(ReceiptLine_LT."Entry No."), FORMAT(ReceiptLine_LT."Action Type"),
+                                           FormatCurrency(ReceiptLine_LT."Amount (LCY)"));
+              END;
+            ReceiptLine_LT."Action Type"::"Cash Account Book":
+              BEGIN
+                // Falls der Betrag ungleich 0 ist, wird die zuvor gesetzte NF-Kennzeichnung entsprechend überschrieben
+                IF ReceiptLine_LT."Amount (LCY)" < 0.0 THEN BEGIN
+                  Wrapper_PD.SetNonfiscal(Text033_G, FALSE);
+                END ELSE BEGIN
+                  IF ReceiptLine_LT."Amount (LCY)" > 0.0 THEN BEGIN
+                    Wrapper_PD.SetNonfiscal(Text034_G, FALSE);
+                  END;
+                END;
+                Wrapper_PD.AddPrintLine('', ReceiptLine_LT.Name, FormatCurrency(ReceiptLine_LT."Amount (LCY)" * -1.0));
+              END;
+            ReceiptLine_LT."Action Type"::Closing: // war Abschluß
+              BEGIN
+                IF (ReceiptLine_LT."Line Type" = ReceiptLine_LT."Line Type"::"Discount%") OR // war Rabatt%
+                   (ReceiptLine_LT."Line Type" = ReceiptLine_LT."Line Type"::Reduce)      // war Nachlaß
+                THEN BEGIN
+                  Wrapper_PD.AddModifierLine('*', FORMAT(ReceiptLine_LT."Line Type"), FormatCurrency(ReceiptLine_LT."Amount (LCY)"));
+                END;
+              END;
+            ReceiptLine_LT."Action Type"::Transfer: // Umlagerung
+              BEGIN
+
+                CASE ReceiptLine_LT."Line Type" OF
+                  ReceiptLine_LT."Line Type"::Idno:
+                    BEGIN
+                      Wrapper_PD.AddPositionLine(
+                        FORMAT(ReceiptLine_LT."Entry No."),
+                        ReceiptLine_LT."Item No.",
+                        ReceiptLine_LT."Ident No.",
+                        ReceiptLine_LT.Name,
+                        '', // MwSt.-%
+                        '', // Bruttobetrag
+                        FormatQuantity(ReceiptLine_LT.Quantity),
+                        '', // Mengeneinheit
+                        ''  // Preis pro Einheit
+                      );
+                    END;
+                  ReceiptLine_LT."Line Type"::Text:
+                    BEGIN
+                      Wrapper_PD.AddPrintLine('', ReceiptLine_LT.Name, '');
+                    END;
+                END;
+
+              END;
+            ReceiptLine_LT."Action Type"::Payment:
+              BEGIN
+                CASE TRUE OF
+                  (EfstaSetup_PT.Module = EfstaSetup_PT.Module::Czechia)
+                  AND (ReceiptLine_LT."Line Type" = ReceiptLine_LT."Line Type"::"V-No."):
+                    BEGIN
+                      Wrapper_PD.AddPaymentLineCzech(GetPaymentDescription(ReceiptLine_LT),
+                                                     FormatCurrency(ReceiptLine_LT."Amount (LCY)" * -1.0),
+                                                     '24'); // CZ-Detailfeld
+                    END;
+                  ELSE
+                    Wrapper_PD.AddPaymentLine(GetPaymentDescription(ReceiptLine_LT), FormatCurrency(ReceiptLine_LT."Amount (LCY)" * -1.0));
+                END;
+
+                CASE ReceiptLine_LT."Line Type" OF
+                  ReceiptLine_LT."Line Type"::Invoice:
+                    BEGIN
+                      Description_L := GetInvoiceReferenceDescription(ReceiptLine_LT);
+                      IF Description_L <> '' THEN BEGIN
+                        Wrapper_PD.AddPaymentLine(Description_L);
+                      END;
+                    END;
+                END;
+              END;
+            ELSE
+              Description_L := STRSUBSTNO('%1/%2 (%3): %4', ReceiptLine_LT."Action Type", ReceiptLine_LT."Line Type",
+                                                            ReceiptLine_LT."Ser. No.", ReceiptLine_LT.Name);
+              Wrapper_PD.AddPrintLine('', Description_L, '');
+          END;
+        UNTIL ReceiptLine_LT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE FillZeroDocumentRequest@1117300042(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];Date_P@1117300002 : Date;Time_P@1117300003 : Time;VAR Wrapper_PD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      EfstaSetup_LT@1117300007 : Record 5053532;
+      EfstaLog_LT@1117300006 : Record 5053530;
+      TransactionNumber_L@1117300005 : Text[50];
+    BEGIN
+      // @FillZeroDocumentRequest()
+
+      TransactionNumber_L := FORMAT(EfstaLog_LT.GetNextSerNo(Location_P, POS_P));
+      Wrapper_PD.ClearRequest();
+      EfstaSetup_LT.GET(Location_P, POS_P);
+      CreateNewRequest(EfstaSetup_LT, Wrapper_PD);
+      Wrapper_PD.SetRequestAttributes(FormatDateTime(CREATEDATETIME(Date_P, Time_P)), TransactionNumber_L);
+    END;
+
+    LOCAL PROCEDURE FillPosProcessRequest@1117300037(Receipt_PT@1117300000 : Record 5053252;VAR Wrapper_PD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      EfstaSetup_LT@1117300010 : Record 5053532;
+      EfstaLog_LT@1117300003 : Record 5053530;
+      Process_LT@1117300004 : Record 5053253;
+      CashRegisterSetup_LT@1117300008 : Record 5053250;
+      Utility_LC@1117300009 : Codeunit 5053330;
+      TransactionNumber_L@1117300001 : Text[50];
+      DebitBalance_L@1117300005 : Decimal;
+      ActualBalance_L@1117300006 : Decimal;
+      Difference_L@1117300007 : Decimal;
+    BEGIN
+      // @FillPosProcessRequest()
+
+      Process_LT.GET(Receipt_PT.Location, Receipt_PT.POS, Receipt_PT."POS Process No.");
+      CashRegisterSetup_LT.GET(Receipt_PT.Location, Receipt_PT.POS);
+      TransactionNumber_L := FORMAT(EfstaLog_LT.GetNextSerNo(Process_LT.Location, Process_LT.POS));
+      EfstaSetup_LT.GET(Process_LT.Location, Process_LT.POS);
+
+      CreateNewRequest(EfstaSetup_LT, Wrapper_PD);
+      Wrapper_PD.SetRequestAttributes(FormatDateTime(CREATEDATETIME(Process_LT."Closing Date", Process_LT."Closing Time")), TransactionNumber_L);
+      Wrapper_PD.SetNonfiscal(Text012_G, TRUE);
+      CASE EfstaSetup_LT.Module OF
+        EfstaSetup_LT.Module::Austria:
+          Wrapper_PD.AddHeaderLine(Text046_G);
+        ELSE
+          Wrapper_PD.AddHeaderLine(Text012_G);
+      END;
+
+      Utility_LC.GetProcessClosingBalances(Process_LT, CashRegisterSetup_LT, DebitBalance_L, ActualBalance_L, Difference_L);
+      Wrapper_PD.AddPrintLine('', Text013_G, FormatCurrency(DebitBalance_L));
+      Wrapper_PD.AddPrintLine('', Text014_G, FormatCurrency(ActualBalance_L));
+      Wrapper_PD.AddPrintLine('', Text015_G, FormatCurrency(Difference_L));
+    END;
+
+    LOCAL PROCEDURE FillCashCountingRequest@1117300018(Receipt_PT@1117300000 : Record 5053252;VAR Wrapper_PD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      CountingHeader_LT@1117300001 : Record 5053283;
+      EfstaSetup_LT@1117300005 : Record 5053532;
+      EfstaLog_LT@1117300004 : Record 5053530;
+      TransactionNumber_L@1117300003 : Text[50];
+    BEGIN
+      // @FillCashCountingRequest()
+
+      TransactionNumber_L := FORMAT(EfstaLog_LT.GetNextSerNo(Receipt_PT.Location, Receipt_PT.POS));
+      EfstaSetup_LT.GET(Receipt_PT.Location, Receipt_PT.POS);
+
+      CreateNewRequest(EfstaSetup_LT, Wrapper_PD);
+      Wrapper_PD.SetRequestAttributes(FormatDateTime(CREATEDATETIME(Receipt_PT.Date, Receipt_PT."Clock Time")), TransactionNumber_L);
+      Wrapper_PD.SetNonfiscal(Text041_G, FALSE);
+
+      CountingHeader_LT.SETRANGE(Location, Receipt_PT.Location);
+      CountingHeader_LT.SETRANGE(POS, Receipt_PT.POS);
+      CountingHeader_LT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      IF CountingHeader_LT.FINDLAST() THEN BEGIN
+        Wrapper_PD.AddPrintLine('', Text042_G, FormatCurrency(CountingHeader_LT."Cash Money Balance"));
+        Wrapper_PD.AddPrintLine('', Text043_G, FormatCurrency(CountingHeader_LT."Estimated Balance"));
+        Wrapper_PD.AddPrintLine('', Text044_G, FormatCurrency(CountingHeader_LT."Cash Money Balance" - CountingHeader_LT."Estimated Balance"));
+      END;
+    END;
+
+    LOCAL PROCEDURE FillInvoicePrepaymentRequest@1117300081(Receipt_PT@1117300000 : Record 5053252;InvoiceCashAmount_P@1117300001 : Decimal;VAR Wrapper_PD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      EfstaSetup_LT@1117300009 : Record 5053532;
+      EfstaLog_LT@1117300004 : Record 5053530;
+      ReceiptLine_LT@1117300005 : Record 5053251;
+      TransactionNumber_L@1117300003 : Text[50];
+      Description_L@1117300008 : Text[250];
+      CurrencyText_L@1117300007 : Text[50];
+      DefaultTaxRate_L@1117300006 : Text[100];
+    BEGIN
+      // @FillInvoicePrepaymentRequest()
+
+      CurrencyText_L := FormatCurrency(InvoiceCashAmount_P);
+      TransactionNumber_L := FORMAT(EfstaLog_LT.GetNextSerNo(Receipt_PT.Location, Receipt_PT.POS));
+      EfstaSetup_LT.GET(Receipt_PT.Location, Receipt_PT.POS);
+      DefaultTaxRate_L := FormatPercent(EfstaSetup_LT."Default Tax Rate");
+
+      CreateNewRequest3(EfstaSetup_LT, CurrencyText_L, Wrapper_PD);
+      Wrapper_PD.SetRequestAttributes(FormatDateTime(CREATEDATETIME(Receipt_PT.Date, Receipt_PT."Clock Time")), TransactionNumber_L);
+      Wrapper_PD.AddPositionLine('1', '', '', Text047_G, DefaultTaxRate_L, CurrencyText_L);
+      Wrapper_PD.AddTaxLine(DefaultTaxRate_L, CurrencyText_L);
+
+      ReceiptLine_LT.SETRANGE(Location, Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS, Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE(Reversal, FALSE);
+      ReceiptLine_LT.SETRANGE("Action Type", ReceiptLine_LT."Action Type"::Payment);
+      IF ReceiptLine_LT.FINDSET() THEN BEGIN
+        REPEAT
+          // Für alle Zahlungsarten außer "Rechnung" eine Zahlungszeile hinzufügen. Für Zahlungsart "Rechnung" nur Vermerk zur Rechnung hinzufügen
+          CASE ReceiptLine_LT."Line Type" OF
+            ReceiptLine_LT."Line Type"::Invoice:
+              BEGIN
+                Description_L := GetInvoiceReferenceDescription(ReceiptLine_LT);
+                IF Description_L <> '' THEN BEGIN
+                  Wrapper_PD.AddPrintLine('', Description_L, '');
+                END;
+              END;
+            ELSE
+              Wrapper_PD.AddPaymentLine(GetPaymentDescription(ReceiptLine_LT), FormatCurrency(ReceiptLine_LT."Amount (LCY)" * -1.0));
+          END;
+        UNTIL ReceiptLine_LT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE AddTaxLines@1117300001(Receipt_PT@1117300000 : Record 5053252;DefaultTaxRate_P@1117300001 : Decimal;VAR Wrapper_PD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      ReceiptLine_LT@1117300004 : Record 5053251;
+      CurrentVat_L@1117300003 : Decimal;
+      DefaultVatSum_L@1117300005 : Decimal;
+    BEGIN
+      // @AddTaxLines()
+
+      // Gruppierung nach Steuerklassen
+      CurrentVat_L := -100.0;
+      ReceiptLine_LT.SETCURRENTKEY(Location,POS,"POS Process No.","Receipt No.","Action Type",Reversal,"VAT %");
+      ReceiptLine_LT.SETRANGE(Location, Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS, Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE("Action Type", ReceiptLine_LT."Action Type"::Sale);
+      ReceiptLine_LT.SETRANGE(Reversal, FALSE);
+      IF ReceiptLine_LT.FINDSET() THEN BEGIN
+        CLEAR(DefaultVatSum_L);
+        REPEAT
+          IF ReceiptLine_LT."VAT %" <> CurrentVat_L THEN BEGIN
+            Receipt_PT.SETRANGE("VAT Percent Filter#", ReceiptLine_LT."VAT %");
+            Receipt_PT.CALCFIELDS("Real. Amount (LCY) for VAT");
+            CurrentVat_L := ReceiptLine_LT."VAT %";
+            IF Receipt_PT."Real. Amount (LCY) for VAT" <> 0.0 THEN BEGIN
+              IF ReceiptLine_LT."VAT %" = DefaultTaxRate_P THEN BEGIN
+                DefaultVatSum_L += Receipt_PT."Real. Amount (LCY) for VAT";
+              END ELSE BEGIN
+                Wrapper_PD.AddTaxLine(FormatPercent(ReceiptLine_LT."VAT %"), FormatCurrency(Receipt_PT."Real. Amount (LCY) for VAT"));
+              END;
+            END;
+          END;
+        UNTIL ReceiptLine_LT.NEXT() = 0;
+      END;
+
+      ReceiptLine_LT.SETRANGE("Action Type", ReceiptLine_LT."Action Type"::"Open Item Balance");
+      IF ReceiptLine_LT.FINDSET() THEN BEGIN
+        REPEAT
+          DefaultVatSum_L += ReceiptLine_LT."Amount (LCY)";
+        UNTIL ReceiptLine_LT.NEXT() = 0;
+      END;
+
+      IF DefaultVatSum_L <> 0.0 THEN BEGIN
+        Wrapper_PD.AddTaxLine(FormatPercent(DefaultTaxRate_P), FormatCurrency(DefaultVatSum_L));
+      END;
+    END;
+
+    PROCEDURE CreateZeroDocument@1117300003(Location_P@1117300001 : Code[10];POS_P@1117300000 : Code[10]) : Boolean;
+    VAR
+      Wrapper_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT;
+    BEGIN
+      // @CreateZeroDocument()
+
+      Wrapper_LD := Wrapper_LD.EfstaWrapper();
+      IF NOT ISNULL(Wrapper_LD) THEN BEGIN
+        FillZeroDocumentRequest(Location_P, POS_P, TODAY, TIME, Wrapper_LD);
+        EXIT(ProcessEfsta(Location_P, POS_P, '', '', 0, 0, Wrapper_LD));
+      END ELSE BEGIN
+        ERROR(Text001_G);
+      END;
+    END;
+
+    PROCEDURE CheckCreateStartDocument@1117300032(Location_P@1117300002 : Code[10];POS_P@1117300004 : Code[10]) CreateStartDocument_R : Boolean;
+    VAR
+      EfstaSetup_LT@1117300003 : Record 5053532;
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      Process_LT@1117300006 : Record 5053253;
+      Receipt_LT@1117300007 : Record 5053252;
+      POSFormTextInfo_LT@1117300005 : Record 5053500;
+      TableInstanceMgmt_LC@1117300000 : Codeunit 5053348;
+      POSFormFunction_LC@1117300009 : Codeunit 5053281;
+      CurrentReceiptNo_L@1117300012 : Integer;
+    BEGIN
+      // @CheckCreateStartDocument()
+
+      EfstaSetup_LT.GET(Location_P, POS_P);
+      IF (NOT EfstaSetup_LT.Active) THEN
+        EXIT;
+
+      IF HasValidStartDocument(Location_P, POS_P) THEN
+        EXIT;
+
+      // Falls der Kassenstamm initialisiert ist & im aktuellen Kassenvorgang
+      // kein Normalbon enthalten ist -> Erstelle RKSV-Startbeleg
+      IF TableInstanceMgmt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        CreateStartDocument_R := TRUE;
+        IF TableInstanceMgmt_LC.GetProcess(Process_LT) THEN BEGIN
+          POSFormFunction_LC.GetReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, Receipt_LT);
+          Receipt_LT.CALCFIELDS("Number of all Receipt Lines#");
+          IF Receipt_LT."Number of all Receipt Lines#" <> 0 THEN BEGIN
+            CreateStartDocument_R := FALSE;
+          END ELSE BEGIN
+            CurrentReceiptNo_L := Receipt_LT."Receipt No.";
+
+            Receipt_LT.RESET();
+            Receipt_LT.SETRANGE(Location, Process_LT.Location);
+            Receipt_LT.SETRANGE(POS, Process_LT.POS);
+            Receipt_LT.SETRANGE("POS Process No.", Process_LT."POS Process No.");
+            Receipt_LT.SETRANGE(Receipt_LT."Receipt Type", Receipt_LT."Receipt Type"::"Standard Receipt");
+            Receipt_LT.SETFILTER(Receipt_LT."Receipt No.", '<>%1', CurrentReceiptNo_L);
+            CreateStartDocument_R := Receipt_LT.ISEMPTY();
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateStartDocument@1117300010();
+    VAR
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      Receipt_LT@1117300007 : Record 5053252;
+      ReceiptLineNew_LT@1117300015 : Record 5053501;
+      POSFormTextInfo_LT@1117300014 : Record 5053500;
+      TableInstanceMgmt_LC@1117300000 : Codeunit 5053348;
+      POSFormFunction_LC@1117300009 : Codeunit 5053281;
+    BEGIN
+      // @CreateStartDocument()
+
+      IF TableInstanceMgmt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        POSFormFunction_LC.CreateNewReceiptLine(CashRegisterSetup_LT);
+        POSFormFunction_LC.GetReceipt(CashRegisterSetup_LT, POSFormTextInfo_LT, Receipt_LT);
+
+        ReceiptLineNew_LT.GET(Receipt_LT.Location, Receipt_LT.POS, Receipt_LT."POS Process No.", Receipt_LT."Receipt No.", POSFormTextInfo_LT."Receipt Line No. Temp");
+        ReceiptLineNew_LT."Entry No." := POSFormTextInfo_LT."Next Entry No.";
+        POSFormTextInfo_LT.Scanfield := '';
+        POSFormTextInfo_LT."Next Entry No." := POSFormTextInfo_LT."Next Entry No." + 1;
+        POSFormTextInfo_LT.MODIFY();
+
+        Receipt_LT."Action Type" := Receipt_LT."Action Type"::Login;
+        Receipt_LT."Receipt Type" := Receipt_LT."Receipt Type"::"Cash Account Book";
+        Receipt_LT."Cash Account Type" := Receipt_LT."Cash Account Type"::LogEfstaStartDocument;
+        Receipt_LT.MODIFY();
+
+        ReceiptLineNew_LT."Action Type" := ReceiptLineNew_LT."Action Type"::Login;
+        ReceiptLineNew_LT."Line Type" := ReceiptLineNew_LT."Line Type"::Cashier;
+        ReceiptLineNew_LT.Name := COPYSTR(Text035_G, 1, 40);
+        ReceiptLineNew_LT.MODIFY();
+
+        POSFormFunction_LC.WriteReceiptLine(ReceiptLineNew_LT,TRUE,0);
+        POSFormFunction_LC.CloseReceipt(CashRegisterSetup_LT); // Erstellt Signatur & Bonbeleg und führt Bondaten-SSIS-Transfer durch
+
+        IF (CashRegisterSetup_LT."Print Mode" = CashRegisterSetup_LT."Print Mode"::Receipt) AND (NOT CashRegisterSetup_LT."Connected to Receipt Printer") THEN BEGIN
+          MESSAGE(Text036_G, Receipt_LT."Receipt No.");
+        END;
+      END;
+    END;
+
+    PROCEDURE HasValidStartDocument@1117300009(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]) : Boolean;
+    VAR
+      EfstaLog_LT@1117300002 : Record 5053530;
+      EfstaSetup_LT@1117300003 : Record 5053532;
+    BEGIN
+      // @HasValidStartDocument()
+
+      EfstaSetup_LT.GET(Location_P, POS_P);
+      CASE EfstaSetup_LT.Module OF
+        EfstaSetup_LT.Module::Austria:
+          BEGIN
+            EfstaLog_LT.SETRANGE(Location, Location_P);
+            EfstaLog_LT.SETRANGE(POS, POS_P);
+            EfstaLog_LT.SETRANGE(Transmitted, TRUE);
+            EfstaLog_LT.SETRANGE("EFSTA Document Type", EfstaLog_LT."EFSTA Document Type"::ValidStartDocument);
+            EXIT(NOT EfstaLog_LT.ISEMPTY());
+          END;
+        ELSE
+          EXIT(TRUE);
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessEfsta@1117300007(Location_P@1117300007 : Code[10];POS_P@1117300012 : Code[10];ReceiptLocation_P@1117300014 : Code[10];ReceiptPos_P@1117300015 : Code[10];ProcessNo_P@1117300016 : Integer;ReceiptNo_P@1117300017 : Integer;VAR Wrapper_PD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT) Success_R : Boolean;
+    VAR
+      EfstaSetup_LT@1117300001 : Record 5053532;
+      EfstaLog_LT@1117300011 : Record 5053530;
+      CashRegisterSetup_LT@1117300030 : Record 5053250;
+      TableInstanceMgmt_LC@1117300003 : Codeunit 5053348;
+      BigText_L@1117300008 : BigText;
+      AdditionalDataBigText_L@1117300002 : BigText;
+      NewLine_L@1117300013 : Text[2];
+      SerNo_L@1117300010 : Integer;
+      Request_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaRequest" RUNONCLIENT;
+      SimpleReceipt_LD@1117300018 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaSimpleReceipt" RUNONCLIENT;
+    BEGIN
+      // @ProcessEfsta()
+
+      IF ISNULL(Wrapper_PD) THEN BEGIN
+        MESSAGE(Text010_G);
+        EXIT;
+      END;
+
+      EfstaSetup_LT.GET(Location_P, POS_P);
+
+      IF Wrapper_PD.HasRequest() THEN BEGIN
+        Request_LD := Wrapper_PD.GetRequest();
+        CLEAR(BigText_L);
+        BigText_L.ADDTEXT(Request_LD.GetXml());
+        IF BigText_L.LENGTH > 0 THEN BEGIN
+          SimpleReceipt_LD := Request_LD.GetSimpleReceipt();
+          IF NOT ISNULL(SimpleReceipt_LD) THEN BEGIN
+            NewLine_L[1] := 13;
+            NewLine_L[2] := 10;
+
+            CLEAR(AdditionalDataBigText_L);
+            IF SimpleReceipt_LD.FindHeaderLine() THEN BEGIN
+              REPEAT
+                IF AdditionalDataBigText_L.LENGTH > 0 THEN BEGIN
+                  AdditionalDataBigText_L.ADDTEXT(NewLine_L);
+                END;
+                AdditionalDataBigText_L.ADDTEXT(SimpleReceipt_LD.GetHeaderLine());
+              UNTIL SimpleReceipt_LD.NextHeaderLine() = 0;
+            END;
+
+            IF SimpleReceipt_LD.FindFooterLine() THEN BEGIN
+              REPEAT
+                IF AdditionalDataBigText_L.LENGTH > 0 THEN BEGIN
+                  AdditionalDataBigText_L.ADDTEXT(NewLine_L);
+                END;
+                AdditionalDataBigText_L.ADDTEXT(SimpleReceipt_LD.GetFooterLine());
+              UNTIL SimpleReceipt_LD.NextFooterLine() = 0;
+            END;
+          END;
+
+          SerNo_L := EfstaLog_LT.GetNextSerNo(Location_P, POS_P);
+          EfstaLog_LT.INIT();
+          EfstaLog_LT.Location := Location_P;
+          EfstaLog_LT.POS := POS_P;
+          EfstaLog_LT."Ser. No." := SerNo_L;
+          EfstaLog_LT.Module := EfstaSetup_LT.Module;
+          EfstaLog_LT."Receipt Location" := ReceiptLocation_P;
+          EfstaLog_LT."Receipt POS" := ReceiptPos_P;
+          EfstaLog_LT."Process No." := ProcessNo_P;
+          EfstaLog_LT."Receipt No." := ReceiptNo_P;
+          EfstaLog_LT."Request Date" := TODAY;
+          EfstaLog_LT."Request Time" := TIME;
+          EfstaLog_LT.SetRequest(BigText_L);
+          EfstaLog_LT.SetAdditionalData(AdditionalDataBigText_L);
+          EfstaLog_LT."Is initialized Cash Register" := TableInstanceMgmt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+          EfstaLog_LT."EFSTA Document Type" := EfstaLog_LT."EFSTA Document Type"::Default;
+          EfstaLog_LT.INSERT(TRUE);
+
+          IF (NOT EfstaSetup_LT."In Use") AND (EfstaLog_LT."Is initialized Cash Register") THEN BEGIN
+            EfstaSetup_LT.VALIDATE("In Use", TRUE);
+            EfstaSetup_LT.MODIFY(TRUE);
+          END;
+          COMMIT();
+
+          Success_R := SendLogs(EfstaLog_LT.Location, EfstaLog_LT.POS);
+        END ELSE BEGIN
+          ERROR(Text002_G);
+        END;
+      END ELSE BEGIN
+        ERROR(Text002_G);
+      END;
+    END;
+
+    PROCEDURE SendLogs@1117300033(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]) Success_R : Boolean;
+    VAR
+      EfstaSetup_LT@1117300008 : Record 5053532;
+      EfstaLog_LT@1117300007 : Record 5053530;
+      Messages_L@1117300006 : BigText;
+      Line_L@1117300005 : Text[1024];
+      Position_L@1117300004 : Integer;
+      MaxLineLength_L@1117300003 : Integer;
+      Wrapper_LD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT;
+    BEGIN
+      // @SendLogs()
+
+      Wrapper_LD := Wrapper_LD.EfstaWrapper();
+      IF ISNULL(Wrapper_LD) THEN BEGIN
+        ERROR(Text001_G);
+      END;
+
+      EfstaSetup_LT.GET(Location_P, POS_P);
+      Success_R := TRUE;
+
+      EfstaLog_LT.RESET();
+      EfstaLog_LT.SETRANGE(Location, Location_P);
+      EfstaLog_LT.SETRANGE(POS, POS_P);
+      EfstaLog_LT.SETRANGE(Transmitted, FALSE);
+      IF EfstaLog_LT.FINDSET() THEN BEGIN
+        REPEAT
+          IF Success_R THEN BEGIN
+            Success_R := SendRequest(EfstaLog_LT.Location, EfstaLog_LT.POS, EfstaLog_LT."Ser. No.", EfstaSetup_LT, Wrapper_LD, Messages_L);
+          END;
+          ProcessEfstaResponse(EfstaLog_LT.Location, EfstaLog_LT.POS, EfstaLog_LT."Ser. No.");
+          COMMIT(); // TODO Nötig oder übertrieben?
+        UNTIL EfstaLog_LT.NEXT() = 0;
+      END;
+
+      IF Messages_L.LENGTH > 0 THEN BEGIN
+        MaxLineLength_L := 1024;
+        CLEAR(Position_L);
+        CLEAR(Line_L);
+        WHILE GetBigTextLine(Messages_L, MaxLineLength_L, Position_L, Line_L) DO BEGIN
+          MESSAGE(Line_L);
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE SendRequest@1117300011(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];SerNo_P@1117300002 : Integer;EfstaSetup_PT@1117300003 : Record 5053532;VAR Wrapper_PD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT;VAR Messages_P@1117300020 : BigText) Success_R : Boolean;
+    VAR
+      EfstaLog_LT@1117300005 : Record 5053530;
+      ReceiptPrint_LC@1117300024 : Codeunit 5053254;
+      Response_LD@1117300009 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaResponse" RUNONCLIENT;
+      Result_LD@1117300008 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.ResultClass" RUNONCLIENT;
+      FiscalData_LD@1117300007 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.FiscalDataClass" RUNONCLIENT;
+      FiscalTag_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.FiscalTagClass" RUNONCLIENT;
+      ResultCode_L@1117300012 : Text[250];
+      ErrorCode_L@1117300011 : Text[250];
+      UserMessage_L@1117300010 : Text[250];
+      TempText_L@1117300017 : Text[1024];
+      DotNetText_L@1117300015 : Text[1024];
+      NewLine_L@1117300021 : Text[2];
+      BigText_L@1117300016 : BigText;
+      ErrorCodeMessage_L@1117300022 : Text[250];
+      AddNewLine_L@1117300018 : Boolean;
+      ContainsWarnings_L@1117300019 : Boolean;
+    BEGIN
+      // @SendRequest()
+
+      NewLine_L[1] := 13;
+      NewLine_L[2] := 10;
+
+      CLEAR(BigText_L);
+      CLEAR(ContainsWarnings_L);
+      EfstaLog_LT.GET(Location_P, POS_P, SerNo_P);
+      EfstaLog_LT.GetRequest(BigText_L);
+      Wrapper_PD.ClearRequestXml();
+      Wrapper_PD.AddRequestXml(BigText_L);
+
+      Wrapper_PD.ClearHttpStatusCode();
+      Wrapper_PD.ClearLastErrorMessage();
+      Wrapper_PD.ClearResponse();
+      IF Wrapper_PD.SendRequestXml(EfstaSetup_PT."Request Uri") THEN BEGIN
+        IF Wrapper_PD.HasResponse() THEN BEGIN
+          Response_LD := Wrapper_PD.GetResponse();
+
+          IF Response_LD.HasResult() THEN BEGIN
+            Result_LD := Response_LD.GetResult();
+            ResultCode_L := Result_LD.ResultCode;
+            ErrorCode_L := Result_LD.ErrorCode;
+            UserMessage_L := Result_LD.UserMessage;
+            IF UserMessage_L <> '' THEN BEGIN
+              IF Messages_P.LENGTH > 0 THEN BEGIN
+                Messages_P.ADDTEXT('\');
+              END;
+              Messages_P.ADDTEXT(STRSUBSTNO('%1\%2', Text003_G, UserMessage_L));
+            END;
+
+            IF Result_LD.FindWarning() THEN BEGIN
+              ContainsWarnings_L := TRUE;
+              IF NOT EfstaSetup_PT."Ignore Warnings" THEN BEGIN
+                IF Messages_P.LENGTH > 0 THEN BEGIN
+                  Messages_P.ADDTEXT('\');
+                END;
+                Messages_P.ADDTEXT(Text009_G);
+                REPEAT
+                  Messages_P.ADDTEXT('\');
+                  Messages_P.ADDTEXT(Result_LD.GetWarning());
+                UNTIL Result_LD.NextWarning() = 0;
+              END;
+            END;
+          END;
+
+          CASE LOWERCASE(ResultCode_L) OF
+            'ok':
+              BEGIN
+                Success_R := TRUE;
+                EfstaLog_LT.Transmitted := TRUE;
+              END;
+            ELSE
+              EfstaLog_LT.Transmitted := FALSE;
+          END;
+        END;
+      END;
+
+      EfstaLog_LT."Http Status Code" := Wrapper_PD.HttpStatusCodeNumber;
+      EfstaLog_LT."Http Status Code Name" := Wrapper_PD.HttpStatusCodeName;
+      EfstaLog_LT."Result Code" := ResultCode_L;
+      EfstaLog_LT."Error Message" := GetMessageForErrorCode(ErrorCode_L);
+      EfstaLog_LT."Request Uri" := EfstaSetup_PT."Request Uri";
+      EfstaLog_LT."Contains Warnings" := ContainsWarnings_L;
+
+      IF NOT ISNULL(Response_LD) THEN BEGIN
+        CLEAR(BigText_L);
+        BigText_L.ADDTEXT(Response_LD.GetXml());
+
+        IF BigText_L.LENGTH > 0 THEN BEGIN
+          EfstaLog_LT."Sequence Number" := Response_LD.SequenceNumber;
+          EfstaLog_LT."Response Date" := TODAY;
+          EfstaLog_LT."Response Time" := TIME;
+          EfstaLog_LT.SetResponse(BigText_L);
+
+          IF Response_LD.HasFiscalData() THEN BEGIN
+            FiscalData_LD := Response_LD.GetFiscalData();
+            CLEAR(BigText_L);
+            DotNetText_L := FiscalData_LD.Code; // In NAV Text konvertieren, sonst Fehler wenn NULL
+            BigText_L.ADDTEXT(DotNetText_L);
+            EfstaLog_LT.SetSignatureCode(BigText_L);
+
+            CLEAR(BigText_L);
+            DotNetText_L := FiscalData_LD.Link; // In NAV Text konvertieren, sonst Fehler wenn NULL
+            BigText_L.ADDTEXT(DotNetText_L);
+            EfstaLog_LT.SetSignatureLink(BigText_L);
+
+            IF FiscalData_LD.FindFiscalTag() THEN BEGIN
+              CLEAR(BigText_L);
+              REPEAT
+                FiscalTag_LD := FiscalData_LD.GetFiscalTag();
+                DotNetText_L := FiscalTag_LD.Label; // In NAV Text konvertieren, sonst Fehler wenn NULL
+                IF DotNetText_L <> '' THEN BEGIN
+                  TempText_L := STRSUBSTNO('%1: %2', FiscalTag_LD.Label, FiscalTag_LD.Value);
+                END ELSE BEGIN
+                  TempText_L := FiscalTag_LD.Value;
+                END;
+
+                IF TempText_L <> '' THEN BEGIN
+                  IF AddNewLine_L THEN BEGIN
+                    BigText_L.ADDTEXT(NewLine_L);
+                  END;
+                  BigText_L.ADDTEXT(TempText_L);
+                  AddNewLine_L := TRUE;
+                END;
+              UNTIL FiscalData_LD.NextFiscalTag() = 0;
+              EfstaLog_LT.SetFiscalTags(BigText_L);
+            END;
+          END;
+        END;
+      END;
+
+      DotNetText_L := Wrapper_PD.ErrorMessage; // In NAV Text konvertieren, sonst Fehler wenn NULL
+      IF (DotNetText_L <> '') AND (STRLEN(EfstaLog_LT."Error Message") + 1 < 250) THEN BEGIN
+        IF (EfstaLog_LT."Error Message" <> '') THEN BEGIN
+          EfstaLog_LT."Error Message" += ' ';
+        END;
+        DotNetText_L := COPYSTR(DotNetText_L, 1, 250 - STRLEN(EfstaLog_LT."Error Message"));
+        EfstaLog_LT."Error Message" := STRSUBSTNO('%1%2', EfstaLog_LT."Error Message", DotNetText_L);
+      END;
+
+      IF (EfstaLog_LT."Error Message" <> '') THEN BEGIN
+        IF Messages_P.LENGTH > 0 THEN BEGIN
+          Messages_P.ADDTEXT('\');
+        END;
+        Messages_P.ADDTEXT(STRSUBSTNO('%1\%2', Text004_G, EfstaLog_LT."Error Message"));
+      END;
+
+      EfstaLog_LT.MODIFY(FALSE); // BLOB-Felder in Originaltabelle aktualisieren
+      EfstaLog_LT.MODIFY(TRUE);  // Daten in TRANS-Tabelle kopieren
+
+      IF Success_R AND EfstaLog_LT.Processed THEN BEGIN
+        CLEAR(BigText_L);
+        BigText_L.ADDTEXT(STRSUBSTNO('%1 %2 %3', TODAY, TIME, Text058_G));
+        AddTextToRequest(EfstaLog_LT.Location, EfstaLog_LT.POS, EfstaLog_LT."Ser. No.", BigText_L, Wrapper_PD);
+      END;
+    END;
+
+    LOCAL PROCEDURE AddTextToRequest@1117300040(Location_P@1117300004 : Code[10];POS_P@1117300003 : Code[10];SerNo_P@1117300002 : Integer;TextToAdd_P@1117300007 : BigText;VAR Wrapper_PD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    VAR
+      EfstaLog_LT@1117300005 : Record 5053530;
+      Request_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaRequest" RUNONCLIENT;
+      RequestText_L@1117300001 : BigText;
+      Line_L@1117300008 : Text[250];
+      MaxLineLength_L@1117300009 : Integer;
+      Position_L@1117300010 : Integer;
+    BEGIN
+      // @AddTextToRequest()
+
+      MaxLineLength_L := 250;
+
+      EfstaLog_LT.GET(Location_P, POS_P, SerNo_P);
+      EfstaLog_LT.GetRequest(RequestText_L);
+      IF (RequestText_L.LENGTH > 0) AND (TextToAdd_P.LENGTH > 0) THEN BEGIN
+        Wrapper_PD.ClearRequestXml();
+        Wrapper_PD.AddRequestXml(RequestText_L);
+        IF Wrapper_PD.CreateNewRequestByXml() THEN BEGIN
+          IF Wrapper_PD.HasRequest() THEN BEGIN
+            CLEAR(Position_L);
+            CLEAR(Line_L);
+            WHILE GetBigTextLine(TextToAdd_P, MaxLineLength_L, Position_L, Line_L) DO BEGIN
+              Wrapper_PD.AddPrintLine('', Line_L, '');
+            END;
+
+            Request_LD := Wrapper_PD.GetRequest();
+            CLEAR(RequestText_L);
+            RequestText_L.ADDTEXT(Request_LD.GetXml());
+            EfstaLog_LT.SetRequest(RequestText_L);
+            EfstaLog_LT.MODIFY(FALSE); // BLOB-Felder in Originaltabelle aktualisieren
+            EfstaLog_LT.MODIFY(TRUE);  // Daten in TRANS-Tabelle kopieren
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ProcessEfstaResponse@1117300034(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];SerNo_P@1117300002 : Integer);
+    VAR
+      EfstaLog_LT@1117300003 : Record 5053530;
+      Receipt_LT@1117300004 : Record 5053252;
+      BigText_L@1117300005 : BigText;
+      NewLine_L@1117300006 : Text[2];
+    BEGIN
+      // @ProcessEfstaResponse()
+
+      EfstaLog_LT.GET(Location_P, POS_P, SerNo_P);
+
+      IF (EfstaLog_LT."Receipt Location" <> '') AND (EfstaLog_LT."Receipt POS" <> '') THEN BEGIN
+        IF NOT HasValidStartDocument(EfstaLog_LT."Receipt Location", EfstaLog_LT."Receipt POS") THEN BEGIN
+          IF Receipt_LT.GET(EfstaLog_LT."Receipt Location", EfstaLog_LT."Receipt POS",
+                            EfstaLog_LT."Process No.", EfstaLog_LT."Receipt No.")
+          THEN BEGIN
+            EfstaLog_LT.CALCFIELDS(Response);
+            NewLine_L[1] := 13;
+            NewLine_L[2] := 10;
+
+            IF (Receipt_LT."Receipt Type" = Receipt_LT."Receipt Type"::"Cash Account Book") AND
+               (Receipt_LT."Cash Account Type" = Receipt_LT."Cash Account Type"::LogEfstaStartDocument)
+            THEN BEGIN
+              IF (NOT EfstaLog_LT.Transmitted) OR
+                 (NOT EfstaLog_LT.Response.HASVALUE()) OR
+                 (LOWERCASE(EfstaLog_LT."Result Code") <> 'ok') OR
+                 (EfstaLog_LT."Error Message" <> '')
+              THEN BEGIN
+                CLEAR(BigText_L);
+                EfstaLog_LT.GetAdditionalData(BigText_L);
+                IF BigText_L.LENGTH > 0 THEN BEGIN
+                  BigText_L.ADDTEXT(NewLine_L);
+                END;
+                BigText_L.ADDTEXT(Text056_G);
+                EfstaLog_LT.SetAdditionalData(BigText_L);
+                EfstaLog_LT."EFSTA Document Type" := EfstaLog_LT."EFSTA Document Type"::Default;
+                EfstaLog_LT.Transmitted := TRUE; // Um eine erneute Übertragung zu verhindern !!
+              END ELSE BEGIN
+                EfstaLog_LT."EFSTA Document Type" := EfstaLog_LT."EFSTA Document Type"::ValidStartDocument;
+              END;
+
+              EfstaLog_LT.MODIFY(FALSE); // BLOB-Felder in Originaltabelle aktualisieren
+              EfstaLog_LT.MODIFY(TRUE);  // Daten in TRANS-Tabelle kopieren
+            END;
+          END;
+        END;
+      END;
+
+      CLEAR(BigText_L);
+      CreatePrintData(EfstaLog_LT.Location, EfstaLog_LT.POS, EfstaLog_LT."Ser. No.", BigText_L);
+      EfstaLog_LT.SetPrintData(BigText_L);
+      EfstaLog_LT.Processed := TRUE;
+      EfstaLog_LT.MODIFY(FALSE); // BLOB-Felder in Originaltabelle aktualisieren
+      EfstaLog_LT.MODIFY(TRUE);  // Daten in TRANS-Tabelle kopieren
+    END;
+
+    PROCEDURE SendNonFiscalTestDocument@1117300036(Location_P@1117300001 : Code[10];POS_P@1117300000 : Code[10];VAR Messages_P@1117300003 : BigText) Success_R : Boolean;
+    VAR
+      EfstaSetup_LT@1117300004 : Record 5053532;
+      Wrapper_LD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT;
+      Response_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaResponse" RUNONCLIENT;
+      Result_LD@1117300005 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.ResultClass" RUNONCLIENT;
+      ResultCode_L@1117300009 : Text[250];
+      ErrorCode_L@1117300008 : Text[250];
+      UserMessage_L@1117300007 : Text[250];
+      HttpStatusCodeName_L@1117300011 : Text[250];
+      WrapperErrorMessage_L@1117300012 : Text[1024];
+      HttpStatusCode_L@1117300010 : Integer;
+    BEGIN
+      // @SendNonFiscalTestDocument()
+
+      CLEAR(Messages_P);
+      EfstaSetup_LT.GET(Location_P, POS_P);
+
+      Wrapper_LD := Wrapper_LD.EfstaWrapper();
+      IF NOT ISNULL(Wrapper_LD) THEN BEGIN
+        Wrapper_LD.ClearHttpStatusCode();
+        Wrapper_LD.ClearLastErrorMessage();
+        Wrapper_LD.ClearResponse();
+
+        CreateNewRequest(EfstaSetup_LT, Wrapper_LD);
+        Wrapper_LD.SetRequestAttributes(FormatDateTime(CREATEDATETIME(TODAY, TIME)), '');
+        Wrapper_LD.SetNonfiscal(Text100_G, FALSE);
+        IF Wrapper_LD.SendRequest(EfstaSetup_LT."Request Uri") THEN BEGIN
+          IF Wrapper_LD.HasResponse() THEN BEGIN
+            Response_LD := Wrapper_LD.GetResponse();
+            IF Response_LD.HasResult() THEN BEGIN
+              Result_LD := Response_LD.GetResult();
+              ResultCode_L := Result_LD.ResultCode;
+              ErrorCode_L := Result_LD.ErrorCode;
+              UserMessage_L := Result_LD.UserMessage;
+            END;
+
+            IF LOWERCASE(ResultCode_L) = 'ok' THEN BEGIN
+              Success_R := TRUE;
+              Messages_P.ADDTEXT(STRSUBSTNO('%1\\', Text101_G));
+            END;
+
+            IF ResultCode_L <> '' THEN BEGIN
+              Messages_P.ADDTEXT(STRSUBSTNO('%1 %2\', Text104_G, ResultCode_L));
+            END;
+            IF UserMessage_L <> '' THEN BEGIN
+              Messages_P.ADDTEXT(STRSUBSTNO('%1 %2\', Text003_G, UserMessage_L));
+            END;
+            IF ErrorCode_L <> '' THEN BEGIN
+              Messages_P.ADDTEXT(GetMessageForErrorCode(ErrorCode_L) + '\');
+            END;
+          END;
+        END;
+
+        HttpStatusCode_L := Wrapper_LD.HttpStatusCodeNumber;
+        HttpStatusCodeName_L := Wrapper_LD.HttpStatusCodeName;
+        Messages_P.ADDTEXT(STRSUBSTNO('%1 %2 - %3\', Text102_G, HttpStatusCode_L, HttpStatusCodeName_L));
+        WrapperErrorMessage_L := Wrapper_LD.ErrorMessage;
+        IF WrapperErrorMessage_L <> '' THEN BEGIN
+          Messages_P.ADDTEXT(STRSUBSTNO('%1 %2', Text103_G, WrapperErrorMessage_L));
+        END;
+      END ELSE BEGIN
+        Messages_P.ADDTEXT(Text001_G);
+      END;
+    END;
+
+    PROCEDURE FormatDateTime@1117300005(DateTime_P@1117300000 : DateTime) Timestamp_R : Text[50];
+    BEGIN
+      // @FormatDateTime()
+      Timestamp_R := FORMAT(DateTime_P, 0, '<Year4>-<Month,2>-<Day,2>T<Hours24,2><Filler Character,0>:<Minutes,2>:<Seconds,2>');
+    END;
+
+    PROCEDURE FormatCurrency@1117300004(Decimal_P@1117300000 : Decimal) : Text[100];
+    BEGIN
+      // @FormatCurrency()
+      EXIT(FORMAT(Decimal_P, 0, '<Precision,2><Sign><Integer><Decimals,3><Comma,.>'));
+    END;
+
+    PROCEDURE FormatQuantity@1117300016(Quantity_P@1117300000 : Decimal) : Text[100];
+    BEGIN
+      // @FormatQuantity()
+      EXIT(FORMAT(Quantity_P, 0, '<Standard Format,9>'));
+    END;
+
+    PROCEDURE FormatPercent@1117300041(Decimal_P@1117300000 : Decimal) : Text[100];
+    BEGIN
+      // @FormatPercent()
+
+      EXIT(FORMAT(Decimal_P, 0, '<Precision,2><Sign><Integer><Decimals,3><Comma,.>'));
+    END;
+
+    PROCEDURE AddEfstaSignature@1117300022(Location_P@1117300000 : Code[10];POS_P@1117300005 : Code[10];SerNo_P@1117300006 : Integer;Converter_PC@1117300003 : Codeunit 5053258);
+    VAR
+      EfstaLog_LT@1117300002 : Record 5053530;
+      EfstaSetup_LT@1117300007 : Record 5053532;
+      BigText_L@1117300004 : BigText;
+      StatusMessage_L@1117300009 : BigText;
+      Text_L@1117300008 : Text;
+      MaxLineLength_L@1117300001 : Integer;
+    BEGIN
+      // @AddEfstaSignature()
+
+      MaxLineLength_L := 40;
+      EfstaSetup_LT.GET(Location_P, POS_P);
+
+      IF EfstaLog_LT.GET(Location_P, POS_P, SerNo_P) THEN BEGIN
+        CLEAR(BigText_L);
+        CLEAR(StatusMessage_L);
+        GetSignatureData2(EfstaLog_LT, BigText_L, StatusMessage_L);
+        IF BigText_L.LENGTH > 0 THEN BEGIN
+          CASE EfstaSetup_LT."Signature Print" OF
+            EfstaSetup_LT."Signature Print"::EPSONQR:
+              BEGIN
+                Converter_PC.FeedLine();
+                Converter_PC.WriteLine(Text016_G);
+                Converter_PC.FeedLine();
+                BigText_L.GETSUBTEXT(Text_L, 1);
+                Converter_PC.WriteQrCode(Text_L, Converter_PC.GetAlignCenterProperty());
+                Converter_PC.FeedLine();
+              END;
+            ELSE
+              Converter_PC.FeedLine();
+              AddBigTextContent(Text016_G, BigText_L, MaxLineLength_L, Converter_PC);
+          END;
+        END;
+        IF StatusMessage_L.LENGTH > 0 THEN BEGIN
+          AddBigTextContent('', StatusMessage_L, MaxLineLength_L, Converter_PC);
+        END;
+
+        CLEAR(BigText_L);
+        GetAdditionalData2(EfstaLog_LT, BigText_L);
+        IF BigText_L.LENGTH > 0 THEN BEGIN
+          AddBigTextContent('', BigText_L, MaxLineLength_L, Converter_PC);
+        END;
+
+        CLEAR(BigText_L);
+        CLEAR(StatusMessage_L);
+        GetFiscalTags2(EfstaLog_LT, BigText_L, StatusMessage_L);
+        IF BigText_L.LENGTH > 0 THEN BEGIN
+          CASE EfstaLog_LT.Module OF
+            EfstaLog_LT.Module::Czechia:
+              AddBigTextContent(Text016_G, BigText_L, MaxLineLength_L, Converter_PC);
+            ELSE
+              AddBigTextContent(Text017_G, BigText_L, MaxLineLength_L, Converter_PC);
+          END;
+        END;
+        IF StatusMessage_L.LENGTH > 0 THEN BEGIN
+          AddBigTextContent('', StatusMessage_L, MaxLineLength_L, Converter_PC);
+        END;
+      END;
+    END;
+
+    PROCEDURE AddEfstaSignature2@1117300017(Location_P@1117300000 : Code[10];POS_P@1117300005 : Code[10];ProcessNo_P@1117300006 : Integer;ReceiptNo_P@1117300008 : Integer;Converter_PC@1117300003 : Codeunit 5053258);
+    VAR
+      EfstaLog_LT@1117300002 : Record 5053530;
+    BEGIN
+      // @AddEfstaSignature2()
+
+      EfstaLog_LT.SETRANGE(Location, Location_P);
+      EfstaLog_LT.SETRANGE(POS, POS_P);
+      EfstaLog_LT.SETRANGE("Receipt Location", Location_P);
+      EfstaLog_LT.SETRANGE("Receipt POS", POS_P);
+      EfstaLog_LT.SETRANGE("Process No.", ProcessNo_P);
+      EfstaLog_LT.SETRANGE("Receipt No.", ReceiptNo_P);
+      IF EfstaLog_LT.FINDSET() THEN BEGIN
+        REPEAT
+          AddEfstaSignature(EfstaLog_LT.Location, EfstaLog_LT.POS, EfstaLog_LT."Ser. No.", Converter_PC);
+        UNTIL EfstaLog_LT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE AddBigTextContent@1117300024(Header_P@1117300000 : Text[250];BigText_P@1117300001 : BigText;MaxLineLength_P@1117300002 : Integer;Converter_PC@1117300005 : Codeunit 5053258);
+    VAR
+      Line_L@1117300006 : Text[250];
+      Position_L@1117300004 : Integer;
+    BEGIN
+      // @AddBigTextContent()
+
+      IF Header_P <> '' THEN BEGIN
+        Converter_PC.WriteLine(Header_P);
+        Converter_PC.FeedLine();
+      END;
+
+      CLEAR(Position_L);
+      WHILE GetBigTextLine(BigText_P, MaxLineLength_P, Position_L, Line_L) DO BEGIN
+        Converter_PC.WriteLine(Line_L);
+      END;
+      Converter_PC.FeedLine();
+    END;
+
+    PROCEDURE GetBigTextLine@1117300020(BigText_P@1117300000 : BigText;MaxLineLength_P@1117300001 : Integer;VAR Position_P@1117300002 : Integer;VAR Line_P@1117300003 : Text[1024]) : Boolean;
+    VAR
+      TempText_L@1117300010 : Text[10];
+      NewLine_L@1117300006 : Text[2];
+      Offset_L@1117300007 : Integer;
+      NewLinePosition_L@1117300008 : Integer;
+      NewLineLength_L@1117300009 : Integer;
+    BEGIN
+      // @GetBigTextLine()
+
+      IF Position_P < 1 THEN
+        Position_P := 1;
+
+      IF (BigText_P.LENGTH <> 0) AND (MaxLineLength_P > 0) AND (Position_P <= BigText_P.LENGTH) THEN BEGIN
+        NewLine_L[1] := 13;
+        NewLine_L[2] := 10;
+        NewLineLength_L := STRLEN(NewLine_L);
+
+        IF (BigText_P.LENGTH - Position_P) < (MaxLineLength_P - 1) THEN
+          BigText_P.GETSUBTEXT(Line_P, Position_P)
+        ELSE
+          BigText_P.GETSUBTEXT(Line_P, Position_P, MaxLineLength_P);
+
+        // Falls die Zeile auf einem "CR"-Zeichen endet -> Zeichen abschneiden
+        IF Line_P[STRLEN(Line_P)] = NewLine_L[1] THEN
+          Line_P := DELSTR(Line_P, STRLEN(Line_P));
+
+        // Zeilenumbruch innerhalb der Zeile -> Zeile entsprechend kürzen
+        NewLinePosition_L := STRPOS(Line_P, NewLine_L);
+        IF NewLinePosition_L > 0 THEN BEGIN
+          Line_P := COPYSTR(Line_P, 1, NewLinePosition_L - 1);
+          Offset_L += NewLineLength_L;
+        END;
+
+        Position_P += STRLEN(Line_P) + Offset_L;
+
+        // Falls die Zeile keinen Zeilenumbruch enthält (Offset_L = 0) und direkt
+        // nach der Zeile ein Zeilenumbruch folgt, muss dieser übersprungen werden
+        // (dies berücksichtigt außerdem zuvor abgeschnittene "CR"-Zeichen)
+        IF (Offset_L = 0) AND ((BigText_P.LENGTH - Position_P) >= (NewLineLength_L - 1)) THEN BEGIN
+          BigText_P.GETSUBTEXT(TempText_L, Position_P, NewLineLength_L);
+          IF TempText_L = NewLine_L THEN
+            Position_P += NewLineLength_L;
+        END;
+
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CheckEfsta@1117300000() : Boolean;
+    VAR
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      TableInstanceMgmt_LC@1117300001 : Codeunit 5053348;
+    BEGIN
+      // @CheckEfsta()
+
+      IF TableInstanceMgmt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        EXIT(CheckEfsta2(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS));
+      END;
+    END;
+
+    PROCEDURE CheckEfsta2@1117300006(Location_P@1117300006 : Code[10];POS_P@1117300007 : Code[10]) : Boolean;
+    VAR
+      EfstaSetup_LT@1117300000 : Record 5053532;
+      Object_LT@1117300001 : Record 2000000001;
+    BEGIN
+      // @CheckEfsta2()
+
+      Object_LT.SETRANGE(Type, Object_LT.Type::Table);
+      Object_LT.SETRANGE(ID, 5053532); // EFSTA Setup
+      IF NOT Object_LT.FINDFIRST() THEN
+        EXIT(FALSE);
+
+      IF EfstaSetup_LT.GET(Location_P, POS_P) THEN BEGIN
+        EXIT((EfstaSetup_LT."In Use") OR (EfstaSetup_LT.Active));
+      END;
+    END;
+
+    PROCEDURE CanBeInitialized@1117300012(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];VAR StatusMessage_P@1117300002 : Text[250]) : Boolean;
+    VAR
+      EfstaSetup_LT@1117300004 : Record 5053532;
+      EfstaSetup2_LT@1117300005 : Record 5053532;
+      CashRegisterSetup_LT@1117300006 : Record 5053250;
+      TableInstanceMgmt_LC@1117300003 : Codeunit 5053348;
+      IsInitialized_L@1117300007 : Boolean;
+    BEGIN
+      // @CanBeInitialized()
+
+      CLEAR(StatusMessage_P);
+
+      IsInitialized_L := TableInstanceMgmt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      IF (IsInitialized_L) AND (CashRegisterSetup_LT.Location = Location_P) AND (CashRegisterSetup_LT.POS = POS_P) THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      // Ist der zu initialisierende Kassenstamm in Verwendung?
+      IF EfstaSetup2_LT.GET(Location_P, POS_P) THEN BEGIN
+        IF EfstaSetup2_LT."In Use" THEN BEGIN
+          StatusMessage_P := STRSUBSTNO(Text019_G, Location_P, POS_P);
+          EXIT(FALSE);
+        END;
+      END;
+
+      // Ist der aktuelle Kassenstamm in Verwendung? -> Sicherheitsfrage
+      IF IsInitialized_L THEN BEGIN
+        IF EfstaSetup_LT.GET(CashRegisterSetup_LT.Location, CashRegisterSetup_LT.POS) AND (EfstaSetup_LT."In Use") THEN BEGIN
+          IF NOT CONFIRM(Text018_G, FALSE) THEN BEGIN
+            StatusMessage_P := Text027_G;
+            EXIT(FALSE);
+          END;
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateEfstaInUse@1117300029();
+    VAR
+      EfstaSetup_LT@1117300001 : Record 5053532;
+      EfstaSetup2_LT@1117300000 : Record 5053532;
+    BEGIN
+      // @UpdateEfstaInUse()
+
+      EfstaSetup_LT.SETRANGE("In Use", FALSE);
+      IF EfstaSetup_LT.FINDSET() THEN BEGIN
+        REPEAT
+          IF HasLogEntries(EfstaSetup_LT.Location, EfstaSetup_LT.POS) THEN BEGIN
+            EfstaSetup2_LT.GET(EfstaSetup_LT.Location, EfstaSetup_LT.POS);
+            EfstaSetup2_LT.VALIDATE("In Use", TRUE);
+            EfstaSetup2_LT.MODIFY(TRUE);
+          END;
+        UNTIL EfstaSetup_LT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE HasLogEntries@1117300008(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]) : Boolean;
+    VAR
+      EfstaLog_LT@1117300002 : Record 5053530;
+    BEGIN
+      // @HasLogEntries()
+
+      EfstaLog_LT.SETRANGE(Location, Location_P);
+      EfstaLog_LT.SETRANGE(POS, POS_P);
+      EfstaLog_LT.SETRANGE("Is initialized Cash Register", TRUE);
+      EXIT(NOT EfstaLog_LT.ISEMPTY());
+    END;
+
+    PROCEDURE GetSignatureData@1117300039(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];SerNo_P@1117300002 : Integer;VAR Data_P@1117300004 : BigText;VAR StatusMessage_P@1117300005 : BigText) : Boolean;
+    VAR
+      EfstaLog_LT@1117300003 : Record 5053530;
+    BEGIN
+      // @GetSignatureData()
+
+      IF EfstaLog_LT.GET(Location_P, POS_P, SerNo_P) THEN BEGIN
+        GetSignatureData2(EfstaLog_LT, Data_P, StatusMessage_P);
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetSignatureData2@1117300047(EfstaLog_PT@1117300000 : Record 5053530;VAR Data_P@1117300004 : BigText;VAR StatusMessage_P@1117300001 : BigText);
+    BEGIN
+      // @GetSignatureData2()
+
+      CLEAR(Data_P);
+      CLEAR(StatusMessage_P);
+      GetSignatureContent(EfstaLog_PT, Data_P);
+
+      CASE EfstaLog_PT.Module OF
+        EfstaLog_PT.Module::Austria:
+          BEGIN
+            IF (Data_P.LENGTH <= 0) AND (LOWERCASE(EfstaLog_PT."Result Code") <> 'ok') THEN BEGIN
+              StatusMessage_P.ADDTEXT(Text057_G);
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetAdditionalData@1117300043(Location_P@1117300003 : Code[10];POS_P@1117300002 : Code[10];SerNo_P@1117300001 : Integer;VAR Data_P@1117300000 : BigText) : Boolean;
+    VAR
+      EfstaLog_LT@1117300004 : Record 5053530;
+    BEGIN
+      // @GetAdditionalData()
+
+      IF EfstaLog_LT.GET(Location_P, POS_P, SerNo_P) THEN BEGIN
+        GetAdditionalData2(EfstaLog_LT, Data_P);
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetAdditionalData2@1117300046(EfstaLog_PT@1117300001 : Record 5053530;VAR Data_P@1117300000 : BigText);
+    BEGIN
+      // @GetAdditionalData2()
+
+      CLEAR(Data_P);
+      EfstaLog_PT.GetAdditionalData(Data_P);
+    END;
+
+    PROCEDURE GetFiscalTags@1117300044(Location_P@1117300003 : Code[10];POS_P@1117300002 : Code[10];SerNo_P@1117300001 : Integer;VAR Data_P@1117300000 : BigText;VAR StatusMessage_P@1117300005 : BigText) : Boolean;
+    VAR
+      EfstaLog_LT@1117300004 : Record 5053530;
+    BEGIN
+      // @GetFiscalTags()
+
+      IF EfstaLog_LT.GET(Location_P, POS_P, SerNo_P) THEN BEGIN
+        GetFiscalTags2(EfstaLog_LT, Data_P, StatusMessage_P);
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE GetFiscalTags2@1117300045(EfstaLog_PT@1117300001 : Record 5053530;VAR Data_P@1117300000 : BigText;VAR StatusMessage_P@1117300002 : BigText);
+    BEGIN
+      // @GetFiscalTags2()
+
+      CLEAR(Data_P);
+      CLEAR(StatusMessage_P);
+      EfstaLog_PT.GetFiscalTags(Data_P);
+
+      CASE EfstaLog_PT.Module OF
+        EfstaLog_PT.Module::Czechia:
+          BEGIN
+            IF (Data_P.LENGTH <= 0) AND (LOWERCASE(EfstaLog_PT."Result Code") <> 'ok') THEN BEGIN
+              StatusMessage_P.ADDTEXT(Text057_G);
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSignatureContent@1117300013(EfstaLog_P@1117300000 : Record 5053530;VAR BigText_P@1117300003 : BigText);
+    VAR
+      EfstaSetup_LT@1117300002 : Record 5053532;
+    BEGIN
+      // @GetSignatureContent()
+
+      CLEAR(BigText_P);
+      EfstaSetup_LT.GET(EfstaLog_P.Location, EfstaLog_P.POS);
+
+      CASE EfstaSetup_LT."Signature Print" OF
+        EfstaSetup_LT."Signature Print"::Link:
+          BEGIN
+            EfstaLog_P.GetSignatureLink(BigText_P);
+            IF BigText_P.LENGTH = 0 THEN BEGIN
+              EfstaLog_P.GetSignatureCode(BigText_P); // Als Fallback den Signatur-Code verwenden
+            END;
+          END;
+        ELSE
+          EfstaLog_P.GetSignatureCode(BigText_P); // Signatur-Code & QR-Code haben den gleichen Inhalt
+      END;
+    END;
+
+    PROCEDURE CopyEfstaSetup@1117300014(SourceLocation_P@1117300000 : Code[10];SourcePOS_P@1117300002 : Code[10];DestinationLocation_P@1117300001 : Code[10];DestinationPOS_P@1117300003 : Code[10]);
+    VAR
+      EfstaSetup_LT@1117300004 : Record 5053532;
+    BEGIN
+      // @CopyEfstaSetup()
+
+      IF EfstaSetup_LT.GET(SourceLocation_P, SourcePOS_P) THEN
+        EfstaSetup_LT.CopySetup(DestinationLocation_P, DestinationPOS_P);
+    END;
+
+    LOCAL PROCEDURE GetCustomerHeader@1117300025(Receipt_PT@1117300000 : Record 5053252) CustomerHeader_R : Text[250];
+    BEGIN
+      // @GetCustomerHeader()
+
+      IF Receipt_PT."Customer No." <> '' THEN BEGIN
+        CustomerHeader_R += STRSUBSTNO(Text038_G, Receipt_PT."Customer No.");
+      END;
+      IF Receipt_PT."Customer Name" <> '' THEN BEGIN
+        CustomerHeader_R += STRSUBSTNO(' ''%1''', Receipt_PT."Customer Name");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetInvoiceCashAmount@1117300035(Receipt_PT@1117300000 : Record 5053252) CashAmount_R : Decimal;
+    VAR
+      ReceiptLine_LT@1117300001 : Record 5053251;
+    BEGIN
+      // @GetInvoiceCashAmount()
+
+      Receipt_PT.CALCFIELDS("Receipt Total#");
+      CashAmount_R := Receipt_PT."Receipt Total#";
+
+      ReceiptLine_LT.SETRANGE(Location, Receipt_PT.Location);
+      ReceiptLine_LT.SETRANGE(POS, Receipt_PT.POS);
+      ReceiptLine_LT.SETRANGE("POS Process No.", Receipt_PT."POS Process No.");
+      ReceiptLine_LT.SETRANGE("Receipt No.", Receipt_PT."Receipt No.");
+      ReceiptLine_LT.SETRANGE(Reversal, FALSE);
+      ReceiptLine_LT.SETRANGE("Action Type", ReceiptLine_LT."Action Type"::Payment);
+      ReceiptLine_LT.SETRANGE("Line Type", ReceiptLine_LT."Line Type"::Invoice);
+      IF ReceiptLine_LT.FINDSET() THEN BEGIN
+        REPEAT
+          CashAmount_R -= (ReceiptLine_LT."Amount (LCY)" * -1.0);
+        UNTIL ReceiptLine_LT.NEXT() = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetInvoiceReferenceDescription@1117300095(ReceiptLine_PT@1117300000 : Record 5053251) Description_R : Text[250];
+    BEGIN
+      // @GetInvoiceReferenceDescription()
+
+      IF ReceiptLine_PT."External Document No." <> '' THEN BEGIN
+        Description_R += STRSUBSTNO(Text045_G, ReceiptLine_PT."External Document No.");
+      END;
+      IF ReceiptLine_PT."Identification No. Type" = ReceiptLine_PT."Identification No. Type"::"Personal Account" THEN BEGIN
+        Description_R += ' ' + STRSUBSTNO(Text038_G, ReceiptLine_PT."Identification No.");
+      END;
+      IF ReceiptLine_PT.Name <> '' THEN BEGIN
+        Description_R += STRSUBSTNO(' ''%1''', ReceiptLine_PT.Name);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPaymentDescription@1117300023(ReceiptLine_PT@1117300000 : Record 5053251) Description_R : Text[250];
+    BEGIN
+      // @GetInvoiceReferenceDescription()
+
+      CASE ReceiptLine_PT."Line Type" OF
+        ReceiptLine_PT."Line Type"::"V-No.":
+          Description_R := STRSUBSTNO(Text028_G, ReceiptLine_PT.Name);
+        ReceiptLine_PT."Line Type"::Invoice:
+          Description_R := Text037_G;
+        ELSE
+          Description_R := ReceiptLine_PT.Name;
+      END;
+      Description_R := DELCHR(Description_R, '<>', ' ')
+    END;
+
+    PROCEDURE Reprint@1117300019(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10];SerNo_P@1117300002 : Integer) Success_R : Boolean;
+    VAR
+      EfstaLog_LT@1117300013 : Record 5053530;
+      CashRegisterSetup_LT@1117300011 : Record 5053250;
+      ReceiptSlip_LT@1117300010 : Record 5053292;
+      ReceiptPrint_LC@1117300009 : Codeunit 5053254;
+      TableInstanceMgt_LC@1117300008 : Codeunit 5053348;
+      Converter_LC@1117300007 : Codeunit 5053258;
+      BigText_L@1117300006 : BigText;
+      Xml_L@1117300005 : Text;
+      PrintType_L@1117300004 : Integer;
+      UsePrintDialog_L@1117300003 : Boolean;
+    BEGIN
+      // @Reprint()
+
+      IF NOT EfstaLog_LT.GET(Location_P, POS_P, SerNo_P) THEN
+        EXIT;
+
+      // TC100040 +++
+      //PosSetup_LT.GET();
+      //IF PosSetup_LT."Allow Read in POS Data" THEN BEGIN // Kasse
+      //  IF TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+      //    CASE CashRegisterSetup_LT."Print Mode" OF
+      //     CashRegisterSetup_LT."Print Mode"::Receipt: PrintType_L := 0;
+      //      CashRegisterSetup_LT."Print Mode"::NavReport: PrintType_L := 1;
+      //      ELSE
+      //        ERROR(Text049_G, CashRegisterSetup_LT."Print Mode");
+      //    END;
+      //
+      //    CASE CashRegisterSetup_LT."POS Mode" OF
+      //      CashRegisterSetup_LT."POS Mode"::Online,
+      //      CashRegisterSetup_LT."POS Mode"::OnlineJobQueue:
+      //        UsePrintDialog_L := TRUE;
+      //      ELSE
+      //        UsePrintDialog_L := FALSE;
+      //    END;
+      //  END ELSE BEGIN
+      //    MESSAGE(Text048_G);
+      //    EXIT;
+      //  END;
+      //END ELSE BEGIN // ERP
+      //  PrintType_L := 0;
+      //  UsePrintDialog_L := TRUE;
+      //END;
+      PrintType_L := 0; // 0 = Bon, 1 = Report
+      UsePrintDialog_L := TRUE;
+
+      IF TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT) THEN BEGIN
+        IF CashRegisterSetup_LT."Connected to Receipt Printer" THEN BEGIN
+          UsePrintDialog_L := FALSE;
+
+          CASE CashRegisterSetup_LT."Print Mode" OF
+           CashRegisterSetup_LT."Print Mode"::Receipt: PrintType_L := 0;
+           CashRegisterSetup_LT."Print Mode"::NavReport: PrintType_L := 1;
+           ELSE
+             ERROR(Text049_G, CashRegisterSetup_LT."Print Mode");
+          END;
+        END;
+      END;
+      // TC100040 ---
+
+      EfstaLog_LT.CALCFIELDS("Print Data");
+      CASE TRUE OF
+        ReceiptSlip_LT.GET(EfstaLog_LT."Receipt Location", EfstaLog_LT."Receipt POS", EfstaLog_LT."Process No.", EfstaLog_LT."Receipt No."):
+          BEGIN
+            ReceiptPrint_LC.Send(EfstaLog_LT."Receipt Location", EfstaLog_LT."Receipt POS", EfstaLog_LT."Process No.", EfstaLog_LT."Receipt No.", UsePrintDialog_L);
+            Success_R := TRUE;
+          END;
+        EfstaLog_LT."Print Data".HASVALUE():
+          BEGIN
+            EfstaLog_LT.GetPrintData(BigText_L);
+            BigText_L.GETSUBTEXT(Xml_L, 1);
+            ReceiptPrint_LC.SendXml(Xml_L, Converter_LC.GetCopyFlag(), PrintType_L, UsePrintDialog_L);
+            Success_R := TRUE;
+          END;
+        ELSE
+          MESSAGE(Text050_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreatePrintData@1117300015(Location_P@1117300004 : Code[10];POS_P@1117300005 : Code[10];SerNo_P@1117300006 : Integer;VAR BigText_P@1117300003 : BigText);
+    VAR
+      EfstaLog_LT@1117300008 : Record 5053530;
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      CashRegisterSetupII_LT@1117300001 : Record 5053261;
+      Converter_LC@1117300000 : Codeunit 5053258;
+      ReceiptPrint_LC@1117300007 : Codeunit 5053254;
+    BEGIN
+      // @CreatePrintData()
+
+      CLEAR(BigText_P);
+
+      Converter_LC.StartReceiptSlip();
+      IF (Location_P <> '') AND (POS_P <> '') THEN BEGIN
+        IF CashRegisterSetupII_LT.GET(Location_P, POS_P) THEN BEGIN
+          ReceiptPrint_LC.AddLogo(Converter_LC, CashRegisterSetupII_LT);
+        END;
+        IF CashRegisterSetup_LT.GET(Location_P, POS_P) THEN BEGIN
+          ReceiptPrint_LC.AddHeader(Converter_LC, CashRegisterSetup_LT);
+        END;
+      END;
+      AddEfstaSignature(Location_P, POS_P, SerNo_P, Converter_LC);
+      EfstaLog_LT.GET(Location_P, POS_P, SerNo_P);
+
+      ReceiptPrint_LC.AddSeparator(Converter_LC, '-');
+      IF (EfstaLog_LT."Process No." > 0) OR (EfstaLog_LT."Receipt No." > 0) THEN BEGIN
+        Converter_LC.WriteLine(STRSUBSTNO('%1 - %2 - %3 - %4', EfstaLog_LT."Receipt Location", EfstaLog_LT."Receipt POS", EfstaLog_LT."Process No.", EfstaLog_LT."Receipt No."));
+      END ELSE BEGIN
+        Converter_LC.WriteLine(STRSUBSTNO('%1 - %2 - %3', EfstaLog_LT.Location, EfstaLog_LT.POS, EfstaLog_LT."Ser. No."));
+      END;
+      Converter_LC.WriteLine(STRSUBSTNO('%1 %2', EfstaLog_LT."Response Date", EfstaLog_LT."Response Time"));
+      ReceiptPrint_LC.AddSeparator(Converter_LC, '-');
+      Converter_LC.CutPaper();
+
+      BigText_P.ADDTEXT(Converter_LC.CloseReceiptSlip());
+    END;
+
+    PROCEDURE GetDocumentTypeDescription@1117300021(EfstaLog_PT@1117300000 : Record 5053530) DocumentType_R : Text[250];
+    VAR
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @GetDocumentTypeDescription()
+
+      CASE TRUE OF
+        Receipt_LT.GET(EfstaLog_PT."Receipt Location", EfstaLog_PT."Receipt POS", EfstaLog_PT."Process No.", EfstaLog_PT."Receipt No."):
+          CASE Receipt_LT."Receipt Type" OF
+            Receipt_LT."Receipt Type"::"Cash Account Book":
+              DocumentType_R := FORMAT(Receipt_LT."Cash Account Type");
+            ELSE
+              DocumentType_R := FORMAT(Receipt_LT."Receipt Type");
+          END;
+        (EfstaLog_PT."Receipt Location" = '') AND (EfstaLog_PT."Receipt POS" = ''):
+          DocumentType_R := Text051_G;
+        ELSE
+          DocumentType_R := Text052_G;
+      END;
+    END;
+
+    PROCEDURE CreateNewRequest@1117300026(EfstaSetup_PT@1117300001 : Record 5053532;VAR Wrapper_PD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    BEGIN
+      // @CreateNewRequest()
+
+      CreateNewRequest3(EfstaSetup_PT, '', Wrapper_PD);
+    END;
+
+    PROCEDURE CreateNewRequest2@1117300027(EfstaSetup_PT@1117300001 : Record 5053532;Amount_P@1117300002 : Decimal;VAR Wrapper_PD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    BEGIN
+      // @CreateNewRequest2()
+
+      CreateNewRequest3(EfstaSetup_PT, FormatCurrency(Amount_P), Wrapper_PD);
+    END;
+
+    PROCEDURE CreateNewRequest3@1117300028(EfstaSetup_PT@1117300002 : Record 5053532;Amount_P@1117300001 : Text[250];VAR Wrapper_PD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.RKSV.EFSTA.EfstaWrapper" RUNONCLIENT);
+    BEGIN
+      // @CreateNewRequest3()
+
+      IF EfstaSetup_PT.ISEMPTY() THEN BEGIN
+        ERROR(Text053_G);
+      END;
+
+      Wrapper_PD.ClearRequest();
+      CASE EfstaSetup_PT.Module OF
+        EfstaSetup_PT.Module::Austria:
+          BEGIN
+            IF Amount_P = '' THEN BEGIN
+              Wrapper_PD.CreateNewRequest(EfstaSetup_PT."Cash Register ID", EfstaSetup_PT."Location ID");
+            END ELSE BEGIN
+              Wrapper_PD.CreateNewRequest(EfstaSetup_PT."Cash Register ID", EfstaSetup_PT."Location ID", Amount_P);
+            END;
+          END;
+        EfstaSetup_PT.Module::Czechia:
+          BEGIN
+            IF Amount_P = '' THEN BEGIN
+              Wrapper_PD.CreateNewRequestCzech(EfstaSetup_PT."Cash Register ID", EfstaSetup_PT."Location ID", EfstaSetup_PT."Business Premises ID");
+            END ELSE BEGIN
+              Wrapper_PD.CreateNewRequestCzech(EfstaSetup_PT."Cash Register ID", EfstaSetup_PT."Location ID", EfstaSetup_PT."Business Premises ID", Amount_P);
+            END;
+            // ID muss auf jedem fiskalisierten, tschechischen Bon angedruckt werden
+            Wrapper_PD.AddFooterLine(STRSUBSTNO(Text068_G, EfstaSetup_PT."Business Premises ID"));
+          END;
+      END;
+    END;
+
+    PROCEDURE OpenEfstaSetup@1117300031(Location_P@1117300000 : Code[10];POS_P@1117300001 : Code[10]);
+    VAR
+      EfstaSetup_LT@1117300002 : Record 5053532;
+    BEGIN
+      // @OpenEfstaSetup()
+
+      IF EfstaSetup_LT.GET(Location_P, POS_P) THEN BEGIN
+        PAGE.RUN(5053537, EfstaSetup_LT);
+      END ELSE BEGIN
+        IF CONFIRM(Text055_G, FALSE) THEN BEGIN
+          EfstaSetup_LT.InitializeForRksv(Location_P, POS_P);
+          EfstaSetup_LT.GET(Location_P, POS_P);
+          PAGE.RUN(5053537, EfstaSetup_LT);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetMessageForErrorCode@1117300038(ErrorCode_P@1117300000 : Text[250]) ErrorMessage_R : Text[250];
+    BEGIN
+      // @GetMessageForErrorCode()
+
+      ErrorMessage_R := ErrorCode_P;
+      CASE LOWERCASE(ErrorCode_P) OF
+        '#duplicate':
+          ErrorMessage_R += ': ' + Text005_G;
+        '#signdev_broken':
+          ErrorMessage_R += ': ' + Text006_G;
+        '#signdev_miss':
+          ErrorMessage_R += ': ' + Text007_G;
+        '#signdev_mismatch':
+          ErrorMessage_R += ': ' + Text008_G;
+        '#cert_nf':
+          ErrorMessage_R += ': ' + Text059_G;
+        '#cert_nv':
+          ErrorMessage_R += ': ' + Text060_G;
+        '#error':
+          ErrorMessage_R += ': ' + Text061_G;
+        '#offline':
+          ErrorMessage_R += ': ' + Text062_G;
+        '#res_nv':
+          ErrorMessage_R += ': ' + Text063_G;
+        '#taxg_nd':
+          ErrorMessage_R += ': ' + Text064_G;
+        '#url_nv':
+          ErrorMessage_R += ': ' + Text065_G;
+        '#profile':
+          ErrorMessage_R += ': ' + Text066_G;
+        '#invalid', '#format':
+          ErrorMessage_R += ': ' + Text067_G;
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100040
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,1015 @@
+﻿OBJECT Codeunit 5157862 Views and Lists Tools
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 17=rm,
+                TableData 18=rm,
+                TableData 21=rm,
+                TableData 23=rm,
+                TableData 25=rm,
+                TableData 5600=r,
+                TableData 5601=r;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalesInvHeader@5157820 : Record 112;
+      SalesCrMHeader@5157819 : Record 114;
+      PurchInvHeader@5157818 : Record 122;
+      PurchCrMHeader@5157817 : Record 124;
+      Text001@5157802 : TextConst 'DEU=Es wurde kein gebuchter Verkaufs- oder Einkaufsbeleg gefunden.;ENU=No Posted Sales- or Purchase Document has been found.';
+      Text002@5157803 : TextConst 'DEU=Es wurde kein gebuchter Verkaufsbeleg gefunden.;ENU=No Posted Sales Document has been found.';
+      Text003@5157804 : TextConst 'DEU=Es wurde kein gebuchter Einkaufsbeleg gefunden.;ENU=No Posted Purchase Document has been found.';
+      Text004@5157805 : TextConst 'DEU=Wollen Sie die Schnellsuche einrichten?;ENU=Do you want to set up the Quick Search?';
+      Text005@5157806 : TextConst 'DEU=DIVERSE;ENU=VARIOUS';
+      SetupRead@5157807 : Boolean;
+      VALSetup@5157808 : Record 5157863;
+      Text006@5157809 : TextConst 'DEU=Möchten Sie das Feld "Letzte Buchung am" in den Debitoren, Kreditoren und Sachkonten nachversorgen?\Dies kann einige Zeit in Anspruch nehmen.;ENU=Do you want to populate the date field "Last posting on" in the customer, vendor and G/L Account table?\This may take some time to complete.';
+      Text007@5157810 : TextConst 'DEU=Abbruch durch den Benutzer.;ENU=Aborted by user.';
+      Text008@5157811 : TextConst 'DEU=Das Feld "Letzte Buchung am" wurde erfolgreich nachversorgt.;ENU=The field "Last Posting on" was successfully populated.';
+      Text009@5157813 : TextConst 'DEU=#1############;ENU=#1############';
+      Text010@5157812 : TextConst 'DEU=#2############;ENU=#2############';
+      ServiceInvHeader@5157814 : Record 5992;
+      BalAckSendMsg@5157815 : TextConst 'DEU=Die Saldenbestätigung/-en wurde/-n erfolgreich verarbeitet.;ENU=The Balance Acknowledgement/-s is/are processed successfully.';
+      OPplusLicenseInformation@5157816 : Codeunit 5158000;
+      SendBalAckAutoQst@5157821 : TextConst 'DEU=Möchten Sie die Saldenbestätigungen gem. Einrichtung automatisch versenden?;ENU=Do you want to send the Balance Acknowledgments automatically?';
+      SetupBalAckShipErr@5157822 : TextConst 'DEU=Sie müssen in der Postenanzeige und Druck Einrichtung mindestens eine Seite für den Versand einrichten.;ENU=You have to set up at least one page for shipping in the views and list setup.';
+
+    PROCEDURE QuickSearchSetup@5157802();
+    VAR
+      Customer@5157807 : Record 18;
+      Vendor@5157806 : Record 23;
+      CustLedgEntry@5157805 : Record 21;
+      VendLedgEntry@5157804 : Record 25;
+      Dlg@5157803 : Dialog;
+      n@5157802 : Integer;
+      Text013@5157812 : TextConst 'DEU=Debitor  #1#################\;ENU=Customer  #1#################\';
+      Text014@5157811 : TextConst 'DEU=Übrig    #2#################;ENU=Remaining #2#################';
+      Text015@5157810 : TextConst 'DEU=Kreditor #1#################\;ENU=Vendor    #1#################\';
+      Text016@5157809 : TextConst 'DEU=Debitorenposten #1#################\;ENU=Customer Entries #1#################\';
+      Text017@5157808 : TextConst 'DEU=Kreditorenposten #1#################\;ENU=Vendor Entries #1#################\';
+    BEGIN
+      IF NOT CONFIRM(Text004,TRUE) THEN
+        EXIT;
+
+      n := CustLedgEntry.COUNT;
+      Dlg.OPEN(Text016 + Text014,CustLedgEntry."Document No.",n);
+
+      IF CustLedgEntry.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          Dlg.UPDATE();
+          n := n - 1;
+          CustLedgEntry.CALCFIELDS("Amount (LCY)");
+          CustLedgEntry."Search Amount (LCY)" := CustLedgEntry."Amount (LCY)";
+          CustLedgEntry.MODIFY(FALSE);
+        UNTIL CustLedgEntry.NEXT = 0;
+
+      Dlg.CLOSE();
+
+      n := VendLedgEntry.COUNT;
+      Dlg.OPEN(Text017 + Text014,VendLedgEntry."Document No.",n);
+
+      IF VendLedgEntry.FINDSET(TRUE,FALSE) THEN
+        REPEAT
+          Dlg.UPDATE();
+          n := n - 1;
+          VendLedgEntry.CALCFIELDS("Amount (LCY)");
+          VendLedgEntry."Search Amount (LCY)" := VendLedgEntry."Amount (LCY)";
+          VendLedgEntry.MODIFY(FALSE);
+        UNTIL VendLedgEntry.NEXT = 0;
+
+      Dlg.CLOSE();
+    END;
+
+    PROCEDURE ShowGLAccDoc@5157832(Rec@5157802 : Record 17);
+    BEGIN
+      IF Rec."Document No." = '' THEN
+        ERROR(Text001);
+      IF Rec."Source Type" IN [Rec."Source Type"::Vendor,Rec."Source Type"::"Fixed Asset"] THEN BEGIN
+        IF Rec."Document Type" = Rec."Document Type"::Invoice THEN BEGIN
+          IF PurchInvHeader.GET(Rec."Document No.") THEN BEGIN
+            PurchInvHeader.SETRECFILTER;
+            PAGE.RUNMODAL(PAGE::"Posted Purchase Invoice",PurchInvHeader);
+          END ELSE
+            ERROR(Text001);
+        END ELSE IF Rec."Document Type" = Rec."Document Type"::"Credit Memo" THEN BEGIN
+          IF PurchCrMHeader.GET(Rec."Document No.") THEN BEGIN
+            PurchCrMHeader.SETRECFILTER;
+            PAGE.RUNMODAL(PAGE::"Posted Purchase Credit Memo",PurchCrMHeader);
+          END ELSE
+            ERROR(Text001);
+        END ELSE
+          ERROR(Text001);
+      END ELSE IF Rec."Source Type" = Rec."Source Type"::Customer THEN BEGIN
+        IF Rec."Document Type" = Rec."Document Type"::Invoice THEN BEGIN
+          IF SalesInvHeader.GET(Rec."Document No.") THEN BEGIN
+            SalesInvHeader.SETRECFILTER;
+            PAGE.RUNMODAL(PAGE::"Posted Sales Invoice",SalesInvHeader);
+          END ELSE IF ServiceInvHeader.GET(Rec."Document No.") THEN BEGIN
+            ServiceInvHeader.SETRECFILTER;
+            PAGE.RUNMODAL(PAGE::"Posted Service Invoice",ServiceInvHeader);
+          END ELSE
+            ERROR(Text001);
+        END ELSE IF Rec."Document Type" = Rec."Document Type"::"Credit Memo" THEN BEGIN
+          IF SalesCrMHeader.GET(Rec."Document No.") THEN BEGIN
+            SalesCrMHeader.SETRECFILTER;
+            PAGE.RUNMODAL(PAGE::"Posted Sales Credit Memo",SalesCrMHeader);
+          END ELSE
+            ERROR(Text001);
+        END ELSE
+          ERROR(Text001);
+      END ELSE
+        ERROR(Text001);
+    END;
+
+    LOCAL PROCEDURE ShowCustDoc@5157830(Rec@5157802 : Record 21);
+    BEGIN
+      IF Rec."Document No." = '' THEN
+        ERROR(Text002);
+
+      IF Rec."Document Type" = Rec."Document Type"::Invoice THEN BEGIN
+        IF SalesInvHeader.GET(Rec."Document No.") THEN BEGIN
+          SalesInvHeader.SETRECFILTER;
+          PAGE.RUNMODAL(PAGE::"Posted Sales Invoice",SalesInvHeader);
+        END ELSE IF ServiceInvHeader.GET(Rec."Document No.") THEN BEGIN
+          ServiceInvHeader.SETRECFILTER;
+          PAGE.RUNMODAL(PAGE::"Posted Service Invoice",ServiceInvHeader);
+        END ELSE
+          ERROR(Text002);
+      END ELSE IF Rec."Document Type" = Rec."Document Type"::"Credit Memo" THEN BEGIN
+        IF SalesCrMHeader.GET(Rec."Document No.") THEN BEGIN
+          SalesCrMHeader.SETRECFILTER;
+          PAGE.RUNMODAL(PAGE::"Posted Sales Credit Memo",SalesCrMHeader);
+        END ELSE
+          ERROR(Text002);
+      END ELSE
+        ERROR(Text002);
+    END;
+
+    LOCAL PROCEDURE ShowVendDoc@5157831(Rec@5157802 : Record 25);
+    BEGIN
+      IF Rec."Document No." = '' THEN
+        ERROR(Text003);
+
+      IF Rec."Document Type" = Rec."Document Type"::Invoice THEN BEGIN
+        IF PurchInvHeader.GET(Rec."Document No.") THEN BEGIN
+          PurchInvHeader.SETRECFILTER;
+          PAGE.RUNMODAL(PAGE::"Posted Purchase Invoice",PurchInvHeader);
+        END ELSE
+          ERROR(Text003);
+      END ELSE IF Rec."Document Type" = Rec."Document Type"::"Credit Memo" THEN BEGIN
+        IF PurchCrMHeader.GET(Rec."Document No.") THEN BEGIN
+          PurchCrMHeader.SETRECFILTER;
+          PAGE.RUNMODAL(PAGE::"Posted Purchase Credit Memo",PurchCrMHeader);
+        END ELSE
+          ERROR(Text003);
+      END ELSE
+        ERROR(Text003);
+    END;
+
+    PROCEDURE Cust_Last_Payment@5157828(No@5157802 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      CustLedgEntries@5157804 : Record 21;
+      PostDate@5157803 : Date;
+    BEGIN
+      CustLedgEntries.SETCURRENTKEY("Document Type","Customer No.","Posting Date");
+      CustLedgEntries.SETRANGE("Document Type",CustLedgEntries."Document Type"::Payment);
+      CustLedgEntries.SETRANGE("Customer No.",No);
+      IF CustLedgEntries.FINDLAST THEN BEGIN
+        PostDate := CustLedgEntries."Posting Date";
+        CustLedgEntries.SETRANGE("Posting Date",PostDate);
+        Total := 0;
+        CustLedgEntries.FINDSET;
+        REPEAT
+          CustLedgEntries.CALCFIELDS("Amount (LCY)");
+          Total := Total + CustLedgEntries."Amount (LCY)";
+        UNTIL CustLedgEntries.NEXT = 0;
+        Total := Total;
+      END;
+    END;
+
+    LOCAL PROCEDURE Cust_Last_Invoice@5157827(No@5157802 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      CustLedgEntries@5157804 : Record 21;
+      PostDate@5157803 : Date;
+    BEGIN
+      CustLedgEntries.SETCURRENTKEY("Document Type","Customer No.","Posting Date");
+      CustLedgEntries.SETRANGE("Document Type",CustLedgEntries."Document Type"::Invoice);
+      CustLedgEntries.SETRANGE("Customer No.",No);
+      IF CustLedgEntries.FINDLAST THEN BEGIN
+        PostDate := CustLedgEntries."Posting Date";
+        CustLedgEntries.SETRANGE("Posting Date",PostDate);
+        Total := 0;
+        CustLedgEntries.FINDSET;
+        REPEAT
+          CustLedgEntries.CALCFIELDS("Amount (LCY)");
+          Total := Total + CustLedgEntries."Amount (LCY)";
+        UNTIL CustLedgEntries.NEXT = 0;
+        Total := Total;
+      END;
+    END;
+
+    PROCEDURE Cust_Last_PmtDate@5157821(No@5157802 : Code[20]) PostDate@5157807 : Date;
+    VAR
+      CustLedgEntries@5157803 : Record 21;
+    BEGIN
+      CustLedgEntries.SETCURRENTKEY("Document Type","Customer No.","Posting Date");
+      CustLedgEntries.SETRANGE("Document Type",CustLedgEntries."Document Type"::Payment);
+      CustLedgEntries.SETRANGE("Customer No.",No);
+      IF CustLedgEntries.FINDLAST THEN
+        PostDate := CustLedgEntries."Posting Date";
+    END;
+
+    PROCEDURE Cust_DrillDown_LastPmt@5157811(No@5157803 : Code[20]);
+    VAR
+      CustLedgEntries@5157802 : Record 21;
+      PostingDate@5157804 : Date;
+    BEGIN
+      CustLedgEntries.SETCURRENTKEY("Document Type","Customer No.","Posting Date");
+      CustLedgEntries.SETRANGE("Document Type",CustLedgEntries."Document Type"::Payment);
+      CustLedgEntries.SETRANGE("Customer No.",No);
+      IF CustLedgEntries.FINDLAST THEN BEGIN
+        PostingDate := CustLedgEntries."Posting Date";
+        CustLedgEntries.SETRANGE("Posting Date",PostingDate);
+        CustLedgEntries.FINDSET;
+        PAGE.RUNMODAL(0,CustLedgEntries);
+      END;
+    END;
+
+    LOCAL PROCEDURE Cust_Last_InvDate@5157822(No@5157802 : Code[20]) PostDate@5157807 : Date;
+    VAR
+      CustLedgEntries@5157803 : Record 21;
+    BEGIN
+      CustLedgEntries.SETCURRENTKEY("Document Type","Customer No.","Posting Date");
+      CustLedgEntries.SETRANGE("Document Type",CustLedgEntries."Document Type"::Invoice);
+      CustLedgEntries.SETRANGE("Customer No.",No);
+      IF CustLedgEntries.FINDLAST THEN
+        PostDate := CustLedgEntries."Posting Date";
+      IF PostDate = 0D THEN
+        PostDate := PostDate
+      ELSE
+        PostDate := NORMALDATE(PostDate);
+    END;
+
+    PROCEDURE Cust_Open_Entries@5157818(No@5157803 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      CustLedgEntryRemainAmt@5157802 : Query 21;
+    BEGIN
+      Total := 0;
+      CustLedgEntryRemainAmt.SETRANGE(Customer_No,No);
+      CustLedgEntryRemainAmt.SETRANGE(IsOpen,TRUE);
+      CustLedgEntryRemainAmt.OPEN;
+      IF CustLedgEntryRemainAmt.READ THEN
+        Total := CustLedgEntryRemainAmt.Sum_Remaining_Amt_LCY;
+      CustLedgEntryRemainAmt.CLOSE;
+    END;
+
+    PROCEDURE Cust_Due_Entries@5157807(No@5157803 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      CustLedgEntryRemainAmt@5157802 : Query 21;
+    BEGIN
+      Total := 0;
+      CustLedgEntryRemainAmt.SETRANGE(Customer_No,No);
+      CustLedgEntryRemainAmt.SETFILTER(Due_Date,'..%1',WORKDATE);
+      CustLedgEntryRemainAmt.OPEN;
+      IF CustLedgEntryRemainAmt.READ THEN
+        Total := CustLedgEntryRemainAmt.Sum_Remaining_Amt_LCY;
+      CustLedgEntryRemainAmt.CLOSE;
+    END;
+
+    PROCEDURE Cust_Show_BalAcc@5157817(CustLedgEntries@5157803 : Record 21;VAR BalAccountInfo@5157802 : ARRAY [2] OF Text[100]);
+    BEGIN
+      // NAV 2013 and higher ...
+      Show_BalAcc(BalAccountInfo,
+                  CustLedgEntries."Customer No.",1,
+                  CustLedgEntries.Positive,
+                  CustLedgEntries."Transaction No.",
+                  CustLedgEntries."Document No.",
+                  CustLedgEntries."Posting Date");
+    END;
+
+    PROCEDURE Vend_Last_Payment@5157826(No@5157802 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      VendLedgEntries@5157804 : Record 25;
+      PostDate@5157803 : Date;
+    BEGIN
+      VendLedgEntries.SETCURRENTKEY("Document Type","Vendor No.","Posting Date");
+      VendLedgEntries.SETRANGE("Document Type",VendLedgEntries."Document Type"::Payment);
+      VendLedgEntries.SETRANGE("Vendor No.",No);
+      IF VendLedgEntries.FINDLAST THEN BEGIN
+        PostDate := VendLedgEntries."Posting Date";
+        VendLedgEntries.SETRANGE("Posting Date",PostDate);
+        Total := 0;
+        VendLedgEntries.FINDSET;
+        REPEAT
+          VendLedgEntries.CALCFIELDS("Amount (LCY)");
+          Total := Total + VendLedgEntries."Amount (LCY)";
+        UNTIL VendLedgEntries.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE Vend_Last_PmtDate@5157825(No@5157802 : Code[20]) PostDate@5157807 : Date;
+    VAR
+      VendLedgEntries@5157803 : Record 25;
+    BEGIN
+      VendLedgEntries.SETCURRENTKEY("Document Type","Vendor No.","Posting Date");
+      VendLedgEntries.SETRANGE("Document Type",VendLedgEntries."Document Type"::Payment);
+      VendLedgEntries.SETRANGE("Vendor No.",No);
+      IF VendLedgEntries.FINDLAST THEN
+        PostDate := VendLedgEntries."Posting Date";
+    END;
+
+    PROCEDURE Vend_Drilldown_LastPmt@5157812(No@5157802 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      VendLedgEntries@5157804 : Record 25;
+      PostDate@5157803 : Date;
+    BEGIN
+      VendLedgEntries.SETCURRENTKEY("Document Type","Vendor No.","Posting Date");
+      VendLedgEntries.SETRANGE("Document Type",VendLedgEntries."Document Type"::Payment);
+      VendLedgEntries.SETRANGE("Vendor No.",No);
+      IF VendLedgEntries.FINDLAST THEN BEGIN
+        PostDate := VendLedgEntries."Posting Date";
+        VendLedgEntries.SETRANGE("Posting Date",PostDate);
+        PAGE.RUNMODAL(0,VendLedgEntries);
+      END;
+    END;
+
+    PROCEDURE Vend_Open_Entries@5157824(No@5157803 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      VendLedgEntryRemainAmt@5157802 : Query 25;
+    BEGIN
+      Total := 0;
+      VendLedgEntryRemainAmt.SETRANGE(Vendor_No,No);
+      VendLedgEntryRemainAmt.SETRANGE(IsOpen,TRUE);
+      VendLedgEntryRemainAmt.OPEN;
+      IF VendLedgEntryRemainAmt.READ THEN
+        Total := VendLedgEntryRemainAmt.Sum_Remaining_Amt_LCY;
+      VendLedgEntryRemainAmt.CLOSE;
+    END;
+
+    PROCEDURE Vend_Due_Entries@5157805(No@5157803 : Code[20]) Total@5157807 : Decimal;
+    VAR
+      VendLedgEntryRemainAmt@5157802 : Query 25;
+    BEGIN
+      Total := 0;
+      VendLedgEntryRemainAmt.SETRANGE(Vendor_No,No);
+      VendLedgEntryRemainAmt.SETFILTER(Due_Date,'..%1',WORKDATE);
+      VendLedgEntryRemainAmt.OPEN;
+      IF VendLedgEntryRemainAmt.READ THEN
+        Total := VendLedgEntryRemainAmt.Sum_Remaining_Amt_LCY;
+      VendLedgEntryRemainAmt.CLOSE;
+    END;
+
+    PROCEDURE Vend_Show_BalAcc@5157820(VendLedgEntries@5157803 : Record 25;VAR BalAccountInfo@5157802 : ARRAY [2] OF Text[100]);
+    BEGIN
+      // NAV 2013 and higher ...
+      Show_BalAcc(BalAccountInfo,
+                  VendLedgEntries."Vendor No.",2,
+                  VendLedgEntries.Positive,
+                  VendLedgEntries."Transaction No.",
+                  VendLedgEntries."Document No.",
+                  VendLedgEntries."Posting Date");
+    END;
+
+    PROCEDURE GLAcc_Show_BalAcc@5157803(GLEntry@5157803 : Record 17;VAR BalAccountInfo@5157802 : ARRAY [2] OF Text[100]);
+    BEGIN
+      // NAV 2013 and higher ...
+      Show_BalAcc(BalAccountInfo,
+                  GLEntry."G/L Account No.",0,
+                  GLEntry.Amount > 0,
+                  GLEntry."Transaction No.",
+                  GLEntry."Document No.",
+                  GLEntry."Posting Date");
+    END;
+
+    PROCEDURE Norm_String@5157829(InStr@5157802 : Text[100]) : Text[250];
+    VAR
+      OutStr@5157806 : Text[250];
+      Dummy@5157805 : Text[2];
+      n@5157804 : Integer;
+      Length@5157803 : Integer;
+    BEGIN
+      InStr := CONVERTSTR(InStr,'åáàâéèêíìîóòôúùû╡╖╢ÅÉ╘╥╓▐╫απΓΘδΩ','aaaaeeeiiiooouuuAAAAEEEIIIOOOUUU');
+      InStr := DELCHR(UPPERCASE(InStr));
+
+      Length := STRLEN(InStr);
+      OutStr := '';
+
+      FOR n := 1 TO Length DO BEGIN
+        Dummy := COPYSTR(InStr,n,1);
+        IF STRPOS('ABCDEFGHIJKLMNOPQRSTUVWXYZ',Dummy) > 0 THEN
+          OutStr := OutStr + Dummy;
+        IF STRPOS('Ää',Dummy) > 0 THEN
+          OutStr := OutStr + 'AE';
+        IF STRPOS('Öö',Dummy) > 0 THEN
+          OutStr := OutStr + 'OE';
+        IF STRPOS('Üü',Dummy) > 0 THEN
+          OutStr := OutStr + 'UE';
+        IF Dummy = 'ß' THEN
+          OutStr := OutStr + 'SS';
+      END;
+
+      EXIT(OutStr);
+    END;
+
+    PROCEDURE GLEntryEdit@5157813(VAR GLE@5157802 : Record 17);
+    VAR
+      GenLedgEntry@5157803 : Record 17;
+    BEGIN
+      GenLedgEntry := GLE;
+      GenLedgEntry.LOCKTABLE;
+      GenLedgEntry.FIND;
+      GenLedgEntry.Description := GLE.Description;
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      IF GenLedgEntry.Open THEN
+        GenLedgEntry."Applies-to ID" := GLE."Applies-to ID";
+      // gbedv GLOE -------------------------------------------------- END
+      ReadSetup;
+      IF VALSetup."G/L Ext. Doc. No. Changeable" THEN
+        GenLedgEntry."External Document No." := GLE."External Document No.";
+      GenLedgEntry.MODIFY;
+      GLE := GenLedgEntry;
+    END;
+
+    PROCEDURE UpdateCLEntry@5157808(VAR CLEntry@5157802 : Record 21;GenJnlLine@5157803 : Record 81);
+    VAR
+      Cust@5157804 : Record 18;
+    BEGIN
+      CLEntry."Search Amount (LCY)" := GenJnlLine."Amount (LCY)";
+      IF Cust.GET(CLEntry."Customer No.") THEN BEGIN
+        Cust."Last Posting at" := TODAY;
+        Cust.MODIFY;
+      END;
+      IF (GenJnlLine."Account Type" IN [GenJnlLine."Account Type"::Customer]) AND
+         (GenJnlLine."Account No." = CLEntry."Customer No.")
+      THEN
+        TransferCommentLine(GenJnlLine,GenJnlLine."Account Type"::Customer,CLEntry."Customer No.",CLEntry."Entry No.");
+    END;
+
+    PROCEDURE UpdateVLEntry@5157809(VAR VLEntry@5157802 : Record 25;GenJnlLine@5157803 : Record 81);
+    VAR
+      Vend@5157804 : Record 23;
+    BEGIN
+      VLEntry."Search Amount (LCY)" := GenJnlLine."Amount (LCY)";
+      IF Vend.GET(VLEntry."Vendor No.") THEN BEGIN
+        Vend."Last Posting at" := TODAY;
+        Vend.MODIFY;
+      END;
+      IF (GenJnlLine."Account Type" IN [GenJnlLine."Account Type"::Vendor]) AND
+         (GenJnlLine."Account No." = VLEntry."Vendor No.")
+      THEN
+        TransferCommentLine(GenJnlLine,GenJnlLine."Account Type"::Vendor,VLEntry."Vendor No.",VLEntry."Entry No.");
+    END;
+
+    PROCEDURE UpdateGLEntry@5157806(GenJnlLine@5157802 : Record 81;GLEntry@5157803 : Record 17);
+    VAR
+      GLAccount@5157804 : Record 15;
+    BEGIN
+      IF (GenJnlLine."Account Type" IN [GenJnlLine."Account Type"::"G/L Account"]) AND
+         (GenJnlLine."Account No." = GLEntry."G/L Account No.")
+      THEN
+        TransferCommentLine(GenJnlLine,GenJnlLine."Account Type"::"G/L Account",GLEntry."G/L Account No.",GLEntry."Entry No.");
+      IF GLAccount.GET(GLEntry."G/L Account No.") THEN BEGIN
+        IF GLAccount."Last Posting at" <> TODAY THEN BEGIN
+          GLAccount."Last Posting at" := TODAY;
+          GLAccount.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE ReadSetup@5157810();
+    BEGIN
+      IF SetupRead THEN
+        EXIT;
+      IF VALSetup.GET THEN
+        SetupRead := TRUE;
+    END;
+
+    PROCEDURE UpdateLastPostingAt@5157804();
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157803 : Record 23;
+      GLAccount@5157808 : Record 15;
+      CustLedgEntry@5157804 : Record 21;
+      VendLedgEntry@5157805 : Record 25;
+      GLEntry@5157809 : Record 17;
+      Dlg@5157806 : Dialog;
+      RecordCounter@5157807 : Integer;
+    BEGIN
+      IF CONFIRM(Text006) THEN BEGIN
+        Dlg.OPEN(Text009 + '\' + PADSTR(Customer.FIELDCAPTION("No."),20) + ' ' + Text010);
+
+        CustLedgEntry.SETCURRENTKEY("Customer No.","Posting Date","Currency Code");
+        VendLedgEntry.SETCURRENTKEY("Vendor No.","Posting Date","Currency Code");
+        GLEntry.SETCURRENTKEY("G/L Account No.","Posting Date");
+        IF Customer.FINDSET(TRUE,FALSE) THEN BEGIN
+          Dlg.UPDATE(1,Customer.TABLECAPTION);
+          RecordCounter := Customer.COUNT;
+          REPEAT
+            RecordCounter := RecordCounter - 1;
+            IF RecordCounter MOD 100 = 0 THEN
+              Dlg.UPDATE(2,Customer."No.");
+            CustLedgEntry.SETRANGE("Customer No.",Customer."No.");
+            IF CustLedgEntry.FINDLAST THEN BEGIN
+              Customer."Last Posting at" := CustLedgEntry."Posting Date";
+              Customer.MODIFY;
+            END;
+          UNTIL Customer.NEXT = 0;
+        END;
+        IF Vendor.FINDSET(TRUE,FALSE) THEN BEGIN
+          Dlg.UPDATE(1,Vendor.TABLECAPTION);
+          RecordCounter := Vendor.COUNT;
+          REPEAT
+            RecordCounter := RecordCounter - 1;
+            IF RecordCounter MOD 100 = 0 THEN
+              Dlg.UPDATE(2,Vendor."No.");
+            VendLedgEntry.SETRANGE("Vendor No.",Vendor."No.");
+            IF VendLedgEntry.FINDLAST THEN BEGIN
+              Vendor."Last Posting at" := VendLedgEntry."Posting Date";
+              Vendor.MODIFY;
+            END;
+          UNTIL Vendor.NEXT = 0;
+        END;
+        IF GLAccount.FINDSET(TRUE,FALSE) THEN BEGIN
+          Dlg.UPDATE(1,GLAccount.TABLECAPTION);
+          RecordCounter := GLAccount.COUNT;
+          REPEAT
+            RecordCounter := RecordCounter - 1;
+            IF RecordCounter MOD 100 = 0 THEN
+              Dlg.UPDATE(2,GLAccount."No.");
+            GLEntry.SETRANGE("G/L Account No.",GLAccount."No.");
+            IF GLEntry.FINDLAST THEN BEGIN
+              GLAccount."Last Posting at" := GLEntry."Posting Date";
+              GLAccount.MODIFY;
+            END;
+          UNTIL GLAccount.NEXT = 0;
+        END;
+        Dlg.CLOSE;
+        MESSAGE(Text008);
+      END ELSE
+        ERROR(Text007);
+    END;
+
+    PROCEDURE DeleteCommentLines@5157847(GenJnlLine@5157802 : Record 81);
+    VAR
+      LedgerEntryCommentLine@5157803 : Record 5157862;
+    BEGIN
+      LedgerEntryCommentLine.SETRANGE("Table Name",LedgerEntryCommentLine."Table Name"::"Gen. Journal Line");
+      LedgerEntryCommentLine.SETRANGE("No.",PADSTR(GenJnlLine."Journal Template Name",10,' ') + GenJnlLine."Journal Batch Name");
+      LedgerEntryCommentLine.SETRANGE("Entry No.",GenJnlLine."Line No.");
+      IF NOT LedgerEntryCommentLine.ISEMPTY THEN
+        LedgerEntryCommentLine.DELETEALL;
+    END;
+
+    PROCEDURE TransferCommentLine@5157849(GenJnlLine@5157804 : Record 81;AccType@5157805 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner';AccNo@5157806 : Code[20];EntryNo@5157807 : Integer);
+    VAR
+      LedgerEntryCommentLine@5157803 : Record 5157862;
+      LedgerEntryCommentLine2@5157802 : Record 5157862;
+    BEGIN
+      LedgerEntryCommentLine.SETRANGE("Table Name",LedgerEntryCommentLine."Table Name"::"Gen. Journal Line");
+      LedgerEntryCommentLine.SETRANGE("No.",PADSTR(GenJnlLine."Journal Template Name",10,' ') +
+                                                   GenJnlLine."Journal Batch Name");
+      LedgerEntryCommentLine.SETRANGE("Entry No.",GenJnlLine."Line No.");
+      IF LedgerEntryCommentLine.FINDSET() THEN BEGIN
+        REPEAT
+          LedgerEntryCommentLine2.TRANSFERFIELDS(LedgerEntryCommentLine);
+          CASE AccType OF
+            AccType::"G/L Account":
+              LedgerEntryCommentLine2."Table Name" := LedgerEntryCommentLine2."Table Name"::"G/L Account";
+            AccType::Customer:
+              LedgerEntryCommentLine2."Table Name" := LedgerEntryCommentLine2."Table Name"::Customer;
+            AccType::Vendor:
+              LedgerEntryCommentLine2."Table Name" := LedgerEntryCommentLine2."Table Name"::Vendor;
+          END;
+          LedgerEntryCommentLine2."No." := AccNo;
+          LedgerEntryCommentLine2."Entry No." := EntryNo;
+          LedgerEntryCommentLine2.INSERT;
+        UNTIL LedgerEntryCommentLine.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE UpdatePostinGroupTotal@5157850(VAR PostingGroupBuffer@5157808 : Record 5157862;IsCust@5157807 : Boolean;PostingGroup@5157806 : Code[10];CurrencyCode@5157804 : Code[10];AmountFCY@5157803 : Decimal;AmountLCY@5157802 : Decimal);
+    VAR
+      LastLineNo@5157805 : Integer;
+    BEGIN
+      WITH PostingGroupBuffer DO BEGIN
+        RESET;
+        IF IsCust THEN
+          SETRANGE("Table Name","Table Name"::Customer)
+        ELSE
+          SETRANGE("Table Name","Table Name"::Vendor);
+        SETRANGE("No.",PostingGroup);
+        IF NOT FINDLAST THEN
+          LastLineNo := 10
+        ELSE
+          LastLineNo := "Line No." + 10;
+
+        SETRANGE(Code,CurrencyCode);
+        IF FINDFIRST THEN BEGIN
+          Amount := Amount + AmountFCY;
+          "Remaining Amount" := "Remaining Amount" + AmountLCY;
+          MODIFY;
+        END ELSE BEGIN
+          IF IsCust THEN
+            "Table Name" := "Table Name"::Customer
+          ELSE
+            "Table Name" := "Table Name"::Vendor;
+          "Line No." := LastLineNo;
+          "No." := PostingGroup;
+          Code := CurrencyCode;
+          Amount := AmountFCY;
+          "Remaining Amount" := AmountLCY;
+          INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE Show_BalAcc@5157814(VAR BalAccountInfo@5157802 : ARRAY [2] OF Text[100];AccountNo@5157817 : Code[20];AccountType@5157818 : 'G/L Account,Customer,Vendor,Bank Account,Fixed Asset,IC Partner';EntryPositive@5157804 : Boolean;TransactionNo@5157814 : Integer;DocumentNo@5157815 : Code[20];PostingDate@5157816 : Date);
+    VAR
+      BalCustAccTemp@5157807 : TEMPORARY Record 5157999;
+      BalVendAccTemp@5157809 : TEMPORARY Record 5157999;
+      BalGLAccTemp@5157810 : TEMPORARY Record 5157999;
+      BalBankTemp@5157803 : TEMPORARY Record 5157999;
+      BalFATemp@5157820 : TEMPORARY Record 5157999;
+      Query@5157806 : Query 5157895;
+      i@5157811 : Integer;
+    BEGIN
+      // NAV 2013 and higher ...
+      ReadSetup;
+      CLEAR(BalAccountInfo);
+
+      IF VALSetup."Search Bal. Account" = VALSetup."Search Bal. Account"::"via Transaction" THEN
+        Query.SETRANGE(Transaction_No_Filter,TransactionNo)
+      ELSE BEGIN
+        Query.SETRANGE(Document_No_Filter,DocumentNo);
+        Query.SETRANGE(Posting_Date_Filter,PostingDate);
+      END;
+
+      Query.OPEN;
+      WHILE (Query.READ) DO BEGIN
+        IF ((Query.Vendor_No <> '') AND (Query.Vendor_No <> AccountNo) AND (AccountType = AccountType::Vendor)) OR
+           ((Query.Vendor_No <> '') AND (AccountType <> AccountType::Vendor))
+        THEN BEGIN
+          IF NOT BalVendAccTemp.GET(Query.Vendor_No) THEN BEGIN
+            BalVendAccTemp."No." := Query.Vendor_No;
+            BalVendAccTemp.INSERT;
+            BalAccountInfo[1] := Query.Vendor_No;
+            BalAccountInfo[2] := Query.Vend_Name;
+            i += 1;
+          END;
+        END;
+        IF ((Query.Customer_No <> '') AND (Query.Customer_No <> AccountNo) AND (AccountType = AccountType::Customer)) OR
+           ((Query.Customer_No <> '') AND (AccountType <> AccountType::Customer))
+        THEN BEGIN
+          IF NOT BalCustAccTemp.GET(Query.Customer_No) THEN BEGIN
+            BalCustAccTemp."No." := Query.Customer_No;
+            BalCustAccTemp.INSERT;
+            BalAccountInfo[1]  := Query.Customer_No;
+            BalAccountInfo[2] := Query.Cust_Name;
+            i += 1;
+          END;
+        END;
+        IF(Query.Bank_Account_No <> '') THEN BEGIN
+          IF NOT BalBankTemp.GET(Query.Bank_Account_No) THEN BEGIN
+            BalBankTemp."No." := Query.Bank_Account_No;
+            BalBankTemp.INSERT;
+            BalAccountInfo[1]  := Query.Bank_Account_No;
+            BalAccountInfo[2] := Query.Bank_Name;
+            i += 1;
+          END;
+        END;
+        IF(Query.FA_No <> '') THEN BEGIN
+          IF NOT BalFATemp.GET(Query.FA_No) THEN BEGIN
+            BalFATemp."No." := Query.FA_No;
+            BalFATemp.INSERT;
+            BalAccountInfo[1]  := Query.FA_No;
+            IF VALSetup."Show with FA Postings" = VALSetup."Show with FA Postings"::"FA Name" THEN
+              BalAccountInfo[2] := Query.FA_Name;
+            i += 1;
+          END;
+        END;
+        IF ((Query.G_L_Account_No <> '') AND ((NOT Query.System_Created_Entry) OR (Query.Gen_Posting_Type > 0))) THEN BEGIN
+          IF (EntryPositive AND (Query.Amount < 0)) OR
+             (NOT EntryPositive AND (Query.Amount > 0)) THEN BEGIN
+            IF ((AccountType = AccountType::"G/L Account") AND (Query.G_L_Account_No <> AccountNo)) OR
+               (AccountType <> AccountType::"G/L Account")
+            THEN BEGIN
+              IF NOT BalGLAccTemp.GET(Query.G_L_Account_No) THEN BEGIN
+                BalGLAccTemp."No." := Query.G_L_Account_No;
+                BalGLAccTemp.INSERT;
+                BalAccountInfo[1]  := Query.G_L_Account_No;
+                BalAccountInfo[2] := Query.G_L_Account_Name;
+                i += 1;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF BalAccountInfo[1] = '' THEN BEGIN
+        Query.OPEN;
+        WHILE (Query.READ) DO BEGIN
+          IF ((Query.G_L_Account_No <> '') AND ( Query.Gen_Posting_Type > 0)) THEN BEGIN
+            IF (EntryPositive AND (Query.Amount < 0)) OR
+               (NOT EntryPositive AND (Query.Amount > 0)) THEN BEGIN
+              IF ((AccountType = AccountType::"G/L Account") AND (Query.G_L_Account_No <> AccountNo)) OR
+                 (AccountType <> AccountType::"G/L Account")
+              THEN BEGIN
+                IF NOT BalGLAccTemp.GET(Query.G_L_Account_No) THEN BEGIN
+                  BalGLAccTemp."No." := Query.G_L_Account_No;
+                  BalGLAccTemp.INSERT;
+                  BalAccountInfo[1]  := Query.G_L_Account_No;
+                  BalAccountInfo[2] := Query.G_L_Account_Name;
+                  i += 1;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF BalAccountInfo[1] = '' THEN BEGIN
+        Query.OPEN;
+        WHILE (Query.READ) DO BEGIN
+          IF (Query.G_L_Account_No <> '')THEN BEGIN
+            IF (EntryPositive AND (Query.Amount < 0)) OR
+               (NOT EntryPositive AND (Query.Amount > 0)) THEN BEGIN
+              IF ((AccountType = AccountType::"G/L Account") AND (Query.G_L_Account_No <> AccountNo)) OR
+                  (AccountType <> AccountType::"G/L Account")
+              THEN BEGIN
+                IF NOT BalGLAccTemp.GET(Query.G_L_Account_No) THEN BEGIN
+                  BalGLAccTemp."No." := Query.G_L_Account_No;
+                  BalGLAccTemp.INSERT;
+                  BalAccountInfo[1]  := Query.G_L_Account_No;
+                  BalAccountInfo[2] := Query.G_L_Account_Name;
+                  i += 1;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+      IF i > 1 THEN BEGIN
+        i := 0;
+        CLEAR(BalAccountInfo);
+        BalAccountInfo[1]  := Text005;
+        IF BalVendAccTemp.FINDSET THEN
+          REPEAT
+            i += 1;
+            IF i < 6 THEN
+              BalAccountInfo[2] := COPYSTR(BalAccountInfo[2] + BalVendAccTemp."No." + ';',1,50)
+          UNTIL BalVendAccTemp.NEXT = 0;
+        IF BalCustAccTemp.FINDSET THEN
+          REPEAT
+            i += 1;
+            IF i < 6 THEN
+              BalAccountInfo[2] := COPYSTR(BalAccountInfo[2] + BalCustAccTemp."No." + ';',1,50)
+          UNTIL BalCustAccTemp.NEXT = 0;
+        IF BalBankTemp.FINDSET THEN
+          REPEAT
+            i += 1;
+            IF i < 6 THEN
+              BalAccountInfo[2] := COPYSTR(BalAccountInfo[2] + BalBankTemp."No." + ';',1,50)
+          UNTIL BalBankTemp.NEXT = 0;
+        IF BalFATemp.FINDSET THEN
+          REPEAT
+            i += 1;
+            IF i < 6 THEN
+              BalAccountInfo[2] := COPYSTR(BalAccountInfo[2] + BalFATemp."No." + ';',1,50)
+          UNTIL BalFATemp.NEXT = 0;
+        IF BalGLAccTemp.FINDSET THEN
+          REPEAT
+            i += 1;
+            IF i < 6 THEN
+              BalAccountInfo[2] := COPYSTR(BalAccountInfo[2] + BalGLAccTemp."No." + ';',1,50)
+          UNTIL BalGLAccTemp.NEXT = 0;
+        BalAccountInfo[2] := DELCHR(BalAccountInfo[2],'>',';');
+        IF i >= 6 THEN
+          BalAccountInfo[2] := COPYSTR(BalAccountInfo[2] + '...',1,MAXSTRLEN(BalAccountInfo[2]));
+      END;
+    END;
+
+    PROCEDURE CancelReminder@5157815(IssRemHeader@5157808 : Record 297);
+    VAR
+      IssuedReminderHeader@5157807 : Record 297;
+      IssuedReminderLine@5157806 : Record 298;
+      ReminderCommentLine@5157805 : Record 299;
+      ReminderFinChargeEntry@5157804 : Record 300;
+      CustLedgerEntry@5157803 : Record 21;
+      VendLedgerEntry@5157802 : Record 25;
+      NotLastRemErr@5157809 : TextConst 'DEU=Sie können diese Mahnung nicht annullieren, da für einen oder mehr Posten bereits aktuellere registrierte Mahnungen vorhanden sind.;ENU=You can''t cancel this reminder because there are already more recent registered reminders for one or more entries.';
+      OPplusLicInfo@5157810 : Codeunit 5158000;
+    BEGIN
+      // Check if last Reminder
+      IssuedReminderLine.SETRANGE("Reminder No.",IssRemHeader."No.");
+      IF IssuedReminderLine.FINDSET THEN BEGIN
+        REPEAT
+          IF IssuedReminderLine."Entry No." <> 0 THEN BEGIN
+            CustLedgerEntry.GET(IssuedReminderLine."Entry No.");
+            IF CustLedgerEntry."Last Issued Reminder Level" > IssRemHeader."Reminder Level" THEN
+              ERROR(NotLastRemErr);
+          END;
+          // gbedv EXT ------------------------------------------------- BEGIN
+          IF OPplusLicInfo.IsExtended THEN BEGIN
+            IF IssuedReminderLine."Vendor Ledger Entry No." <> 0 THEN BEGIN
+              VendLedgerEntry.GET(IssuedReminderLine."Vendor Ledger Entry No.");
+              IF VendLedgerEntry."Last Issued Reminder Level" > IssRemHeader."Reminder Level" THEN
+                ERROR(NotLastRemErr);
+            END;
+          END;
+          // gbedv EXT ------------------------------------------------- END
+        UNTIL IssuedReminderLine.NEXT = 0;
+      END;
+
+      // Delete Reminder Comment line
+      ReminderCommentLine.SETRANGE(Type,ReminderCommentLine.Type::"Issued Reminder");
+      ReminderCommentLine.SETRANGE("No.",IssRemHeader."No.");
+      ReminderCommentLine.DELETEALL;
+
+      // Adjust Customer Ledger Entry Reminder Level
+      ReminderFinChargeEntry.SETRANGE(Type,ReminderFinChargeEntry.Type::Reminder);
+      ReminderFinChargeEntry.SETRANGE("No.",IssRemHeader."No.");
+      ReminderFinChargeEntry.SETFILTER("Vendor Ledger Entry No.",'0');
+      IF ReminderFinChargeEntry.FINDSET THEN BEGIN
+        REPEAT
+          CustLedgerEntry.GET(ReminderFinChargeEntry."Customer Entry No.");
+          IF (CustLedgerEntry."Document Type" <> CustLedgerEntry."Document Type"::"Credit Memo") AND
+             (CustLedgerEntry."Document Type" <> CustLedgerEntry."Document Type"::Payment)
+          THEN BEGIN
+            CustLedgerEntry."Last Issued Reminder Level" := CustLedgerEntry."Last Issued Reminder Level" - 1;
+            CustLedgerEntry.MODIFY;
+          END;
+        UNTIL ReminderFinChargeEntry.NEXT = 0;
+      END;
+
+      // gbedv EXT ------------------------------------------------- BEGIN
+      // Adjust Vendor Ledger Entry Reminder Level
+      IF OPplusLicInfo.IsExtended THEN BEGIN
+        ReminderFinChargeEntry.SETRANGE(Type,ReminderFinChargeEntry.Type::Reminder);
+        ReminderFinChargeEntry.SETRANGE("No.",IssRemHeader."No.");
+        ReminderFinChargeEntry.SETFILTER("Vendor Ledger Entry No.",'<>0');
+        IF ReminderFinChargeEntry.FINDSET THEN BEGIN
+          REPEAT
+            VendLedgerEntry.GET(ReminderFinChargeEntry."Vendor Ledger Entry No.");
+            IF (VendLedgerEntry."Document Type" <> VendLedgerEntry."Document Type"::Invoice) AND
+               (VendLedgerEntry."Document Type" <> VendLedgerEntry."Document Type"::Payment)
+            THEN BEGIN
+              VendLedgerEntry."Last Issued Reminder Level" := VendLedgerEntry."Last Issued Reminder Level" - 1;
+              VendLedgerEntry.MODIFY;
+            END;
+          UNTIL ReminderFinChargeEntry.NEXT = 0;
+        END;
+      END;
+      // gbedv EXT ------------------------------------------------- END
+
+      // Delete Reminder/ Fin. Charge Entry
+      ReminderFinChargeEntry.SETRANGE("Vendor Ledger Entry No.");
+      ReminderFinChargeEntry.DELETEALL;
+
+      // Delete Reminder Lines
+      IssuedReminderLine.SETRANGE("Reminder No.",IssRemHeader."No.");
+      IssuedReminderLine.DELETEALL;
+
+      // Delete Reminder Header
+      IssuedReminderHeader.GET(IssRemHeader."No.");
+      IssuedReminderHeader.DELETE;
+    END;
+
+    PROCEDURE SendBalAckMail@5157816(ReportID@5157802 : Integer;AccNo@5157803 : Code[20];AllBalAcks@5157804 : Boolean;Filter@5157805 : Text);
+    BEGIN
+      ReadSetup;
+
+      IF (NOT VALSetup."Print Bal. Ack. Page 1 Ship.") AND (NOT VALSetup."Print Bal. Ack. Page 2 Ship.") AND (NOT VALSetup."Print Bal. Ack. Page 3 Ship.") THEN
+        ERROR(SetupBalAckShipErr);
+      IF AllBalAcks THEN BEGIN
+        IF CONFIRM(SendBalAckAutoQst) THEN
+          SendRecords(TRUE,ReportID,AccNo,Filter);
+      END ELSE
+        SendRecords(FALSE,ReportID,AccNo,'');
+
+      MESSAGE(BalAckSendMsg);
+    END;
+
+    PROCEDURE SendRecords@5157835(Automatic@5157802 : Boolean;RepID@5157803 : Integer;AccNo@5157806 : Code[20];Filter@5157804 : Text);
+    VAR
+      DocumentSendingProfile@5157805 : Record 60;
+      Customer@5157807 : Record 18;
+      Vendor@5157808 : Record 23;
+    BEGIN
+      DocumentSendingProfile.SetGlobalReportUsage(RepID);
+      IF RepID = OPplusLicenseInformation.WhatAreBalAckReports(0) THEN BEGIN
+        VALSetup.TESTFIELD("Rem. Terms Code Bal. Ack.Cust.");
+        IF NOT Automatic THEN BEGIN
+          IF DocumentSendingProfile.LookupProfile(AccNo,TRUE,TRUE) THEN
+            SendProfile(DocumentSendingProfile,Automatic,TRUE,AccNo,RepID);
+        END ELSE BEGIN
+          Customer.SETFILTER("No.",Filter);
+          Customer.SETFILTER("Bal. Ack. Shipping Type",'<>0');
+          IF Customer.FINDSET THEN BEGIN
+            REPEAT
+              IF Customer."Bal. Ack. Shipping Type" = Customer."Bal. Ack. Shipping Type"::Email THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,2)
+              ELSE IF Customer."Bal. Ack. Shipping Type" = Customer."Bal. Ack. Shipping Type"::Letter THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,1);
+              FillDocSendingProf(DocumentSendingProfile,RepID);
+              SendProfile(DocumentSendingProfile,Automatic,TRUE,Customer."No.",RepID);
+            UNTIL Customer.NEXT = 0;
+          END;
+        END;
+      END ELSE IF RepID = OPplusLicenseInformation.WhatAreBalAckReports(1) THEN BEGIN
+        VALSetup.TESTFIELD("Rem. Terms Code Bal. Ack.Vend.");
+        IF NOT Automatic THEN BEGIN
+          IF DocumentSendingProfile.LookUpProfileVendor(AccNo,TRUE,TRUE) THEN
+            SendProfile(DocumentSendingProfile,Automatic,FALSE,AccNo,RepID);
+        END ELSE BEGIN
+          Vendor.SETFILTER("No.",Filter);
+          Vendor.SETFILTER("Bal. Ack. Shipping Type",'<>0');
+          IF Vendor.FINDSET THEN BEGIN
+            REPEAT
+              IF Vendor."Bal. Ack. Shipping Type" = Vendor."Bal. Ack. Shipping Type"::Email THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,2)
+              ELSE IF Vendor."Bal. Ack. Shipping Type" = Vendor."Bal. Ack. Shipping Type"::Letter THEN
+                SetSpecValDocSendingProf(DocumentSendingProfile,1);
+              FillDocSendingProf(DocumentSendingProfile,RepID);
+              SendProfile(DocumentSendingProfile,Automatic,FALSE,Vendor."No.",RepID);
+            UNTIL Vendor.NEXT = 0;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SendProfile@5157836(VAR DocumentSendingProfile@5157804 : Record 60;Automatic@5157803 : Boolean;IsCustomer@5157806 : Boolean;AccNo@5157807 : Code[20];RepID@5157808 : Integer);
+    VAR
+      Customer@5157802 : Record 18;
+      Vendor@5157805 : Record 23;
+      DocTxt@5157809 : TextConst 'DEU=Saldenbestätigung %1 vom %2;ENU=Bal. Ack. %1 from %2';
+      DocName@5157810 : Text;
+    BEGIN
+      ReadSetup;
+      DocumentSendingProfile.SetGlobalAutomatic(Automatic);
+      IF FORMAT(VALSetup."Date Form. App. Date Bal. Ack.") <> '' THEN
+        DocName := STRSUBSTNO(DocTxt,AccNo,CALCDATE(VALSetup."Date Form. App. Date Bal. Ack.",WORKDATE))
+      ELSE
+        DocName := STRSUBSTNO(DocTxt,AccNo,WORKDATE);
+
+      IF IsCustomer THEN BEGIN
+        Customer.SETRANGE("No.",AccNo);
+        Customer.GET(AccNo);
+        DocumentSendingProfile.SendOPplusDocument(RepID,Customer,AccNo,AccNo,DocName,Customer.FIELDNO("No."),Customer.FIELDNO("No."),1);
+      END ELSE BEGIN
+        Vendor.SETRANGE("No.",AccNo);
+        Vendor.GET(AccNo);
+        DocumentSendingProfile.SendOPplusDocument(RepID,Vendor,AccNo,AccNo,DocName,Vendor.FIELDNO("No."),Vendor.FIELDNO("No."),2);
+      END;
+    END;
+
+    PROCEDURE FillDocSendingProf@5157930(VAR DocumentSendingProfile@5157802 : Record 60;BalAckReport@5157804 : Integer);
+    VAR
+      CustomTxt@5157803 : TextConst 'DEU=Benutzerdefiniert;ENU=Custom';
+    BEGIN
+      DocumentSendingProfile.Code := CustomTxt;
+      DocumentSendingProfile.Description := CustomTxt;
+      DocumentSendingProfile."E-Mail Attachment" := DocumentSendingProfile."E-Mail Attachment"::PDF;
+      DocumentSendingProfile.Disk := DocumentSendingProfile.Disk::No;
+      DocumentSendingProfile."Electronic Document" := DocumentSendingProfile."Electronic Document"::No;
+      DocumentSendingProfile.Default := TRUE;
+      DocumentSendingProfile."Send To" := DocumentSendingProfile."Send To"::Email;
+      DocumentSendingProfile.Usage := BalAckReport;
+      DocumentSendingProfile."One Related Party Selected" := TRUE;
+    END;
+
+    PROCEDURE SetSpecValDocSendingProf@5157931(VAR DocumentSendingProfile@5157802 : Record 60;SendingOption@5157804 : Integer);
+    BEGIN
+      // SendingOption = 1 = Printer
+      // SendingOption = 2 = Mail
+      IF SendingOption = 1 THEN BEGIN
+        DocumentSendingProfile.Printer := DocumentSendingProfile.Printer::"Yes (Use Default Settings)";
+        DocumentSendingProfile."E-Mail" := DocumentSendingProfile."E-Mail"::No;
+      END ELSE IF SendingOption = 2 THEN BEGIN
+        DocumentSendingProfile."E-Mail" := DocumentSendingProfile."E-Mail"::"Yes (Use Default Settings)";
+        DocumentSendingProfile.Printer := DocumentSendingProfile.Printer::No;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

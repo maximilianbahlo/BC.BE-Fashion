@@ -4,7 +4,7 @@
   {
     Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW110.00.00.18609,OPP10.00,FN7.02;
   }
   PROPERTIES
   {
@@ -232,6 +232,9 @@
                 ApplicationArea=#Suite;
                 SourceExpr=Description }
 
+    { 1117300000;2;Field  ;
+                SourceExpr="ISO Code" }
+
     { 9   ;2   ;Field     ;
                 CaptionML=[DEU=Datum des Wechselkurses;
                            ENU=Exchange Rate Date];
@@ -418,6 +421,9 @@
                            END;
                             }
 
+    { 5157802;2;Field     ;
+                SourceExpr="ECB Import" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -465,6 +471,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.12   New Field (ECB Import)
+      -----------------------------------------------------
+    }
     END.
   }
 }

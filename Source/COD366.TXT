@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -60,6 +60,9 @@
               "Source Curr. VAT Base Amount" := "VAT Base Amount";
               "Source Curr. VAT Amount" := "VAT Amount";
             END;
+            // gbedv EA -------------------------------------------------- BEGIN
+            "Posting Payment Discount Amt." := -"Posting Payment Discount Amt.";
+            // gbedv EA -------------------------------------------------- END
           END;
 
   }
@@ -69,6 +72,15 @@
       GenJnlLine2@1000 : Record 81;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+      -----------------------------------------------------
+    }
     END.
   }
 }

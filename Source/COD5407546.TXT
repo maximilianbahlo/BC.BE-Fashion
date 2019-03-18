@@ -1,0 +1,193 @@
+﻿OBJECT Codeunit 5407546 Webshop Item Selection Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,BC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE StartCalculateWebshopItem@50000(Item_PT@50000 : Record 27;AskConfirm_P@50001 : Boolean);
+    VAR
+      Text001_L@50002 : TextConst 'DEU=Wollen Sie die Webshopzuordnungen neu aufbauen?\ Fortfahren!;ENU=Do you want to build the Webshop Item Assignments? \ Continue!';
+      Text002_L@50003 : TextConst 'DEU=Abbruch durch Benutzer!;ENU=Canceled by User!';
+      WebshopItemSelection_LT@50004 : Record 5407555;
+      DialogMgt_LC@50005 : Codeunit 5232540;
+      WebshopChannel_LT@50006 : Record 5407543;
+      ColoursAssigned_LT@50007 : Record 5079216;
+      ItemVariant_LT@50008 : Record 5401;
+      DialogArray_L@50009 : ARRAY [5] OF Text[100];
+      Text003_L@50010 : TextConst 'DEU=Berechne Webshopartikelzuordnung ...;ENU=Calculate Webshop Item Assignments ...';
+      SortingNo_L@50011 : Integer;
+    BEGIN
+      //Item_PT.TESTFIELD("Webshop Item");
+
+      IF AskConfirm_P THEN BEGIN
+        IF NOT CONFIRM(Text001_L) THEN
+          ERROR(Text002_L);
+      END;
+
+      //Kanal muss existieren
+      WebshopChannel_LT.RESET;
+      WebshopChannel_LT.FINDSET;
+
+      CLEAR(SortingNo_L);
+
+      CLEAR(DialogArray_L);
+      DialogArray_L[1] := WebshopChannel_LT.TABLECAPTION;
+      DialogArray_L[2] := ColoursAssigned_LT.TABLECAPTION;
+      DialogArray_L[3] := ItemVariant_LT.TABLECAPTION;
+
+      DialogMgt_LC.OpenDialogMultiLine(3,DialogArray_L,Text003_L);
+      DialogMgt_LC.UpdateCountArray(1,WebshopChannel_LT.COUNT,FALSE);
+      REPEAT
+
+        DialogMgt_LC.UpdateDialogMultiLine(1,0);
+
+        //Farben müssen vorhanden sein!!!
+        ColoursAssigned_LT.RESET;
+        ColoursAssigned_LT.SETRANGE("Item No.",Item_PT."No.");
+        ColoursAssigned_LT.FINDSET;
+
+        DialogMgt_LC.UpdateCountArray(2,ColoursAssigned_LT.COUNT,FALSE);
+
+        //Artikelebene eintragen!
+        FindOrInsertWebshopAssignedLine(WebshopChannel_LT.Code,
+                                        DATABASE::Item,
+                                        Item_PT."No.",
+                                        '',
+                                        '',
+                                        SortingNo_L,
+                                        Item_PT."Webshop Item");
+
+        REPEAT
+          DialogMgt_LC.UpdateDialogMultiLine(2,0);
+
+          //Farbebene eintragen!
+          FindOrInsertWebshopAssignedLine(WebshopChannel_LT.Code,
+                                          DATABASE::"Colours Assigned",
+                                          ColoursAssigned_LT."Item No.",
+                                          ColoursAssigned_LT."Colour Code",
+                                          '',
+                                          SortingNo_L,
+                                          Item_PT."Webshop Item");
+
+          ItemVariant_LT.RESET;
+          ItemVariant_LT.SETRANGE("Item No.",ColoursAssigned_LT."Item No.");
+          ItemVariant_LT.SETRANGE(Colour,ColoursAssigned_LT."Colour Code");
+          IF ItemVariant_LT.FINDSET THEN BEGIN
+            DialogMgt_LC.UpdateCountArray(3,ItemVariant_LT.COUNT,FALSE);
+
+            REPEAT
+              DialogMgt_LC.UpdateDialogMultiLine(3,0);
+
+              //Variante eintragen
+              FindOrInsertWebshopAssignedLine(WebshopChannel_LT.Code,
+                                              DATABASE::"Item Variant",
+                                              ItemVariant_LT."Item No.",
+                                              ItemVariant_LT.Code,
+                                              '',
+                                              SortingNo_L,
+                                              Item_PT."Webshop Item");
+
+            UNTIL ItemVariant_LT.NEXT = 0;
+          END;
+        UNTIL ColoursAssigned_LT.NEXT = 0;
+      UNTIL WebshopChannel_LT.NEXT= 0;
+
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE FindOrInsertWebshopAssignedLine@50002(WebshopChannel_P@50005 : Code[20];SourceType_P@50000 : Integer;SourceCode1_P@50001 : Code[20];SourceCode2_P@50002 : Code[20];SourceCode3_P@50003 : Code[20];VAR SortingNo_P@50009 : Integer;WebshopItem_P@50011 : Boolean);
+    VAR
+      WebshopItemSelection_LT@50004 : Record 5407555;
+      Item_LT@50006 : Record 27;
+      ColoursAssigned_LT@50007 : Record 5079216;
+      ItemVariant_LT@50008 : Record 5401;
+    BEGIN
+      SortingNo_P+=1;
+      IF NOT WebshopItemSelection_LT.GET(WebshopChannel_P,SourceType_P,SourceCode1_P,SourceCode2_P,SourceCode3_P) THEN BEGIN
+        WebshopItemSelection_LT.INIT;
+        WebshopItemSelection_LT."Webshop Channel Code" := WebshopChannel_P;
+        WebshopItemSelection_LT."Source Type"   := SourceType_P;
+        WebshopItemSelection_LT."Source Code 1" := SourceCode1_P;
+        WebshopItemSelection_LT."Source Code 2" := SourceCode2_P;
+        WebshopItemSelection_LT."Source Code 3" := SourceCode3_P;
+        WebshopItemSelection_LT.Sorting := SortingNo_P;          //Für die Sortierung im Tree !!
+        WebshopItemSelection_LT.INSERT;
+
+        CASE WebshopItemSelection_LT."Source Type" OF
+          27:
+            BEGIN
+              WebshopItemSelection_LT.Indentation := 0;
+              Item_LT.GET(SourceCode1_P);
+              WebshopItemSelection_LT."Item No."  := Item_LT."No.";
+              WebshopItemSelection_LT.Description := Item_LT.Description;
+              WebshopItemSelection_LT."Webshop Item" := WebshopItem_P;
+              WebshopItemSelection_LT."Item No. 2" := Item_LT."No. 2";
+            END;
+
+          5079216: //Colours Assigned
+            BEGIN
+              WebshopItemSelection_LT.Indentation := 1;
+              Item_LT.GET(SourceCode1_P);
+              WebshopItemSelection_LT."Item No."  := Item_LT."No.";
+              WebshopItemSelection_LT.Description := Item_LT.Description;
+
+              ColoursAssigned_LT.GET(SourceCode1_P,SourceCode2_P);
+              WebshopItemSelection_LT.Colour := ColoursAssigned_LT."Colour Code";
+              WebshopItemSelection_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
+              WebshopItemSelection_LT."Webshop Item" := WebshopItem_P;
+              WebshopItemSelection_LT."Item No. 2" := Item_LT."No. 2";
+            END;
+
+          5401:   //Item Variant
+            BEGIN
+              WebshopItemSelection_LT.Indentation := 2;
+              Item_LT.GET(SourceCode1_P);
+              WebshopItemSelection_LT."Item No."  := Item_LT."No.";
+              WebshopItemSelection_LT.Description := Item_LT.Description;
+
+              ItemVariant_LT.GET(SourceCode1_P,SourceCode2_P);
+              WebshopItemSelection_LT."Size Run":=ItemVariant_LT."Size Run";
+              WebshopItemSelection_LT.Size:= ItemVariant_LT.Size;
+              WebshopItemSelection_LT."Variant Code" := ItemVariant_LT.Code;
+
+              ColoursAssigned_LT.GET(ItemVariant_LT."Item No.",ItemVariant_LT.Colour);
+              WebshopItemSelection_LT.Colour := ColoursAssigned_LT."Colour Code";
+              WebshopItemSelection_LT."Colour Description" := ColoursAssigned_LT."Colour Description";
+              WebshopItemSelection_LT."Webshop Item" := WebshopItem_P;
+              WebshopItemSelection_LT."Item No. 2" := Item_LT."No. 2";
+
+            END;
+        END;
+        WebshopItemSelection_LT.MODIFY;
+      END ELSE BEGIN
+        IF (WebshopItemSelection_LT.Sorting <> SortingNo_P) OR
+           (WebshopItemSelection_LT."Webshop Item" <> WebshopItem_P)
+        THEN BEGIN
+          WebshopItemSelection_LT.Sorting := SortingNo_P;
+          //WebshopItemSelection_LT."Webshop Item" := WebshopItem_P;
+          WebshopItemSelection_LT.MODIFY;
+        END;
+
+      END;
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV BC CW 11.05.15 WebshopChannel durchweg auf Code20
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,114 @@
+﻿OBJECT Page 5053290 POS Report Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsauswahl;
+               ENU=Report Selection;
+               ESP=TPV selección informe;
+               FRA=Sélection rapport caisse;
+               ITA=Selezione rapporto POS;
+               DES=Berichtsauswahl;
+               DEA=Berichtsauswahl];
+    InsertAllowed=Yes;
+    DeleteAllowed=Yes;
+    ModifyAllowed=Yes;
+    SourceTable=Table5053312;
+    PageType=Worksheet;
+    OnOpenPage=VAR
+                 POSSetup_LT@1117300000 : Record 5053260;
+               BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    OnNewRecord=BEGIN
+                  Sequence := GetNextSequenceNo();
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300005;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300008;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 1117300006;2 ;Action    ;
+                      Name=Usage;
+                      CaptionML=[DEU=Testdruck;
+                                 ENU=Testprint;
+                                 ESP=presión de prueba;
+                                 FRA=pression d'essai;
+                                 ITA=pressione di prova;
+                                 DES=Testdruck;
+                                 DEA=Testdruck];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReportSelection_LT@1117300001 : Record 77;
+                               BEGIN
+
+                                 REPORT.RUN("Report ID", TRUE, FALSE);
+                               END;
+                                }
+      { 1117300007;2 ;Action    ;
+                      Name=Initialize;
+                      CaptionML=[DEU=Initialisieren;
+                                 ENU=Initialize;
+                                 ESP=inicializar;
+                                 FRA=initialiser;
+                                 ITA=inizializzare;
+                                 DES=Initialisieren;
+                                 DEA=Initialisieren];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Entries;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MissingReportIds_L@1117300000 : Text;
+                                 Text001_L@1117300001 : TextConst 'DEU=Die Initialisierung ist unvollständig, da die folgenden Bericht-IDs nicht vorhanden sind: %1;ENU=The initialization was incomplete, because the following report ids do not exist: %1;ESP=La inicialización es incompleta porque no existen los siguientes ID de informe: %1;FRA=L''initialisation est incomplète parce que les ID de rapport suivants n''existent pas: %1;ITA=L''inizializzazione è incompleta perché non esistono i seguenti ID di rapporto: %1;DES=Die Initialisierung ist unvollständig, da die folgenden Bericht-IDs nicht vorhanden sind: %1;DEA=Die Initialisierung ist unvollständig, da die folgenden Bericht-IDs nicht vorhanden sind: %1';
+                               BEGIN
+                                 IF NOT Populate(MissingReportIds_L) THEN
+                                   MESSAGE(Text001_L, MissingReportIds_L);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr=Usage;
+                OnValidate=BEGIN
+                             Sequence := GetNextSequenceNo();
+                           END;
+                            }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Sequence }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Report ID" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Report Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

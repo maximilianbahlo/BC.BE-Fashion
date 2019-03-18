@@ -1,0 +1,194 @@
+﻿OBJECT Page 5053414 POS Omnichannel Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.09.17;
+    Time=10:33:37;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=POS Omnichannel-Beleg;
+               ENU=POS Omnichannel Document];
+    SourceTable=Table5053366;
+    PageType=Document;
+    OnNewRecord=BEGIN
+                  "Type Of Message" := "Type Of Message"::ClickReserve;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 50003   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50005   ;1   ;Action    ;
+                      Name=Release;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ReleaseSalesDoc@1000 : Codeunit 414;
+                               BEGIN
+                                 Release(Rec);
+                               END;
+                                }
+      { 50004   ;1   ;Action    ;
+                      Name=Reopen;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      ToolTipML=[DEU=Öffnet den Beleg erneut, um ihn nach der Genehmigung zu ändern. Genehmigte Belege haben den Status "Freigegeben" und müssen geöffnet werden, bevor sie geändert werden können.;
+                                 ENU=Reopen the document to change it after it has been approved. Approved documents have the Released status and must be opened before they can be changed.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=Status <> Status::Open;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ReleaseSalesDoc@1001 : Codeunit 414;
+                               BEGIN
+                                 Reopen(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079227;2;Group     ;
+                GroupType=Group }
+
+    { 5079202;3;Field     ;
+                SourceExpr="No." }
+
+    { 5079203;3;Field     ;
+                SourceExpr="Type Of Message" }
+
+    { 50000;3  ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079204;3;Field     ;
+                SourceExpr="POS No.";
+                Editable=FALSE }
+
+    { 5079205;3;Field     ;
+                SourceExpr="Text For Store" }
+
+    { 5079206;3;Field     ;
+                SourceExpr="Creation Date";
+                Editable=FALSE }
+
+    { 50002;3  ;Field     ;
+                CaptionML=[DEU=Name Kunde;
+                           ENU=Customer Name];
+                SourceExpr="Customer Name I" }
+
+    { 5079207;3;Field     ;
+                SourceExpr="Webshop Order No." }
+
+    { 5079208;3;Field     ;
+                SourceExpr="Order No. Customer" }
+
+    { 5079209;3;Field     ;
+                SourceExpr="Payment Method Code";
+                Editable=FALSE }
+
+    { 5079228;2;Group     ;
+                GroupType=Group }
+
+    { 5079210;3;Field     ;
+                SourceExpr="All Parts Confirmed from Store";
+                Editable=FALSE }
+
+    { 5079211;3;Field     ;
+                SourceExpr="Confirmation To Customer Sent";
+                Editable=FALSE }
+
+    { 5079212;3;Field     ;
+                SourceExpr="Confirmation Time To Customer";
+                Editable=FALSE }
+
+    { 5079213;3;Field     ;
+                SourceExpr="Confirmation Sent To Customer";
+                Editable=FALSE }
+
+    { 5079214;3;Field     ;
+                SourceExpr="Package Picked Up By Customer";
+                Editable=FALSE }
+
+    { 5079215;3;Field     ;
+                SourceExpr="Package Pickup Tim By Customer";
+                Editable=FALSE }
+
+    { 50006;3  ;Field     ;
+                SourceExpr=Status }
+
+    { 5079229;1;Part      ;
+                CaptionML=[DEU=Belegzeilen;
+                           ENU=Order lines;
+                           DES=Belegzeilen;
+                           DEA=Belegzeilen];
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5053415;
+                PartType=Page }
+
+    { 5079216;1;Group     ;
+                Name=Adressen;
+                GroupType=Group }
+
+    { 50001;2  ;Field     ;
+                Name=CustomerNameI;
+                SourceExpr="Customer Name I" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Address S" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Post Code S" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="City S" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Address I" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Post Code I" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="City I" }
+
+    { 5079226;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079225;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079224;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100068
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,59 @@
+﻿OBJECT Table 90218 SQL Mig. Company Mapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.03.17;
+    Time=18:31:46;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Migration Mandantemapping;
+               ENU=Migration Company Mapping];
+    LookupPageID=Page90227;
+    DrillDownPageID=Page90227;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Target Company      ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Zielmandant;
+                                                              ENU=Target Company];
+                                                   NotBlank=Yes }
+    { 20  ;   ;Source Company      ;Text30        ;TableRelation="Source Company LookUp"."Company Name";
+                                                   CaptionML=[DEU=Quellmandant;
+                                                              ENU=Source Company] }
+    { 30  ;   ;Build Dimension Sets;Boolean       ;CaptionML=[DEU=Dimensionssets errichten;
+                                                              ENU=Build Dimension Sets] }
+    { 40  ;   ;Global Dimension 1 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code] }
+    { 41  ;   ;Global Dimension 2 Code;Code20     ;CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code] }
+    { 100 ;   ;Table Mapping Count ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(TableMapping WHERE (Target Company=FIELD(Target Company),
+                                                                                         Source Company=FIELD(Source Company)));
+                                                   CaptionML=[DEU=Anzahl Tabellenmappings;
+                                                              ENU=Table Mapping Count];
+                                                   Editable=No }
+    { 110 ;   ;Dim. Set Count      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("SQL Mig. Dimensionset" WHERE (Target Company=FIELD(Target Company)));
+                                                   CaptionML=[DEU=Anzahl Dimensionssets;
+                                                              ENU=Dim. Set Count];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Target Company                          ;Clustered=Yes }
+    {    ;Build Dimension Sets                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

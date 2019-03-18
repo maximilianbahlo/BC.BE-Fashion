@@ -1,0 +1,129 @@
+﻿OBJECT Table 5079424 Package Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.11.16;
+    Time=12:00:00;
+    Version List=FN10.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Paketzeile Archiv;
+               ENU=Package Line Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Package Header Archive";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 3   ;   ;Shipment No.        ;Code20        ;TableRelation="Warehouse Shipment Header";
+                                                   CaptionML=[DEU=Warenausgangsbelegnr.;
+                                                              ENU=Shipment No.];
+                                                   Editable=No }
+    { 4   ;   ;Shipment Line No.   ;Integer       ;CaptionML=[DEU=Warenausgangsbeleg Zeilennr.;
+                                                              ENU=Shipment Line No.] }
+    { 5   ;   ;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code];
+                                                   Description=USC 13.04.11 Code13 => Code20 }
+    { 6   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 7   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Editable=No }
+    { 8   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 21.10.15 Code10 => Code35;
+                                                   Editable=No }
+    { 9   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Editable=No }
+    { 10  ;   ;Variant Code        ;Code20        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 11  ;   ;Sequence Size       ;Integer       ;CaptionML=[DEU=Grössenreihenfolge;
+                                                              ENU=Sequence Size];
+                                                   Editable=No }
+    { 50  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 100 ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 101 ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Editable=No }
+    { 102 ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Editable=No }
+    { 103 ;   ;Source Line No.     ;Integer       ;CaptionML=[DEU=Herkunftszeilennr.;
+                                                              ENU=Source Line No.];
+                                                   Editable=No }
+    { 104 ;   ;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
+                                                              ENU=Source Document];
+                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,,Ausgeh. Umlagerung;
+                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer];
+                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,,Outbound Transfer;
+                                                   Editable=No }
+    { 105 ;   ;Create from User    ;Code50        ;CaptionML=[DEU=Erstellt von Benutzer;
+                                                              ENU=Create from User];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 106 ;   ;Create at Date      ;Date          ;CaptionML=[DEU=Erstellt Datum;
+                                                              ENU=Create at Date] }
+    { 107 ;   ;Create at Time      ;Time          ;CaptionML=[DEU=Erstellt Zeit;
+                                                              ENU=Create at Time] }
+    { 1000;   ;Archived from user  ;Code50        ;CaptionML=[DEU=Archiviert von Benutzer;
+                                                              ENU=Archived from user];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 1001;   ;Archived at Date    ;Date          ;CaptionML=[DEU=Archiviert Datum;
+                                                              ENU=Archived at Date] }
+    { 1002;   ;Archived at Time    ;Time          ;CaptionML=[DEU=Archiviert Zeit;
+                                                              ENU=Archived at Time] }
+    { 5407507;;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Editable=No }
+    { 5407508;;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 5407509;;Manual Packageline  ;Boolean       ;CaptionML=[DEU=Manuelle Paketzeile;
+                                                              ENU=Manual Packageline] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Source Type,Source Subtype,Source No.,Source Line No.;
+                                                   SumIndexFields=Quantity;
+                                                   MaintainSIFTIndex=No }
+    {    ;Shipment No.,Shipment Line No.          ;SumIndexFields=Quantity;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 21.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV USC 22.11.16 fehlende Felder von Package Line angelegt
+    }
+    END.
+  }
+}
+

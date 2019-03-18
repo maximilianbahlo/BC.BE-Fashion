@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP11.00;
   }
   PROPERTIES
   {
@@ -68,7 +68,19 @@
                 ToolTipML=[DEU=Legt einen Kopf für die Spalte fest.;
                            ENU=Specifies a header for the column.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Column Header" }
+                SourceExpr="Column Header";
+                OnAssistEdit=VAR
+                               "+++OPplus+++"@5157803 : Integer;
+                               OPplusAnalysisSetup@5157802 : Record 5157882;
+                             BEGIN
+                               // gbedv TAX -------------------------------------------------- BEGIN
+                               IF OPPLicenseInfo.IsAnalysis THEN
+                                 OPplusAnalysisSetup.ShowColumnLayoutText
+                               ELSE
+                                 ERROR(Text5157850);
+                               // gbedv TAX -------------------------------------------------- END
+                             END;
+                              }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Spaltentyp für die Kontenschemaspalte an.;
@@ -226,6 +238,9 @@
       AccSchedManagement@1000 : Codeunit 8;
       CurrentColumnName@1001 : Code[10];
       DimCaptionsInitialized@1005 : Boolean;
+      Text5157850@5157802 : TextConst 'DEU=Das OPplus Modul Bilanz und Umsatzsteuer ist nicht lizenziert.;ENU=The OPplus Granule Trial Balance and VAT is not licensed.';
+      "+++OPplus+++"@5157804 : Integer;
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
 
     LOCAL PROCEDURE CurrentColumnNameOnAfterValida@19064415();
     BEGIN
@@ -240,6 +255,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      BM   01.11.08   Balance Module
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,138 @@
+﻿OBJECT Table 87001 Merge Control
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.08.16;
+    Time=12:59:29;
+    Version List=Merge Control;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Merge Control;
+               ENU=Merge Control];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Object Name         ;Text30         }
+    { 2   ;   ;BASE                ;Boolean       ;CaptionML=[DEU=in Verzeichnis BASE enthalten;
+                                                              ENU=incl. in Folder BASE] }
+    { 3   ;   ;CUSTOM              ;Boolean       ;CaptionML=[DEU=in Verzeichnis CUSTOM enthalten;
+                                                              ENU=incl. in Folder CUSTOM] }
+    { 4   ;   ;NEW                 ;Boolean       ;CaptionML=[DEU=in Verzeichnis NEW enthalten;
+                                                              ENU=incl. in Folder NEW] }
+    { 5   ;   ;DELTA               ;Boolean       ;CaptionML=[DEU=in Verzeichnis DELTA enthalten;
+                                                              ENU=incl. in Folder DELTA] }
+    { 6   ;   ;RESULT              ;Boolean       ;CaptionML=[DEU=in Verzeichnis RESULT enthalten;
+                                                              ENU=incl. in Folder RESULT] }
+    { 7   ;   ;CONFLICTS           ;Boolean       ;CaptionML=[DEU=in Verzeichnis CONFLICTS enthalten;
+                                                              ENU=incl. in Folder CONFLICTS] }
+    { 8   ;   ;NOT IMPORTED        ;Boolean       ;CaptionML=[DEU=in Verzeichnis NOT IMPORTED enthalten;
+                                                              ENU=incl. in Folder NOT IMPORTED] }
+    { 9   ;   ;IMPORTED            ;Boolean       ;CaptionML=[DEU=in Verzeichnis IMPORTED enthalten;
+                                                              ENU=incl. in Folder IMPORTED] }
+  }
+  KEYS
+  {
+    {    ;Object Name                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window_G@1117300000 : Dialog;
+      Text001_G@1117300001 : TextConst 'DEU=Verarbeite Daten\ @1@@@@@@@@ von @2@@@@@@@@;ENU=Process Data\ @1@@@@@@@@ of @2@@@@@@@@';
+      Counter_G@1117300002 : Integer;
+
+    PROCEDURE CheckFiles@5079212();
+    VAR
+      MergeControlSetup_LT@1117300001 : Record 87000;
+      MergeControl_LT@1117300000 : Record 87001;
+      FileEnum_LDN@5079204 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.IEnumerator`1";
+      DirectoryHelper_LDN@5079203 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory";
+      ImportPath_L@5079200 : Text;
+      i@5079206 : Integer;
+      Text001_L@5079207 : TextConst 'DEU=Alte Zeilen löschen?;ENU=Delete old Lines?';
+      RecRef_L@1117300002 : RecordRef;
+      FieldRef_L@1117300003 : FieldRef;
+      FileName_L@1117300004 : Text;
+    BEGIN
+      //Fkt. prüft das Vorhandensein der Dateien in den unterschiedlichen Verzeichnissen
+
+      IF CONFIRM(Text001_L,FALSE) THEN BEGIN
+        RESET;
+        DELETEALL;
+      END;
+
+      Window_G.OPEN('Verabeitung: @1@@@@@@@@@@@@');
+
+      MergeControlSetup_LT.GET;
+
+      CLEAR(RecRef_L);
+      CLEAR(FieldRef_L);
+      RecRef_L.GETTABLE(MergeControlSetup_LT);
+
+      FOR i := 2 TO 9 DO BEGIN
+        Counter_G := i - 1;
+        FieldRef_L := RecRef_L.FIELD(i);
+        ImportPath_L := FieldRef_L.VALUE;
+        IF ImportPath_L <> '' THEN BEGIN
+          FileEnum_LDN := DirectoryHelper_LDN.EnumerateFiles(ImportPath_L, '*.*').GetEnumerator;
+          WHILE FileEnum_LDN.MoveNext DO BEGIN
+            FileName_L := FileEnum_LDN.Current;
+            CheckFileName(FileName_L);
+
+            IF NOT GET(FileName_L) THEN BEGIN
+              INIT;
+              "Object Name" := FileName_L;
+              INSERT(TRUE);
+            END;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path BASE Folder" THEN
+              BASE := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path CUSTOM Folder" THEN
+              CUSTOM := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path NEW Folder" THEN
+              NEW := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path DELTA Folder" THEN
+              DELTA := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path RESULT Folder" THEN
+              RESULT := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path CONFLICTS Folder" THEN
+              CONFLICTS := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path NOT IMPORTED Folder" THEN
+              "NOT IMPORTED" := TRUE;
+
+            IF ImportPath_L = MergeControlSetup_LT."Path IMPORTED Folder" THEN
+              IMPORTED := TRUE;
+
+            MODIFY;
+          END;
+        END;
+        Window_G.UPDATE(1,Counter_G)
+      END;
+      Window_G.CLOSE;
+    END;
+
+    LOCAL PROCEDURE CheckFileName@1117300000(VAR FileName_P@1117300000 : Text);
+    VAR
+      Position_L@1117300001 : Integer;
+    BEGIN
+      WHILE STRPOS(FileName_P,'\') > 0 DO BEGIN
+        Position_L := STRPOS(FileName_P,'\');
+        FileName_P := COPYSTR(FileName_P,Position_L + 1);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,642 @@
+﻿OBJECT Table 5079393 Price List Line Whole Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               IF "Pos."=0 THEN BEGIN
+                 PrListLine_GT.RESET;
+                 PrListLine_GT.SETCURRENTKEY(PrListLine_GT."Price List Code",PrListLine_GT."Pos.");
+                 PrListLine_GT.SETRANGE(PrListLine_GT."Price List Code","Price List Code");
+                 IF NOT PrListLine_GT.FIND('+') THEN
+                   "Pos.":=1
+                 ELSE
+                   "Pos.":=PrListLine_GT."Pos."+1;
+               END;
+             END;
+
+    OnModify=BEGIN
+               PrListHeader_GT.GET("Price List Code");
+               PrListHeader_GT.TESTFIELD(PrListHeader_GT.Status,PrListHeader_GT.Status::Open);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Preislistenzeile Großhandel;
+               ENU=Price List Line Whole Sale];
+    LookupPageID=Page65007;
+    DrillDownPageID=Page65007;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Price List Code     ;Code10        ;CaptionML=[DEU=Preislistencode;
+                                                              ENU=Price List Code] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=BEGIN
+                                                                IF "Item No."='' THEN
+                                                                  INIT
+                                                                ELSE BEGIN
+                                                                  Item_GT.GET("Item No.");
+                                                                  Description := Item_GT.Description;
+                                                                  "Description 2" := Item_GT."Description 2";
+                                                                  Season:=Item_GT.Season;
+                                                                  "Gen. Prod. Posting Group" := Item_GT."Gen. Prod. Posting Group";
+                                                                  "Item Category Code" := Item_GT."Item Category Code";
+                                                                  "Product Group Code":= Item_GT."Product Group Code";
+
+                                                                  ColoAssi_GT.RESET;
+                                                                  ColoAssi_GT.SETRANGE("Item No.","Item No.");
+                                                                  IF ColoAssi_GT.FIND('-') AND (ColoAssi_GT.COUNT = 1) THEN
+                                                                    VALIDATE(Colour,ColoAssi_GT."Colour Code");
+
+                                                                  SizeRunAssi_GT.RESET;
+                                                                  SizeRunAssi_GT.SETRANGE(SizeRunAssi_GT."Item No.","Item No.");
+                                                                  IF SizeRunAssi_GT.FIND('-') AND (SizeRunAssi_GT.COUNT = 1) THEN
+                                                                    "Size Run" := SizeRunAssi_GT."Size Run";
+
+                                                                  // Werte von Artikelkarte
+                                                                  IF Item_GT."Vendor No." <> '' THEN
+                                                                    VALIDATE("Vendor No.",Item_GT."Vendor No.");
+                                                                  "Vendor Item No." := Item_GT."Vendor Item No.";
+                                                                  VALIDATE("Direct Unit Cost",Item_GT."Last Direct Cost");
+                                                                  "Unit Price" := Item_GT."Unit Price";
+
+                                                                  // Alternative Preise holen
+                                                                  GetAlternativeSalesPrice();
+                                                                  UpdateUnitCost();
+                                                                  IF PrListHeader_GT.GET("Price List Code") THEN
+                                                                    VALIDATE("Calculation Model",PrListHeader_GT."Calculation Model");
+
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                IF ColoAssi_GT.GET("Item No.",Colour) THEN
+                                                                  IF ColoAssi_GT."Colour Description" <> '' THEN
+                                                                    "Colour Description" := ColoAssi_GT."Colour Description";
+                                                              END;
+
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 29.10.15 Code10 => Code35 }
+    { 6   ;   ;Colour Description  ;Text50        ;CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 29.10.15 Text30 => Text50 }
+    { 7   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 8   ;   ;Pos.                ;Integer       ;CaptionML=[DEU=Pos.;
+                                                              ENU=Pos.] }
+    { 9   ;   ;Production Calculation;Boolean     ;CaptionML=[DEU=Produktionskalkulation;
+                                                              ENU=Production Calculation] }
+    { 10  ;   ;Calculation Type    ;Option        ;CaptionML=[DEU=Kalkulationsart;
+                                                              ENU=Calculation Type];
+                                                   OptionCaptionML=[DEU=Vollzukauf,Eigenfertigung,Lohnveredelung;
+                                                                    ENU=Compl. Purchase,Purchase Work and Material,Purchase Work];
+                                                   OptionString=Compl. Purchase,Purchase Work and Material,Purchase Work }
+    { 11  ;   ;Order Proposal      ;Decimal       ;CaptionML=[DEU=Bestell-Vorgabe;
+                                                              ENU=Order Proposal];
+                                                   Editable=No }
+    { 12  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 13  ;   ;Description 2       ;Text50        ;CaptionML=[DEU=Bezeichnung 2;
+                                                              ENU=Description 2] }
+    { 14  ;   ;Collection          ;Code10        ;CaptionML=[DEU=Kollektion;
+                                                              ENU=Collection] }
+    { 15  ;   ;Price Group         ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Preisgruppe;
+                                                              ENU=Price Group] }
+    { 16  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 17  ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 18  ;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   CaptionML=[DEU=Produktgruppencode;
+                                                              ENU=Product Group Code] }
+    { 21  ;   ;Size 1              ;Code10        ;CaptionML=[DEU=Größe 1;
+                                                              ENU=Size 1] }
+    { 22  ;   ;Size 2              ;Code10        ;CaptionML=[DEU=Größe 2;
+                                                              ENU=Size 2] }
+    { 23  ;   ;Size 3              ;Code10        ;CaptionML=[DEU=Größe 3;
+                                                              ENU=Size 3] }
+    { 24  ;   ;Size 4              ;Code10        ;CaptionML=[DEU=Größe 4;
+                                                              ENU=Size 4] }
+    { 25  ;   ;Size 5              ;Code10        ;CaptionML=[DEU=Größe 5;
+                                                              ENU=Size 5] }
+    { 26  ;   ;Size 6              ;Code10        ;CaptionML=[DEU=Größe 6;
+                                                              ENU=Size 6] }
+    { 27  ;   ;Size 7              ;Code10        ;CaptionML=[DEU=Größe 7;
+                                                              ENU=Size 7] }
+    { 28  ;   ;Size 8              ;Code10        ;CaptionML=[DEU=Größe 8;
+                                                              ENU=Size 8] }
+    { 29  ;   ;Size 9              ;Code10        ;CaptionML=[DEU=Größe 9;
+                                                              ENU=Size 9] }
+    { 30  ;   ;Size 10             ;Code10        ;CaptionML=[DEU=Größe 10;
+                                                              ENU=Size 10] }
+    { 31  ;   ;Size 11             ;Code10        ;CaptionML=[DEU=Größe 11;
+                                                              ENU=Size 11] }
+    { 32  ;   ;Size 12             ;Code10        ;CaptionML=[DEU=Größe 12;
+                                                              ENU=Size 12] }
+    { 33  ;   ;Size 13             ;Code10        ;CaptionML=[DEU=Größe 13;
+                                                              ENU=Size 13] }
+    { 34  ;   ;Size 14             ;Code10        ;CaptionML=[DEU=Größe 14;
+                                                              ENU=Size 14] }
+    { 35  ;   ;Size 15             ;Code10        ;CaptionML=[DEU=Größe 15;
+                                                              ENU=Size 15] }
+    { 36  ;   ;Size 16             ;Code10        ;CaptionML=[DEU=Größe 16;
+                                                              ENU=Size 16] }
+    { 37  ;   ;Size 17             ;Code10        ;CaptionML=[DEU=Größe 17;
+                                                              ENU=Size 17] }
+    { 38  ;   ;Size 18             ;Code10        ;CaptionML=[DEU=Größe 18;
+                                                              ENU=Size 18] }
+    { 39  ;   ;Size 19             ;Code10        ;CaptionML=[DEU=Größe 19;
+                                                              ENU=Size 19] }
+    { 40  ;   ;Size 20             ;Code10        ;CaptionML=[DEU=Größe 20;
+                                                              ENU=Size 20] }
+    { 46  ;   ;Cost of Material    ;Decimal       ;OnValidate=BEGIN
+                                                                IF CurrFieldNo = FIELDNO("Cost of Material") THEN
+                                                                  VALIDATE("Direct Unit Cost","Cost of Material" + "Cost of Work");
+                                                              END;
+
+                                                   CaptionML=[DEU=Materialkosten;
+                                                              ENU=Cost of Material] }
+    { 47  ;   ;Cost of Work per Minute;Decimal    ;OnValidate=BEGIN
+                                                                "Cost of Work" := "Run Time (min)" * "Cost of Work per Minute";
+                                                                VALIDATE("Direct Unit Cost","Cost of Material" + "Cost of Work");
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitskosten pro Minute;
+                                                              ENU=Cost of Work per minute] }
+    { 48  ;   ;Run Time (min)      ;Decimal       ;OnValidate=BEGIN
+                                                                "Cost of Work" := "Run Time (min)" * "Cost of Work per Minute";
+                                                                VALIDATE("Direct Unit Cost","Cost of Material" + "Cost of Work");
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitszeit (min);
+                                                              ENU=Run Time (min)] }
+    { 49  ;   ;Cost of Work        ;Decimal       ;OnValidate=BEGIN
+                                                                IF CurrFieldNo = FIELDNO("Cost of Work") THEN
+                                                                  VALIDATE("Direct Unit Cost","Cost of Material" + "Cost of Work");
+                                                              END;
+
+                                                   CaptionML=[DEU=Arbeitskosten;
+                                                              ENU=Cost of Work] }
+    { 50  ;   ;Unit Price          ;Decimal       ;CaptionML=[DEU=VK-Preis;
+                                                              ENU=Unit Price];
+                                                   Description=EK-Preis des Händlers }
+    { 60  ;   ;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code] }
+    { 80  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   OnValidate=BEGIN
+                                                                IF xRec."Currency Code"<>"Currency Code" THEN
+                                                                  VALIDATE("Direct Unit Cost");
+                                                              END;
+
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 81  ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 82  ;   ;Direct Unit Cost    ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Start Date"<>0D THEN
+                                                                  CurrencyDate_G :="Start Date"
+                                                                ELSE
+                                                                  CurrencyDate_G := WORKDATE;
+
+
+                                                                IF "Currency Code" <> '' THEN BEGIN
+                                                                  "Currency Factor" := CurrExchRate_GT.ExchangeRate(CurrencyDate_G,"Currency Code");
+                                                                END ELSE
+                                                                  "Currency Factor" := 0;
+
+                                                                IF "Currency Code" <> '' THEN BEGIN
+                                                                  "Unit Cost (LCY)" :=ROUND(
+                                                                    CurrExchRate_GT.ExchangeAmtFCYToLCY(
+                                                                      CurrencyDate_G,"Currency Code",
+                                                                      "Direct Unit Cost","Currency Factor"),0.00001);
+                                                                END ELSE
+                                                                  "Unit Cost (LCY)" := "Direct Unit Cost";
+
+                                                                IF "Exchange Rate (Planned)"=0 THEN
+                                                                  "Exchange Rate (Planned)":="Currency Factor";
+
+                                                                VALIDATE("Calculation Model");
+                                                              END;
+
+                                                   CaptionML=[DEU=EK-Preis;
+                                                              ENU=Direct Unit Cost];
+                                                   DecimalPlaces=2:5;
+                                                   MinValue=0 }
+    { 83  ;   ;Delivery Time       ;Code20        ;CaptionML=[DEU=Lieferzeit;
+                                                              ENU=Delivery Time];
+                                                   DateFormula=Yes }
+    { 84  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   NotBlank=Yes }
+    { 100 ;   ;Price Type          ;Option        ;CaptionML=[DEU=Preisart;
+                                                              ENU=Price Type];
+                                                   OptionCaptionML=[DEU=" ,See,Luft,FOB";
+                                                                    ENU=" ,Sea,Air,FOB"];
+                                                   OptionString=[ ,Sea,Air,FOB] }
+    { 101 ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 102 ;   ;Unit Cost (LCY)     ;Decimal       ;CaptionML=[DEU=Einstandpreis (MW);
+                                                              ENU=Unit Cost (LCY)];
+                                                   Editable=No }
+    { 103 ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=Währungsfaktor;
+                                                              ENU=Currency Factor] }
+    { 104 ;   ;Main Supplier       ;Boolean       ;CaptionML=[DEU=Hauptlieferant;
+                                                              ENU=Main Supplier] }
+    { 107 ;   ;Text                ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Text] }
+    { 300 ;   ;Calculation Model   ;Code10        ;TableRelation="Calculation Regulation";
+                                                   OnValidate=BEGIN
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcStep1(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kalkulationsvorschrift;
+                                                              ENU=Calculation Model];
+                                                   Description=Großhandel Kalkulation }
+    { 302 ;   ;Exchange Rate (Planned);Decimal    ;OnValidate=BEGIN
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcStep1(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kurs (geplant);
+                                                              ENU=Exchange Rate (Planned)];
+                                                   DecimalPlaces=1:6;
+                                                   Description=Großhandel Kalkulation }
+    { 610 ;   ;Trader %            ;Decimal       ;CaptionML=[DEU=Händler %;
+                                                              ENU=Trader %];
+                                                   Editable=No }
+    { 620 ;   ;Insurance %         ;Decimal       ;CaptionML=[DEU=Versicherung %;
+                                                              ENU=Insurance %];
+                                                   Editable=No }
+    { 630 ;   ;Foreign Transport % ;Decimal       ;CaptionML=[DEU=Transport Ausland %;
+                                                              ENU=Foreign Transport %];
+                                                   Editable=No }
+    { 640 ;   ;Duty %              ;Decimal       ;CaptionML=[DEU=Zoll %;
+                                                              ENU=Duty %];
+                                                   Editable=No }
+    { 650 ;   ;Quota (LCY)         ;Decimal       ;CaptionML=[DEU=Quota (MW);
+                                                              ENU=Quota (LCY)];
+                                                   Editable=No }
+    { 660 ;   ;National Transport %;Decimal       ;CaptionML=[DEU=Transport Inland %;
+                                                              ENU=National Transport %];
+                                                   Editable=No }
+    { 670 ;   ;Finishing (LCY)     ;Decimal       ;CaptionML=[DEU=Aufbreitung (MW);
+                                                              ENU=Finishing (LCY)];
+                                                   Editable=No }
+    { 680 ;   ;Other Costs %       ;Decimal       ;CaptionML=[DEU=Sonstige Kosten %;
+                                                              ENU=Other Costs %];
+                                                   Editable=No }
+    { 681 ;   ;Other Costs Description;Text50     ;CaptionML=[DEU=Sonstige Kosten Text;
+                                                              ENU=Other Costs Description];
+                                                   Editable=No }
+    { 690 ;   ;Plan Profit Wholesalel %;Decimal   ;CaptionML=[DEU=Gepl. Spanne Großhandel %;
+                                                              ENU=Plan Profit Wholesalel %];
+                                                   Editable=No }
+    { 700 ;   ;Plan Surcharge Retail %;Decimal    ;CaptionML=[DEU=Gepl. Aufschlag Einzelhandel %;
+                                                              ENU=Plan Surcharge Retail %];
+                                                   Editable=No }
+    { 710 ;   ;Plan Profit Tetail DIS %>;Decimal  ;CaptionML=[DEU=Gepl. Spanne Großhandel DIS %;
+                                                              ENU=Plan Profit Tetail DIS %>];
+                                                   Editable=No }
+    { 720 ;   ;Plan Surcharge Retail DIS %;Decimal;CaptionML=[DEU=Gepl. Aufschlag Einzelh. DIS%;
+                                                              ENU=Plan Surcharge Retail DIS %];
+                                                   Editable=No }
+    { 721 ;   ;Control Profit DIS %;Decimal       ;CaptionML=[DEU=Kontroll-Spanne DIS %;
+                                                              ENU=Control Profit DIS %];
+                                                   Editable=No }
+    { 730 ;   ;Plan Profit DIS FOB %;Decimal      ;CaptionML=[DEU=Gepl. Spanne DIS FOB %;
+                                                              ENU=Plan Profit DIS FOB %] }
+    { 731 ;   ;Plan Profit DIS Non EU %;Decimal   ;CaptionML=[DEU=Gepl. Spanne DIS Non EU %;
+                                                              ENU=Plan Profit DIS Non EU %] }
+    { 732 ;   ;Plan Profit DIS EU %;Decimal       ;CaptionML=[DEU=Gepl. Spanne DIS EU %;
+                                                              ENU=Plan Profit DIS EU %] }
+    { 1010;   ;Pr. incl. Trader    ;Decimal       ;CaptionML=[DEU=Pr. inkl. Trader;
+                                                              ENU=Pr. incl. Trader];
+                                                   Editable=No }
+    { 1020;   ;Pr. incl. Trader,Insuranc;Decimal  ;CaptionML=[DEU=Pr. inkl. Trader,Vers.;
+                                                              ENU=Pr. incl. Trader,Insuranc];
+                                                   Editable=No }
+    { 1030;   ;Pr. incl. Trader,Insur. (LCY);Decimal;
+                                                   CaptionML=[DEU=Pr. inkl. Trader,Vers. (MW);
+                                                              ENU=Pr. incl. Trader,Insur. (LCY)];
+                                                   Editable=No }
+    { 1040;   ;Pr.inc.Trad,Ins.,For.Tr.(LCY);Decimal;
+                                                   CaptionML=[DEU=Pr. inkl. Trader,Vers.,Trans. A. (MW);
+                                                              ENU=Pr. incl. Trad,Insur.,For.Trans.(LCY)];
+                                                   Editable=No }
+    { 1050;   ;Pr.inc.Trd,Ins,ForTr,Duty(LCY);Decimal;
+                                                   CaptionML=[DEU=Pr. inkl. Trader,Vers.,Trans. A.,Zoll (MW);
+                                                              ENU=Pr. incl. Trader,Insur.,Foreign Trans. ,Duty (LCY)];
+                                                   Editable=No }
+    { 1060;   ;Pr. in State (LCY)  ;Decimal       ;CaptionML=[DEU=Pr. im Land (MW);
+                                                              ENU=Pr. in State (LCY)];
+                                                   Editable=No }
+    { 1070;   ;Pr.inState(LCY)inclNat.Trs.;Decimal;CaptionML=[DEU=Pr. im Land (MW) ink. Trans. I.;
+                                                              ENU=Pr. in State (LCY) incl. Nat. Trans.];
+                                                   Editable=No }
+    { 1080;   ;Pr.inState(LCY)inclNat.Trs.,Fs;Decimal;
+                                                   CaptionML=[DEU=Pr. im Land (MW) ink. Trans. I.,Aufber.;
+                                                              ENU=Pr. in State (LCY) incl. Nat. Trans.,Finishing];
+                                                   Editable=No }
+    { 1090;   ;Landed Cost (LCY)   ;Decimal       ;CaptionML=[DEU=Pr. im Haus (MW);
+                                                              ENU=Landed Cost (LCY)];
+                                                   Editable=No }
+    { 1100;   ;Calc. Reseller Unit Price;Decimal  ;CaptionML=[DEU=Kalk. Händler EK-Preis;
+                                                              ENU=Calc. Reseller Unit Price];
+                                                   Editable=No }
+    { 1110;   ;RdCalc.ResellerUnitPrice;Decimal   ;CaptionML=[DEU=Gerund. kalk. Händler EK-Preis;
+                                                              ENU=Rounded Calc. Reseller Unit Price];
+                                                   Editable=No }
+    { 1112;   ;Man. Calc. Reseller Unit Price;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF "Man. Calc. Reseller Unit Price" = 0 THEN
+                                                                  "Reseller Unit Price" := "RdCalc.ResellerUnitPrice"
+                                                                ELSE
+                                                                  "Reseller Unit Price" := "Man. Calc. Reseller Unit Price";
+
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcStep2(Rec);
+                                                                VALIDATE("Recalc. Gross Sales Price");
+                                                              END;
+
+                                                   CaptionML=[DEU=Manueller Händler EK;
+                                                              ENU=Man. Calc. Reseller Unit Price] }
+    { 1120;   ;Reseller Unit Price ;Decimal       ;CaptionML=[DEU=Händler EK-Preis;
+                                                              ENU=Reseller Unit Price];
+                                                   Editable=No }
+    { 1130;   ;Calc. Gross Sales Price;Decimal    ;CaptionML=[DEU=Kalk. Einzelhandels-VK;
+                                                              ENU=Calc. Gross Sales Price];
+                                                   Editable=No }
+    { 1140;   ;Retail rounded Price (smaller);Decimal;
+                                                   CaptionML=[DEU=Einzelhandel Eckpreis (kleiner);
+                                                              ENU=Retail rounded Price (smaller)];
+                                                   Editable=No }
+    { 1150;   ;Retail rounded Price;Decimal       ;CaptionML=[DEU=Einzelhandel Eckpreis;
+                                                              ENU=Retail rounded Price];
+                                                   Editable=No }
+    { 1160;   ;Retail rounded Price (bigger);Decimal;
+                                                   CaptionML=[DEU=Einzelhandel Eckpreis (größer);
+                                                              ENU=Retail rounded Price (bigger)];
+                                                   Editable=No }
+    { 1170;   ;DIS Retail Price    ;Decimal       ;CaptionML=[DEU=DIS Einzelhandel-Preis;
+                                                              ENU=DIS Retail Price];
+                                                   Editable=No }
+    { 1180;   ;DIS Retail/Whole Sale;Decimal      ;CaptionML=[DEU=DIS Einzelhandel-Großhandel;
+                                                              ENU=DIS Retail/Whole Sale];
+                                                   Editable=No }
+    { 1190;   ;DIS Duty paid       ;Decimal       ;CaptionML=[DEU=DIS verzollt;
+                                                              ENU=DIS Duty paid];
+                                                   Editable=No }
+    { 1200;   ;DIS Duty paiDIS Duty paid;Decimal  ;CaptionML=[DEU=DIS unverzollt;
+                                                              ENU=DIS Duty paiDIS Duty paid];
+                                                   Editable=No }
+    { 1205;   ;Price 21            ;Decimal       ;CaptionML=[DEU=Preis 21;
+                                                              ENU=Price 21];
+                                                   Editable=No }
+    { 1210;   ;Calc. DIS FOB       ;Decimal       ;CaptionML=[DEU=Kalk. DIS FOB;
+                                                              ENU=Calc. DIS FOB];
+                                                   Editable=No }
+    { 1220;   ;Calc. DIS Non EU    ;Decimal       ;CaptionML=[DEU=Kalk. DIS Non EU;
+                                                              ENU=Calc. DIS Non EU];
+                                                   Editable=No }
+    { 1230;   ;Calc. DIS EU        ;Decimal       ;CaptionML=[DEU=Kalk. DIS EU;
+                                                              ENU=Calc. DIS EU];
+                                                   Editable=No }
+    { 1240;   ;Man. DIS FOB        ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Man. DIS FOB" = 0 THEN
+                                                                  "DIS FOB" := "Calc. DIS FOB"
+                                                                ELSE
+                                                                  "DIS FOB" := "Man. DIS FOB";
+
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcStep2(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Man. DIS FOB;
+                                                              ENU=Man. DIS FOB] }
+    { 1250;   ;Man. DIS Non EU     ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Man. DIS Non EU" = 0 THEN
+                                                                  "DIS Non EU" := "Calc. DIS Non EU"
+                                                                ELSE
+                                                                  "DIS Non EU" := "Man. DIS Non EU";
+
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcStep2(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Man. DIS Non EU;
+                                                              ENU=Man. DIS Non EU] }
+    { 1260;   ;Man. DIS EU         ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Man. DIS EU" = 0 THEN
+                                                                  "DIS EU" := "Calc. DIS EU"
+                                                                ELSE
+                                                                  "DIS EU" := "Man. DIS EU";
+
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcStep2(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Man. DIS EU;
+                                                              ENU=Man. DIS EU] }
+    { 1270;   ;DIS FOB             ;Decimal       ;CaptionML=[DEU=DIS FOB;
+                                                              ENU=DIS FOB];
+                                                   Editable=No }
+    { 1290;   ;DIS Non EU          ;Decimal       ;CaptionML=[DEU=DIS Non EU;
+                                                              ENU=DIS Non EU];
+                                                   Editable=No }
+    { 1300;   ;DIS EU              ;Decimal       ;CaptionML=[DEU=DIS EU;
+                                                              ENU=DIS EU];
+                                                   Editable=No }
+    { 1310;   ;Unit Price incl. Duty;Decimal      ;CaptionML=[DEU=EK-Preis mit Zoll;
+                                                              ENU=Unit Price incl. Duty] }
+    { 1311;   ;Unit Price excl. Duty;Decimal      ;CaptionML=[DEU=EK-Preis ohne Zoll;
+                                                              ENU=Unit Price excl. Duty] }
+    { 2010;   ;Recalc. Unit Cost (ACY);Decimal    ;CaptionML=[DEU=Kontroll-EK-Preis (FW);
+                                                              ENU=Recalc. Unit Cost (ACY)];
+                                                   Editable=No }
+    { 2020;   ;Recalc. Unit Cost incl. Trader;Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. inkl. Trader;
+                                                              ENU=Recalc. Unit Cost incl. Trader];
+                                                   Editable=No }
+    { 2030;   ;Recalc.UC incl.Trader,Insur.;Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. inkl. Trader,Vers.;
+                                                              ENU=Recalc. Unit Cost incl. Trader,Insur.];
+                                                   Editable=No }
+    { 2040;   ;Recalc.UC incl.Trdr,Insur(LCY);Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. inkl. Trader,Vers. (MW);
+                                                              ENU=Recalc. Unit Cost incl. Trader,Insur.(LCY)];
+                                                   Editable=No }
+    { 2050;   ;Rc.UC incl.Trdr,Insur(LCY)F.Tr;Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. inkl. Trader,Vers.,Trans. A. (MW);
+                                                              ENU=Recalc. Unit Cost incl. Trader,Insur.(LCY),For. Transp.];
+                                                   Editable=No }
+    { 2060;   ;Rc.UCinclTrdrInsurLCYF.Tr,Duty;Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. inkl. Trader,Vers.,Trans. A.,Zoll (MW);
+                                                              ENU=Recalc. Unit Cost incl. Trader,Insur.(LCY),For. Transp.,Duty];
+                                                   Editable=No }
+    { 2070;   ;Recalc. Unit Cost in State;Decimal ;CaptionML=[DEU=Kontroll-Pr. im Land (MW);
+                                                              ENU=Recalc. Unit Cost in State];
+                                                   Editable=No }
+    { 2080;   ;Rc.UCinState(LCY),inclNat.Tr.;Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. im Land (MW) ink. Trans. I.;
+                                                              ENU=Recalc. Unit Cost in State (LCY), incl Nation. Transport];
+                                                   Editable=No }
+    { 2090;   ;Rc.UCinStateLCY,inclNat.Tr.,Fs;Decimal;
+                                                   CaptionML=[DEU=Kontroll-Pr. im Land (MW) ink. Trans. I.,Aufber.;
+                                                              ENU=Recalc. Unit Cost in State (LCY), incl Nation. Transport,Finish.];
+                                                   Editable=No }
+    { 2100;   ;Recalc. Unit Cost in House;Decimal ;CaptionML=[DEU=Kontroll-Pr. im Haus (MW);
+                                                              ENU=Recalc. Unit Cost in House];
+                                                   Editable=No }
+    { 2110;   ;Recalc. Price 11    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 11;
+                                                              ENU=Recalc. Price 11];
+                                                   Editable=No }
+    { 2120;   ;Recalc. Resellers Unit Cost;Decimal;CaptionML=[DEU=Kontroll-Händler EK-Preis;
+                                                              ENU=Recalc. Resellers Unit Cost];
+                                                   Editable=No }
+    { 2130;   ;Recalc. Whole Sale Profit %;Decimal;CaptionML=[DEU=Kontroll-Großhandelsspanne;
+                                                              ENU=Recalc. Whole Sale Profit %];
+                                                   Editable=No }
+    { 2140;   ;Recalc. Price 14    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 14;
+                                                              ENU=Recalc. Price 14];
+                                                   Editable=No }
+    { 2150;   ;Recalc. Gross Sales Price;Decimal  ;OnValidate=BEGIN
+                                                                CLEAR(CalcModel_GT);
+                                                                CalcModel_GT.CalcRetour(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kontroll-Einzelhandelpreis;
+                                                              ENU=Recalc. Gross Sales Price] }
+    { 2160;   ;Recalc. Price 16    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 16;
+                                                              ENU=Recalc. Price 16];
+                                                   Editable=No }
+    { 2170;   ;Recalc. Price 17    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 17;
+                                                              ENU=Recalc. Price 17];
+                                                   Editable=No }
+    { 2180;   ;Recalc. Price 18    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 18;
+                                                              ENU=Recalc. Price 18];
+                                                   Editable=No }
+    { 2190;   ;Recalc. DIS Duty paid;Decimal      ;CaptionML=[DEU=Kontroll-DIS verzollt;
+                                                              ENU=Recalc. DIS Duty paid];
+                                                   Editable=No }
+    { 2200;   ;Recalc. DIS Duty unpaid;Decimal    ;CaptionML=[DEU=Kontroll-DIS unverzollt;
+                                                              ENU=Recalc. DIS Duty unpaid];
+                                                   Editable=No }
+    { 2210;   ;Recalc. Price 21    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 21;
+                                                              ENU=Recalc. Price 21];
+                                                   Editable=No }
+    { 2220;   ;Recalc. Price 22    ;Decimal       ;CaptionML=[DEU=Kontroll-Preis 22;
+                                                              ENU=Recalc. Price 22];
+                                                   Editable=No }
+    { 2400;   ;Recalc. Surcharge 1 ;Decimal       ;CaptionML=[DEU=Kontroll-Pr. Aufschlag 1;
+                                                              ENU=Recalc. Surcharge 1];
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 2410;   ;Recalc. Surcharge 2 ;Decimal       ;CaptionML=[DEU=Kontroll-Pr. Aufschlag 2;
+                                                              ENU=Recalc. Surcharge 2];
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 2420;   ;Recalc. Surcharge 3 ;Decimal       ;CaptionML=[DEU=Kontroll-Pr. Aufschlag 3;
+                                                              ENU=Recalc. Surcharge 3];
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 2430;   ;Recalc. Surcharge 4 ;Decimal       ;CaptionML=[DEU=Kontroll-Pr. Aufschlag 4;
+                                                              ENU=Recalc. Surcharge 4];
+                                                   Editable=No }
+    { 2440;   ;Recalc. Surcharge 5 ;Decimal       ;CaptionML=[DEU=Kontroll-Pr. Aufschlag 5;
+                                                              ENU=Recalc. Surcharge 5] }
+    { 2450;   ;Recalc. Surcharge 6 ;Decimal       ;CaptionML=[DEU=Kontroll-Pr. Aufschlag 6;
+                                                              ENU=Recalc. Surcharge 6] }
+  }
+  KEYS
+  {
+    {    ;Price List Code,Line No.                ;Clustered=Yes }
+    {    ;Price List Code,Pos.                     }
+    {    ;Price List Code,Season                   }
+    {    ;Price List Code,Description              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ColoAssi_GT@1000 : Record 5079216;
+      Item_GT@1004 : Record 27;
+      PrListLine_GT@1012 : Record 5079393;
+      SizeRunAssi_GT@1016 : Record 5079206;
+      SalesPrice_GT@1017 : Record 7002;
+      PrListHeader_GT@1020 : Record 5079392;
+      CurrExchRate_GT@1117300001 : Record 330;
+      CalcModel_GT@1117300003 : Record 5079391;
+      TempPurchPrice_GT@1117300004 : TEMPORARY Record 7012;
+      PurchPriceCalcMgt_GC@1117300005 : Codeunit 7010;
+      CurrencyDate_G@1117300000 : Date;
+      Text5079200_G@1117300014 : TextConst 'DEU=Sie können nur den Datensatz löschen, und einen neuen anlegen.;ENU=You can only delete the record and enter a new.';
+
+    PROCEDURE GetAlternativeSalesPrice@12();
+    BEGIN
+      SalesPrice_GT.INIT;
+      SalesPrice_GT."Item No." := "Item No.";
+      SalesPrice_GT."Sales Type" := SalesPrice_GT."Sales Type"::"Customer Price Group";
+      SalesPrice_GT."Sales Code" := "Price Group";
+      SalesPrice_GT."Starting Date" := WORKDATE;
+      "Unit Price" := SalesPrice_GT."Unit Price";
+    END;
+
+    LOCAL PROCEDURE UpdateUnitCost@1117300000();
+    BEGIN
+      PrListHeader_GT.GET("Price List Code");
+      TempPurchPrice_GT.INIT;
+      PurchPriceCalcMgt_GC.FindPurchPrice(
+            TempPurchPrice_GT,"Vendor No.",
+            "Item No.",
+            '',                         // ItemVarcode
+            '',                         // Einheit
+            '',                         // Währung
+            PrListHeader_GT."Start Date",
+            TRUE);                      // alle Währungen, Startdatums und Einheiten
+
+      IF TempPurchPrice_GT."Direct Unit Cost" <>0 THEN BEGIN
+        "Direct Unit Cost" := TempPurchPrice_GT."Direct Unit Cost";
+        VALIDATE("Currency Code",TempPurchPrice_GT."Currency Code");
+      END;
+      IF "Currency Code"='' THEN
+        "Exchange Rate (Planned)":=1;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

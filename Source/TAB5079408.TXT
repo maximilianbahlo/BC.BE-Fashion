@@ -1,0 +1,81 @@
+﻿OBJECT Table 5079408 Location Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               LocationAssigned_LT@1119402000 : Record 5079409;
+             BEGIN
+               LocationAssigned_LT.RESET;
+               LocationAssigned_LT.SETRANGE("Location Group Code",Code);
+               LocationAssigned_LT.DELETEALL(TRUE);
+             END;
+
+    CaptionML=[DEU=Lagerortgruppe;
+               ENU=Location Group];
+    LookupPageID=Page5232546;
+    DrillDownPageID=Page5232546;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. of Locations assigned;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Location assigned" WHERE (Location Group Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Lagerorte zugeordnet;
+                                                              ENU=No. of Locations assigned];
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV USC 14.07.14;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetLocationFilter@1117300002(LocationGroupCode_P@5079202 : Code[10];CompanyName_P@5079201 : Text[30]) LocationFilter_P : Text[1024];
+    VAR
+      LocationAssigned_LT@5079203 : Record 5079409;
+      Location_LT@5079200 : Record 14;
+      Text001_L@5079204 : TextConst 'DEU=%1|%2;ENU=%1|%2';
+    BEGIN
+      // Fashion USC 08.01.2014 - Länge Rückgabewert von 250 auf 1024 erhöht
+      LocationAssigned_LT.RESET;
+
+      IF CompanyName_P <> '' THEN
+        LocationAssigned_LT.CHANGECOMPANY(CompanyName_P);
+
+      LocationAssigned_LT.SETRANGE("Location Group Code",LocationGroupCode_P);
+      IF LocationAssigned_LT.FIND('-') THEN BEGIN
+        // Fashion USC 08.01.2014... Typüberlauf bei zu großem Filter provozieren, sonst ist Filterausdruck falsch
+        REPEAT
+          IF Location_LT.GET(LocationAssigned_LT."Location Code") THEN
+            IF LocationFilter_P = '' THEN
+              LocationFilter_P := LocationAssigned_LT."Location Code"
+            ELSE
+              LocationFilter_P := LocationFilter_P + '|' + LocationAssigned_LT."Location Code";  // STRSUBSTNO fkt. nicht bei >250 Zeichen
+        UNTIL (LocationAssigned_LT.NEXT = 0);
+      END;
+    END;
+
+    BEGIN
+    {
+      Fashion USC 08.01.2014 - Fkt. GetLocationFilter Rückgabewert von 250 auf 1024 erhöht
+    }
+    END.
+  }
+}
+

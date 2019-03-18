@@ -1,0 +1,679 @@
+﻿OBJECT Report 5157907 Insert Holiday
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Feiertage eintragen;
+               ENU=Insert Holiday];
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   MESSAGE(Text003,InsertYears);
+                 END;
+
+  }
+  DATASET
+  {
+    { 5444;    ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 ORDER(Ascending);
+               OnPreDataItem=BEGIN
+                               IF InsertYears = 0 THEN
+                                 ERROR(Text001);
+
+                               SETRANGE(Number,1,InsertYears);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  DecimalSignText := DELCHR(FORMAT(1000.1),'=','01');
+                                  IF STRLEN(DecimalSignText) > 1 THEN
+                                    DecimalSign := COPYSTR(DecimalSignText,2,1)
+                                  ELSE
+                                    DecimalSign := DecimalSignText;
+                                  // Year calculation
+                                  IF Number > 1 THEN BEGIN
+                                    Expression := '<+' + FORMAT(Number - 1) + 'Y>';
+                                    CalculateYear := CALCDATE(Expression,WORKDATE);
+                                  END ELSE
+                                    CalculateYear := WORKDATE;
+
+                                  year := DATE2DMY(CalculateYear,3);
+
+                                  IF Easter THEN BEGIN
+
+                                    // a calculation
+                                    // Example Calculation in comment for year 2013
+                                    // a:18
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+                                    VariableDec := year / 19;
+                                    VariableText := FORMAT(VariableDec);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    EVALUATE(VariableDec2,VariableText2);
+                                    a := year - (VariableDec2 * 19);
+
+                                    // b calculation
+                                    // b:20
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := year / 100;
+                                    VariableText := FORMAT(VariableDec);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    EVALUATE(VariableDec2,VariableText2);
+                                    b := VariableDec2;
+
+                                    // c calculation
+                                    //c:13
+                                    c := year - (b * 100);
+
+                                    // d calculation
+                                    //d:5
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := b / 4;
+                                    VariableText := FORMAT(VariableDec);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    EVALUATE(VariableDec2,VariableText2);
+                                    d := VariableDec2;
+
+                                    // e calculation
+                                    //e:0
+                                    e := b - (d * 4);
+
+                                    // f calculation
+                                    //f:1
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := b + 8;
+                                    VariableDec := VariableDec / 25;
+                                    VariableText := FORMAT(VariableDec);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    EVALUATE(VariableDec2,VariableText2);
+                                    f := VariableDec2;
+
+                                    //g calculation
+                                    //g:6
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := b - f + 1;
+                                    VariableDec := VariableDec / 3;
+                                    VariableText := FORMAT(VariableDec);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    EVALUATE(VariableDec2,VariableText2);
+                                    g := VariableDec2;
+
+                                    // h calculation
+                                    //h:6
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := a * 19;
+                                    VariableDec := VariableDec + b;
+                                    VariableDec := VariableDec + 15;
+                                    VariableDec := VariableDec - d;
+                                    VariableDec := VariableDec -g;
+
+                                    VariableDec2 := VariableDec / 30;
+
+                                    VariableText := FORMAT(VariableDec2);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+                                    EVALUATE(VariableInteger,VariableText2);
+
+                                    h := VariableDec - (VariableInteger * 30);
+                                    VariableInteger := 0;
+
+                                    // i calculation
+                                    //i:3
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := c / 4;
+                                    VariableText := FORMAT(VariableDec);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    EVALUATE(VariableDec2,VariableText2);
+                                    i := VariableDec2;
+
+                                    // j calculation
+                                    //j:1
+                                    j := c - (i * 4);
+
+                                    // k calculation
+                                    //k:3
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := e + i;
+                                    VariableDec := VariableDec * 2;
+                                    VariableDec := VariableDec + 32;
+                                    VariableDec := VariableDec - h;
+                                    VariableDec := VariableDec - j;
+
+                                    VariableDec2 := VariableDec / 7;
+                                    VariableText := FORMAT(VariableDec2);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+                                    EVALUATE(VariableInteger,VariableText2);
+
+                                    k := VariableDec - (VariableInteger * 7);
+                                    VariableInteger := 0;
+
+                                    // l calculation
+                                    //l:0
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := k * 2;
+                                    VariableDec := VariableDec + h;
+                                    VariableDec := VariableDec * 11;
+                                    VariableDec := VariableDec + a;
+
+                                    VariableDec2 := VariableDec / 451;
+                                    VariableText := FORMAT(VariableDec2);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    VariableDec := 0;
+                                    EVALUATE(VariableDec,VariableText2);
+                                    b := VariableDec;
+
+                                    // m calculation
+                                    //m:3
+                                    VariableDec := 0;
+                                    VariableDec2 := 0;
+                                    VariableDec3 := 0;
+                                    VariableDec4 := 0;
+                                    VariableText := '';
+                                    VariableText2 := '';
+
+                                    VariableDec := h;
+                                    VariableDec := VariableDec + k;
+                                    VariableDec := VariableDec + 114;
+
+                                    VariableDec2 := l * 7;
+
+                                    VariableDec3 := VariableDec - VariableDec2;
+
+                                    VariableDec4 := VariableDec3 / 31;
+                                    VariableText := FORMAT(VariableDec4);
+                                    IF STRPOS(VariableText,DecimalSign) <> 0 THEN
+                                      VariableText2 := COPYSTR(VariableText,1,STRPOS(VariableText,DecimalSign)-1)
+                                    ELSE
+                                      VariableText2 := VariableText;
+
+                                    VariableDec := 0;
+                                    EVALUATE(VariableDec,VariableText2);
+                                    m := VariableDec;
+
+                                    // n calculation
+                                    //n:30
+                                    n := VariableDec3 - (m * 31);
+
+                                    EasterMonth := m;
+                                    EasterDay := n + 1;
+                                    EasterYear := year;
+
+                                    EasterDate := DMY2DATE(EasterDay,EasterMonth,EasterYear);
+
+                                    Expression2 := '<+1D>';
+                                    EasterDateMonday := CALCDATE(Expression2,EasterDate);
+                                    TargetCalender.Date := EasterDateMonday;
+                                    TargetCalender.Description := Text002;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Good Friday
+                                  IF GoodFriday THEN BEGIN
+                                    Expression2 := '<-2D>';
+                                    GoodFridayDate := CALCDATE(Expression2,EasterDate);
+                                    TargetCalender.Date := GoodFridayDate;
+                                    TargetCalender.Description := Text004;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Whitsun
+                                  IF Whitsun THEN BEGIN
+                                    Expression2 := '<+50D>';
+                                    WhitsunDate := CALCDATE(Expression2,EasterDate);
+                                    TargetCalender.Date := WhitsunDate;
+                                    TargetCalender.Description := Text005;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Ascension
+                                  IF Ascension THEN BEGIN
+                                    Expression2 := '<+39D>';
+                                    AscensionDate := CALCDATE(Expression2,EasterDate);
+                                    TargetCalender.Date := AscensionDate;
+                                    TargetCalender.Description := Text006;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // CorpusChristi
+                                  IF CorpusChristi THEN BEGIN
+                                    Expression2 := '<+60D>';
+                                    CorpusChristiDate := CALCDATE(Expression2,EasterDate);
+                                    TargetCalender.Date := CorpusChristiDate;
+                                    TargetCalender.Description := Text007;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Epiphany
+                                  IF Epiphany THEN BEGIN
+                                    EpiphanyDate := DMY2DATE(6,1,year);
+                                    TargetCalender.Date := EpiphanyDate;
+                                    TargetCalender.Description := Text008;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Labor Day
+                                  IF LaborDay THEN BEGIN
+                                    LaborDayDate := DMY2DATE(1,5,year);
+                                    TargetCalender.Date := LaborDayDate;
+                                    TargetCalender.Description := Text009;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Day of German Unity
+                                  IF DayofGermanUnity THEN BEGIN
+                                    DayofGermanUnityDate := DMY2DATE(3,10,year);
+                                    TargetCalender.Date := DayofGermanUnityDate;
+                                    TargetCalender.Description := Text010;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Reformation Day
+                                  IF ReformationDay THEN BEGIN
+                                    ReformationDayDate := DMY2DATE(31,10,year);
+                                    TargetCalender.Date := ReformationDayDate;
+                                    TargetCalender.Description := Text011;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // All Hallows
+                                  IF AllHallows THEN BEGIN
+                                    AllHallowsDate := DMY2DATE(1,11,year);
+                                    TargetCalender.Date := AllHallowsDate;
+                                    TargetCalender.Description := Text012;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Assumption Day
+                                  IF AssumptionDay THEN BEGIN
+                                    AssumptionDayDate := DMY2DATE(15,8,year);
+                                    TargetCalender.Date := AssumptionDayDate;
+                                    TargetCalender.Description := Text014;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+                                  // Christmas 24
+                                  IF Christmas24 THEN BEGIN
+                                    Christmas24Date := DMY2DATE(24,12,year);
+                                    TargetCalender.Date := Christmas24Date;
+                                    TargetCalender.Description := Text015;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Christmas 25
+                                  IF Christmas25 THEN BEGIN
+                                    Christmas25Date := DMY2DATE(25,12,year);
+                                    TargetCalender.Date := Christmas25Date;
+                                    TargetCalender.Description := Text016;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // Christmas 26
+                                  IF Christmas26 THEN BEGIN
+                                    Christmas26Date := DMY2DATE(26,12,year);
+                                    TargetCalender.Date := Christmas26Date;
+                                    TargetCalender.Description := Text017;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                    // Silvester
+                                  IF Silvester THEN BEGIN
+                                    SilvesterDate := DMY2DATE(31,12,year);
+                                    TargetCalender.Date := SilvesterDate;
+                                    TargetCalender.Description := Text018;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+
+                                  // New Year
+                                  IF NewYear THEN BEGIN
+                                    NewYearDate := DMY2DATE(1,1,year);
+                                    TargetCalender.Date := NewYearDate;
+                                    TargetCalender.Description := Text019;
+                                    TargetCalender."Date Type" := TargetCalender."Date Type"::"Target Date";
+                                    IF NOT TargetCalender.INSERT THEN
+                                      TargetCalender.INIT;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   Easter := TRUE;
+                   UpdateRequest();
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5157803; ;Container ;
+                  ContainerType=ContentArea }
+
+      { 5157802;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5157804;2;Field     ;
+                  CaptionML=[DEU=Anzahl Jahre;
+                             ENU=Number Years];
+                  SourceExpr=InsertYears }
+
+      { 5157816;2;Field     ;
+                  CaptionML=[DEU=Heiligabend;
+                             ENU=Christmas Eve];
+                  SourceExpr=Christmas24 }
+
+      { 5157817;2;Field     ;
+                  CaptionML=[DEU=1. Weihnachtsfeiertag;
+                             ENU=1st Christmas Day];
+                  SourceExpr=Christmas25 }
+
+      { 5157818;2;Field     ;
+                  CaptionML=[DEU=2. Weihnachtsfeiertag;
+                             ENU=2nd Christmas Day];
+                  SourceExpr=Christmas26 }
+
+      { 5157819;2;Field     ;
+                  CaptionML=[DEU=Silvester;
+                             ENU=Silvester];
+                  SourceExpr=Silvester }
+
+      { 5157820;2;Field     ;
+                  CaptionML=[DEU=Neujahr;
+                             ENU=New Year];
+                  SourceExpr=NewYear }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Ostern;
+                             ENU=Easter];
+                  SourceExpr=Easter;
+                  OnValidate=BEGIN
+                               UpdateRequest();
+                             END;
+                              }
+
+      { 5157806;2;Field     ;
+                  CaptionML=[DEU=Karfreitag;
+                             ENU=Good Friday];
+                  SourceExpr=GoodFriday;
+                  Enabled=EasterActive;
+                  Editable=EasterActive }
+
+      { 5157807;2;Field     ;
+                  CaptionML=[DEU=Pfingsten;
+                             ENU=Whitsun];
+                  SourceExpr=Whitsun;
+                  Enabled=EasterActive;
+                  Editable=EasterActive }
+
+      { 5157808;2;Field     ;
+                  CaptionML=[DEU=Christi Himmelfahrt;
+                             ENU=Ascension];
+                  SourceExpr=Ascension;
+                  Enabled=EasterActive;
+                  Editable=EasterActive }
+
+      { 5157809;2;Field     ;
+                  CaptionML=[DEU=Fronleichnam;
+                             ENU=Corpus Christi];
+                  SourceExpr=CorpusChristi;
+                  Enabled=EasterActive;
+                  Editable=EasterActive }
+
+      { 5157810;2;Field     ;
+                  CaptionML=[DEU=Heilige Drei Könige;
+                             ENU=Epiphany];
+                  SourceExpr=Epiphany }
+
+      { 5157811;2;Field     ;
+                  CaptionML=[DEU=Tag der der Arbeit;
+                             ENU=Labor Day];
+                  SourceExpr=LaborDay }
+
+      { 5157812;2;Field     ;
+                  CaptionML=[DEU=Tag der Deutschen Einheit;
+                             ENU=Day of German Unity];
+                  SourceExpr=DayofGermanUnity }
+
+      { 5157813;2;Field     ;
+                  CaptionML=[DEU=Reformationstag;
+                             ENU=Reformation Day];
+                  SourceExpr=ReformationDay }
+
+      { 5157814;2;Field     ;
+                  CaptionML=[DEU=Allerheiligen;
+                             ENU=All Hallows];
+                  SourceExpr=AllHallows }
+
+      { 5157815;2;Field     ;
+                  CaptionML=[DEU=Mariä Himmelfahrt;
+                             ENU=Assumption Day];
+                  SourceExpr=AssumptionDay }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      TargetCalender@5157872 : Record 5157916;
+      CalculateYear@5157871 : Date;
+      Expression@5157870 : Text[30];
+      Easter@5157869 : Boolean;
+      GoodFriday@5157868 : Boolean;
+      Whitsun@5157867 : Boolean;
+      Ascension@5157866 : Boolean;
+      CorpusChristi@5157865 : Boolean;
+      Epiphany@5157864 : Boolean;
+      LaborDay@5157863 : Boolean;
+      DayofGermanUnity@5157862 : Boolean;
+      ReformationDay@5157861 : Boolean;
+      AllHallows@5157860 : Boolean;
+      AssumptionDay@5157802 : Boolean;
+      Christmas24@5157804 : Boolean;
+      Christmas25@5157805 : Boolean;
+      Christmas26@5157803 : Boolean;
+      Silvester@5157806 : Boolean;
+      NewYear@5157859 : Boolean;
+      "**** Calc Variables ****"@5157858 : Integer;
+      InsertYears@5157857 : Integer;
+      year@5157856 : Integer;
+      a@5157855 : Integer;
+      b@5157854 : Integer;
+      c@5157853 : Integer;
+      d@5157852 : Integer;
+      e@5157851 : Integer;
+      f@5157886 : Integer;
+      g@5157850 : Integer;
+      h@5157849 : Integer;
+      i@5157848 : Integer;
+      j@5157847 : Integer;
+      k@5157846 : Integer;
+      l@5157845 : Integer;
+      m@5157844 : Integer;
+      n@5157843 : Integer;
+      VariableDec@5157842 : Decimal;
+      VariableDec2@5157841 : Decimal;
+      VariableDec3@5157840 : Decimal;
+      VariableDec4@5157839 : Decimal;
+      VariableText@5157838 : Text[30];
+      VariableText2@5157837 : Text[30];
+      VariableInteger@5157836 : Integer;
+      EasterMonth@5157835 : Integer;
+      EasterDay@5157834 : Integer;
+      EasterYear@5157833 : Integer;
+      EasterDate@5157832 : Date;
+      EasterDateMonday@5157831 : Date;
+      Expression2@5157830 : Text[30];
+      GoodFridayDate@5157829 : Date;
+      WhitsunDate@5157828 : Date;
+      AscensionDate@5157827 : Date;
+      CorpusChristiDate@5157826 : Date;
+      EpiphanyDate@5157825 : Date;
+      LaborDayDate@5157824 : Date;
+      DayofGermanUnityDate@5157823 : Date;
+      ReformationDayDate@5157822 : Date;
+      AllHallowsDate@5157821 : Date;
+      AssumptionDayDate@5157807 : Date;
+      Christmas24Date@5157808 : Date;
+      Christmas25Date@5157809 : Date;
+      Christmas26Date@5157810 : Date;
+      SilvesterDate@5157811 : Date;
+      NewYearDate@5157817 : Date;
+      EasterActive@5157818 : Boolean INDATASET;
+      DecimalSign@5157820 : Text[1];
+      DecimalSignText@5157819 : Text[30];
+      Text001@5157885 : TextConst 'DEU=Sie müssen Anzahl Jahre eintragen.;ENU=You have to insert an Number of Years.';
+      Text002@5157884 : TextConst 'DEU=Ostern;ENU=Easter';
+      Text003@5157883 : TextConst 'DEU=Es wurden %1 Jahre eingefügt.;ENU=%1 Years were inserted.';
+      Text004@5157882 : TextConst 'DEU=Karfreitag;ENU=Good Friday';
+      Text005@5157881 : TextConst 'DEU=Pfingsten;ENU=Whitsun';
+      Text006@5157880 : TextConst 'DEU="Christi Himmelfahrt ";ENU=Ascension';
+      Text007@5157879 : TextConst 'DEU=Fronleichnam;ENU=Corpus Christi';
+      Text008@5157878 : TextConst 'DEU=Heilige Drei Könige;ENU=Epiphany';
+      Text009@5157877 : TextConst 'DEU=Tag der Arbeit;ENU=Labor Day';
+      Text010@5157876 : TextConst 'DEU=Tag der Deutschen Einheit;ENU=Day of German Unity';
+      Text011@5157875 : TextConst 'DEU=Reformationstag;ENU=Reformation Day';
+      Text012@5157874 : TextConst 'DEU=Allerheiligen;ENU=All Hallows';
+      Text014@5157812 : TextConst 'DEU=Mariä Himmelfahrt;ENU=Assumption Day';
+      Text015@5157813 : TextConst 'DEU=Heiligabend;ENU=Christmas Eve';
+      Text016@5157814 : TextConst 'DEU=1. Weihnachtsfeiertag;ENU=1st Christmas Day';
+      Text017@5157815 : TextConst 'DEU=2. Weihnachtsfeiertag;ENU=2nd Christmas Day';
+      Text018@5157816 : TextConst 'DEU=Silvester;ENU=Silvester';
+      Text019@5157873 : TextConst 'DEU=Neujahr;ENU=New Year';
+
+    LOCAL PROCEDURE UpdateRequest@5157802();
+    BEGIN
+      EasterActive := Easter;
+      IF NOT Easter THEN BEGIN
+        GoodFriday := FALSE;
+        Whitsun := FALSE;
+        Ascension := FALSE;
+        CorpusChristi := FALSE;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  30.10.13   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

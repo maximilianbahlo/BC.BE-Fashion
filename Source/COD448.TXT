@@ -2,7 +2,7 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=10.12.17;
     Time=12:00:00;
     Version List=NAVW110.00.00.17972;
   }
@@ -91,6 +91,12 @@
         JobQueueLogEntry.Status := JobQueueLogEntry.Status::Success;
       JobQueueLogEntry."Processed by User ID" := USERID;
       JobQueueLogEntry."Job Queue Category Code" := JobQueueEntry."Job Queue Category Code";
+
+      // Fashion beterna USC 10.11.17 #1025...
+      JobQueueLogEntry."Success Notification" := JobQueueEntry."Success Notification";
+      JobQueueLogEntry."Error Notification" := JobQueueEntry."Error Notification";
+      // ...Fashion beterna USC 10.11.17 #1025
+
       JobQueueLogEntry.INSERT(TRUE);
     END;
 
@@ -200,6 +206,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
+    }
     END.
   }
 }

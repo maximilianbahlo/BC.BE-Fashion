@@ -1,0 +1,255 @@
+﻿OBJECT Page 5079328 Commission Calculation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provisionsabrechnung;
+               ENU=Commission Calculation];
+    SourceTable=Table5079327;
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Status;
+                                ENU=New,Process,Report,Status];
+    OnAfterGetRecord=BEGIN
+                       Editable_G := Status < Status::closed;
+                     END;
+
+    OnNewRecord=BEGIN
+                  Editable_G := TRUE;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 5079219 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50008   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Status;
+                                 ENU=Status];
+                      Image=ReleaseDoc }
+      { 50007   ;2   ;Action    ;
+                      Name=Release;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=Abschließen;
+                                 ENU=Close];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 VALIDATE(Status,Status::closed);
+                               END;
+                                }
+      { 50006   ;2   ;Action    ;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 VALIDATE(Status,Status::open);
+                               END;
+                                }
+      { 50005   ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 50004   ;2   ;Action    ;
+                      CaptionML=[DEU=Provision &ermitteln;
+                                 ENU=Commission Calculation];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateInvoiceDiscount;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CommissionCalculation_LR@5079200 : Report 5079326;
+                                 CommissionHeader_LT@5079201 : Record 5079327;
+                               BEGIN
+                                 TESTFIELD("Agent No.");
+                                 TESTFIELD(Status,Status::open);
+
+                                 CommissionHeader_LT.RESET;
+                                 CommissionHeader_LT.SETRANGE("No.","No.");
+                                 CommissionCalculation_LR.SETTABLEVIEW(CommissionHeader_LT);
+                                 CommissionCalculation_LR.RUNMODAL;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=Provision % aktualisieren;
+                                 ENU=Refresh Commission %];
+                      Image=RefreshDiscount;
+                      OnAction=VAR
+                                 CommissionMgt_LC@67400 : Codeunit 5079326;
+                                 Text001_L@67401 : TextConst 'DEU=Möchten Sie wirklich die Provision % für alle Zeilen aktualisieren?;ENU=Do You really want to refresh the Commission % for all lines?';
+                               BEGIN
+
+                                 IF NOT CONFIRM(Text001_L,FALSE) THEN
+                                   EXIT;
+
+                                 CLEAR(CommissionMgt_LC);
+                                 CommissionMgt_LC.RecalculationCommCalcLines(Rec);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 50003   ;2   ;Action    ;
+                      CaptionML=[DEU=Provisions&abgleich mit FIBU;
+                                 ENU=Commission Comparsion with G/L];
+                      Image=CompareCost;
+                      OnAction=VAR
+                                 CommissionMgt_LC@5079200 : Codeunit 5079326;
+                               BEGIN
+                                 CLEAR(CommissionMgt_LC);
+                                 CommissionMgt_LC.TestPayments(Rec);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 50002   ;2   ;Action    ;
+                      CaptionML=[DEU=Errichte Abrechnungsbeleg;
+                                 ENU=Create Account Document];
+                      Promoted=Yes;
+                      Image=CreateCreditMemo;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Agent_LT@5079200 : Record 5079239;
+                                 CommissionMgt_LC@5079201 : Codeunit 5079326;
+                               BEGIN
+                                 CLEAR(CommissionMgt_LC);
+
+                                 Agent_LT.GET("Agent No.");
+                                 CASE Agent_LT."Accounting Type" OF
+                                   Agent_LT."Accounting Type"::"Sales Credit Memo" : CommissionMgt_LC.CreateSalesCrMemoFromComDoc(Rec);
+                                   Agent_LT."Accounting Type"::"Purchase Invoice" : CommissionMgt_LC.CreatePurchInvFromComDoc(Rec);
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Unbezahlte Zeilen löschen;
+                                 ENU=Delete unpaid lines];
+                      Image=CancelAllLines;
+                      OnAction=VAR
+                                 CommissionMgt_LC@67400 : Codeunit 5079326;
+                                 Text001_L@67401 : TextConst 'DEU=Möchten Sie wirklich alle Provisionszeilen zu Provisionsbeleg %1 löschen, welche nicht bezahlt sind?';
+                               BEGIN
+
+                                 IF NOT CONFIRM(Text001_L,FALSE,"No.") THEN
+                                   EXIT;
+
+                                 CLEAR(CommissionMgt_LC);
+                                 CommissionMgt_LC.DeleteUnpaidCommissionLines(Rec);
+                               END;
+                                }
+      { 50001   ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=P&rint] }
+      { 50000   ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Provisionsliste;
+                                 ENU=Commission List];
+                      RunObject=Report 5079327;
+                      Image=PrintDocument }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               AssistEdit(Rec);
+                             END;
+                              }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Agent No.";
+                Editable=Editable_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Agent Name" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Personal Accounting";
+                Editable=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Currency Code (Agent)";
+                Editable=Editable_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Status;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Payment Status";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Applies to Document Type";
+                Editable=false }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Applies to Document No.";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Creation Date";
+                Editable=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Created by User";
+                Editable=false }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Calculation Period";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Calculated Automatically";
+                Editable=false }
+
+    { 5079211;1;Part      ;
+                SubPageView=SORTING(Source Document Type,Source Document No.,Source Document Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079329;
+                PartType=Page;
+                ShowFilter=No }
+
+    { 5079223; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079222;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079221;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Editable_G@5079200 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,83 @@
+﻿OBJECT Page 90006 Migration Tables
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.04.15;
+    Time=12:00:00;
+    Version List=MIG-OA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Migration Tabellen;
+               ENU=Migration Tables];
+    SourceTable=Table90001;
+    PageType=List;
+    CardPageID=Migration Table;
+    PromotedActionCategoriesML=DEU=Neu,Verarbeitung,Bericht,Einrichtung;
+    OnOpenPage=BEGIN
+                 SETCURRENTKEY(Priority);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300002;  ;ActionContainer;
+                      Name=Process;
+                      CaptionML=DEU=Vorgang;
+                      ActionContainerType=RelatedInformation }
+      { 5079215 ;1   ;ActionGroup;
+                      Name=Setting;
+                      CaptionML=DEU=Einrichtung }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=Migration Einrichtung;
+                                 ENU=Migration Setup];
+                      RunObject=Page 90010;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Import Path" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Archiv Path" }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Priority }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Active }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Processed }
+
+    { 5079202;1;Field     ;
+                SourceExpr=COUNT;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      MigrationDateiImport_GC@5079200 : Codeunit 90000;
+
+    BEGIN
+    END.
+  }
+}
+

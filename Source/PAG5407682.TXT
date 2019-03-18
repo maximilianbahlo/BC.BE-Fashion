@@ -1,0 +1,216 @@
+﻿OBJECT Page 5407682 SKU Information MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SKU Information MDE;
+               ENU=SKU Information MDE];
+    DataCaptionExpr=DataCaptionExpr_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DataCaptionExpr_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 // Vorbelegen der Felder mit der Beschreibung...
+                 InformationMDE_GC.InitAllTextShownInMDEPageSKUInformation(InfoText_G,BarcodeText_G,ItemNoText_G,ItemDescriptionText_G,ColourText_G,Size_Text_G);
+
+                 // Vorbelegung der Style Expression um leere / erfasste Felder farbig darzustellen...
+                 InformationMDE_GC.SetStyleExpressionMDEPageSKUInformation(Input_G,Barcode_G,
+                                                                       InfoTextStyleExpression_G,BarcodeStyleExpression_G);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079215 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079212 ;1   ;Action    ;
+                      Name=Statistics;
+                      CaptionML=[DEU=Stellplätze;
+                                 ENU=Bins];
+                      Promoted=Yes;
+                      Image=Bins;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GeneralMDE_LC@5079203 : Codeunit 5407672;
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                               BEGIN
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 CLEAR(InformationMDE_LC);
+                                 IF NOT InformationMDE_LC.SKUInformationShowBins(Barcode_G) THEN BEGIN
+                                   CurrPage.BeMobileControl.PlayErrorBeep;
+                                   GeneralMDE_LC.ShowErrorText(GETLASTERRORTEXT);
+                                   CLEAR(Input_G);
+                                 END;
+
+                                 CurrPage.BeMobileControl.Activate;
+                               END;
+                                }
+      { 5079216 ;1   ;Action    ;
+                      Name=Picture;
+                      CaptionML=[DEU=Bild;
+                                 ENU=Picture];
+                      Promoted=Yes;
+                      Image=Picture;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseReceiptMDE_LC@5079202 : Codeunit 5407673;
+                                 InformationMDE_LC@5079200 : Codeunit 5407674;
+                               BEGIN
+                                 // Deaktivieren des Controles...
+                                 CurrPage.BeMobileControl.Deactivate;
+
+                                 IF NOT InformationMDE_LC.SKUInformationShowPicture(BufferInput_G) THEN BEGIN
+                                   CurrPage.BeMobileControl.PlayErrorBeep; // akkustische Meldung
+                                   GeneralMDE_GC.ShowErrorText(GETLASTERRORTEXT);
+                                   CLEAR(Input_G);
+                                 END;
+
+                                 // Aktivieren des Controles...
+                                 CurrPage.BeMobileControl.Activate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079206;2;Field     ;
+                SourceExpr=InfoText_G;
+                Editable=false;
+                StyleExpr=InfoTextStyleExpression_G;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Input_G;
+                OnValidate=BEGIN
+                             ProcessInput();
+                           END;
+
+                ShowCaption=No }
+
+    { 5079211;2;Field     ;
+                SourceExpr=BarcodeText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079201;2;Field     ;
+                SourceExpr=ItemNoText_G;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079207;2;Field     ;
+                SourceExpr=ItemDescriptionText_G;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079209;2;Field     ;
+                SourceExpr=ColourText_G;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Size_Text_G;
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      "----Werte-------"@5079218 : Integer;
+      BufferInput_G@5079211 : Text;
+      Input_G@5079200 : Text;
+      Barcode_G@5079205 : Code[20];
+      ItemNo_G@5079228 : Code[20];
+      ItemDescription_G@5079210 : Text;
+      Colour_G@5079209 : Text;
+      Size_G@5079207 : Text;
+      "----Info Texte zu den Werten----"@5079219 : Integer;
+      InfoText_G@5079201 : Text;
+      BarcodeText_G@5079208 : Text;
+      ItemNoText_G@5079202 : Text;
+      ItemDescriptionText_G@5079203 : Text;
+      ColourText_G@5079204 : Text;
+      Size_Text_G@5079206 : Text;
+      "---Style Expression zu den Werten----"@5079220 : Integer;
+      InfoTextStyleExpression_G@5079227 : Text;
+      BarcodeStyleExpression_G@5079223 : Text;
+      "---------------------"@5079214 : Integer;
+      InformationMDE_GC@5079212 : Codeunit 5407674;
+      BEWarehouseSetup_GT@5079213 : Record 5232650;
+      Text001_G@5079216 : TextConst 'DEU=SKU Information;ENU=SKU Information';
+      GeneralMDE_GC@5079217 : Codeunit 5407672;
+      DataCaptionExpr_G@5079215 : Text;
+
+    LOCAL PROCEDURE ProcessInput@5079203();
+    VAR
+      InformationMDE_LC@5079201 : Codeunit 5407674;
+      GeneralMDE_LC@5079203 : Codeunit 5407672;
+    BEGIN
+      CurrPage.BeMobileControl.Deactivate;
+
+      CLEAR(InformationMDE_LC);
+
+      BufferInput_G := Input_G;
+
+      // Verarbeitung der gescannten Werte....
+      CLEAR(InformationMDE_LC);
+      IF NOT InformationMDE_LC.SKUInformationShowValues(Input_G,InfoText_G,BarcodeText_G,ItemNoText_G,ItemDescriptionText_G,ColourText_G,Size_Text_G) THEN BEGIN
+        CurrPage.BeMobileControl.PlayErrorBeep;
+        GeneralMDE_LC.ShowErrorText(GETLASTERRORTEXT);
+        CLEAR(Input_G);
+      END;
+
+      CurrPage.BeMobileControl.Activate;
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(BEWarehouseSetup_GT."Phone Client Control Size");
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+      Input_G := barcode;
+
+      ProcessInput();
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

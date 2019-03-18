@@ -1,0 +1,591 @@
+﻿OBJECT Codeunit 99604 Profile-Create SQ, SO, SI, SC
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.02.16;
+    Time=08:35:22;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    TableNo=99511;
+    OnRun=VAR
+            ProcessMgt@1000 : Codeunit 99501;
+          BEGIN
+            TransLog := Rec;
+            BenchmarkSetup.GET;
+            FullAutoReservation := TRUE;
+            CASE TransLog."Job Profile No" OF
+              200: // Create Sales Quote and Make Order
+                CreateSalesDoc(0,"Parameter I");
+              201..202: // Create Sales Order (% Post) / Create and Post Sales Order (Ship & Invoice)
+                CreateSalesDoc(1,"Parameter I");
+              203..204: // Create Sales Invoice (% Post) / Create and Post Sales Invoice
+                CreateSalesDoc(2,"Parameter I");
+              205: // Create and Post Sales Credit Memo
+                CreateSalesDoc(3,"Parameter I");
+              206: // Post Shipment from Sales Order
+                ShipSalesOrder;
+              207: // Invoice Sales Order
+                InvoiceSalesOrder;
+              504: // Create Sales Order (% Post) / Create and Post Sales Order (Ship & Invoice)
+                CreateSalesDoc(1,"Parameter I");
+              507: //Finde Aufträge, mache Warenausgänge und buche diese
+                GetAndPostICSalesDoc("Parameter I");
+              208: // Create Sales Order (% Post) / Create and Post Sales Order (Ship)
+                CreateSalesDoc(1,"Parameter I");
+
+
+            END;
+
+            Rec := TransLog;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TransLog@1000 : Record 99511;
+      BenchmarkSetup@1000000001 : Record 99500;
+      TransactionMgt@1003 : Codeunit 99505;
+      NextLineNo@1001 : Integer;
+      SleepValue@1002 : Integer;
+      FullAutoReservation@1000000000 : Boolean;
+      Item@1000000002 : Record 27;
+
+    PROCEDURE CreateSalesDoc@4(DocType@1000 : Integer;Parameter@1001 : Code[20]) : Code[20];
+    VAR
+      SalesHeader@1002 : Record 36;
+      SalesLine@1003 : Record 37;
+      ReservMgt@1000000000 : Codeunit 99000845;
+      ReserveSalesLine@1000000001 : Codeunit 99000832;
+      I@1004 : Integer;
+      PostDoc@1005 : Boolean;
+      GetSourceDocOutbound@1140000 : Codeunit 5752;
+      ShiptoAddress_LT@1140001 : Record 222;
+      QtyToReserve_L@5079200 : Decimal;
+      QtyToReserveBase_L@5079201 : Decimal;
+    BEGIN
+      // Create Sales Header
+      BenchmarkSetup.GET; //BEDAV TK 021006
+
+      WITH SalesHeader DO BEGIN
+        RESET;
+        INIT;
+        "Document Type" := DocType;
+        INSERT(TRUE);
+        COMMIT;
+        CalculateDelay;
+
+      //TK 25.02.2016
+        VALIDATE("Order Type (variable)",BenchmarkSetup."Order Type (variable)");
+        CalculateDelay;
+      //Ende
+
+        VALIDATE("Sell-to Customer No.",TransLog.AccNo);
+        ShiptoAddress_LT.RESET;
+        ShiptoAddress_LT.SETRANGE("Customer No.",TransLog.AccNo);
+        ShiptoAddress_LT.FINDFIRST;
+        VALIDATE("Ship-to Code",ShiptoAddress_LT.Code);
+        CalculateDelay;
+
+        VALIDATE("Order Date",WORKDATE);
+        CalculateDelay;
+        VALIDATE("Posting Date",WORKDATE);
+        CalculateDelay;
+        VALIDATE("Shipment Date",WORKDATE);;
+        CalculateDelay;
+        VALIDATE("Location Code",BenchmarkSetup."Location Code"); //BEDAV TK 021006
+        CalculateDelay;
+
+        MODIFY(TRUE);
+        COMMIT;
+      END;
+
+      // Create Sales Lines
+      NextLineNo := 0;
+
+      WITH SalesLine DO BEGIN
+        FOR I := 1 TO TransLog.NoOfLines DO BEGIN
+          RESET;
+          INIT;
+          "Document Type" := DocType;
+          "Document No." := SalesHeader."No.";
+          GetNextLineNo(NextLineNo);
+          "Line No." := NextLineNo;
+          INSERT(TRUE);
+          COMMIT;
+          Type := Type::Item;
+
+          CalculateDelay;
+          VALIDATE("No.",GetNextItemNo(I));
+
+          CalculateDelay;
+          VALIDATE("Location Code",BenchmarkSetup."Location Code"); //BEDAV TK 021006
+
+          CalculateDelay; //BEDAV TK 021006
+          VALIDATE("Variant Code",GetNextItemVariantNo(I)); //BEDAV TK 021006
+
+          CalculateDelay;
+
+          VALIDATE(Quantity,1);
+          VALIDATE(SalesLine."Qty. to Ship",Quantity); //BEDAV TK 041207
+
+          //Reservations
+          IF BenchmarkSetup.Reservation = BenchmarkSetup.Reservation::"Use Reservation" THEN BEGIN
+            IF "Document Type" = "Document Type"::Quote THEN     //prevents exception in table 37 (Autoreserve) to stop benchmark
+              Reserve := Reserve::Never;                         //when making a qoute into an order
+            IF (Reserve = Reserve::Always) AND OnStock("No.","Location Code") THEN BEGIN
+              // BEDAV USC 09.01.13 ...
+              QtyToReserve_L := 0;
+              QtyToReserveBase_L := 0;
+              ReserveSalesLine.ReservQuantity(SalesLine,QtyToReserve_L,QtyToReserveBase_L);
+              // ...BEDAV USC 09.01.13
+
+              ReservMgt.SetSalesLine(SalesLine);
+
+              // BEDAV USC 09.01.13...
+              // statt: ReservMgt.AutoReserve(FullAutoReservation,'',WORKDATE,ReserveSalesLine.ReservQuantity(SalesLine));
+              ReservMgt.AutoReserve(FullAutoReservation,'',WORKDATE,QtyToReserve_L,QtyToReserveBase_L);
+              // ...BEDAV USC 09.01.13
+            END;
+          END;
+          //Item Tracking
+          IF BenchmarkSetup."Item Tracking" = BenchmarkSetup."Item Tracking"::"From Sales&Purchase" THEN BEGIN
+            IF IsSerialized("No.") THEN
+              CreateItemTracking(SalesLine);
+          END;
+
+          CalculateDelay;
+
+          MODIFY(TRUE);
+          COMMIT;
+        END;
+      END;
+
+      CODEUNIT.RUN(CODEUNIT::"Release Sales Document",SalesHeader);
+
+      // Ship and invoice Sales Doc or Make Quote To Order
+      CASE Parameter OF
+        'MAKEORDER' :
+          BEGIN
+            MakeQuoteToOrder(SalesHeader)
+          END;
+        'POSTDOCUMENT' :
+          BEGIN
+            PostDocument(SalesHeader,TRUE)
+          END;
+        'WHSESHIPMENT' : //BEDAV TK 051007
+          BEGIN
+            CreateFromSalesOrder(SalesHeader);
+          END;
+         //BEDAV TK 26.02.2016
+        'POSTSHIPMENT' :
+          BEGIN
+            PostDocument(SalesHeader,FALSE)
+          END;
+         //Ende
+
+      END;
+    END;
+
+    PROCEDURE MakeQuoteToOrder@22(SalesHeader@1000 : Record 36);
+    VAR
+      SalesPost@1001 : Codeunit 80;
+      QuoteToOrder@1002 : Codeunit 86;
+    BEGIN
+      IF SalesHeader."Document Type" = SalesHeader."Document Type"::Quote THEN
+        QuoteToOrder.RUN(SalesHeader);
+    END;
+
+    PROCEDURE ShipSalesOrder@2();
+    VAR
+      SalesHeader@1000000000 : Record 36;
+      SalesPost@1001 : Codeunit 80;
+    BEGIN
+      // Find and Ship Sales Order
+
+      WITH SalesHeader DO BEGIN
+        LOCKTABLE;
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE("Completely Shipped",FALSE);
+        SETRANGE(Status,Status::Released);
+        SETFILTER("Posting Date",'%1..',010104D);
+
+        IF NOT FIND('+') THEN BEGIN
+          TransLog."Do not Write Log Entry" := TRUE;
+          COMMIT;
+          EXIT;
+        END ELSE BEGIN
+          "Shipment Method Code" := TransLog."Session Id Code";
+          MODIFY;
+        END;
+
+        Ship := TRUE;
+        Invoice := FALSE;
+        SalesPost.RUN(SalesHeader);
+        CalculateDelay;
+      END;
+    END;
+
+    PROCEDURE InvoiceSalesOrder@3();
+    VAR
+      SalesHeader@1000000000 : Record 36;
+      SalesPost@1001 : Codeunit 80;
+      Continue@1000000001 : Boolean;
+    BEGIN
+      // Find and Invoice Sales Order
+
+      WITH SalesHeader DO BEGIN
+        LOCKTABLE;
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE("Completely Shipped",TRUE);
+        SETFILTER("Posting Date",'%1..',010109D);
+        IF NOT FIND('+') THEN BEGIN
+          TransLog."Do not Write Log Entry" := TRUE;
+          COMMIT;
+          EXIT;
+        END;
+
+        Ship := FALSE;
+        Invoice := TRUE;
+        SalesPost.RUN(SalesHeader);
+        CalculateDelay;
+      END;
+    END;
+
+    PROCEDURE PostDocument@8(SalesHeader@1000 : Record 36;Invoice_P@5079200 : Boolean);
+    VAR
+      SalesPost@1001 : Codeunit 80;
+      QuoteToOrder@1002 : Codeunit 86;
+    BEGIN
+      // Post Sales document (Order, Invoice, Credit Memo)
+
+      WITH SalesHeader DO BEGIN
+        Ship := TRUE;
+      //  Invoice := TRUE;
+        Invoice := Invoice_P;
+      END;
+
+      SalesPost.RUN(SalesHeader);
+    END;
+
+    PROCEDURE CalculateDelay@23();
+    VAR
+      StartTime@1000 : Time;
+    BEGIN
+      TransactionMgt.CalculateDelay(TransLog.SleepValue);
+    END;
+
+    PROCEDURE GetNextLineNo@34(VAR NextLineNo@1000 : Integer);
+    VAR
+      LineSpacing@1001 : Integer;
+    BEGIN
+      LineSpacing := 10000;
+      NextLineNo := NextLineNo + LineSpacing;
+    END;
+
+    PROCEDURE GetNextItemNo@1(I@1000 : Integer) : Code[20];
+    BEGIN
+      CASE I OF
+        1:
+          EXIT(TransLog.Item1);
+        2:
+          EXIT(TransLog.Item2);
+        3:
+          EXIT(TransLog.Item3);
+        4:
+          EXIT(TransLog.Item4);
+        5:
+          EXIT(TransLog.Item5);
+        6:
+          EXIT(TransLog.Item6);
+        7:
+          EXIT(TransLog.Item7);
+        8:
+          EXIT(TransLog.Item8);
+        9:
+          EXIT(TransLog.Item9);
+       10:
+          EXIT(TransLog.Item10);
+       11:
+          EXIT(TransLog.Item11);
+       12:
+          EXIT(TransLog.Item12);
+       13:
+          EXIT(TransLog.Item13);
+       14:
+          EXIT(TransLog.Item14);
+       15:
+          EXIT(TransLog.Item15);
+       16:
+          EXIT(TransLog.Item16);
+       17:
+          EXIT(TransLog.Item17);
+       18:
+          EXIT(TransLog.Item18);
+       19:
+          EXIT(TransLog.Item19);
+       20:
+          EXIT(TransLog.Item20);
+      END;
+    END;
+
+    PROCEDURE OnStock@1000000000(ItemNo@1000000000 : Code[20];LocationCode@1000000002 : Code[10]) : Boolean;
+    VAR
+      Item@1000000001 : Record 27;
+    BEGIN
+      Item.GET(ItemNo);
+      Item.SETRANGE("No.",ItemNo);
+      Item.SETFILTER("Location Filter",LocationCode);
+      Item.CALCFIELDS(Inventory);
+      IF Item.Inventory-2 > 0 THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE IsSerialized@1000000002(ItemNo@1000000001 : Code[20]) : Boolean;
+    BEGIN
+      Item.GET(ItemNo);
+      IF Item."Item Tracking Code" <> '' THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE CreateItemTracking@1000000001(SalesLine@1000000000 : Record 37);
+    VAR
+      ReservationEntry@1000000001 : Record 337;
+      I@1000000002 : Integer;
+    BEGIN
+      ReservationEntry.LOCKTABLE;
+      WITH SalesLine DO BEGIN
+        FOR I := 1 TO Quantity DO BEGIN
+          ReservationEntry."Entry No."     := GetNextResevationEntryNo;
+          ReservationEntry.Positive        := TRUE;
+          ReservationEntry."Item No."      := "No.";
+          ReservationEntry."Location Code" := "Location Code";
+          CASE "Document Type" OF
+            "Document Type"::Order,"Document Type"::Invoice   : BEGIN
+                                                                  ReservationEntry.Positive := FALSE;
+                                                                  ReservationEntry.VALIDATE("Quantity (Base)",-1);
+                                                                  ReservationEntry."Shipment Date" := "Shipment Date";
+                                                                END;
+            "Document Type"::"Credit Memo"                    : BEGIN
+                                                                  ReservationEntry.Positive := TRUE;
+                                                                  ReservationEntry.VALIDATE("Quantity (Base)",1);
+                                                                  ReservationEntry."Expected Receipt Date" := "Shipment Date";
+                                                                END;
+          END;
+          CASE "Document Type" OF
+            "Document Type"::Order   : ReservationEntry."Reservation Status" := ReservationEntry."Reservation Status"::Surplus;
+            "Document Type"::Invoice : ReservationEntry."Reservation Status" := ReservationEntry."Reservation Status"::Prospect;
+            "Document Type"::"Credit Memo" : ReservationEntry."Reservation Status" := ReservationEntry."Reservation Status"::Prospect;
+          END;
+          ReservationEntry."Creation Date" := WORKDATE;
+          ReservationEntry."Created By" := USERID;
+          ReservationEntry."Source Type" := DATABASE::"Sales Line";
+          ReservationEntry."Source Subtype" := "Document Type";
+          ReservationEntry."Source ID" := "Document No.";
+          ReservationEntry."Source Ref. No." := "Line No.";
+          ReservationEntry."Serial No." := GetNextSerialNo;
+          ReservationEntry."Qty. per Unit of Measure" := 1;
+          ReservationEntry.VALIDATE(Quantity,ReservationEntry."Quantity (Base)");
+          ReservationEntry.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetNextSerialNo@1000000003() : Code[20];
+    VAR
+      NoSeriesManagement@1000000000 : Codeunit 396;
+    BEGIN
+      EXIT(NoSeriesManagement.GetNextNo(Item."Serial Nos.",WORKDATE,TRUE));
+    END;
+
+    PROCEDURE GetNextResevationEntryNo@1000000004() : Integer;
+    VAR
+      ReservationEntry@1000000000 : Record 337;
+    BEGIN
+      CLEAR(ReservationEntry);
+      IF ReservationEntry.ISEMPTY THEN
+        EXIT(1)
+      ELSE BEGIN
+        ReservationEntry.FIND('+');
+        EXIT(ReservationEntry."Entry No." + 1);
+      END;
+    END;
+
+    PROCEDURE "*************************"@1117300001();
+    BEGIN
+    END;
+
+    PROCEDURE GetNextItemVariantNo@1117300000(I@1000 : Integer) : Code[20];
+    BEGIN
+      CASE I OF
+        1:
+          EXIT(TransLog.Variante1);
+        2:
+          EXIT(TransLog.Variante2);
+        3:
+          EXIT(TransLog.Variante3);
+        4:
+          EXIT(TransLog.Variante4);
+        5:
+          EXIT(TransLog.Variante5);
+        6:
+          EXIT(TransLog.Variante6);
+        7:
+          EXIT(TransLog.Variante7);
+        8:
+          EXIT(TransLog.Variante8);
+        9:
+          EXIT(TransLog.Variante9);
+       10:
+          EXIT(TransLog.Variante10);
+       11:
+          EXIT(TransLog.Variante11);
+       12:
+          EXIT(TransLog.Variante12);
+       13:
+          EXIT(TransLog.Variante13);
+       14:
+          EXIT(TransLog.Variante14);
+       15:
+          EXIT(TransLog.Variante15);
+       16:
+          EXIT(TransLog.Variante16);
+       17:
+          EXIT(TransLog.Variante17);
+       18:
+          EXIT(TransLog.Variante18);
+       19:
+          EXIT(TransLog.Variante19);
+       20:
+          EXIT(TransLog.Variante20);
+      END;
+    END;
+
+    PROCEDURE CreateFromSalesOrder@1140000(SalesHeader@1000 : Record 36);
+    VAR
+      WhseRqst@1001 : Record 5765;
+      WhseShptHeader@1002 : Record 7320;
+      GetSourceDocuments@1003 : Report 5753;
+      WhsePostShipment@1140000 : Codeunit 5763;
+      WhseShipLine@1140001 : Record 7321;
+      SalesPost@1140002 : Codeunit 80;
+      PostedWhseShpmtHeader_LT@1140003 : Record 7322;
+      PostedWhseShpmtHeaderTemp_LTT@1140004 : TEMPORARY Record 7322;
+      SalesShipmentHeader_LT@1140006 : Record 110;
+      PostedWhseShipmentLine_LT@1140007 : Record 7323;
+    BEGIN
+      WITH SalesHeader DO BEGIN
+        TESTFIELD(Status,Status::Released);
+
+        // USC 06.01.12 Fkt. ex. nicht mehr: CheckLocation(TRUE);
+        WhseRqst.SETRANGE(Type,WhseRqst.Type::Outbound);
+        WhseRqst.SETRANGE("Source Type",DATABASE::"Sales Line");
+        WhseRqst.SETRANGE("Source Subtype","Document Type");
+        WhseRqst.SETRANGE("Source No.","No.");
+        WhseRqst.SETRANGE("Document Status",WhseRqst."Document Status"::Released);
+
+
+        IF WhseRqst.FIND('-') THEN BEGIN
+          GetSourceDocuments.SetHideDialog(TRUE);
+          GetSourceDocuments.USEREQUESTPAGE(FALSE);
+          GetSourceDocuments.SETTABLEVIEW(WhseRqst);
+          GetSourceDocuments.RUNMODAL;
+          GetSourceDocuments.GetLastShptHeader(WhseShptHeader);
+          CLEAR(GetSourceDocuments);
+        END;
+
+        WhseShipLine.RESET;
+        WhseShipLine.SETRANGE("No.",WhseShptHeader."No.");
+        WhseShipLine.FINDFIRST;
+        WhsePostShipment.SetPostingSettings(FALSE);
+        WhsePostShipment.SetPrint(FALSE);
+        WhsePostShipment.RUN(WhseShipLine);
+        CLEAR(WhsePostShipment);
+
+      //{
+        PostedWhseShpmtHeader_LT.SETRANGE("Whse. Shipment No.",WhseShptHeader."No.");
+        PostedWhseShpmtHeader_LT.FINDFIRST;
+
+        PostedWhseShpmtHeaderTemp_LTT.INIT;
+        PostedWhseShpmtHeaderTemp_LTT.TRANSFERFIELDS(PostedWhseShpmtHeader_LT);
+        PostedWhseShpmtHeaderTemp_LTT.INSERT;
+
+        WhsePostShipment.CreateInvoiceFromPstdWhseSh_FN(PostedWhseShpmtHeaderTemp_LTT);
+        //statt: WhsePostShipment.CreateInvoiceFromPstdWhseShpmt(PostedWhseShpmtHeaderTemp_LTT,FALSE,'');
+      //}
+
+      {
+        SalesShipmentHeader_LT.RESET;
+        SalesShipmentHeader_LT.SETRANGE("Sell-to Customer No.",WhseShptHeader."Destination No.");
+
+        IF SalesShipmentHeader_LT.FINDLAST THEN BEGIN
+          CombineShipmentsMgt_LC.CreateInvoices(SalesShipmentHeader_LT);
+          SalesHeader.SETRANGE("Document Type",SalesHeader."Document Type"::Invoice);
+          SalesHeader.SETRANGE("Sell-to Customer No.",WhseShptHeader."Destination No.");
+          SalesHeader.FINDLAST;
+          SalesPost.RUN(SalesHeader);
+          CLEAR(SalesPost);
+        END;
+      }
+
+
+      //{
+        GET("Document Type","No.");
+        Ship := FALSE;
+        Invoice := TRUE;
+        SalesPost.RUN(SalesHeader);
+        CLEAR(SalesPost);
+      //}
+
+      END;
+    END;
+
+    PROCEDURE GetAndPostICSalesDoc@1140001(ParameterI_P@1140001 : Text[30]);
+    VAR
+      SalesHeader_LT@1140000 : Record 36;
+      SalesLine_LT@1140002 : Record 37;
+      Found@1140003 : Boolean;
+      SalesHeader1_LT@1140004 : Record 36;
+    BEGIN
+      SalesHeader_LT.RESET;
+      SalesHeader_LT.SETRANGE(Status,SalesHeader_LT.Status::Released);
+      SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+      SalesHeader_LT.SETFILTER("Posting Date",'>=%1',WORKDATE);
+      {
+      IF ParameterI_P = 'IC' THEN
+        SalesHeader_LT.SETFILTER("IC Source No.",'<>%1','');
+      }
+
+      Found := FALSE;
+
+      IF SalesHeader_LT.FINDSET THEN BEGIN
+        REPEAT
+          SalesLine_LT.RESET;
+          SalesLine_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type");
+          SalesLine_LT.SETRANGE("Document No.",SalesHeader_LT."No.");
+          SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+          SalesLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+          SalesLine_LT.LOCKTABLE;
+          Found := SalesLine_LT.FIND('-');
+          SalesHeader1_LT := SalesHeader_LT;
+
+        UNTIL Found OR (SalesHeader_LT.NEXT = 0);
+        IF Found THEN
+          CreateFromSalesOrder(SalesHeader1_LT);
+
+      END;
+
+      CalculateDelay;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

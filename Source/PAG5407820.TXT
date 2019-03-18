@@ -1,0 +1,473 @@
+﻿OBJECT Page 5407820 TEST WEB Sales Order Creation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TEST FL;
+  }
+  PROPERTIES
+  {
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table2000000026;
+    DelayedInsert=Yes;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 BackEnable_G := TRUE;
+                 NextEnable_G := TRUE;
+                 FinishEnable_G := TRUE;
+                 MaxWizzardStep_G := 7;
+
+                 WizzardStep_G := 1;
+                 SetWizzardStep(WizzardStep_G);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079213 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079212 ;1   ;Action    ;
+                      Name=Back;
+                      CaptionML=[DEU=&Zurück;
+                                 ENU=&Back];
+                      Promoted=Yes;
+                      Enabled=BackEnable_G;
+                      InFooterBar=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 //ShowStep(FALSE);
+                                 //PerformPrevWizardStatus;
+                                 //ShowStep(TRUE);
+                                 //CurrPage.UPDATE(TRUE);
+                                 //// UpdateCntrls;
+                                 SetWizzardStep(WizzardStep_G-1);
+                               END;
+                                }
+      { 5079211 ;1   ;Action    ;
+                      Name=NextStep;
+                      CaptionML=[DEU=&Weiter;
+                                 ENU=&Next];
+                      Promoted=Yes;
+                      Enabled=NextEnable_G;
+                      InFooterBar=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 SetWizzardStep(WizzardStep_G+1);
+
+                                 //IF "Wizard Step" = "Wizard Step"::"3" THEN BEGIN
+                                 //  CurrPage.AttendeeSubform.PAGE.GetAttendee(AttendeeTemp);
+                                 //  SetAttendee(AttendeeTemp);
+                                 //END;
+
+                                 //CheckStatus;
+                                 //ShowStep(FALSE);
+                                 //PerformNextWizardStatus;
+                                 //ShowStep(TRUE);
+                                 //CurrPage.UPDATE(TRUE);
+                                 //// UpdateCntrls;
+                               END;
+                                }
+      { 5079210 ;1   ;Action    ;
+                      Name=Finish;
+                      CaptionML=[DEU=B&eenden;
+                                 ENU=&Finish];
+                      Promoted=Yes;
+                      Enabled=FinishEnable_G;
+                      InFooterBar=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 //CurrPage.AttendeeSubform.PAGE.GetAttendee(AttendeeTemp);
+                                 //SetAttendee(AttendeeTemp);
+
+                                 //CheckStatus;
+                                 //FinishWizard;
+                                 //CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079233;1;Group     ;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079231 ;    ;Action    ;
+                                  Name=Back_1;
+                                  CaptionML=DEU=Zurück;
+                                  OnAction=BEGIN
+                                             SetWizzardStep(WizzardStep_G-1);
+                                           END;
+                                            }
+                  { 5079232 ;    ;Action    ;
+                                  Name=NextStep_1;
+                                  CaptionML=DEU=Weiter;
+                                  OnAction=BEGIN
+                                             SetWizzardStep(WizzardStep_G+1);
+                                           END;
+                                            }
+                }
+                 }
+
+    { 5079251;1;Group     ;
+                Visible=Step7Visible_G;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079234 ;    ;Action    ;
+                                  Name=ConfirmAndNewItem;
+                                  CaptionML=DEU=Weiterer &Artikel;
+                                  OnAction=BEGIN
+                                             WizzardStep_G := 90;
+                                             SetWizzardStep(WizzardStep_G);
+                                           END;
+                                            }
+                  { 5079235 ;    ;Action    ;
+                                  Name=FinishOrder;
+                                  CaptionML=DEU=B&eenden;
+                                  OnAction=BEGIN
+                                             WizzardStep_G := 91;
+                                             SetWizzardStep(WizzardStep_G);
+                                           END;
+                                            }
+                }
+                 }
+
+    { 5079201;1;Group     ;
+                Name=Step1;
+                CaptionML=DEU=Beleg;
+                Visible=Step1Visible_G;
+                GroupType=Group }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Text001_G;
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                CaptionML=DEU=Debitor Nr.;
+                SourceExpr=CustomerNo_G;
+                TableRelation=Customer }
+
+    { 5079208;2;Field     ;
+                CaptionML=DEU="Lagerort ";
+                SourceExpr=LocationCode_G;
+                TableRelation=Location }
+
+    { 5079209;2;Field     ;
+                CaptionML=DEU=Erwartetes Wareneingangsdatum;
+                SourceExpr=ExpectedReceiptDate_G }
+
+    { 5079202;1;Group     ;
+                Name=Step2;
+                CaptionML=DEU=Abteilung;
+                Visible=Step2Visible_G;
+                GroupType=Group }
+
+    { 5079219;2;Field     ;
+                SourceExpr=Text002_G;
+                Visible=false;
+                Editable=false }
+
+    { 5079225;2;Part      ;
+                Name=DivisionPart;
+                PagePartID=Page5407821;
+                Editable=false;
+                PartType=Page }
+
+    { 5079203;1;Group     ;
+                Name=Step3;
+                CaptionML=DEU=Warengruppe;
+                Visible=Step3Visible_G;
+                GroupType=Group }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Text003_G;
+                Visible=false;
+                Editable=false }
+
+    { 5079226;2;Part      ;
+                Name=MainwaregroupPart;
+                PagePartID=Page5407822;
+                PartType=Page }
+
+    { 5079214;1;Group     ;
+                Name=Step4;
+                CaptionML=DEU=Artikelkategorie;
+                Visible=Step4Visible_G;
+                GroupType=Group }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Text004_G;
+                Visible=false;
+                Editable=false }
+
+    { 5079227;2;Part      ;
+                Name=ItemCategoryPart;
+                PagePartID=Page5407823;
+                PartType=Page }
+
+    { 5079215;1;Group     ;
+                Name=Step5;
+                CaptionML=DEU=Artikel;
+                Visible=Step5Visible_G;
+                GroupType=Group }
+
+    { 5079222;2;Field     ;
+                SourceExpr=Text005_G;
+                Visible=false;
+                Editable=false }
+
+    { 5079228;2;Part      ;
+                Name=ItemPart;
+                PagePartID=Page5407824;
+                PartType=Page }
+
+    { 5079216;1;Group     ;
+                Name=Step6;
+                CaptionML=DEU=Artikel Farbe;
+                Visible=Step6Visible_G;
+                GroupType=Group }
+
+    { 5079223;2;Field     ;
+                SourceExpr=Text006_G;
+                Visible=false;
+                Editable=false }
+
+    { 5079229;2;Part      ;
+                Name=ItemColourPart;
+                PagePartID=Page5407825;
+                PartType=Page }
+
+    { 5079217;1;Group     ;
+                Name=Step7;
+                CaptionML=DEU=Artikel Mengen;
+                Visible=Step7Visible_G;
+                GroupType=Group }
+
+    { 5079224;2;Field     ;
+                SourceExpr=Text007_G;
+                Visible=false;
+                Editable=false }
+
+    { 5079204;2;Part      ;
+                Name=ItemVariantOrderLine;
+                PagePartID=Page5407827;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ItemVariantWebOrderTEMP_GTT@5079230 : TEMPORARY Record 5407820;
+      SalesHeader_GT@5079228 : Record 36;
+      MatrixBuffer_GTT@5079229 : TEMPORARY Record 5079202;
+      CustomerNo_G@5079200 : Code[20];
+      LocationCode_G@5079201 : Code[10];
+      ExpectedReceiptDate_G@5079202 : Date;
+      Division_G@5079210 : Code[10];
+      MainWaregroup_G@5079211 : Code[10];
+      ItemCategory_G@5079212 : Code[10];
+      Item_G@5079213 : Code[10];
+      ItemColour_G@5079214 : Code[10];
+      BackEnable_G@5079203 : Boolean;
+      NextEnable_G@5079204 : Boolean;
+      FinishEnable_G@5079205 : Boolean;
+      Step1Visible_G@5079206 : Boolean;
+      Step2Visible_G@5079207 : Boolean;
+      Step3Visible_G@5079208 : Boolean;
+      Step4Visible_G@5079215 : Boolean;
+      Step5Visible_G@5079216 : Boolean;
+      Step6Visible_G@5079219 : Boolean;
+      Step7Visible_G@5079218 : Boolean;
+      Step8Visible_G@5079217 : Boolean;
+      WizzardStep_G@5079209 : Integer;
+      MaxWizzardStep_G@5079220 : Integer;
+      Text001_G@5079221 : TextConst 'DEU=Debitor auswählen...';
+      Text002_G@5079222 : TextConst 'DEU=Abteilung auswählen...';
+      Text003_G@5079223 : TextConst 'DEU=Hauptwarengruppe auswählen...';
+      Text004_G@5079224 : TextConst 'DEU=Artikelkategorie auswählen...';
+      Text005_G@5079225 : TextConst 'DEU=Artikel auswählen...';
+      Text006_G@5079226 : TextConst 'DEU="Artikel Farbe auswählen... "';
+      Text007_G@5079227 : TextConst 'DEU=Mengen erfassen...';
+
+    LOCAL PROCEDURE SetWizzardStep@5079200(WizzardStep_P@5079200 : Integer);
+    VAR
+      Division_LT@5079201 : Record 5079224;
+      MainWaregroup_LT@5079202 : Record 5079281;
+      ItemCategory_LT@5079203 : Record 5722;
+      Item_LT@5079204 : Record 27;
+      ColoursAssigned_LT@5079205 : Record 5079216;
+    BEGIN
+      IF WizzardStep_P < 1 THEN
+        WizzardStep_P := 1;
+
+      IF WizzardStep_P < 90 THEN
+        IF WizzardStep_P > MaxWizzardStep_G THEN
+          WizzardStep_P := MaxWizzardStep_G;
+
+      Step1Visible_G := FALSE;
+      Step2Visible_G := FALSE;
+      Step3Visible_G := FALSE;
+      Step4Visible_G := FALSE;
+      Step5Visible_G := FALSE;
+      Step6Visible_G := FALSE;
+      Step7Visible_G := FALSE;
+
+
+
+      WizzardStep_G := WizzardStep_P;
+      CASE TRUE OF
+        WizzardStep_G = 1: Step1Visible_G := TRUE;
+        WizzardStep_G = 2: Step2Visible_G := TRUE;
+        WizzardStep_G = 3:
+          BEGIN
+             Step3Visible_G := TRUE;
+
+             CurrPage.DivisionPart.PAGE.GETRECORD(Division_LT);
+             Division_G := Division_LT.Code;
+             CurrPage.MainwaregroupPart.PAGE.SetFiterOnRecord(Division_G);
+
+          END;
+        WizzardStep_G = 4:
+            BEGIN
+              Step4Visible_G := TRUE;
+
+              CurrPage.MainwaregroupPart.PAGE.GETRECORD(MainWaregroup_LT);
+              MainWaregroup_G := MainWaregroup_LT.Code;
+              CurrPage.ItemCategoryPart.PAGE.SetFiterOnRecord(Division_G,MainWaregroup_G);
+
+            END;
+        WizzardStep_G = 5:
+          BEGIN
+            Step5Visible_G := TRUE;
+            CurrPage.ItemCategoryPart.PAGE.GETRECORD(ItemCategory_LT);
+
+            ItemCategory_G := ItemCategory_LT.Code;
+
+            CurrPage.ItemPart.PAGE.SetFiterOnRecord(ItemCategory_G,'');
+          END;
+
+        WizzardStep_G = 6:
+          BEGIN
+            Step6Visible_G := TRUE;
+            CurrPage.ItemPart.PAGE.GETRECORD(Item_LT);
+            Item_G := Item_LT."No.";
+
+            CurrPage.ItemColourPart.PAGE.SetFiterOnRecord(Item_G);
+          END;
+
+        WizzardStep_G = 7:
+          BEGIN
+            Step7Visible_G := TRUE;
+
+            CurrPage.ItemColourPart.PAGE.GETRECORD(ColoursAssigned_LT);
+            ColoursAssigned_LT.TESTFIELD("Item No.",Item_G);
+            ItemColour_G := ColoursAssigned_LT."Colour Code";
+
+            CurrPage.ItemVariantOrderLine.PAGE.SetTempRecord(Item_G,ItemColour_G,LocationCode_G);
+          END;
+        WizzardStep_G = 8:
+          BEGIN
+            Step8Visible_G := TRUE;
+          END;
+        WizzardStep_G = 90, WizzardStep_G = 91:
+          BEGIN
+            // VK-Auftrag erstellen / ggf. Zeile anlegen...
+            CurrPage.ItemVariantOrderLine.PAGE.GetTempRecord(ItemVariantWebOrderTEMP_GTT);
+
+            CreateSalesOrder(SalesHeader_GT,ItemVariantWebOrderTEMP_GTT,CustomerNo_G,LocationCode_G,ExpectedReceiptDate_G);
+
+            CASE TRUE OF
+              WizzardStep_G = 90:
+                BEGIN
+                  WizzardStep_G := 2;
+                  SetWizzardStep(WizzardStep_G);
+                END;
+              WizzardStep_G = 91:
+                BEGIN
+                  CurrPage.CLOSE;
+                  IF SalesHeader_GT.GET(SalesHeader_GT."Document Type",SalesHeader_GT."No.") THEN
+                    PAGE.RUN(5079400,SalesHeader_GT);
+                END;
+            END;
+          END;
+
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrder@5079205(VAR SalesHeader_PT@5079203 : Record 36;VAR ItemVariantWebOrderTEMP_GTT@5079205 : TEMPORARY Record 5407820;CustomerNo_P@5079202 : Code[20];LocationCode_P@5079201 : Code[10];ShipmentDate_P@5079200 : Date);
+    BEGIN
+      CreateSalesOrderHeader(SalesHeader_PT,CustomerNo_P,LocationCode_P,ShipmentDate_P);
+      CreateSalesOrderLines(SalesHeader_PT,ItemVariantWebOrderTEMP_GTT);
+    END;
+
+    LOCAL PROCEDURE CreateSalesOrderHeader@5079206(VAR SalesHeader_PT@5079200 : Record 36;CustomerNo_P@5079201 : Code[20];LocationCode_P@5079202 : Code[10];ShipmentDate_P@5079203 : Date);
+    VAR
+      FashionSetup_LT@5079204 : Record 5079200;
+    BEGIN
+      IF SalesHeader_PT."No." <> '' THEN
+        EXIT;
+
+      FashionSetup_LT.GET;
+
+      SalesHeader_PT.INIT;
+      SalesHeader_PT.VALIDATE("Document Type",SalesHeader_PT."Document Type"::Order);
+      SalesHeader_PT.VALIDATE("No.",'');
+      SalesHeader_PT.INSERT(TRUE);
+
+      SalesHeader_PT.VALIDATE("Sell-to Customer No.",CustomerNo_P);
+      SalesHeader_PT.VALIDATE("Location Code",LocationCode_P);
+      SalesHeader_PT.VALIDATE("Shipment Date",ShipmentDate_P);
+      SalesHeader_PT.VALIDATE("Order Type (variable)",FashionSetup_LT."Sales Preorder Order Type");
+      SalesHeader_PT.MODIFY;
+    END;
+
+    PROCEDURE CreateSalesOrderLines@1117300003(VAR SalesHeader_PT@5079201 : Record 36;VAR ItemVariantWebOrderTEMP_GTT@5079206 : TEMPORARY Record 5407820);
+    VAR
+      Text65204_L@5079203 : TextConst 'DEU=Matrix wird aufgelöst:;ENU=Disband Matrix:';
+      SalesLine_LT@5079200 : Record 37;
+      Nextcounter_L@5079205 : Integer;
+    BEGIN
+      ItemVariantWebOrderTEMP_GTT.SETFILTER(Quantity,'>0');
+      IF ItemVariantWebOrderTEMP_GTT.FINDSET(FALSE,FALSE) THEN  BEGIN
+        CLEAR(SalesLine_LT);
+        SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+        SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+        IF SalesLine_LT.FINDLAST THEN
+          Nextcounter_L := SalesLine_LT."Line No." + 10000
+        ELSE
+          Nextcounter_L:= 10000;
+
+        REPEAT
+          CLEAR(SalesLine_LT);
+          SalesLine_LT.INIT;
+          SalesLine_LT.VALIDATE("Document Type",SalesHeader_PT."Document Type");
+          SalesLine_LT."Document No." := SalesHeader_PT."No.";
+          SalesLine_LT."Line No." := Nextcounter_L;
+          Nextcounter_L += 10000;
+          SalesLine_LT.INSERT;
+
+          SalesLine_LT.VALIDATE(Type,SalesLine_LT.Type::Item);
+          SalesLine_LT.VALIDATE("No.",ItemVariantWebOrderTEMP_GTT."Item No.");
+          SalesLine_LT.VALIDATE("Variant Code",ItemVariantWebOrderTEMP_GTT."Variant Code");
+          SalesLine_LT.VALIDATE(Quantity,ItemVariantWebOrderTEMP_GTT.Quantity);
+          SalesLine_LT.MODIFY;
+        UNTIL ItemVariantWebOrderTEMP_GTT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

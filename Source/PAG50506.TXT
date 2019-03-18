@@ -1,0 +1,82 @@
+﻿OBJECT Page 50506 Perm. Set Rec. Permissions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.04.13;
+    Time=11:52:18;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    CaptionML=ENU=Permission Set Recording - Permissions;
+    MultipleNewLines=Yes;
+    SourceTable=Table2000000005;
+    DelayedInsert=Yes;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1117300013;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300014;1 ;Action    ;
+                      Name=Compare Permission Sets;
+                      RunObject=Page 50508;
+                      RunPageView=SORTING(Object Type,Object ID);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompareCOA;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Role ID" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Role Name";
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Object Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Object ID" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Object Name";
+                Editable=FALSE }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Read Permission" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Insert Permission" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Modify Permission" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Delete Permission" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Execute Permission" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Security Filter" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

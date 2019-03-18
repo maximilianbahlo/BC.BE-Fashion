@@ -1,0 +1,186 @@
+﻿OBJECT Page 5407798 File Transfers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06,FT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dateiübertragungen;
+               ENU=File Transfers];
+    SourceTable=Table5407798;
+    PageType=List;
+    CardPageID=File Transfer;
+    ActionList=ACTIONS
+    {
+      { 1117300024;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300023;1 ;ActionGroup;
+                      CaptionML=[DEU=&Dateiübertragung;
+                                 ENU=Job &Queue];
+                      Image=CheckList }
+      { 1117300022;2 ;Action    ;
+                      Name=ResetStatus;
+                      CaptionML=[DEU=Status auf 'Bereit' festlegen;
+                                 ENU=Set Status to Ready];
+                      ToolTipML=[DEU=Ändert den Status des ausgewählten Postens.;
+                                 ENU=Change the status of the selected entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ResetStatus;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.Restart(Rec);
+                               END;
+                                }
+      { 1117300021;2 ;Action    ;
+                      Name=Suspend;
+                      CaptionML=[DEU=Auf 'Abwarten' setzen;
+                                 ENU=Set On Hold];
+                      ToolTipML=[DEU=Ändert den Status des ausgewählten Postens.;
+                                 ENU=Change the status of the selected entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Pause;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.OnHold(Rec);
+                               END;
+                                }
+      { 1117300020;2 ;Action    ;
+                      Name=ShowError;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Error];
+                      ToolTipML=[DEU=Zeigt die Fehlermeldung an, durch die der Posten beendet wurde.;
+                                 ENU=Show the error message that has stopped the entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Error;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.ShowErrorMessage(Rec);
+                               END;
+                                }
+      { 1117300019;2 ;Action    ;
+                      Name=StartTransfer;
+                      CaptionML=[DEU=Übertragung starten;
+                                 ENU=Start Transfer];
+                      Promoted=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProcessFileTransfer_LC@1117300000 : Codeunit 5407724;
+                               BEGIN
+                                 ProcessFileTransfer_LC.RUN(Rec);
+                               END;
+                                }
+      { 1117300018;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300017;1 ;ActionGroup;
+                      CaptionML=[DEU=&Dateiübertragung;
+                                 ENU=Job &Queue];
+                      Image=CheckList }
+      { 1117300016;2 ;Action    ;
+                      Name=LogEntries;
+                      CaptionML=[DEU=Protokolleinträge;
+                                 ENU=Log Entries];
+                      ToolTipML=[DEU=Zeigt die Aufgabenwarteschlangen-Protokolleinträge an.;
+                                 ENU=View the job queue log entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 50004;
+                      RunPageView=SORTING(Field28,Field14)
+                                  ORDER(Descending);
+                      RunPageLink=Field3=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Log;
+                      PromotedCategory=Process }
+      { 1117300015;2 ;Action    ;
+                      Name=ShowOrCreateJobQueueEntry;
+                      CaptionML=[DEU=Aufgabenwarteschlangenposten;
+                                 ENU=Show or create Job Queue Entry];
+                      ToolTipML=[DEU=Zeigt den Datensatz für die ausgewählte Dateiübertragung an.;
+                                 ENU=Show the record for the selected file transfer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ViewDetails;
+                      OnAction=VAR
+                                 FileTransferMgt_LC@1117300000 : Codeunit 5407720;
+                               BEGIN
+                                 FileTransferMgt_LC.ShowOrCreateJobQueueEntryFromFileTransferHeader(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Transfer Type" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Status }
+
+    { 1117300013;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Server }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Sequence }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="COMMIT Before Transfer" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="COMMIT After Transfer" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Source Table No.";
+                Visible=FALSE }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Source Table Name";
+                Visible=FALSE }
+
+    { 1117300009;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300008;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1117300007;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna StK 13.10.17 - Erstellt
+    }
+    END.
+  }
+}
+

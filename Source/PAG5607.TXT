@@ -130,6 +130,10 @@
                       PromotedIsBig=Yes;
                       Image=JournalSetup;
                       PromotedCategory=Category7 }
+      { 5483221 ;1   ;Action    ;
+                      CaptionML=[DEU=OPplus Anlagen Setup;
+                                 ENU=OPplus FA Setup];
+                      Image=Setup }
     }
   }
   CONTROLS
@@ -213,6 +217,15 @@
   {
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

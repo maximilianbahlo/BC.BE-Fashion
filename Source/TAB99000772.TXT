@@ -4,12 +4,13 @@
   {
     Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.17972,FN8.02;
   }
   PROPERTIES
   {
     OnInsert=BEGIN
                TestStatus;
+               CopyExternalTextLines_FN(Rec);  // Fashion
              END;
 
     OnModify=BEGIN
@@ -20,6 +21,10 @@
     OnDelete=VAR
                ProdBOMComment@1000 : Record 99000776;
                PlanningAssignment@1001 : Record 99000850;
+               ProdBOMSize_LT@50792000 : Record 5138663;
+               ProdBOMColour_LT@50792001 : Record 5138662;
+               ProdBOMLine_LT@50792002 : Record 99000772;
+               ProdBOMConsumption_LT@50792003 : Record 5138665;
              BEGIN
                IF Type <> Type::" " THEN BEGIN
                  TestStatus;
@@ -34,6 +39,38 @@
                ProdBOMComment.SETRANGE("BOM Line No.","Line No.");
                ProdBOMComment.SETRANGE("Version Code","Version Code");
                ProdBOMComment.DELETEALL;
+
+               // Fashion...
+               ProdBOMSize_LT.RESET;
+               ProdBOMSize_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+               ProdBOMSize_LT.SETRANGE("Production BOM No.","Production BOM No.");
+               ProdBOMSize_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+               IF NOT ProdBOMSize_LT.ISEMPTY THEN
+                 ProdBOMSize_LT.DELETEALL(TRUE);
+
+               ProdBOMColour_LT.RESET;
+               ProdBOMColour_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+               ProdBOMColour_LT.SETRANGE("Production BOM No.","Production BOM No.");
+               ProdBOMColour_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+               IF NOT ProdBOMColour_LT.ISEMPTY THEN
+                 ProdBOMColour_LT.DELETEALL(TRUE);
+
+               ProdBOMConsumption_LT.RESET;
+               ProdBOMConsumption_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+               ProdBOMConsumption_LT.SETRANGE("Production BOM No.","Production BOM No.");
+               ProdBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+               IF NOT ProdBOMConsumption_LT.ISEMPTY THEN
+                 ProdBOMConsumption_LT.DELETEALL(TRUE);
+
+               IF "Base BOM" THEN BEGIN
+                 ProdBOMLine_LT.RESET;
+                 ProdBOMLine_LT.SETCURRENTKEY("Production BOM No.","Prod. BOM Line No. Base");
+                 ProdBOMLine_LT.SETRANGE("Production BOM No.","Production BOM No.");
+                 ProdBOMLine_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+                 IF NOT ProdBOMLine_LT.ISEMPTY THEN
+                   ProdBOMLine_LT.DELETEALL(TRUE);
+               END;
+               // ...Fashion
              END;
 
     CaptionML=[DEU=Fert.-Stücklistenzeile;
@@ -66,8 +103,34 @@
                                                    OptionString=[ ,Item,Production BOM] }
     { 11  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(Item)) Item WHERE (Type=CONST(Inventory))
                                                                  ELSE IF (Type=CONST(Production BOM)) "Production BOM Header";
-                                                   OnValidate=BEGIN
+                                                   OnValidate=VAR
+                                                                ItemCat_LT@5079200 : Record 5722;
+                                                                ProductionBOMColourMatrix_LT@5079203 : Record 5138662;
+                                                                ProductionBOMSizeMatrix_LT@5079202 : Record 5138663;
+                                                                ProductionBOMConsumption_LT@5079201 : Record 5138665;
+                                                                Text001_L@5079204 : TextConst 'DEU=Änderung nicht möglich, da bereits Farb-/Größenmatirx erfasst ist.;ENU=Update not allowed, colour-/size matrix already exists.';
+                                                              BEGIN
                                                                 TESTFIELD(Type);
+
+                                                                // Fashion...
+                                                                ProductionBOMColourMatrix_LT.RESET;
+                                                                ProductionBOMColourMatrix_LT.SETRANGE("Production BOM No.","Production BOM No.");
+                                                                ProductionBOMColourMatrix_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+                                                                IF NOT ProductionBOMColourMatrix_LT.ISEMPTY THEN
+                                                                  ERROR(Text001_L);
+
+                                                                ProductionBOMSizeMatrix_LT.RESET;
+                                                                ProductionBOMSizeMatrix_LT.SETRANGE("Production BOM No.","Production BOM No.");
+                                                                ProductionBOMSizeMatrix_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+                                                                IF NOT ProductionBOMSizeMatrix_LT.ISEMPTY THEN
+                                                                  ERROR(Text001_L);
+
+                                                                ProductionBOMConsumption_LT.RESET;
+                                                                ProductionBOMConsumption_LT.SETRANGE("Production BOM No.","Production BOM No.");
+                                                                ProductionBOMConsumption_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+                                                                IF NOT ProductionBOMConsumption_LT.ISEMPTY THEN
+                                                                  ERROR(Text001_L);
+                                                                // ...Fashion
 
                                                                 TestStatus;
 
@@ -81,6 +144,19 @@
                                                                       "Scrap %" := Item."Scrap %";
                                                                       IF "No." <> xRec."No." THEN
                                                                         "Variant Code" := '';
+
+                                                                      // Fashion...
+                                                                      ItemCat_LT.GET(Item."Item Category Code");
+                                                                      "Item Category Code" := Item."Item Category Code";
+                                                                      "Product Group"      := Item."Product Group Code";
+                                                                      "Ingredient Vendor No." := Item."Vendor No.";
+                                                                      "Ingredient Vendor Item No." := Item."Vendor Item No.";
+                                                                      "Description 2" := Item."Description 2";
+                                                                      "Description 3" := Item."Description 3";
+                                                                      "No. 2" := Item."No. 2";
+                                                                      CopyExternalTextLines_FN(Rec);
+                                                                      // ...Fashion
+
                                                                     END;
                                                                   Type::"Production BOM":
                                                                     BEGIN
@@ -147,12 +223,14 @@
                                                                   EXIT;
                                                                 TESTFIELD(Type,Type::Item);
                                                                 TESTFIELD("No.");
-                                                                ItemVariant.GET("No.","Variant Code");
-                                                                Description := ItemVariant.Description;
+                                                                IF ItemVariant.GET("No.","Variant Code") THEN  // Fashion
+                                                                // Fashion instead: ItemVariant.GET("No.","Variant Code");
+                                                                  Description := ItemVariant.Description;
                                                               END;
 
-                                                   CaptionML=[DEU=Variantencode;
-                                                              ENU=Variant Code] }
+                                                   CaptionML=[DEU=Komp.-Variantencode;
+                                                              ENU=Variant Code];
+                                                   Description=FN: Caption ergänzt um Komponente }
     { 22  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
                                                    CalcFormula=Exist("Production BOM Comment Line" WHERE (Production BOM No.=FIELD(Production BOM No.),
                                                                                                           Version Code=FIELD(Version Code),
@@ -241,6 +319,195 @@
                                                    CaptionML=[DEU=Komponentenmenge;
                                                               ENU=Quantity per];
                                                    DecimalPlaces=0:5 }
+    { 5138661;;Model No.           ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                              BEGIN
+                                                                // Fashion...
+                                                                IF Item_LT.GET("Model No.") THEN
+                                                                  "Model No. 2" := Item_LT."No. 2"
+                                                                ELSE
+                                                                  "Model No. 2" := '';
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Modell Nr.;
+                                                              ENU=Model No.];
+                                                   Description=FN PDM }
+    { 5138662;;Model Variant       ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Model No.));
+                                                   CaptionML=[DEU=Modell-Variante;
+                                                              ENU=Model Variant];
+                                                   Description=FN PDM }
+    { 5138663;;Model Colour        ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Model No.));
+                                                   CaptionML=[DEU=Modell-Farbe;
+                                                              ENU=Model Colour];
+                                                   Description=FN PDM, BEDAV USC 20.10.15 Code10 => Code35 }
+    { 5138664;;Model Size Run      ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Model No.));
+                                                   CaptionML=[DEU=Modell-Größengang;
+                                                              ENU=Model Size Run];
+                                                   Description=FN PDM }
+    { 5138665;;Model Size          ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Model Size Run));
+                                                   CaptionML=[DEU=Modell-Größe;
+                                                              ENU=Model Size];
+                                                   Description=FN PDM }
+    { 5138666;;Ingredient Colour   ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(No.));
+                                                   CaptionML=[DEU=Komp.- Farbe;
+                                                              ENU=Comp. Colour];
+                                                   Description=FN PDM, BEDAV USC 20.10.15 Code10 => Code35 }
+    { 5138667;;Ingredient Size Run ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(No.));
+                                                   CaptionML=[DEU=Komp.-Größengang;
+                                                              ENU=Comp. Size Run];
+                                                   Description=FN PDM }
+    { 5138668;;Ingredient Size     ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Ingredient Size Run));
+                                                   CaptionML=[DEU=Komp.-Größe;
+                                                              ENU=Comp. Size];
+                                                   Description=FN PDM }
+    { 5138669;;Base BOM            ;Boolean       ;CaptionML=[DEU=Basisstückliste;
+                                                              ENU=Base BOM];
+                                                   Description=FN PDM }
+    { 5138670;;Prod. BOM Line No. Base;Integer    ;CaptionML=[DEU=Basisstückliste Zeilennr.;
+                                                              ENU=Prod. BOM Line No. Base];
+                                                   Description=FN PDM }
+    { 5138671;;Dispose             ;Boolean       ;CaptionML=[DEU=Disponieren;
+                                                              ENU=Dispose];
+                                                   Description=FN PDM }
+    { 5138672;;Calc. Price         ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateAmounts_FN();  // Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Kalk. Preis;
+                                                              ENU=Calc. Price];
+                                                   DecimalPlaces=5:5;
+                                                   Description=FN PDM }
+    { 5138673;;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   DecimalPlaces=5:5;
+                                                   Description=FN PDM }
+    { 5138674;;Factor              ;Decimal       ;InitValue=1;
+                                                   CaptionML=[DEU=Faktor;
+                                                              ENU=Factor];
+                                                   DecimalPlaces=3:3;
+                                                   Description=FN PDM }
+    { 5138675;;Item Category Code  ;Code10        ;TableRelation="Item Category" WHERE (Ingredient=CONST(Yes));
+                                                   CaptionML=[DEU=Artikelkategorie;
+                                                              ENU=Item Category Code];
+                                                   Description=FN PDM }
+    { 5138676;;Product Group       ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // Fashion...
+                                                              IF Type=Type::Item THEN BEGIN
+                                                                IF "Item Category Code" <> '' THEN BEGIN
+                                                                  Item_LT.SETCURRENTKEY("Item Category Code","Product Group Code");
+                                                                  Item_LT.SETRANGE("Item Category Code","Item Category Code");
+                                                                  IF "Product Group"<>'' THEN
+                                                                    Item_LT.SETRANGE("Product Group Code","Product Group");
+                                                                END;
+                                                              END;
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                                                VALIDATE("No.",Item_LT."No.");
+                                                              END;
+                                                              // ...Fashion
+                                                            END;
+
+                                                   CaptionML=[DEU=Produktgruppe;
+                                                              ENU=Product Group];
+                                                   Description=FN PDM }
+    { 5138677;;Ingredient Vendor No.;Code20       ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Komp. Kreditornr.;
+                                                              ENU=Ingredient Vendor No.];
+                                                   Description=FN PDM;
+                                                   Editable=No }
+    { 5138678;;Ingredient Vendor Item No.;Text35  ;CaptionML=[DEU=Komp. Kreditor Artikelnr.;
+                                                              ENU=Ingredient Vendor Item No.];
+                                                   Description=FN PDM;
+                                                   Editable=No }
+    { 5138679;;Description 3       ;Text65        ;CaptionML=[DEU=Beschreibung 3;
+                                                              ENU=Description 3];
+                                                   Description=FN PDM BEDAV USC 22.07.15 Text30 => Text65 }
+    { 5138680;;Description 2       ;Text50        ;CaptionML=[DEU=Bontext;
+                                                              ENU=Description 2];
+                                                   Description=FN PDM BEDAV USC 22.07.15 Text30 => Text50 }
+    { 5138681;;No. 2               ;Code20        ;OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Nr. 2 nicht eindeutig.;ENU=No.2 not unique.';
+                                                              BEGIN
+                                                                // Fashion...
+                                                                CASE Type OF
+                                                                  Type::Item: BEGIN
+                                                                    IF "No. 2" <> '' THEN BEGIN
+                                                                      Item_LT.RESET;
+                                                                      Item_LT.SETCURRENTKEY("No. 2");
+                                                                      Item_LT.SETRANGE("No. 2","No. 2");
+                                                                      IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN
+                                                                        VALIDATE("No.",Item_LT."No.")
+                                                                      ELSE
+                                                                        ERROR(Text001_L);
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                                // ...Fashion
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                                // Fashion...
+                                                              CASE Type OF
+                                                                Type::Item: BEGIN
+                                                                  IF "No." <> ''  THEN
+                                                                    Item_LT.GET("No.");
+                                                                  IF PAGE.RUNMODAL(PAGE::"Ingredient List",Item_LT) = ACTION::LookupOK THEN
+                                                                    VALIDATE("No. 2",Item_LT."No. 2");
+                                                                END;
+                                                              END;
+                                                              // ...Fashion
+                                                            END;
+
+                                                   CaptionML=[DEU=Nr. 2;
+                                                              ENU=" No. 2"];
+                                                   Description=FN PDM }
+    { 5138682;;Model No. 2         ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                                Text001_L@5079201 : TextConst 'DEU=Nr. 2 nicht eindeutig.;ENU=No.2 not unique.';
+                                                              BEGIN
+                                                                // Fashion...
+                                                                CASE Type OF
+                                                                  Type::Item: BEGIN
+                                                                    IF "Model No. 2" <> '' THEN BEGIN
+                                                                      Item_LT.RESET;
+                                                                      Item_LT.SETCURRENTKEY("No. 2");
+                                                                      Item_LT.SETRANGE("No. 2","Model No. 2");
+                                                                      IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN
+                                                                        VALIDATE("Model No.",Item_LT."No.")
+                                                                      ELSE
+                                                                        ERROR(Text001_L);
+                                                                    END;
+                                                                  END;
+                                                                END;
+                                                                // ...Fashion
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // Fashion...
+                                                              CASE Type OF
+                                                                Type::Item: BEGIN
+                                                                  IF "Model No." <> ''  THEN
+                                                                    Item_LT.GET("Model No.");
+                                                                  IF PAGE.RUNMODAL(PAGE::"Model List",Item_LT) = ACTION::LookupOK THEN
+                                                                    VALIDATE("Model No. 2",Item_LT."No. 2");
+                                                                END;
+                                                              END;
+                                                              // ...Fashion
+                                                            END;
+
+                                                   CaptionML=[DEU=Modell Nr. 2;
+                                                              ENU=Model No. 2];
+                                                   Description=FN PDM }
   }
   KEYS
   {
@@ -325,7 +592,66 @@
       EXIT(UOMMgt.GetQtyPerUnitOfMeasure(Item,"Unit of Measure Code"));
     END;
 
+    PROCEDURE "###Fashion###"@5079202();
     BEGIN
+    END;
+
+    PROCEDURE CalculateAmounts_FN@5079200();
+    BEGIN
+      // Fashion...
+      Amount := Quantity * Factor * "Calc. Price";
+      // ...Fashion
+    END;
+
+    PROCEDURE CopyExternalTextLines_FN@5079201(ProductionBOMLine_PT@5079200 : Record 99000772);
+    VAR
+      ExtendedTextLine_LT@5079203 : Record 280;
+      ProductionBOMCommentLine_LT@5079202 : Record 99000776;
+      NextCounter_L@5079201 : Integer;
+    BEGIN
+      // Fashion...
+      IF (ProductionBOMLine_PT.Type <> ProductionBOMLine_PT.Type::Item) OR (ProductionBOMLine_PT."No." = '') OR
+       (ProductionBOMLine_PT."Line No." = 0)
+      THEN
+        EXIT;
+
+      ProductionBOMCommentLine_LT.RESET;
+      ProductionBOMCommentLine_LT.SETRANGE("Production BOM No.",ProductionBOMLine_PT."Production BOM No.");
+      ProductionBOMCommentLine_LT.SETRANGE("BOM Line No.",ProductionBOMLine_PT."Line No.");
+      ProductionBOMCommentLine_LT.SETRANGE("Version Code",ProductionBOMLine_PT."Version Code");
+      IF ProductionBOMCommentLine_LT.FINDLAST THEN
+        NextCounter_L := ProductionBOMCommentLine_LT."Line No." + 10000
+      ELSE
+        NextCounter_L := 10000;
+
+      ExtendedTextLine_LT.RESET;
+      ExtendedTextLine_LT.SETRANGE("Table Name",ExtendedTextLine_LT."Table Name"::Item);
+      ExtendedTextLine_LT.SETRANGE("No.",ProductionBOMLine_PT."No.");
+      ExtendedTextLine_LT.SETRANGE("Language Code",'');
+      IF ExtendedTextLine_LT.FIND('-') THEN
+        REPEAT
+          CLEAR(ProductionBOMCommentLine_LT);
+          ProductionBOMCommentLine_LT.INIT;
+          ProductionBOMCommentLine_LT."Production BOM No." := ProductionBOMLine_PT."Production BOM No.";
+          ProductionBOMCommentLine_LT."BOM Line No." := ProductionBOMLine_PT."Line No.";
+          ProductionBOMCommentLine_LT."Version Code" := ProductionBOMLine_PT."Version Code";
+          ProductionBOMCommentLine_LT."Line No." := NextCounter_L;
+          NextCounter_L += 10000;
+          ProductionBOMCommentLine_LT.Comment := ExtendedTextLine_LT.Text;
+          ProductionBOMCommentLine_LT.INSERT;
+        UNTIL ExtendedTextLine_LT.NEXT = 0;
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion
+      BEDAV SF 19.03.15 Validate No. Prüfung ob Farb-/Größenmatrix angelegt ist
+      BEDAV LT 24.03.15 Field 5138681..5138682
+      BEDAV USC 22.07.15 Description 3: Text30 => Text65
+                         Description 2: Text30 => Text50
+      BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
+    }
     END.
   }
 }

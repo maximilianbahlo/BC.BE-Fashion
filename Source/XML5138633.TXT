@@ -1,0 +1,602 @@
+﻿OBJECT XMLport 5138633 Planning Setup Complete
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungseinrichtung komplett;
+               ENU=Planning Setup Complete];
+    DefaultFieldsValidation=No;
+    Format=Variable Text;
+  }
+  ELEMENTS
+  {
+    { [{DB2523BD-103E-4345-9801-AE8FD893F1A8}];  ;Root                ;Element ;Text     }
+
+    { [{FF62E0EB-28AD-4C3A-A638-7974E86CBD8B}];1 ;PlanningSetup       ;Element ;Table   ;
+                                                  SourceTable=Table5138637 }
+
+    { [{97270C94-016A-4F67-9D46-CE70D652ACC4}];2 ;SETUP_01            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::Index }
+
+    { [{60FB13AF-65B8-483C-ACF2-87E1403FC125}];2 ;SETUP_02            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::No. of Records for Warning }
+
+    { [{7C7B8F90-1285-4D75-AB58-89305D113570}];2 ;SETUP_03            ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Setup::Calc. Start Inventory }
+
+    { [{6F6CB6D7-76C2-4A67-907C-0B5CFD1A7B56}];2 ;SETUP_04            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Setup::No. Series }
+
+    { [{2B823056-C6EB-4C6E-8806-B2FB982DDF80}];2 ;SETUP_05            ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Setup::No Future Seasons }
+
+    { [{966CCAEA-56ED-4C8A-877C-0C1CC88BBDE9}];2 ;SETUP_06            ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Setup::Assume Reference Values }
+
+    { [{2BEF99F6-6F8A-42BD-8DCF-A48F07C6FF47}];2 ;SETUP_07            ;Element ;Field   ;
+                                                  DataType=DateFormula;
+                                                  SourceField=Planning Setup::Dateformula Outst. Orders }
+
+    { [{9A3C15CB-88D5-4608-B80E-2BDAE49C6145}];2 ;SETUP_08            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::Export Table No. }
+
+    { [{7F44EE31-1454-4AE7-BC5A-74A9F1E1A4C0}];2 ;SETUP_09            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::Date Field in Export Table }
+
+    { [{192042F2-B6B1-4119-950E-BEC3BDE34EDE}];2 ;SETUP_10            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::PK Field in Export Table }
+
+    { [{E2D5B733-4B21-4D84-8D01-FEF4EF001C85}];2 ;SETUP_11            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::Doc. No. Field in Export Table }
+
+    { [{3C84F63C-4E90-4298-8619-A6834DB47AE4}];2 ;SETUP_12            ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Setup::Export Season }
+
+    { [{DB42EF13-95BA-4FD0-A345-F4A647918B11}];2 ;SETUP_13            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Setup::Season Field in Export Table }
+
+    { [{27A7B791-8348-4586-B194-650D9BC8C180}];2 ;SETUP_14            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Setup::Default Layout Template }
+
+    { [{71BB74D9-D2A2-4749-BB61-22C77FD49FB8}];2 ;SETUP_15            ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Setup::Auto Filter On Level Changing }
+
+    { [{E2C6899D-6030-4262-A1BF-CEEC70E3F43B}];2 ;SETUP_16            ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Planning Setup::Default Calculation Type }
+
+    { [{13F47A38-6902-4DF1-AB4A-260A443B9188}];1 ;FinancialYear       ;Element ;Table   ;
+                                                  SourceTable=Table5138636 }
+
+    { [{E10F593B-85A1-4D02-819A-9E8DC6E345AC}];2 ;FY_01               ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Financial Year::Code }
+
+    { [{781C0D4D-8CCD-44DA-B20E-156A5C7996E2}];2 ;FY_02               ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Financial Year::Description }
+
+    { [{0069BAFA-A96B-474F-AB9B-7ED96957113E}];2 ;FY_03               ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Financial Year::Start Date }
+
+    { [{286A2689-8EBD-4450-80CB-064A1A7790FF}];2 ;FY_04               ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Financial Year::End Date }
+
+    { [{F08AF0C1-4C0C-434F-9304-FE0E320588CA}];1 ;PlanningLayoutTemplate;Element;Table  ;
+                                                  SourceTable=Table5138639 }
+
+    { [{F8B43A74-4C8D-45E9-8AE2-0FF0D82B03A0}];2 ;LAYOUT_01           ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Layout Template::Code }
+
+    { [{224DF466-C70E-4820-A687-A8DD152B343B}];2 ;LAYOUT_02           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Planning Layout Template::Description }
+
+    { [{30CDE7B8-CFB0-4563-B586-DE4EA1297BF4}];2 ;LAYOUT_03           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Amount }
+
+    { [{07D18971-E32B-4316-8EC6-76446391EEF8}];2 ;LAYOUT_04           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sal. Am. Difference % }
+
+    { [{FE843424-D890-4C0E-96A8-9D5178F3A8ED}];2 ;LAYOUT_05           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sal. Am. incl. Discount }
+
+    { [{013A8544-1A5C-4BA8-8C8D-E24F6B153E83}];2 ;LAYOUT_06           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Discount }
+
+    { [{6DF28F4B-84EE-41F0-803D-325E5C8080ED}];2 ;LAYOUT_07           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Discount % }
+
+    { [{B01EF405-63DF-4662-B867-15DD5283CA78}];2 ;LAYOUT_08           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Init. Inv. }
+
+    { [{23F463A9-6536-4FED-9C34-50A320070F71}];2 ;LAYOUT_09           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Closing Inv. }
+
+    { [{FD2B3A37-31CF-4C32-A9B3-D1949914F4A5}];2 ;LAYOUT_10           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Inv. Change }
+
+    { [{002168B1-20FA-4360-AE5C-2B92FB7307CA}];2 ;LAYOUT_11           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Gross Sales Pr. Reduction }
+
+    { [{6B653443-72FB-4B72-89C5-11E892FCB1ED}];2 ;LAYOUT_12           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Gross Sales Pr. Red. % }
+
+    { [{210753A9-B508-4ED5-84A8-79E00FD8E040}];2 ;LAYOUT_13           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Am. Purchase }
+
+    { [{316AFA7A-88F4-419B-976A-1D650CF7C982}];2 ;LAYOUT_14           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Sales Avg. Inv. }
+
+    { [{386AC6C7-ECCE-4956-8B6C-F88593AADE7D}];2 ;LAYOUT_15           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Sale }
+
+    { [{D5B49D05-DDFD-4E42-AFAA-8FAE44F609D8}];2 ;LAYOUT_16           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Sale Diff. % }
+
+    { [{CB52965C-5719-4C3D-ADA1-9C875067F86C}];2 ;LAYOUT_17           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Init. Inv. }
+
+    { [{116940CD-B35F-4806-AF0D-BA4143E15F6D}];2 ;LAYOUT_18           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Closing Inv. }
+
+    { [{98DDA7C7-4DDE-44F0-9C70-586F59653F49}];2 ;LAYOUT_19           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Inv. Change }
+
+    { [{446631D9-6BD0-43D6-9F67-34843D84B640}];2 ;LAYOUT_20           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Closing Inv. % }
+
+    { [{B08254C9-2A94-45DB-8E56-DB228B28336E}];2 ;LAYOUT_21           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Purchase }
+
+    { [{9619686F-15B0-4BD8-93FB-5066C4E3355E}];2 ;LAYOUT_22           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Qty. Avg. Inv. }
+
+    { [{D5B06217-992A-4A7E-BF99-B69A67C03475}];2 ;LAYOUT_23           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost of Sales }
+
+    { [{303ECB56-55DC-4E45-AD74-93EE6BE653CE}];2 ;LAYOUT_24           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost of Sales % }
+
+    { [{606EC750-5C58-4ECE-BAD8-B42BD2B75A43}];2 ;LAYOUT_25           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost Init. Inv. }
+
+    { [{152984E2-B84C-496C-8722-71016C018968}];2 ;LAYOUT_26           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost Closing Inv. }
+
+    { [{37460E54-25FD-4D0D-9EB3-338E94DCB92B}];2 ;LAYOUT_27           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost Inv. Change }
+
+    { [{B6702C3E-462B-412D-A7C6-187765DF537F}];2 ;LAYOUT_28           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost Am. Purchase }
+
+    { [{7AA6C9AC-33B1-44F0-B988-CE66F6B7C15F}];2 ;LAYOUT_29           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost Am. Purch. 1-5 }
+
+    { [{106E9719-5016-49F8-AB9D-76C4D673DAAF}];2 ;LAYOUT_30           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Cost Avg. Inv. }
+
+    { [{37C16062-212B-4957-8267-B02ABCDDD662}];2 ;LAYOUT_31           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan S.Price Sales }
+
+    { [{16D59C34-3019-4EBA-B84C-F37FD3F4CD04}];2 ;LAYOUT_32           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan S.Price incl. Discount }
+
+    { [{FB62E0BB-D49B-4FB7-8EF3-C539BE917E69}];2 ;LAYOUT_33           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan S.Price Purchase }
+
+    { [{C19C1BAD-3F3B-4309-8AE6-AE3E7CE376F7}];2 ;LAYOUT_34           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan S.Price Init. Inv. }
+
+    { [{2E5B3737-5A1F-48D4-B481-7C53C0B4F76A}];2 ;LAYOUT_35           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan S.Price Closing Inv. }
+
+    { [{AB2F67A2-F8D9-4AA6-B8C5-2AA92190964E}];2 ;LAYOUT_36           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan P.Price Sales }
+
+    { [{F46FC63C-6F35-4984-814F-3210966FE3FC}];2 ;LAYOUT_37           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan P.Price Purchase }
+
+    { [{586F950C-A0DB-4110-9154-168B8C4EB8FA}];2 ;LAYOUT_38           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan P.Price Init. Inv. }
+
+    { [{36EC62C4-FD07-42BA-936E-7F46CEB914A7}];2 ;LAYOUT_39           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan P.Price Closing Inv. }
+
+    { [{62BBB0F4-7267-4950-817F-D524DFF829D0}];2 ;LAYOUT_40           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Inv. Turnover }
+
+    { [{820477B2-E872-4467-ADEE-88F07F870581}];2 ;LAYOUT_41           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Calc. Sales % }
+
+    { [{EC6D4374-101E-4492-BB08-13490B67F3E4}];2 ;LAYOUT_42           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Calc. Sales incl. Disc. % }
+
+    { [{030949E2-9500-4464-B352-AF312BB1CF41}];2 ;LAYOUT_43           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Calc. Purchase % }
+
+    { [{667D43F9-128E-4305-B8F7-6B543D94D042}];2 ;LAYOUT_44           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Calc. Init. Inv. % }
+
+    { [{8095DBED-9A69-46A9-B0DB-CC610C015AB5}];2 ;LAYOUT_45           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Plan Calc. Closing Inv. % }
+
+    { [{A4DD0C10-71F2-4421-AEAF-85C554BEBC7A}];2 ;LAYOUT_46           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Amount }
+
+    { [{5ECB5D62-22D7-4D35-AD5E-D922E49376D6}];2 ;LAYOUT_47           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sal. Am. incl. Discount }
+
+    { [{81D1B5C6-1CA6-4F56-9CE5-584B6FD185E8}];2 ;LAYOUT_48           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Discount }
+
+    { [{929F8D8F-C5DD-4DA0-9A13-D07519E40EB9}];2 ;LAYOUT_49           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Discount % }
+
+    { [{F5734E1F-DCCB-4243-B010-DA821C382819}];2 ;LAYOUT_50           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Init. Inv. }
+
+    { [{7FEE605D-2095-4672-AD33-BE22C81DDF38}];2 ;LAYOUT_51           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Closing Inv. }
+
+    { [{892E3C2F-2F9E-404E-99B0-00DFD7C05672}];2 ;LAYOUT_52           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Inv. Change }
+
+    { [{73564091-A181-44E7-B3DA-3E80481A38C4}];2 ;LAYOUT_53           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Gross Sales Pr. Reduction }
+
+    { [{3FD4B6DA-3A4C-455A-AFB2-473086027B59}];2 ;LAYOUT_54           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Gross Sales Pr. Red. % }
+
+    { [{2A1AEE63-7A5F-4902-922B-BDB1FC188B84}];2 ;LAYOUT_55           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Am. Purchase }
+
+    { [{D6D87B9F-E372-42E9-987F-2951F03D62E3}];2 ;LAYOUT_56           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Sales Avg. Inv. }
+
+    { [{B8DD3701-C7D7-4369-815C-D854ECFC9978}];2 ;LAYOUT_57           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Sale }
+
+    { [{56BFCD10-5CFC-4C52-95DB-48EE89B06E40}];2 ;LAYOUT_58           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Init. Inv. }
+
+    { [{4E4315A5-253E-48B5-8B8B-02A637F789FA}];2 ;LAYOUT_59           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Closing Inv. }
+
+    { [{08E3EFB2-60F0-41EC-A658-91FB3C388026}];2 ;LAYOUT_60           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Inv. Change }
+
+    { [{C70B17B9-FD42-4CAE-8B72-828CA88DA4FF}];2 ;LAYOUT_61           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Closing Inv. % }
+
+    { [{10C8B58C-B138-47E1-8101-AF102FADA487}];2 ;LAYOUT_62           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Purchase }
+
+    { [{C1451594-B2AC-4DD0-902A-687E82374376}];2 ;LAYOUT_63           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Qty. Avg. Inv. }
+
+    { [{ABED9E67-9D72-47EE-AD52-A2EBA659B8D2}];2 ;LAYOUT_64           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Cost of Sales }
+
+    { [{73D20C37-95F2-4033-A640-BB0C85F72AA4}];2 ;LAYOUT_65           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Cost Init. Inv. }
+
+    { [{C2ED71E8-4799-4F90-8BE4-1B2D9DCEA377}];2 ;LAYOUT_66           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Cost Closing Inv. }
+
+    { [{AC1FE452-A309-41EA-994A-A38CE05E7EA1}];2 ;LAYOUT_67           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Cost Inv. Change }
+
+    { [{986DC40C-444D-4750-A2C7-640C25AF20AE}];2 ;LAYOUT_68           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Cost Val. Purchase }
+
+    { [{3CBB6FEA-28E9-4712-B2BE-E98ED250B387}];2 ;LAYOUT_69           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Cost Avg. Inv. }
+
+    { [{DD462702-553B-4BDA-8F67-CDE6A8E21980}];2 ;LAYOUT_70           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. S.Price Sales }
+
+    { [{F9837113-D51D-43A7-A9E1-C27742B78D05}];2 ;LAYOUT_71           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. S.Price incl. Discount }
+
+    { [{E8F2201E-BD72-45E4-A5D6-790EA1FBB586}];2 ;LAYOUT_72           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. S.Price Purchase }
+
+    { [{7D9764D1-A3CD-4450-A8E1-670FD831337C}];2 ;LAYOUT_73           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. S.Price Init. Inv. }
+
+    { [{E8C180E3-75E6-487A-AAE7-4A019B197B6A}];2 ;LAYOUT_74           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. S.Price Closing Inv. }
+
+    { [{9788C5C8-2350-4E87-A81E-F2D4EBB71C93}];2 ;LAYOUT_75           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. P.Price Sales }
+
+    { [{34D9601E-19B9-4FF1-9239-4B277DCB068D}];2 ;LAYOUT_76           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. P.Price Purchase }
+
+    { [{46E0D798-ABB9-4945-B9B6-F85D91B47473}];2 ;LAYOUT_77           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. P.Price Init. Inv. }
+
+    { [{CDECDE61-8C5C-4FDB-88C4-6F1F7D904293}];2 ;LAYOUT_78           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. P.Price Closing Inv. }
+
+    { [{2FB41B78-8B44-49F1-8870-CDB1AE5B2F22}];2 ;LAYOUT_79           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Inv. Turnover }
+
+    { [{46204D2E-E0B4-43B4-8F4B-CFE5EC2FDEEA}];2 ;LAYOUT_80           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Calc. Sales % }
+
+    { [{0AEF1F7F-7AAA-4D1A-85DC-1EEB9FCE7683}];2 ;LAYOUT_81           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Calc. Sales incl. Disc. % }
+
+    { [{5F998C74-6F18-44FC-A2CB-4D12B1280845}];2 ;LAYOUT_82           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Calc. Purchase % }
+
+    { [{E1055ADF-9B80-40C4-8308-D9DE29D09E9C}];2 ;LAYOUT_83           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Calc. Init. Inv. % }
+
+    { [{5631AF2E-51BD-4B05-9E54-C5B759CA0306}];2 ;LAYOUT_84           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Layout Template::Ref. Calc. Closing Inv. % }
+
+    { [{B9EC7E78-F1B8-4550-9A03-95110DEF66D3}];1 ;PlanningExportFieldreference;Element;Table;
+                                                  SourceTable=Table5138640 }
+
+    { [{87E2B075-35E0-4ACC-A91D-970309CE4AF4}];2 ;EXPORT_01           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Export Fieldreference::Export Field No. }
+
+    { [{D1D885AF-3A09-4099-B1A2-24218387F414}];2 ;EXPORT_02           ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Export Fieldreference::Cube Field No. }
+
+    { [{7505102D-1B03-408A-9338-FC696EB1D12A}];2 ;EXPORT_03           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Planning Export Fieldreference::Cube Field Description }
+
+    { [{4AFE1ACE-53E4-4636-B00D-37FBB103CF1E}];2 ;EXPORT_04           ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Planning Export Fieldreference::Export Field Description }
+
+    { [{4A08070A-1E1D-4DFA-BEE8-C5A9360DCDAA}];2 ;EXPORT_05           ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Export Fieldreference::Reverse Sign }
+
+    { [{FFABB5CA-6AEB-4D82-A865-7ADAF6BBAFE6}];1 ;PlanningLevel       ;Element ;Table   ;
+                                                  SourceTable=Table5138641 }
+
+    { [{27ADD678-25A1-4C82-B314-2AC1E7E1BD0C}];2 ;LEVEL_01            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Level::Index Code }
+
+    { [{F77C2B19-162C-491D-A4D4-BA1A57DCAC66}];2 ;LEVEL_02            ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Planning Level::Index Description }
+
+    { [{A4105028-B08B-4588-8BA9-25CB8C0C9198}];2 ;LEVEL_03            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Index Table No. }
+
+    { [{CD804137-6F5B-4E86-9545-A0CE10140350}];2 ;LEVEL_04            ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Level::Assigned to Index }
+
+    { [{8A53DC9F-3555-4F0D-8F3F-CC13EA274CE3}];2 ;LEVEL_05            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Primary Key Field No. }
+
+    { [{4AF38E2A-408B-425F-BF07-3FEAD0C8AB6D}];2 ;LEVEL_06            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Description Field No. }
+
+    { [{8D2DD706-C09C-45B7-AD38-5DE9C2807A7E}];2 ;LEVEL_07            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Planning Statistic Field }
+
+    { [{1CDE3ECD-0C5D-45E6-878D-5A696045A3AA}];2 ;LEVEL_08            ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Level::Activated }
+
+    { [{3CD97402-05BF-4625-8DBF-2DC9C0E3DD92}];2 ;LEVEL_09            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Export Field No. }
+
+    { [{AE9BE461-8B77-4F63-B7CE-AE99AAA212AE}];2 ;LEVEL_10            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Fash. Stat. Entry Field }
+
+    { [{44973E53-CDEB-48D1-9AE8-E2F962E4BB8F}];2 ;LEVEL_11            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Planning Level::Assigned to Index Field No. }
+
+    { [{509A9845-5799-47CC-B43F-27A88302BD05}];2 ;LEVEL_12            ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Planning Level::Description in Document }
+
+    { [{C551D3E8-F91A-40E1-8CB2-C448F7511C80}];1 ;PlanningType        ;Element ;Table   ;
+                                                  SourceTable=Table5138648 }
+
+    { [{F3E6438B-8708-464F-9511-9A9E627BCCEA}];2 ;TYPE_01             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Code }
+
+    { [{99D4E760-1DF0-405F-85AB-F9D1FFF89B8F}];2 ;TYPE_02             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Planning Type::Description }
+
+    { [{68BBD74F-6455-4625-A509-448C250C9768}];2 ;TYPE_03             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Type::Write Planning Entries }
+
+    { [{FDE543D7-8050-4AB1-98D0-A630B6319167}];2 ;TYPE_04             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Layout Template }
+
+    { [{BC03CB8D-B245-4B2E-AC77-2F681E92875C}];2 ;TYPE_05             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Type::Company Plan }
+
+    { [{5133F5EB-52CC-4311-8B52-A8C6B595B004}];2 ;TYPE_06             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Type::Purchase Plan }
+
+    { [{D3CA8345-87D7-49C7-A583-1CA12CAB3DB1}];2 ;TYPE_07             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Level1 }
+
+    { [{1996E305-6DFF-4E5B-BEB5-D03B215C78F6}];2 ;TYPE_08             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Level2 }
+
+    { [{3C7C7360-97E2-4FF5-AD49-5008BE87B73D}];2 ;TYPE_09             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Level3 }
+
+    { [{A50EF893-9F07-465C-8DFE-7E6533CF0F58}];2 ;TYPE_10             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Level4 }
+
+    { [{1FC48364-9EC9-478F-A02A-409A535D45BE}];2 ;TYPE_11             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Level5 }
+
+    { [{50C904D9-D5C0-4E43-B4BE-4FC9AE31ACA5}];2 ;TYPE_12             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Planning Type::Level6 }
+
+    { [{A829D3C2-2AC7-4B45-80E5-EB87794753B6}];2 ;TYPE_13             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Type::Use Date Level }
+
+    { [{23D99E2E-9962-4C62-9030-FDC212DEA440}];2 ;TYPE_14             ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Planning Type::Starting Level }
+
+    { [{563115FB-E446-4293-8F2B-BE43893CEB2B}];2 ;TYPE_15             ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Planning Type::Auto Filter On Level Changing }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

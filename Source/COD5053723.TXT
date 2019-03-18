@@ -1,0 +1,330 @@
+﻿OBJECT Codeunit 5053723 POS Lookup Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.17;
+    Time=17:14:25;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TableInstanceMgt_GC@1117300000 : Codeunit 5053348;
+
+    PROCEDURE EvaluateLookupStatus@1117300000() : Text;
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+
+      IF TableInstanceMgt_GC.GetReceipt(Receipt_LT) THEN BEGIN
+        CASE Receipt_LT."Action Type" OF
+          Receipt_LT."Action Type"::"Cash Account Book":
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type": EXIT(FORMAT(TenderLookup));
+            END;
+
+          Receipt_LT."Action Type"::Changing:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::"Discount Code": EXIT(NewPriceReasonLookup);
+              Receipt_LT."Line Type"::Salesperson: EXIT(SalespersonLookup);
+            END;
+
+          Receipt_LT."Action Type"::Diff:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type": EXIT(FORMAT(TenderLookup));
+            END;
+
+          Receipt_LT."Action Type"::Login:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::Cashier,
+              Receipt_LT."Line Type"::Salesperson: EXIT(SalespersonLookup);
+              Receipt_LT."Line Type"::Customer: EXIT(CustomerLookup);
+            END;
+
+          Receipt_LT."Action Type"::Discount:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::"Discount Code": EXIT(DiscountReasonLookup);
+              Receipt_LT."Line Type"::Salesperson : EXIT(EmployeeLookup);
+            END;
+
+          Receipt_LT."Action Type"::Payment:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::Tender: EXIT(FORMAT(TenderLookup));
+              Receipt_LT."Line Type"::"V-No.": EXIT(FORMAT(VoucherLookup));
+            END;
+
+          Receipt_LT."Action Type"::Sale:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::Idno: EXIT(ItemLookup);
+              Receipt_LT."Line Type"::EANCode: EXIT(VariantLookup);
+            END;
+
+          Receipt_LT."Action Type"::Services:
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::Text: EXIT(ServiceLookup);
+            END;
+
+          Receipt_LT."Action Type"::"Selection Slip":
+            CASE Receipt_LT."Line Type" OF
+              Receipt_LT."Line Type"::Idno: EXIT(ItemLookup);
+              Receipt_LT."Line Type"::EANCode: EXIT(VariantLookup);
+              Receipt_LT."Line Type"::Customer: EXIT(CustomerLookup);
+            END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SalespersonLookup@1117300002() : Code[10];
+    VAR
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      Salesperson_LT@1117300000 : Record 5053305;
+    BEGIN
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      Salesperson_LT.LOCKTABLE;
+      Salesperson_LT.SETRANGE(Blocked, FALSE);
+      Salesperson_LT.SETFILTER("Regular Branch", '%1|%2', CashRegisterSetup_LT.Location, '');
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053620, Salesperson_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Salesperson_LT.Code);
+      END;
+    END;
+
+    PROCEDURE ItemLookup@1117300003() : Code[20];
+    VAR
+      Item_LT@65601 : Record 27;
+      Page_LP@65600 : Page 5053621;
+    BEGIN
+
+      COMMIT;
+      Page_LP.RUNMODAL;
+      Page_LP.GETRECORD(Item_LT);
+      IF Page_LP.GetResult THEN
+        EXIT(Item_LT."No.");
+    END;
+
+    PROCEDURE ServiceLookup@1117300001() : Code[20];
+    VAR
+      Service_LT@1117300000 : Record 5053267;
+    BEGIN
+
+      Service_LT.LOCKTABLE;
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053622, Service_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Service_LT.Code);
+      END;
+    END;
+
+    PROCEDURE DiscountReasonLookup@1117300004() : Code[10];
+    VAR
+      DiscountReason_LT@1117300000 : Record 5053258;
+    BEGIN
+
+      DiscountReason_LT.LOCKTABLE;
+      DiscountReason_LT.SETRANGE("Price Change Type", DiscountReason_LT."Price Change Type"::Discount);
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053623, DiscountReason_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(DiscountReason_LT."Discount Code");
+      END;
+    END;
+
+    PROCEDURE ReduceReasonLookup@1117300009() : Code[10];
+    VAR
+      DiscountReason_LT@1117300000 : Record 5053258;
+    BEGIN
+
+      DiscountReason_LT.LOCKTABLE;
+      DiscountReason_LT.SETRANGE("Price Change Type", DiscountReason_LT."Price Change Type"::Reduce);
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053623, DiscountReason_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(DiscountReason_LT."Discount Code");
+      END;
+    END;
+
+    PROCEDURE NewPriceReasonLookup@1117300010() : Code[10];
+    VAR
+      DiscountReason_LT@1117300000 : Record 5053258;
+    BEGIN
+
+      DiscountReason_LT.LOCKTABLE;
+      DiscountReason_LT.SETRANGE("Price Change Type", DiscountReason_LT."Price Change Type"::"New Sales Price");
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053623, DiscountReason_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(DiscountReason_LT."Discount Code");
+      END;
+    END;
+
+    PROCEDURE CustomerLookup@1117300005() : Code[20];
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+      Customer_LT@1117300001 : Record 18;
+      Contact_LT@1117300002 : Record 5050;
+    BEGIN
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      CASE CashRegisterSetup_LT."Customer Type" OF
+        CashRegisterSetup_LT."Customer Type"::Customer:
+        BEGIN
+          Customer_LT.LOCKTABLE;
+
+          COMMIT;
+          IF PAGE.RUNMODAL(5053624, Customer_LT) = ACTION::LookupOK THEN BEGIN
+            EXIT(Customer_LT."No.");
+          END;
+        END;
+
+        CashRegisterSetup_LT."Customer Type"::Contact:
+        BEGIN
+          Contact_LT.LOCKTABLE;
+
+          COMMIT;
+          IF PAGE.RUNMODAL(5053625, Contact_LT) = ACTION::LookupOK THEN BEGIN
+            EXIT(Contact_LT."No.");
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE TenderLookup@1117300006() : Integer;
+    VAR
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      Tender_LT@1117300000 : Record 5053256;
+    BEGIN
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      Tender_LT.LOCKTABLE;
+      Tender_LT.SETRANGE(Branch, CashRegisterSetup_LT.Location);
+      Tender_LT.SETRANGE(POS, CashRegisterSetup_LT.POS);
+      Tender_LT.SETRANGE(Allowed, TRUE);
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053626, Tender_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Tender_LT.Tender);
+      END;
+    END;
+
+    PROCEDURE VariantLookup@1117300007() : Code[10];
+    VAR
+      Variant_LT@1117300000 : Record 5401;
+      FormTextInfo2_LT@1117300001 : Record 5053513;
+    BEGIN
+
+      TableInstanceMgt_GC.GetFormTextInfo2(FormTextInfo2_LT);
+
+      Variant_LT.LOCKTABLE;
+      Variant_LT.SETRANGE("Item No.", FormTextInfo2_LT.Filter);
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053627, Variant_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Variant_LT.Code);
+      END;
+    END;
+
+    PROCEDURE VoucherLookup@65600() : Code[20];
+    VAR
+      Voucher_LT@65600 : Record 5053259;
+      CashRegisterSetup_LT@65601 : Record 5053250;
+    BEGIN
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      IF NOT CashRegisterSetup_LT."Use Voucher List" THEN
+        EXIT;
+
+      Voucher_LT.LOCKTABLE;
+      Voucher_LT.SETFILTER("Amount left",'>0');
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053628, Voucher_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Voucher_LT."Voucher No.");
+      END;
+    END;
+
+    PROCEDURE TenderCardLookup@65601() : Integer;
+    VAR
+      CashRegisterSetup_LT@1117300001 : Record 5053250;
+      Tender_LT@1117300000 : Record 5053256;
+    BEGIN
+
+      TableInstanceMgt_GC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      Tender_LT.LOCKTABLE;
+      Tender_LT.SETRANGE(Branch, CashRegisterSetup_LT.Location);
+      Tender_LT.SETRANGE(POS, CashRegisterSetup_LT.POS);
+      Tender_LT.SETRANGE(Allowed, TRUE);
+      Tender_LT.SETRANGE(Tender_LT."Tender Group",Tender_LT."Tender Group"::Card);
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053626, Tender_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Tender_LT.Tender);
+      END;
+    END;
+
+    PROCEDURE EmployeeLookup@65602() : Code[20];
+    VAR
+      Employee_LT@1117300000 : Record 5200;
+    BEGIN
+
+      Employee_LT.LOCKTABLE;
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053629, Employee_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Employee_LT."No.");
+      END;
+    END;
+
+    PROCEDURE ReceiptLookup@1117300008() : Integer;
+    VAR
+      Receipt_LT@1117300000 : Record 5053252;
+      Process_LT@1117300001 : Record 5053253;
+    BEGIN
+
+      TableInstanceMgt_GC.GetProcess(Process_LT);
+
+      Receipt_LT.SETRANGE(Location, Process_LT.Location);
+      Receipt_LT.SETRANGE(POS, Process_LT.POS);
+      Receipt_LT.SETRANGE("POS Process No.", Process_LT."POS Process No.");
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053630, Receipt_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(Receipt_LT."Receipt No.");
+      END;
+    END;
+
+    PROCEDURE ReturnReason@1117300011() : Code[10];
+    VAR
+      ReturnReason_LT@1117300000 : Record 6635;
+    BEGIN
+      // TC100059
+
+      ReturnReason_LT.LOCKTABLE;
+
+      COMMIT;
+      IF PAGE.RUNMODAL(5053631, ReturnReason_LT) = ACTION::LookupOK THEN BEGIN
+        EXIT(ReturnReason_LT.Code);
+      END;
+    END;
+
+    BEGIN
+    {
+
+      TC100001
+      TC100059
+    }
+    END.
+  }
+}
+

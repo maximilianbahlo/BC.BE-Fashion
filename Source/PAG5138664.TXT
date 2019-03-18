@@ -1,0 +1,385 @@
+﻿OBJECT Page 5138664 Planning Statistic Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planung Statistik Karte;
+               ENU=Planning Statistic Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138652;
+    DataCaptionExpr='';
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 PlanStat_GTT.INIT;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5079200;1;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filters];
+                GroupType=Group }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date filter];
+                SourceExpr=DateFilter_G;
+                OnValidate=BEGIN
+                             UpdateValues();
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Landfilter;
+                           ENU=Country filter];
+                SourceExpr=CountryFilter_G;
+                TableRelation=Country/Region;
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Lagerortfilter;
+                           ENU=Location filter];
+                SourceExpr=LocFilter_G;
+                TableRelation=Location;
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 1117300013;2;Field  ;
+                CaptionML=[DEU=Markenfilter;
+                           ENU=Brand filter];
+                SourceExpr=BrandFilter_G;
+                TableRelation=Brand;
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 1117300010;2;Field  ;
+                CaptionML=[DEU=Abteilungsfilter;
+                           ENU=Division filter];
+                SourceExpr=DivisFilter_G;
+                TableRelation=Division;
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 1117300009;2;Field  ;
+                CaptionML=[DEU=Hauptwarengruppenfilter;
+                           ENU=Main waregroup filter];
+                SourceExpr=MainWGFilter_G;
+                TableRelation="Main Waregroup";
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 5079201;2;Field     ;
+                CaptionML=DEU=Warengruppenfilter;
+                SourceExpr=ItemCatFilter_G;
+                TableRelation="Item Category";
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 1117300011;2;Field  ;
+                CaptionML=[DEU=Saisonfilter;
+                           ENU=" Season filter"];
+                SourceExpr=SeasonFilter_G;
+                TableRelation=Season;
+                OnValidate=BEGIN
+                             UpdateValues();
+                           END;
+                            }
+
+    { 1904896101;1;Group  ;
+                Name=Planning Entries;
+                CaptionML=[DEU=Planungsposten;
+                           ENU=Planning Entries];
+                GroupType=Group }
+
+    { 5079204;2;Group     ;
+                Name=SalesAmount;
+                CaptionML=DEU=VK;
+                GroupType=Group }
+
+    { 42  ;3   ;Field     ;
+                CaptionML=[DEU=Umsatz VK;
+                           ENU=Gross Sales Amount];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Gross Sales Amount";
+                Editable=false }
+
+    { 48  ;3   ;Field     ;
+                CaptionML=[DEU=Einkauf Wert VK;
+                           ENU=Sales Am. Purchase];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Sales Am. Purchase";
+                Editable=false }
+
+    { 54  ;3   ;Field     ;
+                CaptionML=[DEU=Bestand Wert VK;
+                           ENU=Sales Closing Inv.];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Sales Closing Inv.";
+                Editable=false }
+
+    { 56  ;3   ;Field     ;
+                CaptionML=[DEU=Abschriften;
+                           ENU=Gross Sales Pr. Reduction];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Gross Sales Pr. Reduction";
+                Editable=false }
+
+    { 58  ;3   ;Field     ;
+                CaptionML=[DEU=Rabatte Brutto;
+                           ENU=Sal. Am. Discount];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Sal. Am. Discount";
+                Editable=false }
+
+    { 5079203;2;Group     ;
+                Name=CostAmount;
+                CaptionML=DEU=EK;
+                GroupType=Group }
+
+    { 40  ;3   ;Field     ;
+                CaptionML=[DEU=Umsatz EK;
+                           ENU=Cost Of Sales];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Cost Of Sales";
+                Editable=false }
+
+    { 46  ;3   ;Field     ;
+                CaptionML=[DEU=Einkauf Wert EK;
+                           ENU=Cost Am. Purchase];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Cost Am. Purchase";
+                Editable=false }
+
+    { 52  ;3   ;Field     ;
+                CaptionML=[DEU=Bestand Wert EK;
+                           ENU=Cost Closing Inv.];
+                DecimalPlaces=0:0;
+                SourceExpr="OTB Cost Closing Inv.";
+                Editable=false }
+
+    { 1117300019;2;Group  ;
+                Name=Quantity;
+                CaptionML=[DEU=Mengen;
+                           ENU=Planning Entries];
+                GroupType=Group }
+
+    { 38  ;3   ;Field     ;
+                CaptionML=[DEU=Verkauf Menge;
+                           ENU=Sale Quantity];
+                SourceExpr="OTB Sales Quantity";
+                Editable=false }
+
+    { 44  ;3   ;Field     ;
+                CaptionML=[DEU=Einkauf Menge;
+                           ENU=Qty. Purchase];
+                SourceExpr="OTB Qty. Purchase";
+                Editable=false }
+
+    { 50  ;3   ;Field     ;
+                CaptionML=[DEU=Bestand Menge;
+                           ENU=Qty. Closing Inv.];
+                SourceExpr="OTB Qty. Closing Inv.";
+                Editable=false }
+
+    { 1900437901;1;Group  ;
+                CaptionML=[DEU=Statistikposten;
+                           ENU=Statistic Entries];
+                Visible=false }
+
+    { 1117300020;2;Group  ;
+                CaptionML=[DEU=Statistikposten;
+                           ENU=Statistic Entries] }
+
+    { 62  ;3   ;Field     ;
+                CaptionML=DEU=FSE Umsatz Menge;
+                SourceExpr=PlanStat_GTT."FSE Sale Quantity";
+                Editable=false }
+
+    { 64  ;3   ;Field     ;
+                CaptionML=DEU=FSE Umsatz EK;
+                SourceExpr=PlanStat_GTT."FSE Sale Value (Cost)";
+                Editable=false }
+
+    { 66  ;3   ;Field     ;
+                CaptionML=DEU=FSE Umsatz VK;
+                SourceExpr=PlanStat_GTT."FSE Sale Value";
+                Editable=false }
+
+    { 68  ;3   ;Field     ;
+                CaptionML=DEU=FSE Einkauf Menge;
+                SourceExpr=PlanStat_GTT."FSE Purchase Quantity";
+                Editable=false }
+
+    { 70  ;3   ;Field     ;
+                CaptionML=DEU=FSE Einkauf EK;
+                SourceExpr=PlanStat_GTT."FSE Purchase Value (Cost)";
+                Editable=false }
+
+    { 72  ;3   ;Field     ;
+                CaptionML=DEU=FSE Einkauf VK;
+                SourceExpr=PlanStat_GTT."FSE Purchase Value";
+                Editable=false }
+
+    { 74  ;3   ;Field     ;
+                CaptionML=DEU=FSE Bestand Menge;
+                SourceExpr=PlanStat_GTT."FSE Inventory Quantity";
+                Editable=false }
+
+    { 76  ;3   ;Field     ;
+                CaptionML=DEU=FSE Bestand EK;
+                SourceExpr=PlanStat_GTT."FSE Inventory Value (Cost)";
+                Editable=false }
+
+    { 78  ;3   ;Field     ;
+                CaptionML=DEU=FSE Bestand VK;
+                SourceExpr=PlanStat_GTT."FSE Inventory Value";
+                Editable=false }
+
+    { 82  ;3   ;Field     ;
+                CaptionML=DEU=FSE Rabatt;
+                DecimalPlaces=0:0;
+                SourceExpr=PlanStat_GTT."FSE Gross Discount";
+                Editable=false }
+
+    { 80  ;3   ;Field     ;
+                CaptionML=DEU=FSE Abschrift;
+                SourceExpr=PlanStat_GTT."FSE G.S.P. Reduction";
+                Editable=false }
+
+    { 1117300021;3;Field  ;
+                CaptionML=DEU=FSE Preisänderungen;
+                DecimalPlaces=0:0;
+                SourceExpr=PlanStat_GTT."FSE Change in GS-Prices";
+                Editable=false }
+
+    { 1119402000;2;Group  ;
+                CaptionML=[DEU=Orderstatistik;
+                           ENU=Order Statistic] }
+
+    { 1119402001;3;Field  ;
+                CaptionML=DEU=PSE Restbestellmenge;
+                DecimalPlaces=0:0;
+                SourceExpr="PSE Outstanding Qty.";
+                Editable=FALSE }
+
+    { 1119402003;3;Field  ;
+                CaptionML=DEU=PSE Restbestellbetrag VK;
+                DecimalPlaces=0:0;
+                SourceExpr="PSE Outst. Gross Sal. Amt.";
+                Editable=FALSE }
+
+    { 1119402005;3;Field  ;
+                CaptionML=DEU=PSE Restbestellbetrag EK;
+                DecimalPlaces=0:0;
+                SourceExpr="PSE Outstanding Amount";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      PlanStat_GTT@5079200 : TEMPORARY Record 5138652;
+      DateFilter_G@5079201 : Text;
+      LocFilter_G@5079202 : Text;
+      BrandFilter_G@5079203 : Text;
+      DivisFilter_G@5079204 : Text;
+      MainWGFilter_G@5079205 : Text;
+      ItemCatFilter_G@5079206 : Text;
+      SeasonFilter_G@5079207 : Text;
+      CountryFilter_G@5079208 : Text;
+
+    PROCEDURE UpdateValues@5079200();
+    BEGIN
+      PlanStat_GTT.RESET;
+      PlanStat_GTT.SETFILTER(DateFilter, DateFilter_G);
+      PlanStat_GTT.SETFILTER(LocFilter, LocFilter_G);
+      PlanStat_GTT.SETFILTER(ItemCatFilter, ItemCatFilter_G);
+      PlanStat_GTT.SETFILTER(SeasonFilter, SeasonFilter_G);
+      PlanStat_GTT.SETFILTER(CountryFilter, CountryFilter_G);
+      PlanStat_GTT.SETFILTER(DivisFilter, DivisFilter_G);
+      PlanStat_GTT.SETFILTER(MainWGFilter, MainWGFilter_G);
+      PlanStat_GTT.SETFILTER(BrandFilter, BrandFilter_G);
+
+      PlanStat_GTT.CALCFIELDS("FSE Sale Quantity",
+                              "FSE Sale Value (Cost)",
+                              "FSE Sale Value",
+                              "FSE Purchase Quantity",
+                              "FSE Purchase Value (Cost)",
+                              "FSE Purchase Value",
+                              "FSE Inventory Quantity",
+                              "FSE Inventory Value (Cost)",
+                              "FSE Inventory Value",
+                              "FSE G.S.P. Reduction",
+                              "FSE Gross Discount",
+                              "FSE Change in GS-Prices",
+                              "FSE Adjmt. Quantity",
+                              "FSE Adjmt. Value (Cost)",
+                              "FSE Adjmt. Value",
+
+                              "PSE Outstanding Qty.",
+                              "PSE Outst. Gross Sal. Amt.",
+                              "PSE Outstanding Amount"
+                              );
+
+
+
+
+
+      RESET;
+      SETFILTER(DateFilter, DateFilter_G);
+      SETFILTER(LocFilter, LocFilter_G);
+      SETFILTER(ItemCatFilter, ItemCatFilter_G);
+      SETFILTER(SeasonFilter, SeasonFilter_G);
+      SETFILTER(CountryFilter, CountryFilter_G);
+      SETFILTER(DivisFilter, DivisFilter_G);
+      SETFILTER(MainWGFilter, MainWGFilter_G);
+      SETFILTER(BrandFilter, BrandFilter_G);
+      CALCFIELDS("OTB Sales Quantity"
+                ,"OTB Cost Of Sales"
+                ,"OTB Gross Sales Amount"
+                ,"OTB Qty. Purchase"
+                ,"OTB Cost Am. Purchase"
+                ,"OTB Sales Am. Purchase"
+                ,"OTB Qty. Closing Inv."
+                ,"OTB Cost Closing Inv."
+                ,"OTB Sales Closing Inv."
+                ,"OTB Gross Sales Pr. Reduction"
+                ,"OTB Qty. Init. Inv."
+                ,"OTB Cost Init. Inv."
+                ,"OTB Sales Init. Inv."
+                ,"OTB Sal. Am. Discount"
+                );
+
+
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

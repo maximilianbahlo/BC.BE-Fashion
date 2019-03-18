@@ -1,0 +1,37 @@
+﻿OBJECT Table 5079266 Ship. Ag. Label URL
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,SAL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zusteller Label URL;
+               ENU=Shipment Agent Label URL];
+    LookupPageID=Page5079434;
+    DrillDownPageID=Page5079434;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 20  ;   ;URL                 ;Text250       ;CaptionML=[DEU=URL;
+                                                              ENU=URL] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

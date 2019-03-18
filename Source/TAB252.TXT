@@ -216,6 +216,10 @@
 
                                                    CaptionML=[DEU=Lagerverbrauchskonto (Interim);
                                                               ENU=COGS Account (Interim)] }
+    { 5483207;;Installment Account ;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Ratenzahlungskonto;
+                                                              ENU=Installment Account];
+                                                   Description=INS }
     { 99000752;;Direct Cost Applied Account;Code20;TableRelation="G/L Account";
                                                    OnValidate=BEGIN
                                                                 CheckGLAcc("Direct Cost Applied Account");
@@ -303,6 +307,16 @@
     END;
 
     BEGIN
+    {
+
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  01.11.08   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
     END.
   }
 }

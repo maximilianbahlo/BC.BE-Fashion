@@ -1,0 +1,223 @@
+﻿OBJECT Codeunit 90204 SQL Mig. UPG 5.0 - 2017
+{
+  OBJECT-PROPERTIES
+  {
+    Date=17.05.17;
+    Time=14:44:07;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            SQLMigrationSetup_LT@5079200 : Record 90203;
+          BEGIN
+            SQLMigrationSetup_LT.GET;
+            SQLMigrationSetup_LT.TESTFIELD("Default Target Company");
+            SetFieldMappings(SQLMigrationSetup_LT."Default Target Company");
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE SetFieldMappings@5079200(TargetCompany_P@5079200 : Text);
+    VAR
+      FieldMapping_LT@5079201 : Record 90200;
+      GeneralLedgerSetup_LT@5079202 : Record 98;
+    BEGIN
+      UpdateFieldMapping(TargetCompany_P,27,'Replenishment System',FieldMapping_LT."Field Mapping Type"::Expression,'case when Tbl.[Replenishment System] = 2 then 0 else Tbl.[Replenishment System] end','','');
+      UpdateFieldMapping(TargetCompany_P,27,'Next Counting Start Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Next Counting Period] = '''') or (len(Tbl.[Next Counting Period]) != 22) then ''01.01.1753'' else '+
+        '(case when charindex(''..'',Tbl.[Next Counting Period]) != 11 then ''01.01.1753'' else left(Tbl.[Next Counting Period],10) end) end','','');
+      UpdateFieldMapping(TargetCompany_P,27,'Next Counting End Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Next Counting Period] = '''') or (len(Tbl.[Next Counting Period]) != 22) then ''01.01.1753'' else '+
+        '(case when charindex(''..'',Tbl.[Next Counting Period]) != 11 then ''01.01.1753'' else right(Tbl.[Next Counting Period],10) end) end','','');
+
+      { Bei LF nicht verwendet
+      UpdateFieldMapping(TargetCompany_P,27,'Item Category Code',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Product Group Code] != '''' then Tbl.[Product Group Code] else Tbl.[Item Category Code] end','','');
+      }
+
+      UpdateFieldMapping(TargetCompany_P,32,'Order Type',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when ILE.[Prod_ Order No_] != '''' then 1 when ILE.[Transfer Order No_] != '''' then 2 when ILE.[Service Order No_] != '''' then 3 else 0 end ' +
+        'From %SRC_T32% AS ILE where ILE.[Entry No_] = Tbl.[Entry No_]','','');
+      UpdateFieldMapping(TargetCompany_P,32,'Order No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when I.[Prod_ Order No_] != '''' then I.[Prod_ Order No_] when I.[Transfer Order No_] != '''' then I.[Transfer Order No_] ' +
+        'when I.[Service Order No_] != '''' then I.[Service Order No_] else '''' end From %SRC_T32% I where I.[Entry No_] = Tbl.[Entry No_]','','');
+      UpdateFieldMapping(TargetCompany_P,32,'Order Line No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when ILE.[Prod_ Order Line No_] != 0 then ILE.[Prod_ Order Line No_] else 0 end From %SRC_T32% AS ILE where ILE.[Entry No_] = Tbl.[Entry No_]','','');
+
+      UpdateFieldMapping(TargetCompany_P,39,'Outstanding Amt_ Ex_ VAT (LCY)',FieldMapping_LT."Field Mapping Type"::Expression,
+        'ROUND(Tbl.[Outstanding Amount (LCY)] / (1 + Tbl.[VAT %] / 100),2)','','');
+      UpdateFieldMapping(TargetCompany_P,39,'A_ Rcd_ Not Inv_ Ex_ VAT (LCY)',FieldMapping_LT."Field Mapping Type"::Expression,
+        'ROUND(Tbl.[Amt_ Rcd_ Not Invoiced (LCY)] / (1 + Tbl.[VAT %] / 100),2)','','');
+
+      UpdateFieldMapping(TargetCompany_P,77,'Use for Email Attachment',FieldMapping_LT."Field Mapping Type"::Initialize,'','1','');
+
+      UpdateFieldMapping(TargetCompany_P,83,'Order Type',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when I.[Prod_ Order No_] != '''' then 1 when I.[Transfer Order No_] != '''' then 2 when I.[Service Order No_] != '''' then 3 else 0 end ' +
+        'From %SRC_T83% I where I.[Journal Template Name] = Tbl.[Journal Template Name] AND I.[Journal Batch Name] = Tbl.[Journal Batch Name] AND ' +
+        'I.[Line No_] = Tbl.[Line No_]','','');
+      UpdateFieldMapping(TargetCompany_P,83,'Order No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when I.[Prod_ Order No_] != '''' then I.[Prod_ Order No_] when I.[Transfer Order No_] != '''' then I.[Transfer Order No_] ' +
+        'when I.[Service Order No_] != '''' then I.[Service Order No_] else '''' end From %SRC_T83% I where I.[Journal Template Name] = Tbl.[Journal Template Name] AND ' +
+        'I.[Journal Batch Name] = Tbl.[Journal Batch Name] AND I.[Line No_] = Tbl.[Line No_]','','');
+      UpdateFieldMapping(TargetCompany_P,83,'Order Line No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when I.[Prod_ Order Line No_] != 0 then I.[Prod_ Order Line No_] else 0 end ' +
+        'From %SRC_T83% I where I.[Journal Template Name] = Tbl.[Journal Template Name] AND I.[Journal Batch Name] = Tbl.[Journal Batch Name] AND ' +
+        'I.[Line No_] = Tbl.[Line No_]','','');
+
+      UpdateFieldMapping(TargetCompany_P,112,'Cust_ Ledger Entry No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'select CLE.[Entry No_] From %SRC_T21% AS CLE Where CLE.[Document Type] = 2 and CLE.[Document No_] = Tbl.[No_]','','');
+
+      UpdateFieldMapping(TargetCompany_P,114,'Cust_ Ledger Entry No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'select CLE.[Entry No_] From %SRC_T21% AS CLE Where CLE.[Document Type] = 3 and CLE.[Document No_] = Tbl.[No_]','','');
+
+      UpdateFieldMapping(TargetCompany_P,122,'Vendor Ledger Entry No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'select VLE.[Entry No_] From %SRC_T25% AS VLE Where VLE.[Document Type] = 2 and VLE.[Document No_] = Tbl.[No_]','','');
+
+      UpdateFieldMapping(TargetCompany_P,124,'Vendor Ledger Entry No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'select VLE.[Entry No_] From %SRC_T25% AS VLE Where VLE.[Document Type] = 3 and VLE.[Document No_] = Tbl.[No_]','','');
+
+      GeneralLedgerSetup_LT.GET;
+      IF GeneralLedgerSetup_LT."Shortcut Dimension 3 Code" <> '' THEN
+        UpdateFieldMapping(TargetCompany_P,349,'Global Dimension No.',FieldMapping_LT."Field Mapping Type"::Expression,
+          'case when Tbl.[Dimension Code] = ' + GeneralLedgerSetup_LT."Shortcut Dimension 3 Code" + ' then 3 else Tbl.[Dimension Code] end','','');
+      IF GeneralLedgerSetup_LT."Shortcut Dimension 4 Code" <> '' THEN
+        UpdateFieldMapping(TargetCompany_P,349,'Global Dimension No.',FieldMapping_LT."Field Mapping Type"::Expression,
+          'case when Tbl.[Dimension Code] = ' + GeneralLedgerSetup_LT."Shortcut Dimension 4 Code" + ' then 4 else Tbl.[Dimension Code] end','','');
+      IF GeneralLedgerSetup_LT."Shortcut Dimension 5 Code" <> '' THEN
+        UpdateFieldMapping(TargetCompany_P,349,'Global Dimension No.',FieldMapping_LT."Field Mapping Type"::Expression,
+          'case when Tbl.[Dimension Code] = ' + GeneralLedgerSetup_LT."Shortcut Dimension 5 Code" + ' then 5 else Tbl.[Dimension Code] end','','');
+      IF GeneralLedgerSetup_LT."Shortcut Dimension 6 Code" <> '' THEN
+        UpdateFieldMapping(TargetCompany_P,349,'Global Dimension No.',FieldMapping_LT."Field Mapping Type"::Expression,
+          'case when Tbl.[Dimension Code] = ' + GeneralLedgerSetup_LT."Shortcut Dimension 6 Code" + ' then 6 else Tbl.[Dimension Code] end','','');
+      IF GeneralLedgerSetup_LT."Shortcut Dimension 7 Code" <> '' THEN
+        UpdateFieldMapping(TargetCompany_P,349,'Global Dimension No.',FieldMapping_LT."Field Mapping Type"::Expression,
+          'case when Tbl.[Dimension Code] = ' + GeneralLedgerSetup_LT."Shortcut Dimension 7 Code" + ' then 7 else Tbl.[Dimension Code] end','','');
+      IF GeneralLedgerSetup_LT."Shortcut Dimension 8 Code" <> '' THEN
+        UpdateFieldMapping(TargetCompany_P,349,'Global Dimension No.',FieldMapping_LT."Field Mapping Type"::Expression,
+          'case when Tbl.[Dimension Code] = ' + GeneralLedgerSetup_LT."Shortcut Dimension 8 Code" + ' then 8 else Tbl.[Dimension Code] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,379,'Ledger Entry Amount',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Entry Type] != 0) and (Tbl.[Entry Type] != 1) then 1 else Tbl.[Entry Type] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,380,'Ledger Entry Amount',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Entry Type] != 0) and (Tbl.[Entry Type] != 1) then 1 else Tbl.[Entry Type] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,426,'Promised Delivery Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Requested Delivery Date] != ''01.01.1753'' then Tbl.[Requested Delivery Date] else Tbl.[Promised Delivery Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,430,'Promised Delivery Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Requested Delivery Date] != ''01.01.1753'' then Tbl.[Requested Delivery Date] else Tbl.[Promised Delivery Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,431,'Promised Delivery Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Requested Delivery Date] != ''01.01.1753'' then Tbl.[Requested Delivery Date] else Tbl.[Promised Delivery Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,432,'Requested Receipt Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Promised Receipt Date] != ''01.01.1753'' then Tbl.[Promised Receipt Date] else Tbl.[Requested Receipt Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,433,'Requested Receipt Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Promised Receipt Date] != ''01.01.1753'' then Tbl.[Promised Receipt Date] else Tbl.[Requested Receipt Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,436,'Promised Receipt Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Requested Receipt Date] != ''01.01.1753'' then Tbl.[Requested Receipt Date] else Tbl.[Promised Receipt Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,438,'Requested Delivery Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Promised Delivery Date] != ''01.01.1753'' then Tbl.[Promised Delivery Date] else Tbl.[Requested Delivery Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,439,'Requested Delivery Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Promised Delivery Date] != ''01.01.1753'' then Tbl.[Promised Delivery Date] else Tbl.[Requested Delivery Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,440,'Promised Receipt Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Requested Receipt Date] != ''01.01.1753'' then Tbl.[Requested Receipt Date] else Tbl.[Promised Receipt Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,441,'Requested Receipt Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Promised Receipt Date] != ''01.01.1753'' then Tbl.[Promised Receipt Date] else Tbl.[Requested Receipt Date] end','','');
+
+      UpdateFieldMapping(TargetCompany_P,801,'Directions from Location Serv.',FieldMapping_LT."Field Mapping Type"::Initialize,'',
+        'http://bing.com/maps/default.aspx?rtp=pos.{10}_{11}~adr.{1}+{2}+{6}&v=2&mkt={7}&rtop={9}~0~0','');
+
+      UpdateFieldMapping(TargetCompany_P,5802,'Order Type',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when ILE.[Prod_ Order No_] != '''' then 1 when (ILE.[Document Type] = 9 or ILE.[Document Type] = 10) then 2 ' +
+        'when (ILE.[Document Type] = 11 or ILE.[Document Type] = 12 or ILE.[Document Type] = 13) then 3 else 0 end ' +
+        'From %SRC_T32% AS ILE where ILE.[Entry No_] = Tbl.[Item Ledger Entry No_]','','');
+      UpdateFieldMapping(TargetCompany_P,5802,'Order No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when ILE.[Prod_ Order No_] != '''' then ILE.[Prod_ Order No_] ' +
+        'when (ILE.[Document Type] = 9 or ILE.[Document Type] = 10) then ILE.[Document No_] ' +
+        'when (ILE.[Document Type] = 11 or ILE.[Document Type] = 12 or ILE.[Document Type] = 13) then ILE.[Document No_] else '''' end ' +
+        'From %SRC_T32% AS ILE where ILE.[Entry No_] = Tbl.[Item Ledger Entry No_]','','');
+      UpdateFieldMapping(TargetCompany_P,5802,'Order Line No_',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when ILE.[Prod_ Order Line No_] != 0 then ILE.[Prod_ Order Line No_] ' +
+        'when (ILE.[Document Type] = 9 or ILE.[Document Type] = 10) then ILE.[Document Line No_] ' +
+        'when (ILE.[Document Type] = 11 or ILE.[Document Type] = 12 or ILE.[Document Type] = 13) then ILE.[Document Line No_] else 0 end ' +
+        'From %SRC_T32% AS ILE where ILE.[Entry No_] = Tbl.[Item Ledger Entry No_]','','');
+      UpdateFieldMapping(TargetCompany_P,5802,'Valued By Average Cost',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Valued By Average Cost] = 1 and Tbl.[Item Ledger Entry Type] = 4 AND Tbl.[Document Type] = 10 AND Tbl.[Item Ledger Entry Quantity] < 0) '+
+        'then 0 else (SELECT VE.[Valued By Average Cost] From %SRC_T5802% VE where VE.[Entry No_] = Tbl.[Entry No_]) end','','');
+
+      UpdateFieldMapping(TargetCompany_P,6502,'SN Assembly Inbound Tracking',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[SN Specific Tracking] = 1 then 1 else 0 end','','');
+      UpdateFieldMapping(TargetCompany_P,6502,'SN Assembly Outbound Tracking',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[SN Specific Tracking] = 1 then 1 else 0 end','','');
+      UpdateFieldMapping(TargetCompany_P,6502,'Lot Assembly Inbound Tracking',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Lot Specific Tracking] = 1 then 1 else 0 end','','');
+      UpdateFieldMapping(TargetCompany_P,6502,'Lot Assembly Outbound Tracking',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when Tbl.[Lot Specific Tracking] = 1 then 1 else 0 end','','');
+
+      UpdateFieldMapping(TargetCompany_P,7302,'Dedicated',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when L.[Inbound Production Bin Code] != '''' or L.[Outbound Production Bin Code] != '''' or L.[Open Shop Floor Bin Code] != '''' then 1 else 0 end ' +
+        'FROM %SRC_T14% AS L,%SRC_T7354% AS B WHERE Tbl.[Location Code] = L.[Code] and Tbl.[Bin Code] = B.[Code] and B.[Location Code] = L.[Code]','','');
+
+      UpdateFieldMapping(TargetCompany_P,7354,'Dedicated',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when L.[Inbound Production Bin Code] != '''' or L.[Outbound Production Bin Code] != '''' or L.[Open Shop Floor Bin Code] != '''' then 1 else 0 end ' +
+        'FROM %SRC_T14% AS L WHERE Tbl.[Location Code] = L.[Code]','','');
+
+      UpdateFieldMapping(TargetCompany_P,7380,'Next Counting Start Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Next Counting Period] = '''') or (len(Tbl.[Next Counting Period]) != 22) then ''01.01.1753'' else '+
+        '(case when charindex(''..'',Tbl.[Next Counting Period]) != 11 then ''01.01.1753'' else left(Tbl.[Next Counting Period],10) end) end','','');
+      UpdateFieldMapping(TargetCompany_P,7380,'Next Counting End Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Next Counting Period] = '''') or (len(Tbl.[Next Counting Period]) != 22) then ''01.01.1753'' else '+
+        '(case when charindex(''..'',Tbl.[Next Counting Period]) != 11 then ''01.01.1753'' else right(Tbl.[Next Counting Period],10) end) end','','');
+
+      UpdateFieldMapping(TargetCompany_P,9657,'Use for Email Attachment',FieldMapping_LT."Field Mapping Type"::Initialize,'','1','');
+
+      UpdateFieldMapping(TargetCompany_P,104068,'Next Counting Start Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Next Counting Period] = '''') or (len(Tbl.[Next Counting Period]) != 22) then ''01.01.1753'' else '+
+        '(case when charindex(''..'',Tbl.[Next Counting Period]) != 11 then ''01.01.1753'' else left(Tbl.[Next Counting Period],10) end) end','','');
+      UpdateFieldMapping(TargetCompany_P,104068,'Next Counting End Date',FieldMapping_LT."Field Mapping Type"::Expression,
+        'case when (Tbl.[Next Counting Period] = '''') or (len(Tbl.[Next Counting Period]) != 22) then ''01.01.1753'' else '+
+        '(case when charindex(''..'',Tbl.[Next Counting Period]) != 11 then ''01.01.1753'' else right(Tbl.[Next Counting Period],10) end) end','','');
+
+      UpdateFieldMapping(TargetCompany_P,5079216,'Restocking by',FieldMapping_LT."Field Mapping Type"::Initialize,'','1','');
+      UpdateFieldMapping(TargetCompany_P,5079216,'Colour Code',FieldMapping_LT."Field Mapping Type"::Expression,
+        'SELECT case when I.[NOS] = 0 then 0 else 1 end From %SRC_T27% AS I where I.[No_] = Tbl.[Item No_]','','');
+
+      UpdateFieldMapping(TargetCompany_P,5079220,'Colour Code',FieldMapping_LT."Field Mapping Type"::Expression,
+        'select IV.[Colour] From %SRC_T5401% AS IV Where IV.[Item No_] = Tbl.[Item No_] and IV.[Code] = Tbl.[Variant Code]','','');
+    END;
+
+    LOCAL PROCEDURE UpdateFieldMapping@5079201(TargetCompany_P@5079206 : Text;TableNo_P@5079200 : Integer;FieldName_P@5079201 : Text;MappingType_P@5079202 : Integer;Expression_P@5079203 : Text;InitValue_P@5079204 : Text;NewSourceFieldName_P@5079207 : Text);
+    VAR
+      FieldMapping_LT@5079205 : Record 90200;
+    BEGIN
+      FieldMapping_LT.SETCURRENTKEY("Target Field Name");
+      FieldMapping_LT.SETRANGE("Target Company",TargetCompany_P);
+      FieldMapping_LT.SETRANGE("Target Table No.",TableNo_P);
+      FieldMapping_LT.SETRANGE("Target Field Name",FieldName_P);
+      IF FieldMapping_LT.FINDSET(TRUE) THEN REPEAT    // Schleife über verschiedene Quellmandanten
+        IF NewSourceFieldName_P <> '' THEN
+          FieldMapping_LT.VALIDATE("Source Field Name",NewSourceFieldName_P);
+        FieldMapping_LT."Field Mapping Type" := MappingType_P;
+        FieldMapping_LT."Init Value" := InitValue_P;
+        FieldMapping_LT."T-SQL Expression" := COPYSTR(Expression_P,1,250);
+        FieldMapping_LT."T-SQL Expression 2" := COPYSTR(Expression_P,251,250);
+        FieldMapping_LT.MODIFY;
+      UNTIL FieldMapping_LT.NEXT=0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

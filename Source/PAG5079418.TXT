@@ -1,0 +1,111 @@
+﻿OBJECT Page 5079418 Purchase Quantity Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.01.11;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Order Liquidität Menge Zeilen;
+               ENU=Purchase Quantity Lines];
+    SourceTable=Table2000000007;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 RESET;
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(PeriodenFormMgmt_GC.FindDate(Which,Rec,OrigPeriodLength_G));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(PeriodenFormMgmt_GC.NextDate(Steps,Rec,OrigPeriodLength_G));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       DefDateFilter;
+                       FashionStatistic_GT.CALCFIELDS("Outst. Qty. in Purch. Order");
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Periodenanfang;
+                           ENU=Period Start];
+                SourceExpr="Period Start" }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Periodenname;
+                           ENU=Period Name];
+                SourceExpr="Period Name" }
+
+    { 22  ;2   ;Field     ;
+                DrillDown=Yes;
+                CaptionML=[DEU=Offene Order Fälligkeit;
+                           ENU=Open Purchase Date];
+                BlankZero=Yes;
+                SourceExpr=FashionStatistic_GT."Outst. Qty. in Purch. Order";
+                AutoFormatType=1;
+                OnDrillDown=BEGIN
+                              ShowOrder();
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      PurchaseLine_GT@1001 : Record 39;
+      FashionStatistic_GT@1117300000 : Record 5079260;
+      PeriodenFormMgmt_GC@1002 : Codeunit 359;
+      OrigPeriodLength_G@1003 : 'Day,Week,Month,Quarter,Year,AccountingPeriod';
+      AmountType_G@1004 : 'Net Change,Balance to Date';
+
+    PROCEDURE Def@1(VAR NewFashionStatistic_PT@1000 : Record 5079260;NewOrigPeriodLength_P@1001 : Integer;NewAmountType_P@1002 : 'Net Change,Balance to Date');
+    BEGIN
+      FashionStatistic_GT.COPY(NewFashionStatistic_PT);
+      OrigPeriodLength_G := NewOrigPeriodLength_P;
+      AmountType_G := NewAmountType_P;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE ShowOrder@2();
+    BEGIN
+      DefDateFilter;
+      PurchaseLine_GT.RESET;
+      PurchaseLine_GT.SETCURRENTKEY("Document Type",Type,"Expected Receipt Date","Location Code","Item Category Code");
+      PurchaseLine_GT.SETRANGE("Document Type",PurchaseLine_GT."Document Type"::Order);
+      PurchaseLine_GT.SETRANGE(Type,PurchaseLine_GT.Type::Item);
+
+      IF FashionStatistic_GT.GETFILTER(ItemCatFT) <> '' THEN
+        PurchaseLine_GT.SETFILTER("Item Category Code",FashionStatistic_GT.GETFILTER(ItemCatFT));
+      IF FashionStatistic_GT.GETFILTER(VendorFT) <> '' THEN
+        PurchaseLine_GT.SETFILTER("Buy-from Vendor No.",FashionStatistic_GT.GETFILTER(VendorFT));
+
+      PurchaseLine_GT.SETFILTER("Expected Receipt Date",FashionStatistic_GT.GETFILTER(DateFT));
+      PAGE.RUN(0,PurchaseLine_GT)
+    END;
+
+    LOCAL PROCEDURE DefDateFilter@4();
+    BEGIN
+      IF AmountType_G = AmountType_G::"Net Change" THEN
+        FashionStatistic_GT.SETRANGE(DateFT,"Period Start","Period End")
+      ELSE
+        FashionStatistic_GT.SETRANGE(DateFT,0D,"Period End");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

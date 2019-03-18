@@ -1,0 +1,66 @@
+﻿OBJECT Codeunit 5157817 Pmt. Import via Job Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    TableNo=472;
+    OnRun=VAR
+            PmtImportDirectory@5157802 : Record 5157813;
+            RegPmtInterface@5157804 : Record 5158000;
+            PmtImportRegister@5157806 : Record 5157808;
+            PmtImpLine@5157803 : Record 5157809;
+            PmtImport2GenJnl@5157805 : Report 5157803;
+          BEGIN
+            // use this codeunit to import statements into Gen. Jnl. Line as setup in Pmt. interfaces
+            RegPmtInterface.SETFILTER("Import to Template",'<>%1','');
+            RegPmtInterface.SETFILTER("Import to Batch",'<>%1','');
+            RegPmtInterface.SETFILTER("Import to Account No.",'<>%1','');
+            RegPmtInterface.SETRANGE("Goes to Company",COMPANYNAME);
+
+            IF RegPmtInterface.FINDSET THEN
+              REPEAT
+                PmtImportRegister.RESET;
+                PmtImportRegister.SETCURRENTKEY("Pmt. Import Interface");
+                PmtImportRegister.SETRANGE("Pmt. Import Interface",RegPmtInterface.Code);
+                PmtImportRegister.SETFILTER("No. of not posted Entries",'>0');
+                IF PmtImportRegister.FINDSET THEN
+                  REPEAT
+                    PmtImpLine.RESET;
+                    PmtImpLine.SETCURRENTKEY("Import Register No.");
+                    PmtImpLine.SETRANGE("Import Register No.",PmtImportRegister."No.");
+
+                    IF PmtImpLine.FINDSET THEN BEGIN
+                      PmtImport2GenJnl.SETTABLEVIEW(PmtImpLine);
+                      PmtImport2GenJnl.USEREQUESTPAGE(FALSE);
+                      PmtImport2GenJnl.RUN;
+                      COMMIT;
+                      SLEEP(3000);
+                    END;
+                  UNTIL PmtImportRegister.NEXT = 0;
+              UNTIL RegPmtInterface.NEXT = 0;
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   24.11.17   OPplus
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

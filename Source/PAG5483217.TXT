@@ -1,0 +1,88 @@
+﻿OBJECT Page 5483217 Multiple Pmt. Discount Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=DELETE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mehrstufiges Skonto Einrichtung;
+               ENU=Multiple Pmt. Discount Setup];
+    InsertAllowed=No;
+    SourceTable=Table5483212;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157808 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157807 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157805 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPLicInfo.GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157816;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157815;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Enable Multiple Pmt. Discount" }
+
+    { 5157804;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157803;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157802;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      MP   01.06.16   Multiple Pmt. Discount
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

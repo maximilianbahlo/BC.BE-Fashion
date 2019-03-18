@@ -1,0 +1,113 @@
+﻿OBJECT Page 82103 Scouring Filterfield Container
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.06.12;
+    Time=10:28:04;
+    Version List=Scouring;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Scouring Filter Container;
+               ENU=Scouring Filterfield Container];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table82102;
+    DataCaptionFields=Table Name;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnQueryClosePage=VAR
+                       Text001_L@1117300001 : TextConst 'DEU=Möchten Sie wirklich die gefilterten Einträge aus der Tabelle %1 %2 löschen?;ENU=Do you want really delete all filtered Entrys on table %1 %2?';
+                       Text002_L@1117300002 : TextConst 'DEU=Möchten Sie wirklich alle Einträge aus der Tabelle %1 %2 löschen?;ENU=Do you really want delete all Entrys on table %1 %2?';
+                     BEGIN
+                       IF CloseAction IN [ACTION::OK] THEN BEGIN
+                         SETFILTER(Filter,'<>%1','');
+                         IF NOT ISEMPTY THEN BEGIN
+                           IF NOT CONFIRM(STRSUBSTNO(Text001_L,TableNo_G,TableName_G),FALSE) THEN
+                             EXIT;
+                         END ELSE BEGIN
+                           IF NOT CONFIRM(STRSUBSTNO(Text002_L,TableNo_G,TableName_G),FALSE) THEN
+                             EXIT;
+                         END;
+                         DeleteLines;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Table Field";
+                Enabled=FALSE;
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Filter }
+
+  }
+  CODE
+  {
+    VAR
+      Field_GT@1117300002 : Record 2000000041;
+      RecRef_GRR@1117300001 : RecordRef;
+      FieldRef_GFR@1117300000 : FieldRef;
+      TableNo_G@1117300003 : Integer;
+      TableName_G@1117300004 : Text[30];
+
+    PROCEDURE InitLines@1117300000(TableNo_P@1117300000 : Integer);
+    VAR
+      First_L@1117300001 : Boolean;
+    BEGIN
+      TableNo_G := TableNo_P;
+      First_L := TRUE;
+      RecRef_GRR.OPEN(TableNo_G);
+
+      RESET;
+      DELETEALL;
+
+      Field_GT.RESET;
+      Field_GT.SETRANGE(TableNo,TableNo_G);
+      Field_GT.SETRANGE(Class,Field_GT.Class::Normal);
+      Field_GT.FINDSET(FALSE,FALSE);
+      REPEAT
+        INIT;
+        "Table Name" := Field_GT.TableName;
+        "Table Field" := Field_GT.FieldName;
+        "Field No." := Field_GT."No.";
+        INSERT;
+
+        IF First_L THEN BEGIN
+          TableName_G := Field_GT.TableName;
+          First_L := FALSE;
+        END;
+      UNTIL Field_GT.NEXT = 0;
+      //COMMIT;
+    END;
+
+    PROCEDURE DeleteLines@1117300002();
+    BEGIN
+      RESET;
+      SETFILTER(Filter,'<>%1','');
+      IF FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          FieldRef_GFR := RecRef_GRR.FIELD("Field No.");
+          FieldRef_GFR.SETFILTER(Filter);
+        UNTIL NEXT = 0;
+      END;
+      IF NOT RecRef_GRR.ISEMPTY THEN
+        RecRef_GRR.DELETEALL(TRUE);
+      RecRef_GRR.CLOSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,205 @@
+﻿OBJECT Page 5157993 Pmt. Import Lines Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zlg. Importzeilen Archiv;
+               ENU=Pmt. Import Lines Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157824;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157822 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157821 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zlg. Import Zeile;
+                                 ENU=&Pmt. Import Line] }
+      { 5157820 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 5157994;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Entry No.=FIELD(Entry No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Card;
+                      PromotedCategory=Process }
+      { 5157819 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157808 ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Navigate;
+                      OnAction=VAR
+                                 Navigate@5157802 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Posted Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157826;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157825;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Value Date";
+                Editable=FALSE }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Import in Acc. No.";
+                Editable=FALSE }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Prima Nota";
+                Editable=FALSE }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Currency-ID";
+                Editable=FALSE }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Business Case Code";
+                Editable=FALSE }
+
+    { 5157829;2;Field     ;
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Origin Amount";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Origin Currency";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157813;2;Field     ;
+                SourceExpr=Fees;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157805;2;Field     ;
+                SourceExpr=Orderer;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                SourceExpr=Reference;
+                Editable=FALSE }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Reason Row 1";
+                Editable=FALSE }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Reason Row 2";
+                Editable=FALSE }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Pmt. Import Interface Code";
+                Editable=FALSE }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Bank-ID";
+                Editable=FALSE }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Bank Account-ID";
+                Editable=FALSE }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Statement No.";
+                Editable=FALSE }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Sepa Error Code";
+                Visible=FALSE }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Sepa Return Reason";
+                Visible=FALSE }
+
+    { 5157836;2;Field     ;
+                SourceExpr=Posted }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Accounted by";
+                Editable=FALSE }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Accounting Rule No.";
+                Editable=FALSE }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Accounting Token" }
+
+    { 5157815;2;Field     ;
+                SourceExpr=Interim;
+                Editable=FALSE }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Application Status";
+                Editable=FALSE }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 5157839;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157838;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157837;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.02.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

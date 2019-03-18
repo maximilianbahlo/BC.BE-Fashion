@@ -1,0 +1,305 @@
+﻿OBJECT Page 5157994 Pmt. Import Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zlg. Importzeile Archiv;
+               ENU=Pmt. Import Entry Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157824;
+  }
+  CONTROLS
+  {
+    { 5157855;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157854;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157853;2;Field     ;
+                SourceExpr="Statement No." }
+
+    { 5157852;2;Field     ;
+                SourceExpr="Bank-ID";
+                Importance=Promoted }
+
+    { 5157851;2;Field     ;
+                SourceExpr="Bank Account-ID";
+                Importance=Promoted }
+
+    { 5157850;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5157849;2;Field     ;
+                SourceExpr="Value Date" }
+
+    { 5157848;2;Field     ;
+                SourceExpr=Amount;
+                Importance=Promoted }
+
+    { 5157847;2;Field     ;
+                SourceExpr="Currency-ID" }
+
+    { 5157846;2;Field     ;
+                SourceExpr="Origin Amount" }
+
+    { 5157845;2;Field     ;
+                SourceExpr="Origin Currency" }
+
+    { 5157844;2;Field     ;
+                SourceExpr=Fees }
+
+    { 5157843;2;Field     ;
+                SourceExpr="Currency Code Fees" }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Reversal-ID" }
+
+    { 5157841;2;Field     ;
+                SourceExpr=Orderer;
+                Importance=Promoted }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Orderer 2" }
+
+    { 5157839;2;Field     ;
+                SourceExpr="Business Case Code" }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Posting Description" }
+
+    { 5157837;2;Field     ;
+                SourceExpr=Reference }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Reason Row 1" }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Reason Row 2" }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Reason Row 3" }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Reason Row 4" }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Reason Row 5" }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Reason Row 6" }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Reason Row 7" }
+
+    { 5157820;1;Group     ;
+                CaptionML=[DEU=Verwendungszwecke;
+                           ENU=Purposes] }
+
+    { 5157805;2;Field     ;
+                Name=Reason Row1;
+                SourceExpr="Reason Row 1";
+                Importance=Promoted }
+
+    { 5157806;2;Field     ;
+                Name=Reason Row2;
+                SourceExpr="Reason Row 2";
+                Importance=Promoted }
+
+    { 5157807;2;Field     ;
+                Name=Reason Row3;
+                SourceExpr="Reason Row 3";
+                Importance=Promoted }
+
+    { 5157808;2;Field     ;
+                Name=Reason Row4;
+                SourceExpr="Reason Row 4";
+                Importance=Promoted }
+
+    { 5157810;2;Field     ;
+                Name=Reason Row5;
+                SourceExpr="Reason Row 5" }
+
+    { 5157812;2;Field     ;
+                Name=Reason Row6;
+                SourceExpr="Reason Row 6" }
+
+    { 5157814;2;Field     ;
+                Name=Reason Row7;
+                SourceExpr="Reason Row 7" }
+
+    { 5157862;2;Field     ;
+                Name=Reason Row8;
+                SourceExpr="Reason Row 8" }
+
+    { 5157861;2;Field     ;
+                Name=Reason Row9;
+                SourceExpr="Reason Row 9" }
+
+    { 5157860;2;Field     ;
+                SourceExpr="Reason Row 10" }
+
+    { 5157859;2;Field     ;
+                SourceExpr="Reason Row 11" }
+
+    { 5157858;2;Field     ;
+                SourceExpr="Reason Row 12" }
+
+    { 5157857;2;Field     ;
+                SourceExpr="Reason Row 13" }
+
+    { 5157856;2;Field     ;
+                SourceExpr="Reason Row 14" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Reason Row 15" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Reason Row 16" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Reason Row 17" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Reason Row 18" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Reason Row 19" }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Reason Row 20" }
+
+    { 5157819;1;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=Group }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Mandate ID (MREF)" }
+
+    { 5157822;2;Field     ;
+                SourceExpr="EndtoEndID (EREF)" }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Creditor ID (CRED)" }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Debitor ID (DEBT)" }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Sepa Error Code" }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Sepa Return Reason" }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Fee 1 Declared" }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Fee 2 Declared" }
+
+    { 5157829;2;Field     ;
+                SourceExpr="Fee 3 Declared" }
+
+    { 5157881;1;Group     ;
+                CaptionML=[DEU=Details;
+                           ENU=Details] }
+
+    { 5157880;2;Field     ;
+                SourceExpr="Provisions Declared" }
+
+    { 5157879;2;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 5157878;2;Field     ;
+                SourceExpr="Pmt. Discount Declared" }
+
+    { 5157877;2;Field     ;
+                SourceExpr="Payment Declared" }
+
+    { 5157876;2;Field     ;
+                SourceExpr="Document No. Declared" }
+
+    { 5157875;2;Field     ;
+                SourceExpr="Posting Key" }
+
+    { 5157874;2;Field     ;
+                SourceExpr="Prima Nota" }
+
+    { 5157873;2;Field     ;
+                SourceExpr="Text Code" }
+
+    { 5157872;2;Field     ;
+                SourceExpr="Text Code Supplement" }
+
+    { 5157871;2;Field     ;
+                SourceExpr="Additional Info";
+                Importance=Promoted }
+
+    { 5157870;2;Field     ;
+                SourceExpr="Additional Info 2" }
+
+    { 5157869;2;Field     ;
+                Name=Orderer1;
+                SourceExpr=Orderer;
+                Importance=Promoted }
+
+    { 5157868;2;Field     ;
+                SourceExpr="Bank Orderer" }
+
+    { 5157867;2;Field     ;
+                SourceExpr="Account Orderer" }
+
+    { 5157866;2;Field     ;
+                SourceExpr=Applicant;
+                Importance=Promoted }
+
+    { 5157865;2;Field     ;
+                SourceExpr="Applicant 2" }
+
+    { 5157864;2;Field     ;
+                SourceExpr="Bank Reference" }
+
+    { 5157863;2;Field     ;
+                SourceExpr=Infotext }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Accounted by" }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Accounting Rule No." }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Accounting Token" }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Accounted by Doc" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.02.15   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

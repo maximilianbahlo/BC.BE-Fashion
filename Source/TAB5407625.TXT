@@ -1,0 +1,362 @@
+﻿OBJECT Table 5407625 Master Data Relation Head
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               MasterDataDatabases_LT@5407620 : Record 5407631;
+               Field_LT@1117300000 : Record 2000000041;
+             BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               IF MasterDataDatabases_LT.GET(Database) THEN
+                 "Linked Server" := MasterDataDatabases_LT."Linked Server";
+
+               //BEDAV-GH 09.07.2015..
+               TESTFIELD(Database);
+               TESTFIELD(Company);
+               TESTFIELD("Source Company");
+               TESTFIELD("Table No.");
+               VALIDATE(Company);
+               //..BEDAV-GH 09.07.2015
+
+               //BEDAV-GH 21.08.15..
+               Field_LT.RESET;
+               Field_LT.SETRANGE(TableNo,"Table No.");
+               Field_LT.SETRANGE(Type,Field_LT.Type::BLOB);
+               "BLOB transmit" := NOT Field_LT.ISEMPTY;
+               //..BEDAV-GH 21.08.15
+
+               //BEDAV-GH 28.8.15..
+               IF MasterDataToolkit_GC.CheckRemoteDBSettings("Linked Server",Database) THEN
+                 "Check Field Existence" := TRUE;
+               //..BEDAV-GH 28.8.15
+             END;
+
+    OnModify=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnDelete=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+               DeleteMatchingRelations();
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);  // RK 14.04.2012
+             END;
+
+    CaptionML=[DEU=Stammdatenrelationenkopf;
+               ENU=Master Data Relation Head];
+    LookupPageID=Page5407627;
+    DrillDownPageID=Page5407627;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company             ;Text30        ;TableRelation="Master Data Company".Name WHERE (Database=FIELD(Database),
+                                                                                                   Master Data Company=CONST(No));
+                                                   OnValidate=BEGIN
+                                                                //BEDAV-GH 09.07.2015..
+                                                                CALCFIELDS("Own Servername","Own Databasename");
+                                                                IF ("Source Company" <> '') AND (Company = "Source Company") AND
+                                                                  (("Linked Server" = '') OR ("Linked Server" = "Own Servername")) AND (Database = "Own Databasename")
+                                                                THEN
+                                                                  FIELDERROR(Company);
+                                                                //..BEDAV-GH 09.07.2015
+                                                              END;
+
+                                                   CaptionML=[DEU=Zielmandant;
+                                                              ENU=Destination Company];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Table No.           ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table),
+                                                                                  Company Name=CONST());
+                                                   OnValidate=VAR
+                                                                Object_LT@5407620 : Record 2000000001;
+                                                              BEGIN
+                                                                // RK 25.04.2012
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN
+                                                                  "Table Name" := Object_LT.Name
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Object_LT@5407620 : Record 2000000001;
+                                                            BEGIN
+                                                              //BEDAV-GH 06.08.2015..
+                                                              IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN;
+                                                              //..BEDAV-GH 06.08.2015
+                                                              IF PAGE.RUNMODAL(5407621,Object_LT) = ACTION::LookupOK THEN
+                                                                VALIDATE("Table No.",Object_LT.ID);
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 3   ;   ;Table Name          ;Text30        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+    { 4   ;   ;Field Count         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Master Data Relation" WHERE (Company=FIELD(Company),
+                                                                                                   Table No.=FIELD(Table No.),
+                                                                                                   Database=FIELD(Database)));
+                                                   CaptionML=[DEU=Feldanzahl;
+                                                              ENU=Fields Count];
+                                                   Editable=No }
+    { 5   ;   ;Execute Changes     ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=VAR
+                                                                Text001_L@5407621 : TextConst 'DEU=Bitte warten, Datenbank wird aktualisiert.;ENU=Please wait, update database.';
+                                                                MasterDataSQLTrigger_LT@1117300000 : Record 5407636;
+                                                                Window_L@5407623 : Dialog;
+                                                              BEGIN
+                                                                IF (Company <> '') AND ("Table No." <> 0) AND (Database <> '') THEN BEGIN  // RK 15.03.2012
+                                                                  Window_L.OPEN(Text001_L);
+
+                                                                //BEDAV-GH 19.08.15..
+                                                                //  IF "Execute Changes" THEN BEGIN
+
+                                                                  MasterDataToolkit_GC.CheckRemoteDBSettings("Linked Server",Database);
+
+                                                                  SELECTLATESTVERSION;
+
+                                                                  IF "Execute Changes" THEN
+                                                                    IF MasterDataToolkit_GC.CheckDevTriggerActive(MasterDataToolkit_GC.GetSqlServerNameFromConfig,MasterDataToolkit_GC.GetCurrDatabaseName) THEN BEGIN
+                                                                      MasterDataToolkit_GC.CreateTriggerInfo(FALSE);
+                                                                //BEDAV-GH 14.01.16..
+                                                                      CALCFIELDS("Deactivated SQL Trigger Count");
+                                                                      IF "Deactivated SQL Trigger Count" > 0 THEN BEGIN
+                                                                        MasterDataSQLTrigger_LT.RESET;
+                                                                        MasterDataSQLTrigger_LT.SETRANGE(Database,Database);
+                                                                        MasterDataSQLTrigger_LT.SETRANGE(Company,Company);
+                                                                        MasterDataSQLTrigger_LT.SETRANGE("Table Name","Table Name");
+                                                                        MasterDataSQLTrigger_LT.SETRANGE("Create Type",'DYNAMIC');
+                                                                        IF NOT MasterDataSQLTrigger_LT.ISEMPTY THEN BEGIN
+                                                                          MasterDataSQLTrigger_LT.FINDSET;
+                                                                          REPEAT
+                                                                            IF MasterDataSQLTrigger_LT.Status = MasterDataSQLTrigger_LT.Status::Disabled THEN
+                                                                              MasterDataToolkit_GC.SwitchTrigger(MasterDataSQLTrigger_LT."No.");
+                                                                          UNTIL MasterDataSQLTrigger_LT.NEXT = 0;
+                                                                          MasterDataToolkit_GC.CreateTriggerInfo(TRUE);
+                                                                        END;
+                                                                      END;
+                                                                //..BEDAV-GH 14.01.16
+                                                                //BEDAV-GH 19.08.15..
+                                                                      MasterDataToolkit_GC.ReBuildTriggerAndSend(Database,"Table No.",Company,"Source Company",FALSE);  // RK 12.09.2012
+                                                                      SELECTLATESTVERSION;
+                                                                    END;
+
+                                                                  Window_L.CLOSE;
+                                                                END
+                                                              END;
+
+                                                   CaptionML=[DEU=Änderungen ausführen;
+                                                              ENU=Execute Changes] }
+    { 6   ;   ;avoid DataConsistencyCheck;Boolean ;OnValidate=VAR
+                                                                Text001_L@5407621 : TextConst 'DEU=Bitte warten, Datenbank wird aktualisiert.;ENU=Please wait, update database.';
+                                                                Text002_L@5407620 : TextConst 'DEU=Zielmandantenprüfung wurde deaktiviert,\Datenkonsitenz kann nicht mehr garantiert werden!;ENU=Proof in destination-company is deactivated, data-consistency is not more warrented!';
+                                                                Window_L@5407622 : Dialog;
+                                                              BEGIN
+                                                                IF ("Execute Changes") THEN BEGIN
+                                                                  Window_L.OPEN(Text001_L);
+                                                                  MODIFY;
+                                                                  MasterDataToolkit_GC.ReBuildTriggerAndSend(Database,"Table No.",Company,"Source Company",TRUE);
+                                                                  Window_L.CLOSE;
+                                                                END;
+
+                                                                IF "avoid DataConsistencyCheck" THEN
+                                                                  MESSAGE(Text002_L);
+                                                              END;
+
+                                                   CaptionML=[DEU=Deaktiviere Datenkonsistenzprüfung;
+                                                              ENU=Avoid Dataconsistency-Check] }
+    { 7   ;   ;Source Company      ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Quellmandant;
+                                                              ENU=Source Company] }
+    { 8   ;   ;Adopt DestinationInserts;Boolean   ;OnValidate=VAR
+                                                                Window_L@5407620 : Dialog;
+                                                                Text001_L@5407621 : TextConst 'DEU=Bitte warten, Datenbank wird aktualisiert.;ENU=Please wait, updating database.';
+                                                              BEGIN
+                                                                IF ("Execute Changes") THEN BEGIN
+                                                                  // update ersten eintrag + messageBox
+                                                                  IF (Company <> '') AND ("Table No." <> 0) AND (Database <> '') THEN BEGIN  // RK 15.03.2012
+                                                                    Window_L.OPEN(Text001_L);
+
+                                                                    // RK 07.06.2012...
+                                                                    MODIFY;
+                                                                    MasterDataToolkit_GC.ReBuildTriggerAndSend(Database,"Table No.",Company,"Source Company",TRUE);
+                                                                    // ...RK 07.06.2012
+                                                                    Window_L.CLOSE;
+                                                                  END;
+                                                                END
+                                                              END;
+
+                                                   CaptionML=[DEU=Dezentrale Daten;
+                                                              ENU=Decentralized Data] }
+    { 11  ;   ;Modified at (Date)  ;Date          ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Master Data Relation"."Modified at (Date)" WHERE (Company=FIELD(Company),
+                                                                                                                      Table No.=FIELD(Table No.),
+                                                                                                                      Database=FIELD(Database)));
+                                                   CaptionML=[DEU=Geändert am;
+                                                              ENU=Modified at (Date)];
+                                                   Editable=No }
+    { 12  ;   ;Modified at (Time)  ;Time          ;FieldClass=FlowField;
+                                                   CalcFormula=Max("Master Data Relation"."Modified at (Time)" WHERE (Company=FIELD(Company),
+                                                                                                                      Table No.=FIELD(Table No.),
+                                                                                                                      Database=FIELD(Database)));
+                                                   CaptionML=[DEU=Geändert um;
+                                                              ENU=Modified at (Time)];
+                                                   Editable=No }
+    { 13  ;   ;Modified from       ;Code30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Master Data Relation"."Modified from" WHERE (Company=FIELD(Company),
+                                                                                                                    Table No.=FIELD(Table No.),
+                                                                                                                    Database=FIELD(Database)));
+                                                   CaptionML=[DEU=Geändert von;
+                                                              ENU=Modified from];
+                                                   Editable=No }
+    { 14  ;   ;Database            ;Text50        ;TableRelation="Master Data Database".Name;
+                                                   OnValidate=VAR
+                                                                MasterDataDatabases_LT@5407621 : Record 5407631;
+                                                              BEGIN
+                                                                IF MasterDataDatabases_LT.GET(Database) THEN
+                                                                  "Linked Server" := MasterDataDatabases_LT."Linked Server";
+                                                              END;
+
+                                                   CaptionML=[DEU=Datenbank;
+                                                              ENU=Database];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 15  ;   ;Linked Server       ;Text50        ;CaptionML=[DEU=Verbindungsserver;
+                                                              ENU=Linked Server];
+                                                   Editable=No }
+    { 16  ;   ;BLOB transmit       ;Boolean       ;OnValidate=VAR
+                                                                MasterDataRelation_LT@5407620 : Record 5407623;
+                                                              BEGIN
+                                                                IF NOT "BLOB transmit" THEN BEGIN
+                                                                  MasterDataRelation_LT.SETRANGE(Database,Database);
+                                                                  MasterDataRelation_LT.SETRANGE(Company,Company);
+                                                                  MasterDataRelation_LT.SETRANGE("Table No.","Table No.");
+                                                                  MasterDataRelation_LT.SETRANGE(MasterDataRelation_LT."Field Data Type",'BLOB');
+                                                                  MasterDataRelation_LT.DELETEALL;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=BLOB übertragen;
+                                                              ENU=BLOB transmit] }
+    { 17  ;   ;Check Field Existence;Boolean      ;CaptionML=[DEU=Feld-Existenz prüfen;
+                                                              ENU=Check Field Existence] }
+    { 50  ;   ;SQL Trigger Count   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Master Data SQL Trigger" WHERE (Database=FIELD(Database),
+                                                                                                      Company=FIELD(Company),
+                                                                                                      Table Name=FIELD(Table Name),
+                                                                                                      Create Type=CONST(DYNAMIC)));
+                                                   CaptionML=[DEU=Anzahl SQL-Trigger;
+                                                              ENU=SQL Trigger Count];
+                                                   Description=FF;
+                                                   Editable=No }
+    { 51  ;   ;Activ. Dest. SQL Trigger Exist;Boolean;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data SQL Trigger" WHERE (On Database=FIELD(Database),
+                                                                                                      On Company=FIELD(Company),
+                                                                                                      Table Name=FIELD(Table Name),
+                                                                                                      Create Type=CONST(DYNAMIC),
+                                                                                                      Status=CONST(Enabled)));
+                                                   CaptionML=[DEU=Aktivierte Ziel-SQL-Trigger exist.;
+                                                              ENU=Activated Dest. SQL Trigger Exist];
+                                                   Description=FF;
+                                                   Editable=No }
+    { 52  ;   ;Deactivated SQL Trigger Count;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Master Data SQL Trigger" WHERE (Database=FIELD(Database),
+                                                                                                      Company=FIELD(Company),
+                                                                                                      Table Name=FIELD(Table Name),
+                                                                                                      Create Type=CONST(DYNAMIC),
+                                                                                                      Status=CONST(Disabled)));
+                                                   CaptionML=[DEU=Deaktivierte SQL-Trigger;
+                                                              ENU=Deactivated SQL Trigger Count];
+                                                   Description=FF;
+                                                   Editable=No }
+    { 53  ;   ;Missing SQL Trigger Count;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Master Data SQL Trigger" WHERE (Database=FIELD(Database),
+                                                                                                      Company=FIELD(Company),
+                                                                                                      Table Name=FIELD(Table Name),
+                                                                                                      Create Type=CONST(DYNAMIC),
+                                                                                                      Status=CONST(Missing)));
+                                                   CaptionML=[DEU=Fehlende SQL-Trigger;
+                                                              ENU=Missing SQL Trigger Count];
+                                                   Description=FF;
+                                                   Editable=No }
+    { 55  ;   ;Own Servername      ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Master Data Setup"."Installed On Server" WHERE (Key=CONST()));
+                                                   CaptionML=DEU=Eigener Server;
+                                                   Description=FF;
+                                                   Editable=No }
+    { 56  ;   ;Own Databasename    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Master Data Setup"."Installed On Database" WHERE (Key=CONST()));
+                                                   CaptionML=[DEU=Eigene Datenbank;
+                                                              ENU=Own Databasename];
+                                                   Description=FF;
+                                                   Editable=No }
+    { 57  ;   ;Visibility Relations Exist;Boolean ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Master Data Visibility Matrix" WHERE (Linked Server=FIELD(Linked Server),
+                                                                                                            Database=FIELD(Database),
+                                                                                                            Table No.=FIELD(Table No.)));
+                                                   CaptionML=[DEU=Sichtbarkeits.-Einstellungen exist.;
+                                                              ENU=Visibility Relations Exist];
+                                                   Description=FF;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Company,Table No.,Database              ;Clustered=Yes }
+    {    ;Table No.                                }
+    {    ;Database,Company                         }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+
+    PROCEDURE DeleteMatchingRelations@1117300000();
+    VAR
+      MasterDataRelation_LT@5407620 : Record 5407623;
+    BEGIN
+      // Delete matching lines in masterDataRelation-tbl
+      MasterDataRelation_LT.SETRANGE(Database,Database);
+      MasterDataRelation_LT.SETRANGE(Company,Company);
+      MasterDataRelation_LT.SETRANGE("Table No.","Table No.");
+
+      // RK 04.04.2012...
+      IF NOT MasterDataRelation_LT.ISEMPTY THEN BEGIN
+        MasterDataRelation_LT.DeleteNoRebuild();
+        MasterDataToolkit_GC.ReBuildTriggerAndSend(Database,"Table No.",Company,"Source Company",TRUE);
+      //BEDAV-GH 15.07.15..
+        MasterDataToolkit_GC.CreateTriggerInfo(FALSE);
+      //..BEDAV-GH 15.07.15
+      END;
+      // ...RK 04.04.2012
+    END;
+
+    BEGIN
+    {
+      BEDAV RK 04.04.2012 : Performancesteigerung
+      BEDAV RK 13.04.2012 : Renameverbot
+      BEDAV RK 25.04.2012 : Codestyleverbesserung
+      BEDAV RK 21.05.2012 : Feld "Avoid PK Check" hinzugefügt
+      BEDAV RK 07.06.2012 : Nur Triggerrebuild ohne Daten senden
+      BEDAV RK 12.09.2012 : Bugfix : im Falle dass alle MDR-Zeilen gelöscht wurden, wurden Trigger nicht gelöscht
+      BEDAV RK 21.09.2012 : Validate Source Company Code entfernt, da durch Renameverbot nutzlos
+      BEDAV-GH 16.07.2015 : FlowFields 50..57
+      BEDAV-GH 27.08.2015 : Field 17 "Check Field Existence"
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,477 @@
+﻿OBJECT Report 5079335 Create Consignment Invoice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommissionsrechnung erstellen;
+               ENU=Create Consignment Invoice];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 3182;    ;DataItem;                    ;
+               DataItemTable=Table23;
+               OnPreDataItem=BEGIN
+                               DialWindow_G.OPEN(Text5079200_G +
+                                               Text5079201_G +
+                                               Text5079202_G +
+                                               Text5079203_G);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  DialWindow_G.UPDATE(1,"No.");
+                                  RetOrdHead_GT.INIT;
+                                  RetOrdHead_GT."No." := '';
+                                END;
+
+               OnPostDataItem=BEGIN
+                                DialWindow_G.CLOSE;
+                              END;
+
+               ReqFilterFields=No. }
+
+    { 8129;1   ;DataItem;                    ;
+               DataItemTable=Table27;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               SETCURRENTKEY("Vendor No.");
+                               SETRANGE("Vendor No.",Vendor."No.");
+                               SETRANGE("Purchase Type","Purchase Type"::"Consigned Goods");
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  DialWindow_G.UPDATE(2,"No.");
+                                END;
+                                 }
+
+    { 3042;2   ;DataItem;                    ;
+               DataItemTable=Table121;
+               DataItemTableView=SORTING(Document No.,Line No.);
+               OnPreDataItem=BEGIN
+                               SETCURRENTKEY(Type,"No.","Qty. Rcd. Not Invoiced","Posting Date");
+                               SETRANGE(Type,"Purch. Rcpt. Line".Type::Item);
+                               SETRANGE("No.",Item."No.");
+                               SETRANGE("Buy-from Vendor No.",Vendor."No.");
+                               SETFILTER("Qty. Rcd. Not Invoiced",'>0');
+
+                               ReservEntry_GT.RESET;
+                               ReservEntry_GT.LOCKTABLE;
+                               IF ReservEntry_GT.FIND('+') THEN
+                                 LastEntryNo_G := ReservEntry_GT."Entry No."
+                               ELSE
+                                 LastEntryNo_G := 0;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  QtyBase_L@1117300000 : Decimal;
+                                  ItemEntryRelation_LT@1117300003 : Record 6507;
+                                  PurchReceiptLine_LT@1117300001 : Record 121;
+                                  GetReceipts_LC@1117300002 : Codeunit 74;
+                                  LineNo_L@1117300004 : Integer;
+                                BEGIN
+                                  DialWindow_G.UPDATE(3,"Document No.");
+                                  DialWindow_G.UPDATE(4,"Line No.");
+                                  SalesLineSum_G := 0;
+                                  TrackingLinesSum_G := 0;
+                                  InvLineInserted_G := FALSE;
+                                  TrackingLinesExists_G := FALSE;
+                                  TempSalesLedgEntry_GT.DELETEALL;
+                                  TempReservEntry_GT.DELETEALL;
+                                  CALCFIELDS("Consign. Invoice Qty. (Base)");
+                                  IF ("Qty. Rcd. Not Invoiced" - "Consign. Invoice Qty. (Base)") > 0 THEN BEGIN
+                                    ReadyToInvoice_G := ("Qty. Rcd. Not Invoiced" - "Consign. Invoice Qty. (Base)");
+                                    OrdLine_GT.GET(OrdLine_GT."Document Type"::Order,"Order No.","Order Line No.");
+                                    // Zurück zum Lieferanten?...
+                                    IF (ReadyToInvoice_G > 0) AND RestBackToVendor_G THEN
+                                      FindOpenEntries(OrdLine_GT);
+                                    // ...Zurück zum Lieferanten?
+                                    ItemEntryRelation_LT.SETCURRENTKEY("Source ID","Source Type");
+                                    ItemEntryRelation_LT.SETRANGE("Source Type",DATABASE::"Purch. Rcpt. Line");
+                                    ItemEntryRelation_LT.SETRANGE("Source Subtype",0);
+                                    ItemEntryRelation_LT.SETRANGE("Source ID","Document No.");
+                                    ItemEntryRelation_LT.SETRANGE("Source Batch Name",'');
+                                    ItemEntryRelation_LT.SETRANGE("Source Prod. Order Line",0);
+                                    ItemEntryRelation_LT.SETRANGE("Source Ref. No.","Line No.");
+                                    IF NOT ItemEntryRelation_LT.FIND('-') THEN BEGIN
+                                      // keine IDNR's
+                                      ItemEntryRelation_LT.INIT;
+                                      ItemEntryRelation_LT."Item Entry No." := "Item Rcpt. Entry No.";
+                                    END;
+                                    REPEAT
+                                      ItemLedgEntry_GT.GET(ItemEntryRelation_LT."Item Entry No.");
+                                      // Jetzt Verkauf prüfen
+                                      QtyBase_L := ItemLedgEntry_GT.Quantity - ItemLedgEntry_GT."Invoiced Quantity";
+                                      IF QtyBase_L <> 0 THEN BEGIN
+                                        SalesLedgEntry_GT.RESET;
+                                        SalesLedgEntry_GT.SETCURRENTKEY("Item No.","Entry Type");
+                                        SalesLedgEntry_GT.SETRANGE("Entry Type",SalesLedgEntry_GT."Entry Type"::Sale);
+                                        SalesLedgEntry_GT.SETRANGE("Item No.",ItemLedgEntry_GT."Item No.");
+                                        SalesLedgEntry_GT.SETRANGE("Variant Code",ItemLedgEntry_GT."Variant Code");
+                                        SalesLedgEntry_GT.SETRANGE("Lot No.",ItemLedgEntry_GT."Lot No.");
+                                        SalesLedgEntry_GT.SETRANGE("Serial No.",ItemLedgEntry_GT."Serial No.");
+                                        SalesLedgEntry_GT.SETRANGE("Consignment Done",FALSE);
+                                        IF SalesLedgEntry_GT.FIND('-') THEN REPEAT
+                                          // Zusammenrechnen, ob die Gesamtmenge positiv ist
+                                          // Erst nach dem letzten Verkaufsposten ist klar, welche Posten als erledigt gekennzeichnet werden können.
+                                          TempSalesLedgEntry_GT.INIT;
+                                          TempSalesLedgEntry_GT.TRANSFERFIELDS(SalesLedgEntry_GT);
+                                          IF ReadyToInvoice_G < -(TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity) THEN BEGIN
+                                            TempSalesLedgEntry_GT."Invoiced Quantity" := ReadyToInvoice_G;                     // nur merken letzte Teilmenge
+                                            SalesLineSum_G := SalesLineSum_G + ReadyToInvoice_G;
+                                            TempSalesLedgEntry_GT."Consign. Invoice Qty." := TempSalesLedgEntry_GT."Consign. Invoice Qty." + ReadyToInvoice_G;
+                                            ReadyToInvoice_G := 0;
+                                          END ELSE BEGIN
+                                            TempSalesLedgEntry_GT."Invoiced Quantity" :=                                     // nur merken letzte Teilmenge
+                                              - (TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity);
+                                            SalesLineSum_G := SalesLineSum_G - (TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity);
+                                            ReadyToInvoice_G := ReadyToInvoice_G + (TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity);
+                                            TempSalesLedgEntry_GT."Consign. Invoice Qty." := TempSalesLedgEntry_GT."Consign. Invoice Qty." -
+                                            (TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity);
+                                          END;
+                                          TempSalesLedgEntry_GT."Applies-to Entry" := ItemEntryRelation_LT."Item Entry No.";
+                                          TempSalesLedgEntry_GT.INSERT;
+                                        UNTIL (ReadyToInvoice_G = 0) OR (SalesLedgEntry_GT.NEXT = 0);
+                                      END;
+                                    UNTIL ItemEntryRelation_LT.NEXT = 0;
+
+                                    IF SalesLineSum_G > 0 THEN BEGIN
+                                      TempSalesLedgEntry_GT.FIND('-');
+                                      CreateInvoiceHeader();
+                                      InvLine_GT.RESET;
+                                      InvLine_GT.SETRANGE("Document Type",InvHead_GT."Document Type");
+                                      InvLine_GT.SETRANGE("Document No.",InvHead_GT."No.");
+                                      InvLine_GT.SETRANGE("Receipt No.","Document No.");
+                                      InvLine_GT.SETRANGE("Receipt Line No.","Line No.");
+                                      IF NOT InvLine_GT.FIND('-') THEN BEGIN
+                                        PurchReceiptLine_LT.RESET;
+                                        PurchReceiptLine_LT.SETRANGE("Document No.","Document No.");
+                                        PurchReceiptLine_LT.SETRANGE("Line No.","Line No.");
+                                        PurchReceiptLine_LT.FIND('-');
+                                        GetReceipts_LC.SetPurchHeader(InvHead_GT);
+                                        GetReceipts_LC.SetNoTracking_FN(TRUE);
+                                        GetReceipts_LC.CreateInvLines(PurchReceiptLine_LT);
+                                        InvLineInserted_G := TRUE;
+                                      END;
+                                      IF InvLine_GT.FIND('-') THEN BEGIN
+                                        REPEAT
+                                          CopyHandledItemTrkgToInvLine_G(InvLine_GT,TempSalesLedgEntry_GT);
+                                          SalesLedgEntry2_GT.GET(TempSalesLedgEntry_GT."Entry No.");
+                                          SalesLedgEntry2_GT."Consign. Invoice Qty." := TempSalesLedgEntry_GT."Consign. Invoice Qty.";
+                                          IF (TempSalesLedgEntry_GT."Consign. Invoice Qty." + TempSalesLedgEntry_GT.Quantity) = 0 THEN
+                                            SalesLedgEntry2_GT."Consignment Done" := TRUE;
+                                          SalesLedgEntry2_GT.MODIFY;
+                                          // sichern der Mengen für den Fall manueller Löschung der Rechnung
+                                          ConsignInvEntry_GT.RESET;
+                                          ConsignInvEntry_GT.SETRANGE("Document Type",ConsignInvEntry_GT."Document Type"::Invoice);
+                                          ConsignInvEntry_GT.SETRANGE("Document No.",InvLine_GT."Document No.");
+                                          ConsignInvEntry_GT.SETRANGE("Document Line No.",InvLine_GT."Line No.");
+                                          IF ConsignInvEntry_GT.FIND('+') THEN
+                                            LineNo_L := ConsignInvEntry_GT."Line No."
+                                          ELSE
+                                            LineNo_L := 0;
+                                          ConsignInvEntry_GT.INIT;
+                                          ConsignInvEntry_GT."Document Type" := ConsignInvEntry_GT."Document Type"::Invoice;
+                                          ConsignInvEntry_GT."Document No." := InvLine_GT."Document No.";
+                                          ConsignInvEntry_GT."Document Line No." := InvLine_GT."Line No.";
+                                          LineNo_L := LineNo_L +1;
+                                          ConsignInvEntry_GT."Line No." := LineNo_L;
+                                          ConsignInvEntry_GT."Item Ledger Entry No." := TempSalesLedgEntry_GT."Entry No.";
+                                          ConsignInvEntry_GT."Consigm. Invoice Qty." := TempSalesLedgEntry_GT."Invoiced Quantity";
+                                          ConsignInvEntry_GT.INSERT;
+                                        UNTIL TempSalesLedgEntry_GT.NEXT = 0;
+                                      END;
+                                    END;
+                                  END;
+                                  IF InvLineInserted_G THEN BEGIN
+                                    IF TrackingLinesExists_G THEN BEGIN
+                                      InvLine_GT.VALIDATE(Quantity,TrackingLinesSum_G);
+                                      InvLine_GT.MODIFY;
+                                      TempReservEntry_GT.RESET;
+                                      TempReservEntry_GT.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name",
+                                      "Source Prod. Order Line","Reservation Status","Shipment Date","Expected Receipt Date");
+                                      TempReservEntry_GT.SETRANGE("Source ID",InvLine_GT."Document No.");
+                                      TempReservEntry_GT.SETRANGE("Source Ref. No.",InvLine_GT."Line No.");
+                                      TempReservEntry_GT.SETRANGE("Source Type",DATABASE::"Purchase Line");
+                                      TempReservEntry_GT.SETRANGE("Source Subtype",InvLine_GT."Document Type");
+                                      TempReservEntry_GT.SETRANGE("Reservation Status",TempReservEntry_GT."Reservation Status"::Prospect);
+                                      TempReservEntry_GT.FIND('-');
+                                      REPEAT
+                                        IF TempReservEntry_GT.Positive THEN BEGIN
+                                          ReservEntry_GT.INIT;
+                                          ReservEntry_GT.TRANSFERFIELDS(TempReservEntry_GT);
+                                          ReservEntry_GT."Entry No.":=TempReservEntry_GT."Entry No.";
+                                          ReservEntry_GT.INSERT;
+                                        END;
+                                        TempReservEntry_GT.DELETE;
+                                      UNTIL TempReservEntry_GT.NEXT = 0;
+                                    END ELSE BEGIN
+                                      InvLine_GT.VALIDATE(InvLine_GT.Quantity,SalesLineSum_G);
+                                      InvLine_GT.MODIFY;
+                                    END;
+                                  END;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1117300001;2;Field  ;
+                  CaptionML=[DEU=Restmengen zurück zum Lieferanten;
+                             ENU=Remaining Quantities back to Vendor];
+                  SourceExpr=RestBackToVendor_G }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      FashSetup_GT@1117300003 : Record 5079200;
+      ItemLedgEntry_GT@1117300000 : Record 32;
+      SalesLedgEntry_GT@1117300004 : Record 32;
+      SalesLedgEntry2_GT@1117300019 : Record 32;
+      TempSalesLedgEntry_GT@1117300020 : TEMPORARY Record 32;
+      InvHead_GT@1117300001 : Record 38;
+      InvLine_GT@1117300005 : Record 39;
+      OrdHead_GT@1117300002 : Record 38;
+      OrdLine_GT@1117300025 : Record 39;
+      RetOrdHead_GT@1117300023 : Record 38;
+      RetOrdLine_GT@1117300026 : Record 39;
+      ReservEntry_GT@1117300010 : Record 337;
+      TempReservEntry_GT@1117300011 : TEMPORARY Record 337;
+      ConsignInvEntry_GT@1117300021 : Record 5079335;
+      PurchSetup_GT@1117300024 : Record 312;
+      SalesLineSum_G@1117300006 : Decimal;
+      TrackingLinesSum_G@1117300009 : Decimal;
+      ReadyToInvoice_G@1117300018 : Decimal;
+      InvLineInserted_G@1117300007 : Boolean;
+      RestBackToVendor_G@1117300022 : Boolean;
+      TrackingLinesExists_G@1117300008 : Boolean;
+      LastEntryNo_G@1117300012 : Integer;
+      RetOrdLineNo_G@1117300027 : Integer;
+      DialWindow_G@1117300013 : Dialog;
+      Text5079200_G@1117300014 : TextConst 'DEU=Lieferant   #1########\;ENU=Vendor      #1########\';
+      Text5079201_G@1117300015 : TextConst 'DEU=Artikelnr.   #2########\;ENU=Item          #2########\';
+      Text5079202_G@1117300016 : TextConst 'DEU=Lieferung Nr.  #3########\;ENU=Receipt No.    #3########\';
+      Text5079203_G@1117300017 : TextConst 'DEU=Zeilennr.    #4########.;ENU=Line No.     #4########.';
+
+    PROCEDURE CreateInvoiceHeader@1117300000();
+    BEGIN
+      InvHead_GT.SETRANGE("Document Type",InvHead_GT."Document Type"::Invoice);
+      InvHead_GT.SETRANGE("Buy-from Vendor No.","Purch. Rcpt. Line"."Buy-from Vendor No.");
+      InvHead_GT.SETRANGE("Purchase Type",InvHead_GT."Purchase Type"::"Consigned Goods");
+      IF NOT InvHead_GT.FIND('-') THEN BEGIN
+        FashSetup_GT.GET;
+        FashSetup_GT.TESTFIELD("Consignment Invoices");
+        OrdHead_GT.GET(OrdHead_GT."Document Type"::Order,"Purch. Rcpt. Line"."Order No.");
+        InvHead_GT.INIT;
+        InvHead_GT."Document Type":=InvHead_GT."Document Type"::Invoice;
+        InvHead_GT."No. Series" := FashSetup_GT."Consignment Invoices";
+        InvHead_GT."Purchase Type" := InvHead_GT."Purchase Type"::"Consigned Goods";
+        InvHead_GT.INSERT(TRUE);
+        InvHead_GT.VALIDATE("Buy-from Vendor No.",OrdHead_GT."Buy-from Vendor No.");
+        InvHead_GT.VALIDATE("Pay-to Vendor No.",OrdHead_GT."Pay-to Vendor No.");
+        InvHead_GT.VALIDATE("Location Code",OrdHead_GT."Location Code");
+        InvHead_GT.VALIDATE("Posting Date",WORKDATE);
+        InvHead_GT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CopyHandledItemTrkgToInvLine_G@43(ToPurchInvLine_GT_PT@1001 : Record 39;SalesEntryLine_PT@1117300000 : Record 32);
+    VAR
+      TrackingSpecification_LT@1117300002 : Record 336;
+      QtyBase_L@1002 : Decimal;
+    BEGIN
+      QtyBase_L := SalesEntryLine_PT."Invoiced Quantity";
+      IF (QtyBase_L <> 0) AND ((SalesEntryLine_PT."Lot No." <> '') OR (SalesEntryLine_PT."Serial No." <> '')) THEN BEGIN
+        TrackingSpecification_LT.GET(SalesEntryLine_PT."Applies-to Entry");
+        TempReservEntry_GT.RESET;
+        TempReservEntry_GT.SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype","Source Batch Name",
+          "Source Prod. Order Line","Reservation Status","Shipment Date","Expected Receipt Date");
+
+        TempReservEntry_GT.SETRANGE("Source ID",ToPurchInvLine_GT_PT."Document No.");
+        TempReservEntry_GT.SETRANGE("Source Ref. No.",ToPurchInvLine_GT_PT."Line No.");
+        TempReservEntry_GT.SETRANGE("Source Type",DATABASE::"Purchase Line");
+        TempReservEntry_GT.SETRANGE("Source Subtype",ToPurchInvLine_GT_PT."Document Type");
+        TempReservEntry_GT.SETRANGE("Reservation Status",TempReservEntry_GT."Reservation Status"::Prospect);
+        TempReservEntry_GT.SETRANGE("Appl.-to Item Entry",TrackingSpecification_LT."Appl.-to Item Entry");
+        TempReservEntry_GT.SETRANGE("Item No.",TrackingSpecification_LT."Item No.");
+        TempReservEntry_GT.SETRANGE("Location Code",TrackingSpecification_LT."Location Code");
+        TempReservEntry_GT.SETRANGE("Variant Code",TrackingSpecification_LT."Variant Code");
+        TempReservEntry_GT.SETRANGE("Lot No.",TrackingSpecification_LT."Lot No.");
+        TempReservEntry_GT.SETRANGE("Serial No.",TrackingSpecification_LT."Serial No.");
+        IF NOT TempReservEntry_GT.FIND('-') THEN BEGIN
+          TempReservEntry_GT.INIT;
+          TempReservEntry_GT.TRANSFERFIELDS(TrackingSpecification_LT);
+          TempReservEntry_GT."Appl.-to Item Entry" := TrackingSpecification_LT."Appl.-to Item Entry";
+          TempReservEntry_GT."Item No." := TrackingSpecification_LT."Item No.";
+          TempReservEntry_GT."Location Code" := TrackingSpecification_LT."Location Code";
+          TempReservEntry_GT."Variant Code" := TrackingSpecification_LT."Variant Code";
+          TempReservEntry_GT."Lot No." := TrackingSpecification_LT."Lot No.";
+          TempReservEntry_GT."Serial No." := TrackingSpecification_LT."Serial No.";
+          TempReservEntry_GT."Source Type" := DATABASE::"Purchase Line";
+          TempReservEntry_GT."Source Subtype" := ToPurchInvLine_GT_PT."Document Type";
+          TempReservEntry_GT."Source ID" := ToPurchInvLine_GT_PT."Document No.";
+          TempReservEntry_GT."Source Ref. No." := ToPurchInvLine_GT_PT."Line No.";
+          TempReservEntry_GT."Reservation Status" := TempReservEntry_GT."Reservation Status"::Prospect;
+          TempReservEntry_GT."Quantity Invoiced (Base)" := 0;
+          TempReservEntry_GT.VALIDATE("Quantity (Base)",QtyBase_L);
+          TempReservEntry_GT.Positive := (TempReservEntry_GT."Quantity (Base)" > 0);
+          TempReservEntry_GT."Size Run" := SalesEntryLine_PT."Size Run";
+          TempReservEntry_GT.Size := SalesEntryLine_PT.Size;
+          TempReservEntry_GT.Colour := SalesEntryLine_PT.Colour;
+          TempReservEntry_GT."Entry No." := LastEntryNo_G + 1;
+          TempReservEntry_GT.INSERT;
+          LastEntryNo_G := TempReservEntry_GT."Entry No.";
+          TrackingLinesExists_G := TRUE;
+        END ELSE BEGIN
+          TempReservEntry_GT."Quantity Invoiced (Base)" := 0;
+          TempReservEntry_GT.VALIDATE("Quantity (Base)",TempReservEntry_GT."Quantity (Base)" + QtyBase_L);
+          IF (TempReservEntry_GT."Quantity (Base)" <= 0) THEN
+            TempReservEntry_GT.DELETE
+          ELSE
+            TempReservEntry_GT.MODIFY;
+        END;
+        TrackingLinesSum_G := TrackingLinesSum_G + QtyBase_L;
+      END;
+    END;
+
+    PROCEDURE CreateReturnOrderHeader@1117300001();
+    BEGIN
+      IF RetOrdHead_GT."No." = '' THEN BEGIN
+        PurchSetup_GT.GET;
+        PurchSetup_GT.TESTFIELD("Return Order Nos.");
+        OrdHead_GT.GET(OrdHead_GT."Document Type"::Order,"Purch. Rcpt. Line"."Order No.");
+        RetOrdHead_GT.INIT;
+        RetOrdHead_GT."Document Type":=RetOrdHead_GT."Document Type"::"Return Order";
+        RetOrdHead_GT."No. Series" := PurchSetup_GT."Return Order Nos.";
+        RetOrdHead_GT.INSERT(TRUE);
+        RetOrdHead_GT.VALIDATE("Buy-from Vendor No.",OrdHead_GT."Buy-from Vendor No.");
+        RetOrdHead_GT.VALIDATE("Pay-to Vendor No.",OrdHead_GT."Pay-to Vendor No.");
+        RetOrdHead_GT.VALIDATE("Location Code",OrdHead_GT."Location Code");
+        RetOrdHead_GT.VALIDATE("Posting Date",WORKDATE);
+        RetOrdHead_GT."Purchase Type" := RetOrdHead_GT."Purchase Type"::"Consigned Goods";
+        RetOrdHead_GT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE FindOpenEntries@1117300002(OrdLine_GT_PT@1117300000 : Record 39);
+    VAR
+      InventEntry_LT@1117300001 : Record 32;
+      ReservEntry_GT_LT@1117300002 : Record 337;
+    BEGIN
+      InventEntry_LT.RESET;
+      InventEntry_LT.SETRANGE("Item No.",OrdLine_GT_PT."No.");
+      InventEntry_LT.SETRANGE("Variant Code",OrdLine_GT_PT."Variant Code");
+      InventEntry_LT.SETRANGE("Source Supplier Code",OrdLine_GT_PT."Buy-from Vendor No.");
+      InventEntry_LT.SETRANGE("Source Document No.",OrdLine_GT_PT."Document No.");
+      InventEntry_LT.SETRANGE(Open,TRUE);
+      IF InventEntry_LT.FIND('-') THEN REPEAT
+        CreateReturnOrderHeader();
+        RetOrdLine_GT.RESET;
+        RetOrdLine_GT.SETRANGE("Document Type",RetOrdLine_GT."Document Type"::"Return Order");
+        RetOrdLine_GT.SETRANGE("Document No.",RetOrdHead_GT."No.");
+        RetOrdLine_GT.SETRANGE(Type,RetOrdLine_GT.Type::Item);
+        RetOrdLine_GT.SETRANGE("No.",InventEntry_LT."Item No.");
+        RetOrdLine_GT.SETRANGE("Location Code",InventEntry_LT."Location Code");
+        RetOrdLine_GT.SETRANGE("Variant Code",InventEntry_LT."Variant Code");
+        RetOrdLine_GT.SETRANGE("Ident Numbers Type",InventEntry_LT."Ident Numbers Type");
+        IF RetOrdLine_GT.FIND('-') THEN BEGIN
+          RetOrdLine_GT.VALIDATE(Quantity,RetOrdLine_GT.Quantity + InventEntry_LT."Remaining Quantity");
+          RetOrdLine_GT.MODIFY;
+        END ELSE BEGIN
+          RetOrdLineNo_G := RetOrdLineNo_G + 10000;
+          RetOrdLine_GT.INIT;
+          RetOrdLine_GT."Document Type" := RetOrdLine_GT."Document Type"::"Return Order";
+          RetOrdLine_GT."Document No." := RetOrdHead_GT."No.";
+          RetOrdLine_GT."Line No." := RetOrdLineNo_G;
+          RetOrdLine_GT."Buy-from Vendor No." := RetOrdHead_GT."Buy-from Vendor No.";
+          RetOrdLine_GT.Type := RetOrdLine_GT.Type::Item;
+          RetOrdLine_GT.VALIDATE("No.",InventEntry_LT."Item No.");
+          RetOrdLine_GT.VALIDATE("Variant Code",InventEntry_LT."Variant Code");
+          RetOrdLine_GT.VALIDATE("Location Code",InventEntry_LT."Location Code");
+          RetOrdLine_GT.VALIDATE("Direct Unit Cost",OrdLine_GT_PT."Direct Unit Cost");
+          RetOrdLine_GT.VALIDATE("Line Discount %",OrdLine_GT_PT."Line Discount %");
+          RetOrdLine_GT.VALIDATE(Quantity,InventEntry_LT."Remaining Quantity");
+          RetOrdLine_GT.INSERT;
+        END;
+        IF (InventEntry_LT."Lot No." <> '') OR (InventEntry_LT."Serial No." <> '') THEN BEGIN
+          // Reservierungsposten erstellen
+          ReservEntry_GT_LT.RESET;
+          ReservEntry_GT_LT.SETRANGE("Reservation Status",ReservEntry_GT_LT."Reservation Status"::Prospect);
+          ReservEntry_GT_LT.SETRANGE("Source Type",DATABASE::"Purchase Line");
+          ReservEntry_GT_LT.SETRANGE("Source Subtype",RetOrdLine_GT."Document Type");
+          ReservEntry_GT_LT.SETRANGE("Source ID",RetOrdLine_GT."Document No.");
+          ReservEntry_GT_LT.SETRANGE("Source Batch Name",'');
+          ReservEntry_GT_LT.SETRANGE("Source Prod. Order Line",0);
+          ReservEntry_GT_LT.SETRANGE("Source Ref. No.",RetOrdLine_GT."Line No.");
+          ReservEntry_GT_LT.SETRANGE("Item No.",RetOrdLine_GT."No.");
+          ReservEntry_GT_LT.SETRANGE("Location Code",InventEntry_LT."Location Code");
+          ReservEntry_GT_LT.SETRANGE("Variant Code",RetOrdLine_GT."Variant Code");
+          ReservEntry_GT_LT.SETRANGE("Lot No.",InventEntry_LT."Lot No.");
+          ReservEntry_GT_LT.SETRANGE("Serial No.",InventEntry_LT."Serial No.");
+          ReservEntry_GT_LT.SETRANGE("Qty. per Unit of Measure",InventEntry_LT."Qty. per Unit of Measure");
+          ReservEntry_GT_LT.SETRANGE(Positive,NOT InventEntry_LT.Positive);
+          IF (InventEntry_LT."Serial No." = '') AND (ReservEntry_GT_LT.FIND('-')) THEN BEGIN
+            ReservEntry_GT_LT."Quantity (Base)" := -InventEntry_LT."Remaining Quantity" + ReservEntry_GT_LT."Quantity (Base)";
+            ReservEntry_GT_LT.Quantity := -InventEntry_LT."Remaining Quantity" + ReservEntry_GT_LT.Quantity;
+            ReservEntry_GT_LT."Qty. to Handle (Base)" := -InventEntry_LT."Remaining Quantity" + ReservEntry_GT_LT.
+      "Qty. to Handle (Base)";
+            ReservEntry_GT_LT."Qty. to Invoice (Base)" := -InventEntry_LT."Remaining Quantity" + ReservEntry_GT_LT.
+      "Qty. to Invoice (Base)";
+            ReservEntry_GT_LT.MODIFY;
+          END ELSE BEGIN
+            ReservEntry_GT_LT.INIT;
+            LastEntryNo_G := LastEntryNo_G + 1;
+            ReservEntry_GT_LT."Entry No." := LastEntryNo_G;
+            ReservEntry_GT_LT.Positive := NOT InventEntry_LT.Positive;
+            ReservEntry_GT_LT."Reservation Status" := ReservEntry_GT_LT."Reservation Status"::Prospect;
+            ReservEntry_GT_LT."Source Type" := DATABASE::"Purchase Line";
+            ReservEntry_GT_LT."Source Subtype":= RetOrdLine_GT."Document Type";
+            ReservEntry_GT_LT."Source ID" := RetOrdLine_GT."Document No.";
+            ReservEntry_GT_LT."Source Batch Name" := '';
+            ReservEntry_GT_LT."Source Prod. Order Line" := 0;
+            ReservEntry_GT_LT."Source Ref. No." := RetOrdLine_GT."Line No.";
+            ReservEntry_GT_LT."Item No." := RetOrdLine_GT."No.";
+            ReservEntry_GT_LT."Location Code" := InventEntry_LT."Location Code";
+            ReservEntry_GT_LT."Variant Code" := RetOrdLine_GT."Variant Code";
+            ReservEntry_GT_LT."Lot No." := InventEntry_LT."Lot No.";
+            ReservEntry_GT_LT."Serial No." := InventEntry_LT."Serial No.";
+            ReservEntry_GT_LT."Qty. per Unit of Measure" := InventEntry_LT."Qty. per Unit of Measure";
+            ReservEntry_GT_LT."Quantity (Base)" := -InventEntry_LT."Remaining Quantity";
+            ReservEntry_GT_LT.Quantity := -InventEntry_LT."Remaining Quantity";
+            ReservEntry_GT_LT."Qty. to Handle (Base)" := -InventEntry_LT."Remaining Quantity";
+            ReservEntry_GT_LT."Qty. to Invoice (Base)" := -InventEntry_LT."Remaining Quantity";
+            ReservEntry_GT_LT.INSERT;
+          END;
+        END;
+      UNTIL InventEntry_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,100 @@
+﻿OBJECT Page 5079476 OUT INVRPT Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079468;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=EAN }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Current Inventory" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Inventory Withdraw Quantity" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Outstanding Quantity" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Shortfall Quantity" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=Receipts }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Inventory Movement Quantity" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Returned Quantity" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Inventory Correction Quantity" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Reserved Quantity" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Available Quantity" }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Return Customer" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Return Central Whse. to Vendor" }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Exchange Quantity Branch" }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Realized Gross Sales Price" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

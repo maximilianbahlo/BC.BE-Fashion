@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.03,WHS;
   }
   PROPERTIES
   {
@@ -30,7 +30,8 @@
                       ToolTipML=[DEU=Zeigen Sie den ausgewählten Auftrag an.;
                                  ENU=View the selected sales order.];
                       ApplicationArea=#Basic,#Suite;
-                      RunObject=Page 42;
+                      Description=FN RunObject Page changed;
+                      RunObject=Page 5079400;
                       RunPageLink=Document Type=FIELD(Document Type),
                                   No.=FIELD(Document No.);
                       Image=ViewOrder }
@@ -58,17 +59,45 @@
                            ENU=Specifies the type of entity that will be posted for this sales line, such as Item, Resource, or G/L Account.];
                 SourceExpr=Type }
 
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer an.;
+                           ENU=Specifies the document number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, einer Ressource, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
                            ENU=Specifies the number of a general ledger account, an item, a resource, an additional cost or a fixed asset, depending on what you selected in the Type field.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
+    { 5232650;2;Field     ;
+                SourceExpr="No. 2" }
+
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Die Beschreibung hängt von der im Feld "Art" gewählten Option ab. Wenn Sie nicht "Leer" ausgewählt haben, wird dieses Feld bei einer Eingabe in das Feld "Nr." automatisch ausgefüllt.;
                            ENU=Specifies a description of the entry. The description depends on what you chose in the Type field. If you did not choose Blank, the program will fill in the field when you enter something in the No. field.];
                 ApplicationArea=#All;
                 SourceExpr=Description }
+
+    { 5232651;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false }
+
+    { 5232652;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5232655;2;Field     ;
+                SourceExpr=Size }
+
+    { 5232656;2;Field     ;
+                SourceExpr="Location Code" }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem sich die Artikel in der Zeile im Lager befinden und zur Kommissionierung zur Verfügung stehen.;
@@ -81,12 +110,6 @@
                            ENU=Specifies the number of the customer to whom the items in the sales order will be shipped.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sell-to Customer No." }
-
-    { 6   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Belegnummer an.;
-                           ENU=Specifies the document number.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Document No." }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode für den Betrag in dieser Zeile an.;
@@ -149,6 +172,9 @@
   {
 
     BEGIN
+    {
+      Fashion WHS - Felder eingeblendet
+    }
     END.
   }
 }

@@ -1,0 +1,76 @@
+﻿OBJECT Page 5053364 Receipt Terminal Text List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU="Terminal Text ";
+               ENU="Terminal Text ";
+               ESP="Terminal Text ";
+               FRA="Terminal Text ";
+               ITA="Terminal Text ";
+               DES=Terminal Text;
+               DEA=Terminal Text];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053269;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location;
+                Visible=false }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS;
+                Visible=false }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No.";
+                Visible=false }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Receipt No.";
+                Visible=false }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="EFT Text" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Entry No. Receipt Line" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Mark }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Reversal }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=DoNotPrint }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

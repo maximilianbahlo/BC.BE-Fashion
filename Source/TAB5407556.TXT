@@ -1,0 +1,130 @@
+﻿OBJECT Table 5407556 Webshop Change Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               WebshopChangeQueue_LT@1117300000 : Record 5407556;
+               Text01_L@1117300001 : TextConst 'DEU=Der Request existiert bereits. (%1 %2);ENU=The request already exisits (%1 %2)';
+               DateTime_L@50000 : DateTime;
+             BEGIN
+               TESTFIELD("Entry No.",0);
+
+               IF "Table ID" <> 0 THEN BEGIN
+                 TESTFIELD(Code);
+               END;
+
+               WebshopChangeQueue_LT.RESET;
+               WebshopChangeQueue_LT.LOCKTABLE;
+
+               IF WebshopChangeQueue_LT.FINDLAST THEN BEGIN
+                 "Entry No." := WebshopChangeQueue_LT."Entry No." + 1;
+               END ELSE BEGIN
+                 "Entry No." := 1;
+               END;
+
+               WebshopChangeQueue_LT.RESET;
+               WebshopChangeQueue_LT.SETCURRENTKEY("Table ID",Code,"Code 2","Code 3",Skip,"Sent Count");
+               WebshopChangeQueue_LT.SETRANGE("Table ID","Table ID");
+               WebshopChangeQueue_LT.SETRANGE(Code,Code);
+               WebshopChangeQueue_LT.SETRANGE("Code 2","Code 2");
+               WebshopChangeQueue_LT.SETRANGE("Code 3","Code 3");
+               WebshopChangeQueue_LT.SETRANGE("Webshop Channel Code","Webshop Channel Code");
+               WebshopChangeQueue_LT.SETRANGE(Skip,FALSE);
+               WebshopChangeQueue_LT.SETRANGE("Sent Count",0);
+               IF WebshopChangeQueue_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                 WebshopChangeQueue_LT.Skip := TRUE;
+                 WebshopChangeQueue_LT.MODIFY;
+               END;
+
+               DateTime_L := CURRENTDATETIME;
+               Date := DT2DATE(DateTime_L);
+               Time := DT2TIME(DateTime_L);
+               "Date Time" :=CURRENTDATETIME;
+               "Sent Count" := 0;
+             END;
+
+    CaptionML=[DEU=Webshop Änderungsprotokoll;
+               ENU=Webshop Change Queue];
+    LookupPageID=Page5407573;
+    DrillDownPageID=Page5407573;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   Editable=No }
+    { 2   ;   ;Table ID            ;Integer       ;TableRelation=Object.ID WHERE (Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table ID] }
+    { 3   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 4   ;   ;Code 2              ;Code20        ;CaptionML=[DEU=Code 2;
+                                                              ENU=Code 2] }
+    { 5   ;   ;Code 3              ;Code20        ;CaptionML=[DEU=Code 3;
+                                                              ENU=Code 3] }
+    { 6   ;   ;Date                ;Date          ;CaptionML=[DEU=Request-Datum;
+                                                              ENU=Request Date];
+                                                   Editable=No }
+    { 7   ;   ;Time                ;Time          ;CaptionML=[DEU=Request-Zeit;
+                                                              ENU=Request Time];
+                                                   Editable=No }
+    { 8   ;   ;Skip                ;Boolean       ;CaptionML=[DEU=Ignorieren;
+                                                              ENU=Skip] }
+    { 9   ;   ;Webshop Channel Code;Code20        ;TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalcode;
+                                                              ENU=Webshop Channel Code] }
+    { 10  ;   ;Webshop Channel Description;Code20 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Webshop Channel".Description WHERE (Code=FIELD(Webshop Channel Code)));
+                                                   TableRelation="Webshop Channel".Code;
+                                                   CaptionML=[DEU=Webshopkanalbeschreibung;
+                                                              ENU=Webshop Channel Description];
+                                                   Editable=No }
+    { 1000;   ;Sent Count          ;Integer       ;CaptionML=[DEU=Anzahl gesendet;
+                                                              ENU=Sent Count];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 1001;   ;Last Date Sent      ;Date          ;CaptionML=[DEU=Letztes Sendedatum;
+                                                              ENU=Last Date Sent];
+                                                   Editable=No }
+    { 1002;   ;Last Time Sent      ;Time          ;CaptionML=[DEU=Letzte Sendezeit;
+                                                              ENU=Last Time Sent] }
+    { 1003;   ;Name                ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Table ID)));
+                                                   Editable=No }
+    { 1004;   ;Request             ;Text50        ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Request;
+                                                              ENU=Request] }
+    { 1005;   ;Response            ;BLOB          ;CaptionML=[DEU=Response;
+                                                              ENU=Response] }
+    { 1006;   ;Date Time           ;DateTime      ;CaptionML=[DEU=Request-Datumszeit;
+                                                              ENU=Date Time] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Table ID,Code,Code 2,Code 3,Skip,Sent Count;
+                                                   MaintainSIFTIndex=No }
+    {    ;Sent Count,Skip                          }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

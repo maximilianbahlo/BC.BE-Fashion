@@ -1,0 +1,1628 @@
+﻿OBJECT Table 5053500 POS Form Text Info
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               FillTableInfo(Rec);
+               FillLabelInfo(Rec);
+               FillInputLabelInfo(Rec);
+             END;
+
+    OnModify=BEGIN
+               FillTableInfo(Rec);
+               FillLabelInfo(Rec);
+               FillInputLabelInfo(Rec);
+             END;
+
+    OnDelete=VAR
+               POSFormTableInfo_LT@1117300000 : Record 5053502;
+               POSFormButtonInfo_LT@1117300001 : Record 5053503;
+               POSFormLabelInfo_LT@1117300002 : Record 5053504;
+               POSFormPictureInfo_LT@1117300003 : Record 5053505;
+               POSFormInputInfo_LT@1117300004 : Record 5053506;
+               POSFormTextInfo2_LT@1117300006 : Record 5053513;
+               POSDeviceControl_LT@1117300005 : Record 5053508;
+             BEGIN
+               POSFormTableInfo_LT.RESET();
+               POSFormTableInfo_LT.SETRANGE(Location,Location);
+               POSFormTableInfo_LT.SETRANGE(POS,POS);
+               POSFormTableInfo_LT.DELETEALL(TRUE);
+
+               POSFormButtonInfo_LT.RESET();
+               POSFormButtonInfo_LT.SETRANGE(Location,Location);
+               POSFormButtonInfo_LT.SETRANGE(POS,POS);
+               POSFormButtonInfo_LT.DELETEALL(TRUE);
+
+               POSFormLabelInfo_LT.RESET();
+               POSFormLabelInfo_LT.SETRANGE(Location,Location);
+               POSFormLabelInfo_LT.SETRANGE(POS,POS);
+               POSFormLabelInfo_LT.DELETEALL(TRUE);
+
+               POSFormPictureInfo_LT.RESET();
+               POSFormPictureInfo_LT.SETRANGE(Location,Location);
+               POSFormPictureInfo_LT.SETRANGE(POS,POS);
+               POSFormPictureInfo_LT.DELETEALL(TRUE);
+
+               POSFormInputInfo_LT.RESET();
+               POSFormInputInfo_LT.SETRANGE(Location,Location);
+               POSFormInputInfo_LT.SETRANGE(POS,POS);
+               POSFormInputInfo_LT.DELETEALL(TRUE);
+
+               POSFormTextInfo2_LT.RESET();
+               POSFormTextInfo2_LT.SETRANGE(Location,Location);
+               POSFormTextInfo2_LT.SETRANGE(POS,POS);
+               POSFormTextInfo2_LT.DELETEALL(TRUE);
+
+               POSDeviceControl_LT.RESET();
+               POSDeviceControl_LT.SETRANGE(Location,Location);
+               POSDeviceControl_LT.SETRANGE(POS,POS);
+               POSDeviceControl_LT.DELETEALL(TRUE);
+
+
+               // POS Webservice Control darf nicht mehr gelöscht werden (Schubladenverwaltung am Kassenabschluss)
+             END;
+
+    OnRename=VAR
+               Text001_L@1117300000 : TextConst 'DEU=Nicht erlaubt!;ENU=Not allowed!;ESP=¡No permitido!;FRA=Non autorisé !;ITA=Non consentito!;DES=Nicht erlaubt!;DEA=Nicht erlaubt!';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=POS Form Text Info;
+               ENU=POS Form Text Info;
+               ESP=POS Form Text Info;
+               FRA=POS Form Text Info;
+               ITA=POS Form Text Info;
+               DES=POS Form Text Info;
+               DEA=POS Form Text Info];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Process No.         ;Integer       ;CaptionML=[DEU=VorgangsNr.;
+                                                              ENU=Process No.;
+                                                              ESP=Nº proceso;
+                                                              FRA=Nº processus;
+                                                              ITA=Num. processo;
+                                                              DES=VorgangsNr.;
+                                                              DEA=VorgangsNr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Receipt Line No.    ;Integer       ;CaptionML=[DEU=Bonzeilennr.;
+                                                              ENU=Receipt Line No.;
+                                                              ESP=Nº línea recibo;
+                                                              FRA=Nº ligne bon;
+                                                              ITA=Num. riga scontrino;
+                                                              DES=Bonzeilennr.;
+                                                              DEA=Bonzeilennr.] }
+    { 6   ;   ;Next Receipt Line No.;Integer      ;CaptionML=[DEU=Nächste Bonzeilennr.;
+                                                              ENU=Next Receipt Line No.;
+                                                              ESP=Nº línea recibo siguiente;
+                                                              FRA=Nº ligne bon suivant;
+                                                              ITA=Num. riga prossimo scontrino;
+                                                              DES=Nächste Bonzeilennr.;
+                                                              DEA=Nächste Bonzeilennr.] }
+    { 7   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennummer;
+                                                              ENU=Entry No.;
+                                                              ESP=Nº entrada;
+                                                              FRA=Nº compta.;
+                                                              ITA=Num. voce;
+                                                              DES=Postennummer;
+                                                              DEA=Postennummer] }
+    { 8   ;   ;Next Entry No.      ;Integer       ;CaptionML=[DEU=Nächste Postennr.;
+                                                              ENU=Next Entry No.;
+                                                              ESP=Nº entrada siguiente;
+                                                              FRA=Nº compta. suivant;
+                                                              ITA=Num. prossima voce;
+                                                              DES=Nächste Postennr.;
+                                                              DEA=Nächste Postennr.] }
+    { 9   ;   ;Receipt Roll Line No.;Integer      ;CaptionML=[DEU="Bonrollenzeilennr. ";
+                                                              ENU=Receipt Roll Line No.;
+                                                              ESP=Nº línea traspaso recibo;
+                                                              FRA=Nº ligne rouleau de caisse;
+                                                              ITA=Num. riga rotolo scontrino;
+                                                              DES="Bonrollenzeilennr. ";
+                                                              DEA="Bonrollenzeilennr. "] }
+    { 10  ;   ;Next Receipt Roll Line No.;Integer ;CaptionML=[DEU="Nächste Bonrollenzeilennr. ";
+                                                              ENU=Next Receipt Roll Line No.;
+                                                              ESP=Nº línea traspaso recibo siguiente;
+                                                              FRA=Nº ligne rouleau de caisse suivant;
+                                                              ITA=Num. riga prossimo rotolo scontrino;
+                                                              DES="Nächste Bonrollenzeilennr. ";
+                                                              DEA="Nächste Bonrollenzeilennr. "] }
+    { 11  ;   ;Receipt Line No. Temp;Integer      ;CaptionML=[DEU=Bonzeilennr. Temp;
+                                                              ENU=Receipt Line No. Temp;
+                                                              ESP=Nº línea recibo temp.;
+                                                              FRA=Nº ligne bon temporaire;
+                                                              ITA=Num. riga scontrino Temp.;
+                                                              DES=Bonzeilennr. Temp;
+                                                              DEA=Bonzeilennr. Temp] }
+    { 12  ;   ;Memory Entry No.    ;Integer       ;CaptionML=[DEU=Postennr. Merker;
+                                                              ENU=Memory Entry No.;
+                                                              ESP=Nº entrada memoria;
+                                                              FRA=Nº écriture mémoire;
+                                                              ITA=Num. voce memoria;
+                                                              DES=Postennr. Merker;
+                                                              DEA=Postennr. Merker] }
+    { 13  ;   ;Next Receipt No.    ;Integer       ;CaptionML=[DEU=Nächste Bonnummer;
+                                                              ENU=Next Receipt No.;
+                                                              ESP=Nº recibo siguiente;
+                                                              FRA=Nº bon suivant;
+                                                              ITA=Num. prossimo scontrino;
+                                                              DES=Nächste Bonnummer;
+                                                              DEA=Nächste Bonnummer] }
+    { 14  ;   ;Next Step No.       ;Integer       ;CaptionML=[DEU=Nr. des aktuellen Schrittes;
+                                                              ENU=Next Step No.;
+                                                              ESP=Nº paso siguiente;
+                                                              FRA=Nº étape suivant;
+                                                              ITA=Num. prossimo step;
+                                                              DES=Nr. des aktuellen Schrittes;
+                                                              DEA=Nr. des aktuellen Schrittes] }
+    { 15  ;   ;Step Count          ;Integer       ;CaptionML=[DEU=Anzahl Schritte;
+                                                              ENU=Step Count;
+                                                              ESP=Contar paso;
+                                                              FRA=Compte étapes;
+                                                              ITA=Conto step;
+                                                              DES=Anzahl Schritte;
+                                                              DEA=Anzahl Schritte] }
+    { 16  ;   ;Step1               ;Text20        ;CaptionML=[DEU=Schritt1;
+                                                              ENU=Step1;
+                                                              ESP=Paso1;
+                                                              FRA=Étape1;
+                                                              ITA=Step1;
+                                                              DES=Schritt1;
+                                                              DEA=Schritt1] }
+    { 17  ;   ;Step2               ;Text20        ;CaptionML=[DEU=Schritt2;
+                                                              ENU=Step2;
+                                                              ESP=Paso2;
+                                                              FRA=Étape2;
+                                                              ITA=Step2;
+                                                              DES=Schritt2;
+                                                              DEA=Schritt2] }
+    { 18  ;   ;Step3               ;Text20        ;CaptionML=[DEU=Schritt3;
+                                                              ENU=Step3;
+                                                              ESP=Paso3;
+                                                              FRA=Étape3;
+                                                              ITA=Step3;
+                                                              DES=Schritt3;
+                                                              DEA=Schritt3] }
+    { 19  ;   ;Step4               ;Text20        ;CaptionML=[DEU=Schritt4;
+                                                              ENU=Step4;
+                                                              ESP=Paso4;
+                                                              FRA=Étape4;
+                                                              ITA=Step4;
+                                                              DES=Schritt4;
+                                                              DEA=Schritt4] }
+    { 20  ;   ;Step5               ;Text20        ;CaptionML=[DEU=Schritt5;
+                                                              ENU=Step5;
+                                                              ESP=Paso5;
+                                                              FRA=Étape5;
+                                                              ITA=Step5;
+                                                              DES=Schritt5;
+                                                              DEA=Schritt5] }
+    { 21  ;   ;Tender              ;Integer       ;CaptionML=[DEU=Zahlungsmittel;
+                                                              ENU=Tender;
+                                                              ESP=Medio pago;
+                                                              FRA=Moyens de paiement;
+                                                              ITA=Mezzo di pagamento;
+                                                              DES=Zahlungsmittel;
+                                                              DEA=Zahlungsmittel] }
+    { 40  ;   ;Current Receipt Line No.;Integer   ;CaptionML=[DEU="Aktuelle Bonzeile ";
+                                                              ENU=Current Receipt Line No.;
+                                                              ESP=Nº línea recibo actual;
+                                                              FRA=Nº ligne bon actuel;
+                                                              ITA=Num. riga scontrino attuale;
+                                                              DES="Aktuelle Bonzeile ";
+                                                              DEA="Aktuelle Bonzeile "] }
+    { 41  ;   ;Current Entry No    ;Integer       ;CaptionML=[DEU=Aktuelle neue Postennummer;
+                                                              ENU=Current Entry No.;
+                                                              ESP=Nº entrada actual;
+                                                              FRA=Nº écriture actuel;
+                                                              ITA=Num. voce attuale;
+                                                              DES=Aktuelle neue Postennummer;
+                                                              DEA=Aktuelle neue Postennummer] }
+    { 42  ;   ;Current Receipt Line No. F11;Integer;
+                                                   CaptionML=[DEU=Aktuelle Bonzeile  F11;
+                                                              ENU=Current Receipt Line No. F11;
+                                                              ESP=Nº línea recibo actual F11;
+                                                              FRA=Nº ligne bon actuel F11;
+                                                              ITA=Num. riga scontrino attuale F11;
+                                                              DES=Aktuelle Bonzeile  F11;
+                                                              DEA=Aktuelle Bonzeile  F11] }
+    { 43  ;   ;Current Active Receipt Line;Integer;CaptionML=[DEU=Aktuelle aktive Bonzeile;
+                                                              ENU=Current Active Receipt Line;
+                                                              ESP=Línea recibo activo actual;
+                                                              FRA=Nº bon activé actuel;
+                                                              ITA=Riga scontrino attivo attuale;
+                                                              DES=Aktuelle aktive Bonzeile;
+                                                              DEA=Aktuelle aktive Bonzeile] }
+    { 50  ;   ;Scanfield           ;Text50        ;CaptionML=[DEU=Eingabefeld;
+                                                              ENU=Scanfield;
+                                                              ESP=Escanear campo;
+                                                              FRA=Champ saisie;
+                                                              ITA=Campo scansione;
+                                                              DES=Eingabefeld;
+                                                              DEA=Eingabefeld] }
+    { 51  ;   ;Action Type Save    ;Option        ;CaptionML=[DEU=VorgStufeAlt;
+                                                              ENU=Action Type Save;
+                                                              ESP=Guardar tipo acción;
+                                                              FRA=Sauvegarder type action;
+                                                              ITA=Salvataggio tipo azione;
+                                                              DES=VorgStufeAlt;
+                                                              DEA=VorgStufeAlt];
+                                                   OptionCaptionML=[DEU=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe;
+                                                                    ENU=Login,Sale,Discount,Reduce,Credit Memo,Closing,Payment,Reversal,Changing,Money at Start,Transfer,Selection Slip,Selection Sale,Selection-Reversal,Selection,Size,Size Run,Colour,Item,Print,Voucher-Sale,Cash Account Book,Services,Info,Open Item Balance,Diff,Start,End,Bonus,Return,Input;
+                                                                    ESP=InicioSesión,Venta,Descuento,Reducir,NotaCrédito,Cierre,Pago,Anulación,Cambio,DineroenInicio,Transferencia,ComprobanteSelección,VentaSelección,Selección-Anulación,Selección,Talla,GamaTallas,Color,Elemento,Imprimir,Cupón-Venta,LibroCuentaEfectivo,Servicios,Info,AbrirBalanceElemento,Dif,Inicio,Final,Bono,Devolución,Entrada;
+                                                                    FRA=Inscrivez-vente, escompte, rabais, crédit, achèvement, paiement, annulation, modification, approvisionnement en argent, transfert d'actions, AW Bill, AW-vente, AW-retour, la sélection, la taille, la transition de taille, la couleur, des articles, des estampes, GS-vente;
+                                                                    ITA=Login,vendita,sconto,ribasso,nota di credito,chiusura,pagamento,storno,cambio,denaro iniziale,trasferimento,modulo selezione,vendita selezione,storno-selezione,selezione,dimensioni,gamma dimensioni,colore,articolo,stampa,vendita-voucher,libro di cassa,servizi,info,saldo voce aperta,diff,inizio,fine,bonus,reso,input;
+                                                                    DES=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe;
+                                                                    DEA=Anmelden,Verkauf,Rabatt,Nachlass,Gutschrift,Abschluß,Zahlung,Storno,Änderung,Geldbestand,Umlagerung,AW-Schein,AW-Verkauf,AW-Retoure,Auswahl,Größe,Größengang,Farbe,Artikel,Drucke,GS-Verkauf,Kassenbuch,Sonderleistung,Info,OP-Ausgleich,Diff,Start,Ende,Prämie,Retoure,Eingabe];
+                                                   OptionString=Login,Sale,Discount,Reduce,Credit Memo,Closing,Payment,Reversal,Changing,Money at Start,Transfer,Selection Slip,Selection Sale,Selection-Reversal,Selection,Size,Size Run,Colour,Item,Print,Voucher-Sale,Cash Account Book,Services,Info,Open Item Balance,Diff,Start,End,Bonus,Return,Input }
+    { 52  ;   ;Line Type Save      ;Option        ;CaptionML=[DEU=ZeileArtAlt;
+                                                              ENU=Line Type Save;
+                                                              ESP=Guardar tipo línea;
+                                                              FRA=Sauvegarder type ligne;
+                                                              ITA=Salvataggio tipo riga;
+                                                              DES=ZeileArtAlt;
+                                                              DEA=ZeileArtAlt];
+                                                   OptionCaptionML=[DEU=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort;
+                                                                    ENU=POS,Cashier,Salesperson,Customer,Idno,Description,Quantity,Price,Discount%,Amount,Total,Service,Pos.,Cash,Check No.,Card No.,V-No.,EANCode,WG,Line,Reduce,Tender,Location,Receipt,Discount Code,Reduce Code,Bank ID,Bank Account,Filter,Text,Remainder,Invoice,TradeIn,Withdrawal,Credit Memo,Set,Change,BonusV-Sales,RVNo.,VReturn,V-Payment,V-Amount,Credit M,UnknownV,Password;
+                                                                    ESP=Cajero, cajero, vendedor, cliente, ref IdNr., Cantidad, precio, descuento%, cantidad2, suma, el servicio, pos., Bar, Schecknr, Número de tarjeta, GSNr, EAN code, WG, descuento de línea, Zahl. mediano;
+                                                                    FRA=Caissier, caissier, vendeur, client, ref IDNr., Quantité, prix,% d'escompte, le montant, la somme, le service, pos., Bar, Schecknr, N ° de carte, GSNr, EANCode, GT, discount ligne, Zahl.-moyen;
+                                                                    ITA=Cassiere, cassiere, commesso, cliente, ref IdNr., Quantità, prezzo, sconto%, importo, somma, di servizio, pos., Bar, Schecknr, Card No, GSNr, Codice EAN, WG, line convenienti, Zahl.-media;
+                                                                    DES=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort;
+                                                                    DEA=Kasse,Kassierer,Verkäufer,Kunde,Idnr,Bez.,Menge,Preis,Rabatt%,Betrag,Summe,Service,Pos.,Bar,Schecknr,Kartennr,GSNr,EANCode,WG,Zeile,Nachlaß,Zahl.-mittel,Lagerort,Bon,Rab.-code,Nachl.-code,BLZ,Konto,Filter,Text,Rest,Rechnung,InZN,Abschöpf.,Gutschr.,Set,Wechselgeld,PrämieGS-Verkauf,RGSNr,GSRück,GSZA,GSRBetrag,Gutschrift,FGSNR,Passwort];
+                                                   OptionString=POS,Cashier,Salesperson,Customer,Idno,Description,Quantity,Price,Discount%,Amount,Total,Service,Pos.,Cash,Check No.,Card No.,V-No.,EANCode,WG,Line,Reduce,Tender,Location,Receipt,Discount Code,Reduce Code,Bank ID,Bank Account,Filter,Text,Remainder,Invoice,TradeIn,Withdrawal,Credit Memo,Set,Change,BonusV-Sales,RVNo.,VReturn,V-Payment,V-Amount,Credit M,UnknownV,Password }
+    { 53  ;   ;Button Index        ;Integer       ;CaptionML=[DEU=Button Index;
+                                                              ENU=Button Index;
+                                                              ESP=Button Index;
+                                                              FRA=Button Index;
+                                                              ITA=Button Index;
+                                                              DES=Button Index;
+                                                              DEA=Button Index] }
+    { 54  ;   ;EC Last Receipt     ;Integer       ;CaptionML=[DEU=ECLetzterBon_G;
+                                                              ENU=EC Last Receipt;
+                                                              ESP=Θltimo recibo EC;
+                                                              FRA=Dernier bon EC;
+                                                              ITA=Ultimo scontrino EC;
+                                                              DES=ECLetzterBon_G;
+                                                              DEA=ECLetzterBon_G] }
+    { 55  ;   ;Function Button on  ;Boolean       ;CaptionML=[DEU=Funktionbutton ein;
+                                                              ENU=Function Button on;
+                                                              ESP=Función botón activa;
+                                                              FRA=Touche fonction activée;
+                                                              ITA=Pulsante funzione su;
+                                                              DES=Funktionbutton ein;
+                                                              DEA=Funktionbutton ein] }
+    { 56  ;   ;Voucher No.         ;Code20        ;CaptionML=[DEU=Gutscheinnummer;
+                                                              ENU=Voucher No.;
+                                                              ESP=Nº vale;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. voucher;
+                                                              DES=Gutscheinnummer;
+                                                              DEA=Gutscheinnummer] }
+    { 57  ;   ;Print Receipt       ;Boolean       ;CaptionML=[DEU=Drucke Bon;
+                                                              ENU=Print Receipt;
+                                                              ESP=Imprimir recibo;
+                                                              FRA=Imprimer bon;
+                                                              ITA=Stampare scontrino;
+                                                              DES=Drucke Bon;
+                                                              DEA=Drucke Bon] }
+    { 58  ;   ;Open Drawer         ;Boolean       ;CaptionML=[DEU=Lade öffnen;
+                                                              ENU=Open Drawer;
+                                                              ESP=Abrir cajón;
+                                                              FRA=Ouverture tiroir;
+                                                              ITA=Aprire il cassetto;
+                                                              DES=Lade öffnen;
+                                                              DEA=Lade öffnen] }
+    { 103 ;   ;Display Tender Text ;Text50        ;CaptionML=[DEU=Anzeige Zahlungsmittel;
+                                                              ENU=Display Tender Text;
+                                                              ESP=Mostrar texto medio pago;
+                                                              FRA=Afficher texte moyens paiem.;
+                                                              ITA=Testo mezzo di pagamento display;
+                                                              DES=Anzeige Zahlungsmittel;
+                                                              DEA=Anzeige Zahlungsmittel] }
+    { 104 ;   ;POS Curreny Code    ;Text30        ;CaptionML=[DEU=Kassen Währungskennzeichen;
+                                                              ENU=POS Curreny Code;
+                                                              ESP=Código divisa TPV;
+                                                              FRA=Code devise caisse;
+                                                              ITA=Codice valuta POS;
+                                                              DES=Kassen Währungskennzeichen;
+                                                              DEA=Kassen Währungskennzeichen] }
+    { 105 ;   ;Tender Currency Code;Text30        ;CaptionML=[DEU=Zahlungsmittel Währungskennzeichen;
+                                                              ENU=Tender Currency Code;
+                                                              ESP=Código divisa tender;
+                                                              FRA=Code devise moyens paiem.;
+                                                              ITA=Codice valuta  mezzo di pagamento;
+                                                              DES=Zahlungsmittel Währungskennzeichen;
+                                                              DEA=Zahlungsmittel Währungskennzeichen] }
+    { 106 ;   ;Change Minder       ;Text50        ;CaptionML=[DEU=Wechselgeld Merker;
+                                                              ENU=Change Minder;
+                                                              ESP=Cambiar operador;
+                                                              FRA=Indicateur monnaie;
+                                                              ITA=Cambiare sorvegliante;
+                                                              DES=Wechselgeld Merker;
+                                                              DEA=Wechselgeld Merker] }
+    { 107 ;   ;Display Receipt Total;Decimal      ;CaptionML=[DEU=Anzeige Bonsumme in Währung;
+                                                              ENU=Display Receipt Total;
+                                                              ESP=Mostrar total recibo;
+                                                              FRA=Afficher total bon;
+                                                              ITA=Mostrare totale scontrino;
+                                                              DES=Anzeige Bonsumme in Währung;
+                                                              DEA=Anzeige Bonsumme in Währung] }
+    { 108 ;   ;Display Cash Amount Tendered;Decimal;
+                                                   CaptionML=[DEU=Anzeige Gegeben in Währung;
+                                                              ENU=Display Cash Amount Tendered;
+                                                              ESP=Mostrar importe efectivo medio pago;
+                                                              FRA=Afficher montant liquide versé;
+                                                              ITA=Mostrare importo contanti offerto;
+                                                              DES=Anzeige Gegeben in Währung;
+                                                              DEA=Anzeige Gegeben in Währung] }
+    { 109 ;   ;Display Amount Left ;Decimal       ;CaptionML=[DEU=Anzeige Restbetrag in Währung;
+                                                              ENU=Display Amount Left;
+                                                              ESP=Mostrar importe restante;
+                                                              FRA=Afficher montant restant;
+                                                              ITA=Mostrare importo residuo;
+                                                              DES=Anzeige Restbetrag in Währung;
+                                                              DEA=Anzeige Restbetrag in Währung] }
+    { 110 ;   ;Display Change      ;Decimal       ;CaptionML=[DEU=Anzeige Wechselgeld in Währung;
+                                                              ENU=Display Change;
+                                                              ESP=Mostrar cambio;
+                                                              FRA=Afficher monnaie;
+                                                              ITA=Modifica display;
+                                                              DES=Anzeige Wechselgeld in Währung;
+                                                              DEA=Anzeige Wechselgeld in Währung] }
+    { 111 ;   ;Service Text Buffer ;Text50        ;CaptionML=[DEU=Sonderleistungspuffer;
+                                                              ENU=Service Text Buffer;
+                                                              ESP=Buffer texto servicio;
+                                                              FRA=Tampon texte service;
+                                                              ITA=Buffer testo di servizio;
+                                                              DES=Sonderleistungspuffer;
+                                                              DEA=Sonderleistungspuffer] }
+    { 112 ;   ;Advance Payment     ;Boolean       ;CaptionML=[DEU=Anzahlung;
+                                                              ENU=Advance Payment;
+                                                              ESP=Activos cliente;
+                                                              FRA=Avoirs clients;
+                                                              ITA=Patrimonio clientela;
+                                                              DES=Anzahlung;
+                                                              DEA=Anzahlung] }
+    { 113 ;   ;Gift                ;Boolean       ;CaptionML=[DEU=Geschenk;
+                                                              ENU=Gift;
+                                                              ESP=Obsequio;
+                                                              FRA=Cadeau;
+                                                              ITA=Omaggio;
+                                                              DES=Geschenk;
+                                                              DEA=Geschenk] }
+    { 114 ;   ;From Tender         ;Integer       ;CaptionML=[DEU=ZamiVon_G;
+                                                              ENU=From Tender;
+                                                              ESP=De tender;
+                                                              FRA=Moyens paiem. de;
+                                                              ITA=Da mezzo di pagamento;
+                                                              DES=ZamiVon_G;
+                                                              DEA=ZamiVon_G] }
+    { 115 ;   ;To Tender           ;Integer       ;CaptionML=[DEU=ZamiAn_G;
+                                                              ENU=To Tender;
+                                                              ESP=A tender;
+                                                              FRA=Moyens paiem. à;
+                                                              ITA=A mezzo di pagamento;
+                                                              DES=ZamiAn_G;
+                                                              DEA=ZamiAn_G] }
+    { 120 ;   ;CAB Type            ;Option        ;CaptionML=[DEU=Kassenbuchart;
+                                                              ENU=CAB Type;
+                                                              ESP=Tipo CAB;
+                                                              FRA=Type livre caisse;
+                                                              ITA=Tipo CAB;
+                                                              DES=Kassenbuchart;
+                                                              DEA=Kassenbuchart];
+                                                   OptionCaptionML=[DEU=Ausgabe,Einnahme;
+                                                                    ENU=Expense,Income;
+                                                                    ESP=Gastos, entradas;
+                                                                    FRA=Dépenses,recettes;
+                                                                    ITA=Uscite,entrate;
+                                                                    DES=Ausgabe,Einnahme;
+                                                                    DEA=Ausgabe,Einnahme];
+                                                   OptionString=Expense,Income }
+    { 200 ;   ;POS News            ;Text100       ;CaptionML=[DEU=Nachricht;
+                                                              ENU=POS News;
+                                                              ESP=Noticias TPV;
+                                                              FRA=Actus caisse;
+                                                              ITA=News POS;
+                                                              DES=Nachricht;
+                                                              DEA=Nachricht] }
+    { 201 ;   ;Practice Mode Text  ;Text50        ;CaptionML=[DEU=Übungsmodustext;
+                                                              ENU=Practice Mode Text;
+                                                              ESP=Texto modo práctica;
+                                                              FRA=Texte mode pratique;
+                                                              ITA=Testo modalità esercitazione;
+                                                              DES=Übungsmodustext;
+                                                              DEA=Übungsmodustext] }
+    { 300 ;   ;POS Start           ;Boolean       ;CaptionML=[DEU=KassenStartErledigt;
+                                                              ENU=POS Start;
+                                                              ESP=Inicio TPV;
+                                                              FRA=Ouverture caisse;
+                                                              ITA=Apertura POS;
+                                                              DES=KassenStartErledigt;
+                                                              DEA=KassenStartErledigt] }
+    { 301 ;   ;Receipt Start       ;Boolean       ;CaptionML=[DEU=BonStartErledigt;
+                                                              ENU=Receipt Start;
+                                                              ESP=Inicio recibo;
+                                                              FRA=Ouverture bon;
+                                                              ITA=Avvio scontrino;
+                                                              DES=BonStartErledigt;
+                                                              DEA=BonStartErledigt] }
+    { 302 ;   ;Button Receipt Start;Boolean       ;CaptionML=[DEU=Button Kassenstart;
+                                                              ENU=Button Receipt Start;
+                                                              ESP=Botón inicio recibo;
+                                                              FRA=Touche ouverture bon;
+                                                              ITA=Pulsante avvio scontrino;
+                                                              DES=Button Kassenstart;
+                                                              DEA=Button Kassenstart] }
+    { 303 ;   ;Page Close          ;Boolean       ;CaptionML=[DEU=Page Close;
+                                                              ENU=Page Close;
+                                                              ESP=Page Close;
+                                                              FRA=Page Close;
+                                                              ITA=Page Close;
+                                                              DES=Page Close;
+                                                              DEA=Page Close] }
+    { 310 ;   ;Return              ;Boolean       ;CaptionML=[DEU=tmpRetoure;
+                                                              ENU=Return;
+                                                              ESP=Devolución;
+                                                              FRA=Retour;
+                                                              ITA=Reso;
+                                                              DES=tmpRetoure;
+                                                              DEA=tmpRetoure] }
+    { 311 ;   ;Action Type Text    ;Text30        ;CaptionML=[DEU=VStufe;
+                                                              ENU=Action Type Text;
+                                                              ESP=Texto tipo acción;
+                                                              FRA=Texte type action;
+                                                              ITA=Testo tipo azione;
+                                                              DES=VStufe;
+                                                              DEA=VStufe] }
+    { 312 ;   ;Line Type Text      ;Text30        ;CaptionML=[DEU=ZArt;
+                                                              ENU=Line Type Text;
+                                                              ESP=Texto tipo línea;
+                                                              FRA=Texte type ligne;
+                                                              ITA=Testo tipo riga;
+                                                              DES=ZArt;
+                                                              DEA=ZArt] }
+    { 313 ;   ;Sale Selection Receipt;Boolean     ;CaptionML=[DEU=Auswahlverkauf;
+                                                              ENU=Sale Selection Receipt;
+                                                              ESP=Venta selección;
+                                                              FRA=Vente sélection;
+                                                              ITA=Vendita selezione;
+                                                              DES=Auswahlverkauf;
+                                                              DEA=Auswahlverkauf] }
+    { 314 ;   ;Reversal Set        ;Boolean       ;CaptionML=[DEU=StornoAusSet;
+                                                              ENU=Reversal Set;
+                                                              ESP=Fijar anulación;
+                                                              FRA=Annulation ensemble;
+                                                              ITA=Impostazioni storno;
+                                                              DES=StornoAusSet;
+                                                              DEA=StornoAusSet] }
+    { 315 ;   ;Reversal Tender     ;Boolean       ;CaptionML=[DEU=ZamiStorno;
+                                                              ENU=Reversal Tender;
+                                                              ESP=Medio pago anulación;
+                                                              FRA=Annulation moyens paiem.;
+                                                              ITA=Mezzo di pagamento storno;
+                                                              DES=ZamiStorno;
+                                                              DEA=ZamiStorno] }
+    { 350 ;   ;Default Quantity    ;Decimal       ;CaptionML=[DEU=Vorgabemenge;
+                                                              ENU=Default Quantity;
+                                                              ESP=Cantidad predeterminada;
+                                                              FRA=Quantité par déf.;
+                                                              ITA=Quantità di default;
+                                                              DES=Vorgabemenge;
+                                                              DEA=Vorgabemenge] }
+    { 351 ;   ;Change Quantity after Item;Boolean ;CaptionML=[DEU=MengeÄndernNachArtikel;
+                                                              ESP=Menge─ndernNachArtikel;
+                                                              FRA=Menge─ndernNachArtikel;
+                                                              ITA=Menge─ndernNachArtikel;
+                                                              DES=MengeÄndernNachArtikel;
+                                                              DEA=MengeÄndernNachArtikel] }
+    { 352 ;   ;Absorption          ;Boolean       ;CaptionML=[DEU=Abschöpfung;
+                                                              ENU=Absorption;
+                                                              ESP=Absorción;
+                                                              FRA=Fonds de caisse;
+                                                              ITA=Assorbimento;
+                                                              DES=Abschöpfung;
+                                                              DEA=Abschöpfung] }
+    { 353 ;   ;Tender Absorption   ;Integer       ;CaptionML=[DEU=Abschöpfung ZAMI;
+                                                              ENU=Tender Absorption;
+                                                              ESP=Absorción tender;
+                                                              FRA=Absorption moyens paiem.;
+                                                              ITA=Assorbimento mezzo di pagamento;
+                                                              DES=Abschöpfung ZAMI;
+                                                              DEA=Abschöpfung ZAMI] }
+    { 380 ;   ;Print Receipt ID    ;Boolean       ;CaptionML=[DEU=Drucke Bon ID;
+                                                              ENU=Print Receipt ID;
+                                                              ESP=Imprimir ID recibo;
+                                                              FRA=Imprimer ID bon;
+                                                              ITA=Stampare ID scontrino;
+                                                              DES=Drucke Bon ID;
+                                                              DEA=Drucke Bon ID] }
+    { 400 ;   ;Discount Reason     ;Code10        ;CaptionML=[DEU=Rabattgrund;
+                                                              ENU=Discount Reason;
+                                                              ESP=Razón descuento;
+                                                              FRA=Motif réduction;
+                                                              ITA=Motivazione sconto;
+                                                              DES=Rabattgrund;
+                                                              DEA=Rabattgrund] }
+    { 401 ;   ;Fix Discount %      ;Decimal       ;CaptionML=[DEU=Rabattvorgabe;
+                                                              ENU=Fix Discount %;
+                                                              ESP=Descuento fijo %;
+                                                              FRA=% réduction fixe;
+                                                              ITA=Fissare sconto %;
+                                                              DES=Rabattvorgabe;
+                                                              DEA=Rabattvorgabe];
+                                                   DecimalPlaces=0:2 }
+    { 402 ;   ;Fix Price           ;Decimal       ;CaptionML=[DEU=Preisvorgabe;
+                                                              ENU=Fix Price;
+                                                              ESP=Precio fijo;
+                                                              FRA=Prix fixe;
+                                                              ITA=Stabilire il prezzo;
+                                                              DES=Preisvorgabe;
+                                                              DEA=Preisvorgabe];
+                                                   DecimalPlaces=0:2 }
+    { 403 ;   ;Reason Code         ;Code10        ;CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code;
+                                                              ESP=Razón código;
+                                                              FRA=Code motif;
+                                                              ITA=Codice motivazione;
+                                                              DES=Ursachencode;
+                                                              DEA=Ursachencode] }
+    { 404 ;   ;Reduce              ;Decimal       ;CaptionML=[DEU=Nachlass;
+                                                              ENU=Reduce;
+                                                              ESP=Reducir;
+                                                              FRA=Remise;
+                                                              ITA=Ribasso;
+                                                              DES=Nachlass;
+                                                              DEA=Nachlass];
+                                                   DecimalPlaces=0:2 }
+    { 405 ;   ;Reduce %            ;Decimal       ;CaptionML=[DEU=Nachlass %;
+                                                              ENU=Reduce %;
+                                                              ESP=Reducir %;
+                                                              FRA=Remise (%);
+                                                              ITA=Ribasso %;
+                                                              DES=Nachlass %;
+                                                              DEA=Nachlass %];
+                                                   DecimalPlaces=0:2 }
+    { 406 ;   ;Not check max Discount;Boolean     ;CaptionML=[DEU=MaxRabattNichtTesten;
+                                                              ENU=Not check max Discount;
+                                                              ESP=No comprobar máximo descuento;
+                                                              FRA=Ne pas vérifier réduct. max.;
+                                                              ITA=Non controllare sconto massimo;
+                                                              DES=MaxRabattNichtTesten;
+                                                              DEA=MaxRabattNichtTesten] }
+    { 407 ;   ;Function Button Level;Integer      ;CaptionML=[DEU=Funktionstastenebene;
+                                                              ENU=Function Button Level;
+                                                              ESP=Nivel botón función;
+                                                              FRA=Niveau touche fonction;
+                                                              ITA=Livello pulsante funzione;
+                                                              DES=Funktionstastenebene;
+                                                              DEA=Funktionstastenebene] }
+    { 408 ;   ;Set Demoscopic      ;Boolean       ;CaptionML=[DEU=Setze Demoskopische Abfrage;
+                                                              ENU=Set Demoscopic;
+                                                              ESP=Fijar demoscópico;
+                                                              FRA=Définir demande démoscopique;
+                                                              ITA=Impostare query demoscopiche;
+                                                              DES=Setze Demoskopische Abfrage;
+                                                              DEA=Setze Demoskopische Abfrage] }
+    { 501 ;   ;Label1              ;Text50        ;CaptionML=[DEU=Label1;
+                                                              ENU=Label1;
+                                                              ESP=Label1;
+                                                              FRA=Label1;
+                                                              ITA=Label1;
+                                                              DES=Label1;
+                                                              DEA=Label1] }
+    { 502 ;   ;Label2              ;Text50        ;CaptionML=[DEU=Label2;
+                                                              ENU=Label2;
+                                                              ESP=Label2;
+                                                              FRA=Label2;
+                                                              ITA=Label2;
+                                                              DES=Label2;
+                                                              DEA=Label2] }
+    { 503 ;   ;Label3              ;Text50        ;CaptionML=[DEU=Label3;
+                                                              ENU=Label3;
+                                                              ESP=Label3;
+                                                              FRA=Label3;
+                                                              ITA=Label3;
+                                                              DES=Label3;
+                                                              DEA=Label3] }
+    { 504 ;   ;Label4              ;Text50        ;CaptionML=[DEU=Label4;
+                                                              ENU=Label4;
+                                                              ESP=Label4;
+                                                              FRA=Label4;
+                                                              ITA=Label4;
+                                                              DES=Label4;
+                                                              DEA=Label4] }
+    { 505 ;   ;Label5              ;Text50        ;CaptionML=[DEU=Label5;
+                                                              ENU=Label5;
+                                                              ESP=Label5;
+                                                              FRA=Label5;
+                                                              ITA=Label5;
+                                                              DES=Label5;
+                                                              DEA=Label5] }
+    { 506 ;   ;Label6              ;Text50        ;CaptionML=[DEU=Label6;
+                                                              ENU=Label6;
+                                                              ESP=Label6;
+                                                              FRA=Label6;
+                                                              ITA=Label6;
+                                                              DES=Label6;
+                                                              DEA=Label6] }
+    { 507 ;   ;Label7              ;Text50        ;CaptionML=[DEU=Label7;
+                                                              ENU=Label7;
+                                                              ESP=Label7;
+                                                              FRA=Label7;
+                                                              ITA=Label7;
+                                                              DES=Label7;
+                                                              DEA=Label7] }
+    { 508 ;   ;Label8              ;Text50        ;CaptionML=[DEU=Label8;
+                                                              ENU=Label8;
+                                                              ESP=Label8;
+                                                              FRA=Label8;
+                                                              ITA=Label8;
+                                                              DES=Label8;
+                                                              DEA=Label8] }
+    { 509 ;   ;Label9              ;Text50        ;CaptionML=[DEU=Label9;
+                                                              ENU=Label9;
+                                                              ESP=Label9;
+                                                              FRA=Label9;
+                                                              ITA=Label9;
+                                                              DES=Label9;
+                                                              DEA=Label9] }
+    { 510 ;   ;Label10             ;Text50        ;CaptionML=[DEU=Label10;
+                                                              ENU=Label10;
+                                                              ESP=Label10;
+                                                              FRA=Label10;
+                                                              ITA=Label10;
+                                                              DES=Label10;
+                                                              DEA=Label10] }
+    { 511 ;   ;Label11             ;Text50        ;CaptionML=[DEU=Label11;
+                                                              ENU=Label11;
+                                                              ESP=Label11;
+                                                              FRA=Label11;
+                                                              ITA=Label11;
+                                                              DES=Label11;
+                                                              DEA=Label11] }
+    { 512 ;   ;Label12             ;Text50        ;CaptionML=[DEU=Label12;
+                                                              ENU=Label12;
+                                                              ESP=Label12;
+                                                              FRA=Label12;
+                                                              ITA=Label12;
+                                                              DES=Label12;
+                                                              DEA=Label12] }
+    { 513 ;   ;Label13             ;Text50        ;CaptionML=[DEU=Label13;
+                                                              ENU=Label13;
+                                                              ESP=Label13;
+                                                              FRA=Label13;
+                                                              ITA=Label13;
+                                                              DES=Label13;
+                                                              DEA=Label13] }
+    { 514 ;   ;Label14             ;Text50        ;CaptionML=[DEU=Label14;
+                                                              ENU=Label14;
+                                                              ESP=Label14;
+                                                              FRA=Label14;
+                                                              ITA=Label14;
+                                                              DES=Label14;
+                                                              DEA=Label14] }
+    { 515 ;   ;Label15             ;Text50        ;CaptionML=[DEU=Label15;
+                                                              ENU=Label15;
+                                                              ESP=Label15;
+                                                              FRA=Label15;
+                                                              ITA=Label15;
+                                                              DES=Label15;
+                                                              DEA=Label15] }
+    { 516 ;   ;Label16             ;Text50        ;CaptionML=[DEU=Label16;
+                                                              ENU=Label16;
+                                                              ESP=Label16;
+                                                              FRA=Label16;
+                                                              ITA=Label16;
+                                                              DES=Label16;
+                                                              DEA=Label16] }
+    { 517 ;   ;Label17             ;Text50        ;CaptionML=[DEU=Label17;
+                                                              ENU=Label17;
+                                                              ESP=Label17;
+                                                              FRA=Label17;
+                                                              ITA=Label17;
+                                                              DES=Label17;
+                                                              DEA=Label17] }
+    { 518 ;   ;Label18             ;Text50        ;CaptionML=[DEU=Label18;
+                                                              ENU=Label18;
+                                                              ESP=Label18;
+                                                              FRA=Label18;
+                                                              ITA=Label18;
+                                                              DES=Label18;
+                                                              DEA=Label18] }
+    { 519 ;   ;Label19             ;Text50        ;CaptionML=[DEU=Label19;
+                                                              ENU=Label19;
+                                                              ESP=Label19;
+                                                              FRA=Label19;
+                                                              ITA=Label19;
+                                                              DES=Label19;
+                                                              DEA=Label19] }
+    { 520 ;   ;Label20             ;Text50        ;CaptionML=[DEU=Label20;
+                                                              ENU=Label20;
+                                                              ESP=Label20;
+                                                              FRA=Label20;
+                                                              ITA=Label20;
+                                                              DES=Label20;
+                                                              DEA=Label20] }
+    { 551 ;   ;Font Colour Label1  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label1;
+                                                              ENU=FontColour Label1;
+                                                              ESP=ColorFuente Etiqueta1;
+                                                              FRA=CouleurPolice Label1;
+                                                              ITA=Colore font etichetta1;
+                                                              DES=Schriftfarbe Label1;
+                                                              DEA=Schriftfarbe Label1] }
+    { 552 ;   ;Font Colour Label2  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label2;
+                                                              ENU=FontColour Label2;
+                                                              ESP=ColorFuente Etiqueta2;
+                                                              FRA=CouleurPolice Label2;
+                                                              ITA=Colore font etichetta2;
+                                                              DES=Schriftfarbe Label2;
+                                                              DEA=Schriftfarbe Label2] }
+    { 553 ;   ;Font Colour Label3  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label3;
+                                                              ENU=FontColour Label3;
+                                                              ESP=ColorFuente Etiqueta3;
+                                                              FRA=CouleurPolice Label3;
+                                                              ITA=Colore font etichetta3;
+                                                              DES=Schriftfarbe Label3;
+                                                              DEA=Schriftfarbe Label3] }
+    { 554 ;   ;Font Colour Label4  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label4;
+                                                              ENU=FontColour Label4;
+                                                              ESP=ColorFuente Etiqueta4;
+                                                              FRA=CouleurPolice Label4;
+                                                              ITA=Colore font etichetta4;
+                                                              DES=Schriftfarbe Label4;
+                                                              DEA=Schriftfarbe Label4] }
+    { 555 ;   ;Font Colour Label5  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label5;
+                                                              ENU=FontColour Label5;
+                                                              ESP=ColorFuente Etiqueta5;
+                                                              FRA=CouleurPolice Label5;
+                                                              ITA=Colore font etichetta5;
+                                                              DES=Schriftfarbe Label5;
+                                                              DEA=Schriftfarbe Label5] }
+    { 556 ;   ;Font Colour Label6  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label6;
+                                                              ENU=FontColour Label6;
+                                                              ESP=ColorFuente Etiqueta6;
+                                                              FRA=CouleurPolice Label6;
+                                                              ITA=Colore font etichetta6;
+                                                              DES=Schriftfarbe Label6;
+                                                              DEA=Schriftfarbe Label6] }
+    { 557 ;   ;Font Colour Label7  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label7;
+                                                              ENU=FontColour Label7;
+                                                              ESP=ColorFuente Etiqueta7;
+                                                              FRA=CouleurPolice Label7;
+                                                              ITA=Colore font etichetta7;
+                                                              DES=Schriftfarbe Label7;
+                                                              DEA=Schriftfarbe Label7] }
+    { 558 ;   ;Font Colour Label8  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label8;
+                                                              ENU=FontColour Label8;
+                                                              ESP=ColorFuente Etiqueta8;
+                                                              FRA=CouleurPolice Label8;
+                                                              ITA=Colore font etichetta8;
+                                                              DES=Schriftfarbe Label8;
+                                                              DEA=Schriftfarbe Label8] }
+    { 559 ;   ;Font Colour Label9  ;Text30        ;CaptionML=[DEU=Schriftfarbe Label9;
+                                                              ENU=FontColour Label9;
+                                                              ESP=ColorFuente Etiqueta9;
+                                                              FRA=CouleurPolice Label9;
+                                                              ITA=Colore font etichetta9;
+                                                              DES=Schriftfarbe Label9;
+                                                              DEA=Schriftfarbe Label9] }
+    { 560 ;   ;Font Colour Label10 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label10;
+                                                              ENU=FontColour Label10;
+                                                              ESP=ColorFuente Etiqueta10;
+                                                              FRA=CouleurPolice Label10;
+                                                              ITA=Colore font etichetta10;
+                                                              DES=Schriftfarbe Label10;
+                                                              DEA=Schriftfarbe Label10] }
+    { 561 ;   ;Font Colour Label11 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label11;
+                                                              ENU=FontColour Label11;
+                                                              ESP=ColorFuente Etiqueta11;
+                                                              FRA=CouleurPolice Label11;
+                                                              ITA=Colore font etichetta11;
+                                                              DES=Schriftfarbe Label11;
+                                                              DEA=Schriftfarbe Label11] }
+    { 562 ;   ;Font Colour Label12 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label12;
+                                                              ENU=FontColour Label12;
+                                                              ESP=ColorFuente Etiqueta12;
+                                                              FRA=CouleurPolice Label12;
+                                                              ITA=Colore font etichetta12;
+                                                              DES=Schriftfarbe Label12;
+                                                              DEA=Schriftfarbe Label12] }
+    { 563 ;   ;Font Colour Label13 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label13;
+                                                              ENU=FontColour Label13;
+                                                              ESP=ColorFuente Etiqueta13;
+                                                              FRA=CouleurPolice Label13;
+                                                              ITA=Colore font etichetta13;
+                                                              DES=Schriftfarbe Label13;
+                                                              DEA=Schriftfarbe Label13] }
+    { 564 ;   ;Font Colour Label14 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label14;
+                                                              ENU=FontColour Label14;
+                                                              ESP=ColorFuente Etiqueta14;
+                                                              FRA=CouleurPolice Label14;
+                                                              ITA=Colore font etichetta14;
+                                                              DES=Schriftfarbe Label14;
+                                                              DEA=Schriftfarbe Label14] }
+    { 565 ;   ;Font Colour Label15 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label15;
+                                                              ENU=FontColour Label15;
+                                                              ESP=ColorFuente Etiqueta15;
+                                                              FRA=CouleurPolice Label15;
+                                                              ITA=Colore font etichetta15;
+                                                              DES=Schriftfarbe Label15;
+                                                              DEA=Schriftfarbe Label15] }
+    { 566 ;   ;Font Colour Label16 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label16;
+                                                              ENU=FontColour Label16;
+                                                              ESP=ColorFuente Etiqueta16;
+                                                              FRA=CouleurPolice Label16;
+                                                              ITA=Colore font etichetta16;
+                                                              DES=Schriftfarbe Label16;
+                                                              DEA=Schriftfarbe Label16] }
+    { 567 ;   ;Font Colour Label17 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label17;
+                                                              ENU=FontColour Label17;
+                                                              ESP=ColorFuente Etiqueta17;
+                                                              FRA=CouleurPolice Label17;
+                                                              ITA=Colore font etichetta17;
+                                                              DES=Schriftfarbe Label17;
+                                                              DEA=Schriftfarbe Label17] }
+    { 568 ;   ;Font Colour Label18 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label18;
+                                                              ENU=FontColour Label18;
+                                                              ESP=ColorFuente Etiqueta18;
+                                                              FRA=CouleurPolice Label18;
+                                                              ITA=Colore font etichetta18;
+                                                              DES=Schriftfarbe Label18;
+                                                              DEA=Schriftfarbe Label18] }
+    { 569 ;   ;Font Colour Label19 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label19;
+                                                              ENU=FontColour Label19;
+                                                              ESP=ColorFuente Etiqueta19;
+                                                              FRA=CouleurPolice Label19;
+                                                              ITA=Colore font etichetta19;
+                                                              DES=Schriftfarbe Label19;
+                                                              DEA=Schriftfarbe Label19] }
+    { 570 ;   ;Font Colour Label20 ;Text30        ;CaptionML=[DEU=Schriftfarbe Label20;
+                                                              ENU=FontColour Label20;
+                                                              ESP=ColorFuente Etiqueta20;
+                                                              FRA=CouleurPolice Label20;
+                                                              ITA=Colore font etichetta20;
+                                                              DES=Schriftfarbe Label20;
+                                                              DEA=Schriftfarbe Label20] }
+    { 1501;   ;Input Label1        ;Text50        ;CaptionML=[DEU=Input Label1;
+                                                              ENU=Input Label1;
+                                                              ESP=Input Label1;
+                                                              FRA=Input Label1;
+                                                              ITA=Input Label1;
+                                                              DES=Input Label1;
+                                                              DEA=Input Label1] }
+    { 1502;   ;Input Label2        ;Text50        ;CaptionML=[DEU=Input Label2;
+                                                              ENU=Input Label2;
+                                                              ESP=Input Label2;
+                                                              FRA=Input Label2;
+                                                              ITA=Input Label2;
+                                                              DES=Input Label2;
+                                                              DEA=Input Label2] }
+    { 1503;   ;Input Label3        ;Text50        ;CaptionML=[DEU=Input Label3;
+                                                              ENU=Input Label3;
+                                                              ESP=Input Label3;
+                                                              FRA=Input Label3;
+                                                              ITA=Input Label3;
+                                                              DES=Input Label3;
+                                                              DEA=Input Label3] }
+    { 1504;   ;Input Label4        ;Text50        ;CaptionML=[DEU=Input Label4;
+                                                              ENU=Input Label4;
+                                                              ESP=Input Label4;
+                                                              FRA=Input Label4;
+                                                              ITA=Input Label4;
+                                                              DES=Input Label4;
+                                                              DEA=Input Label4] }
+    { 1505;   ;Input Label5        ;Text50        ;CaptionML=[DEU=Input Label5;
+                                                              ENU=Input Label5;
+                                                              ESP=Input Label5;
+                                                              FRA=Input Label5;
+                                                              ITA=Input Label5;
+                                                              DES=Input Label5;
+                                                              DEA=Input Label5] }
+    { 1506;   ;Input Label6        ;Text50        ;CaptionML=[DEU=Input Label6;
+                                                              ENU=Input Label6;
+                                                              ESP=Input Label6;
+                                                              FRA=Input Label6;
+                                                              ITA=Input Label6;
+                                                              DES=Input Label6;
+                                                              DEA=Input Label6] }
+    { 1507;   ;Input Label7        ;Text50        ;CaptionML=[DEU=Input Label7;
+                                                              ENU=Input Label7;
+                                                              ESP=Input Label7;
+                                                              FRA=Input Label7;
+                                                              ITA=Input Label7;
+                                                              DES=Input Label7;
+                                                              DEA=Input Label7] }
+    { 1508;   ;Input Label8        ;Text50        ;CaptionML=[DEU=Input Label8;
+                                                              ENU=Input Label8;
+                                                              ESP=Input Label8;
+                                                              FRA=Input Label8;
+                                                              ITA=Input Label8;
+                                                              DES=Input Label8;
+                                                              DEA=Input Label8] }
+    { 1509;   ;Input Label9        ;Text50        ;CaptionML=[DEU=Input Label9;
+                                                              ENU=Input Label9;
+                                                              ESP=Input Label9;
+                                                              FRA=Input Label9;
+                                                              ITA=Input Label9;
+                                                              DES=Input Label9;
+                                                              DEA=Input Label9] }
+    { 1510;   ;Input Label10       ;Text50        ;CaptionML=[DEU=Input Label10;
+                                                              ENU=Input Label10;
+                                                              ESP=Input Label10;
+                                                              FRA=Input Label10;
+                                                              ITA=Input Label10;
+                                                              DES=Input Label10;
+                                                              DEA=Input Label10] }
+    { 1551;   ;Font Colour Input Label1;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label1;
+                                                              ENU=Font Colour Input Label1;
+                                                              ESP=Entrada color fuente etiqueta1;
+                                                              FRA=Couleur police Entrée  Label1;
+                                                              ITA=Colore font Input etichetta1;
+                                                              DES=Schriftfarbe Input Label1;
+                                                              DEA=Schriftfarbe Input Label1] }
+    { 1552;   ;Font Colour Input Label2;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label2;
+                                                              ENU=Font Colour Input Label2;
+                                                              ESP=Entrada color fuente etiqueta2;
+                                                              FRA=Couleur police Entrée Label2;
+                                                              ITA=Colore font Input etichetta2;
+                                                              DES=Schriftfarbe Input Label2;
+                                                              DEA=Schriftfarbe Input Label2] }
+    { 1553;   ;Font Colour Input Label3;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label3;
+                                                              ENU=Font Colour Input Label3;
+                                                              ESP=Entrada color fuente etiqueta3;
+                                                              FRA=Couleur police Entrée Label3;
+                                                              ITA=Colore font Input etichetta3;
+                                                              DES=Schriftfarbe Input Label3;
+                                                              DEA=Schriftfarbe Input Label3] }
+    { 1554;   ;Font Colour Input Label4;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label4;
+                                                              ENU=Font Colour Input Label4;
+                                                              ESP=Entrada color fuente etiqueta4;
+                                                              FRA=Couleur police Entrée Label4;
+                                                              ITA=Colore font Input etichetta4;
+                                                              DES=Schriftfarbe Input Label4;
+                                                              DEA=Schriftfarbe Input Label4] }
+    { 1555;   ;Font Colour Input Label5;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label5;
+                                                              ENU=Font Colour Input Label5;
+                                                              ESP=Entrada color fuente etiqueta5;
+                                                              FRA=Couleur police Entrée Label5;
+                                                              ITA=Colore font Input etichetta5;
+                                                              DES=Schriftfarbe Input Label5;
+                                                              DEA=Schriftfarbe Input Label5] }
+    { 1556;   ;Font Colour Input Label6;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label6;
+                                                              ENU=Font Colour Input Label6;
+                                                              ESP=Entrada color fuente etiqueta6;
+                                                              FRA=Couleur police Entrée Label6;
+                                                              ITA=Colore font Input etichetta6;
+                                                              DES=Schriftfarbe Input Label6;
+                                                              DEA=Schriftfarbe Input Label6] }
+    { 1557;   ;Font Colour Input Label7;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label7;
+                                                              ENU=Font Colour Input Label7;
+                                                              ESP=Entrada color fuente etiqueta7;
+                                                              FRA=Couleur police Entrée Label7;
+                                                              ITA=Colore font Input etichetta7;
+                                                              DES=Schriftfarbe Input Label7;
+                                                              DEA=Schriftfarbe Input Label7] }
+    { 1558;   ;Font Colour Input Label8;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label8;
+                                                              ENU=Font Colour Input Label8;
+                                                              ESP=Entrada color fuente etiqueta8;
+                                                              FRA=Couleur police Entrée Label8;
+                                                              ITA=Colore font Input etichetta8;
+                                                              DES=Schriftfarbe Input Label8;
+                                                              DEA=Schriftfarbe Input Label8] }
+    { 1559;   ;Font Colour Input Label9;Text30    ;CaptionML=[DEU=Schriftfarbe Input Label9;
+                                                              ENU=Font Colour Input Label9;
+                                                              ESP=Entrada color fuente etiqueta9;
+                                                              FRA=Couleur police Entrée Label9;
+                                                              ITA=Colore font Input etichetta9;
+                                                              DES=Schriftfarbe Input Label9;
+                                                              DEA=Schriftfarbe Input Label9] }
+    { 1560;   ;Font Colour Input Label10;Text30   ;CaptionML=[DEU=Schriftfarbe Input Label10;
+                                                              ENU=Font Colour Input Label10;
+                                                              ESP=Entrada color fuente etiqueta10;
+                                                              FRA=Couleur police Entrée Label10;
+                                                              ITA=Colore font Input etichetta10;
+                                                              DES=Schriftfarbe Input Label10;
+                                                              DEA=Schriftfarbe Input Label10] }
+    { 2000;   ;Respose Confirm     ;Boolean       ;CaptionML=[DEU=Antwort Confirm;
+                                                              ESP=Respuesta Confirmar;
+                                                              FRA=Confirmer réponse;
+                                                              ITA=Risposta Conferma;
+                                                              DES=Antwort Confirm;
+                                                              DEA=Antwort Confirm] }
+    { 2001;   ;Message Type        ;Option        ;CaptionML=[DEU=Message Type;
+                                                              ENU=Message Type;
+                                                              ESP=Message Type;
+                                                              FRA=Message Type;
+                                                              ITA=Message Type;
+                                                              DES=Message Type;
+                                                              DEA=Message Type];
+                                                   OptionCaptionML=[DEU=Message,Error,Confirm;
+                                                                    ENU=Message,Error,Confirm;
+                                                                    ESP=Message,Error,Confirm;
+                                                                    FRA=Message,Error,Confirm;
+                                                                    ITA=Message,Error,Confirm;
+                                                                    DES=Message,Error,Confirm;
+                                                                    DEA=Message,Error,Confirm];
+                                                   OptionString=Message,Error,Confirm }
+    { 2002;   ;Text Line 1         ;Text250       ;CaptionML=[DEU=Text Zeile 1;
+                                                              ENU=Text Line 1;
+                                                              ESP=Línea texto 1;
+                                                              FRA=Ligne texte 1;
+                                                              ITA=Riga testo 1;
+                                                              DES=Text Zeile 1;
+                                                              DEA=Text Zeile 1] }
+    { 2003;   ;Text Line 2         ;Text250       ;CaptionML=[DEU=Text Zeile 2;
+                                                              ENU=Text Line 2;
+                                                              ESP=Línea texto 2;
+                                                              FRA=Ligne texte 2;
+                                                              ITA=Riga testo 2;
+                                                              DES=Text Zeile 2;
+                                                              DEA=Text Zeile 2] }
+    { 2008;   ;Signal              ;Boolean       ;CaptionML=[DEU=Signal;
+                                                              ENU=Signal;
+                                                              ESP=Signal;
+                                                              FRA=Signal;
+                                                              ITA=Signal;
+                                                              DES=Signal;
+                                                              DEA=Signal] }
+    { 2009;   ;Change Minder Dec   ;Decimal       ;CaptionML=[DEU=Wechselgeld Merker Zahl;
+                                                              ENU=Change Minder Decimal;
+                                                              ESP=Cambiar decimal operador;
+                                                              FRA=Décimale indicateur monnaie;
+                                                              ITA=Cambiare decimale sorvegliante;
+                                                              DES=Wechselgeld Merker Zahl;
+                                                              DEA=Wechselgeld Merker Zahl];
+                                                   DecimalPlaces=2:2 }
+    { 3000;   ;Cashier POS Start   ;Boolean       ;CaptionML=[DEU=Kassierer POS Start;
+                                                              ENU=Cashier POS Start;
+                                                              ESP=Inicio TPV cajero;
+                                                              FRA=Ouverture caisse caissier;
+                                                              ITA=Avvio cassiere POS;
+                                                              DES=Kassierer POS Start;
+                                                              DEA=Kassierer POS Start] }
+    { 3001;   ;Cashier POS Start Change;Decimal   ;CaptionML=[DEU=Kassiererwechselgeld;
+                                                              ENU=Cashier POS Start Change;
+                                                              ESP=Cambio inicio TPV cajero;
+                                                              FRA=Monnaie ouverture caisse caissier;
+                                                              ITA=Modificare avvio cassiere POS;
+                                                              DES=Kassiererwechselgeld;
+                                                              DEA=Kassiererwechselgeld] }
+    { 3002;   ;Register Change manuel;Boolean     ;CaptionML=[DEU=Wechselgeld manuell  erfassen;
+                                                              ENU=Register Change manuel;
+                                                              ESP=Registro cambio manual;
+                                                              FRA=Saisie manuelle monnaie;
+                                                              ITA=Registrare manualmente la modifica;
+                                                              DES=Wechselgeld manuell  erfassen;
+                                                              DEA=Wechselgeld manuell  erfassen] }
+    { 4000;   ;Expense Credit Memo ;Boolean       ;CaptionML=[DEU=Auszahlung Gutschrift;
+                                                              ENU=Expense Credit Memo;
+                                                              ESP=Nota crédito gastos;
+                                                              FRA=Dépense crédit;
+                                                              ITA=Nota di credito spese;
+                                                              DES=Auszahlung Gutschrift;
+                                                              DEA=Auszahlung Gutschrift] }
+    { 30000;  ;Receipt ID          ;Code20        ;CaptionML=[DEU=Bon ID;
+                                                              ENU=Receipt ID;
+                                                              ESP=ID recibo;
+                                                              FRA=ID bon;
+                                                              ITA=ID scontrino;
+                                                              DES=Bon ID;
+                                                              DEA=Bon ID] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE FillTableInfo@1117300000(POSFormTextInfo_PT@1117300000 : Record 5053500);
+    VAR
+      POSFormTableInfo_LT@1117300001 : Record 5053502;
+      POSFormTextInfo2_LT@1117300003 : Record 5053513;
+      Modify_L@1117300002 : Boolean;
+    BEGIN
+      Modify_L := FALSE;
+      POSFormTableInfo_LT.RESET();
+      IF POSFormTableInfo_LT.GET(POSFormTextInfo_PT.Location,POSFormTextInfo_PT.POS) THEN BEGIN
+        IF POSFormTableInfo_LT."Process No." <> POSFormTextInfo_PT."Process No." THEN BEGIN
+          POSFormTableInfo_LT."Process No." := POSFormTextInfo_PT."Process No.";
+          Modify_L := TRUE;
+        END;
+        IF POSFormTableInfo_LT."Receipt No." <> POSFormTextInfo_PT."Receipt No." THEN BEGIN
+          POSFormTableInfo_LT.VALIDATE("Receipt No.",POSFormTextInfo_PT."Receipt No.");
+          Modify_L := TRUE;
+        END;
+        IF POSFormTableInfo_LT."Receipt Line No." <> POSFormTextInfo_PT."Receipt Line No." THEN BEGIN
+          POSFormTableInfo_LT."Receipt Line No." := POSFormTextInfo_PT."Receipt Line No.";
+          Modify_L := TRUE;
+        END;
+        IF POSFormTableInfo_LT."Receipt Roll Line No." <> POSFormTextInfo_PT."Receipt Roll Line No." THEN BEGIN
+          POSFormTableInfo_LT."Receipt Roll Line No." := POSFormTextInfo_PT."Receipt Roll Line No.";
+          Modify_L := TRUE;
+        END;
+        IF POSFormTableInfo_LT."Entry No." <> POSFormTextInfo_PT."Entry No." THEN BEGIN
+          POSFormTableInfo_LT."Entry No." := POSFormTextInfo_PT."Entry No.";
+          Modify_L := TRUE;
+        END;
+        IF POSFormTableInfo_LT."POS Start" <> POSFormTextInfo_PT."POS Start" THEN BEGIN
+          POSFormTableInfo_LT."POS Start" := POSFormTextInfo_PT."POS Start";
+          Modify_L := TRUE;
+        END;
+        IF POSFormTableInfo_LT."Receipt Start" <> POSFormTextInfo_PT."Receipt Start" THEN BEGIN
+          POSFormTableInfo_LT."Receipt Start" := POSFormTextInfo_PT."Receipt Start";
+          Modify_L := TRUE;
+        END;
+        IF  POSFormTableInfo_LT."Page Close" <> POSFormTextInfo_PT."Page Close" THEN BEGIN
+          POSFormTableInfo_LT."Page Close" := POSFormTextInfo_PT."Page Close";
+          Modify_L := TRUE;
+        END;
+        IF  POSFormTableInfo_LT."Function Button on" <> POSFormTextInfo_PT."Function Button on" THEN BEGIN
+          POSFormTableInfo_LT."Function Button on" := POSFormTextInfo_PT."Function Button on";
+          Modify_L := TRUE;
+        END;
+        IF  POSFormTableInfo_LT."Print Receipt ID" <> POSFormTextInfo_PT."Print Receipt ID" THEN BEGIN
+          POSFormTableInfo_LT."Print Receipt ID" := POSFormTextInfo_PT."Print Receipt ID";
+          Modify_L := TRUE;
+        END;
+        IF  POSFormTableInfo_LT."Receipt ID" <> POSFormTextInfo_PT."Receipt ID" THEN BEGIN
+          POSFormTableInfo_LT."Receipt ID" := POSFormTextInfo_PT."Receipt ID";
+          Modify_L := TRUE;
+        END;
+        POSFormTextInfo2_LT.RESET();
+        IF POSFormTextInfo2_LT.GET(POSFormTextInfo_PT.Location,POSFormTextInfo_PT.POS) THEN BEGIN
+          IF POSFormTableInfo_LT."Show Search List" <> POSFormTextInfo2_LT."Show Search List" THEN BEGIN
+            POSFormTableInfo_LT."Show Search List" := POSFormTextInfo2_LT."Show Search List";
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT."Search List Type" <> POSFormTextInfo2_LT."Search List Type" THEN BEGIN
+            POSFormTableInfo_LT."Search List Type" := POSFormTextInfo2_LT."Search List Type";
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT."Prefilter Search" <> POSFormTextInfo2_LT."Prefilter Search" THEN BEGIN
+            POSFormTableInfo_LT."Prefilter Search" := POSFormTextInfo2_LT."Prefilter Search";
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT.Filter <> POSFormTextInfo2_LT.Filter THEN BEGIN
+            POSFormTableInfo_LT.Filter := POSFormTextInfo2_LT.Filter;
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT."Manual Search" <> POSFormTextInfo2_LT."Manual Search" THEN BEGIN
+            POSFormTableInfo_LT."Manual Search" := POSFormTextInfo2_LT."Manual Search";
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT."Set Break" <> POSFormTextInfo2_LT."Set Break" THEN BEGIN
+            POSFormTableInfo_LT."Set Break" := POSFormTextInfo2_LT."Set Break";
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT."Number of parked receipts" <> POSFormTextInfo2_LT."Number of parked receipts" THEN BEGIN
+            POSFormTableInfo_LT."Number of parked receipts" := POSFormTextInfo2_LT."Number of parked receipts";
+            Modify_L := TRUE;
+          END;
+          IF POSFormTableInfo_LT."Show Change Icon" <> POSFormTextInfo2_LT."Show Change Icon" THEN BEGIN
+            POSFormTableInfo_LT."Show Change Icon" := POSFormTextInfo2_LT."Show Change Icon";
+            Modify_L := TRUE;
+          END;
+        END;
+
+        IF Modify_L THEN
+          POSFormTableInfo_LT.MODIFY(TRUE);
+      END ELSE BEGIN
+
+        POSFormTableInfo_LT.INIT();
+        POSFormTableInfo_LT.Location := POSFormTextInfo_PT.Location;
+        POSFormTableInfo_LT.POS := POSFormTextInfo_PT.POS;
+        POSFormTableInfo_LT."Process No." := POSFormTextInfo_PT."Process No.";
+        POSFormTableInfo_LT.VALIDATE("Receipt No.",POSFormTextInfo_PT."Receipt No.");
+        POSFormTableInfo_LT."Receipt Line No." := POSFormTextInfo_PT."Receipt Line No.";
+        POSFormTableInfo_LT."Receipt Roll Line No." := POSFormTextInfo_PT."Receipt Roll Line No.";
+        POSFormTableInfo_LT."Entry No." := POSFormTextInfo_PT."Entry No.";
+        POSFormTableInfo_LT."POS Start" := POSFormTextInfo_PT."POS Start";
+        POSFormTableInfo_LT."Receipt Start" := POSFormTextInfo_PT."Receipt Start";
+        POSFormTableInfo_LT."Page Close" := POSFormTextInfo_PT."Page Close";
+        POSFormTableInfo_LT."Function Button on" := POSFormTextInfo_PT."Function Button on";
+        POSFormTableInfo_LT."Print Receipt ID" := POSFormTextInfo_PT."Print Receipt ID";
+        POSFormTableInfo_LT."Receipt ID" := POSFormTextInfo_PT."Receipt ID";
+        POSFormTextInfo2_LT.RESET();
+        IF POSFormTextInfo2_LT.GET(POSFormTextInfo_PT.Location,POSFormTextInfo_PT.POS) THEN BEGIN
+          POSFormTableInfo_LT."Show Search List" := POSFormTextInfo2_LT."Show Search List";
+          POSFormTableInfo_LT."Search List Type" := POSFormTextInfo2_LT."Search List Type";
+          POSFormTableInfo_LT."Prefilter Search" := POSFormTextInfo2_LT."Prefilter Search";
+          POSFormTableInfo_LT.Filter := POSFormTextInfo2_LT.Filter;
+          POSFormTableInfo_LT."Manual Search" := POSFormTextInfo2_LT."Manual Search";
+          POSFormTableInfo_LT."Set Break" := POSFormTextInfo2_LT."Set Break";
+          POSFormTableInfo_LT."Number of parked receipts" := POSFormTextInfo2_LT."Number of parked receipts";
+          POSFormTableInfo_LT."Show Change Icon" := POSFormTextInfo2_LT."Show Change Icon";
+        END;
+
+        POSFormTableInfo_LT.INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE FillLabelInfo@1117300001(POSFormTextInfo_PT@1117300000 : Record 5053500);
+    VAR
+      POSFormLabelInfo_LT@1117300001 : Record 5053504;
+      Modify_L@1117300002 : Boolean;
+    BEGIN
+      Modify_L := FALSE;
+      POSFormLabelInfo_LT.RESET();
+      IF POSFormLabelInfo_LT.GET(POSFormTextInfo_PT.Location,POSFormTextInfo_PT.POS) THEN BEGIN
+        IF POSFormLabelInfo_LT.Label1 <> POSFormTextInfo_PT.Label1 THEN BEGIN
+          POSFormLabelInfo_LT.Label1 := POSFormTextInfo_PT.Label1;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label2 <> POSFormTextInfo_PT.Label2 THEN BEGIN
+          POSFormLabelInfo_LT.Label2 := POSFormTextInfo_PT.Label2;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label3 <> POSFormTextInfo_PT.Label3 THEN BEGIN
+          POSFormLabelInfo_LT.Label3 := POSFormTextInfo_PT.Label3;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label4 <> POSFormTextInfo_PT.Label4 THEN BEGIN
+          POSFormLabelInfo_LT.Label4 := POSFormTextInfo_PT.Label4;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label5 <> POSFormTextInfo_PT.Label5 THEN BEGIN
+          POSFormLabelInfo_LT.Label5 := POSFormTextInfo_PT.Label5;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label6 <> POSFormTextInfo_PT.Label6 THEN BEGIN
+          POSFormLabelInfo_LT.Label6 := POSFormTextInfo_PT.Label6;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label7 <> POSFormTextInfo_PT.Label7 THEN BEGIN
+          POSFormLabelInfo_LT.Label7 := POSFormTextInfo_PT.Label7;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label8 <> POSFormTextInfo_PT.Label8 THEN BEGIN
+          POSFormLabelInfo_LT.Label8 := POSFormTextInfo_PT.Label8;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label9 <> POSFormTextInfo_PT.Label9 THEN BEGIN
+          POSFormLabelInfo_LT.Label9 := POSFormTextInfo_PT.Label9;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label10 <> POSFormTextInfo_PT.Label10 THEN BEGIN
+          POSFormLabelInfo_LT.Label10 := POSFormTextInfo_PT.Label10;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label11 <> POSFormTextInfo_PT.Label11 THEN BEGIN
+          POSFormLabelInfo_LT.Label11 := POSFormTextInfo_PT.Label11;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label12 <> POSFormTextInfo_PT.Label12 THEN BEGIN
+          POSFormLabelInfo_LT.Label12 := POSFormTextInfo_PT.Label12;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label13 <> POSFormTextInfo_PT.Label13 THEN BEGIN
+          POSFormLabelInfo_LT.Label13 := POSFormTextInfo_PT.Label13;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label14 <> POSFormTextInfo_PT.Label14 THEN BEGIN
+          POSFormLabelInfo_LT.Label14 := POSFormTextInfo_PT.Label14;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label15 <> POSFormTextInfo_PT.Label15 THEN BEGIN
+          POSFormLabelInfo_LT.Label15 := POSFormTextInfo_PT.Label15;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label16 <> POSFormTextInfo_PT.Label16 THEN BEGIN
+          POSFormLabelInfo_LT.Label16 := POSFormTextInfo_PT.Label16;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label17 <> POSFormTextInfo_PT.Label17 THEN BEGIN
+          POSFormLabelInfo_LT.Label17 := POSFormTextInfo_PT.Label17;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label18 <> POSFormTextInfo_PT.Label18 THEN BEGIN
+          POSFormLabelInfo_LT.Label18 := POSFormTextInfo_PT.Label18;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label19 <> POSFormTextInfo_PT.Label19 THEN BEGIN
+          POSFormLabelInfo_LT.Label19 := POSFormTextInfo_PT.Label19;
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT.Label20 <> POSFormTextInfo_PT.Label20 THEN BEGIN
+          POSFormLabelInfo_LT.Label20 := POSFormTextInfo_PT.Label20;
+          Modify_L := TRUE;
+        END;
+
+        IF POSFormLabelInfo_LT."Font Color Label1" <> POSFormTextInfo_PT."Font Colour Label1" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label1" := POSFormTextInfo_PT."Font Colour Label1";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label2" <> POSFormTextInfo_PT."Font Colour Label2" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label2" := POSFormTextInfo_PT."Font Colour Label2";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label3" <> POSFormTextInfo_PT."Font Colour Label3" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label3" := POSFormTextInfo_PT."Font Colour Label3";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label4" <> POSFormTextInfo_PT."Font Colour Label4" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label4" := POSFormTextInfo_PT."Font Colour Label4";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label5" <> POSFormTextInfo_PT."Font Colour Label5" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label5" := POSFormTextInfo_PT."Font Colour Label5";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label6" <> POSFormTextInfo_PT."Font Colour Label6" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label6" := POSFormTextInfo_PT."Font Colour Label6";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label7" <> POSFormTextInfo_PT."Font Colour Label7" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label7" := POSFormTextInfo_PT."Font Colour Label7";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label8" <> POSFormTextInfo_PT."Font Colour Label8" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label8" := POSFormTextInfo_PT."Font Colour Label8";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label9" <> POSFormTextInfo_PT."Font Colour Label9" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label9" := POSFormTextInfo_PT."Font Colour Label9";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label10" <> POSFormTextInfo_PT."Font Colour Label10" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label10" := POSFormTextInfo_PT."Font Colour Label10";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label11" <> POSFormTextInfo_PT."Font Colour Label11" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label11" := POSFormTextInfo_PT."Font Colour Label11";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label12" <> POSFormTextInfo_PT."Font Colour Label12" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label12" := POSFormTextInfo_PT."Font Colour Label12";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label13" <> POSFormTextInfo_PT."Font Colour Label13" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label13" := POSFormTextInfo_PT."Font Colour Label13";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label14" <> POSFormTextInfo_PT."Font Colour Label14" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label14" := POSFormTextInfo_PT."Font Colour Label14";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label15" <> POSFormTextInfo_PT."Font Colour Label15" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label15" := POSFormTextInfo_PT."Font Colour Label15";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label16" <> POSFormTextInfo_PT."Font Colour Label16" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label16" := POSFormTextInfo_PT."Font Colour Label16";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label17" <> POSFormTextInfo_PT."Font Colour Label17" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label17" := POSFormTextInfo_PT."Font Colour Label17";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label18" <> POSFormTextInfo_PT."Font Colour Label18" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label18" := POSFormTextInfo_PT."Font Colour Label18";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label19" <> POSFormTextInfo_PT."Font Colour Label19" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label19" := POSFormTextInfo_PT."Font Colour Label19";
+          Modify_L := TRUE;
+        END;
+        IF POSFormLabelInfo_LT."Font Color Label20" <> POSFormTextInfo_PT."Font Colour Label20" THEN BEGIN
+          POSFormLabelInfo_LT."Font Color Label20" := POSFormTextInfo_PT."Font Colour Label20";
+          Modify_L := TRUE;
+        END;
+        IF Modify_L THEN
+          POSFormLabelInfo_LT.MODIFY(TRUE);
+      END ELSE BEGIN
+        POSFormLabelInfo_LT.INIT();
+        POSFormLabelInfo_LT.Location := POSFormTextInfo_PT.Location;
+        POSFormLabelInfo_LT.POS := POSFormTextInfo_PT.POS;
+        POSFormLabelInfo_LT.Label1 := POSFormTextInfo_PT.Label1;
+        POSFormLabelInfo_LT.Label2 := POSFormTextInfo_PT.Label2;
+        POSFormLabelInfo_LT.Label3 := POSFormTextInfo_PT.Label3;
+        POSFormLabelInfo_LT.Label4 := POSFormTextInfo_PT.Label4;
+        POSFormLabelInfo_LT.Label5 := POSFormTextInfo_PT.Label5;
+        POSFormLabelInfo_LT.Label6 := POSFormTextInfo_PT.Label6;
+        POSFormLabelInfo_LT.Label7 := POSFormTextInfo_PT.Label7;
+        POSFormLabelInfo_LT.Label8 := POSFormTextInfo_PT.Label8;
+        POSFormLabelInfo_LT.Label9 := POSFormTextInfo_PT.Label9;
+        POSFormLabelInfo_LT.Label10 := POSFormTextInfo_PT.Label10;
+        POSFormLabelInfo_LT.Label11 := POSFormTextInfo_PT.Label11;
+        POSFormLabelInfo_LT.Label12 := POSFormTextInfo_PT.Label12;
+        POSFormLabelInfo_LT.Label13 := POSFormTextInfo_PT.Label13;
+        POSFormLabelInfo_LT.Label14 := POSFormTextInfo_PT.Label14;
+        POSFormLabelInfo_LT.Label15 := POSFormTextInfo_PT.Label15;
+        POSFormLabelInfo_LT.Label16 := POSFormTextInfo_PT.Label16;
+        POSFormLabelInfo_LT.Label17 := POSFormTextInfo_PT.Label17;
+        POSFormLabelInfo_LT.Label18 := POSFormTextInfo_PT.Label18;
+        POSFormLabelInfo_LT.Label19 := POSFormTextInfo_PT.Label19;
+        POSFormLabelInfo_LT.Label20 := POSFormTextInfo_PT.Label20;
+        POSFormLabelInfo_LT."Font Color Label1" := POSFormTextInfo_PT."Font Colour Label1";
+        POSFormLabelInfo_LT."Font Color Label2" := POSFormTextInfo_PT."Font Colour Label2";
+        POSFormLabelInfo_LT."Font Color Label3" := POSFormTextInfo_PT."Font Colour Label3";
+        POSFormLabelInfo_LT."Font Color Label4" := POSFormTextInfo_PT."Font Colour Label4";
+        POSFormLabelInfo_LT."Font Color Label5" := POSFormTextInfo_PT."Font Colour Label5";
+        POSFormLabelInfo_LT."Font Color Label6" := POSFormTextInfo_PT."Font Colour Label6";
+        POSFormLabelInfo_LT."Font Color Label7" := POSFormTextInfo_PT."Font Colour Label7";
+        POSFormLabelInfo_LT."Font Color Label8" := POSFormTextInfo_PT."Font Colour Label8";
+        POSFormLabelInfo_LT."Font Color Label9" := POSFormTextInfo_PT."Font Colour Label9";
+        POSFormLabelInfo_LT."Font Color Label10" := POSFormTextInfo_PT."Font Colour Label10";
+        POSFormLabelInfo_LT."Font Color Label11" := POSFormTextInfo_PT."Font Colour Label11";
+        POSFormLabelInfo_LT."Font Color Label12" := POSFormTextInfo_PT."Font Colour Label12";
+        POSFormLabelInfo_LT."Font Color Label13" := POSFormTextInfo_PT."Font Colour Label13";
+        POSFormLabelInfo_LT."Font Color Label14" := POSFormTextInfo_PT."Font Colour Label14";
+        POSFormLabelInfo_LT."Font Color Label15" := POSFormTextInfo_PT."Font Colour Label15";
+        POSFormLabelInfo_LT."Font Color Label16" := POSFormTextInfo_PT."Font Colour Label16";
+        POSFormLabelInfo_LT."Font Color Label17" := POSFormTextInfo_PT."Font Colour Label17";
+        POSFormLabelInfo_LT."Font Color Label18" := POSFormTextInfo_PT."Font Colour Label18";
+        POSFormLabelInfo_LT."Font Color Label19" := POSFormTextInfo_PT."Font Colour Label19";
+        POSFormLabelInfo_LT."Font Color Label20" := POSFormTextInfo_PT."Font Colour Label20";
+        POSFormLabelInfo_LT.INSERT(TRUE);
+      END;
+    END;
+
+    PROCEDURE FillInputLabelInfo@1117300005(POSFormTextInfo_PT@1117300000 : Record 5053500);
+    VAR
+      POSFormInputInfo_LT@1117300001 : Record 5053506;
+      POSFormTableInfo_LT@1117300003 : Record 5053502;
+      Modify_L@1117300002 : Boolean;
+      Text001_L@1117300004 : TextConst 'DEU=red;ENU=red;ESP=red;FRA=red;ITA=red;DES=red;DEA=red';
+      Text002_L@1117300005 : TextConst 'DEU=black;ENU=black;ESP=black;FRA=black;ITA=black;DES=black;DEA=black';
+    BEGIN
+      Modify_L := FALSE;
+      POSFormInputInfo_LT.RESET();
+      IF POSFormInputInfo_LT.GET(POSFormTextInfo_PT.Location,POSFormTextInfo_PT.POS) THEN BEGIN
+        IF POSFormInputInfo_LT.Label1 <> POSFormTextInfo_PT."Input Label1" THEN BEGIN
+          POSFormInputInfo_LT.Label1 := POSFormTextInfo_PT."Input Label1";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label2 <> POSFormTextInfo_PT."Input Label2" THEN BEGIN
+          POSFormInputInfo_LT.Label2 := POSFormTextInfo_PT."Input Label2";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label3 <> POSFormTextInfo_PT."Input Label3" THEN BEGIN
+          POSFormInputInfo_LT.Label3 := POSFormTextInfo_PT."Input Label3";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label4 <> POSFormTextInfo_PT."Input Label4" THEN BEGIN
+          POSFormInputInfo_LT.Label4 := POSFormTextInfo_PT."Input Label4";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label5 <> POSFormTextInfo_PT."Input Label5" THEN BEGIN
+          POSFormInputInfo_LT.Label5 := POSFormTextInfo_PT."Input Label5";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label6 <> POSFormTextInfo_PT."Input Label6" THEN BEGIN
+          POSFormInputInfo_LT.Label6 := POSFormTextInfo_PT."Input Label6";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label7 <> POSFormTextInfo_PT."Input Label7" THEN BEGIN
+          POSFormInputInfo_LT.Label7 := POSFormTextInfo_PT."Input Label7";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label8 <> POSFormTextInfo_PT."Input Label8" THEN BEGIN
+          POSFormInputInfo_LT.Label8 := POSFormTextInfo_PT."Input Label8";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label9 <> POSFormTextInfo_PT."Input Label9" THEN BEGIN
+          POSFormInputInfo_LT.Label9 := POSFormTextInfo_PT."Input Label9";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT.Label10 <> POSFormTextInfo_PT."Input Label10" THEN BEGIN
+          POSFormInputInfo_LT.Label10 := POSFormTextInfo_PT."Input Label10";
+          Modify_L := TRUE;
+        END;
+
+        IF POSFormInputInfo_LT."Font Color Label1" <> POSFormTextInfo_PT."Font Colour Input Label1" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label1" := POSFormTextInfo_PT."Font Colour Input Label1";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label2" <> POSFormTextInfo_PT."Font Colour Input Label2" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label2" := POSFormTextInfo_PT."Font Colour Input Label2";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label3" <> POSFormTextInfo_PT."Font Colour Input Label3" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label3" := POSFormTextInfo_PT."Font Colour Input Label3";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label4" <> POSFormTextInfo_PT."Font Colour Input Label4" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label4" := POSFormTextInfo_PT."Font Colour Input Label4";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label5" <> POSFormTextInfo_PT."Font Colour Input Label5" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label5" := POSFormTextInfo_PT."Font Colour Input Label5";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label6" <> POSFormTextInfo_PT."Font Colour Input Label6" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label6" := POSFormTextInfo_PT."Font Colour Input Label6";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label7" <> POSFormTextInfo_PT."Font Colour Input Label7" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label7" := POSFormTextInfo_PT."Font Colour Input Label7";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label8" <> POSFormTextInfo_PT."Font Colour Input Label8" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label8" := POSFormTextInfo_PT."Font Colour Input Label8";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label9" <> POSFormTextInfo_PT."Font Colour Input Label9" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label9" := POSFormTextInfo_PT."Font Colour Input Label9";
+          Modify_L := TRUE;
+        END;
+        IF POSFormInputInfo_LT."Font Color Label10" <> POSFormTextInfo_PT."Font Colour Input Label10" THEN BEGIN
+          POSFormInputInfo_LT."Font Color Label10" := POSFormTextInfo_PT."Font Colour Input Label10";
+          Modify_L := TRUE;
+        END;
+        IF Modify_L THEN
+          POSFormInputInfo_LT.MODIFY(TRUE);
+      END ELSE BEGIN
+        POSFormInputInfo_LT.INIT();
+        POSFormInputInfo_LT.Location := POSFormTextInfo_PT.Location;
+        POSFormInputInfo_LT.POS := POSFormTextInfo_PT.POS;
+        POSFormInputInfo_LT.Label1 := POSFormTextInfo_PT."Input Label1";
+        POSFormInputInfo_LT.Label2 := POSFormTextInfo_PT."Input Label2";
+        POSFormInputInfo_LT.Label3 := POSFormTextInfo_PT."Input Label3";
+        POSFormInputInfo_LT.Label4 := POSFormTextInfo_PT."Input Label4";
+        POSFormInputInfo_LT.Label5 := POSFormTextInfo_PT."Input Label5";
+        POSFormInputInfo_LT.Label6 := POSFormTextInfo_PT."Input Label6";
+        POSFormInputInfo_LT.Label7 := POSFormTextInfo_PT."Input Label7";
+        POSFormInputInfo_LT.Label8 := POSFormTextInfo_PT."Input Label8";
+        POSFormInputInfo_LT.Label9 := POSFormTextInfo_PT."Input Label9";
+        POSFormInputInfo_LT.Label10 := POSFormTextInfo_PT."Input Label10";
+        POSFormInputInfo_LT."Font Color Label1" := POSFormTextInfo_PT."Font Colour Input Label1";
+        POSFormInputInfo_LT."Font Color Label2" := POSFormTextInfo_PT."Font Colour Input Label2";
+        POSFormInputInfo_LT."Font Color Label3" := POSFormTextInfo_PT."Font Colour Input Label3";
+        POSFormInputInfo_LT."Font Color Label4" := POSFormTextInfo_PT."Font Colour Input Label4";
+        POSFormInputInfo_LT."Font Color Label5" := POSFormTextInfo_PT."Font Colour Input Label5";
+        POSFormInputInfo_LT."Font Color Label6" := POSFormTextInfo_PT."Font Colour Input Label6";
+        POSFormInputInfo_LT."Font Color Label7" := POSFormTextInfo_PT."Font Colour Input Label7";
+        POSFormInputInfo_LT."Font Color Label8" := POSFormTextInfo_PT."Font Colour Input Label8";
+        POSFormInputInfo_LT."Font Color Label9" := POSFormTextInfo_PT."Font Colour Input Label9";
+        POSFormInputInfo_LT."Font Color Label10" := POSFormTextInfo_PT."Font Colour Input Label10";
+        POSFormInputInfo_LT.INSERT(TRUE);
+      END;
+
+      POSFormTableInfo_LT.RESET();
+      IF POSFormTableInfo_LT.GET(POSFormTextInfo_PT.Location,POSFormTextInfo_PT.POS) THEN BEGIN
+        IF POSFormTableInfo_LT."Show Change Icon" THEN
+          POSFormInputInfo_LT."Font Color Label8" := Text001_L
+        ELSE
+          POSFormInputInfo_LT."Font Color Label8" := Text002_L;
+        POSFormInputInfo_LT.MODIFY(TRUE);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

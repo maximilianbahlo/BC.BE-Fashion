@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.17972,OPP11.00;
   }
   PROPERTIES
   {
@@ -1032,6 +1032,8 @@
     LOCAL PROCEDURE PostPrepmtInvLineBuffer@37(PurchHeader@1000 : Record 38;PrepmtInvLineBuffer@1010 : Record 461;DocumentType@1008 : 'Invoice,Credit Memo';PostingDescription@1007 : Text[50];DocType@1006 : Option;DocNo@1005 : Code[20];ExtDocNo@1004 : Text[35];SrcCode@1003 : Code[10];PostingNoSeriesCode@1002 : Code[10]);
     VAR
       GenJnlLine@1001 : Record 81;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPTriggerMgt@5157802 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1046,6 +1048,9 @@
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
         IF NOT PrepmtInvLineBuffer.Adjustment THEN
           "Gen. Posting Type" := "Gen. Posting Type"::Purchase;
+        // gbedv OPP ------------------------------------------------- BEGIN
+        OPPTriggerMgt.PurchPostPrePmt(PurchHeader,GenJnlLine);
+        // gbedv OPP ------------------------------------------------- END
 
         RunGenJnlPostLine(GenJnlLine);
       END;
@@ -1072,6 +1077,9 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
+        // gbedv PMT -------------------------------------------------- BEGIN
+        GenJnlLine."Payment Method Code" := PurchHeader."Payment Method Code";
+        // gbedv PMT -------------------------------------------------- END
 
         GenJnlPostLine.RunWithCheck(GenJnlLine);
       END;
@@ -1436,6 +1444,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  14.04.11   OPplus Payment
+      -----------------------------------------------------
+    }
     END.
   }
 }

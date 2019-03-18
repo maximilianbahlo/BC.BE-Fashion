@@ -1,0 +1,103 @@
+﻿OBJECT Page 50505 Perm. Set Rec. Object Actions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.04.13;
+    Time=12:34:33;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=ENU=Permission Set Recording Object Actions;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table50507;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1117300012;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300013;1 ;Action    ;
+                      Name=Statement;
+                      RunObject=Page 50503;
+                      RunPageView=SORTING(Recording No.,Row No.);
+                      RunPageLink=Recording No.=FIELD(Recording No.),
+                                  Row No.=FIELD(Row No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CodesList;
+                      PromotedCategory=Process }
+      { 1117300016;1 ;Action    ;
+                      Name=User;
+                      RunObject=Page 9807;
+                      RunPageView=SORTING(User Security ID);
+                      RunPageLink=User Name=FIELD(Working User);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UserSetup;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Recording No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Row No." }
+
+    { 1117300017;2;Field  ;
+                SourceExpr=DatabaseID }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=DatabaseName }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Working User" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Object Type" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Object ID" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Object Name" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=R }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=I }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=M }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=D }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Command }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Permission Count";
+                DrillDownPageID=Perm. Set Rec. Permissions }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

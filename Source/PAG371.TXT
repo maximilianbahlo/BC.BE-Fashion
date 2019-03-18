@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.09.17;
+    Date=24.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18609;
+    Version List=NAVW110.00.00.18609,OPP11.00;
   }
   PROPERTIES
   {
@@ -38,6 +38,25 @@
                       CaptionML=[DEU=Bank&konto;
                                  ENU=&Bank Acc.];
                       Image=Bank }
+      { 5157803 ;2   ;Action    ;
+                      Name=OPplus;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
       { 17      ;2   ;Action    ;
                       ShortCutKey=F7;
                       CaptionML=[DEU=Statistik;
@@ -402,6 +421,9 @@
                 SourceExpr=IBAN;
                 Visible=FALSE }
 
+    { 5157892;2;Field     ;
+                SourceExpr="Supplemental Branch Code" }
+
     { 95  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt einen Code fest, um den Mitarbeiter anzugeben, der gewöhnlich das Bankkonto betreut.;
                            ENU=Specifies a code to specify the employee who is responsible for this bank account.];
@@ -473,6 +495,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.07.15   OPplus Payment
+                      - New field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

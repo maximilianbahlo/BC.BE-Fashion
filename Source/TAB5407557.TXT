@@ -1,0 +1,142 @@
+﻿OBJECT Table 5407557 Webshop Properties Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD("Source Type");
+               TESTFIELD("Destination Type");
+               TESTFIELD("Destination Code 1");
+             END;
+
+    OnRename=VAR
+               Text001_L@50001 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename is not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Webshopeigenschaften zugeordnet;
+               ENU=Webshop Properties Assigned];
+    LookupPageID=Page5407577;
+    DrillDownPageID=Page5407577;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 2   ;   ;Source Code 1       ;Code20        ;CaptionML=[DEU=Herkunftscode 1;
+                                                              ENU=Source Code 1];
+                                                   Editable=No }
+    { 3   ;   ;Source Code 2       ;Code20        ;CaptionML=[DEU=Herkunftscode 2;
+                                                              ENU=Source Code 2];
+                                                   Editable=No }
+    { 4   ;   ;Source Code 3       ;Code20        ;CaptionML=[DEU=Herkunftscode 3;
+                                                              ENU=Source Code 3];
+                                                   Editable=No }
+    { 5   ;   ;Destination Type    ;Integer       ;CaptionML=[DEU=Zielart;
+                                                              ENU=Source Type];
+                                                   Editable=No }
+    { 6   ;   ;Destination Code 1  ;Code20        ;TableRelation=IF (Destination Type=CONST(6)) "Customer Price Group".Code
+                                                                 ELSE IF (Destination Type=CONST(5138719)) "Attachment Type".Code
+                                                                 ELSE IF (Destination Type=CONST(8)) Language.Code
+                                                                 ELSE IF (Destination Type=CONST(9)) Country/Region.Code
+                                                                 ELSE IF (Destination Type=CONST(250)) "Gen. Business Posting Group".Code
+                                                                 ELSE IF (Destination Type=CONST(5407559)) "Webshop Line Type".Code;
+                                                   CaptionML=[DEU=Zielcode 1;
+                                                              ENU=Source Code 1] }
+    { 7   ;   ;Destination Code 2  ;Code20        ;CaptionML=[DEU=Zielcode 2;
+                                                              ENU=Source Code 2] }
+    { 8   ;   ;Destination Code 3  ;Code20        ;CaptionML=[DEU=Zielscode 3;
+                                                              ENU=Source Code 3] }
+    { 1000;   ;Destination Type Description;Text50;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Destination Type)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Destination Type Description] }
+    { 1001;   ;Source Type Description;Text50     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Source Type)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Source Type Description] }
+    { 50000;  ;Freight Charge Type ;Option        ;OnValidate=BEGIN
+                                                                IF "Freight Charge Type" = "Freight Charge Type"::" " THEN
+                                                                  "Freight Charge No." := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Versandkostenart;
+                                                              ENU=Freight Charge Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Ressource";
+                                                                    ENU=" ,G/L Account,Resource"];
+                                                   OptionString=[ ,G/L Account,Resource] }
+    { 50001;  ;Freight Charge No.  ;Code10        ;TableRelation=IF (Freight Charge Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Freight Charge Type=CONST(Resource)) Resource;
+                                                   CaptionML=[DEU=Versandkostennr.;
+                                                              ENU=Freight Charge No.] }
+    { 50002;  ;Voucher Type        ;Option        ;OnValidate=BEGIN
+                                                                IF "Voucher Type" = "Voucher Type"::" " THEN
+                                                                  "Voucher No." := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Gutscheinart;
+                                                              ENU=Voucher Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Ressource";
+                                                                    ENU=" ,G/L Account,Resource"];
+                                                   OptionString=[ ,G/L Account,Resource] }
+    { 50003;  ;Voucher No.         ;Code10        ;TableRelation=IF (Voucher Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Voucher Type=CONST(Resource)) Resource;
+                                                   CaptionML=[DEU=Gutscheinkostennr.;
+                                                              ENU=Voucher No.] }
+    { 50004;  ;Discount Type       ;Option        ;OnValidate=BEGIN
+                                                                IF "Discount Type" = "Discount Type"::" " THEN
+                                                                  "Discount No." := '';
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachlassart;
+                                                              ENU=Discount Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Ressource";
+                                                                    ENU=" ,G/L Account,Resource"];
+                                                   OptionString=[ ,G/L Account,Resource] }
+    { 50005;  ;Discount No.        ;Code10        ;TableRelation=IF (Discount Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Discount Type=CONST(Resource)) Resource;
+                                                   CaptionML=[DEU=Nachlassnr.;
+                                                              ENU=Discount No.] }
+    { 50006;  ;Customer Posting Group;Code10      ;TableRelation="Customer Posting Group";
+                                                   CaptionML=[DEU=Debitorenbuchungsgruppe;
+                                                              ENU=Customer Posting Group] }
+    { 50007;  ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 50008;  ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 50009;  ;Customer Price Group;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Debitorenpreisgruppe;
+                                                              ENU=Customer Price Group] }
+  }
+  KEYS
+  {
+    {    ;Source Type,Source Code 1,Source Code 2,Source Code 3,Destination Type,Destination Code 1,Destination Code 2,Destination Code 3;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+        ### Felder 50000..50005 sind ausschließlich für Destination Database::"Gen. Business Posting Group" vorgesehen
+        ### Felder 50006..50008 sind ausschließlich für Destination Database::"Country" vorgesehen
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,131 @@
+﻿OBJECT Table 5079462 OUT SLSRPT Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               EDISetup_LT@1117300000 : Record 5079440;
+               NoSeriesMgt_LC@1117300001 : Codeunit 396;
+             BEGIN
+               IF "No." = '' THEN BEGIN
+                 EDISetup_LT.GET;
+                 EDISetup_LT.TESTFIELD("OUT SLSRPT-Nos.");
+                 NoSeriesMgt_LC.InitSeries(EDISetup_LT."OUT SLSRPT-Nos.",xRec."No. Series",WORKDATE,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=VAR
+               OUTSLSRPTLine_LT@1117300000 : Record 5079463;
+             BEGIN
+               OUTSLSRPTLine_LT.RESET;
+               OUTSLSRPTLine_LT.SETRANGE("Document No.","No.");
+               OUTSLSRPTLine_LT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=OUT SLSRPT Kopf;
+               ENU=OUT SLSRPT Header];
+    LookupPageID=Page5079426;
+    DrillDownPageID=Page5079426;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 10  ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Erstellungsdatum;
+                                                              ENU=Creation Date] }
+    { 11  ;   ;File created        ;Boolean       ;CaptionML=[DEU=Datei erstellt;
+                                                              ENU=File created] }
+    { 12  ;   ;File Creation Date  ;Date          ;CaptionML=[DEU=Datei Erstellungdatum;
+                                                              ENU=File Creation Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 14  ;   ;Creation Time       ;Time          ;CaptionML=[DEU=Erstellungszeit;
+                                                              ENU=Creation Time] }
+    { 15  ;   ;File Creation Time  ;Time          ;CaptionML=[DEU=Datei Erstellungszeit;
+                                                              ENU=File Creation Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 100 ;   ;Source Subtype      ;Integer       ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype] }
+    { 101 ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart OL;
+                                                              ENU=Source Type OL] }
+    { 102 ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code] }
+    { 103 ;   ;Export Entry No.    ;Integer       ;CaptionML=[DEU=Export Lfd. Nr.;
+                                                              ENU=Export Entry No.] }
+    { 104 ;   ;Source No.          ;Code20         }
+    { 105 ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=DEU=Kreditorennr. }
+    { 106 ;   ;Brand               ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=DEU=Marke }
+    { 107 ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=DEU=Lagerort Code }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#Infozeile }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name] }
+    { 1003;   ;Message Version     ;Text3         ;CaptionML=[DEU=Nachrichtenversion;
+                                                              ENU=Message Version] }
+    { 1004;   ;Message Release     ;Text3         ;CaptionML=[DEU=Nachrichtenrelease;
+                                                              ENU=Message Release] }
+    { 1005;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1006;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 2001;   ;Record Key 2        ;Text6         ;CaptionML=[DEU=Satzschlüssel 2;
+                                                              ENU=Record Key 2];
+                                                   Description=#KOPSLS }
+    { 2002;   ;Salesreport No.     ;Text35        ;CaptionML=[DEU=Nummer des Verkaufsberichts;
+                                                              ENU=Salesreport No.] }
+    { 2003;   ;Document Date       ;Text8         ;CaptionML=[DEU=Dokumentendatum;
+                                                              ENU=Document Date] }
+    { 2004;   ;Sales Period Beginning;Text8       ;CaptionML=[DEU=Anfang Verkaufsperiode;
+                                                              ENU=Sales Period Beginning] }
+    { 2005;   ;Sales Period End    ;Text8         ;CaptionML=[DEU=Ende Verkaufsperiode;
+                                                              ENU=Sales Period End] }
+    { 2006;   ;GLN Sender/Seller   ;Text13        ;CaptionML=[DEU=GLN Nachrichtensender/Verkäufer;
+                                                              ENU=GLN Sender/Seller] }
+    { 2007;   ;GLN Receiver/Supplier;Text13       ;CaptionML=[DEU=GLN Nachrichtenempfänger/Lieferant;
+                                                              ENU=GLN Receiver/Supplier] }
+    { 2008;   ;Currency Code       ;Text3         ;CaptionML=[DEU=Währung, codiert;
+                                                              ENU=Currency Code] }
+    { 2009;   ;Purchasing Department;Text17       ;CaptionML=[DEU=Einkaufsabteilung;
+                                                              ENU=Purchasing Department] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;ID Receiver                              }
+    {    ;File created                             }
+    {    ;Source No.,Source Type                   }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

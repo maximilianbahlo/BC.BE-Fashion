@@ -1,0 +1,109 @@
+﻿OBJECT Report 5079235 Create Commission Calculation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provisionsbelege erstellen;
+               ENU=Create Commission Calculation];
+    ShowPrintStatus=No;
+    UseSystemPrinter=No;
+    ProcessingOnly=Yes;
+    EnableExternalImages=No;
+    EnableExternalAssemblies=No;
+    EnableHyperlinks=No;
+  }
+  DATASET
+  {
+    { 62300;   ;DataItem;                    ;
+               DataItemTable=Table5079239;
+               DataItemTableView=SORTING(Code);
+               OnAfterGetRecord=VAR
+                                  CommissionCalculationHeader_LT@62300 : Record 5079327;
+                                  CommissionCalculation_LR@62301 : Report 5079326;
+                                  CommissionCalculationLine_LT@66000 : Record 5079328;
+                                BEGIN
+                                  IF "Accounting Type" = 0 THEN
+                                    Agent.TESTFIELD("Accounting Type");
+                                    //CurrReport.SKIP;
+                                  TESTFIELD(Code);
+                                  CommissionCalculationHeader_LT.INIT;
+                                  CommissionCalculationHeader_LT.INSERT(TRUE);
+                                  CommissionCalculationHeader_LT.VALIDATE("Agent No.",Code);
+                                  CommissionCalculationHeader_LT."Only Payed Documents" := OnlyPayed_G;
+                                  CommissionCalculationHeader_LT."Calculated Automatically" :=TRUE;
+                                  CommissionCalculationHeader_LT."Calculation Period" := CalculationPeriod_G;
+                                  CommissionCalculationHeader_LT.MODIFY;
+
+                                  CommissionCalculationHeader_LT.TESTFIELD("Calculation Period");
+
+                                  CommissionCalculationHeader_LT.SETRECFILTER;
+                                  CommissionCalculation_LR.SETTABLEVIEW(CommissionCalculationHeader_LT);
+                                  CommissionCalculation_LR.USEREQUESTPAGE(FALSE);
+                                  CommissionCalculation_LR.RUNMODAL;
+
+                                  //Löschen Falls keine Zeilen vorhanden
+                                  CommissionCalculationLine_LT.RESET;
+                                  CommissionCalculationLine_LT.SETRANGE("Document No.",CommissionCalculationHeader_LT."No.");
+                                  IF CommissionCalculationLine_LT.ISEMPTY THEN
+                                    CommissionCalculationHeader_LT.DELETE(TRUE);
+
+                                  COMMIT;
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 62300;   ;Container ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  ContainerType=ContentArea }
+
+      { 62301;1  ;Field     ;
+                  CaptionML=[DEU=Nur bezahlte Dokumente;
+                             ENU=Only payed Documents];
+                  SourceExpr=OnlyPayed_G }
+
+      { 66000;1  ;Field     ;
+                  CaptionML=[DEU=Abrechnungszeitraum;
+                             ENU=Calculation Period];
+                  SourceExpr=CalculationPeriod_G;
+                  OnValidate=VAR
+                               TextManagement_LC@66000 : Codeunit 41;
+                             BEGIN
+                               TextManagement_LC.CreateDateFilter_FN(CalculationPeriod_G);
+                             END;
+                              }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      OnlyPayed_G@62300 : Boolean;
+      CalculationPeriod_G@66000 : Text;
+
+    BEGIN
+    {
+      BEDAV bg SF 22.04.15 Erstellt
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+
