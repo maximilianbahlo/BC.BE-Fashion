@@ -1,0 +1,305 @@
+﻿OBJECT Page 461 Inventory Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lager Einrichtung;
+               ENU=Inventory Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table313;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Allgemein,Buchung,Buch.-Blattvorlagen;
+                                ENU=New,Process,Report,General,Posting,Journal Templates];
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 21      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;Action    ;
+                      CaptionML=[DEU=Lagerbuchungsperioden;
+                                 ENU=Inventory Periods];
+                      ToolTipML=[DEU=Richten Sie Perioden in Kombination mit Ihren Buchungsperioden ein, die definieren, wann Sie Transaktionen buchen können, die sich auf den Wert des Artikellagers auswirken. Wenn Sie eine Lagerbuchungsperiode schließen, können Sie vor dem Enddatum der Lagerbuchungsperiode keine Änderungen am Lagerwert (weder am erwarteten noch am tatsächlichen Wert) buchen.;
+                                 ENU=Set up periods in combinations with your accounting periods that define when you can post transactions that affect the value of your item inventory. When you close an inventory period, you cannot post any changes to the inventory value, either expected or actual value, before the ending date of the inventory period.];
+                      RunObject=Page 5828;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Period;
+                      PromotedCategory=Category4 }
+      { 17      ;1   ;Action    ;
+                      CaptionML=[DEU=Einheiten;
+                                 ENU=Units of Measure];
+                      ToolTipML=[DEU=Richten Sie die Maßeinheiten wie etwa STÜCK oder STUNDE ein, die Sie im Fenster "Artikeleinheiten" (aufgerufen über die Artikelkarte) auswählen können.;
+                                 ENU=Set up the units of measure, such as PSC or HOUR, that you can select from in the Item Units of Measure window that you access from the item card.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 209;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UnitOfMeasure;
+                      PromotedCategory=Category4 }
+      { 13      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikelrabattgruppen;
+                                 ENU=Item Discount Groups];
+                      ToolTipML=[DEU=Richten Sie Rabattgruppencodes ein, anhand derer Sie spezielle Rabatte für einen Debitor, Kreditor oder eine Artikelkarte festlegen können.;
+                                 ENU=Set up discount group codes that you can use as criteria when you define special discounts on a customer, vendor, or item card.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 513;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Discount;
+                      PromotedCategory=Category4 }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Buchung;
+                                 ENU=Posting] }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerbuchung Einrichtung;
+                                 ENU=Inventory Posting Setup];
+                      ToolTipML=[DEU=Richten Sie Verknüpfungen zwischen Lagerbuchungsgruppen, Lagerorten und Sachkonten ein, um festzulegen, wo Transaktionen für Lagerartikel in der Finanzbuchhaltung erfasst werden.;
+                                 ENU=Set up links between inventory posting groups, inventory locations, and general ledger accounts to define where transactions for inventory items are recorded in the general ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5826;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostedInventoryPick;
+                      PromotedCategory=Category5 }
+      { 9       ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerbuchungsgruppen;
+                                 ENU=Inventory Posting Groups];
+                      ToolTipML=[DEU=Richten Sie Buchungsgruppen ein, die Sie Artikelkarten zuweisen, um Geschäftstransaktionen für den Artikel mit einem Lagerkonto in der Finanzbuchhaltung zu verknüpfen und Beträge für diese Artikelart zu gruppieren.;
+                                 ENU=Set up the posting groups that you assign to item cards to link business transactions made for the item with an inventory account in the general ledger to group amounts for that item type.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 112;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemGroup;
+                      PromotedCategory=Category5 }
+      { 7       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Buch.-Blattvorlagen;
+                                 ENU=Journal Templates] }
+      { 5       ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel Buch.-Blattvorlagen;
+                                 ENU=Item Journal Templates];
+                      ToolTipML=[DEU=Richten Sie Nummernserien und Ursachencodes in den für die Lagerregulierung verwendeten Buch.-Blättern ein. Mithilfe verschiedener Vorlagen können Sie Fenster mit unterschiedlichen Layouts erstellen und den einzelnen Vorlagen Verfolgungscodes, Nummernserien und Berichte zuweisen.;
+                                 ENU=Set up number series and reason codes in the journals that you use for inventory adjustment. By using different templates you can design windows with different layouts and you can assign trace codes, number series, and reports to each template.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 102;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=JournalSetup;
+                      PromotedCategory=Category6 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass die Funktion "Automatische Lagerbuchung" verwendet wird.;
+                           ENU=Specifies that the Automatic Cost Posting function is used.];
+                SourceExpr="Automatic Cost Posting" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Möglichkeit an, Soll-Kosten auf Interimskonten in der Finanzbuchhaltung zu buchen.;
+                           ENU=Specifies the ability to post expected costs to interim accounts in the general ledger.];
+                SourceExpr="Expected Cost Posting to G/L";
+                Importance=Additional }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Kostenänderungen beim Buchen von Lagertransaktionen reguliert werden sollen.;
+                           ENU=Specifies whether to adjust for any cost changes when you post inventory transactions.];
+                SourceExpr="Automatic Cost Adjustment" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Informationen über die Methode an, die zur Berechnung des durchschnittlichen Einstandspreises verwendet wird.;
+                           ENU=Specifies information about the method that the program uses to calculate average cost.];
+                OptionCaptionML=[DEU=,Artikel,Artikel & Lagerort & Variante;
+                                 ENU=,Item,Item & Location & Variant];
+                SourceExpr="Average Cost Calc. Type";
+                Importance=Additional }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zum Berechnen des gewichteten durchschnittlichen Einstandspreises von Artikeln, für die die Durchschnittslagerabgangsmethode gilt, verwendeten Zeitraum an.;
+                           ENU=Specifies the period of time used to calculate the weighted average cost of items that apply the average costing method.];
+                OptionCaptionML=[DEU=,Tag,Woche,Monat,,,Buchhaltungsperiode;
+                                 ENU=,Day,Week,Month,,,Accounting Period];
+                SourceExpr="Average Cost Period";
+                Importance=Additional }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass die Anwendung Bemerkungen, die im Umlagerungsauftrag eingegeben wurden, in die Umlagerungslieferung kopieren soll.;
+                           ENU=Specifies that you want the program to copy the comments entered on the transfer order to the transfer shipment.];
+                SourceExpr="Copy Comments Order to Shpt.";
+                Importance=Additional }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass die Anwendung Bemerkungen, die im Umlagerungsauftrag eingegeben wurden, in den Umlagerungseingang kopieren soll.;
+                           ENU=Specifies that you want the program to copy the comments entered on the transfer order to the transfer receipt.];
+                SourceExpr="Copy Comments Order to Rcpt.";
+                Importance=Additional }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel für die ausgehende Lagerdurchlaufzeit für Ihr Unternehmen im Allgemeinen an.;
+                           ENU=Specifies a date formula for the outbound warehouse handling time for your company in general.];
+                SourceExpr="Outbound Whse. Handling Time";
+                Importance=Additional }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Datumsformel für die eingehende Lagerdurchlaufzeit für Ihr Unternehmen im Allgemeinen an.;
+                           ENU=Specifies a date formula for the inbound warehouse handling time for your company in general.];
+                SourceExpr="Inbound Whse. Handling Time";
+                Importance=Additional }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie Transaktionen buchen können, die die Lagerbestände des Artikels auf einen Buchwert unter null bringt.;
+                           ENU=Specifies if you can post transactions that will bring inventory levels below zero.];
+                SourceExpr="Prevent Negative Inventory" }
+
+    { 1904339001;1;Group  ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location] }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass Artikel einen Lagerortcode aufweisen müssen, um gebucht werden zu können.;
+                           ENU=Specifies whether items must have a location code in order to be posted.];
+                SourceExpr="Location Mandatory" }
+
+    { 1900309501;1;Group  ;
+                CaptionML=[DEU=Dimensionen;
+                           ENU=Dimensions] }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionscode an, der für Produktgruppen in Analyseberichten verwendet werden soll.;
+                           ENU=Specifies the dimension code that you want to use for product groups in analysis reports.];
+                ApplicationArea=#Suite;
+                SourceExpr="Item Group Dimension Code" }
+
+    { 1904569201;1;Group  ;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering] }
+
+    { 81  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Artikeln verwendet wird.;
+                           ENU=Specifies the number series code that will be used to assign numbers to items.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item Nos." }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Katalogartikelnummern;
+                           ENU=Non-stock Item Nos.];
+                ToolTipML=[DEU=Legt die Nummernserie fest, die für Katalogartikel verwendet wird.;
+                           ENU=Specifies the number series that is used for nonstock items.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Nonstock Item Nos.";
+                Importance=Additional }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Umlagerungsaufträgen verwendet wird.;
+                           ENU=Specifies the number series code that the program uses to assign numbers to transfer orders.];
+                SourceExpr="Transfer Order Nos.";
+                Importance=Additional }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu geb. Umlag.-Ausgängen verwendet wird.;
+                           ENU=Specifies the number series code that the program uses to assign numbers to posted transfer shipments.];
+                SourceExpr="Posted Transfer Shpt. Nos.";
+                Importance=Additional }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu gebuchten Umlagerungseingangsbelegen verwendet wird.;
+                           ENU=Specifies the number series code that will be used to assign numbers to posted transfer receipt documents.];
+                SourceExpr="Posted Transfer Rcpt. Nos.";
+                Importance=Additional }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode zum Zuweisen von Nummern zu Lagereinlagerungen an.;
+                           ENU=Specifies the number series code to assign numbers to inventory put-always.];
+                SourceExpr="Inventory Put-away Nos.";
+                Importance=Additional }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode zum Zuweisen von Nummern zu gebuchten Lagereinlagerungen an.;
+                           ENU=Specifies the number series code to assign numbers to posted inventory put-always.];
+                SourceExpr="Posted Invt. Put-away Nos.";
+                Importance=Additional }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode zum Zuweisen von Nummern zu Lagerkommissionierungen an.;
+                           ENU=Specifies the number series code to assign numbers to inventory picks.];
+                SourceExpr="Inventory Pick Nos.";
+                Importance=Additional }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode zum Zuweisen von Nummern zu gebuchten Lagerkommissionierungen an.;
+                           ENU=Specifies the number series code to assign numbers to posted inventory picks.];
+                SourceExpr="Posted Invt. Pick Nos.";
+                Importance=Additional }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Lagerbestandsumlagerungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to inventory movements.];
+                SourceExpr="Inventory Movement Nos.";
+                Importance=Additional }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu registrierten Lagerbestandsumlagerungen verwendet wird.;
+                           ENU=Specifies the number series code to assign numbers to registered inventory movements.];
+                SourceExpr="Registered Invt. Movement Nos.";
+                Importance=Additional }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu internen Umlagerungen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to internal movements.];
+                SourceExpr="Internal Movement Nos.";
+                Importance=Additional }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Inventuraufträgen verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to physical inventory orders.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phys. Inv. Order Nos." }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Inventuraufträgen bei deren Buchung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to physical inventory orders when they are posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posted Phys. Inv. Order Nos." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,241 @@
+﻿OBJECT Page 6005 Resource Allocations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ressourcenzuordnungen;
+               ENU=Resource Allocations];
+    SourceTable=Table5950;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    DataCaptionFields=Document No.;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  IF "Service Item Line No." = 0 THEN BEGIN
+                    ServItemLine.RESET;
+                    ServItemLine.SETRANGE("Document Type","Document Type");
+                    ServItemLine.SETRANGE("Document No.","Document No.");
+                    IF ServItemLine.COUNT = 1 THEN BEGIN
+                      ServItemLine.FINDFIRST;
+                      "Service Item Line No." := ServItemLine."Line No.";
+                    END;
+                  END;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Pla&nung;
+                                 ENU=Pla&nning];
+                      Image=Planning }
+      { 3       ;2   ;Action    ;
+                      Name=ResourceAvailability;
+                      CaptionML=[DEU=Ressourcen &verfügbar;
+                                 ENU=&Resource Availability];
+                      Image=Calendar;
+                      OnAction=BEGIN
+                                 CLEAR(ResAvailability);
+                                 ResAvailability.SetData(
+                                   "Document Type","Document No.","Service Item Line No.","Entry No.");
+                                 IF "Resource No." <> '' THEN BEGIN
+                                   Res.GET("Resource No.");
+                                   ResAvailability.SETRECORD(Res);
+                                 END;
+                                 ResAvailability.RUNMODAL;
+                               END;
+                                }
+      { 31      ;2   ;Action    ;
+                      Name=ResGroupAvailability;
+                      CaptionML=[DEU=&Ressourcengr. verfügbar;
+                                 ENU=Res. &Group Availability];
+                      Image=Calendar;
+                      OnAction=BEGIN
+                                 CLEAR(ResGrAvailability);
+                                 ResGrAvailability.SetData("Document Type","Document No.","Entry No.");
+                                 IF "Resource Group No." <> '' THEN BEGIN
+                                   ResGr.GET("Resource Group No.");
+                                   ResGrAvailability.SETRECORD(ResGr);
+                                 END;
+                                 ResGrAvailability.RUNMODAL;
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=&Stornierte Res.-Zuordnungen;
+                                 ENU=Canceled Allocation &Entries];
+                      Image=CancelledEntries;
+                      OnAction=BEGIN
+                                 CLEAR(CanceledAllocEntries);
+                                 ServOrderAlloc.RESET;
+                                 ServOrderAlloc.SETCURRENTKEY("Document Type","Document No.",Status);
+                                 ServOrderAlloc.SETRANGE("Document Type","Document Type");
+                                 ServOrderAlloc.SETRANGE("Document No.","Document No.");
+                                 ServOrderAlloc.SETFILTER(Status,'%1',ServOrderAlloc.Status::Canceled);
+                                 CanceledAllocEntries.SETTABLEVIEW(ServOrderAlloc);
+                                 CanceledAllocEntries.SETRECORD(ServOrderAlloc);
+                                 CanceledAllocEntries.RUN;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 34      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=&Zuordnung stornieren;
+                                 ENU=&Cancel Allocation];
+                      Image=Cancel;
+                      OnAction=VAR
+                                 ServOrderAllocMgt@1001 : Codeunit 5930;
+                               BEGIN
+                                 CLEAR(ServOrderAllocMgt);
+                                 ServOrderAllocMgt.CancelAllocation(Rec);
+                               END;
+                                }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=&Allen Serviceartikeln zuordnen;
+                                 ENU=Allocate to &all Service Items];
+                      Image=Allocate;
+                      OnAction=BEGIN
+                                 CLEAR(ServOrderAllocMgt);
+                                 ServOrderAllocMgt.SplitAllocation(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs (Auftrag oder Angebot) an, über den der Zuordnungsposten erstellt wurde.;
+                           ENU=Specifies the type of the document (Order or Quote) from which the allocation entry was created.];
+                SourceExpr="Document Type";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, der diesem Posten zugeordnet ist.;
+                           ENU=Specifies the number of the service order associated with this entry.];
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Status des Postens fest, wie etwa aktiv, inaktiv oder storniert.;
+                           ENU=Specifies the status of the entry, such as active, non-active, or cancelled.];
+                SourceExpr=Status }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an.;
+                           ENU=Specifies the number of the service item.];
+                SourceExpr="Service Item No.";
+                Visible=TRUE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels in diesem Posten an.;
+                           ENU=Specifies the serial number of the service item in this entry.];
+                SourceExpr="Service Item Serial No.";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Serviceartikelzeile an, die mit dieser Position verknüpft ist.;
+                           ENU=Specifies the number of the service item line linked to this entry.];
+                SourceExpr="Service Item Line No.";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Serviceartikels in diesem Posten an.;
+                           ENU=Specifies a description of the service item in this entry.];
+                SourceExpr="Service Item Description" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
+                           ENU=Specifies the number of the resource allocated to the service task in this entry.];
+                SourceExpr="Resource No.";
+                OnValidate=BEGIN
+                             ResourceNoOnAfterValidate;
+                           END;
+                            }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressourcengruppe an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
+                           ENU=Specifies the number of the resource group allocated to the service task in this entry.];
+                SourceExpr="Resource Group No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Ressourcenzuordnung beginnen sollte.;
+                           ENU=Specifies the date when the resource allocation should start.];
+                SourceExpr="Allocation Date" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die der Ressource oder der Ressourcengruppe zugeordneten Stunden für die Serviceaufgabe in diesem Posten an.;
+                           ENU=Specifies the hours allocated to the resource or resource group for the service task in this entry.];
+                DecimalPlaces=1:2;
+                SourceExpr="Allocated Hours" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung starten soll.;
+                           ENU=Specifies the time when you want the allocation to start.];
+                SourceExpr="Starting Time";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung enden soll.;
+                           ENU=Specifies the time when you want the allocation to finish.];
+                SourceExpr="Finishing Time";
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Serviceauftragszuordnung an.;
+                           ENU=Specifies a description for the service order allocation.];
+                SourceExpr=Description;
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ServItemLine@1000 : Record 5901;
+      ServOrderAlloc@1001 : Record 5950;
+      Res@1002 : Record 156;
+      ResGr@1003 : Record 152;
+      ServOrderAllocMgt@1004 : Codeunit 5930;
+      ResAvailability@1005 : Page 6004;
+      ResGrAvailability@1006 : Page 6010;
+      CanceledAllocEntries@1007 : Page 6003;
+
+    LOCAL PROCEDURE ResourceNoOnAfterValidate@19065073();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

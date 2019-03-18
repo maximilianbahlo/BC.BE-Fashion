@@ -1,0 +1,293 @@
+﻿OBJECT Page 5335 Integration Table Mapping List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Integrationstabellenzuordnungen;
+               ENU=Integration Table Mappings];
+    InsertAllowed=No;
+    SourceTable=Table5335;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Synchronisierung,Zuordnung;
+                                ENU=New,Process,Report,Synchronization,Mapping];
+    OnAfterGetRecord=BEGIN
+                       IntegrationTableCaptionValue := ObjectTranslation.TranslateObject(ObjectTranslation."Object Type"::Table,"Integration Table ID");
+                       TableCaptionValue := ObjectTranslation.TranslateObject(ObjectTranslation."Object Type"::Table,"Table ID");
+                       IntegrationFieldCaptionValue := GetFieldCaption;
+                       IntegrationFieldTypeValue := GetFieldType;
+
+                       TableFilter := GetTableFilter;
+                       IntegrationTableFilter := GetIntegrationTableFilter;
+
+                       HasRecords := NOT ISEMPTY;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 18      ;1   ;Action    ;
+                      Name=FieldMapping;
+                      CaptionML=[DEU=Felder;
+                                 ENU=Fields];
+                      ToolTipML=[DEU=Felder in Dynamics CRM-Integrationstabellen anzeigen, die Feldern in Dynamics NAV zugeordnet sind.;
+                                 ENU=View fields in Dynamics CRM integration tables that are mapped to fields in Dynamics NAV.];
+                      RunObject=Page 5361;
+                      RunPageLink=Integration Table Mapping Name=FIELD(Name);
+                      Promoted=Yes;
+                      Enabled=HasRecords;
+                      PromotedIsBig=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Category5;
+                      RunPageMode=View }
+      { 10      ;1   ;Action    ;
+                      Name=View Integration Synch. Job Log;
+                      CaptionML=[DEU=Integrationssynchronisierungs-Auftragsprotokoll;
+                                 ENU=Integration Synch. Job Log];
+                      Promoted=Yes;
+                      Enabled=HasRecords;
+                      PromotedIsBig=Yes;
+                      Image=Log;
+                      PromotedCategory=Category4;
+                      RunPageMode=View;
+                      OnAction=VAR
+                                 IntegrationSynchJob@1000 : Record 5338;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   EXIT;
+
+                                 IntegrationSynchJob.SETCURRENTKEY("Start Date/Time",ID);
+                                 IntegrationSynchJob.ASCENDING := FALSE;
+                                 IntegrationSynchJob.FILTERGROUP(2);
+                                 IntegrationSynchJob.SETRANGE("Integration Table Mapping Name",Name);
+                                 IntegrationSynchJob.FILTERGROUP(0);
+                                 IntegrationSynchJob.FINDFIRST;
+                                 PAGE.RUN(PAGE::"Integration Synch. Job List",IntegrationSynchJob);
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Name=SynchronizeNow;
+                      CaptionML=[DEU=Bearbeitete Datensätze synchronisieren;
+                                 ENU=Synchronize Modified Records];
+                      ToolTipML=[DEU=Synchronisiert Datensätze, die seit der letzten Synchronisierung geändert wurden.;
+                                 ENU=Synchronize records that have been modified since the last time they were synchronized.];
+                      Promoted=Yes;
+                      Enabled=HasRecords AND ("Parent Name" = '');
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 IntegrationSynchJobList@1000 : Page 5338;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   EXIT;
+
+                                 SynchronizeNow(FALSE);
+                                 MESSAGE(SynchronizedModifiedCompletedMsg,IntegrationSynchJobList.CAPTION);
+                               END;
+                                }
+      { 14      ;1   ;Action    ;
+                      Name=SynchronizeAll;
+                      CaptionML=[DEU=Vollständige Synchronisierung ausführen;
+                                 ENU=Run Full Synchronization];
+                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Dynamics NAV-Datensatzarten und Dynamics CRM-Entitäten gemäß der Definition im Fenster "Integrationstabellenzuordnungen".;
+                                 ENU=Start all the default integration jobs for synchronizing Dynamics NAV record types and Dynamics CRM entities, as defined in the Integration Table Mappings window.];
+                      Promoted=Yes;
+                      Enabled=HasRecords AND ("Parent Name" = '');
+                      Image=RefreshLines;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 IntegrationSynchJobList@1000 : Page 5338;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   EXIT;
+
+                                 IF NOT CONFIRM(StartFullSynchronizationQst) THEN
+                                   EXIT;
+                                 SynchronizeNow(TRUE);
+                                 MESSAGE(FullSynchronizationCompletedMsg,IntegrationSynchJobList.CAPTION);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Zuordnungspostens in der Integrationstabelle an.;
+                           ENU=Specifies the name of the integration table mapping entry.];
+                ApplicationArea=#Suite;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Tabelle;
+                           ENU=Table];
+                ToolTipML=[DEU=Gibt den Namen der Unternehmensdatentabelle zur Zuordnung der Integrationstabelle in Microsoft Dynamics NAV an.;
+                           ENU=Specifies the name of the business data table in Microsoft Dynamics NAV to map to the integration table.];
+                ApplicationArea=#Suite;
+                SourceExpr=TableCaptionValue;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                Name=TableFilterValue;
+                CaptionML=[DEU=Tabellenfilter;
+                           ENU=Table Filter];
+                ToolTipML=[DEU=Gibt einen Filter für die Unternehmensdatentabelle in Microsoft Dynamics NAV an. Dieser steuert, welche Datensätze mit entsprechenden Datensätzen der im Feld "Integrationstabellen-ID" festgelegten Integrationstabelle synchronisiert werden können.;
+                           ENU=Specifies a filter on the business data table in Microsoft Dynamics NAV to control which records can be synchronized with the corresponding records in the integration table that is specified by the Integration Table ID field.];
+                ApplicationArea=#Suite;
+                SourceExpr=TableFilter;
+                OnAssistEdit=VAR
+                               FilterPageBuilder@1000 : FilterPageBuilder;
+                             BEGIN
+                               FilterPageBuilder.ADDTABLE(TableCaptionValue,"Table ID");
+                               IF TableFilter <> '' THEN
+                                 FilterPageBuilder.SETVIEW(TableCaptionValue,TableFilter);
+                               IF FilterPageBuilder.RUNMODAL THEN BEGIN
+                                 TableFilter := FilterPageBuilder.GETVIEW(TableCaptionValue,TRUE);
+                                 SetTableFilter(TableFilter);
+                               END;
+                             END;
+                              }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Richtung der Synchronisierung an.;
+                           ENU=Specifies the synchronization direction.];
+                SourceExpr=Direction;
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Integrationstabelle;
+                           ENU=Integration Table];
+                ToolTipML=[DEU=Gibt die ID der Integrationstabelle zur Zuordnung zur Geschäftstabelle an.;
+                           ENU=Specifies the ID of the integration table to map to the business table.];
+                ApplicationArea=#Suite;
+                SourceExpr=IntegrationTableCaptionValue;
+                Enabled=FALSE }
+
+    { 16  ;2   ;Field     ;
+                Name=IntegrationFieldCaption;
+                CaptionML=[DEU=Integrationsfeld;
+                           ENU=Integration Field];
+                ToolTipML=[DEU=Gibt die ID des Felds in der Integrationstabelle zur Zuordnung zur Geschäftstabelle an.;
+                           ENU=Specifies the ID of the field in the integration table to map to the business table.];
+                ApplicationArea=#Suite;
+                SourceExpr=IntegrationFieldCaptionValue;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              CRMOptionMapping@1002 : Record 5334;
+                              Field@1001 : Record 2000000041;
+                            BEGIN
+                              IF "Int. Table UID Field Type" = Field.Type::Option THEN BEGIN
+                                CRMOptionMapping.FILTERGROUP(2);
+                                CRMOptionMapping.SETRANGE("Table ID","Table ID");
+                                CRMOptionMapping.FILTERGROUP(0);
+                                PAGE.RUNMODAL(PAGE::"CRM Option Mapping",CRMOptionMapping);
+                              END;
+                            END;
+                             }
+
+    { 17  ;2   ;Field     ;
+                Name=IntegrationFieldType;
+                CaptionML=[DEU=Integrationsfeldart;
+                           ENU=Integration Field Type];
+                ToolTipML=[DEU=Gibt die Art des Felds in der Integrationstabelle zur Zuordnung zur Geschäftstabelle an.;
+                           ENU=Specifies the type of the field in the integration table to map to the business table.];
+                ApplicationArea=#Suite;
+                SourceExpr=IntegrationFieldTypeValue;
+                Editable=FALSE }
+
+    { 13  ;2   ;Field     ;
+                Name=IntegrationTableFilter;
+                CaptionML=[DEU=Integrationstabellenfilter;
+                           ENU=Integration Table Filter];
+                ToolTipML=[DEU=Gibt einen Filter für die Integrationstabelle an. Dieser steuert, welche Datensätze mit entsprechenden Datensätzen der im Feld "Tabelle" festgelegten Unternehmensdatentabelle synchronisiert werden können.;
+                           ENU=Specifies a filter on the integration table to control which records can be synchronized with the corresponding records in the business data table that is specified by the Table field.];
+                ApplicationArea=#Suite;
+                SourceExpr=IntegrationTableFilter;
+                OnAssistEdit=VAR
+                               FilterPageBuilder@1000 : FilterPageBuilder;
+                             BEGIN
+                               FilterPageBuilder.ADDTABLE(IntegrationTableCaptionValue,"Integration Table ID");
+                               IF IntegrationTableFilter <> '' THEN
+                                 FilterPageBuilder.SETVIEW(IntegrationTableCaptionValue,IntegrationTableFilter);
+                               IF FilterPageBuilder.RUNMODAL THEN BEGIN
+                                 IntegrationTableFilter := FilterPageBuilder.GETVIEW(IntegrationTableCaptionValue,TRUE);
+                                 SetIntegrationTableFilter(IntegrationTableFilter);
+                               END;
+                             END;
+                              }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die zu verwenden ist, wenn Sie neue Datensätze in der Microsoft Dynamics NAV-Geschäftstabelle (angegeben durch das Feld "Tabellen-ID") während der Synchronisierung erstellen.;
+                           ENU=Specifies a configuration template to use when creating new records in the Microsoft Dynamics NAV business table (specified by the Table ID field) during synchronization.];
+                ApplicationArea=#Suite;
+                SourceExpr="Table Config Template Code" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Konfigurationsvorlage an, die für das Erstellen neuer Datensätze in der Tabelle der externen Datenbank wie Microsoft Dynamics CRM verwendet wird.;
+                           ENU=Specifies a configuration template to use for creating new records in the external database table, such as Microsoft Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr="Int. Tbl. Config Template Code" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie nicht gekoppelte Datensätze in Microsoft Dynamics CRM-Entitäten und Microsoft Dynamics NAV-Tabellen bearbeitet werden, wenn die Synchronisierung durch einen Integrationssynchronisierungsauftrag ausgeführt wird.;
+                           ENU=Specifies how to handle uncoupled records in Microsoft Dynamics CRM entities and Microsoft Dynamics NAV tables when synchronization is performed by an integration synchronization job.];
+                ApplicationArea=#Suite;
+                SourceExpr="Synch. Only Coupled Records" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Text an, der vor der Caption der Integrationstabelle angezeigt wird, unabhängig davon, wo die Caption verwendet wird.;
+                           ENU=Specifies text that appears before the caption of the integration table wherever the caption is used.];
+                ApplicationArea=#Suite;
+                SourceExpr="Int. Tbl. Caption Prefix";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ObjectTranslation@1002 : Record 377;
+      TableCaptionValue@1000 : Text[250];
+      IntegrationFieldCaptionValue@1009 : Text;
+      IntegrationFieldTypeValue@1010 : Text;
+      IntegrationTableCaptionValue@1001 : Text[250];
+      TableFilter@1003 : Text;
+      IntegrationTableFilter@1004 : Text;
+      StartFullSynchronizationQst@1005 : TextConst 'DEU=Sie sind im Begriff, alle Daten im Rahmen der Zuordnung zu synchronisieren.\\Dieser Vorgang kann mehrere Minuten dauern. Möchten Sie fortfahren?;ENU=You are about synchronize all data within the mapping. This process may take several minutes.\\Do you want to continue?';
+      SynchronizedModifiedCompletedMsg@1006 : TextConst '@@@=%1 caption from page 5338;DEU=Das Synchronisieren der bearbeiteten Datensätze ist abgeschlossen.\Details finden Sie im Fenster %1.;ENU=Synchronized Modified Records completed.\See the %1 window for details.';
+      FullSynchronizationCompletedMsg@1007 : TextConst '@@@=%1 caption from page 5338;DEU=Das vollständige Synchronisieren ist abgeschlossen.\Details finden Sie im Fenster %1.;ENU=Full Synchronization completed.\See the %1 window for details.';
+      HasRecords@1008 : Boolean;
+
+    LOCAL PROCEDURE GetFieldCaption@4() : Text;
+    VAR
+      Field@1000 : Record 2000000041;
+    BEGIN
+      IF Field.GET("Integration Table ID","Integration Table UID Fld. No.") THEN
+        EXIT(Field."Field Caption");
+    END;
+
+    LOCAL PROCEDURE GetFieldType@1() : Text;
+    VAR
+      Field@1000 : Record 2000000041;
+    BEGIN
+      Field.Type := "Int. Table UID Field Type";
+      EXIT(FORMAT(Field.Type))
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

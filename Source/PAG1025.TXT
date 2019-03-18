@@ -1,0 +1,1582 @@
+﻿OBJECT Page 1025 Job Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Projektstatistik;
+               ENU=Job Statistics];
+    LinksAllowed=No;
+    SourceTable=Table167;
+    PageType=Card;
+    OnAfterGetCurrRecord=BEGIN
+                           CLEAR(JobCalcStatistics);
+                           JobCalcStatistics.JobCalculateCommonFilters(Rec);
+                           JobCalcStatistics.CalculateAmounts;
+                           JobCalcStatistics.GetLCYCostAmounts(CL);
+                           JobCalcStatistics.GetLCYPriceAmounts(PL);
+                           JobCalcStatistics.GetCostAmounts(C);
+                           JobCalcStatistics.GetPriceAmounts(P);
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1903895301;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1901313501;3;Group  ;
+                CaptionML=[DEU=Ressource;
+                           ENU=Resource] }
+
+    { 4   ;4   ;Field     ;
+                CaptionML=[DEU=Preis MW;
+                           ENU=Price LCY];
+                ToolTipML=[DEU=Legt die Beträge für den Verkaufspreis in der lokalen Währung fest.;
+                           ENU=Specifies the price amounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 46  ;4   ;Field     ;
+                Name=SchedulePriceLCY;
+                CaptionML=[DEU=Budget;
+                           ENU=Budget];
+                ToolTipML=[DEU=Legt Werte für budgetierte Projekte fest.;
+                           ENU=Specifies values for budgeted jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[1];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,1,TRUE);
+                            END;
+                             }
+
+    { 48  ;4   ;Field     ;
+                Name=UsagePriceLCY;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Legt Werte für den Projektverbrauch fest.;
+                           ENU=Specifies values for job usage.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[5];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,1,TRUE);
+                            END;
+                             }
+
+    { 49  ;4   ;Field     ;
+                Name=ContractPriceLCY;
+                CaptionML=[DEU=Fakturierbar;
+                           ENU=Billable];
+                ToolTipML=[DEU=Gibt die fakturierbaren Beträge an.;
+                           ENU=Specifies the billable amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[9];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,1,FALSE);
+                            END;
+                             }
+
+    { 50  ;4   ;Field     ;
+                Name=InvoicedPriceLCY;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced];
+                ToolTipML=[DEU=Legt Werte für fakturierte Projekte fest.;
+                           ENU=Specifies values for invoiced jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[13];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,1,FALSE);
+                            END;
+                             }
+
+    { 115 ;4   ;Field     ;
+                CaptionML=[DEU=Einstandsbetrag MW;
+                           ENU=Cost LCY];
+                ToolTipML=[DEU=Legt den Projektkostenbetrag in der lokalen Währung fest.;
+                           ENU=Specifies the job cost amount, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 10  ;4   ;Field     ;
+                Name=ScheduleCostLCY;
+                CaptionML=[DEU=Budget;
+                           ENU=Budget];
+                ToolTipML=[DEU=Legt Werte für budgetierte Projekte fest.;
+                           ENU=Specifies values for budgeted jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[1];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,1,TRUE);
+                            END;
+                             }
+
+    { 12  ;4   ;Field     ;
+                Name=UsageCostLCY;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Legt Werte für den Projektverbrauch fest.;
+                           ENU=Specifies values for job usage.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[5];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,1,TRUE);
+                            END;
+                             }
+
+    { 13  ;4   ;Field     ;
+                Name=ContractCostLCY;
+                CaptionML=[DEU=Fakturierbar;
+                           ENU=Billable];
+                ToolTipML=[DEU=Gibt die fakturierbaren Beträge an.;
+                           ENU=Specifies the billable amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[9];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,1,FALSE);
+                            END;
+                             }
+
+    { 14  ;4   ;Field     ;
+                Name=InvoicedCostLCY;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced];
+                ToolTipML=[DEU=Legt Werte für fakturierte Projekte fest.;
+                           ENU=Specifies values for invoiced jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[13];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,1,FALSE);
+                            END;
+                             }
+
+    { 147 ;4   ;Field     ;
+                CaptionML=[DEU=DB MW;
+                           ENU=Profit LCY];
+                ToolTipML=[DEU=Legt die DB-Beträge in der lokalen Währung fest.;
+                           ENU=Specifies the profit amounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 64  ;4   ;Field     ;
+                Name=ScheduleProfitLCY;
+                CaptionML=[DEU=Budget;
+                           ENU=Budget];
+                ToolTipML=[DEU=Legt Werte für budgetierte Projekte fest.;
+                           ENU=Specifies values for budgeted jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[1] - CL[1];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,1,TRUE);
+                            END;
+                             }
+
+    { 65  ;4   ;Field     ;
+                Name=UsageProfitLCY;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Legt Werte für den Projektverbrauch fest.;
+                           ENU=Specifies values for job usage.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[5] - CL[5];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,1,TRUE);
+                            END;
+                             }
+
+    { 66  ;4   ;Field     ;
+                Name=ContractProfitLCY;
+                CaptionML=[DEU=Fakturierbar;
+                           ENU=Billable];
+                ToolTipML=[DEU=Gibt die fakturierbaren Beträge an.;
+                           ENU=Specifies the billable amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[9] - CL[9];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,1,FALSE);
+                            END;
+                             }
+
+    { 67  ;4   ;Field     ;
+                Name=InvoicedProfitLCY;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced];
+                ToolTipML=[DEU=Legt Werte für fakturierte Projekte fest.;
+                           ENU=Specifies values for invoiced jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[13] - CL[13];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,1,FALSE);
+                            END;
+                             }
+
+    { 1903099101;3;Group  ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Item] }
+
+    { 5   ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 42  ;4   ;Field     ;
+                Name=SchedulePriceLCYItem;
+                CaptionML=[DEU=Budgetpreis MW (Artikel);
+                           ENU=Budget Price LCY (Item)];
+                ToolTipML=[DEU=Legt budgetierte VK-Preise für das Projekt in der lokalen Währung fest, die mit Artikeln in Verbindung stehen.;
+                           ENU=Specifies budgeted prices for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[2];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,2,TRUE);
+                            END;
+                             }
+
+    { 43  ;4   ;Field     ;
+                Name=UsagePriceLCYItem;
+                CaptionML=[DEU=VK-Preis Verbrauch MW (Artikel);
+                           ENU=Usage Price LCY (Item)];
+                ToolTipML=[DEU=Legt VK-Preise Verbrauch für das Projekt in der lokalen Währung fest, das mit Artikeln in Verbindung steht.;
+                           ENU=Specifies usage prices for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[6];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,2,TRUE);
+                            END;
+                             }
+
+    { 44  ;4   ;Field     ;
+                Name=ContractPriceLCYItem;
+                CaptionML=[DEU=Fakturierbarer Preis MW (Artikel);
+                           ENU=Billable Price LCY (Item)];
+                ToolTipML=[DEU=Legt fakturierbare VK-Preise für das Projekt in der lokalen Währung fest, die mit Artikeln in Verbindung stehen.;
+                           ENU=Specifies billable prices for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[10];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,2,FALSE);
+                            END;
+                             }
+
+    { 45  ;4   ;Field     ;
+                Name=InvoicedPriceLCYItem;
+                CaptionML=[DEU=Preis fakturiert MW (Artikel);
+                           ENU=Invoiced Price LCY (Item)];
+                ToolTipML=[DEU=Legt fakturierte VK-Preise für das Projekt in der lokalen Währung fest, das mit Artikeln in Verbindung steht.;
+                           ENU=Specifies invoiced prices for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[14];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,2,FALSE);
+                            END;
+                             }
+
+    { 129 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 16  ;4   ;Field     ;
+                Name=ScheduleCostLCYItem;
+                CaptionML=[DEU=Budgetkosten MW (Artikel);
+                           ENU=Budget Cost LCY (Item)];
+                ToolTipML=[DEU=Gibt budgetierte Kosten für das Projekt in der lokalen Währung an, die mit Artikeln in Verbindung stehen.;
+                           ENU=Specifies budgeted costs for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[2];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,2,TRUE);
+                            END;
+                             }
+
+    { 17  ;4   ;Field     ;
+                Name=UsageCostLCYItem;
+                CaptionML=[DEU=Verbrauchskosten MW (Artikel);
+                           ENU=Usage Cost LCY (Item)];
+                ToolTipML=[DEU=Legt Kosten für den Verbrauch für das Projekt in der lokalen Währung fest, das mit Artikeln in Verbindung steht.;
+                           ENU=Specifies usage costs for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[6];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,2,TRUE);
+                            END;
+                             }
+
+    { 18  ;4   ;Field     ;
+                Name=ContractCostLCYItem;
+                CaptionML=[DEU=Fakturierbare Kosten MW (Artikel);
+                           ENU=Billable Cost LCY (Item)];
+                ToolTipML=[DEU=Legt fakturierbare EK-Preise für das Projekt in der lokalen Währung fest, die mit Artikeln in Verbindung stehen.;
+                           ENU=Specifies billable costs for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[10];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,2,FALSE);
+                            END;
+                             }
+
+    { 19  ;4   ;Field     ;
+                Name=InvoicedCostLCYItem;
+                CaptionML=[DEU=Einstandsbetrag fakturiert MW (Artikel);
+                           ENU=Invoiced Cost LCY (Item)];
+                ToolTipML=[DEU=Gibt fakturierte Kosten für das Projekt in der lokalen Währung an, das mit Artikeln in Verbindung steht.;
+                           ENU=Specifies invoiced costs for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[14];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,2,FALSE);
+                            END;
+                             }
+
+    { 148 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 60  ;4   ;Field     ;
+                Name=ScheduleProfitLCYItem;
+                CaptionML=[DEU=Budgetierter DB MW (Artikel);
+                           ENU=Budget Profit LCY (Item)];
+                ToolTipML=[DEU=Legt budgetierte DB für das Projekt in der lokalen Währung fest, die mit Artikeln in Verbindung stehen.;
+                           ENU=Specifies budgeted profits for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[2] - CL[2];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,2,TRUE);
+                            END;
+                             }
+
+    { 61  ;4   ;Field     ;
+                Name=UsageProfitLCYItem;
+                CaptionML=[DEU=Verbrauchs-DB MW (Artikel);
+                           ENU=Usage Profit LCY (Item)];
+                ToolTipML=[DEU=Legt DB Verbrauch für das Projekt in der lokalen Währung fest, das mit Artikeln in Verbindung steht.;
+                           ENU=Specifies usage profits for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[6] - CL[6];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,2,TRUE);
+                            END;
+                             }
+
+    { 62  ;4   ;Field     ;
+                Name=ContractProfitLCYItem;
+                CaptionML=[DEU=Fakturierbarer Gewinn MW (Artikel);
+                           ENU=Billable Profit LCY (Item)];
+                ToolTipML=[DEU=Legt fakturierbare DB für das Projekt in der lokalen Währung fest, die mit Artikeln in Verbindung stehen.;
+                           ENU=Specifies billable profits for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[10] - CL[10];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,2,FALSE);
+                            END;
+                             }
+
+    { 63  ;4   ;Field     ;
+                Name=InvoicedProfitLCYItem;
+                CaptionML=[DEU=DB fakturiert MW (Artikel);
+                           ENU=Invoiced Profit LCY (Item)];
+                ToolTipML=[DEU=Legt fakturierte DB für das Projekt in der lokalen Währung fest, das mit Artikeln in Verbindung steht.;
+                           ENU=Specifies invoiced profits for the job that are related to items, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[14] - CL[14];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,2,FALSE);
+                            END;
+                             }
+
+    { 1903867001;3;Group  ;
+                CaptionML=[DEU=Sachkonto;
+                           ENU=G/L Account] }
+
+    { 6   ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 36  ;4   ;Field     ;
+                Name=SchedulePriceLCYGLAcc;
+                CaptionML=[DEU=Budgetpreis MW (Sachk.nr.);
+                           ENU=Budget Price LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt budgetierte VK-Preise für das Projekt in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung stehen.;
+                           ENU=Specifies budgeted prices for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[3];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,3,TRUE);
+                            END;
+                             }
+
+    { 37  ;4   ;Field     ;
+                Name=UsagePriceLCYGLAcc;
+                CaptionML=[DEU=VK-Preis Verbrauch MW (Sachkonto);
+                           ENU=Usage Price LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt VK-Preise für den Verbrauch für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies usage prices for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[7];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,3,TRUE);
+                            END;
+                             }
+
+    { 38  ;4   ;Field     ;
+                Name=ContractPriceLCYGLAcc;
+                CaptionML=[DEU=Fakturierbarer Preis MW (Sachkonto);
+                           ENU=Billable Price LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierbare VK-Preise für das Projekt in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung stehen.;
+                           ENU=Specifies billable prices for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[11];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,3,FALSE);
+                            END;
+                             }
+
+    { 39  ;4   ;Field     ;
+                Name=InvoicedPriceLCYGLAcc;
+                CaptionML=[DEU=Preis fakturiert MW (Sachkonto);
+                           ENU=Invoiced Price LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierte VK-Preise für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies invoiced prices for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[15];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,3,FALSE);
+                            END;
+                             }
+
+    { 145 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 21  ;4   ;Field     ;
+                Name=ScheduleCostLCYGLAcc;
+                CaptionML=[DEU=Budgetkosten MW (Sachk.nr.);
+                           ENU=Budget Cost LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt budgetierte Kosten für das Projekt in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung stehen.;
+                           ENU=Specifies budgeted costs for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[3];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,3,TRUE);
+                            END;
+                             }
+
+    { 22  ;4   ;Field     ;
+                Name=UsageCostLCYGLAcc;
+                CaptionML=[DEU=Verbrauchskosten MW (Sachkonto);
+                           ENU=Usage Cost LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt Kosten für den Verbrauch für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies usage costs for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[7];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,3,TRUE);
+                            END;
+                             }
+
+    { 23  ;4   ;Field     ;
+                Name=ContractCostLCYGLAcc;
+                CaptionML=[DEU=Fakturierbare Kosten MW (Sachkonto);
+                           ENU=Billable Cost LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierbare Kosten für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies billable costs for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[11];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,3,FALSE);
+                            END;
+                             }
+
+    { 24  ;4   ;Field     ;
+                Name=InvoicedCostLCYGLAcc;
+                CaptionML=[DEU=Einstandsbetrag fakturiert MW (Sachkonto);
+                           ENU=Invoiced Cost LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierte Kosten für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies invoiced costs for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[15];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,3,FALSE);
+                            END;
+                             }
+
+    { 149 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 56  ;4   ;Field     ;
+                Name=ScheduleProfitLCYGLAcc;
+                CaptionML=[DEU=DB Budget MW (Sachk.nr.);
+                           ENU=Budget Profit LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt budgetierte DB für das Projekt in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung stehen.;
+                           ENU=Specifies budgeted profits for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[3] - CL[3];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,3,TRUE);
+                            END;
+                             }
+
+    { 57  ;4   ;Field     ;
+                Name=UsageProfitLCYGLAcc;
+                CaptionML=[DEU=Verbrauchs-DB MW (Sachkonto);
+                           ENU=Usage Profit LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt DB für den Verbrauch für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies usage profits for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[7] - CL[7];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,3,TRUE);
+                            END;
+                             }
+
+    { 58  ;4   ;Field     ;
+                Name=ContractProfitLCYGLAcc;
+                CaptionML=[DEU=Fakturierbarer Gewinn MW (Sachkonto);
+                           ENU=Billable Profit LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierbare DB für das Projekt in der lokalen Währung fest, die mit Finanzbuchhaltungskonten in Verbindung stehen.;
+                           ENU=Specifies billable profits for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[11] - CL[11];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,3,FALSE);
+                            END;
+                             }
+
+    { 59  ;4   ;Field     ;
+                Name=InvoicedProfitLCYGLAcc;
+                CaptionML=[DEU=DB fakturiert MW (Sachkonto);
+                           ENU=Invoiced Profit LCY (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierte DB für das Projekt in der lokalen Währung fest, das mit Finanzbuchhaltungskonten in Verbindung steht.;
+                           ENU=Specifies invoiced profits for the job that are related to G/L accounts, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[15] - CL[15];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,3,FALSE);
+                            END;
+                             }
+
+    { 1903099001;3;Group  ;
+                CaptionML=[DEU=Gesamt;
+                           ENU=Total] }
+
+    { 88  ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 32  ;4   ;Field     ;
+                Name=SchedulePriceLCYTotal;
+                CaptionML=[DEU=Budgetpreis MW (gesamt);
+                           ENU=Budget Price LCY (Total)];
+                ToolTipML=[DEU=Legt alle budgetierten VK-Preise für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all budgeted prices for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[4];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,0,TRUE);
+                            END;
+                             }
+
+    { 33  ;4   ;Field     ;
+                Name=UsagePriceLCYTotal;
+                CaptionML=[DEU=VK-Preis Verbrauch MW (Total);
+                           ENU=Usage Price LCY (Total)];
+                ToolTipML=[DEU=Legt alle VK-Preise für den Verbrauch für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all usage prices for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[8];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,0,TRUE);
+                            END;
+                             }
+
+    { 34  ;4   ;Field     ;
+                Name=ContractPriceLCYTotal;
+                CaptionML=[DEU=Fakturierbarer Preis MW (insgesamt);
+                           ENU=Billable Price LCY (Total)];
+                ToolTipML=[DEU=Legt alle fakturierbaren VK-Preise für das Projekt in der Mandantenwährung fest.;
+                           ENU=Specifies all billable prices for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[12];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,0,FALSE);
+                            END;
+                             }
+
+    { 40  ;4   ;Field     ;
+                Name=InvoicedPriceLCYTotal;
+                CaptionML=[DEU=Preis fakturiert MW (Total);
+                           ENU=Invoiced Price LCY (Total)];
+                ToolTipML=[DEU=Legt alle fakturierten VK-Preise für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all invoiced prices for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[16];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,0,FALSE);
+                            END;
+                             }
+
+    { 146 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 26  ;4   ;Field     ;
+                Name=ScheduleCostLCYTotal;
+                CaptionML=[DEU=Budgetkosten MW (gesamt);
+                           ENU=Budget Cost LCY (Total)];
+                ToolTipML=[DEU=Legt alle budgetierten Kosten für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all budgeted costs for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[4];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,0,TRUE);
+                            END;
+                             }
+
+    { 27  ;4   ;Field     ;
+                Name=UsageCostLCYTotal;
+                CaptionML=[DEU=Verbrauchskosten MW (Total);
+                           ENU=Usage Cost LCY (Total)];
+                ToolTipML=[DEU=Legt alle Kosten für den Verbrauch für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all usage costs for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[8];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,0,TRUE);
+                            END;
+                             }
+
+    { 28  ;4   ;Field     ;
+                Name=ContractCostLCYTotal;
+                CaptionML=[DEU=Fakturierbare Kosten MW (insgesamt);
+                           ENU=Billable Cost LCY (Total)];
+                ToolTipML=[DEU=Legt alle fakturierbaren Kosten für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all billable costs for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[12];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(1,0,FALSE);
+                            END;
+                             }
+
+    { 29  ;4   ;Field     ;
+                Name=InvoicedCostLCYTotal;
+                CaptionML=[DEU=Einstandsbetrag fakturiert MW (Total);
+                           ENU=Invoiced Cost LCY (Total)];
+                ToolTipML=[DEU=Legt alle fakturierten Kosten für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all invoiced costs for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=CL[16];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(1,0,FALSE);
+                            END;
+                             }
+
+    { 150 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 31  ;4   ;Field     ;
+                Name=ScheduleProfitLCYTotal;
+                CaptionML=[DEU=DB Budget MW (gesamt);
+                           ENU=Budget Profit LCY (Total)];
+                ToolTipML=[DEU=Legt alle budgetierten DB für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all budgeted profits for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[4] - CL[4];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,0,TRUE);
+                            END;
+                             }
+
+    { 35  ;4   ;Field     ;
+                Name=UsageProfitLCYTotal;
+                CaptionML=[DEU=Verbrauchs-DB MW (Total);
+                           ENU=Usage Profit LCY (Total)];
+                ToolTipML=[DEU=Legt alle DB für den Verbrauch für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all usage profits for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[8] - CL[8];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,0,TRUE);
+                            END;
+                             }
+
+    { 41  ;4   ;Field     ;
+                Name=ContractProfitLCYTotal;
+                CaptionML=[DEU=Fakturierbarer Gewinn MW (insgesamt);
+                           ENU=Billable Profit LCY (Total)];
+                ToolTipML=[DEU=Legt alle fakturierbaren Gewinne für das Projekt in der Mandantenwährung fest.;
+                           ENU=Specifies all billable profits for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[12] - CL[12];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(3,0,FALSE);
+                            END;
+                             }
+
+    { 47  ;4   ;Field     ;
+                Name=InvoicedProfitLCYTotal;
+                CaptionML=[DEU=DB fakturiert MW (Total);
+                           ENU=Invoiced Profit LCY (Total)];
+                ToolTipML=[DEU=Legt alle fakturierten DB für das Projekt in der lokalen Währung fest.;
+                           ENU=Specifies all invoiced profits for the job, expressed in the local currency.];
+                ApplicationArea=#Jobs;
+                SourceExpr=PL[16] - CL[16];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,0,FALSE);
+                            END;
+                             }
+
+    { 1900471101;1;Group  ;
+                CaptionML=[DEU=Währung;
+                           ENU=Currency] }
+
+    { 1904230801;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1903193001;3;Group  ;
+                CaptionML=[DEU=Ressource;
+                           ENU=Resource] }
+
+    { 151 ;4   ;Field     ;
+                CaptionML=[DEU=VK-Preis;
+                           ENU=Price];
+                ToolTipML=[DEU=Gibt die Beträge für den Verkaufspreis an.;
+                           ENU=Specifies the price amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 95  ;4   ;Field     ;
+                Name=SchedulePrice;
+                CaptionML=[DEU=Budget;
+                           ENU=Budget];
+                ToolTipML=[DEU=Legt Werte für budgetierte Projekte fest.;
+                           ENU=Specifies values for budgeted jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[1];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,1,TRUE);
+                            END;
+                             }
+
+    { 96  ;4   ;Field     ;
+                Name=UsagePrice;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Legt Werte für den Projektverbrauch fest.;
+                           ENU=Specifies values for job usage.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[5];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,1,TRUE);
+                            END;
+                             }
+
+    { 97  ;4   ;Field     ;
+                Name=ContractPrice;
+                CaptionML=[DEU=Fakturierbar;
+                           ENU=Billable];
+                ToolTipML=[DEU=Gibt die fakturierbaren Beträge an.;
+                           ENU=Specifies the billable amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[9];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,1,FALSE);
+                            END;
+                             }
+
+    { 98  ;4   ;Field     ;
+                Name=InvoicedPrice;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced];
+                ToolTipML=[DEU=Legt Werte für fakturierte Projekte fest.;
+                           ENU=Specifies values for invoiced jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[13];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,1,FALSE);
+                            END;
+                             }
+
+    { 155 ;4   ;Field     ;
+                CaptionML=[DEU=Kosten;
+                           ENU=Cost];
+                ToolTipML=[DEU=Gibt die Kostenbeträge an.;
+                           ENU=Specifies the cost amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 91  ;4   ;Field     ;
+                Name=ScheduleCost;
+                CaptionML=[DEU=Budget;
+                           ENU=Budget];
+                ToolTipML=[DEU=Legt Werte für budgetierte Projekte fest.;
+                           ENU=Specifies values for budgeted jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[1];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,1,TRUE);
+                            END;
+                             }
+
+    { 92  ;4   ;Field     ;
+                Name=UsageCost;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Legt Werte für den Projektverbrauch fest.;
+                           ENU=Specifies values for job usage.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[5];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,1,TRUE);
+                            END;
+                             }
+
+    { 93  ;4   ;Field     ;
+                Name=ContractCost;
+                CaptionML=[DEU=Fakturierbar;
+                           ENU=Billable];
+                ToolTipML=[DEU=Gibt die fakturierbaren Beträge an.;
+                           ENU=Specifies the billable amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[9];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,1,FALSE);
+                            END;
+                             }
+
+    { 94  ;4   ;Field     ;
+                Name=InvoicedCost;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced];
+                ToolTipML=[DEU=Legt Werte für fakturierte Projekte fest.;
+                           ENU=Specifies values for invoiced jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[13];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,1,FALSE);
+                            END;
+                             }
+
+    { 159 ;4   ;Field     ;
+                CaptionML=[DEU=DB;
+                           ENU=Profit];
+                ToolTipML=[DEU=Gibt die DB-Beträge an.;
+                           ENU=Specifies the profit amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 99  ;4   ;Field     ;
+                Name=ScheduleProfit;
+                CaptionML=[DEU=Budget;
+                           ENU=Budget];
+                ToolTipML=[DEU=Legt Werte für budgetierte Projekte fest.;
+                           ENU=Specifies values for budgeted jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[1] - C[1];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,1,TRUE);
+                            END;
+                             }
+
+    { 100 ;4   ;Field     ;
+                Name=UsageProfit;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Legt Werte für den Projektverbrauch fest.;
+                           ENU=Specifies values for job usage.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[5] - C[5];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,1,TRUE);
+                            END;
+                             }
+
+    { 101 ;4   ;Field     ;
+                Name=ContractProfit;
+                CaptionML=[DEU=Fakturierbar;
+                           ENU=Billable];
+                ToolTipML=[DEU=Gibt die fakturierbaren Beträge an.;
+                           ENU=Specifies the billable amounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[9] - C[9];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,1,FALSE);
+                            END;
+                             }
+
+    { 102 ;4   ;Field     ;
+                Name=InvoicedProfit;
+                CaptionML=[DEU=Fakturiert;
+                           ENU=Invoiced];
+                ToolTipML=[DEU=Legt Werte für fakturierte Projekte fest.;
+                           ENU=Specifies values for invoiced jobs.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[13] - C[13];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,1,FALSE);
+                            END;
+                             }
+
+    { 1904522201;3;Group  ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Item] }
+
+    { 152 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 108 ;4   ;Field     ;
+                Name=SchedulePriceItem;
+                CaptionML=[DEU=Budgetpreis (Artikel);
+                           ENU=Budget Price (Item)];
+                ToolTipML=[DEU=Legt budgetierte VK-Preise für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies budgeted prices for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[2];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,2,TRUE);
+                            END;
+                             }
+
+    { 109 ;4   ;Field     ;
+                Name=UsagePriceItem;
+                CaptionML=[DEU=VK-Preis Verbrauch (Artikel);
+                           ENU=Usage Price (Item)];
+                ToolTipML=[DEU=Legt VK-Preise für den Verbrauch für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies usage prices for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[6];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,2,TRUE);
+                            END;
+                             }
+
+    { 110 ;4   ;Field     ;
+                Name=ContractPriceItem;
+                CaptionML=[DEU=Fakturierbarer Preis (Artikel);
+                           ENU=Billable Price (Item)];
+                ToolTipML=[DEU=Legt fakturierbare VK-Preise für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies billable prices for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[10];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,2,FALSE);
+                            END;
+                             }
+
+    { 111 ;4   ;Field     ;
+                Name=InvoicedPriceItem;
+                CaptionML=[DEU=Preis fakturiert (Artikel);
+                           ENU=Invoiced Price (Item)];
+                ToolTipML=[DEU=Legt fakturierte VK-Preise für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies invoiced prices for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[14];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,2,FALSE);
+                            END;
+                             }
+
+    { 156 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 104 ;4   ;Field     ;
+                Name=ScheduleCostItem;
+                CaptionML=[DEU=Budgetkosten (Artikel);
+                           ENU=Budget Cost (Item)];
+                ToolTipML=[DEU=Legt budgetierte Kosten für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies budgeted costs for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[2];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,2,TRUE);
+                            END;
+                             }
+
+    { 105 ;4   ;Field     ;
+                Name=UsageCostItem;
+                CaptionML=[DEU=Verbrauchskosten (Artikel);
+                           ENU=Usage Cost (Item)];
+                ToolTipML=[DEU=Legt Kosten für den Verbrauch für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies usage costs for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[6];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,2,TRUE);
+                            END;
+                             }
+
+    { 106 ;4   ;Field     ;
+                Name=ContractCostItem;
+                CaptionML=[DEU=Fakturierbare Kosten (Artikel);
+                           ENU=Billable Cost (Item)];
+                ToolTipML=[DEU=Legt fakturierbare Kosten für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies billable costs for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[10];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,2,FALSE);
+                            END;
+                             }
+
+    { 107 ;4   ;Field     ;
+                Name=InvoicedCostItem;
+                CaptionML=[DEU=Einstandsbetrag fakturiert (Artikel);
+                           ENU=Invoiced Cost (Item)];
+                ToolTipML=[DEU=Legt fakturierte Kosten für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies invoiced costs for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[14];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,2,FALSE);
+                            END;
+                             }
+
+    { 160 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 112 ;4   ;Field     ;
+                Name=ScheduleProfitItem;
+                CaptionML=[DEU=Budgetierter DB (Artikel);
+                           ENU=Budget Profit (Item)];
+                ToolTipML=[DEU=Legt budgetierte DB für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies budgeted profits for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[2] - C[2];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,2,TRUE);
+                            END;
+                             }
+
+    { 113 ;4   ;Field     ;
+                Name=UsageProfitItem;
+                CaptionML=[DEU=Verbrauchs-DB (Artikel);
+                           ENU=Usage Profit (Item)];
+                ToolTipML=[DEU=Legt DB für den Verbrauch für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies usage profits for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[6] - C[6];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,2,TRUE);
+                            END;
+                             }
+
+    { 114 ;4   ;Field     ;
+                Name=ContractProfitItem;
+                CaptionML=[DEU=Fakturierbarer Gewinn (Artikel);
+                           ENU=Billable Profit (Item)];
+                ToolTipML=[DEU=Legt fakturierbare DB für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies billable profits for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[10] - C[10];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,2,FALSE);
+                            END;
+                             }
+
+    { 116 ;4   ;Field     ;
+                Name=InvoicedProfitItem;
+                CaptionML=[DEU=DB fakturiert (Artikel);
+                           ENU=Invoiced Profit (Item)];
+                ToolTipML=[DEU=Legt fakturierte DB für das Projekt fest, die mit Artikeln verknüpft sind.;
+                           ENU=Specifies invoiced profits for the job that are related to items.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[14] - C[14];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,2,FALSE);
+                            END;
+                             }
+
+    { 1904320401;3;Group  ;
+                CaptionML=[DEU=Sachkonto;
+                           ENU=G/L Account] }
+
+    { 153 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 122 ;4   ;Field     ;
+                Name=SchedulePriceGLAcc;
+                CaptionML=[DEU=Budgetpreis (Sachk.nr.);
+                           ENU=Budget Price (G/L Acc.)];
+                ToolTipML=[DEU=Legt budgetierte VK-Preise für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies budgeted prices for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[3];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,3,TRUE);
+                            END;
+                             }
+
+    { 123 ;4   ;Field     ;
+                Name=UsagePriceGLAcc;
+                CaptionML=[DEU=VK-Preis Verbrauch (Sachkonto);
+                           ENU=Usage Price (G/L Acc.)];
+                ToolTipML=[DEU=Legt VK-Preise für den Verbrauch für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies usage prices for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[7];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,3,TRUE);
+                            END;
+                             }
+
+    { 124 ;4   ;Field     ;
+                Name=ContractPriceGLAcc;
+                CaptionML=[DEU=Fakturierbarer Preis (Sachkonto);
+                           ENU=Billable Price (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierbare VK-Preise für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies billable prices for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[11];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,3,FALSE);
+                            END;
+                             }
+
+    { 125 ;4   ;Field     ;
+                Name=InvoicedPriceGLAcc;
+                CaptionML=[DEU=Preis fakturiert (Sachkonto);
+                           ENU=Invoiced Price (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierte VK-Preise für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies invoiced prices for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[15];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,3,FALSE);
+                            END;
+                             }
+
+    { 157 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 118 ;4   ;Field     ;
+                Name=ScheduleCostGLAcc;
+                CaptionML=[DEU=Budgetkosten (Sachk.nr.);
+                           ENU=Budget Cost (G/L Acc.)];
+                ToolTipML=[DEU=Legt budgetierte Kosten für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies budgeted costs for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[3];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,3,TRUE);
+                            END;
+                             }
+
+    { 119 ;4   ;Field     ;
+                Name=UsageCostGLAcc;
+                CaptionML=[DEU=Verbrauchskosten (Sachkonto);
+                           ENU=Usage Cost (G/L Acc.)];
+                ToolTipML=[DEU=Legt Kosten für den Verbrauch für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies usage costs for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[7];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,3,TRUE);
+                            END;
+                             }
+
+    { 120 ;4   ;Field     ;
+                Name=ContractCostGLAcc;
+                CaptionML=[DEU=Fakturierbare Kosten (Sachkonto);
+                           ENU=Billable Cost (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierbare Kosten für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies billable costs for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[11];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,3,FALSE);
+                            END;
+                             }
+
+    { 121 ;4   ;Field     ;
+                Name=InvoicedCostGLAcc;
+                CaptionML=[DEU=Einstandsbetrag fakturiert (Sachkonto);
+                           ENU=Invoiced Cost (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierte Kosten für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies invoiced costs for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[15];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,3,FALSE);
+                            END;
+                             }
+
+    { 161 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 126 ;4   ;Field     ;
+                Name=ScheduleProfitGLAcc;
+                CaptionML=[DEU=DB Budget (Sachk.nr.);
+                           ENU=Budget Profit (G/L Acc.)];
+                ToolTipML=[DEU=Legt budgetierte DB für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies budgeted profits for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[3] - C[3];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,3,TRUE);
+                            END;
+                             }
+
+    { 127 ;4   ;Field     ;
+                Name=UsageProfitGLAcc;
+                CaptionML=[DEU=Verbrauchs-DB (Sachkonto);
+                           ENU=Usage Profit (G/L Acc.)];
+                ToolTipML=[DEU=Legt DB für den Verbrauch für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies usage profits for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[7] - C[7];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,3,TRUE);
+                            END;
+                             }
+
+    { 128 ;4   ;Field     ;
+                Name=ContractProfitGLAcc;
+                CaptionML=[DEU=Fakturierbarer Gewinn (Sachkonto);
+                           ENU=Billable Profit (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierbare DB für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies billable profits for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[11] - C[11];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,3,FALSE);
+                            END;
+                             }
+
+    { 130 ;4   ;Field     ;
+                Name=InvoicedProfitGLAcc;
+                CaptionML=[DEU=DB fakturiert (Sachkonto);
+                           ENU=Invoiced Profit (G/L Acc.)];
+                ToolTipML=[DEU=Legt fakturierte DB für das Projekt fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                           ENU=Specifies invoiced profits for the job that are related to G/L accounts.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[15] - C[15];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,3,FALSE);
+                            END;
+                             }
+
+    { 1905314101;3;Group  ;
+                CaptionML=[DEU=Gesamt;
+                           ENU=Total] }
+
+    { 154 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 136 ;4   ;Field     ;
+                Name=SchedulePriceTotal;
+                CaptionML=[DEU=Budgetpreis (gesamt);
+                           ENU=Budget Price (Total)];
+                ToolTipML=[DEU=Gibt alle budgetierten VK-Preise für das Projekt an.;
+                           ENU=Specifies all budgeted prices for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[4];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,0,TRUE);
+                            END;
+                             }
+
+    { 137 ;4   ;Field     ;
+                Name=UsagePriceTotal;
+                CaptionML=[DEU=VK-Preis Verbrauch (Total);
+                           ENU=Usage Price (Total)];
+                ToolTipML=[DEU=Gibt alle VK-Preise für den Verbrauch für das Projekt an.;
+                           ENU=Specifies all usage prices for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[8];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,0,TRUE);
+                            END;
+                             }
+
+    { 138 ;4   ;Field     ;
+                Name=ContractPriceTotal;
+                CaptionML=[DEU=Fakturierbarer Preis (insgesamt);
+                           ENU=Billable Price (Total)];
+                ToolTipML=[DEU=Gibt alle fakturierbaren VK-Preise für die Aufgabe an.;
+                           ENU=Specifies all billable prices for the task.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[12];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,0,FALSE);
+                            END;
+                             }
+
+    { 139 ;4   ;Field     ;
+                Name=InvoicedPriceTotal;
+                CaptionML=[DEU=Preis fakturiert (Total);
+                           ENU=Invoiced Price (Total)];
+                ToolTipML=[DEU=Gibt alle fakturierten VK-Preise für das Projekt an.;
+                           ENU=Specifies all invoiced prices for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[16];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(4,0,FALSE);
+                            END;
+                             }
+
+    { 158 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 132 ;4   ;Field     ;
+                Name=ScheduleCostTotal;
+                CaptionML=[DEU=Budgetkosten (gesamt);
+                           ENU=Budget Cost (Total)];
+                ToolTipML=[DEU=Gibt alle budgetierten Kosten für das Projekt an.;
+                           ENU=Specifies all budgeted costs for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[4];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,0,TRUE);
+                            END;
+                             }
+
+    { 133 ;4   ;Field     ;
+                Name=UsageCostTotal;
+                CaptionML=[DEU=Verbrauchskosten (Total);
+                           ENU=Usage Cost (Total)];
+                ToolTipML=[DEU=Gibt alle Kosten für den Verbrauch für das Projekt an.;
+                           ENU=Specifies all usage costs for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[8];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,0,TRUE);
+                            END;
+                             }
+
+    { 134 ;4   ;Field     ;
+                Name=ContractCostTotal;
+                CaptionML=[DEU=Fakturierbare Kosten (insgesamt);
+                           ENU=Billable Cost (Total)];
+                ToolTipML=[DEU=Gibt alle fakturierbaren Kosten für das Projekt an.;
+                           ENU=Specifies all billable costs for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[12];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(2,0,FALSE);
+                            END;
+                             }
+
+    { 135 ;4   ;Field     ;
+                Name=InvoicedCostTotal;
+                CaptionML=[DEU=Einstandsbetrag fakturiert (Total);
+                           ENU=Invoiced Cost (Total)];
+                ToolTipML=[DEU=Gibt alle fakturierten Kosten für das Projekt an.;
+                           ENU=Specifies all invoiced costs for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=C[16];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(2,0,FALSE);
+                            END;
+                             }
+
+    { 162 ;4   ;Field     ;
+                ApplicationArea=#Jobs;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 140 ;4   ;Field     ;
+                Name=ScheduleProfitTotal;
+                CaptionML=[DEU=DB Budget (gesamt);
+                           ENU=Budget Profit (Total)];
+                ToolTipML=[DEU=Gibt alle budgetierten DB für das Projekt an.;
+                           ENU=Specifies all budgeted profits for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[4] - C[4];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,0,TRUE);
+                            END;
+                             }
+
+    { 141 ;4   ;Field     ;
+                Name=UsageProfitTotal;
+                CaptionML=[DEU=Verbrauchs-DB (Total);
+                           ENU=Usage Profit (Total)];
+                ToolTipML=[DEU=Gibt alle DB für den Verbrauch für das Projekt an.;
+                           ENU=Specifies all usage profits for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[8] - C[8];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,0,TRUE);
+                            END;
+                             }
+
+    { 142 ;4   ;Field     ;
+                Name=ContractProfitTotal;
+                CaptionML=[DEU=Fakturierbarer Gewinn (insgesamt);
+                           ENU=Billable Profit (Total)];
+                ToolTipML=[DEU=Gibt alle fakturierbaren DB für das Projekt an.;
+                           ENU=Specifies all billable profits for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[12] - C[12];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowPlanningLine(4,0,FALSE);
+                            END;
+                             }
+
+    { 143 ;4   ;Field     ;
+                Name=InvoicedProfitTotal;
+                CaptionML=[DEU=DB fakturiert (Total);
+                           ENU=Invoiced Profit (Total)];
+                ToolTipML=[DEU=Gibt alle fakturierten DB für das Projekt an.;
+                           ENU=Specifies all invoiced profits for the job.];
+                ApplicationArea=#Jobs;
+                SourceExpr=P[16] - C[16];
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              JobCalcStatistics.ShowLedgEntry(3,0,FALSE);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      JobCalcStatistics@1001 : Codeunit 1008;
+      CL@1000 : ARRAY [16] OF Decimal;
+      PL@1003 : ARRAY [16] OF Decimal;
+      P@1005 : ARRAY [16] OF Decimal;
+      C@1004 : ARRAY [16] OF Decimal;
+      Text000@1002 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
+
+    BEGIN
+    END.
+  }
+}
+

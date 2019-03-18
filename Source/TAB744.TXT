@@ -1,0 +1,52 @@
+﻿OBJECT Table 744 VAT Report Line Relation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.09.13;
+    Time=12:00:00;
+    Version List=NAVW17.10,NAVDE7.10;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               VATReportLineRelation@1000 : Record 744;
+             BEGIN
+               // One VAT Report line can have relations only to one table
+               VATReportLineRelation.SETRANGE("VAT Report No.","VAT Report No.");
+               VATReportLineRelation.SETRANGE("VAT Report Line No.","VAT Report Line No.");
+               IF VATReportLineRelation.FINDFIRST THEN
+                 TESTFIELD("Table No.",VATReportLineRelation."Table No.");
+             END;
+
+    CaptionML=[DEU=MwSt.-Berichtszeile - Beziehung;
+               ENU=VAT Report Line Relation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;VAT Report No.      ;Code20        ;TableRelation="VAT Report Header".No.;
+                                                   CaptionML=[DEU=MwSt.-Berichtsnr.;
+                                                              ENU=VAT Report No.] }
+    { 2   ;   ;VAT Report Line No. ;Integer       ;TableRelation="VAT Report Line"."Line No.";
+                                                   CaptionML=[DEU=MwSt.-Berichtszeilennr.;
+                                                              ENU=VAT Report Line No.] }
+    { 10  ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 11  ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+  }
+  KEYS
+  {
+    {    ;VAT Report No.,VAT Report Line No.,Table No.,Entry No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

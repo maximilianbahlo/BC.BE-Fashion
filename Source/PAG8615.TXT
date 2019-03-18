@@ -1,0 +1,293 @@
+﻿OBJECT Page 8615 Config. Packages
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Pakete konfigurieren;
+               ENU=Config. Packages];
+    SourceTable=Table8623;
+    PageType=List;
+    CardPageID=Config. Package Card;
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 20      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Paket;
+                                 ENU=Package] }
+      { 22      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Paket exportieren;
+                                 ENU=Export Package];
+                      ToolTipML=[DEU=Erstellt eine .rapidstart-Datei, die die Paketinhalte in einem komprimierten Format liefert. Konfigurationsfragebögen, Konfigurationsvorlagen und das Konfigurationsarbeitsblatt werden dem Paket automatisch hinzugefügt, es sei denn, Sie entscheiden sich speziell dafür, sie auszuschließen.;
+                                 ENU=Create a .rapidstart file that which delivers the package contents in a compressed format. Configuration questionnaires, configuration templates, and the configuration worksheet are added to the package automatically unless you specifically decide to exclude them.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 TESTFIELD(Code);
+                                 ConfigXMLExchange.ExportPackage(Rec);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Paket importieren;
+                                 ENU=Import Package];
+                      ToolTipML=[DEU=Importiert eine .rapidstart-Paketdatei.;
+                                 ENU=Import a .rapidstart package file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ConfigXMLExchange.ImportPackageXMLFromClient;
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      CaptionML=[DEU=In Excel exportieren;
+                                 ENU=Export to Excel];
+                      ToolTipML=[DEU=Exportiert die Daten im Paket in Excel.;
+                                 ENU=Export the data in the package to Excel.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ExportToExcel;
+                      OnAction=VAR
+                                 ConfigPackageTable@1000 : Record 8613;
+                                 ConfigExcelExchange@1001 : Codeunit 8618;
+                               BEGIN
+                                 TESTFIELD(Code);
+
+                                 ConfigPackageTable.SETRANGE("Package Code",Code);
+                                 IF CONFIRM(Text004,TRUE,Code) THEN
+                                   ConfigExcelExchange.ExportExcelFromTables(ConfigPackageTable);
+                               END;
+                                }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=Aus Excel importieren;
+                                 ENU=Import from Excel];
+                      ToolTipML=[DEU=Beginnt die Migration der Stammdaten.;
+                                 ENU=Begin the migration of legacy data.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ImportExcel;
+                      OnAction=VAR
+                                 ConfigExcelExchange@1000 : Codeunit 8618;
+                               BEGIN
+                                 ConfigExcelExchange.ImportExcelFromPackage;
+                               END;
+                                }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 19      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Tabellen abrufen;
+                                 ENU=Get Tables];
+                      ToolTipML=[DEU=Wählt Tabellen aus, die Sie dem Konfigurationspaket hinzufügen möchten.;
+                                 ENU=Select tables that you want to add to the configuration package.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetLines;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 GetPackageTables@1000 : Report 8616;
+                               BEGIN
+                                 CurrPage.SAVERECORD;
+                                 GetPackageTables.Set(Code);
+                                 GetPackageTables.RUNMODAL;
+                                 CLEAR(GetPackageTables);
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=Paket übernehmen;
+                                 ENU=Apply Package];
+                      ToolTipML=[DEU=Importiert das Konfigurationspaket und übernimmt gleichzeitig die Paketdatenbankdaten.;
+                                 ENU=Import the configuration package and apply the package database data at the same time.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ConfigPackageTable@1002 : Record 8613;
+                                 ConfigPackageMgt@1000 : Codeunit 8611;
+                               BEGIN
+                                 TESTFIELD(Code);
+                                 IF CONFIRM(Text003,TRUE,Code) THEN BEGIN
+                                   ConfigPackageTable.SETRANGE("Package Code",Code);
+                                   ConfigPackageMgt.ApplyPackage(Rec,ConfigPackageTable,TRUE);
+                                 END;
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=Paket kopieren;
+                                 ENU=Copy Package];
+                      ToolTipML=[DEU=Kopiert ein vorhandenes Konfigurationspaket, um ein neues Paket auf Grundlage desselben Inhalts zu erstellen.;
+                                 ENU=Copy an existing configuration package to create a new package based on the same content.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=CopyWorksheet;
+                      OnAction=VAR
+                                 CopyPackage@1000 : Report 8615;
+                               BEGIN
+                                 TESTFIELD(Code);
+                                 CopyPackage.Set(Rec);
+                                 CopyPackage.RUNMODAL;
+                                 CLEAR(CopyPackage);
+                               END;
+                                }
+      { 17      ;2   ;Action    ;
+                      Name=ValidatePackage;
+                      CaptionML=[DEU=Paket überprüfen;
+                                 ENU=Validate Package];
+                      ToolTipML=[DEU=Ermittelt, ob Sie Fehler eingeführt haben, wie etwa Tabellen nicht einzufügen, auf denen die Konfiguration beruht.;
+                                 ENU=Determine if you have introduced errors, such as not including tables that the configuration relies on.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckRulesSyntax;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ConfigPackageTable@1000 : Record 8613;
+                                 ActiveSession@1004 : Record 2000000110;
+                                 SessionEvent@1005 : Record 2000000111;
+                                 ConfigProgressBar@1001 : Codeunit 8615;
+                                 Canceled@1002 : Boolean;
+                               BEGIN
+                                 IF CONFIRM(Text002,TRUE,"Package Name") THEN BEGIN
+                                   ConfigPackageTable.SETRANGE("Package Code",Code);
+                                   ConfigProgressBar.Init(ConfigPackageTable.COUNT,1,ValidatingTableRelationsMsg);
+
+                                   BackgroundSessionId := 0;
+                                   STARTSESSION(BackgroundSessionId,CODEUNIT::"Config. Validate Package",COMPANYNAME,ConfigPackageTable);
+
+                                   ConfigPackageTable.SETRANGE(Validated,FALSE);
+                                   ConfigPackageTable.SETCURRENTKEY("Package Processing Order","Processing Order");
+
+                                   SLEEP(1000);
+                                   WHILE NOT Canceled AND ActiveSession.GET(SERVICEINSTANCEID,BackgroundSessionId) AND ConfigPackageTable.FINDFIRST DO BEGIN
+                                     ConfigPackageTable.CALCFIELDS("Table Name");
+                                     Canceled := NOT ConfigProgressBar.UpdateCount(ConfigPackageTable."Table Name",ConfigPackageTable.COUNT);
+                                     SLEEP(1000);
+                                   END;
+
+                                   IF ActiveSession.GET(SERVICEINSTANCEID,BackgroundSessionId) THEN
+                                     STOPSESSION(BackgroundSessionId,ValidationCanceledMsg);
+
+                                   IF NOT Canceled AND ConfigPackageTable.FINDFIRST THEN BEGIN
+                                     SessionEvent.SETASCENDING("Event Datetime",TRUE);
+                                     SessionEvent.SETRANGE("User ID",USERID);
+                                     SessionEvent.SETRANGE("Server Instance ID",SERVICEINSTANCEID);
+                                     SessionEvent.SETRANGE("Session ID",BackgroundSessionId);
+                                     SessionEvent.FINDLAST;
+                                     MESSAGE(SessionEvent.Comment);
+                                   END;
+
+                                   ConfigProgressBar.Close;
+                                 END;
+                               END;
+                                }
+      { 12      ;2   ;Separator  }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=In Übersetzung exportieren;
+                                 ENU=Export to Translation];
+                      Visible=FALSE;
+                      Image=Export;
+                      OnAction=VAR
+                                 ConfigPackageTable@1001 : Record 8613;
+                               BEGIN
+                                 TESTFIELD(Code);
+                                 ConfigXMLExchange.SetAdvanced(TRUE);
+                                 ConfigPackageTable.SETRANGE("Package Code",Code);
+                                 IF CONFIRM(Text004,TRUE,Code) THEN
+                                   ConfigXMLExchange.ExportPackageXML(ConfigPackageTable,'');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für das Konfigurationspaket an.;
+                           ENU=Specifies a code for the configuration package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Pakets an.;
+                           ENU=Specifies the name of the package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Package Name" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Windows-Sprache an, die für das Konfigurationspaket verwendet werden soll. Wählen Sie das Feld aus, und wählen Sie eine Sprach-ID aus der Liste aus.;
+                           ENU=Specifies the ID of the Windows language to use for the configuration package. Choose the field and select a language ID from the list.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language ID" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Version des Produkts an, das Sie konfigurieren. Sie können dieses Feld verwenden, um verschiedene Versionen einer Lösung zu unterscheiden.;
+                           ENU=Specifies the version of the product that you are configuring. You can use this field to help differentiate among various versions of a solution.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Product Version" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Reihenfolge an, in der das Paket verarbeitet werden soll.;
+                           ENU=Specifies the order in which the package is to be processed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing Order" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Konfigurationstabellen aus dem Paket ausgeschlossen werden sollen. Aktivieren Sie das Kontrollkästchen, um diese Arten von Tabellen auszuschließen.;
+                           ENU=Specifies whether to exclude configuration tables from the package. Select the check box to exclude these types of tables.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Exclude Config. Tables" }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Tabellen an, die das Paket enthält.;
+                           ENU=Specifies the number of tables that the package contains.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Tables" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Datensätze im Paket an.;
+                           ENU=Specifies the number of records in the package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Records" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Fehler an, die das Paket enthält.;
+                           ENU=Specifies the number of errors that the package contains.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Errors" }
+
+  }
+  CODE
+  {
+    VAR
+      ConfigXMLExchange@1000 : Codeunit 8614;
+      Text002@1002 : TextConst 'DEU=Paket %1 überprüfen?;ENU=Validate package %1?';
+      Text003@1003 : TextConst 'DEU=Daten aus Paket %1 übernehmen?;ENU=Apply data from package %1?';
+      Text004@1005 : TextConst 'DEU=Paket %1 exportieren?;ENU=Export package %1?';
+      ValidatingTableRelationsMsg@1004 : TextConst 'DEU=Tabellenrelationen werden überprüft;ENU=Validating table relations';
+      ValidationCanceledMsg@1001 : TextConst 'DEU=Überprüfung abgebrochen.;ENU=Validation canceled.';
+      BackgroundSessionId@1007 : Integer;
+
+    BEGIN
+    END.
+  }
+}
+

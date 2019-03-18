@@ -1,0 +1,96 @@
+﻿OBJECT Page 192 Incoming Document Approvers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Genehmiger für eingehendes Dokument;
+               ENU=Incoming Document Approvers];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table2000000120;
+    SourceTableView=SORTING(User Name)
+                    WHERE(State=CONST(Enabled));
+    DataCaptionFields=User Name;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 HideExternalUsers;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IsApprover := IncomingDocumentApprover.GET("User Security ID");
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Benutzers an. Falls der Benutzer Anmeldeinformationen angeben muss, wenn der Client gestartet wird, ist dies der Name, den der Benutzer angeben muss.;
+                           ENU=Specifies the user's name. If the user is required to present credentials when starting the client, this is the name that the user must present.];
+                ApplicationArea=#Suite;
+                SourceExpr="User Name" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den vollständigen Namen des Benutzers an.;
+                           ENU=Specifies the full name of the user.];
+                ApplicationArea=#Suite;
+                SourceExpr="Full Name" }
+
+    { 5   ;2   ;Field     ;
+                Name=IsApprover;
+                CaptionML=[DEU=Genehmiger;
+                           ENU=Approver];
+                ToolTipML=[DEU=Legt den Genehmiger des eingehenden Belegs fest. Beachten Sie, dass dieser Genehmiger nicht in Verbindung mit Genehmigungsworkflows steht.;
+                           ENU=Specifies the incoming document approver. Note that this approver is not related to approval workflows.];
+                ApplicationArea=#Suite;
+                SourceExpr=IsApprover;
+                OnValidate=BEGIN
+                             IncomingDocumentApprover.SetIsApprover(Rec,IsApprover);
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Typ der Lizenz fest, die für den Benutzer gilt. Weitere Informationen finden Sie unter "Lizenztypen".;
+                           ENU=Specifies the type of license that applies to the user. For more information, see License Types.];
+                ApplicationArea=#Suite;
+                SourceExpr="License Type" }
+
+  }
+  CODE
+  {
+    VAR
+      IncomingDocumentApprover@1001 : Record 132;
+      IsApprover@1000 : Boolean;
+
+    LOCAL PROCEDURE HideExternalUsers@5();
+    VAR
+      PermissionManager@1001 : Codeunit 9002;
+      OriginalFilterGroup@1000 : Integer;
+    BEGIN
+      IF NOT PermissionManager.SoftwareAsAService THEN
+        EXIT;
+
+      OriginalFilterGroup := FILTERGROUP;
+      FILTERGROUP := 2;
+      SETFILTER("License Type",'<>%1',"License Type"::"External User");
+      FILTERGROUP := OriginalFilterGroup;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

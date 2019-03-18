@@ -1,0 +1,86 @@
+﻿OBJECT Page 5005355 Phys. Inventory Recording List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Inventurerfassungsübersicht;
+               ENU=Phys. Inventory Recording List];
+    SourceTable=Table5005352;
+    PageType=List;
+    CardPageID=Phys. Inventory Recording;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902275906;1 ;Action    ;
+                      CaptionML=[DEU=Inventurerfassung;
+                                 ENU=Physical Inventory Recording];
+                      RunObject=Report 5005353;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nr. des Inventurauftragskopfes an, die mit der Inventurerfassung verknüpft ist.;
+                           ENU=Specifies the physical inventory header number that is linked to the physical inventory recording.];
+                SourceExpr="Order No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die der Inventurerfassung zugeordnet wird, wenn Sie einem Inventurauftrag eine Inventurerfassung zuordnen.;
+                           ENU=Specifies a number that is assigned to the physical inventory recording, when you link a physical inventory recording to a physical inventory order.];
+                SourceExpr="Recording No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Inventurerfassung an.;
+                           ENU=Specifies the description of the inventory recording.];
+                SourceExpr=Description }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Inventurerfassung offen oder erledigt ist.;
+                           ENU=Specifies if the physical inventory recording is open or finished.];
+                SourceExpr=Status }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung der Inventurerfassung verantwortlich ist.;
+                           ENU=Specifies the code of the person responsible for performing this physical inventory recording.];
+                SourceExpr="Person Responsible" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Inventur durchgeführt wurde.;
+                           ENU=Specifies the date when the physical inventory was taken.];
+                SourceExpr="Date Recorded" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Inventur durchgeführt wurde.;
+                           ENU=Specifies the time when physical inventory was taken.];
+                SourceExpr="Time Recorded" }
+
+    { 1140015;2;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die die Inventur durchgeführt hat.;
+                           ENU=Specifies the User ID of the person who performed the physical inventory.];
+                SourceExpr="Person Recorded" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

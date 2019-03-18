@@ -1,0 +1,216 @@
+﻿OBJECT Page 5131 Opportunities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufschancen;
+               ENU=Opportunities];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5102;
+    DataCaptionExpr=FORMAT(SELECTSTR(OutPutOption + 1,Text002));
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 CreateCaptionSet(SetWanted::Initial);
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(TRUE);
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 77      ;1   ;Action    ;
+                      Name=ShowMatrix;
+                      CaptionML=[DEU=&Matrix anzeigen;
+                                 ENU=&Show Matrix];
+                      ToolTipML=[DEU=Zeigt die Datenübersicht entsprechend den ausgewählten Filtern und Optionen an.;
+                                 ENU=View the data overview according to the selected filters and options.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ShowMatrix;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MatrixForm@1634 : Page 9257;
+                                 EstValFilter@1001 : Text;
+                                 CloseOppFilter@1002 : Text;
+                                 SuccesChanceFilter@1003 : Text;
+                                 ProbabilityFilter@1004 : Text;
+                                 CompleteFilter@1005 : Text;
+                                 CaldCurrValFilter@1006 : Text;
+                                 SalesCycleFilter@1007 : Text;
+                                 CycleStageFilter@1008 : Text;
+                               BEGIN
+                                 CLEAR(MatrixForm);
+                                 CloseOppFilter := GETFILTER("Close Opportunity Filter");
+                                 SuccesChanceFilter := GETFILTER("Chances of Success % Filter");
+                                 ProbabilityFilter := GETFILTER("Probability % Filter");
+                                 CompleteFilter := GETFILTER("Completed % Filter");
+                                 EstValFilter := GETFILTER("Estimated Value Filter");
+                                 CaldCurrValFilter := GETFILTER("Calcd. Current Value Filter");
+                                 SalesCycleFilter := GETFILTER("Sales Cycle Filter");
+                                 CycleStageFilter := GETFILTER("Sales Cycle Stage Filter");
+
+                                 MatrixForm.Load(MATRIX_CaptionSet,MatrixRecords,TableOption,OutPutOption,RoundingFactor,
+                                   OptionStatusFilter,CloseOppFilter,SuccesChanceFilter,ProbabilityFilter,CompleteFilter,EstValFilter,
+                                   CaldCurrValFilter,SalesCycleFilter,CycleStageFilter,Periods);
+
+                                 MatrixForm.RUNMODAL;
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=[DEU=Wechselt zum nächsten Datensatz.;
+                                 ENU=Go to the next set of data.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateCaptionSet(SetWanted::Next);
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=[DEU=Wechselt zum vorherigen Datensatz.;
+                                 ENU=Go to the previous set of data.];
+                      ApplicationArea=#RelationshipMgmt;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateCaptionSet(SetWanted::Previous);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 6   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Zeilenansicht;
+                           ENU=Show as Lines];
+                ToolTipML=[DEU=Gibt an, welche Werte im Fenster als Zeilen angezeigt werden sollen.;
+                           ENU=Specifies which values you want to show as lines in the window.];
+                OptionCaptionML=[DEU=Verkäufer,Kampagne,Kontakt;
+                                 ENU=Salesperson,Campaign,Contact];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=TableOption }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Anzeigen;
+                           ENU=Show];
+                ToolTipML=[DEU=Gibt an, ob der ausgewählte Wert im Fenster angezeigt wird.;
+                           ENU=Specifies if the selected value is shown in the window.];
+                OptionCaptionML=[DEU=Anzahl Verkaufschancen,Erwarteter Wert (MW),Berechneter aktueller Wert (MW),Durchschn. erw. Wert (MW),Durchschn. berech. akt. Wert (MW);
+                                 ENU=No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=OutPutOption }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Rundungsfaktor;
+                           ENU=Rounding Factor];
+                ToolTipML=[DEU=Gibt den Faktor an, der zum Runden der Beträge verwendet wird.;
+                           ENU=Specifies the factor that is used to round the amounts.];
+                OptionCaptionML=[DEU=Kein,1,1000,1000000;
+                                 ENU=None,1,1000,1000000];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=RoundingFactor }
+
+    { 1907524401;1;Group  ;
+                CaptionML=[DEU=Filter;
+                           ENU=Filters] }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Statusfilter;
+                           ENU=Status Filter];
+                ToolTipML=[DEU=Gibt an, für welchen Status Verkaufschancen angezeigt werden.;
+                           ENU=Specifies for which status opportunities are displayed.];
+                OptionCaptionML=[DEU=In Bearbeitung,Gewonnen,Verloren;
+                                 ENU=In Progress,Won,Lost];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=OptionStatusFilter }
+
+    { 1906098301;1;Group  ;
+                CaptionML=[DEU=Matrixoptionen;
+                           ENU=Matrix Options] }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Anzeigen nach;
+                           ENU=View by];
+                ToolTipML=[DEU=Legt fest, bis zu welchem Zeitraum die Beträge angezeigt werden.;
+                           ENU=Specifies by which period amounts are displayed.];
+                OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr,Buchhaltungsperiode;
+                                 ENU=Day,Week,Month,Quarter,Year,Accounting Period];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=PeriodType;
+                OnValidate=BEGIN
+                             PeriodTypeOnAfterValidate;
+                           END;
+                            }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Spaltensatz;
+                           ENU=Column Set];
+                ToolTipML=[DEU=Gibt den Bereich der im Matrixfenster angezeigten Werte (beispielsweise die Gesamtperiode) an.;
+                           ENU=Specifies the range of values that are displayed in the matrix window, for example, the total period.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr=MATRIX_CaptionRange;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      MatrixRecords@1635 : ARRAY [32] OF Record 2000000007;
+      MatrixMgt@1001 : Codeunit 9200;
+      MATRIX_CaptionSet@1636 : ARRAY [32] OF Text[1024];
+      MATRIX_CaptionRange@1637 : Text[1024];
+      PeriodType@1006 : 'Day,Week,Month,Quarter,Year,Accounting Period';
+      OptionStatusFilter@1007 : 'In Progress,Won,Lost';
+      OutPutOption@1008 : 'No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      RoundingFactor@1009 : 'None,1,1000,1000000';
+      TableOption@1010 : 'SalesPerson,Campaign,Contact';
+      Text002@1011 : TextConst 'DEU=Anzahl Verkaufschancen,Erwarteter Wert (MW),Berechneter aktueller Wert (MW),Durchschn. erw. Wert (MW),Durchschn. berech. akt. Wert (MW);ENU=No of Opportunities,Estimated Value (LCY),Calc. Current Value (LCY),Avg. Estimated Value (LCY),Avg. Calc. Current Value (LCY)';
+      Periods@1021 : Integer;
+      Datefilter@1000 : Text[1024];
+      SetWanted@1016 : 'Initial,Previous,Same,Next';
+      PKFirstRecInCurrSet@1017 : Text[100];
+
+    LOCAL PROCEDURE CreateCaptionSet@16(SetWanted@1001 : 'Initial,Previous,Same,Next');
+    BEGIN
+      MatrixMgt.GeneratePeriodMatrixData(SetWanted,ARRAYLEN(MatrixRecords),FALSE,PeriodType,Datefilter,PKFirstRecInCurrSet,
+        MATRIX_CaptionSet,MATRIX_CaptionRange,Periods,MatrixRecords);
+    END;
+
+    LOCAL PROCEDURE PeriodTypeOnAfterValidate@19015506();
+    BEGIN
+      CreateCaptionSet(SetWanted::Initial);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

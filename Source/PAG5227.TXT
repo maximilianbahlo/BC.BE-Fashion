@@ -1,0 +1,27 @@
+﻿OBJECT Page 5227 Empl. Absences by Cat. Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table2000000007;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

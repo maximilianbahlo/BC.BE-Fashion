@@ -1,0 +1,182 @@
+﻿OBJECT Page 1254 Text-to-Account Mapping Wksh.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zuordnung Text zu Konto;
+               ENU=Text-to-Account Mapping];
+    SourceTable=Table1251;
+    DelayedInsert=Yes;
+    DataCaptionFields=Mapping Text;
+    PageType=ListPlus;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             UpdateDefaultGLAccounts
+           END;
+
+    OnNewRecord=VAR
+                  VendorFilter@1001 : Text;
+                BEGIN
+                  VendorFilter := GETFILTER("Vendor No.");
+                  IF VendorFilter <> '' THEN
+                    "Vendor No." := COPYSTR(VendorFilter,1,STRLEN(VendorFilter));
+                END;
+
+    OnQueryClosePage=BEGIN
+                       EXIT(CheckEntriesAreConsistent);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 11      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=SetUpDefaultGLAccounts;
+                      CaptionML=[DEU=Standardkonten einrichten;
+                                 ENU=Set Up Default Accounts];
+                      ToolTipML=[DEU=Gibt an, wie verschiedene Aspekte von Kreditoren und Einkauf verwaltet werden sollen, z. B. wie Rabatte berechnet und gebucht werden und ob Rechnungen gerundet werden.;
+                                 ENU=Specifies how to manage certain aspects of purchases and payables, such as how to calculate and post discounts and whether to round invoices.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 460;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 10  ;1   ;Group     ;
+                GroupType=Group }
+
+    { 8   ;2   ;Field     ;
+                Name=DefaultDebitAccName;
+                CaptionML=[DEU=Standardsollkonto für Nicht-Artikel-Positionen;
+                           ENU=Default Debit Account for Non-Item Lines];
+                ToolTipML=[DEU=Gibt das Sollkonto an, das automatisch in Einkaufszeilen eingefügt wird, die aus elektronischen Belegen erstellt werden, wenn die eingehende Belegzeile keinen identifizierbaren Artikel enthält. Jede eingehende Belegzeile ohne GTIN oder Artikelnummer des Kreditors wird in eine Einkaufszeile vom Typ "Finanzbuchhaltungskonto" umgewandelt, und das Feld "Nr." in der Einkaufszeile enthält das Konto, das Sie im Feld "Sollkonto für Nicht-Artikel-Positionen" auswählen.;
+                           ENU=Specifies the debit account that is automatically inserted on purchase lines that are created from electronic documents when the incoming document line does not contain an identifiable item. Any incoming document line that does not have a GTIN or the vendor's item number will be converted to a purchase line of type G/L Account, and the No. field on the purchase line will contain the account that you select in the Debit Acc. for Non-Item Lines field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=DefaultDebitAccName;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              AccType@1000 : 'Debit,Credit';
+                            BEGIN
+                              SetUpDefaultGLAccounts(DefaultDebitAccNo,AccType::Debit);
+                            END;
+                             }
+
+    { 12  ;2   ;Field     ;
+                Name=DefaultCreditAccName;
+                CaptionML=[DEU=Standardhabenkonto für Nicht-Artikel-Positionen;
+                           ENU=Default Credit Account for Non-Item Lines];
+                ToolTipML=[DEU=Gibt das Habenkonto an, das automatisch in Einkaufsgutschriftzeilen eingefügt wird, die aus elektronischen Belegen erstellt werden, wenn die eingehende Belegzeile keinen identifizierbaren Artikel enthält. Jede eingehende Belegzeile ohne GTIN oder Artikelnummer des Kreditors wird in eine Einkaufszeile vom Typ "Sachkonto" umgewandelt, und das Feld "Nr." in der Einkaufszeile enthält das Konto, das Sie im Feld "Habenkonto für Nicht-Artikel-Positionen" auswählen. Weitere Informationen finden Sie im Sollkonto für Nicht-Artikel-Positionen.;
+                           ENU=Specifies the credit account that is automatically inserted on purchase credit memo lines that are created from electronic documents when the incoming document line does not contain an identifiable item. Any incoming document line that does not have a GTIN or the vendor's item number will be converted to a purchase line of type G/L Account, and the No. field on the purchase line will contain the account that you select in the Credit Acc. for Non-Item Lines field. For more information, see Debit Acc. for Non-Item Lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=DefaultCreditAccName;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              AccType@1000 : 'Debit,Credit';
+                            BEGIN
+                              SetUpDefaultGLAccounts(DefaultCreditAccNo,AccType::Credit);
+                            END;
+                             }
+
+    { 2   ;1   ;Group     ;
+                Name=Mapping Rules;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Text in der Zahlung zur Zuordnung der Zahlung zu einem Debitor-, Kreditor- oder Sachkonto an, wenn Sie die Funktion "Automatisch ausgleichen" im Fenster "Zahlungsabstimmungsbuch.-Blatt" auswählen.;
+                           ENU=Specifies the text on the payment that is used to map the payment to a customer, vendor, or general ledger account when you choose the Apply Automatically function in the Payment Reconciliation Journal window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Mapping Text" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, für den eingehende Belege erstellt werden, die den Zuordnungstext enthalten, oder auf den diese Zahlungen gebucht werden.;
+                           ENU=Specifies the number of the vendor that incoming documents containing the mapping text will be created for, or that payments will be posted to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sollkonto an, dem Zahlungen mit dieser Text-zu-Konto-Zuordnung angepasst werden, wenn Sie die Funktion "Automatisch ausgleichen" im Fenster "Zahlungsabstimmungsbuch.-Blatt" auswählen.;
+                           ENU=Specifies the debit account that payments with this text-to-account mapping are matched with when you choose the Apply Automatically function in the Payment Reconciliation Journal window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Debit Acc. No." }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Habenkonto an, mit dem Zahlungen mit dieser Text-zu-Konto-Zuordnung ausgeglichen werden, wenn Sie die Funktion "Automatisch ausgleichen" im Fenster "Zahlungsabstimmungsbuch.-Blatt" auswählen.;
+                           ENU=Specifies the credit account that payments with this text-to-account mapping are applied to when you choose the Apply Automatically function in the Payment Reconciliation Journal window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Acc. No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Gegenkontos an, für das Zahlungen oder Eingangsbelegdatensätze mit dieser Text-zu-Konto-Zuordnung erstellt werden. Die Option "Bankkonto" wird nur für eingehende Belege verwendet.;
+                           ENU=Specifies the type of balancing account that payments or incoming document records with this text-to-account mapping are created for. The Bank Account option is used for incoming documents only.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Source Type" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gegenkonto in der Finanzbuchhaltung oder auf Bankkonten an, für das Zahlungen oder Eingangsbelegdatensätze mit dieser Text-zu-Konto-Zuordnung erstellt werden.;
+                           ENU=Specifies the balancing account in the general ledger or on bank accounts that payments or incoming document records with this text-to-account mapping are created for.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Source No." }
+
+  }
+  CODE
+  {
+    VAR
+      PurchasesPayablesSetup@1003 : Record 312;
+      DefaultDebitAccNo@1001 : Code[20];
+      DefaultDebitAccName@1002 : Text[50];
+      DefaultCreditAccNo@1004 : Code[20];
+      DefaultCreditAccName@1000 : Text[50];
+
+    LOCAL PROCEDURE UpdateDefaultGLAccounts@1();
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      PurchasesPayablesSetup.GET;
+      DefaultDebitAccNo := PurchasesPayablesSetup."Debit Acc. for Non-Item Lines";
+      DefaultDebitAccName := '';
+      DefaultCreditAccNo := PurchasesPayablesSetup."Credit Acc. for Non-Item Lines";
+      DefaultCreditAccName := '';
+      IF GLAccount.GET(DefaultDebitAccNo) THEN
+        DefaultDebitAccName := STRSUBSTNO('%1 - %2',DefaultDebitAccNo,GLAccount.Name);
+      IF GLAccount.GET(DefaultCreditAccNo) THEN
+        DefaultCreditAccName := STRSUBSTNO('%1 - %2',DefaultCreditAccNo,GLAccount.Name);
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE SetUpDefaultGLAccounts@2(Account@1001 : Code[20];Type@1002 : 'Debit,Credit');
+    VAR
+      GLAccount@1000 : Record 15;
+    BEGIN
+      GLAccount."No." := Account;
+      GLAccount.SETRANGE("Direct Posting",TRUE);
+      IF PAGE.RUNMODAL(PAGE::"G/L Account List",GLAccount) = ACTION::LookupOK THEN
+        IF Account <> GLAccount."No." THEN BEGIN
+          PurchasesPayablesSetup.GET;
+          CASE Type OF
+            Type::Debit:
+              PurchasesPayablesSetup."Debit Acc. for Non-Item Lines" := GLAccount."No.";
+            Type::Credit:
+              PurchasesPayablesSetup."Credit Acc. for Non-Item Lines" := GLAccount."No.";
+          END;
+          PurchasesPayablesSetup.MODIFY;
+          UpdateDefaultGLAccounts;
+        END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

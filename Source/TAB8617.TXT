@@ -1,0 +1,74 @@
+﻿OBJECT Table 8617 Config. Package Error
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Paketfehler konfigurieren;
+               ENU=Config. Package Error];
+    LookupPageID=Page8616;
+    DrillDownPageID=Page8616;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Package Code        ;Code20        ;TableRelation="Config. Package";
+                                                   CaptionML=[DEU=Paketcode;
+                                                              ENU=Package Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Table ID            ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabellen-ID;
+                                                              ENU=Table ID];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 3   ;   ;Record No.          ;Integer       ;TableRelation="Config. Package Record".No. WHERE (Table ID=FIELD(Table ID));
+                                                   CaptionML=[DEU=Datensatznummer;
+                                                              ENU=Record No.];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 4   ;   ;Field ID            ;Integer       ;CaptionML=[DEU=Feld-ID;
+                                                              ENU=Field ID];
+                                                   NotBlank=Yes;
+                                                   Editable=No }
+    { 5   ;   ;Field Name          ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table ID),
+                                                                                             No.=FIELD(Field ID)));
+                                                   CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name];
+                                                   Editable=No }
+    { 6   ;   ;Error Text          ;Text250       ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Editable=No }
+    { 7   ;   ;Field Caption       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Table ID),
+                                                                                                   No.=FIELD(Field ID)));
+                                                   CaptionML=[DEU=Feldbezeichnung;
+                                                              ENU=Field Caption];
+                                                   Editable=No }
+    { 8   ;   ;Error Type          ;Option        ;CaptionML=[DEU=Fehlertyp;
+                                                              ENU=Error Type];
+                                                   OptionCaptionML=[DEU=,TableRelation;
+                                                                    ENU=,TableRelation];
+                                                   OptionString=,TableRelation }
+    { 9   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=Record ID] }
+  }
+  KEYS
+  {
+    {    ;Package Code,Table ID,Record No.,Field ID;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

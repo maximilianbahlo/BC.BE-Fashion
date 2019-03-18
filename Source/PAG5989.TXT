@@ -1,0 +1,146 @@
+﻿OBJECT Page 5989 Service Item Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Serviceartikelprotokoll;
+               ENU=Service Item Log];
+    SourceTable=Table5942;
+    DataCaptionExpr=GetCaptionHeader;
+    SourceTableView=ORDER(Descending);
+    PageType=List;
+    OnInit=BEGIN
+             ServiceItemNoVisible := TRUE;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 20      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Serviceartikelprotok. löschen;
+                                 ENU=Delete Service Item Log];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Delete Service Item Log",TRUE,FALSE,Rec);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Ereignisses an, das dem Serviceartikel zugeordnet ist.;
+                           ENU=Specifies the number of the event associated with the service item.];
+                SourceExpr="Service Item No.";
+                Visible=ServiceItemNoVisible;
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die diesem Posten zugewiesene Nummer fest.;
+                           ENU=Specifies the number assigned to this entry.];
+                SourceExpr="Entry No.";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                ToolTipML=[DEU=Gibt die Beschreibung des Ereignisses an, welches stattgefunden hat und mit dem Serviceartikel verbunden ist.;
+                           ENU=Specifies the description of the event regarding service item that has taken place.];
+                SourceExpr=ServLogMgt.ServItemEventDescription("Event No.");
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert des geänderten Felds an, nachdem das Ereignis erfolgt ist.;
+                           ENU=Specifies the value of the field modified after the event takes place.];
+                SourceExpr=After }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den vorherigen Wert des Felds an, nachdem das Ereignis erfolgt ist.;
+                           ENU=Specifies the previous value of the field, modified after the event takes place.];
+                SourceExpr=Before }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Belegart des Serviceartikels fest, die dem Ereignis zugeordnet ist, wie etwa Vertrag, Auftrag oder Angebot.;
+                           ENU=Specifies the document type of the service item associated with the event, such as contract, order, or quote.];
+                SourceExpr="Document Type" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Ereignisses an, das dem Serviceartikel zugeordnet ist.;
+                           ENU=Specifies the document number of the event associated with the service item.];
+                SourceExpr="Document No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des Ereignisses an.;
+                           ENU=Specifies the date of the event.];
+                SourceExpr="Change Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit des Ereignisses an.;
+                           ENU=Specifies the time of the event.];
+                SourceExpr="Change Time" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die mit diesem Posten verknüpfte Benutzer-ID fest.;
+                           ENU=Specifies the user ID linked to this entry.];
+                SourceExpr="User ID" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ServLogMgt@1000 : Codeunit 5906;
+      ServiceItemNoVisible@19053939 : Boolean INDATASET;
+
+    LOCAL PROCEDURE GetCaptionHeader@1() : Text[250];
+    VAR
+      ServItem@1000 : Record 5940;
+    BEGIN
+      IF GETFILTER("Service Item No.") <> '' THEN BEGIN
+        ServiceItemNoVisible := FALSE;
+        IF ServItem.GET("Service Item No.") THEN
+          EXIT("Service Item No." + ' ' + ServItem.Description);
+
+        EXIT("Service Item No.");
+      END;
+
+      ServiceItemNoVisible := TRUE;
+      EXIT('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

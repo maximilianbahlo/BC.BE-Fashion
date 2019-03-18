@@ -1,0 +1,147 @@
+﻿OBJECT Page 7332 Warehouse Receipts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Wareneingänge;
+               ENU=Warehouse Receipts];
+    SourceTable=Table7316;
+    DataCaptionFields=No.;
+    PageType=List;
+    CardPageID=Warehouse Receipt;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee;
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec(Steps));
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1102601000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Wareneingang;
+                                 ENU=&Receipt];
+                      Image=Receipt }
+      { 1102601002;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Whse. Receipt),
+                                  Type=CONST(" "),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1102601003;2 ;Action    ;
+                      CaptionML=[DEU=Gebuchte &Wareneingänge;
+                                 ENU=Posted &Whse. Receipts];
+                      RunObject=Page 7333;
+                      RunPageView=SORTING(Whse. Receipt No.);
+                      RunPageLink=Whse. Receipt No.=FIELD(No.);
+                      Image=PostedReceipts }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 18      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"Warehouse Receipt",Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Wareneingangskopfes an, die entsprechend der Nummernserie vergeben wird, die im Fenster "Logistik Einrichtung" festgelegt wurde.;
+                           ENU=Specifies the warehouse receipt header number, which is generated according to the No. Series specified in the Warehouse Mgt. Setup window.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Ware eintrifft.;
+                           ENU=Specifies the code of the location in which the items are being received.];
+                SourceExpr="Location Code" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode an, nach der die Wareneingangszeilen sortiert werden.;
+                           ENU=Specifies the method by which the receipts are sorted.];
+                SourceExpr="Sorting Method" }
+
+    { 1102601001;2;Field  ;
+                ToolTipML=[DEU=Gibt die Zone an, in der die Artikel des Wareneingangs angeliefert werden, wenn Sie die gesteuerte Einlagerung und Kommissionierung verwenden.;
+                           ENU=Specifies the zone in which the items are being received if you are using directed put-away and pick.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 1102601005;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, in dem die Artikel des Wareneingangs eingelagert werden sollen.;
+                           ENU=Indicates the code of the bin in which you will place the items being received.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 1102601007;2;Field  ;
+                ToolTipML=[DEU=Gibt den Status des Wareneingangs an.;
+                           ENU=Specifies the status of the warehouse receipt.];
+                SourceExpr="Document Status";
+                Visible=FALSE }
+
+    { 1102601009;2;Field  ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Wareneingangs an.;
+                           ENU=Specifies the posting date of the warehouse receipt.];
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 1102601011;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date on which the document was assigned to the user.];
+                SourceExpr="Assignment Date";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

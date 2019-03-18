@@ -1,0 +1,81 @@
+﻿OBJECT Page 7602 Base Calendar Changes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Basiskalenderänderungen;
+               ENU=Base Calendar Changes];
+    SourceTable=Table7601;
+    DataCaptionFields=Base Calendar Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Basiskalenders im Posten an.;
+                           ENU=Specifies the code of the base calendar in the entry.];
+                SourceExpr="Base Calendar Code";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Wiederholungsmuster;
+                           ENU=Recurring System];
+                ToolTipML=[DEU=Gibt ein Datum oder einen bestimmten Tag als wiederkehrenden freien Tag an.;
+                           ENU=Specifies a date or day as a recurring nonworking day.];
+                SourceExpr="Recurring System" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das zu ändernde Datum an, das dem Basiskalender in diesem Posten zugeordnet ist.;
+                           ENU=Specifies the date to change associated with the base calendar in this entry.];
+                SourceExpr=Date }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wochentag an, der diesem Änderungsposten zugeordnet ist.;
+                           ENU=Specifies the day of the week associated with this change entry.];
+                SourceExpr=Day }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Änderung in diesem Posten an.;
+                           ENU=Specifies a description of the change in this entry.];
+                SourceExpr=Description }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Frei;
+                           ENU=Nonworking];
+                ToolTipML=[DEU=Wählt das Feld aus, wenn Sie einen Eintrag im Fenster "Basiskalenderänderungen" vornehmen.;
+                           ENU=Selects the field when you make an entry in the Base Calendar Changes window.];
+                SourceExpr=Nonworking }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

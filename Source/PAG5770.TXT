@@ -1,0 +1,263 @@
+﻿OBJECT Page 5770 Warehouse Put-away
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einlagerung;
+               ENU=Warehouse Put-away];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    SourceTable=Table5766;
+    SourceTableView=WHERE(Type=CONST(Put-away));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee;
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec(Steps));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       CurrentLocationCode := "Location Code";
+                     END;
+
+    OnDeleteRecord=BEGIN
+                     CurrPage.UPDATE;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 100     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einlagerung;
+                                 ENU=Put-&away];
+                      Image=CreatePutAway }
+      { 101     ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      Image=OpportunitiesList;
+                      OnAction=BEGIN
+                                 LookupActivityHeader(CurrentLocationCode,Rec);
+                               END;
+                                }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Whse. Activity Header),
+                                  Type=FIELD(Type),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 26      ;2   ;Action    ;
+                      CaptionML=[DEU=Registrierte Einlagerungen;
+                                 ENU=Registered Put-aways];
+                      RunObject=Page 5797;
+                      RunPageView=SORTING(Whse. Activity No.);
+                      RunPageLink=Type=FIELD(Type),
+                                  Whse. Activity No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=RegisteredDocs;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Bewegungsmenge autom. ausfüllen;
+                                 ENU=Autofill Qty. to Handle];
+                      Image=AutofillQtyToHandle;
+                      OnAction=BEGIN
+                                 AutofillQtyToHandle;
+                               END;
+                                }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Bewegungsmenge löschen;
+                                 ENU=Delete Qty. to Handle];
+                      Image=DeleteQtyToHandle;
+                      OnAction=BEGIN
+                                 DeleteQtyToHandle;
+                               END;
+                                }
+      { 23      ;2   ;Separator  }
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Registriere&n;
+                                 ENU=&Registering];
+                      Image=PostOrder }
+      { 25      ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=&Einlagerung registrieren;
+                                 ENU=&Register Put-away];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RegisterPutAway;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RegisterPutAwayYesNo;
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 WhseActPrint.PrintPutAwayHeader(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Lagerkopfes an.;
+                           ENU=Specifies the number of the warehouse header.];
+                SourceExpr="No.";
+                Editable=FALSE;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 16  ;2   ;Field     ;
+                Lookup=No;
+                CaptionML=[DEU=Lagerortcode;
+                           ENU=Location Code];
+                SourceExpr=CurrentLocationCode;
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass die Zwischenzeilen für Lagerentnahme und Einlagerung nicht als Einlagerungs-, Kommissionier- oder Umlagerungszeilen angezeigt werden, solange die Gesamtmenge in der größeren Einheit vollständig eingelagert, kommissioniert oder umgelagert wird.;
+                           ENU=Specifies that the intermediate Take and Place lines will not show as put-away, pick, or movement lines, when the quantity in the larger unit of measure is being put-away, picked or moved completely.];
+                SourceExpr="Breakbulk Filter";
+                OnValidate=BEGIN
+                             BreakbulkFilterOnAfterValidate;
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date when the user was assigned the activity.];
+                SourceExpr="Assignment Date";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the time when the user was assigned the activity.];
+                SourceExpr="Assignment Time";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen im Lagerkopf sortiert werden, z. B. nach Artikel oder Beleg.;
+                           ENU=Specifies the method by which the lines are sorted on the warehouse header, such as Item or Document.];
+                OptionCaptionML=[DEU=" ,Artikel,Beleg,Regalnummer oder Lagerplatz,Fälligkeitsdatum,,Lagerplatzpriorität,Aktionsart";
+                                 ENU=" ,Item,Document,Shelf or Bin,Due Date,,Bin Ranking,Action Type"];
+                SourceExpr="Sorting Method";
+                OnValidate=BEGIN
+                             SortingMethodOnAfterValidate;
+                           END;
+                            }
+
+    { 97  ;1   ;Part      ;
+                Name=WhseActivityLines;
+                SubPageView=SORTING(Activity Type,No.,Sorting Sequence No.)
+                            WHERE(Breakbulk=CONST(No));
+                SubPageLink=Activity Type=FIELD(Type),
+                            No.=FIELD(No.);
+                PagePartID=Page5771 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1901796907;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page9109;
+                ProviderID=97;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5   ;1   ;Part      ;
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Variant Code=FIELD(Variant Code),
+                            Location Code=FIELD(Location Code);
+                PagePartID=Page9126;
+                ProviderID=97;
+                Visible=false;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      WhseActPrint@1000 : Codeunit 5776;
+      CurrentLocationCode@1002 : Code[10];
+
+    LOCAL PROCEDURE AutofillQtyToHandle@1();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.AutofillQtyToHandle;
+    END;
+
+    LOCAL PROCEDURE DeleteQtyToHandle@2();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.DeleteQtyToHandle;
+    END;
+
+    LOCAL PROCEDURE RegisterPutAwayYesNo@3();
+    BEGIN
+      CurrPage.WhseActivityLines.PAGE.RegisterPutAwayYesNo;
+    END;
+
+    LOCAL PROCEDURE SortingMethodOnAfterValidate@19063061();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE BreakbulkFilterOnAfterValidate@19055352();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

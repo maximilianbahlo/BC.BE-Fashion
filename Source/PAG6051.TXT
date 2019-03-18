@@ -1,0 +1,204 @@
+﻿OBJECT Page 6051 Service Contract List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Servicevertragsübersicht;
+               ENU=Service Contract List];
+    SourceTable=Table5965;
+    DataCaptionFields=Contract Type;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 17      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 CASE "Contract Type" OF
+                                   "Contract Type"::Quote:
+                                     PAGE.RUN(PAGE::"Service Contract Quote",Rec);
+                                   "Contract Type"::Contract:
+                                     PAGE.RUN(PAGE::"Service Contract",Rec);
+                                 END;
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 3       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Allgemein;
+                                 ENU=General];
+                      Image=Report }
+      { 1900914206;2 ;Action    ;
+                      CaptionML=[DEU=Serviceartikel - Garantie abgelaufen;
+                                 ENU=Service Items Out of Warranty];
+                      RunObject=Report 5937;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 5       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Vertrag;
+                                 ENU=Contract];
+                      Image=Report }
+      { 1907657006;2 ;Action    ;
+                      CaptionML=[DEU=Servicevertrag - Debitor;
+                                 ENU=Service Contract-Customer];
+                      RunObject=Report 5977;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1901090606;2 ;Action    ;
+                      CaptionML=[DEU=Servicevertrag - Verkäufer;
+                                 ENU=Service Contract-Salesperson];
+                      RunObject=Report 5978;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1904666406;2 ;Action    ;
+                      CaptionML=[DEU=Servicevertragsdetails;
+                                 ENU=Service Contract Details];
+                      RunObject=Report 5971;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1907252806;2 ;Action    ;
+                      CaptionML=[DEU=DB Serviceverträge;
+                                 ENU=Service Contract Profit];
+                      RunObject=Report 5976;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1906775606;2 ;Action    ;
+                      CaptionML=[DEU=Wartungstermin - Planung;
+                                 ENU=Maintenance Visit - Planning];
+                      ToolTipML=[DEU=Zeigt Servicezonencode, Gruppencode, Vertragsnummer, Debitorennummer, Serviceperiode sowie das Servicedatum an. Sie können den Plan für einen oder mehrere Zuständigkeitseinheiten auswählen. Der Bericht zeigt die Servicedaten aller Wartungstermine für die gewählten Zuständigkeitseinheiten an. Sie können alle Wartungsterminplanungen drucken.;
+                                 ENU=View the service zone code, group code, contract number, customer number, service period, as well as the service date. You can select the schedule for one or more responsibility centers. The report shows the service dates of all the maintenance visits for the chosen responsibility centers. You can print all your schedules for maintenance visits.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Report 5980;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 7       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
+                      Image=Report }
+      { 1900960706;2 ;Action    ;
+                      CaptionML=[DEU=Vertrag, Serviceauftrag Test;
+                                 ENU=Contract, Service Order Test];
+                      RunObject=Report 5988;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1903269806;2 ;Action    ;
+                      CaptionML=[DEU=Vertragsrechnung Test;
+                                 ENU=Contract Invoice Test];
+                      ToolTipML=[DEU=Legt fakturierbare DB für die Projektaufgabe fest, die mit Finanzbuchhaltungskosten verknüpft sind.;
+                                 ENU=Specifies billable profits for the job task that are related to G/L accounts.];
+                      RunObject=Report 5984;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1902585006;2 ;Action    ;
+                      CaptionML=[DEU=Vertragspreisaktual. - Test;
+                                 ENU=Contract Price Update - Test];
+                      RunObject=Report 5985;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Servicevertrags oder des Serviceangebots an.;
+                           ENU=Specifies the status of the service contract or contract quote.];
+                SourceExpr=Status }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Vertrags an.;
+                           ENU=Specifies the type of the contract.];
+                SourceExpr="Contract Type" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicevertrags oder des Servicevertragsangebots an.;
+                           ENU=Specifies the number of the service contract or service contract quote.];
+                SourceExpr="Contract No." }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Servicevertrags an.;
+                           ENU=Specifies a description of the service contract.];
+                SourceExpr=Description }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Serviceartikel im Servicevertrag oder Vertragsangebot gehören.;
+                           ENU=Specifies the number of the customer who owns the service items in the service contract/contract quote.];
+                SourceExpr="Customer No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors im Servicevertrag an.;
+                           ENU=Specifies the name of the customer in the service contract.];
+                SourceExpr=Name;
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Lief. an Code für den Debitor fest.;
+                           ENU=Specifies the ship-to code for the customer.];
+                SourceExpr="Ship-to Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer name.];
+                SourceExpr="Ship-to Name";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum des Servicevertrags an.;
+                           ENU=Specifies the starting date of the service contract.];
+                SourceExpr="Starting Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Servicevertrag abläuft.;
+                           ENU=Specifies the date when the service contract expires.];
+                SourceExpr="Expiration Date" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

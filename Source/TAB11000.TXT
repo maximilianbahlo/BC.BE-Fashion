@@ -1,0 +1,37 @@
+﻿OBJECT Table 11000 Place of Dispatcher
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVDACH7.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sitz des Versenders;
+               ENU=Place of Dispatcher];
+    LookupPageID=Page11000;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Text                ;Text80        ;CaptionML=[DEU=Text;
+                                                              ENU=Text] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Code,Text                                }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

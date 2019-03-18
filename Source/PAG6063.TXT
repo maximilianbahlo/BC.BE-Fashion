@@ -1,0 +1,109 @@
+﻿OBJECT Page 6063 Contract Change Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Vertragsänderungsprotokoll;
+               ENU=Contract Change Log];
+    SourceTable=Table5967;
+    DataCaptionExpr=GetCaption;
+    SourceTableView=SORTING(Contract No.,Change No.)
+                    ORDER(Descending);
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bestandteil des Vertrags an, der geändert wurde.;
+                           ENU=Specifies the part of the contract that was changed.];
+                SourceExpr="Contract Part" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Änderungen des Vertrags an.;
+                           ENU=Specifies the type of change on the contract.];
+                SourceExpr="Type of Change" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Felds an, das geändert wurde.;
+                           ENU=Specifies the description of the field that was modified.];
+                SourceExpr="Field Description" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Inhalt des geänderten Felds an, nachdem die Änderung erfolgt ist.;
+                           ENU=Specifies the contents of the modified field after the change has taken place.];
+                SourceExpr="New Value" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Inhalt des geänderten Felds an, bevor die Änderung erfolgt ist.;
+                           ENU=Specifies the contents of the modified field before the change takes place.];
+                SourceExpr="Old Value" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der Änderung an.;
+                           ENU=Specifies the date of the change.];
+                SourceExpr="Date of Change" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels der Servicevertragszeile an, für die ein Protokollposten erstellt wurde.;
+                           ENU=Specifies the number of the item on the service contract line, for which a log entry was created.];
+                SourceExpr="Service Item No." }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Servicevertragszeile an, für die ein Protokollposten erstellt wurde.;
+                           ENU=Specifies the number of the service contract line for which a log entry was created.];
+                SourceExpr="Serv. Contract Line No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit der Änderung an.;
+                           ENU=Specifies the time of the change.];
+                SourceExpr="Time of Change" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die mit diesem Posten verknüpfte Benutzer-ID fest.;
+                           ENU=Specifies the user ID linked to this entry.];
+                SourceExpr="User ID" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetCaption@1() : Text[80];
+    VAR
+      ServContract@1000 : Record 5965;
+    BEGIN
+      IF NOT ServContract.GET("Contract Type","Contract No.") THEN
+        EXIT(STRSUBSTNO('%1',"Contract No."));
+
+      EXIT(STRSUBSTNO('%1 %2',"Contract No.",ServContract.Description));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,103 @@
+﻿OBJECT Page 9194 Madeira Rebranding Dialog
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vielen Dank!;
+               ENU=Thanks!];
+    PageType=NavigatePage;
+    OnQueryClosePage=BEGIN
+                       IF NOT TermsAndConditionsAccepted THEN
+                         ERROR(DialogNotConfirmedErr);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 11      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=ActionOK;
+                      CaptionML=[DEU=Schließen;
+                                 ENU=Close];
+                      ToolTipML=;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=TermsAndConditionsAccepted;
+                      InFooterBar=Yes;
+                      OnAction=BEGIN
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Group     ;
+                CaptionML=[DEU=Willkommen bei Dynamics 365 for Financials;
+                           ENU=Welcome to Dynamics 365 for Financials];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Vielen Dank für den Test von Dynamics 365 for Financials. Wir hoffen, Sie waren zufrieden und möchten den Dienst weiterhin zum Verwalten Ihrer Geschäftstätigkeiten verwenden.;
+                                     ENU=Thanks for evaluating Dynamics 365 for Financials. We hope you've enjoyed the experience and want to continue to use the service to manage your business.] }
+
+    { 7   ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Project "Madeira" wurde in Dynamics 365 for Financials umbenannt. Die Bedingungen wurden ebenfalls aktualisiert.;
+                                     ENU=This message is to inform you that Project "Madeira" has been rebranded, and is now called Dynamics 365 for Financials. The terms and conditions have also been updated.] }
+
+    { 6   ;1   ;Group     ;
+                Visible=ProductionCompanyOpened;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Sie führen momentan eine 30-tägige Testversion aus. Wenn Sie das Unternehmen nach Ablauf des Testzeitraums weiter verwenden möchten, müssen Sie Dynamics 365 for Financials kaufen.;
+                                     ENU=You are now running in a free 30-day trial period. To continue to use this company after the trial period expires, you will need to purchase Dynamics 365 for Financials.] }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Lesen Sie die Nutzungsbedingungen, und klicken Sie anschließend auf 'Schließen', um zu starten.;
+                                     ENU=To get going, read and accept the Terms & Conditions, and then choose Close.] }
+
+    { 4   ;1   ;Field     ;
+                ExtendedDatatype=URL;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=LinkLbl;
+                Editable=FALSE;
+                MultiLine=No;
+                OnDrillDown=BEGIN
+                              HYPERLINK(UrlTxt);
+                            END;
+
+                ShowCaption=No }
+
+    { 5   ;1   ;Field     ;
+                Name=TermsAndConditionsCheckBox;
+                CaptionML=[DEU=Ich akzeptiere die Nutzungsbedingungen;
+                           ENU=I accept the Terms & Conditions];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TermsAndConditionsAccepted }
+
+  }
+  CODE
+  {
+    VAR
+      LinkLbl@1001 : TextConst 'DEU=Bedingungen;ENU=Terms & Conditions';
+      UrlTxt@1002 : TextConst '@@@={locked};DEU="http://go.microsoft.com/fwlink/?LinkId=828977";ENU="http://go.microsoft.com/fwlink/?LinkId=828977"';
+      ProductionCompanyOpened@1003 : Boolean;
+      TermsAndConditionsAccepted@1000 : Boolean;
+      DialogNotConfirmedErr@1004 : TextConst 'DEU=Um fortzufahren, bestätigen Sie, dass Ihnen bekannt ist, dass Project ├Madeira─ ab sofort Microsoft Dynamics 365 for Financials heißt und sich die Nutzungsbedingungen geändert haben.;ENU=To continue, confirm you┬re aware that Project ├Madeira─ is now named Microsoft Dynamics 365 for Financials, and that the terms and conditions have changed.';
+
+    PROCEDURE SetProductionCompanyOpened@1(ProductionCompany@1000 : Boolean);
+    BEGIN
+      ProductionCompanyOpened := ProductionCompany;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,166 @@
+﻿OBJECT Page 5343 CRM Opportunity List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Microsoft Dynamics CRM-Verkaufschancen;
+               ENU=Microsoft Dynamics CRM Opportunities];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5343;
+    SourceTableView=SORTING(Name);
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Berichte,Dynamics CRM;
+                                ENU=New,Process,Reports,Dynamics CRM];
+    OnInit=BEGIN
+             CODEUNIT.RUN(CODEUNIT::"CRM Integration Management");
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 13      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 15      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics CRM;
+                                 ENU=Dynamics CRM] }
+      { 14      ;2   ;Action    ;
+                      Name=CRMGotoOpportunities;
+                      CaptionML=[DEU=Verkaufschance;
+                                 ENU=Opportunity];
+                      ToolTipML=[DEU=Gibt die Verkaufschance an, die mit dieser Dynamics CRM-Verkaufschance gekoppelt ist.;
+                                 ENU=Specifies the sales opportunity that is coupled to this Dynamics CRM opportunity.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Image=CoupledOpportunity;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                               BEGIN
+                                 HYPERLINK(CRMIntegrationManagement.GetCRMEntityUrlFromCRMID(DATABASE::"CRM Opportunity",OpportunityId));
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                OptionCaptionML=[DEU=Offen,Gewonnen,Verloren;
+                                 ENU=Open,Won,Lost];
+                ApplicationArea=#Suite;
+                SourceExpr=StateCode }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Statusgrund;
+                           ENU=Status Reason];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                OptionCaptionML=[DEU=" ,In Bearbeitung,Abwarten,Gewonnen,Storniert,Ausverkauft";
+                                 ENU=" ,In Progress,On Hold,Won,Canceled,Out-Sold"];
+                ApplicationArea=#Suite;
+                SourceExpr=StatusCode }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Thema;
+                           ENU=Topic];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=Name }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Erwartetes Abschlussdatum;
+                           ENU=Est. Close Date];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=EstimatedCloseDate }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Erwartete Umsätze;
+                           ENU=Est. Revenue];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=EstimatedValue }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Gesamtbetrag;
+                           ENU=Total Amount];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=TotalAmount }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Kontaktname;
+                           ENU=Contact Name];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=ParentContactIdName }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Account Name];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=ParentAccountIdName }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Wahrscheinlichkeit;
+                           ENU=Probability];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                ApplicationArea=#Suite;
+                SourceExpr=CloseProbability }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Bewertung;
+                           ENU=Rating];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                OptionCaptionML=[DEU=Heiß,Warm,Kalt;
+                                 ENU=Hot,Warm,Cold];
+                ApplicationArea=#Suite;
+                SourceExpr=OpportunityRatingCode }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Bedarf;
+                           ENU=Need];
+                ToolTipML=[DEU=Gibt Daten aus einem entsprechenden Feld in einer Microsoft Dynamics CRM-Einheit an. Weitere Informationen zu Microsoft Dynamics CRM finden Sie im Microsoft Dynamics CRM-Hilfecenter.;
+                           ENU=Specifies data from a corresponding field in a Microsoft Dynamics CRM entity. For more information about Microsoft Dynamics CRM, see Microsoft Dynamics CRM Help Center.];
+                OptionCaptionML=[DEU=" ,Muss haben,Sollte haben,Gut zu haben,Kein Bedarf";
+                                 ENU=" ,Must have,Should have,Good to have,No need"];
+                ApplicationArea=#Suite;
+                SourceExpr=Need }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

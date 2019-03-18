@@ -1,0 +1,91 @@
+﻿OBJECT Page 9181 Generic Chart Filters
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Generisches Diagramm - Filter;
+               ENU=Generic Chart Filters];
+    SourceTable=Table9181;
+    PageType=List;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the ID. This field is intended only for internal use.];
+                SourceExpr="Filter Field ID";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Filterfelds an.;
+                           ENU=Specifies the name of the filter field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Filter Field Name";
+                OnValidate=VAR
+                             DummyAggregation@1000 : 'None,Count,Sum,Min,Max,Avg';
+                           BEGIN
+                             GenericChartMgt.ValidateFieldColumn(
+                               TempGenericChartSetup,"Filter Field ID","Filter Field Name","Filter Field Name",0,TRUE,DummyAggregation);
+                           END;
+
+                OnLookup=BEGIN
+                           GenericChartMgt.RetrieveFieldColumn(TempGenericChartSetup,"Filter Field ID","Filter Field Name","Filter Field Name",0,TRUE);
+                         END;
+                          }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Filterwert an.;
+                           ENU=Specifies the filter value.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Filter Value" }
+
+  }
+  CODE
+  {
+    VAR
+      TempGenericChartSetup@1001 : TEMPORARY Record 9180;
+      GenericChartMgt@1002 : Codeunit 9180;
+
+    PROCEDURE SetFilters@1(VAR TempGenericChartFilter2@1000 : TEMPORARY Record 9181);
+    BEGIN
+      DELETEALL;
+      IF TempGenericChartFilter2.FIND('-') THEN
+        REPEAT
+          Rec := TempGenericChartFilter2;
+          INSERT;
+        UNTIL TempGenericChartFilter2.NEXT = 0;
+    END;
+
+    PROCEDURE GetFilters@2(VAR TempGenericChartFilter2@1000 : TEMPORARY Record 9181);
+    BEGIN
+      TempGenericChartFilter2.DELETEALL;
+      IF FIND('-') THEN
+        REPEAT
+          TempGenericChartFilter2 := Rec;
+          TempGenericChartFilter2.INSERT;
+        UNTIL NEXT = 0;
+    END;
+
+    PROCEDURE SetTempGenericChart@4(VAR TempGenericChartSetup2@1000 : TEMPORARY Record 9180);
+    BEGIN
+      TempGenericChartSetup := TempGenericChartSetup2;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

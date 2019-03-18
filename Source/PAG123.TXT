@@ -1,0 +1,210 @@
+﻿OBJECT Page 123 VAT Entries Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=MwSt.-Posten-Vorschau;
+               ENU=VAT Entries Preview];
+    SourceTable=Table254;
+    PageType=List;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Geschäftsbuchungsgruppe an, die beim Buchen des MwSt.-Postens verwendet wurde.;
+                           ENU=Specifies the code for the general business posting group that was used when the VAT entry was posted.];
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Produktbuchungsgruppe an, die beim Buchen des MwSt.-Postens verwendet wurde.;
+                           ENU=Specifies the code for the general product posting group that was used when the VAT entry was posted.];
+                SourceExpr="Gen. Prod. Posting Group";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Geschäftsbuchungsgruppencode an, der beim Buchen des Postens verwendet wurde.;
+                           ENU=Specifies the VAT business posting group code that was used when the entry was posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Produktbuchungsgruppencode an, der beim Buchen des Postens verwendet wurde.;
+                           ENU=Specifies the VAT product posting group code that was used when the entry was posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des MwSt.-Postens an.;
+                           ENU=Specifies the VAT entry's posting date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für diesen MwSt.-Posten diente.;
+                           ENU=Specifies the date on the document that provided the basis for this VAT entry.];
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des MwSt.-Postens an.;
+                           ENU=Specifies the document number on the VAT entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, zu der der MwSt.-Posten gehört.;
+                           ENU=Specifies the document type that the VAT entry belongs to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des MwSt.-Postens an.;
+                           ENU=Specifies the type of the VAT entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, aus dem der MwSt.-Betrag (der Betrag, der im Feld "Betrag" gezeigt wird) berechnet wurde.;
+                           ENU=Specifies the amount that the VAT amount (the amount shown in the Amount field) is calculated from.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Base }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des MwSt.-Postens in MW an.;
+                           ENU=Specifies the amount of the VAT entry in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
+                           ENU=Specifies the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
+                SourceExpr="VAT Difference";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, aus dem der MwSt.-Betrag berechnet wird, wenn Sie in einer zusätzlichen Berichtswährung buchen.;
+                           ENU=Specifies the amount that the VAT amount is calculated from if you post in an additional reporting currency.];
+                SourceExpr="Additional-Currency Base";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des MwSt.-Postens an. Der Betrag wird in der Berichtswährung angezeigt.;
+                           ENU=Specifies the amount of the VAT entry. The amount is in the additional reporting currency.];
+                SourceExpr="Additional-Currency Amount";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt (in Berichtswährung) die MwSt.-Differenz an, die entsteht, wenn Sie in einem Einkaufs- oder Verkaufsbeleg eine Korrektur des MwSt.-Betrags vornehmen.;
+                           ENU=Specifies (in the additional reporting currency) the VAT difference that arises when you make a correction to a VAT amount on a sales or purchase document.];
+                SourceExpr="Add.-Curr. VAT Difference";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Berechnungsart an, die beim Buchen dieses Postens verwendet wurde.;
+                           ENU=Specifies which VAT calculation type was used when this entry was posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Calculation Type" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit dem Posten verknüpfte Nummer des Debitors an, an den verkauft wurde, oder des Kreditors, von dem eingekauft wurde.;
+                           ENU=Specifies the number of the bill-to customer or pay-to vendor that the entry is linked to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to/Pay-to No." }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die USt-IdNr. des Debitors oder Kreditors an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the VAT registration number of the customer or vendor that the entry is linked to.];
+                SourceExpr="VAT Registration No.";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den "Verk. an/Eink. von Adresscode" an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the address code of the ship-to customer or order-from vendor that the entry is linked to.];
+                SourceExpr="Ship-to/Order Address Code";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Country/Region Code" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil eines Dreiecksgeschäfts war.;
+                           ENU=Specifies whether the entry was part of a 3-party trade.];
+                SourceExpr="EU 3-Party Trade" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der MwSt.-Posten durch die Stapelverarbeitung "MwSt. abrechnen und buchen" geschlossen wurde.;
+                           ENU=Specifies whether the VAT entry has been closed by the Calc. and Post VAT Settlement batch job.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Closed }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer des MwSt.-Postens an, der den Posten geschlossen hat, wenn der MwSt.-Posten über die Stapelverarbeitung "MwSt. abrechnen und buchen" geschlossen wurde.;
+                           ENU=Specifies the number of the VAT entry that has closed the entry, if the VAT entry was closed with the Calc. and Post VAT Settlement batch job.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Closed by Entry No." }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die interne Referenznummer für die Zeile an.;
+                           ENU=Specifies the internal reference number for the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Internal Ref. No." }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Posten Teil einer Stornotransaktion war.;
+                           ENU=Specifies if the entry has been part of a reverse transaction.];
+                SourceExpr=Reversed;
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Korrekturpostens an. Wenn das Feld eine Nummer angibt, kann der Posten nicht wieder storniert werden.;
+                           ENU=Specifies the number of the correcting entry. If the field Specifies a number, the entry cannot be reversed again.];
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des ursprünglichen Postens an, der durch die Stornotransaktion rückgängig gemacht wurde.;
+                           ENU=Specifies the number of the original entry that was undone by the reverse transaction.];
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob dieser MwSt.-Posten in den regelmäßigen MwSt.-Erklärungen als Dienstleistung angegeben werden soll.;
+                           ENU=Specifies if this VAT entry is to be reported as a service in the periodic VAT reports.];
+                SourceExpr="EU Service";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    PROCEDURE Set@1(VAR TempVATEntry@1000 : TEMPORARY Record 254);
+    BEGIN
+      IF TempVATEntry.FINDSET THEN
+        REPEAT
+          Rec := TempVATEntry;
+          INSERT;
+        UNTIL TempVATEntry.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

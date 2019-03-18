@@ -1,0 +1,264 @@
+﻿OBJECT Page 2500 Extension Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Erweiterungsverwaltung;
+               ENU=Extension Management];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table2000000160;
+    SourceTableView=SORTING(Name)
+                    ORDER(Ascending)
+                    WHERE(Name=FILTER(<>_Exclude_*));
+    PageType=List;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Details,Verwalten;
+                                ENU=New,Process,Report,Details,Manage];
+    OnInit=VAR
+             PermissionManager@1000 : Codeunit 9002;
+           BEGIN
+             IsSaaS := PermissionManager.SoftwareAsAService;
+           END;
+
+    OnOpenPage=BEGIN
+                 ActionsEnabled := FALSE;
+                 IF IsSaaS THEN BEGIN
+                   CurrPage.CAPTION(SaaSCaptionTxt);
+                   SETFILTER(Installed,'%1',TRUE);
+                 END
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ActionsEnabled := TRUE;
+                       VersionDisplay :=
+                         STRSUBSTNO(
+                           VersionFormatTxt,
+                           NavExtensionInstallationMgmt.GetVersionDisplayString("Version Major","Version Minor","Version Build","Version Revision"));
+
+                       Style := FALSE;
+                       PublisherOrStatus := Publisher;
+                       IF NOT IsSaaS THEN BEGIN
+                         PublisherOrStatus := NavExtensionInstallationMgmt.GetExtensionInstalledDisplayString("Package ID");
+                         Style := NavExtensionInstallationMgmt.IsInstalled("Package ID");
+                       END;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 11      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 13      ;1   ;ActionGroup;
+                      Visible=False;
+                      Enabled=False }
+      { 9       ;2   ;Action    ;
+                      Name=Install;
+                      CaptionML=[DEU=Installieren;
+                                 ENU=Install];
+                      ToolTipML=[DEU=Installieren Sie die Erweiterung für den aktuellen Tenant.;
+                                 ENU=Install the extension for the current tenant.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=NOT IsSaaS;
+                      Enabled=ActionsEnabled AND NOT IsSaaS;
+                      Image=NewRow;
+                      PromotedCategory=Category5;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 IF NavExtensionInstallationMgmt.IsInstalled("Package ID") THEN BEGIN
+                                   MESSAGE(AlreadyInstalledMsg,Name);
+                                   EXIT;
+                                 END;
+
+                                 RunOldExtensionInstallation;
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      Name=Uninstall;
+                      CaptionML=[DEU=Deinstallieren;
+                                 ENU=Uninstall];
+                      ToolTipML=[DEU=Entfernen Sie die Erweiterung aus dem aktuellen Tenant.;
+                                 ENU=Remove the extension from the current tenant.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=ActionsEnabled;
+                      Image=RemoveLine;
+                      PromotedCategory=Category5;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 IF NOT NavExtensionInstallationMgmt.IsInstalled("Package ID") THEN BEGIN
+                                   MESSAGE(AlreadyUninstalledMsg,Name);
+                                   EXIT;
+                                 END;
+
+                                 RunOldExtensionInstallation;
+                               END;
+                                }
+      { 16      ;2   ;Action    ;
+                      Name=LearnMore;
+                      CaptionML=[DEU=Weitere Informationen;
+                                 ENU=Learn More];
+                      ToolTipML=[DEU=Zeigt Informationen vom Erweiterungsanbieter an.;
+                                 ENU=View information from the extension provider.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=ActionsEnabled;
+                      Image=Info;
+                      PromotedCategory=Category5;
+                      Scope=Repeater;
+                      OnAction=BEGIN
+                                 HYPERLINK(Help);
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Name=Refresh;
+                      CaptionML=[DEU=Aktualisieren;
+                                 ENU=Refresh];
+                      ToolTipML=[DEU=Aktualisieren Sie die Liste der Erweiterungen.;
+                                 ENU=Refresh the list of extensions.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=RefreshLines;
+                      PromotedCategory=Category5;
+                      OnAction=BEGIN
+                                 ActionsEnabled := FALSE;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      Name=Extension Marketplace;
+                      CaptionML=[DEU=Marketplace für Erweiterungen;
+                                 ENU=Extension Marketplace];
+                      ToolTipML=[DEU=Durchsuchen Sie den Marketplace nach neuen Erweiterungen, die installiert werden können.;
+                                 ENU=Browse the extension marketplace for new extensions to install.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=IsSaaS;
+                      Enabled=IsSaaS;
+                      PromotedIsBig=Yes;
+                      Image=NewItem;
+                      PromotedCategory=Category5;
+                      OnAction=VAR
+                                 ExtensionMarketplace@1000 : Page 2502;
+                               BEGIN
+                                 ExtensionMarketplace.RUN;
+                                 IF ExtensionMarketplace.EDITABLE = FALSE THEN
+                                   CurrPage.UPDATE;
+                               END;
+                                }
+      { 15      ;1   ;ActionGroup;
+                      Name=Manage;
+                      CaptionML=[DEU=Verwalten;
+                                 ENU=Manage] }
+      { 10      ;2   ;Action    ;
+                      Name=View;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Zeigt Erweiterungsdetails an.;
+                                 ENU=View extension details.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=NOT IsSaaS;
+                      Enabled=ActionsEnabled;
+                      Image=View;
+                      PromotedCategory=Category4;
+                      RunPageMode=View;
+                      OnAction=BEGIN
+                                 RunOldExtensionInstallation;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 6   ;2   ;Field     ;
+                Name=Logo;
+                CaptionML=[DEU=Logo;
+                           ENU=Logo];
+                ToolTipML=[DEU=Gibt das Logo der Erweiterung an, wie etwa das Logo des Dienstanbieters.;
+                           ENU=Specifies the logo of the extension, such as the logo of the service provider.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Logo }
+
+    { 4   ;2   ;Field     ;
+                Name=AdditionalInfo;
+                CaptionML=[DEU=AdditionalInfo;
+                           ENU=AdditionalInfo];
+                ToolTipML=[DEU=Gibt die Person oder das Unternehmen an, das die Erweiterung erstellt hat.;
+                           ENU=Specifies the person or company that created the extension.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PublisherOrStatus;
+                Style=Favorable;
+                StyleExpr=Style }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Erweiterung an.;
+                           ENU=Specifies the name of the extension.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Abstandhalter für den Anzeigemodus "Ziegel" fest.;
+                           ENU=Specifies a spacer for 'Brick' view mode.];
+                ApplicationArea=#Basic,#Suite;
+                Visible=IsSaaS;
+                Enabled=IsSaaS;
+                HideValue=TRUE;
+                Style=Favorable;
+                StyleExpr=TRUE }
+
+    { 8   ;2   ;Field     ;
+                Name=Version;
+                CaptionML=[DEU=Version;
+                           ENU=Version];
+                ToolTipML=[DEU=Gibt die Version der Erweiterung an.;
+                           ENU=Specifies the version of the extension.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=VersionDisplay }
+
+  }
+  CODE
+  {
+    VAR
+      VersionFormatTxt@1000 : TextConst '@@@="v=version abbr, %1=Version string";DEU=v. %1;ENU=v. %1';
+      NavExtensionInstallationMgmt@1002 : Codeunit 2500;
+      PublisherOrStatus@1004 : Text;
+      VersionDisplay@1009 : Text;
+      ActionsEnabled@1006 : Boolean;
+      IsSaaS@1001 : Boolean;
+      SaaSCaptionTxt@1003 : TextConst '@@@=The caption to display when on SaaS;DEU=Installierte Erweiterungen;ENU=Installed Extensions';
+      Style@1005 : Boolean;
+      AlreadyInstalledMsg@1007 : TextConst '@@@="%1 = name of extension";DEU=Die Erweiterung %1 ist bereits installiert.;ENU=The extension %1 is already installed.';
+      AlreadyUninstalledMsg@1008 : TextConst '@@@="%1 = name of extension.";DEU=Die Erweiterung %1 ist nicht installiert.;ENU=The extension %1 is not installed.';
+
+    LOCAL PROCEDURE RunOldExtensionInstallation@16();
+    VAR
+      ExtensionDetails@1000 : Page 2501;
+    BEGIN
+      ExtensionDetails.SETRECORD(Rec);
+      ExtensionDetails.RUN;
+      IF ExtensionDetails.EDITABLE = FALSE THEN
+        CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

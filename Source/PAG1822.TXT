@@ -1,0 +1,86 @@
+﻿OBJECT Page 1822 Setup and Help Resource Visual
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einrichtung und Hilferessourcen;
+               ENU=Setup and Help Resources];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table1803;
+    SourceTableView=SORTING(Order,Visible)
+                    WHERE(Visible=CONST(Yes));
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Details;
+                                ENU=New,Process,Report,Details];
+    OnOpenPage=BEGIN
+                 SETRANGE(Parent,0);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;ActionGroup;
+                      Name=Manage;
+                      CaptionML=[DEU=Verwalten;
+                                 ENU=Manage] }
+      { 6       ;2   ;Action    ;
+                      Name=View;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Zeigt Erweiterungsdetails an.;
+                                 ENU=View extension details.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Category4;
+                      RunPageMode=View;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item Type" }
+
+    { 4   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name;
+                OnDrillDown=BEGIN
+                              Navigate;
+                            END;
+                             }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Icon }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

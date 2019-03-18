@@ -1,0 +1,94 @@
+﻿OBJECT Table 5525 Manufacturing User Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.09.14;
+    Time=12:00:00;
+    Version List=NAVW18.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Produktion Benutzervorlage;
+               ENU=Manufacturing User Template];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnValidate=VAR
+                                                                UserMgt@1000 : Codeunit 418;
+                                                              BEGIN
+                                                                UserMgt.ValidateUserID("User ID");
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 2   ;   ;Create Purchase Order;Option       ;AccessByPermission=TableData 120=R;
+                                                   CaptionML=[DEU=Bestellung erstellen;
+                                                              ENU=Create Purchase Order];
+                                                   OptionCaptionML=[DEU=" ,Bestellungen erst.,Bestellungen erst. & drucken,In Best.-Vorschlag kopieren";
+                                                                    ENU=" ,Make Purch. Orders,Make Purch. Orders & Print,Copy to Req. Wksh"];
+                                                   OptionString=[ ,Make Purch. Orders,Make Purch. Orders & Print,Copy to Req. Wksh] }
+    { 3   ;   ;Create Production Order;Option     ;CaptionML=[DEU=Fertigungsauftrag erstellen;
+                                                              ENU=Create Production Order];
+                                                   OptionCaptionML=[DEU=" ,Geplant,Fest geplant,Fest geplant & drucken,In Best.-Vorschlag kopieren";
+                                                                    ENU=" ,Planned,Firm Planned,Firm Planned & Print,Copy to Req. Wksh"];
+                                                   OptionString=[ ,Planned,Firm Planned,Firm Planned & Print,Copy to Req. Wksh] }
+    { 4   ;   ;Create Transfer Order;Option       ;AccessByPermission=TableData 5740=R;
+                                                   CaptionML=[DEU=Umlagerungsauftrag erstellen;
+                                                              ENU=Create Transfer Order];
+                                                   OptionCaptionML=[DEU=" ,Umlag.-Aufträge erstellen,Umlag.-Auftrag erstellen & drucken,In Best.-Vorschlag kopieren";
+                                                                    ENU=" ,Make Trans. Orders,Make Trans. Order & Print,Copy to Req. Wksh"];
+                                                   OptionString=[ ,Make Trans. Orders,Make Trans. Order & Print,Copy to Req. Wksh] }
+    { 5   ;   ;Create Assembly Order;Option       ;AccessByPermission=TableData 90=R;
+                                                   CaptionML=[DEU=Montageauftrag erstellen;
+                                                              ENU=Create Assembly Order];
+                                                   OptionCaptionML=[DEU=" ,Montageaufträge erstellen,Montageaufträge erstellen und drucken";
+                                                                    ENU=" ,Make Assembly Orders,Make Assembly Orders & Print"];
+                                                   OptionString=[ ,Make Assembly Orders,Make Assembly Orders & Print] }
+    { 11  ;   ;Purchase Req. Wksh. Template;Code10;TableRelation="Req. Wksh. Template";
+                                                   CaptionML=[DEU=Eink.-Bestellvorschlagsvorlage;
+                                                              ENU=Purchase Req. Wksh. Template] }
+    { 12  ;   ;Purchase Wksh. Name ;Code10        ;TableRelation="Requisition Wksh. Name".Name WHERE (Worksheet Template Name=FIELD(Purchase Req. Wksh. Template));
+                                                   CaptionML=[DEU=Eink.-Bestellvorschlagsname;
+                                                              ENU=Purchase Wksh. Name] }
+    { 15  ;   ;Prod. Req. Wksh. Template;Code10   ;TableRelation="Req. Wksh. Template";
+                                                   CaptionML=[DEU=Prod.-Bestellvorschlagsvorlage;
+                                                              ENU=Prod. Req. Wksh. Template] }
+    { 16  ;   ;Prod. Wksh. Name    ;Code10        ;TableRelation="Requisition Wksh. Name".Name WHERE (Worksheet Template Name=FIELD(Prod. Req. Wksh. Template));
+                                                   CaptionML=[DEU=Prod.-Bestellvorschlagsname;
+                                                              ENU=Prod. Wksh. Name] }
+    { 19  ;   ;Transfer Req. Wksh. Template;Code10;TableRelation="Req. Wksh. Template";
+                                                   CaptionML=[DEU=Umlag.-Bestellvorschlagsvorlage;
+                                                              ENU=Transfer Req. Wksh. Template] }
+    { 20  ;   ;Transfer Wksh. Name ;Code10        ;TableRelation="Requisition Wksh. Name".Name WHERE (Worksheet Template Name=FIELD(Transfer Req. Wksh. Template));
+                                                   CaptionML=[DEU=Umlag.-Bestellvorschlagsname;
+                                                              ENU=Transfer Wksh. Name] }
+    { 21  ;   ;Make Orders         ;Option        ;CaptionML=[DEU=Aufträge erstellen;
+                                                              ENU=Make Orders];
+                                                   OptionCaptionML=[DEU=Aktive Zeile,Aktiver Auftrag,Alle Zeilen;
+                                                                    ENU=The Active Line,The Active Order,All Lines];
+                                                   OptionString=The Active Line,The Active Order,All Lines }
+  }
+  KEYS
+  {
+    {    ;User ID                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

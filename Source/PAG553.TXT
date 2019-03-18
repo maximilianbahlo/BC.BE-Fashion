@@ -1,0 +1,163 @@
+﻿OBJECT Page 553 VAT Rate Change Log Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Protokollposten für MwSt.-Satz-Änderung;
+               ENU=VAT Rate Change Log Entries];
+    SourceTable=Table552;
+    SourceTableView=SORTING(Entry No.);
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Table Caption")
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 18      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 14      ;2   ;Action    ;
+                      Name=Show;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Anzeigen;
+                                 ENU=&Show];
+                      Promoted=Yes;
+                      Image=View;
+                      OnAction=VAR
+                                 SalesHeader@1002 : Record 36;
+                                 SalesLine@1008 : Record 37;
+                                 PurchaseHeader@1010 : Record 38;
+                                 PurchaseLine@1009 : Record 39;
+                                 ServiceHeader@1012 : Record 5900;
+                                 ServiceLine@1011 : Record 5902;
+                                 PageManagement@1000 : Codeunit 700;
+                                 RecRef@1001 : RecordRef;
+                               BEGIN
+                                 IF FORMAT("Record ID") = '' THEN
+                                   EXIT;
+                                 IF NOT RecRef.GET("Record ID") THEN
+                                   ERROR(Text0002);
+                                 CASE "Table ID" OF
+                                   DATABASE::"Sales Header",
+                                   DATABASE::"Purchase Header",
+                                   DATABASE::"Gen. Journal Line",
+                                   DATABASE::Item,
+                                   DATABASE::"G/L Account",
+                                   DATABASE::"Item Category",
+                                   DATABASE::"Item Charge",
+                                   DATABASE::Resource:
+                                     PageManagement.PageRunModal(RecRef);
+                                   DATABASE::"Sales Line":
+                                     BEGIN
+                                       RecRef.SETTABLE(SalesLine);
+                                       SalesHeader.GET(SalesLine."Document Type",SalesLine."Document No.");
+                                       PageManagement.PageRunModal(SalesHeader);
+                                     END;
+                                   DATABASE::"Purchase Line":
+                                     BEGIN
+                                       RecRef.SETTABLE(PurchaseLine);
+                                       PurchaseHeader.GET(PurchaseLine."Document Type",PurchaseLine."Document No.");
+                                       PageManagement.PageRunModal(PurchaseHeader);
+                                     END;
+                                   DATABASE::"Service Line":
+                                     BEGIN
+                                       RecRef.SETTABLE(ServiceLine);
+                                       ServiceHeader.GET(ServiceLine."Document Type",ServiceLine."Document No.");
+                                       PageManagement.PageRunModal(ServiceHeader);
+                                     END;
+                                   ELSE
+                                     MESSAGE(Text0001);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer an.;
+                           ENU=Specifies the entry number.];
+                SourceExpr="Entry No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabelle an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the table. This field is intended only for internal use.];
+                SourceExpr="Table ID";
+                Visible=False }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabelle an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the table. This field is intended only for internal use.];
+                SourceExpr="Table Caption";
+                Visible=False }
+
+    { 6   ;2   ;Field     ;
+                Name=Record Identifier;
+                CaptionML=[DEU=Datensatzkennzeichen;
+                           ENU=Record Identifier];
+                SourceExpr=FORMAT("Record ID") }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Produktbuchungsgruppe vor der Konvertierung des MwSt.-Satzes fest.;
+                           ENU=Specifies the general product posting group before the VAT rate change conversion.];
+                SourceExpr="Old Gen. Prod. Posting Group" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die neue Produktbuchungsgruppe nach der Konvertierung des MwSt.-Satzes fest.;
+                           ENU=Specifies the new general product posting group after the VAT rate change conversion.];
+                SourceExpr="New Gen. Prod. Posting Group" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die MwSt.-Produktbuchungsgruppe vor der Konvertierung des MwSt.-Satzes fest.;
+                           ENU=Specifies the VAT product posting group before the VAT rate change conversion.];
+                SourceExpr="Old VAT Prod. Posting Group" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die neue MwSt.-Produktbuchungsgruppe nach der Konvertierung des MwSt.-Satzes fest.;
+                           ENU=Specifies the new VAT product posting group after the VAT rate change conversion.];
+                SourceExpr="New VAT Prod. Posting Group" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung für die Konvertierung des MwSt.-Satzes an.;
+                           ENU=Specifies the description for the VAT rate change conversion.];
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Konvertierung des MwSt.-Satzes an.;
+                           ENU=Specifies the status of the VAT rate change conversion.];
+                SourceExpr=Converted }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Protokollposten für MwSt.-Satzänderung erstellt wurde.;
+                           ENU=Specifies the date when the VAT rate change log entry was created.];
+                SourceExpr="Converted Date" }
+
+  }
+  CODE
+  {
+    VAR
+      Text0001@1000 : TextConst 'DEU=Suchen Sie nach den Seiten, um diesen Posten anzuzeigen.;ENU=Search for the pages to see this entry.';
+      Text0002@1001 : TextConst 'DEU=Der zugehörige Posten wurde gebucht oder gelöscht.;ENU=The related entry has been posted or deleted.';
+
+    BEGIN
+    END.
+  }
+}
+

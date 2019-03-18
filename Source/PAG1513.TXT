@@ -1,0 +1,152 @@
+﻿OBJECT Page 1513 Notification Schedule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benachrichtigungsplan;
+               ENU=Notification Schedule];
+    InsertAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table1513;
+    PageType=Card;
+    ShowFilter=No;
+    OnOpenPage=BEGIN
+                 IF HASFILTER THEN
+                   IF NOT FINDFIRST THEN
+                     NewRecord(GETRANGEMIN("User ID"),GETRANGEMIN("Notification Type"));
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 15  ;1   ;Group     ;
+                Name=Recurrence Pattern;
+                CaptionML=[DEU=Serienmuster;
+                           ENU=Recurrence Pattern];
+                GroupType=Group }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Serienmuster an, in dem der Benutzer Benachrichtigungen erhält. Der Wert in diesem Feld wird im Feld "Plan" im Fenster "Benachrichtigungssystem Einrichtung" angezeigt.;
+                           ENU=Specifies the recurrence pattern in which the user receives notifications. The value in this field is displayed in the Schedule field in the Notification Setup window.];
+                ApplicationArea=#Suite;
+                SourceExpr=Recurrence;
+                OnValidate=BEGIN
+                             IF Recurrence = Recurrence::Daily THEN
+                               VALIDATE("Daily Frequency","Daily Frequency");
+                           END;
+                            }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, zu welcher Uhrzeit der Benutzer Benachrichtigungen erhält, wenn der Wert im Feld "Wiederholung" nicht "Sofort" lautet.;
+                           ENU=Specifies what time of the day the user receives notifications when the value in the Recurrence field is different from Instantly..];
+                ApplicationArea=#Suite;
+                SourceExpr=Time;
+                Enabled=Recurrence <> Recurrence::Instantly }
+
+    { 16  ;1   ;Group     ;
+                Name=Daily;
+                CaptionML=[DEU=Täglich;
+                           ENU=Daily];
+                Visible=Recurrence = Recurrence::Daily;
+                GroupType=Group }
+
+    { 2   ;2   ;Field     ;
+                Name=Frequency;
+                CaptionML=[DEU=Häufigkeit;
+                           ENU=Frequency];
+                ToolTipML=[DEU=Gibt an, an welcher Art von Tagen der Benutzer Benachrichtigungen erhält, wenn der Wert im Feld "Wiederholung" "Täglich" lautet. Wählen Sie "Werktag" aus, um an jedem Arbeitstag der Woche Benachrichtigungen zu erhalten. Wählen Sie "Täglich" aus, um an jedem Wochentag einschließlich der Wochenenden Benachrichtigungen zu erhalten.;
+                           ENU=Specifies on which type of days the user receives notifications when the value in the Recurrence field is Daily. Select Weekday to receive notifications every work day of the week. Select Daily to receive notifications every day of the week, including weekends.];
+                ApplicationArea=#Suite;
+                SourceExpr="Daily Frequency" }
+
+    { 14  ;1   ;Group     ;
+                Name=Weekly;
+                CaptionML=[DEU=Wöchentlich;
+                           ENU=Weekly];
+                Visible=Recurrence = Recurrence::Weekly;
+                Enabled=TRUE;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer montags Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Mondays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Monday }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer dienstags Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Tuesdays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Tuesday }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer mittwochs Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Wednesdays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Wednesday }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer donnerstags Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Thursdays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Thursday }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer freitags Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Fridays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Friday }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer samstags Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Saturdays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Saturday }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer sonntags Benachrichtigungen erhält.;
+                           ENU=Specifies that the user receives notifications on Sundays.];
+                ApplicationArea=#Suite;
+                SourceExpr=Sunday }
+
+    { 12  ;1   ;Group     ;
+                Name=Monthly;
+                CaptionML=[DEU=Monatlich;
+                           ENU=Monthly];
+                Visible=Recurrence = Recurrence::Monthly;
+                GroupType=Group }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Benachrichtigungsdatum;
+                           ENU=Notification Date];
+                ToolTipML=[DEU=Gibt an, dass der Benutzer einmal im Monat an dem Tag in diesem Feld Benachrichtigungen erhält, wenn der Wert im Feld "Tag des Monats" "Benutzerdefiniert" lautet.;
+                           ENU=Specifies that the user receives notifications once a month on the date in this field when the value in the Date of Month field is Custom.];
+                ApplicationArea=#Suite;
+                SourceExpr="Monthly Notification Date" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Benutzer am ersten, letzten oder an einem bestimmten Tag des Monats Benachrichtigungen erhält. Wählen Sie "Benutzerdefiniert" aus, um einen bestimmten Tag im Feld "Monatliches Benachrichtigungsdatum" anzugeben.;
+                           ENU=Specifies that the user receives notifications on the first, last, or a specific date of the month. Select Custom to specify a specific day in the Monthly Notification Date field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Date of Month";
+                MinValue=1;
+                MaxValue=31;
+                Editable="Monthly Notification Date" = "Monthly Notification Date"::Custom }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,80 @@
+﻿OBJECT Page 9072 IT Operations Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9059;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Date Filter2",'<=%1',CREATEDATETIME(TODAY,0T));
+                 SETFILTER("Date Filter3",'>%1',CREATEDATETIME(TODAY,0T));
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Verwaltung;
+                           ENU=Administration];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 12      ;0   ;Action    ;
+                                  CaptionML=[DEU=Karte für Aufgabenwarteschlangenposten bearbeiten;
+                                             ENU=Edit Job Queue Entry Card];
+                                  RunObject=Page 673 }
+                  { 13      ;0   ;Action    ;
+                                  CaptionML=[DEU=Benutzereinrichtung bearbeiten;
+                                             ENU=Edit User Setup];
+                                  RunObject=Page 119 }
+                  { 14      ;0   ;Action    ;
+                                  CaptionML=[DEU=Migrationsübersicht bearbeiten;
+                                             ENU=Edit Migration Overview];
+                                  RunObject=Page 8614 }
+                }
+                 }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Aufgabenwarteschlangenposten an, die im Rollencenter im Verwaltungsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of job queue entries that are displayed in the Administration Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Job Queue Entries Until Today";
+                DrillDownPageID=Job Queue Entries }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Periodennummer der Belege an, die im Rollencenter im Verwaltungsstapel angezeigt werden.;
+                           ENU=Specifies the period number of the documents that are displayed in the Administration Cue on the Role Center.];
+                SourceExpr="User Posting Period";
+                DrillDownPageID=User Setup }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Periodennummer der Nummernserie für die Belege an, die im Rollencenter im Verwaltungsstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the period number of the number series for the documents that are displayed in the Administration Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="No. Series Period";
+                DrillDownPageID=No. Series Lines }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

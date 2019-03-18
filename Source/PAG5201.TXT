@@ -1,0 +1,263 @@
+﻿OBJECT Page 5201 Employee List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Mitarbeiterübersicht;
+               ENU=Employee List];
+    SourceTable=Table5200;
+    PageType=List;
+    CardPageID=Employee Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 33      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Mitarbeiter;
+                                 ENU=E&mployee];
+                      Image=Employee }
+      { 43      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5222;
+                      RunPageLink=Table Name=CONST(Employee),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 20      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 184     ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
+                                 ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5200),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 19      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 Employee@1001 : Record 5200;
+                                 DefaultDimMultiple@1002 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Employee);
+                                 DefaultDimMultiple.SetMultiEmployee(Employee);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 44      ;2   ;Action    ;
+                      CaptionML=[DEU=Bi&ld;
+                                 ENU=&Picture];
+                      RunObject=Page 5202;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=Picture }
+      { 45      ;2   ;Action    ;
+                      Name=AlternativeAddresses;
+                      CaptionML=[DEU=Al&ternative Adressen;
+                                 ENU=&Alternative Addresses];
+                      RunObject=Page 5204;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Addresses }
+      { 46      ;2   ;Action    ;
+                      CaptionML=[DEU=V&erwandte;
+                                 ENU=&Relatives];
+                      RunObject=Page 5209;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Relatives }
+      { 47      ;2   ;Action    ;
+                      CaptionML=[DEU=&Personalaustattung Zuordnung;
+                                 ENU=Mi&sc. Article Information];
+                      RunObject=Page 5219;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Filed }
+      { 48      ;2   ;Action    ;
+                      CaptionML=[DEU=&Vertraulich Zuordnung;
+                                 ENU=Co&nfidential Information];
+                      RunObject=Page 5221;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Lock }
+      { 49      ;2   ;Action    ;
+                      CaptionML=[DEU=&Qualifikationen;
+                                 ENU=Q&ualifications];
+                      RunObject=Page 5206;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Certificate }
+      { 50      ;2   ;Action    ;
+                      CaptionML=[DEU=&Abwesenheiten;
+                                 ENU=A&bsences];
+                      RunObject=Page 5211;
+                      RunPageLink=Employee No.=FIELD(No.);
+                      Image=Absence }
+      { 51      ;2   ;Separator  }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=A&bwesenheiten nach Kategorien;
+                                 ENU=Absences by Ca&tegories];
+                      RunObject=Page 5226;
+                      RunPageLink=No.=FIELD(No.),
+                                  Employee No. Filter=FIELD(No.);
+                      Image=AbsenceCategory }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=Personala&usstattung Matrix;
+                                 ENU=Misc. Articles &Overview];
+                      RunObject=Page 5228;
+                      Image=FiledOverview }
+      { 56      ;2   ;Action    ;
+                      CaptionML=[DEU=Vertraulic&h Zuordnung Matrix;
+                                 ENU=Con&fidential Info. Overview];
+                      RunObject=Page 5229;
+                      Image=ConfidentialOverview }
+      { 57      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 58      ;1   ;Action    ;
+                      CaptionML=[DEU=Abwesenheitsregistrierung;
+                                 ENU=Absence Registration];
+                      RunObject=Page 5212;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Absence;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
+                           ENU=Specifies a number for the employee.];
+                SourceExpr="No." }
+
+    { 17  ;2   ;Field     ;
+                Name=FullName;
+                CaptionML=[DEU=Vollständiger Name;
+                           ENU=Full Name];
+                ToolTipML=[DEU=Gibt den vollständigen Namen des Mitarbeiters an.;
+                           ENU=Specifies the full name of the employee.];
+                SourceExpr=FullName }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Vornamen des Mitarbeiters an.;
+                           ENU=Specifies the employee's first name.];
+                SourceExpr="First Name";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zweiten Vornamen des Mitarbeiters an.;
+                           ENU=Specifies the employee's middle name.];
+                SourceExpr="Middle Name";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nachnamen des Mitarbeiters an.;
+                           ENU=Specifies the employee's last name.];
+                SourceExpr="Last Name";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Initialen des Mitarbeiters an.;
+                           ENU=Specifies the employee's initials.];
+                SourceExpr=Initials;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Titel des Mitarbeiters an.;
+                           ENU=Specifies the employee's job title.];
+                SourceExpr="Job Title" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 84  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode an.;
+                           ENU=Specifies the country/region code.];
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Durchwahl des Mitarbeiters an.;
+                           ENU=Specifies the employee's telephone extension.];
+                SourceExpr=Extension }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Mitarbeiters an.;
+                           ENU=Specifies the employee's telephone number.];
+                SourceExpr="Phone No.";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mobiltelefonnummer des Mitarbeiters an.;
+                           ENU=Specifies the employee's mobile telephone number.];
+                SourceExpr="Mobile Phone No.";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Mitarbeiters an.;
+                           ENU=Specifies the employee's email address.];
+                SourceExpr="E-Mail";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Statistikgruppencode an, der dem Mitarbeiter zu Statistikzwecken zugewiesen wird.;
+                           ENU=Specifies a statistics group code to assign to the employee for statistical purposes.];
+                SourceExpr="Statistics Group Code";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Ressourcennummer für den Mitarbeiter an, wenn der Mitarbeiter eine Ressource in der Ressourcenplanung ist.;
+                           ENU=Specifies a resource number for the employee, if the employee is a resource in Resources Planning.];
+                SourceExpr="Resource No.";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Suchnamen für den Mitarbeiter an.;
+                           ENU=Specifies a search name for the employee.];
+                SourceExpr="Search Name" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Bemerkung für diesen Posten eingegeben wurde.;
+                           ENU=Specifies if a comment has been entered for this entry.];
+                SourceExpr=Comment }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

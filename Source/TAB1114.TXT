@@ -1,0 +1,49 @@
+﻿OBJECT Table 1114 Cost Budget Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kostenbudgetpuffer;
+               ENU=Cost Budget Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Cost Type No.       ;Code20        ;TableRelation="Cost Type";
+                                                   CaptionML=[DEU=Kostenartnr.;
+                                                              ENU=Cost Type No.] }
+    { 2   ;   ;Budget Name         ;Code10        ;TableRelation="Cost Budget Name";
+                                                   CaptionML=[DEU=Budgetname;
+                                                              ENU=Budget Name] }
+    { 3   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date];
+                                                   ClosingDates=Yes }
+    { 4   ;   ;Cost Center Code    ;Code20        ;TableRelation="Cost Center";
+                                                   CaptionML=[DEU=Kostenstellencode;
+                                                              ENU=Cost Center Code] }
+    { 5   ;   ;Cost Object Code    ;Code20        ;TableRelation="Cost Object";
+                                                   CaptionML=[DEU=Kostenträgercode;
+                                                              ENU=Cost Object Code] }
+    { 6   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount] }
+  }
+  KEYS
+  {
+    {    ;Cost Type No.,Cost Center Code,Cost Object Code,Date;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

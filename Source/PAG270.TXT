@@ -1,0 +1,59 @@
+﻿OBJECT Page 270 Online Bank Accounts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Auswählen, welches Bankkonto eingerichtet werden soll;
+               ENU=Select which bank account to set up];
+    SourceTable=Table777;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                InstructionalTextML=[DEU=Wählt aus, welches Bankkonto eingerichtet werden soll.;
+                                     ENU=Select which bank account to set up.] }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bankkontocode an.;
+                           ENU=Specifies the bank account code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Account No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bankkontonamen an.;
+                           ENU=Specifies the bank account name.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetRecs@1(VAR OnlineBankAccLink@1000 : Record 777);
+    BEGIN
+      OnlineBankAccLink.RESET;
+      OnlineBankAccLink.FINDSET;
+      REPEAT
+        Rec := OnlineBankAccLink;
+        INSERT;
+      UNTIL OnlineBankAccLink.NEXT = 0
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

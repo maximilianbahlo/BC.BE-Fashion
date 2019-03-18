@@ -1,0 +1,44 @@
+﻿OBJECT Table 2000000189 Tenant License State
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Status der Tenant-Lizenz;
+               ENU=Tenant License State];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Start Date          ;DateTime      ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 2   ;   ;End Date            ;DateTime      ;CaptionML=[DEU=Enddatum;
+                                                              ENU=End Date] }
+    { 3   ;   ;State               ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=State];
+                                                   OptionCaptionML=[DEU=Bewertung,Test,Bezahlt,Warnung,Unterbrochen,Gelöscht,,,,LockedOut;
+                                                                    ENU=Evaluation,Trial,Paid,Warning,Suspended,Deleted,,,,LockedOut];
+                                                   OptionString=Evaluation,Trial,Paid,Warning,Suspended,Deleted,,,,LockedOut }
+    { 4   ;   ;User Security ID    ;GUID          ;TableRelation=User."User Security ID";
+                                                   CaptionML=[DEU=Benutzersicherheits-ID;
+                                                              ENU=User Security ID] }
+  }
+  KEYS
+  {
+    {    ;Start Date                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

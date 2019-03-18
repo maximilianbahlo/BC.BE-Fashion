@@ -1,0 +1,58 @@
+﻿OBJECT Page 575 VAT Registration No. Formats
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=USt-IdNr.-Formate;
+               ENU=VAT Registration No. Formats];
+    SourceTable=Table381;
+    DataCaptionFields=Country/Region Code;
+    PageType=List;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Inhalte des Felds "Länder-/Regionscode" in der Tabelle "Land/Region" fest.;
+                           ENU=Specifies the contents of the Country/Region Code field in the Country/Region table.];
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Format für die USt-IdNr. eines Landes oder einer Region fest.;
+                           ENU=Specifies a format for a country's/region's VAT registration number.];
+                SourceExpr=Format }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

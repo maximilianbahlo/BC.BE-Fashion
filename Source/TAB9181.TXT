@@ -1,0 +1,41 @@
+﻿OBJECT Table 9181 Generic Chart Filter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Generisches Diagramm - Filter;
+               ENU=Generic Chart Filter];
+  }
+  FIELDS
+  {
+    { 2   ;   ;ID                  ;Code20        ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 10  ;   ;Filter Field ID     ;Integer       ;CaptionML=[DEU=Feld-ID filtern;
+                                                              ENU=Filter Field ID] }
+    { 11  ;   ;Filter Field Name   ;Text30        ;CaptionML=[DEU=Feldnamen filtern;
+                                                              ENU=Filter Field Name] }
+    { 15  ;   ;Filter Value        ;Text250       ;CaptionML=[DEU=Filterwert;
+                                                              ENU=Filter Value] }
+  }
+  KEYS
+  {
+    {    ;ID,Line No.                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

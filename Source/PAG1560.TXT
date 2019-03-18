@@ -1,0 +1,227 @@
+﻿OBJECT Page 1560 Report Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtseinstellungen;
+               ENU=Report Settings];
+    SourceTable=Table2000000196;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Verwalten;
+                                ENU=New,Process,Report,Manage];
+    ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+                       LookupObjectName("Object ID","Object Type");
+                     END;
+
+    OnNewRecord=BEGIN
+                  "Object Type" := "Object Type"::Report;
+                  "Company Name" := COMPANYNAME;
+                  "User Name" := USERID;
+                  "Created By" := USERID;
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           notLastUsed := "Parameter Name" <> LastUsedTxt;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 14      ;1   ;Action    ;
+                      Name=Copy;
+                      CaptionML=[DEU=Kopieren;
+                                 ENU=Copy];
+                      ToolTipML=[DEU=Erstellen Sie eine Kopie der ausgewählten Berichtseinstellungen.;
+                                 ENU=Make a copy the selected report settings.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Copy;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ObjectOptions@1000 : Record 2000000196;
+                               BEGIN
+                                 IF "Option Data".HASVALUE THEN
+                                   CALCFIELDS("Option Data");
+
+                                 ObjectOptions.TRANSFERFIELDS(Rec);
+                                 ObjectOptions."Parameter Name" := STRSUBSTNO(CopyTxt,"Parameter Name");
+                                 ObjectOptions.INSERT;
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Name=Modify;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Modify];
+                      ToolTipML=[DEU=Ändern Sie die Optionen und Filter, die für die ausgewählten Berichtseinstellungen definiert sind.;
+                                 ENU=Change the options and filters that are defined for the selected report settings.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=notLastUsed;
+                      Image=Edit;
+                      PromotedCategory=Category4;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 InStream@1000 : InStream;
+                                 OutStream@1001 : OutStream;
+                                 xmlString@1002 : Text;
+                               BEGIN
+                                 IF "Option Data".HASVALUE THEN BEGIN
+                                   CALCFIELDS("Option Data");
+                                   "Option Data".CREATEINSTREAM(InStream,TEXTENCODING::UTF8);
+                                   InStream.READTEXT(xmlString);
+                                 END;
+
+                                 xmlString := REPORT.RUNREQUESTPAGE("Object ID",xmlString);
+                                 IF xmlString <> '' THEN BEGIN
+                                   CLEAR("Option Data");
+                                   "Option Data".CREATEOUTSTREAM(OutStream);
+                                   OutStream.WRITETEXT(xmlString);
+                                   MODIFY;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=Name;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Einstellungseintrags an.;
+                           ENU=Specifies the name of the settings entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Parameter Name" }
+
+    { 4   ;2   ;Field     ;
+                Name=Report ID;
+                CaptionML=[DEU=Berichts-ID;
+                           ENU=Report ID];
+                ToolTipML=[DEU=Gibt die ID des Berichts an, der die Einstellungen verwendet.;
+                           ENU=Specifies the ID of the report that uses the settings.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object ID";
+                MinValue=1;
+                TableRelation=IF (Object Type=CONST(Report)) "Report Metadata".ID;
+                OnValidate=BEGIN
+                             ValidateObjectID;
+                             LookupObjectName("Object ID","Object Type");
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                Name=Report Name;
+                CaptionML=[DEU=Berichtsname;
+                           ENU=Report Name];
+                ToolTipML=[DEU=Gibt den Namen des Berichts an, der die Einstellungen verwendet.;
+                           ENU=Specifies the name of the report that uses the settings.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ReportName;
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Zugewiesen an;
+                           ENU=Assigned to];
+                ToolTipML=[DEU=Gibt an, wer die Berichtseinstellungen verwenden kann. Wenn das Feld leer ist, sind die Einstellungen für alle Benutzer verfügbar.;
+                           ENU=Specifies who can use the report settings. If the field is blank, the settings are available to all users.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Name";
+                TableRelation=User."User Name";
+                Enabled=notLastUsed;
+                OnValidate=BEGIN
+                             IF "User Name" <> '' THEN
+                               "Public Visible" := FALSE
+                             ELSE
+                               "Public Visible" := TRUE;
+                           END;
+                            }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Erstellt von;
+                           ENU=Created by];
+                ToolTipML=[DEU=Gibt den Namen des Benutzers an, der die Einstellungen erstellt hat.;
+                           ENU=Specifies the name of the user who created the settings.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created By";
+                TableRelation=User."User Name";
+                Editable=FALSE }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Für alle Benutzer freigegeben;
+                           ENU=Shared with all users];
+                ToolTipML=[DEU=Gibt an, ob die Berichtseinstellungen für alle Benutzer verfügbar sind oder nur für den Benutzer, der den Einstellungen zugewiesen ist.;
+                           ENU=Specifies whether the report settings are available to all users or only the user assigned to the settings.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Public Visible";
+                Enabled=notLastUsed;
+                OnValidate=BEGIN
+                             IF "User Name" = '' THEN
+                               "User Name" := "Created By"
+                             ELSE
+                               "User Name" := '';
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Unternehmen an, zu dem die Einstellungen gehören.;
+                           ENU=Specifies the company to which the settings belong.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Company Name" }
+
+  }
+  CODE
+  {
+    VAR
+      CopyTxt@1002 : TextConst '@@@=%1 is the Parameter Name field from the Object Options record;DEU=Kopie von %1;ENU=Copy of %1';
+      LastUsedTxt@1003 : TextConst '@@@=Translation must match RequestPageLatestSavedSettingsName from Lang.resx;DEU=Zuletzt verwendete Optionen und Filter;ENU=Last used options and filters';
+      notLastUsed@1004 : Boolean;
+      ObjectIdValidationErr@1006 : TextConst 'DEU=Die angegebene Objekt-ID ist nicht gültig. Das Objekt muss in der Anwendung vorhanden sein.;ENU="The specified object ID is not valid; the object must exist in the application."';
+      ReportName@1000 : Text;
+
+    LOCAL PROCEDURE ValidateObjectID@3();
+    VAR
+      ObjectMetadata@1000 : Record 2000000071;
+    BEGIN
+      IF ("Object ID" = 0) OR (NOT ObjectMetadata.GET("Object Type","Object ID")) THEN
+        ERROR(ObjectIdValidationErr);
+    END;
+
+    LOCAL PROCEDURE LookupObjectName@15(ObjectID@1000 : Integer;ObjectType@1002 : Option);
+    VAR
+      AllObjWithCaption@1001 : Record 2000000058;
+    BEGIN
+      AllObjWithCaption.SETRANGE("Object ID",ObjectID);
+      AllObjWithCaption.SETRANGE("Object Type",ObjectType);
+      IF AllObjWithCaption.FINDFIRST THEN
+        ReportName := AllObjWithCaption."Object Caption";
+    END;
+
+    PROCEDURE GetLastUsedTxt@1() : Text;
+    BEGIN
+      EXIT(LastUsedTxt);
+    END;
+
+    BEGIN
+    {
+      // RENAME does not work when primary key contains an option field, in this case "Object Type".
+      // Therefore DELETE / INSERT is needed as "User Name" is part of the primary key.
+    }
+    END.
+  }
+}
+

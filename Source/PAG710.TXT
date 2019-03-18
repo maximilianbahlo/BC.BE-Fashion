@@ -1,0 +1,142 @@
+﻿OBJECT Page 710 Activity Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Aktivitätsprotokoll;
+               ENU=Activity Log];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table710;
+    DelayedInsert=No;
+    SourceTableView=SORTING(Activity Date)
+                    ORDER(Descending);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SETAUTOCALCFIELDS("Detailed Info");
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       HasDetailedInfo := "Detailed Info".HASVALUE;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           HasDetailedInfo := "Detailed Info".HASVALUE;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      Name=OpenRelatedRecord;
+                      CaptionML=[DEU=Offener verknüpfter Datensatz;
+                                 ENU=Open Related Record];
+                      ToolTipML=[DEU=Öffnet den Datensatz, der dieser Aktivität zugeordnet ist.;
+                                 ENU=Open the record that is associated with this activity.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PageManagement@1000 : Codeunit 700;
+                               BEGIN
+                                 IF NOT PageManagement.PageRun("Record ID") THEN
+                                   MESSAGE(NoRelatedRecordMsg);
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      Name=ViewDetails;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Details anzeigen;
+                                 ENU=View Details];
+                      ToolTipML=[DEU=Zeigt weitere Informationen zu dieser Aktivität an.;
+                                 ENU=Show more information about this activity.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetSourceDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Export('',TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Daten der Aktion an.;
+                           ENU=Specifies the data of the activity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Activity Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Benutzer an, der die Aktion durchführt.;
+                           ENU=Specifies the user who performs the activity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kontext an, in dem die Aktion erfolgt ist.;
+                           ENU=Specifies the context in which the activity occurred.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Context }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Aktion an.;
+                           ENU=Specifies the status of the activity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Aktion an.;
+                           ENU=Specifies the activity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status oder die Fehlermeldung für die Aktion an.;
+                           ENU=Specifies the status or error message for the activity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Activity Message" }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Ausführliche Informationen verfügbar;
+                           ENU=Detailed Info Available];
+                ToolTipML=[DEU=Gibt an, ob ausführliche Aktionsprotokolldetails vorhanden sind. Wählen Sie die Aktion "Details anzeigen" aus, falls dies der Fall ist.;
+                           ENU=Specifies if detailed activity log details exist. If so, choose the View Details action.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=HasDetailedInfo;
+                OnDrillDown=BEGIN
+                              Export('',TRUE);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      HasDetailedInfo@1000 : Boolean;
+      NoRelatedRecordMsg@1001 : TextConst 'DEU=Es sind keine verknüpften Datensätze zum Anzeigen vorhanden.;ENU=There are no related records to display.';
+
+    BEGIN
+    END.
+  }
+}
+

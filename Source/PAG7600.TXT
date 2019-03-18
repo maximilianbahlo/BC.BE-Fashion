@@ -1,0 +1,107 @@
+﻿OBJECT Page 7600 Base Calendar Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Basiskalenderkarte;
+               ENU=Base Calendar Card];
+    SourceTable=Table7600;
+    PageType=ListPlus;
+    OnAfterGetRecord=BEGIN
+                       CurrPage.BaseCalendarEntries.PAGE.SetCalendarCode(Code);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ba&siskalender;
+                                 ENU=&Base Calendar];
+                      Image=Calendar }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Ver&wendung;
+                                 ENU=&Where-Used List];
+                      Image=Track;
+                      OnAction=VAR
+                                 CalendarMgt@1000 : Codeunit 7600;
+                                 WhereUsedList@1001 : Page 7608;
+                               BEGIN
+                                 CalendarMgt.CreateWhereUsedEntries(Code);
+                                 WhereUsedList.RUNMODAL;
+                                 CLEAR(WhereUsedList);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 9       ;2   ;Action    ;
+                      CaptionML=[DEU=&Basiskalender pflegen;
+                                 ENU=&Maintain Base Calendar Changes];
+                      RunObject=Page 7602;
+                      RunPageLink=Base Calendar Code=FIELD(Code);
+                      Image=Edit }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Code;
+                           ENU=Code];
+                ToolTipML=[DEU=Gibt einen Code für den Basiskalender an, den Sie einrichten.;
+                           ENU=Specifies a code for the base calendar you are setting up.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Basiskalenders im Posten an.;
+                           ENU=Specifies the name of the base calendar in the entry.];
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Spezifische Änderungen vorh.;
+                           ENU=Customized Changes Exist];
+                ToolTipML=[DEU=Gibt an, dass der Basiskalender verwendet wurde, um spezifische Kalender anzulegen.;
+                           ENU=Specifies that the base calendar has been used to create customized calendars.];
+                SourceExpr="Customized Changes Exist" }
+
+    { 23  ;1   ;Part      ;
+                Name=BaseCalendarEntries;
+                PagePartID=Page7604 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

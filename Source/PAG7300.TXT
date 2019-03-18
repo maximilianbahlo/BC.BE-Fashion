@@ -1,0 +1,105 @@
+﻿OBJECT Page 7300 Zones
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zonen;
+               ENU=Zones];
+    SourceTable=Table7300;
+    DataCaptionFields=Location Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zone;
+                                 ENU=&Zone];
+                      Image=Zones }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=&Lagerplätze;
+                                 ENU=&Bins];
+                      RunObject=Page 7302;
+                      RunPageLink=Location Code=FIELD(Location Code),
+                                  Zone Code=FIELD(Code);
+                      Image=Bins }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode für die Zone an.;
+                           ENU=Specifies the location code of the zone.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zone an.;
+                           ENU=Specifies the code of the zone.];
+                SourceExpr=Code }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Zone an.;
+                           ENU=Specifies a description of the zone.];
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzartencode für die Zone an. Die Lagerplatzart bestimmt den eingehenden und ausgehenden Lagerdurchlaufprozess.;
+                           ENU=Specifies the bin type code for the zone. The bin type determines the inbound and outbound flow of items.];
+                SourceExpr="Bin Type Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerklassencode der Zone an. Artikel, die denselben Lagerklassencode haben, können in dieser Zone eingelagert werden.;
+                           ENU=Specifies the warehouse class code of the zone. You can store items with the same warehouse class code in this zone.];
+                SourceExpr="Warehouse Class Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerhilfsmittels an, das bei der Arbeit in dieser Zone eingesetzt werden muss.;
+                           ENU=Specifies the code of the special equipment to be used when you work in this zone.];
+                SourceExpr="Special Equipment Code" }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Zonenpriorität;
+                           ENU=Zone Ranking];
+                ToolTipML=[DEU=Gibt die Priorität der Zone an, die in alle Lagerplätze, die in dieser Zone erstellt werden, kopiert wird.;
+                           ENU=Specifies the ranking of the zone, which is copied to all bins created within the zone.];
+                SourceExpr="Zone Ranking" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob es sich um eine Zuordnungszone handelt.;
+                           ENU=Specifies if this is a cross-dock zone.];
+                SourceExpr="Cross-Dock Bin Zone" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

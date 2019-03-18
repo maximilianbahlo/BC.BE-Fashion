@@ -1,0 +1,59 @@
+﻿OBJECT Table 1612 Office Admin. Credentials
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1612=r;
+    OnInsert=BEGIN
+               IF Endpoint = '' THEN
+                 VALIDATE(Endpoint,DefaultEndpoint);
+             END;
+
+    OnModify=BEGIN
+               IF Endpoint = '' THEN
+                 VALIDATE(Endpoint,DefaultEndpoint);
+             END;
+
+    CaptionML=[DEU=Anmeldeinformationen Office-Administrator;
+               ENU=Office Admin. Credentials];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Email               ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=Email];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Password            ;Text50        ;ExtendedDatatype=Masked;
+                                                   CaptionML=[DEU=Kennwort;
+                                                              ENU=Password];
+                                                   NotBlank=Yes }
+    { 4   ;   ;Endpoint            ;Text250       ;CaptionML=[DEU=Endpunkt;
+                                                              ENU=Endpoint] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE DefaultEndpoint@1() : Text[250];
+    BEGIN
+      EXIT('https://ps.outlook.com/powershell-liveid');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

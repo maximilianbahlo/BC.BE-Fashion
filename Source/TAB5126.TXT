@@ -1,0 +1,69 @@
+﻿OBJECT Table 5126 Sales Comment Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkaufsbemerkungszeilenarchiv;
+               ENU=Sales Comment Line Archive];
+    LookupPageID=Page68;
+    DrillDownPageID=Page68;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation,Lieferung,Geb. Rechnung,Geb. Gutschrift,Geb. Rücksendung;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Receipt,Posted Invoice,Posted Credit Memo,Posted Return Receipt];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order,Receipt,Posted Invoice,Posted Credit Memo,Posted Return Receipt }
+    { 2   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 5   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 6   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 7   ;   ;Document Line No.   ;Integer       ;CaptionML=[DEU=Belegzeilennr.;
+                                                              ENU=Document Line No.] }
+    { 8   ;   ;Doc. No. Occurrence ;Integer       ;CaptionML=[DEU=Belegnr.-Häufigkeit;
+                                                              ENU=Doc. No. Occurrence] }
+    { 9   ;   ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+  }
+  KEYS
+  {
+    {    ;Document Type,No.,Doc. No. Occurrence,Version No.,Document Line No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetUpNewLine@1();
+    VAR
+      SalesCommentLine@1000 : Record 5126;
+    BEGIN
+      SalesCommentLine.SETRANGE("Document Type","Document Type");
+      SalesCommentLine.SETRANGE("No.","No.");
+      SalesCommentLine.SETRANGE("Doc. No. Occurrence","Doc. No. Occurrence");
+      SalesCommentLine.SETRANGE("Version No.","Version No.");
+      SalesCommentLine.SETRANGE("Document Line No.","Line No.");
+      SalesCommentLine.SETRANGE(Date,WORKDATE);
+      IF NOT SalesCommentLine.FINDFIRST THEN
+        Date := WORKDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,111 @@
+﻿OBJECT Table 6702 Booking Sync
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1261=rimd;
+    CaptionML=[DEU=Bookings-Synchronisierung;
+               ENU=Booking Sync];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Hauptschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Booking Mailbox Address;Text80     ;CaptionML=[DEU=Bookings-Postfachadresse;
+                                                              ENU=Booking Mailbox Address] }
+    { 3   ;   ;Booking Mailbox Name;Text250       ;CaptionML=[DEU=Bookings-Postfachname;
+                                                              ENU=Booking Mailbox Name] }
+    { 4   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Last Customer Sync  ;DateTime      ;CaptionML=[DEU=Letzte Debitorensynchronisierung;
+                                                              ENU=Last Customer Sync];
+                                                   Editable=Yes }
+    { 6   ;   ;Last Service Sync   ;DateTime      ;CaptionML=[DEU=Letzter Servicesynchronisierung;
+                                                              ENU=Last Service Sync] }
+    { 7   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
+                                                              ENU=Enabled] }
+    { 8   ;   ;Sync Customers      ;Boolean       ;CaptionML=[DEU=Debitoren synchronisieren;
+                                                              ENU=Sync Customers] }
+    { 9   ;   ;Customer Filter     ;BLOB          ;CaptionML=[DEU=Debitorenfilter;
+                                                              ENU=Customer Filter] }
+    { 10  ;   ;Customer Template Code;Code10      ;TableRelation="Customer Template".Code;
+                                                   CaptionML=[DEU=Debitorenvorlagencode;
+                                                              ENU=Customer Template Code] }
+    { 12  ;   ;Sync Services       ;Boolean       ;CaptionML=[DEU=Dienste synchronisieren;
+                                                              ENU=Sync Services] }
+    { 13  ;   ;Item Filter         ;BLOB          ;CaptionML=[DEU=Artikelfilter;
+                                                              ENU=Item Filter] }
+    { 14  ;   ;Item Template Code  ;Code10        ;TableRelation="Config. Template Header".Code WHERE (Table ID=FILTER(27));
+                                                   CaptionML=[DEU=Artikelvorlagencode;
+                                                              ENU=Item Template Code] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+    {    ;Booking Mailbox Address                  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetCustomerFilter@1() FilterText : Text;
+    VAR
+      ReadStream@1000 : InStream;
+    BEGIN
+      CALCFIELDS("Customer Filter");
+      "Customer Filter".CREATEINSTREAM(ReadStream);
+      ReadStream.READTEXT(FilterText);
+    END;
+
+    PROCEDURE GetItemFilter@2() FilterText : Text;
+    VAR
+      ReadStream@1000 : InStream;
+    BEGIN
+      CALCFIELDS("Item Filter");
+      "Item Filter".CREATEINSTREAM(ReadStream);
+      ReadStream.READTEXT(FilterText);
+    END;
+
+    PROCEDURE SaveCustomerFilter@6(FilterText@1000 : Text);
+    VAR
+      WriteStream@1001 : OutStream;
+    BEGIN
+      CLEAR("Customer Filter");
+      "Customer Filter".CREATEOUTSTREAM(WriteStream);
+      WriteStream.WRITETEXT(FilterText);
+      CLEAR("Last Customer Sync");
+      MODIFY;
+    END;
+
+    PROCEDURE SaveItemFilter@7(FilterText@1000 : Text);
+    VAR
+      WriteStream@1001 : OutStream;
+    BEGIN
+      CLEAR("Item Filter");
+      "Item Filter".CREATEOUTSTREAM(WriteStream);
+      WriteStream.WRITETEXT(FilterText);
+      CLEAR("Last Service Sync");
+      MODIFY;
+    END;
+
+    PROCEDURE IsSetup@3() : Boolean;
+    BEGIN
+      EXIT(GET AND (FORMAT("Last Customer Sync") <> '') AND (FORMAT("Last Service Sync") <> ''));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

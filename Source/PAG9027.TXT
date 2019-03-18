@@ -1,0 +1,893 @@
+﻿OBJECT Page 9027 Accountant Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rollencenter;
+               ENU=Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 111     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Finanzbuchhaltungsberichte;
+                                 ENU=G/L Reports] }
+      { 32      ;2   ;Action    ;
+                      CaptionML=[DEU=Fib&urohbilanz;
+                                 ENU=&G/L Trial Balance];
+                      ToolTipML=[DEU=Zeigt, druckt oder sendet einen Bericht, der die Salden für die Sachkonten anzeigt, einschließlich der Soll- und Habenbeträge. Mithilfe dieses Berichts können Sie genaue Buchhaltungspraktiken sicherstellen.;
+                                 ENU=View, print, or send a report that shows the balances for the general ledger accounts, including the debits and credits. You can use this report to ensure accurate accounting practices.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 6;
+                      Image=Report }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=Bank - Det&ailkontoblatt;
+                                 ENU=&Bank Detail Trial Balance];
+                      ToolTipML=[DEU=Zeigt, druckt oder sendet einen Bericht, der ein Detailkontoblatt für ausgewählte Bankkonten anzeigt. Sie können den Bericht beim Abschluss einer Buchhaltungsperiode oder eines Geschäftsjahres verwenden.;
+                                 ENU=View, print, or send a report that shows a detailed trial balance for selected bank accounts. You can use the report at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 1404;
+                      Image=Report }
+      { 34      ;2   ;Action    ;
+                      CaptionML=[DEU=Kontens&chema;
+                                 ENU=&Account Schedule];
+                      ToolTipML=[DEU=Öffnet ein Kontenschema zum Analysieren der Werte auf Sachkonten oder zum Vergleichen von Sachposten mit Finanzbudgetposten.;
+                                 ENU=Open an account schedule to analyze figures in general ledger accounts or to compare general ledger entries with general ledger budget entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 25;
+                      Image=Report }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Bud&get;
+                                 ENU=Bu&dget];
+                      RunObject=Report 8;
+                      Image=Report }
+      { 36      ;2   ;Action    ;
+                      CaptionML=[DEU=Roh&bilanz/Budget;
+                                 ENU=Trial Bala&nce/Budget];
+                      RunObject=Report 9;
+                      Image=Report }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=R&ohbilanz nach Periode;
+                                 ENU=Trial Balance by &Period];
+                      ToolTipML=[DEU=Zeigen Sie die Eröffnungsbilanz nach Sachkonto, die Bewegungen in der ausgewählten Periode (Monat, Quartal oder Jahr) und die resultierende Abschlussbilanz an.;
+                                 ENU=Show the opening balance by general ledger account, the movements in the selected period of month, quarter, or year, and the resulting closing balance.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 38;
+                      Image=Report }
+      { 46      ;2   ;Action    ;
+                      CaptionML=[DEU=&Jahresbilanz;
+                                 ENU=&Fiscal Year Balance];
+                      ToolTipML=[DEU=Zeigt, druckt oder sendet einen Bericht, der Bilanzveränderungen für ausgewählte Perioden anzeigt. Der Bericht zeigt für die ausgewählten Sachkonten die Abschlussbilanz zum Ende des vorhergehenden Geschäftsjahres, außerdem das Geschäftsjahr bis zum aktuellen Datum, das Geschäftsjahr zum Ende der ausgewählten Periode und die Bilanz am Ende der ausgewählten Periode, ohne die Ultimoposten. Der Bericht kann beim Abschluss einer Buchhaltungsperiode oder eines Geschäftsjahres verwendet werden.;
+                                 ENU=View, print, or send a report that shows balance sheet movements for selected periods. The report shows the closing balance by the end of the previous fiscal year for the selected ledger accounts. It also shows the fiscal year until this date, the fiscal year by the end of the selected period, and the balance by the end of the selected period, excluding the closing entries. The report can be used at the close of an accounting period or fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 36;
+                      Image=Report }
+      { 47      ;2   ;Action    ;
+                      CaptionML=[DEU=Sa&ldenvergleich - Vorjahr;
+                                 ENU=Balance Comp. - Prev. Y&ear];
+                      ToolTipML=[DEU=Zeigt einen Bericht, der Anlagen, Verbindlichkeiten und Eigenkapital Ihres Unternehmens im Vergleich zum Vorjahr anzeigt.;
+                                 ENU=View a report that shows your company's assets, liabilities, and equity compared to the previous year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 37;
+                      Image=Report }
+      { 48      ;2   ;Action    ;
+                      CaptionML=[DEU=Rohbilanz a&bschließen;
+                                 ENU=&Closing Trial Balance];
+                      ToolTipML=[DEU=Zeigt, druckt oder sendet einen Bericht, der die Zahlen des aktuellen und des Vorjahres als normale Rohbilanz anzeigt. Die GuV-Konten-Nullstellung wird zum Ende des Geschäftsjahres gebucht. Der Bericht kann beim Abschluss eines Geschäftsjahres verwendet werden.;
+                                 ENU=View, print, or send a report that shows this year's and last year's figures as an ordinary trial balance. The closing of the income statement accounts is posted at the end of a fiscal year. The report can be used in connection with closing a fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 10;
+                      Image=Report }
+      { 49      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Cashflow;
+                                 ENU=Cash Flow] }
+      { 104     ;2   ;Action    ;
+                      CaptionML=[DEU=Datumsliste Cashflow;
+                                 ENU=Cash Flow Date List];
+                      RunObject=Report 846;
+                      Image=Report }
+      { 115     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kunden und Händler;
+                                 ENU=Customers and Vendors] }
+      { 50      ;2   ;Action    ;
+                      CaptionML=[DEU=Debitor - Salden&rückblick;
+                                 ENU=Aged Accounts &Receivable];
+                      ToolTipML=[DEU=Zeigt eine in vier Zeiträume aufgeteilte Übersicht an, wann Ihre Verbindlichkeiten bei Kreditoren fällig oder überfällig sind. Sie müssen das Datum angeben, von dem aus der Saldorückblick erfolgen soll, und die Periodenlänge, für die jede Spalte Daten enthalten soll.;
+                                 ENU=View an overview of when your payables to vendors are due or overdue (divided into four periods). You must specify the date you want aging calculated from and the length of the period that each column will contain data for.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 120;
+                      Image=Report }
+      { 51      ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditor - Salde&nrückblick;
+                                 ENU=Aged Accounts Pa&yable];
+                      ToolTipML=[DEU=Zeigt eine in vier Zeiträume aufgeteilte Übersicht an, wann Ihre Verbindlichkeiten bei Kreditoren fällig oder überfällig sind. Sie müssen das Datum angeben, von dem aus der Saldorückblick erfolgen soll, und die Periodenlänge, für die jede Spalte Daten enthalten soll.;
+                                 ENU=View an overview of when your payables to vendors are due or overdue (divided into four periods). You must specify the date you want aging calculated from and the length of the period that each column will contain data for.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 322;
+                      Image=Report }
+      { 52      ;2   ;Action    ;
+                      CaptionML=[DEU=Deb.- & Kred.-Kon&ten abstimmen;
+                                 ENU=Reconcile Cus&t. and Vend. Accs];
+                      ToolTipML=[DEU=Zeigt ob ein bestimmtes Finanzbuchhaltungskonto den Saldo an einem bestimmten Datum für die entsprechende Buchungsgruppe ausgleicht. Dieser Bericht zeigt die in der Abstimmung enthaltenen Sachkonten mit dem Sachkontosaldo und dem Debitoren- oder Kreditorensaldo für jedes Konto und die Differenz zwischen dem Finanzbuchhaltungskonto-Saldo und dem Debitoren- oder Kreditorensaldo.;
+                                 ENU=View if a certain general ledger account reconciles the balance on a certain date for the corresponding posting group. The report shows the accounts that are included in the reconciliation with the general ledger balance and the customer or the vendor ledger balance for each account and shows any differences between the general ledger balance and the customer or vendor ledger balance.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 33;
+                      Image=Report }
+      { 53      ;1   ;ActionGroup;
+                      CaptionML=[DEU=MwSt.-Berichte;
+                                 ENU=VAT Reports] }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=USt-&IdNr. prüfen;
+                                 ENU=&VAT Registration No. Check];
+                      RunObject=Report 32;
+                      Image=Report }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Ausnahme&fälle;
+                                 ENU=VAT E&xceptions];
+                      RunObject=Report 31;
+                      Image=Report }
+      { 56      ;2   ;Action    ;
+                      CaptionML=[DEU=M&wSt.-Abrechnung;
+                                 ENU=VAT &Statement];
+                      RunObject=Report 12;
+                      Image=Report }
+      { 57      ;2   ;Action    ;
+                      CaptionML=[DEU=Zu&sammenfassende Meldung;
+                                 ENU=VAT - VIES Declaration Tax Aut&h];
+                      RunObject=Report 19;
+                      Image=Report }
+      { 58      ;2   ;Action    ;
+                      CaptionML=[DEU=Zusammenfassende Meldung &Disk;
+                                 ENU=VAT - VIES Declaration Dis&k];
+                      RunObject=Report 88;
+                      Image=Report }
+      { 59      ;2   ;Action    ;
+                      CaptionML=[DEU=EU-Verkaufsüb&ersicht;
+                                 ENU=EC Sales &List];
+                      RunObject=Report 130;
+                      Image=Report }
+      { 60      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Intrastat;
+                                 ENU=Intrastat] }
+      { 61      ;2   ;Action    ;
+                      CaptionML=[DEU=Intrastat - &Prüfung;
+                                 ENU=&Intrastat - Checklist];
+                      RunObject=Report 502;
+                      Image=Report }
+      { 62      ;2   ;Action    ;
+                      CaptionML=[DEU=Intrastat - For&mular;
+                                 ENU=Intrastat - For&m];
+                      RunObject=Report 501;
+                      Image=Report }
+      { 4       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kostenrechnung;
+                                 ENU=Cost Accounting] }
+      { 7       ;2   ;Action    ;
+                      CaptionML=[DEU=GuV in Kostenrechnung;
+                                 ENU=Cost Accounting P/L Statement];
+                      RunObject=Report 1126;
+                      Image=Report }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=GuV in Kostenrechnung pro Periode;
+                                 ENU=CA P/L Statement per Period];
+                      RunObject=Report 1123;
+                      Image=Report }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=GuV in Kostenrechnung mit Budget;
+                                 ENU=CA P/L Statement with Budget];
+                      RunObject=Report 1133;
+                      Image=Report }
+      { 42      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenrechnungsanalyse;
+                                 ENU=Cost Accounting Analysis];
+                      RunObject=Report 1127;
+                      Image=Report }
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 2       ;1   ;Action    ;
+                      CaptionML=[DEU=Kontenplan;
+                                 ENU=Chart of Accounts];
+                      ToolTipML=[DEU=Zeigt den Kontenplan an.;
+                                 ENU=View the chart of accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 16 }
+      { 8       ;1   ;Action    ;
+                      Name=Vendors;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      ToolTipML=[DEU=Zeigt eine Liste von Kreditoren an, von denen Sie Artikel kaufen können.;
+                                 ENU=View a list of vendors that you can buy items from.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 27;
+                      Image=Vendor }
+      { 5       ;1   ;Action    ;
+                      Name=VendorsBalance;
+                      CaptionML=[DEU=Saldo;
+                                 ENU=Balance];
+                      RunObject=Page 27;
+                      RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
+                      Image=Balance }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      RunObject=Page 9307 }
+      { 76      ;1   ;Action    ;
+                      CaptionML=[DEU=Budgets;
+                                 ENU=Budgets];
+                      RunObject=Page 121 }
+      { 9       ;1   ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      ToolTipML=[DEU=Zeigt Bankkonten der Debitoren und Kreditoren an oder richtet sie ein. Sie können für jeden einzelnen eine beliebige Anzahl von Bankkonten einrichten.;
+                                 ENU=View or set up your the customers and vendors bank accounts. You can set up any number of bank accounts for each.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 371;
+                      Image=BankAccount }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung;
+                                 ENU=VAT Statements];
+                      RunObject=Page 320;
+                      Image=VATStatement }
+      { 11      ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      ToolTipML=[DEU=Öffnet die Liste der Artikel, mit denen Sie handeln.;
+                                 ENU=Open the list of items that you trade in.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 31;
+                      Image=Item }
+      { 12      ;1   ;Action    ;
+                      Name=Customers;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      ToolTipML=[DEU=Öffnet die Liste der Debitoren.;
+                                 ENU=Open the list of customers.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 22;
+                      Image=Customer }
+      { 13      ;1   ;Action    ;
+                      Name=CustomersBalance;
+                      CaptionML=[DEU=Saldo;
+                                 ENU=Balance];
+                      RunObject=Page 22;
+                      RunPageView=WHERE(Balance (LCY)=FILTER(<>0));
+                      Image=Balance }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufsaufträge;
+                                 ENU=Sales Orders];
+                      ToolTipML=[DEU=Öffnet die Liste der Verkaufsaufträge, in der Sie Artikel und Dienste verkaufen können.;
+                                 ENU=Open the list of sales orders where you can sell items and services.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9305;
+                      Image=Order }
+      { 1102601003;1 ;Action    ;
+                      CaptionML=[DEU=Mahnungen;
+                                 ENU=Reminders];
+                      RunObject=Page 436;
+                      Image=Reminder }
+      { 1102601004;1 ;Action    ;
+                      CaptionML=[DEU=Zinsrechnungen;
+                                 ENU=Finance Charge Memos];
+                      RunObject=Page 448;
+                      Image=FinChargeMemo }
+      { 119     ;1   ;Action    ;
+                      CaptionML=[DEU=Eingehende Dokumente;
+                                 ENU=Incoming Documents];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 190;
+                      Image=Documents }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 107     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Buch.-Blätter;
+                                 ENU=Journals];
+                      Image=Journals }
+      { 117     ;2   ;Action    ;
+                      Name=PurchaseJournals;
+                      CaptionML=[DEU=Einkaufs Buch.-Blätter;
+                                 ENU=Purchase Journals];
+                      ToolTipML=[DEU=Öffnet die Liste der Einkaufs Buch.-Blätter, in denen Sie die Einkaufstransaktionen stapelweise in Finanzbuchhaltungs-, Bank-, Debitoren-, Kreditoren- und Anlagenkonten buchen können.;
+                                 ENU=Open the list of purchase journals where you can batch post purchase transactions to G/L, bank, customer, vendor and fixed assets accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Purchases),
+                                        Recurring=CONST(No)) }
+      { 118     ;2   ;Action    ;
+                      Name=SalesJournals;
+                      CaptionML=[DEU=Verkaufs Buch.-Blätter;
+                                 ENU=Sales Journals];
+                      ToolTipML=[DEU=Öffnet die Liste der Verkaufs Buch.-Blätter, in denen Sie die Verkaufstransaktionen stapelweise in Finanzbuchhaltungs-, Bank-, Debitoren-, Kreditoren- und Anlagenkonten buchen können.;
+                                 ENU=Open the list of sales journals where you can batch post sales transactions to G/L, bank, customer, vendor and fixed assets accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Sales),
+                                        Recurring=CONST(No)) }
+      { 113     ;2   ;Action    ;
+                      Name=CashReceiptJournals;
+                      CaptionML=[DEU=Zlg.-Eing. Buch.-Blätter;
+                                 ENU=Cash Receipt Journals];
+                      ToolTipML=[DEU=Registriert eingegangene Zahlungen durch Ausgleichen in entsprechenden Debitoren-, Kreditoren- oder Bankposten.;
+                                 ENU=Register received payments by applying them to the related customer, vendor, or bank ledger entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Cash Receipts),
+                                        Recurring=CONST(No));
+                      Image=Journals }
+      { 114     ;2   ;Action    ;
+                      Name=PaymentJournals;
+                      CaptionML=[DEU=Zlg.-Ausg. Buch.-Blätter;
+                                 ENU=Payment Journals];
+                      ToolTipML=[DEU=Öffnet die Liste der Zahlungsausgangs Buch.-Blätter, in der Sie Zahlungen an Kreditoren registrieren können.;
+                                 ENU=Open the list of payment journals where you can register payments to vendors.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Payments),
+                                        Recurring=CONST(No));
+                      Image=Journals }
+      { 1102601000;2 ;Action    ;
+                      Name=ICGeneralJournals;
+                      CaptionML=[DEU=IC-Fibu Buch.-Blätter;
+                                 ENU=IC General Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Intercompany),
+                                        Recurring=CONST(No)) }
+      { 1102601001;2 ;Action    ;
+                      Name=GeneralJournals;
+                      CaptionML=[DEU=Fibu Buch.-Blätter;
+                                 ENU=General Journals];
+                      ToolTipML=[DEU=Öffnet die Liste der Fibu Buch.-Blätter, z. B. um eine Zahlung aufzuzeichnen oder zu buchen, die keinen zugehörigen Beleg aufweist.;
+                                 ENU=Open the list of general journal, for example, to record or post a payment that has no related document.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(No));
+                      Image=Journal }
+      { 1102601002;2 ;Action    ;
+                      CaptionML=[DEU=Intrastat Buch.-Blatt;
+                                 ENU=Intrastat Journals];
+                      RunObject=Page 327;
+                      Image=Report }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Anlagen;
+                                 ENU=Fixed Assets];
+                      Image=FixedAssets }
+      { 17      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagen;
+                                 ENU=Fixed Assets];
+                      ToolTipML=[DEU=Verwaltet die periodischen Abschreibungen Ihrer Maschinen, erfasst Ihre Wartungskosten, verwaltet Versicherungspolicen im Zusammenhang mit Anlagen und überwacht Anlagenstatistiken.;
+                                 ENU=Manage periodic depreciation of your machinery or machines, keep track of your maintenance costs, manage insurance policies related to fixed assets, and monitor fixed asset statistics.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5601 }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Versicherung;
+                                 ENU=Insurance];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5645 }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagen Fibu Buch.-Blätter;
+                                 ENU=Fixed Assets G/L Journals];
+                      ToolTipML=[DEU=Bucht Anlagentransaktionen, wie z. B. Anschaffung oder Abschreibung, mit einer Integration in die Finanzbuchhaltung. Das "Anlagen Fibu Buch.-Blatt" ist ein Buch.-Blatt, das in die Finanzbuchhaltung integriert ist.;
+                                 ENU=Post fixed asset transactions, such as acquisition and depreciation, in integration with the general ledger. The FA G/L Journal is a general journal, which is integrated into the general ledger.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(Assets),
+                                        Recurring=CONST(No)) }
+      { 24      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagen Buch.-Blätter;
+                                 ENU=Fixed Assets Journals];
+                      ToolTipML=[DEU=Bucht Anlagentransaktionen wie Anschaffungen und AfA-Buch ohne eine Integration in die Finanzbuchhaltung.;
+                                 ENU=Post fixed asset transactions, such as acquisition and depreciation book without integration to the general ledger.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5633;
+                      RunPageView=WHERE(Recurring=CONST(No)) }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagen Umbuch. Buch.-Blätter;
+                                 ENU=Fixed Assets Reclass. Journals];
+                      ToolTipML=[DEU=Überträgt, teilt oder kombiniert Anlagen durch Vorbereiten von Umbuchungsposten, die im Anlagen Buch.-Blatt gebucht werden.;
+                                 ENU=Transfer, split, or combine fixed assets by preparing reclassification entries to be posted in the fixed asset journal.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5640 }
+      { 22      ;2   ;Action    ;
+                      CaptionML=[DEU=Vers. Buch.-Blätter;
+                                 ENU=Insurance Journals];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5655 }
+      { 3       ;2   ;Action    ;
+                      Name=<Action3>;
+                      CaptionML=[DEU=Wiederk. Buch.-Blätter;
+                                 ENU=Recurring General Journals];
+                      RunObject=Page 251;
+                      RunPageView=WHERE(Template Type=CONST(General),
+                                        Recurring=CONST(Yes)) }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=Wiederk. Anl. Buch.-Blätter;
+                                 ENU=Recurring Fixed Asset Journals];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5633;
+                      RunPageView=WHERE(Recurring=CONST(Yes)) }
+      { 121     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Cashflow;
+                                 ENU=Cash Flow] }
+      { 102     ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflowplanungen;
+                                 ENU=Cash Flow Forecasts];
+                      ToolTipML=[DEU=Richtet Cashflowplanungen ein.;
+                                 ENU=Set up cash flow forecasts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 849 }
+      { 142     ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflow-Kontenplan;
+                                 ENU=Chart of Cash Flow Accounts];
+                      ToolTipML=[DEU=Richtet den Cashflow-Kontenplan ein.;
+                                 ENU=Set up the chart of cash flow accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 851 }
+      { 174     ;2   ;Action    ;
+                      CaptionML=[DEU=Neutrale Cashfloweinnahmen;
+                                 ENU=Cash Flow Manual Revenues];
+                      ToolTipML=[DEU=Erfasst neutrale Einnahmen, wie etwa Mieteinnahmen, Zinsen aus Finanzanlagen oder neues Privatkapital.;
+                                 ENU=Record manual revenues, such as rental income, interest from financial assets, or new private capital.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 857 }
+      { 177     ;2   ;Action    ;
+                      CaptionML=[DEU=Neutrale Cashflowausgaben;
+                                 ENU=Cash Flow Manual Expenses];
+                      ToolTipML=[DEU=Erfasst neutrale Ausgaben, wie etwa Gehälter, Zinsen auf Kredite oder geplante Investitionen.;
+                                 ENU=Record manual expenses, such as salaries, interest on credit, or planned investments.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 859 }
+      { 84      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Kostenrechnung;
+                                 ENU=Cost Accounting] }
+      { 77      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenarten;
+                                 ENU=Cost Types];
+                      RunObject=Page 1100 }
+      { 75      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenstellen;
+                                 ENU=Cost Centers];
+                      RunObject=Page 1122 }
+      { 74      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenträger;
+                                 ENU=Cost Objects];
+                      RunObject=Page 1123 }
+      { 63      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenzuteilungen;
+                                 ENU=Cost Allocations];
+                      RunObject=Page 1102 }
+      { 1       ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenbudgets;
+                                 ENU=Cost Budgets];
+                      RunObject=Page 1116 }
+      { 39      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents];
+                      ToolTipML=[DEU=Zeigt die Historie für Verkäufe, Lieferungen und Lager an.;
+                                 ENU=View history for sales, shipments, and inventory.];
+                      Image=FiledPosted }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsrechnungen;
+                                 ENU=Posted Sales Invoices];
+                      ToolTipML=[DEU=Zeigt die gebuchten Verkaufsrechnungen an.;
+                                 ENU=View the posted sales invoices.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 143;
+                      Image=PostedOrder }
+      { 26      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Verkaufsgutschriften;
+                                 ENU=Posted Sales Credit Memos];
+                      ToolTipML=[DEU=Zeigt die gebuchten Verkaufsgutschriften an.;
+                                 ENU=View the posted sales credit memos.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 144;
+                      Image=PostedOrder }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsrechnungen;
+                                 ENU=Posted Purchase Invoices];
+                      ToolTipML=[DEU=Zeigt die gebuchten Einkaufsrechnungen an.;
+                                 ENU=View the posted purchase invoices.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 146 }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Einkaufsgutschriften;
+                                 ENU=Posted Purchase Credit Memos];
+                      ToolTipML=[DEU=Zeigt die gebuchten Einkaufsgutschriften an.;
+                                 ENU=View the posted purchase credit memos.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 147 }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Registrierte Mahnungen;
+                                 ENU=Issued Reminders];
+                      RunObject=Page 440;
+                      Image=OrderReminder }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Registrierte Zinsrechnungen;
+                                 ENU=Issued Fin. Charge Memos];
+                      RunObject=Page 452;
+                      Image=PostedMemo }
+      { 92      ;2   ;Action    ;
+                      CaptionML=[DEU=Fibujournale;
+                                 ENU=G/L Registers];
+                      ToolTipML=[DEU=Zeigt Sachposten an.;
+                                 ENU=View posted G/L entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 116;
+                      Image=GLRegisters }
+      { 83      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenrechnungsjournale;
+                                 ENU=Cost Accounting Registers];
+                      RunObject=Page 1104 }
+      { 91      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenrechnungsbudgetjournale;
+                                 ENU=Cost Accounting Budget Registers];
+                      RunObject=Page 1121 }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwaltung;
+                                 ENU=Administration];
+                      Image=Administration }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Währungen;
+                                 ENU=Currencies];
+                      ToolTipML=[DEU=Zeigt die verschiedenen Währungen an, in denen Sie handeln.;
+                                 ENU=View the different currencies that you trade in.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5;
+                      Image=Currency }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Buchhaltungsperioden;
+                                 ENU=Accounting Periods];
+                      ToolTipML=[DEU=Richtet die Anzahl der Buchhaltungsperioden, z. B. 12 Perioden (monatlich), im Geschäftsjahr ein, und gibt an, mit welcher Periode das neue Geschäftsjahr beginnt.;
+                                 ENU=Set up the number of accounting periods, such as 12 monthly periods, within the fiscal year and specify which period is the start of the new fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 100;
+                      Image=AccountingPeriods }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=Nummernserie;
+                                 ENU=Number Series];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Nummernserien, die zur Organisation von Transaktionen verwendet werden;
+                                 ENU=View or edit the number series that are used to organize transactions];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 456 }
+      { 120     ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsbedingungen;
+                                 ENU=Payment Terms];
+                      ToolTipML=[DEU=Richtet die Zahlungsbedingungen ein, die Sie auf Debitorenkarten auswählen, um den Zahlungszeitpunkt des Kunden (z. B. innerhalb von 14 Tagen) festzulegen.;
+                                 ENU=Set up the payment terms that you select from on customer cards to define when the customer must pay, such as within 14 days.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 4;
+                      Image=Payment }
+      { 43      ;2   ;Action    ;
+                      CaptionML=[DEU=Analyseansichten;
+                                 ENU=Analysis Views];
+                      RunObject=Page 556 }
+      { 93      ;2   ;Action    ;
+                      CaptionML=[DEU=Kontenschemata;
+                                 ENU=Account Schedules];
+                      ToolTipML=[DEU=Öffnet Ihre Kontenschemata zum Analysieren der Werte auf Sachkonten oder zum Vergleichen von Sachposten mit Finanzbudgetposten.;
+                                 ENU=Open your account schedules to analyze figures in general ledger accounts or to compare general ledger entries with general ledger budget entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 103 }
+      { 116     ;2   ;Action    ;
+                      CaptionML=[DEU=Sachkontokategorien;
+                                 ENU=G/L Account Categories];
+                      ToolTipML=[DEU=Zeigt die Kategorien an, die zum Organisieren der Finanzbuchhaltungskonten erstellt wurden.;
+                                 ENU=View the categories that are created to organize G/L accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 790 }
+      { 44      ;2   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 536;
+                      Image=Dimensions }
+      { 45      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontobuchungsgruppen;
+                                 ENU=Bank Account Posting Groups];
+                      ToolTipML=[DEU=Richtet Buchungsgruppen ein, sodass Zahlungen auf und von jedem Bankkonto auf das angegebene Sachkonto gebucht werden.;
+                                 ENU=Set up posting groups, so that payments in and out of each bank account are posted to the specified general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 373 }
+      { 131     ;1   ;ActionGroup;
+                      CaptionML=[DEU=Self-Service;
+                                 ENU=Self-Service];
+                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeittabellen und Zuweisungen.;
+                                 ENU=Manage your time sheets and assignments.];
+                      Image=HumanResources }
+      { 130     ;2   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen;
+                                 ENU=Time Sheets];
+                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
+                                 ENU=View all time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      Gesture=None }
+      { 105     ;0   ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 66      ;1   ;Action    ;
+                      CaptionML=[DEU=Verkaufs&gutschrift;
+                                 ENU=Sales &Credit Memo];
+                      ToolTipML=[DEU=Erstellt eine neue Verkaufsgutschrift, um eine gebuchte Verkaufsrechnung zurückzusetzen.;
+                                 ENU=Create a new sales credit memo to revert a posted sales invoice.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 44;
+                      Promoted=No;
+                      Image=CreditMemo;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 65      ;1   ;Action    ;
+                      CaptionML=[DEU=&Einkaufsgutschrift;
+                                 ENU=P&urchase Credit Memo];
+                      ToolTipML=[DEU=Erstellt eine neue Einkaufsgutschrift, um eine gebuchte Einkaufsrechnung zurückzusetzen.;
+                                 ENU=Create a new purchase credit memo to revert a posted purchase invoice.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 52;
+                      Promoted=No;
+                      Image=CreditMemo;
+                      PromotedCategory=Process;
+                      RunPageMode=Create }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 64      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zahlungen;
+                                 ENU=Payments] }
+      { 94      ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlun&gseingangs Buch.-Blatt;
+                                 ENU=Cas&h Receipt Journal];
+                      ToolTipML=[DEU=Registriert eingegangene Zahlungen durch Ausgleichen in entsprechenden Debitoren-, Kreditoren- oder Bankposten.;
+                                 ENU=Register received payments by applying them to the related customer, vendor, or bank ledger entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 255;
+                      Image=CashReceiptJournal }
+      { 95      ;2   ;Action    ;
+                      CaptionML=[DEU=&Zahlungsausgangs Buch.-Blatt;
+                                 ENU=Pa&yment Journal];
+                      ToolTipML=[DEU=Zeigt das Zahlungsausgangs Buch.-Blatt an, in dem Sie Zahlungen an Kreditoren registrieren können, oder bearbeitet es.;
+                                 ENU=View or edit the payment journal where you can register payments to vendors.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 256;
+                      Image=PaymentJournal }
+      { 67      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Analyse;
+                                 ENU=Analysis] }
+      { 110     ;2   ;Action    ;
+                      CaptionML=[DEU=Analyseansic&hten;
+                                 ENU=Analysis &Views];
+                      RunObject=Page 556;
+                      Image=AnalysisView }
+      { 98      ;2   ;Action    ;
+                      CaptionML=[DEU=Analyse nach &Dimensionen;
+                                 ENU=Analysis by &Dimensions];
+                      ToolTipML=[DEU=Analysiert Aktivitäten mithilfe von Dimensionsinformationen.;
+                                 ENU=Analyze activities using dimensions information.];
+                      RunObject=Page 554;
+                      Image=AnalysisViewDimension }
+      { 73      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks] }
+      { 68      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=A&fA berechnen;
+                                 ENU=Calculate Deprec&iation];
+                      ToolTipML=[DEU=Zum Berechnen der Abschreibung unter Berücksichtigung der von Ihnen festgelegten Bedingungen. Wenn für die in der Stapelverarbeitung enthaltenen Anlagen eine Integration mit der Finanzbuchhaltung besteht (dies ist im AfA-Buch definiert, das in der Stapelverarbeitung verwendet wird), werden die resultierenden Ergebnisse in das Fibu Buch.-Blatt für Anlagen übertragen. Andernfalls überträgt die Stapelverarbeitung die Posten in das Anlagen Buch.-Blatt. Sie können das Buch.-Blatt dann buchen oder die Posten ggf. vor dem Buchen korrigieren.;
+                                 ENU=Calculate depreciation according to the conditions that you define.  If the fixed assets that are included in the batch job are integrated with the general ledger (defined in the depreciation book that is used in the batch job), the resulting entries are transferred to the fixed assets general ledger journal. Otherwise, the batch job transfers the entries to the fixed asset journal. You can then post the journal or adjust the entries before posting, if necessary.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Report 5692;
+                      Image=CalculateDepreciation }
+      { 69      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Konsolidierung von Daten&bank importieren;
+                                 ENU=Import Co&nsolidation from Database];
+                      RunObject=Report 90;
+                      Image=ImportDatabase }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontoabstim&mung;
+                                 ENU=Bank Account R&econciliation];
+                      ToolTipML=[DEU=Vergleicht die Posten und Salden auf den eigenen Bankkonten mit einem Kontoauszug.;
+                                 ENU=View the entries and the balance on your bank accounts against a statement from the bank.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 379;
+                      Image=BankAccountRec }
+      { 109     ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsabstimmungsbuch.-Blätter;
+                                 ENU=Payment Reconciliation Journals];
+                      ToolTipML=[DEU=Öffnet eine Liste der Buch.-Blätter, in denen unbezahlte Belege automatisch mit den zugehörigen Banktransaktionen durch Importieren eines Bankauszugs als Feed oder Datei abgestimmt werden können.;
+                                 ENU=Open a list of journals where you can reconcile unpaid documents automatically with their related bank transactions by importing bank a bank statement feed or file.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1294;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ApplyEntries;
+                      RunPageMode=View }
+      { 71      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Wechselkurse regulieren;
+                                 ENU=Adjust E&xchange Rates];
+                      ToolTipML=[DEU=Aktualisiert Sach-, Debitoren-, Kreditoren- und Bankposten, wenn sich der Wechselkurs seit Buchung der Posten geändert hat.;
+                                 ENU=Adjust general ledger, customer, vendor, and bank account entries to reflect a more updated balance if the exchange rate has changed since the entries were posted.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 595;
+                      Image=AdjustExchangeRates }
+      { 72      ;2   ;Action    ;
+                      CaptionML=[DEU=Lagerregulieru&ng buchen;
+                                 ENU=P&ost Inventory Cost to G/L];
+                      ToolTipML=[DEU=Bucht die Mengen- und Wertänderungen des Lagerbestands in den Artikelposten bzw. Wertposten, wenn Sie Lagerbestandstransaktionen wie Verkaufslieferungen oder Einkaufslieferungen buchen.;
+                                 ENU=Record the quantity and value changes to the inventory in the item ledger entries and the value entries when you post inventory transactions, such as sales shipments or purchase receipts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 1002;
+                      Image=PostInventoryToGL }
+      { 82      ;2   ;Action    ;
+                      CaptionML=[DEU=Intrastat Buch.-B&latt;
+                                 ENU=Intrastat &Journal];
+                      RunObject=Page 327;
+                      Image=Journal }
+      { 81      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt. abrechnen und b&uchen;
+                                 ENU=Calc. and Pos&t VAT Settlement];
+                      RunObject=Report 20;
+                      Image=SettleOpenTransactions }
+      { 97      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erstellen;
+                                 ENU=Create] }
+      { 78      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mahnungen e&rstellen;
+                                 ENU=C&reate Reminders];
+                      RunObject=Report 188;
+                      Image=CreateReminders }
+      { 79      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Zin&srechnungen erstellen;
+                                 ENU=Create Finance Charge &Memos];
+                      RunObject=Report 191;
+                      Image=CreateFinanceChargememo }
+      { 80      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup] }
+      { 112     ;2   ;Action    ;
+                      CaptionML=[DEU=Unterstützte Einrichtung und Aufgaben;
+                                 ENU=Assisted Setup & Tasks];
+                      ToolTipML=[DEU=Richtet wichtige Funktionen wie Verkaufssteuer, Senden von Belegen als E-Mail und Genehmigungsworkflow mittels Durchlaufen einiger Seiten als Leitfaden zu den Informationen ein.;
+                                 ENU=Set up core functionality such as sales tax, sending documents as email, and approval workflow by running through a few pages that guide you through the information.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1801;
+                      Image=QuestionaireSetup }
+      { 85      ;2   ;Action    ;
+                      CaptionML=[DEU=Finanzbu&chhaltung Einrichtung;
+                                 ENU=General &Ledger Setup];
+                      ToolTipML=[DEU=Richtet Ihre Unternehmensregeln ein.;
+                                 ENU=Set up your company's rules];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 118;
+                      Image=Setup }
+      { 86      ;2   ;Action    ;
+                      CaptionML=[DEU=Debit&oren && Verkauf Einr.;
+                                 ENU=&Sales && Receivables Setup];
+                      ToolTipML=[DEU=Öffnet das Fenster "Debitoren und Verkauf Einr.".;
+                                 ENU=Open the Sales & Receivables Setup window.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 459;
+                      Image=Setup }
+      { 87      ;2   ;Action    ;
+                      CaptionML=[DEU=&Kreditoren && Einkauf Einr.;
+                                 ENU=&Purchases && Payables Setup];
+                      ToolTipML=[DEU=Zeigt Unternehmensrichtlinien für die Fakturierung von Einkäufen und Reklamationen an und bearbeitet diese. Oder richtet in Kreditoren und Einkauf verwendete Codes und Werte ein.;
+                                 ENU=View and edit company policies for purchase invoicing and returns, or set up codes and values used in purchases and payables.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 460;
+                      Image=Setup }
+      { 88      ;2   ;Action    ;
+                      CaptionML=[DEU=&Anlageneinrichtung;
+                                 ENU=&Fixed Asset Setup];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet, wie das System eingerichtet ist, um Anlagen zu verwalten.;
+                                 ENU=View or edit how the system is set up to manage fixed assets.];
+                      ApplicationArea=#FixedAssets;
+                      RunObject=Page 5607;
+                      Image=Setup }
+      { 101     ;2   ;Action    ;
+                      CaptionML=[DEU=Cashfloweinrichtung;
+                                 ENU=Cash Flow Setup];
+                      RunObject=Page 846;
+                      Image=CashFlowSetup }
+      { 96      ;2   ;Action    ;
+                      CaptionML=[DEU=Kostenrechnungseinrichtung;
+                                 ENU=Cost Accounting Setup];
+                      RunObject=Page 1113;
+                      Image=CostAccountingSetup }
+      { 89      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History] }
+      { 90      ;2   ;Action    ;
+                      CaptionML=[DEU=Navi&gieren;
+                                 ENU=Navi&gate];
+                      ToolTipML=[DEU=Sucht alle Posten und Belege, die für die Belegnummer und das Buchungsdatum auf dem ausgewählten Posten oder Beleg vorhanden sind.;
+                                 ENU=Find all entries and documents that exist for the document number and posting date on the selected entry or document.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 344;
+                      Image=Navigate }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 99  ;2   ;Part      ;
+                PagePartID=Page762;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1902304208;2;Part   ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9037;
+                PartType=Page }
+
+    { 123 ;2   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
+                PartType=Page }
+
+    { 1907692008;2;Part   ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9153;
+                PartType=Page }
+
+    { 122 ;2   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page6303;
+                PartType=Page }
+
+    { 1900724708;1;Group   }
+
+    { 103 ;2   ;Part      ;
+                PagePartID=Page760;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 106 ;2   ;Part      ;
+                PagePartID=Page675;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 100 ;2   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page869;
+                PartType=Page }
+
+    { 1902476008;2;Part   ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9151;
+                PartType=Page }
+
+    { 108 ;2   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page681;
+                PartType=Page }
+
+    { 1903012608;2;Part   ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9175;
+                PartType=Page }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

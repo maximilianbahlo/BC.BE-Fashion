@@ -1,0 +1,399 @@
+﻿OBJECT Page 5981 Service Item List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Serviceartikelübersicht;
+               ENU=Service Item List];
+    SourceTable=Table5940;
+    PageType=List;
+    CardPageID=Service Item Card;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 25      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Serviceartikel;
+                                 ENU=&Service Item];
+                      Image=ServiceItem }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=Service&artikelkomponenten;
+                                 ENU=Com&ponent List];
+                      RunObject=Page 5986;
+                      RunPageView=SORTING(Active,Parent Service Item No.,Line No.);
+                      RunPageLink=Active=CONST(Yes),
+                                  Parent Service Item No.=FIELD(No.);
+                      Image=Components }
+      { 27      ;2   ;Separator  }
+      { 19      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 15      ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuor&dnung für aktuellen Datensatz;
+                                 ENU=&Dimensions-Single];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5940),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 18      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 ServiceItem@1001 : Record 5940;
+                                 DefaultDimMultiple@1000 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ServiceItem);
+                                 DefaultDimMultiple.SetMultiServiceItem(ServiceItem);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 58      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 11      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Image=Statistics }
+      { 59      ;3   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 5982;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 60      ;3   ;Action    ;
+                      CaptionML=[DEU=Tr&endscape;
+                                 ENU=Tr&endscape];
+                      RunObject=Page 5983;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=Trendscape }
+      { 61      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 7       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Lösungsanleitung;
+                                 ENU=Troubleshooting];
+                      Image=Troubleshoot }
+      { 44      ;3   ;Action    ;
+                      CaptionML=[DEU=Lösungsanleitung Einrichtung;
+                                 ENU=Troubleshooting Setup];
+                      RunObject=Page 5993;
+                      RunPageLink=Type=CONST(Service Item),
+                                  No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Troubleshoot;
+                      PromotedCategory=Process }
+      { 3       ;3   ;Action    ;
+                      CaptionML=[DEU=Lösungsanleitung;
+                                 ENU=Troubleshooting];
+                      Image=Troubleshoot;
+                      OnAction=VAR
+                                 TroubleshootingHeader@1000 : Record 5943;
+                               BEGIN
+                                 TroubleshootingHeader.ShowForServItem(Rec);
+                               END;
+                                }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenqualifikationen;
+                                 ENU=Resource Skills];
+                      RunObject=Page 6019;
+                      RunPageLink=Type=CONST(Service Item),
+                                  No.=FIELD(No.);
+                      Image=ResourceSkills }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=Qualifi&zierte Ressourcen;
+                                 ENU=S&killed Resources];
+                      Image=ResourceSkills;
+                      OnAction=BEGIN
+                                 CLEAR(SkilledResourceList);
+                                 SkilledResourceList.Initialize(ResourceSkill.Type::"Service Item","No.",Description);
+                                 SkilledResourceList.RUNMODAL;
+                               END;
+                                }
+      { 56      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 57      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Item),
+                                  Table Subtype=CONST(0),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
+                      Image=Documents }
+      { 63      ;2   ;ActionGroup;
+                      CaptionML=[DEU=S&erviceaufträge;
+                                 ENU=S&ervice Orders];
+                      Image=Order }
+      { 64      ;3   ;Action    ;
+                      CaptionML=[DEU=&Artikel;
+                                 ENU=&Item Lines];
+                      RunObject=Page 5903;
+                      RunPageView=SORTING(Service Item No.);
+                      RunPageLink=Service Item No.=FIELD(No.);
+                      Image=ItemLines }
+      { 65      ;3   ;Action    ;
+                      CaptionML=[DEU=&Servicezeilen;
+                                 ENU=&Service Lines];
+                      RunObject=Page 5904;
+                      RunPageView=SORTING(Service Item No.);
+                      RunPageLink=Service Item No.=FIELD(No.);
+                      Image=ServiceLines }
+      { 66      ;2   ;ActionGroup;
+                      CaptionML=[DEU=&Servicelieferungen;
+                                 ENU=Service Shi&pments];
+                      Image=Shipment }
+      { 67      ;3   ;Action    ;
+                      CaptionML=[DEU=&Artikel;
+                                 ENU=&Item Lines];
+                      RunObject=Page 5950;
+                      RunPageView=SORTING(Service Item No.);
+                      RunPageLink=Service Item No.=FIELD(No.);
+                      Image=ItemLines }
+      { 68      ;3   ;Action    ;
+                      CaptionML=[DEU=&Servicezeilen;
+                                 ENU=&Service Lines];
+                      RunObject=Page 5949;
+                      RunPageView=SORTING(Service Item No.);
+                      RunPageLink=Service Item No.=FIELD(No.);
+                      Image=ServiceLines }
+      { 9       ;2   ;Action    ;
+                      CaptionML=[DEU=Service&verträge;
+                                 ENU=Ser&vice Contracts];
+                      RunObject=Page 6075;
+                      RunPageView=SORTING(Service Item No.,Contract Status);
+                      RunPageLink=Service Item No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=ServiceAgreement;
+                      PromotedCategory=Process }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Historie;
+                                 ENU=History];
+                      Image=History }
+      { 62      ;2   ;Action    ;
+                      CaptionML=[DEU=&Protokoll;
+                                 ENU=Service Item Lo&g];
+                      RunObject=Page 5989;
+                      RunPageLink=Service Item No.=FIELD(No.);
+                      Image=Log }
+      { 28      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Servicep&osten;
+                                 ENU=Service Ledger E&ntries];
+                      RunObject=Page 5912;
+                      RunPageView=SORTING(Service Item No. (Serviced),Entry Type,Moved from Prepaid Acc.,Type,Posting Date);
+                      RunPageLink=Service Item No. (Serviced)=FIELD(No.),
+                                  Service Order No.=FIELD(Service Order Filter),
+                                  Service Contract No.=FIELD(Contract Filter),
+                                  Posting Date=FIELD(Date Filter);
+                      Image=ServiceLedger }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Gara&ntieposten;
+                                 ENU=&Warranty Ledger Entries];
+                      RunObject=Page 5913;
+                      RunPageView=SORTING(Service Item No. (Serviced),Posting Date,Document No.);
+                      RunPageLink=Service Item No. (Serviced)=FIELD(No.);
+                      Image=WarrantyLedger }
+      { 30      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 1900000005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New] }
+      { 1900294905;2 ;Action    ;
+                      CaptionML=[DEU=Neuer Artikel;
+                                 ENU=New Item];
+                      RunObject=Page 30;
+                      Promoted=Yes;
+                      Image=NewItem;
+                      PromotedCategory=New;
+                      RunPageMode=Create }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1904837406;1 ;Action    ;
+                      CaptionML=[DEU=Serviceartikel;
+                                 ENU=Service Item];
+                      RunObject=Report 5935;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1905919306;1 ;Action    ;
+                      CaptionML=[DEU=Serviceartikel - Etikett;
+                                 ENU=Service Item Label];
+                      RunObject=Report 5901;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1907713806;1 ;Action    ;
+                      CaptionML=[DEU=Serviceartikel - Res.-Verbr.;
+                                 ENU=Service Item Resource usage];
+                      RunObject=Report 5939;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1901646906;1 ;Action    ;
+                      CaptionML=[DEU=Serviceartikel - Garantie abgelaufen;
+                                 ENU=Service Item Out of Warranty];
+                      RunObject=Report 5937;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält die Nummer des Artikels.;
+                           ENU=Contains the number of the item.];
+                SourceExpr="No." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält eine Beschreibung dieses Artikels.;
+                           ENU=Contains a description of this item.];
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält die mit dem Serviceartikel verknüpfte Artikelnummer.;
+                           ENU=Contains the item number linked to the service item.];
+                SourceExpr="Item No." }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung des Artikels, mit dem der Serviceartikel verknüpft ist.;
+                           ENU=Contains the description of the item that the service item is linked to.];
+                SourceExpr="Item Description" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält die Seriennummer dieses Artikels.;
+                           ENU=Contains the serial number of this item.];
+                SourceExpr="Serial No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält die Nummer des Debitors, dem dieser Artikel gehört.;
+                           ENU=Contains the number of the customer who owns this item.];
+                SourceExpr="Customer No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält den Lief. an Code des Debitors, dem dieser Artikel gehört.;
+                           ENU=Contains the ship-to code for the customer who owns this item.];
+                SourceExpr="Ship-to Code" }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält das Startdatum der Ersatzteilgarantie für diesen Artikel.;
+                           ENU=Contains the starting date of the spare parts warranty for this item.];
+                SourceExpr="Warranty Starting Date (Parts)" }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält das Enddatum der Ersatzteilgarantie für diesen Artikel.;
+                           ENU=Contains the ending date of the spare parts warranty for this item.];
+                SourceExpr="Warranty Ending Date (Parts)" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält das Startdatum der Garantie (Arbeit) für diesen Artikel.;
+                           ENU=Contains the starting date of the labor warranty for this item.];
+                SourceExpr="Warranty Starting Date (Labor)" }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält das Enddatum der Garantie (Arbeit) für diesen Artikel.;
+                           ENU=Contains the ending date of the labor warranty for this item.];
+                SourceExpr="Warranty Ending Date (Labor)" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine alternative Beschreibung zur Suche nach dem Serviceartikel an.;
+                           ENU=Specifies an alternate description to search for the service item.];
+                SourceExpr="Search Description" }
+
+    { 1102601000;2;Field  ;
+                ToolTipML=[DEU=Enthält den Status des Serviceartikels.;
+                           ENU=Contains the status of the service item.];
+                SourceExpr=Status;
+                Visible=FALSE }
+
+    { 1102601002;2;Field  ;
+                ToolTipML=[DEU=Gibt die Servicepriorität für diesen Artikel an.;
+                           ENU=Specifies the service priority for this item.];
+                SourceExpr=Priority;
+                Visible=FALSE }
+
+    { 1102601004;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum des letzten Service an diesem Artikel an.;
+                           ENU=Specifies the date of the last service on this item.];
+                SourceExpr="Last Service Date";
+                Visible=FALSE }
+
+    { 1102601006;2;Field  ;
+                ToolTipML=[DEU=Gibt an, dass dieser Serviceartikel einem oder mehreren Serviceverträgen/-angeboten zugeordnet ist.;
+                           ENU=Specifies that this service item is associated with one or more service contracts/quotes.];
+                SourceExpr="Service Contracts";
+                Visible=FALSE }
+
+    { 1102601008;2;Field  ;
+                ToolTipML=[DEU=Enthält die Nummer des Kreditors für diesen Artikel.;
+                           ENU=Contains the number of the vendor for this item.];
+                SourceExpr="Vendor No.";
+                Visible=FALSE }
+
+    { 1102601010;2;Field  ;
+                ToolTipML=[DEU=Enthält den Namen des Kreditors für diesen Artikel.;
+                           ENU=Contains the vendor name for this item.];
+                SourceExpr="Vendor Name";
+                Visible=FALSE }
+
+    { 1102601012;2;Field  ;
+                ToolTipML=[DEU=Enthält das Datum der Installation dieses Artikels beim Debitor.;
+                           ENU=Contains the date when this item was installed at the customer's site.];
+                SourceExpr="Installation Date";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ResourceSkill@1001 : Record 5956;
+      SkilledResourceList@1003 : Page 6023;
+
+    BEGIN
+    END.
+  }
+}
+

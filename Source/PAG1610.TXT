@@ -1,0 +1,252 @@
+﻿OBJECT Page 1610 Office Add-in Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Office-Add-In-Verwaltung;
+               ENU=Office Add-in Management];
+    InsertAllowed=No;
+    SourceTable=Table1610;
+    PageType=List;
+    OnInit=VAR
+             AddinManifestManagement@1001 : Codeunit 1652;
+           BEGIN
+             IF ISEMPTY THEN
+               AddinManifestManagement.CreateDefaultAddins;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 17      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      Name=Upload Default Add-in Manifest;
+                      CaptionML=[@@@=Action - Uploads a default XML manifest definition;
+                                 DEU=Standard-Add-In-Manifest hochladen;
+                                 ENU=Upload Default Add-in Manifest];
+                      ToolTipML=[DEU=Importieren Sie eine XML-Manifestdatei in das Add-In. Das Manifest bestimmt, wie ein Add-In in Office-Anwendungen, in denen es bereitgestellt wird, aktiviert wird.;
+                                 ENU=Import an XML manifest file to the add-in. The manifest determines how an add-in is activated in Office applications where it is deployed.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UploadManifest;
+                               END;
+                                }
+      { 18      ;1   ;Action    ;
+                      Name=Download Add-in Manifest;
+                      CaptionML=[@@@=Action - downloads the XML manifest document for the add-in;
+                                 DEU=Add-In-Manifest herunterladen;
+                                 ENU=Download Add-in Manifest];
+                      ToolTipML=[DEU=Exportieren Sie das Manifest des Add-Ins in eine XML-Datei. Sie können dann das Manifest bearbeiten und erneut hochladen.;
+                                 ENU=Export the add-in's manifest to an XML file. You can then modify the manifest and upload it again.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CheckManifest(Rec);
+                                 AddInManifestManagement.DownloadManifestToClient(Rec,STRSUBSTNO('%1.xml',"Application ID"));
+                               END;
+                                }
+      { 11      ;1   ;Action    ;
+                      Name=Deploy Add-in;
+                      CaptionML=[@@@=Action - deploys the XML manifest document for the add-in to an O365 account or tenant;
+                                 DEU=Add-In bereitstellen;
+                                 ENU=Deploy Add-in];
+                      ToolTipML=[DEU=Stellen Sie das Add-In in der Office-Anwendung bereit, sodass es aktiviert und von Endbenutzern verwendet werden kann.;
+                                 ENU=Deploy the add-in to the Office application so that it can be enabled and used by end users.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=UpdateXML;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProgressWindow@1000 : Dialog;
+                               BEGIN
+                                 ProgressWindow.OPEN(ProgressDialogTemplateMsg);
+                                 ProgressWindow.UPDATE(1,ConnectingMsg);
+                                 ProgressWindow.UPDATE(2,3000);
+
+                                 AddinDeploymentHelper.InitializeAndValidate;
+
+                                 CALCFIELDS("Default Manifest",Manifest);
+                                 ProgressWindow.UPDATE(1,STRSUBSTNO(DeployingMsg,AddInManifestManagement.GetAppName(Rec)));
+                                 ProgressWindow.UPDATE(2,6000);
+
+                                 DeployManifest(Rec);
+                                 MESSAGE(AppInstalledMsg);
+
+                                 ProgressWindow.CLOSE;
+                               END;
+                                }
+      { 8       ;1   ;Action    ;
+                      Name=Deploy All Add-ins;
+                      CaptionML=[@@@=Action - deploys the XML manifest document for all add-ins to an O365 account or tenant;
+                                 DEU=Alle Add-Ins bereitstellen;
+                                 ENU=Deploy All Add-ins];
+                      ToolTipML=[DEU=Stellen Sie alle Add-Ins in der Office-Anwendung bereit, sodass sie aktiviert und von Endbenutzern verwendet werden können.;
+                                 ENU=Deploy all the add-in to Office application so that they can be enabled and used by end users.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=UpdateXML;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OfficeAddIn@1000 : Record 1610;
+                                 ProgressWindow@1001 : Dialog;
+                               BEGIN
+                                 ProgressWindow.OPEN(ProgressDialogTemplateMsg);
+                                 ProgressWindow.UPDATE(1,ConnectingMsg);
+                                 ProgressWindow.UPDATE(2,3000);
+
+                                 AddinDeploymentHelper.InitializeAndValidate;
+
+                                 IF OfficeAddIn.FINDSET THEN
+                                   REPEAT
+                                     OfficeAddIn.CALCFIELDS("Default Manifest",Manifest);
+                                     ProgressWindow.UPDATE(1,STRSUBSTNO(DeployingMsg,AddInManifestManagement.GetAppName(OfficeAddIn)));
+                                     ProgressWindow.UPDATE(2,6000);
+                                     DeployManifest(OfficeAddIn);
+                                   UNTIL OfficeAddIn.NEXT = 0;
+                                 MESSAGE(AppsInstalledMsg);
+
+                                 ProgressWindow.CLOSE;
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=Remove Add-in;
+                      CaptionML=[@@@=Action - to remove an add-in from O365/Exchange;
+                                 DEU=Add-In entfernen;
+                                 ENU=Remove Add-in];
+                      ToolTipML=[DEU=Entfernen Sie ein bereitgestelltes Add-In aus der Office-Anwendung.;
+                                 ENU=Remove a deployed add-in from the Office application.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=DeleteXML;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CALCFIELDS("Default Manifest",Manifest);
+                                 AddinDeploymentHelper.RemoveApp(Rec);
+                                 CLEAR("Deployment Date");
+                                 CurrPage.UPDATE(TRUE);
+                                 MESSAGE(AppRemovedMsg);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                SourceExpr="Application ID";
+                Visible=false }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                           ENU=Specifies a description of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Version des Datensatzes an;
+                           ENU=Specifies the version of the record];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Version;
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, in der das Office-Add-In für die Bereitstellung definiert ist.;
+                           ENU=Specifies the codeunit where the Office add-in is defined for deployment.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Manifest Codeunit" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem dieses Add-In in Office-Anwendungen bereitgestellt wurde. Benutzer können das Add-In erst nach der Bereitstellung verwenden.;
+                           ENU=Specifies the date that add-in was deployed to Office applications. Users will not be able to the add-in until it is deployed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Deployment Date";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      UploadManifestTxt@1001 : TextConst 'DEU=Standard-Manifest hochladen;ENU=Upload default manifest';
+      AddinDeploymentHelper@1003 : Codeunit 1640;
+      MissingManifestErr@1004 : TextConst '@@@="%1=The name of an office add-in.";DEU=Ein Standard-Manifest für das angegebene Add-In %1 konnte nicht gefunden werden. Zum Hochladen einer XML-Datei mit dem Manifest wählen Sie ''Standard-Add-In-Manifest hochladen'' aus.;ENU=Cannot find a default manifest for add-in %1. To upload an XML file with the manifest, choose Upload Default Add-in Manifest.';
+      OverwriteManifestQst@1000 : TextConst '@@@=%1: An Office Add-in name.;DEU=Das hochgeladene Manifest stimmt mit dem vorhandenen Artikel mit dem Namen %1 überein. Möchten Sie es mit den Werten aus dem hochgeladenen Manifest überschreiben?;ENU=The uploaded manifest matches the existing item with name %1, would you like to overwrite it with the values from the uploaded manifest?';
+      AppInstalledMsg@1007 : TextConst 'DEU=Die Anwendung wurde ordnungsgemäß in Exchange bereitgestellt.;ENU=The application deployed correctly to Exchange.';
+      AppsInstalledMsg@1002 : TextConst 'DEU=Die Anwendungen wurden ordnungsgemäß in Exchange bereitgestellt.;ENU=The applications deployed correctly to Exchange.';
+      AppRemovedMsg@1005 : TextConst 'DEU=Die Anwendung wurde aus Exchange entfernt.;ENU=The application was removed from Exchange.';
+      AddInManifestManagement@1006 : Codeunit 1652;
+      ProgressDialogTemplateMsg@1008 : TextConst '@@@={Locked};DEU=#1##########\@2@@@@@@@@@@;ENU=#1##########\@2@@@@@@@@@@';
+      ConnectingMsg@1009 : TextConst '@@@=Exchange in this context is the Exchange email service.;DEU=Verbindung mit Exchange wird hergestellt.;ENU=Connecting to Exchange.';
+      DeployingMsg@1010 : TextConst '@@@=%1 is the name of an Office Add-In.;DEU=%1 wird bereitgestellt.;ENU=Deploying %1.';
+
+    LOCAL PROCEDURE CheckManifest@5(VAR OfficeAddIn@1000 : Record 1610);
+    BEGIN
+      IF NOT OfficeAddIn."Default Manifest".HASVALUE THEN
+        ERROR(MissingManifestErr,OfficeAddIn.Name);
+    END;
+
+    LOCAL PROCEDURE UploadManifest@51();
+    VAR
+      OfficeAddIn@1003 : Record 1610;
+      TempOfficeAddIn@1002 : TEMPORARY Record 1610;
+      FileManagement@1001 : Codeunit 419;
+      ManifestLocation@1000 : Text;
+    BEGIN
+      // Insert into a temp record so we can do some comparisons
+      TempOfficeAddIn.INIT;
+
+      ManifestLocation := FileManagement.UploadFile(UploadManifestTxt,'*.xml');
+
+      // If the selected record is new, use that one - otherwise create a new one
+      AddInManifestManagement.UploadDefaultManifest(TempOfficeAddIn,ManifestLocation);
+
+      // If the uploaded item already exists, overwrite, otherwise insert a new one.
+      IF NOT OfficeAddIn.GET(TempOfficeAddIn."Application ID") THEN BEGIN
+        OfficeAddIn.COPY(TempOfficeAddIn);
+        OfficeAddIn.INSERT;
+      END ELSE
+        IF DIALOG.CONFIRM(OverwriteManifestQst,TRUE,OfficeAddIn.Name) THEN BEGIN
+          TempOfficeAddIn.CALCFIELDS("Default Manifest");
+          // Persist codeunit and company values when overwriting
+          TempOfficeAddIn."Manifest Codeunit" := OfficeAddIn."Manifest Codeunit";
+          OfficeAddIn.COPY(TempOfficeAddIn);
+          OfficeAddIn.MODIFY;
+        END;
+
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE DeployManifest@3(VAR OfficeAddIn@1000 : Record 1610);
+    BEGIN
+      CheckManifest(OfficeAddIn);
+
+      AddinDeploymentHelper.DeployManifest(OfficeAddIn);
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

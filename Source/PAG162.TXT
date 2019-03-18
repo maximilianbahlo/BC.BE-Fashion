@@ -1,0 +1,183 @@
+﻿OBJECT Page 162 Resource Ledg. Entries Preview
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Vorschau Ressourcenposten;
+               ENU=Resource Ledg. Entries Preview];
+    SourceTable=Table203;
+    DataCaptionFields=Resource No.;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 50      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 51      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Jobs;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Posten gebucht wurde.;
+                           ENU=Specifies the date when the entry was posted.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Postens an.;
+                           ENU=Specifies the type of entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Entry Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Ressourcenpostens an.;
+                           ENU=Specifies the document number on the resource ledger entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Document No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource an.;
+                           ENU=Specifies the number of the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Resource No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressourcengruppe an.;
+                           ENU=Specifies the number of the resource group.];
+                SourceExpr="Resource Group No.";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des gebuchten Postens an.;
+                           ENU=Specifies the description of the posted entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Description }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des zugewiesenen Projekts an.;
+                           ENU=Specifies the number of the assigned job.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt den Dimensionswertcode an, mit dem der Ressourcenposten verknüpft ist.;
+                           ENU=This field shows the dimension value code that the resource ledger entry is linked to.];
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld zeigt den Dimensionswertcode an, mit dem der Ressourcenposten verknüpft ist.;
+                           ENU=This field shows the dimension value code that the resource ledger entry is linked to.];
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, zu welchem Arbeitstyp die Ressource gehört. Die Preise werden auf Grundlage dieses Postens aktualisiert.;
+                           ENU=Specifies which work type the resource applies to. Prices are updated based on this entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Work Type Code" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der mit diesem Posten gebuchten Einheiten an, z. B. die Anzahl der Stunden.;
+                           ENU=Specifies the number of units of measure posted with this entry, for example, the number of hours.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Quantity }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit für die im Posten gebuchte Ressource an.;
+                           ENU=Specifies the unit of measure for the resource posted in the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Unit of Measure Code" }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EK-Preis des gebuchten Postens an.;
+                           ENU=Specifies the direct unit cost of the posted entry.];
+                SourceExpr="Direct Unit Cost";
+                Visible=FALSE }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis des gebuchten Postens an.;
+                           ENU=Specifies the unit cost of the posted entry.];
+                SourceExpr="Unit Cost";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsbetrag des gebuchten Postens an.;
+                           ENU=Specifies the total cost of the posted entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Cost" }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den VK-Preis des gebuchten Postens an.;
+                           ENU=Specifies the unit price of the posted entry.];
+                SourceExpr="Unit Price";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag des gebuchten Postens an.;
+                           ENU=Specifies the total price of the posted entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Total Price" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Ressourcentransaktion fakturierbar ist.;
+                           ENU=Specifies if a resource transaction is chargeable.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Chargeable }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Posten gebucht hat.;
+                           ENU=Specifies the ID of the user who posted the entry.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunft des Postens an.;
+                           ENU=Specifies the source of the entry.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode des Postens an.;
+                           ENU=Specifies the reason code on the entry.];
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

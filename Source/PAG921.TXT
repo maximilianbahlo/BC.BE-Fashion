@@ -1,0 +1,172 @@
+﻿OBJECT Page 921 Posted Assembly Order Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Montageauftrags-Subform;
+               ENU=Posted Assembly Order Subform];
+    SourceTable=Table911;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 28      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 13      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      ActionContainerType=ActionItems;
+                      Image=Line }
+      { 29      ;2   ;Action    ;
+                      Name=Dimensions;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 21      ;2   ;Action    ;
+                      Name=Item &Tracking Lines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Ar&tikelverfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 ShowItemTrackingLines;
+                               END;
+                                }
+      { 30      ;2   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 907;
+                      RunPageLink=Document Type=CONST(Posted Assembly),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Montageauftragszeile an, aus dem die gebuchte Montageauftragszeile stammt.;
+                           ENU=Specifies the number of the assembly order line that the posted assembly order line originates from.];
+                SourceExpr="Order Line No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die gebuchte Montageauftragszeile den Typ "Artikel" oder "Ressource" aufweist.;
+                           ENU=Specifies if the posted assembly order line is of type Item or Resource.];
+                SourceExpr=Type }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des durch die gebuchte Montageauftragszeile dargestellten Artikels oder der Ressource an.;
+                           ENU=Specifies the number of the item or resource represented by the posted assembly order line.];
+                SourceExpr="No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Montagekomponente in der gebuchten Montagezeile an.;
+                           ENU=Specifies the description of the assembly component on the posted assembly line.];
+                SourceExpr=Description }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zweite Beschreibung der Montagekomponente in der gebuchten Montagezeile an.;
+                           ENU=Specifies the second description of the assembly component on the posted assembly line.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikelvariante der Komponente in der gebuchten Montageauftragszeile an.;
+                           ENU=Specifies the code of the item variant of the component on the posted assembly order line.];
+                SourceExpr="Variant Code" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, von welchem Lagerort die Montagekomponente in dieser gebuchten Montageauftragszeile verbraucht wurde.;
+                           ENU=Specifies from which location the assembly component was consumed on this posted assembly order line.];
+                SourceExpr="Location Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit der Montagekomponente in der gebuchten Montageauftragszeile an.;
+                           ENU=Specifies the unit of measure of the assembly component on the posted assembly order line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente als durch die gebuchte Montageauftragszeile verbraucht gebucht wurden.;
+                           ENU=Specifies how many units of the assembly component were posted as consumed by the posted assembly order line.];
+                SourceExpr=Quantity }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente erforderlich waren, um einen Montageartikel in dieser gebuchten Montageauftragszeile zu montieren.;
+                           ENU=Specifies how many units of the assembly component were required to assemble one assembly item on this posted assembly order line.];
+                SourceExpr="Quantity per" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Shortcutdimensionswerts 1 an, mit dem die gebuchte Montageauftragszeile verknüpft ist.;
+                           ENU=Specifies the code of the shortcut dimension 1 value that the posted assembly order line is linked to.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Shortcutdimensionswerts 2 an, mit dem die gebuchte Montageauftragszeile verknüpft ist.;
+                           ENU=Specifies the code of the shortcut dimension 2 value that the posted assembly order line is linked to.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, von welchem Lagerplatz die Montagekomponente in der gebuchten Montageauftragszeile verbraucht wurde.;
+                           ENU=Specifies from which bin the assembly component was consumed on the posted assembly order line.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lagerbuchungsgruppe an, in die der Artikel aus dieser gebuchten Montageauftragszeile gebucht wurde.;
+                           ENU=Specifies the inventory posting group to which the item was posted from this posted assembly order line.];
+                SourceExpr="Inventory Posting Group";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis der in der Montageauftragszeile gebuchten Montagekomponente an.;
+                           ENU=Specifies the unit cost of the assembly component that is posted on the assembly order line.];
+                SourceExpr="Unit Cost" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten der gebuchten Montageauftragszeile an.;
+                           ENU=Specifies the cost of the posted assembly order line.];
+                SourceExpr="Cost Amount" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge pro Einheit des Komponentenartikels in der gebuchten Montageauftragszeile an.;
+                           ENU=Specifies the quantity per unit of measure of the component item on the posted assembly order line.];
+                SourceExpr="Qty. per Unit of Measure" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Kosten der Ressource in der gebuchten Montageauftragszeile dem Montageartikel zugeordnet sind.;
+                           ENU=Specifies how the cost of the resource on the posted assembly order line is allocated to the assembly item.];
+                SourceExpr="Resource Usage Type" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

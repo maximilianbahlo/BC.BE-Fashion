@@ -1,0 +1,87 @@
+﻿OBJECT Page 7190 Get Purchase Price
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einkaufspreis abrufen;
+               ENU=Get Purchase Price];
+    SourceTable=Table7012;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der den Zeilenrabatt für den Artikel anbietet.;
+                           ENU=Specifies the number of the vendor who offers the line discount on the item.];
+                ApplicationArea=#Suite;
+                SourceExpr="Vendor No." }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode des Einkaufspreises an.;
+                           ENU=Specifies the currency code of the purchase price.];
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, für den der Einkaufspreis gilt.;
+                           ENU=Specifies the number of the item that the purchase price applies to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Item No." }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
+                           ENU=Specifies the variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode an, für den der Einkaufspreis gilt.;
+                           ENU=Specifies the unit of measure code that the purchase price is valid for.];
+                ApplicationArea=#Suite;
+                SourceExpr="Unit of Measure Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Mindestmenge des Artikels an, die Sie vom Kreditor kaufen müssen, um den Einkaufspreis zu erhalten.;
+                           ENU=Specifies the minimum quantity of the item that you must buy from the vendor in order to get the purchase price.];
+                ApplicationArea=#Suite;
+                SourceExpr="Minimum Quantity" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den EK-Preis einer Artikeleinheit an.;
+                           ENU=Specifies the direct cost of one item unit.];
+                ApplicationArea=#Suite;
+                SourceExpr="Direct Unit Cost" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem der Einkaufspreis gilt.;
+                           ENU=Specifies the date from which the purchase price is valid.];
+                ApplicationArea=#Suite;
+                SourceExpr="Starting Date" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, bis zu dem der Einkaufspreis gilt.;
+                           ENU=Specifies the date to which the purchase price is valid.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ending Date" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

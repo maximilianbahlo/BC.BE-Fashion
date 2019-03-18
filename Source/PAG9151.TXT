@@ -1,0 +1,94 @@
+﻿OBJECT Page 9151 My Vendors
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Meine Kreditoren;
+               ENU=My Vendors];
+    SourceTable=Table9151;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 SETRANGE("User ID",USERID);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Öffnen;
+                                 ENU=Open];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 26;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(Vendor No.);
+                      Image=ViewDetails;
+                      RunPageMode=View }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kreditorennummern an, die im Rollencenter im Stapel "Mein Kreditor" angezeigt werden.;
+                           ENU=Specifies the vendor numbers that are displayed in the My Vendor Cue on the Role Center.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 11  ;2   ;Field     ;
+                ExtendedDatatype=Phone No.;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Telefonnr.;
+                           ENU=Phone No.];
+                ToolTipML=[DEU=Gibt die Telefonnummer des Kreditors an.;
+                           ENU=Specifies the vendor's phone number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phone No." }
+
+    { 9   ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 13  ;2   ;Field     ;
+                Name=<Balance>;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                SourceExpr=Balance;
+                Visible=FALSE;
+                OnDrillDown=VAR
+                              Vend@1000 : Record 23;
+                            BEGIN
+                              IF Vend.GET("Vendor No.") THEN
+                                Vend.OpenVendorLedgerEntries(FALSE);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

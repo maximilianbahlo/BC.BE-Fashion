@@ -1,0 +1,422 @@
+﻿OBJECT Page 179 Reverse Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Posten stornieren;
+               ENU=Reverse Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table179;
+    DataCaptionExpr=Caption;
+    PageType=List;
+    OnInit=BEGIN
+             DescriptionEditable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 InitializeFilter;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           DescriptionEditable := "Entry Type" <> "Entry Type"::VAT;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 48      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry];
+                      Image=Entry }
+      { 49      ;2   ;Action    ;
+                      CaptionML=[DEU=Finanzbuchhaltung;
+                                 ENU=General Ledger];
+                      ToolTipML=[DEU=Zeigen Sie Buchungen an, die Sie im Sachposten vorgenommen haben.;
+                                 ENU=View postings that you have made in general ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=GLRegisters;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowGLEntries;
+                               END;
+                                }
+      { 50      ;2   ;Action    ;
+                      CaptionML=[DEU=Debitorenposten;
+                                 ENU=Customer Ledger];
+                      ToolTipML=[DEU=Zeigen Sie Buchungen an, die Sie im Debitorenposten vorgenommen haben.;
+                                 ENU=View postings that you have made in customer ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=CustomerLedger;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowCustLedgEntries;
+                               END;
+                                }
+      { 51      ;2   ;Action    ;
+                      CaptionML=[DEU=Kreditorenposten;
+                                 ENU=Vendor Ledger];
+                      ToolTipML=[DEU=Zeigen Sie Buchungen an, die Sie im Kreditorenposten vorgenommen haben.;
+                                 ENU=View postings that you have made in vendor ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=VendorLedger;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowVendLedgEntries;
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankposten;
+                                 ENU=Bank Account Ledger];
+                      ToolTipML=[DEU=Zeigen Sie Buchungen an, die Sie im Bankposten vorgenommen haben.;
+                                 ENU=View postings that you have made in bank account ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=BankAccountLedger;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowBankAccLedgEntries;
+                               END;
+                                }
+      { 53      ;2   ;Action    ;
+                      CaptionML=[DEU=Anlagenposten;
+                                 ENU=Fixed Asset Ledger];
+                      ToolTipML=[DEU=Zeigt stornierte Buchungen an, die Sie getätigt haben und die Anlagen beinhalten.;
+                                 ENU=View reversal postings that you have made involving fixed assets.];
+                      ApplicationArea=#FixedAssets;
+                      Image=FixedAssetLedger;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowFALedgEntries;
+                               END;
+                                }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=Wartungsposten;
+                                 ENU=Maintenance Ledger];
+                      ToolTipML=[DEU=Zeigen Sie Buchungen an, die Sie im Wartungsposten vorgenommen haben.;
+                                 ENU=View postings that you have made in maintenance ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=MaintenanceLedgerEntries;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowMaintenanceLedgEntries;
+                               END;
+                                }
+      { 55      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Posten;
+                                 ENU=VAT Ledger];
+                      ToolTipML=[DEU=Zeigen Sie Buchungen an, die Sie im Steuerposten vorgenommen haben.;
+                                 ENU=View postings that you have made in Tax ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=VATLedger;
+                      OnAction=BEGIN
+                                 ReversalEntry.ShowVATEntries;
+                               END;
+                                }
+      { 3       ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 45      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Stornieren;
+                                 ENU=Re&versing];
+                      Image=Restore }
+      { 46      ;2   ;Action    ;
+                      Name=Reverse;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Stornieren;
+                                 ENU=Reverse];
+                      ToolTipML=[DEU=Stornieren Sie die ausgewählten Einträge.;
+                                 ENU=Reverse selected entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Undo;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Post(FALSE);
+                               END;
+                                }
+      { 58      ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Stornieren und &Drucken;
+                                 ENU=Reverse and &Print];
+                      ToolTipML=[DEU=Stornieren und drucken Sie die ausgewählten Einträge.;
+                                 ENU=Reverse and print selected entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Undo;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Post(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Transaktion an, die storniert wurde.;
+                           ENU=Specifies the number of the transaction that was reversed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Transaction No.";
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetEntryTypeText;
+                CaptionClass=FIELDCAPTION("Entry Type");
+                Editable=FALSE }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontonummer an, auf die die Stornierung gebucht wird.;
+                           ENU=Specifies the account number that the reversal was posted to.];
+                SourceExpr="Account No.";
+                Editable=FALSE }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="Account Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt die Postennummer an, die dem Posten zugeordnet ist.;
+                           ENU=Specifies the entry number that is assigned to the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                           ENU=Specifies a description of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Editable=DescriptionEditable }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, zu der der Posten gehört.;
+                           ENU=Specifies the document type that the entry belongs to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer der Transaktion an, die den Posten erstellt hat.;
+                           ENU=Specifies the document number of the transaction that created the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount (LCY)";
+                Editable=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
+                           ENU=Specifies the amount of VAT included in the total amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Amount";
+                Editable=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="Debit Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="Credit Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="G/L Register No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Artikel Buch.-Blatts an, aus dem die Posten gebucht wurden.;
+                           ENU=Specifies the name of the item journal that the entries were posted from.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Journal Batch Name";
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsart für die Herkunftsnummer an, die im Feld "Herkunftsnr." angezeigt wird.;
+                           ENU=Specifies the source type that applies to the source number that is shown in the Source No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source Type";
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die Herkunft des Postens an.;
+                           ENU=Specifies where the entry originated.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source No.";
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für den Betrag in der Zeile an.;
+                           ENU=Specifies the currency code for the amount on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Editable=FALSE }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Gegenkontoart an, die mit dieser Stornierung verwendet wird.;
+                           ENU=Specifies the code for the balancing account type that will be used with this reversal.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account Type";
+                Editable=FALSE }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer für das Gegenkonto an, das mit dieser Stornierung verwendet wird.;
+                           ENU=Specifies the number for the balancing account that will be used with this reversal.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account No.";
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr=Amount;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="Debit Amount";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Für die Felder in dieser Tabelle gibt es keine Hilfe. Dieses Objekt unterstützt die Microsoft Dynamics NAV-Infrastruktur und ist nur zur internen Verwendung bestimmt.;
+                           ENU=There is no Help for the fields in this table. This object supports the Microsoft Dynamics NAV infrastructure and is intended only for internal use.];
+                SourceExpr="Credit Amount";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für Anlagen verwendete Buchungskategorie an.;
+                           ENU=Specifies the posting category that is used for fixed assets.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="FA Posting Category";
+                Editable=FALSE }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anlagenbuchungsart an, wenn Sie im Feld "Kontoart" die Option "Anlage" ausgewählt haben.;
+                           ENU=Specifies the FA posting type, if you have selected Fixed Asset in the Account Type field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="FA Posting Type";
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1005 : TextConst 'DEU=Transaktionsposten stornieren;ENU=Reverse Transaction Entries';
+      Text001@1006 : TextConst 'DEU=Journalbuchungen stornieren;ENU=Reverse Register Entries';
+      ReversalEntry@1002 : Record 179;
+      DescriptionEditable@19061412 : Boolean INDATASET;
+
+    LOCAL PROCEDURE Post@2(PrintRegister@1000 : Boolean);
+    VAR
+      ReversalPost@1001 : Codeunit 179;
+    BEGIN
+      ReversalPost.SetPrint(PrintRegister);
+      ReversalPost.RUN(Rec);
+      CurrPage.UPDATE(FALSE);
+      CurrPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE GetEntryTypeText@3() : Text[1024];
+    VAR
+      GLEntry@1008 : Record 17;
+      CustLedgEntry@1007 : Record 21;
+      VendLedgEntry@1006 : Record 25;
+      BankAccLedgEntry@1005 : Record 271;
+      FALedgEntry@1004 : Record 5601;
+      MaintenanceLedgEntry@1003 : Record 5625;
+      VATEntry@1002 : Record 254;
+    BEGIN
+      CASE "Entry Type" OF
+        "Entry Type"::"G/L Account":
+          EXIT(GLEntry.TABLECAPTION);
+        "Entry Type"::Customer:
+          EXIT(CustLedgEntry.TABLECAPTION);
+        "Entry Type"::Vendor:
+          EXIT(VendLedgEntry.TABLECAPTION);
+        "Entry Type"::"Bank Account":
+          EXIT(BankAccLedgEntry.TABLECAPTION);
+        "Entry Type"::"Fixed Asset":
+          EXIT(FALedgEntry.TABLECAPTION);
+        "Entry Type"::Maintenance:
+          EXIT(MaintenanceLedgEntry.TABLECAPTION);
+        "Entry Type"::VAT:
+          EXIT(VATEntry.TABLECAPTION);
+        ELSE
+          EXIT(FORMAT("Entry Type"));
+      END;
+    END;
+
+    LOCAL PROCEDURE InitializeFilter@1();
+    BEGIN
+      FINDFIRST;
+      ReversalEntry := Rec;
+      IF "Reversal Type" = "Reversal Type"::Transaction THEN BEGIN
+        CurrPage.CAPTION := Text000;
+        ReversalEntry.SetReverseFilter("Transaction No.","Reversal Type");
+      END ELSE BEGIN
+        CurrPage.CAPTION := Text001;
+        ReversalEntry.SetReverseFilter("G/L Register No.","Reversal Type");
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

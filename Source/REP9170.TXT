@@ -1,0 +1,74 @@
+﻿OBJECT Report 9170 Copy Profile
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Profil kopieren;
+               ENU=Copy Profile];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 3203;    ;DataItem;                    ;
+               DataItemTable=Table2000000072;
+               DataItemTableView=SORTING(Profile ID);
+               OnAfterGetRecord=VAR
+                                  ConfPersMgt@1000 : Codeunit 9170;
+                                BEGIN
+                                  ConfPersMgt.CopyProfile(Profile,NewProfileID);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1   ;2   ;Field     ;
+                  Name=NewProfileID;
+                  CaptionML=[DEU=Neue Profil-ID;
+                             ENU=New Profile ID];
+                  ToolTipML=[DEU=Legt die neue ID des Profils nach dem Kopieren fest.;
+                             ENU=Specifies the new ID of the profile after copying.];
+                  ApplicationArea=#Basic,#Suite;
+                  NotBlank=Yes;
+                  SourceExpr=NewProfileID }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      NewProfileID@1002 : Code[30];
+
+    PROCEDURE GetProfileID@1005() : Code[30];
+    BEGIN
+      EXIT(NewProfileID);
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

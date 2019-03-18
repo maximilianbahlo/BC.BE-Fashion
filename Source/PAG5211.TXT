@@ -1,0 +1,112 @@
+﻿OBJECT Page 5211 Employee Absences
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Mitarbeiter Abwesenheiten;
+               ENU=Employee Absences];
+    SourceTable=Table5207;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    SourceTableView=SORTING(Employee No.,From Date);
+    DataCaptionFields=Employee No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 21      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ab&wesenheit;
+                                 ENU=A&bsence];
+                      Image=Absence }
+      { 22      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5222;
+                      RunPageLink=Table Name=CONST(Employee Absence),
+                                  Table Line No.=FIELD(Entry No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für den Mitarbeiter an.;
+                           ENU=Specifies a number for the employee.];
+                SourceExpr="Employee No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den ersten Tag der in dieser Zeile registrierten Abwesenheit des Mitarbeiters an.;
+                           ENU=Specifies the first day of the employee's absence registered on this line.];
+                SourceExpr="From Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den letzten Tag der in dieser Zeile registrierten Abwesenheit des Mitarbeiters an.;
+                           ENU=Specifies the last day of the employee's absence registered on this line.];
+                SourceExpr="To Date" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code Abwesenheitsgrund zum Definieren der Art der Abwesenheit an.;
+                           ENU=Specifies a cause of absence code to define the type of absence.];
+                SourceExpr="Cause of Absence Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Abwesenheit an.;
+                           ENU=Specifies a description of the absence.];
+                SourceExpr=Description }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Abwesenheiten zugeordnete Menge in Stunden oder Tagen an.;
+                           ENU=Specifies the quantity associated with absences, in hours or days.];
+                SourceExpr=Quantity }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode für die Abwesenheit an.;
+                           ENU=Specifies the unit of measure for the absence.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Abwesenheiten zugeordnete Menge in Stunden oder Tagen an.;
+                           ENU=Specifies the quantity associated with absences, in hours or days.];
+                SourceExpr="Quantity (Base)";
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Bemerkung diesem Posten zugeordnet ist.;
+                           ENU=Specifies if a comment is associated with this entry.];
+                SourceExpr=Comment }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,149 @@
+﻿OBJECT Page 5961 Service Email Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Service-E-Mail-Warteschlange;
+               ENU=Service Email Queue];
+    InsertAllowed=No;
+    SourceTable=Table5935;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 22      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Warteschlange;
+                                 ENU=&Queue];
+                      Image=CheckList }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=Per E-Mail &senden;
+                                 ENU=&Send by Email];
+                      Image=Email;
+                      OnAction=BEGIN
+                                 IF ISEMPTY THEN
+                                   ERROR(Text001);
+
+                                 IF Status = Status::Processed THEN
+                                   ERROR(Text000);
+
+                                 CLEAR(ServMailMgt);
+
+                                 CLEARLASTERROR;
+
+                                 IF ServMailMgt.RUN(Rec) THEN BEGIN
+                                   Status := Status::Processed;
+                                   CurrPage.UPDATE;
+                                 END ELSE
+                                   ERROR(GETLASTERRORTEXT);
+                               END;
+                                }
+      { 24      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Servi&ceauftrags-E-Mail-Warteschlange löschen;
+                                 ENU=&Delete Service Order Email Queue];
+                      Image=Delete;
+                      OnAction=VAR
+                                 EMailQueue@1000 : Record 5935;
+                               BEGIN
+                                 CLEAR(EMailQueue);
+                                 EMailQueue.SETCURRENTKEY("Document Type","Document No.");
+                                 EMailQueue.SETRANGE("Document Type","Document Type");
+                                 EMailQueue.SETRANGE("Document No.","Document No.");
+                                 REPORT.RUN(REPORT::"Delete Service Email Queue",FALSE,FALSE,EMailQueue);
+                               END;
+                                }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=S&ervice-E-Mail-Warteschlange löschen;
+                                 ENU=D&elete Service Email Queue];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Delete Service Email Queue");
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ des Belegs an, der mit diesem Posten verknüpft ist.;
+                           ENU=Specifies the type of document linked to this entry.];
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Belegs an, der mit diesem Posten verknüpft ist.;
+                           ENU=Specifies the number of the document linked to this entry.];
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Meldungsstatus an.;
+                           ENU=Specifies the message status.];
+                SourceExpr=Status }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Meldung gesendet wurde.;
+                           ENU=Specifies the date the message was sent.];
+                SourceExpr="Sending Date";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Meldung gesendet wurde.;
+                           ENU=Specifies the time the message was sent.];
+                SourceExpr="Sending Time";
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse des Empfängers an, wenn eine E-Mail gesendet wird, um Debitoren zu benachrichtigen, dass ihre Serviceartikel fertiggestellt sind.;
+                           ENU=Specifies the email address of the recipient when an email is sent to notify customers that their service items are ready.];
+                SourceExpr="To Address" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Betreffzeile der E-Mail an.;
+                           ENU=Specifies the email subject line.];
+                SourceExpr="Subject Line" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Text der E-Mail an.;
+                           ENU=Specifies the text of the body of the email.];
+                SourceExpr="Body Line";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Diese E-Mail wurde bereits gesendet.;ENU=This email  has already been sent.';
+      Text001@1002 : TextConst 'DEU=Es sind keine zu verarbeitenden Artikel vorhanden.;ENU=There are no items to process.';
+      ServMailMgt@1001 : Codeunit 5916;
+
+    BEGIN
+    END.
+  }
+}
+

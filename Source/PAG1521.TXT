@@ -1,0 +1,67 @@
+﻿OBJECT Page 1521 Workflow Responses
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Workflowreaktionen;
+               ENU=Workflow Responses];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table1521;
+    SourceTableView=SORTING(Independent,Description);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF FINDFIRST THEN;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       StyleTxt := GetStyle;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           StyleTxt := GetStyle;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Workflowreaktion an.;
+                           ENU=Specifies the workflow response.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description;
+                StyleExpr=StyleTxt;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      StyleTxt@1000 : Text;
+
+    LOCAL PROCEDURE GetStyle@1() : Text;
+    BEGIN
+      IF HasPredecessors THEN
+        EXIT('Strong');
+      EXIT('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,83 @@
+﻿OBJECT Codeunit 1805 Import Config. Package Files
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    TableNo=2000000170;
+    OnRun=VAR
+            LogInManagement@1000 : Codeunit 40;
+          BEGIN
+            LogInManagement.InitializeCompany;
+            ImportConfigurationPackageFiles(Rec);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      NoPackDefinedMsg@1000 : TextConst '@@@="%1 = Filter String";DEU=Kritischer Fehler: Keine Konfigurationspaketdatei im angegebenen Filter %1 definiert. Bitte wenden Sie sich an Ihren Systemadministrator.;ENU=Critical Error: No configuration package file is defined within the specified filter %1. Please contact your system administrator.';
+      ImportStartedMsg@1003 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Der Import des Konfigurationspakets %1 für das Unternehmen %2 wurde gestartet.;ENU=The import of the %1 configuration package to the %2 company has started.';
+      ImportSuccessfulMsg@1001 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Das Konfigurationspaket %1 wurde in das Unternehmen %2 importiert.;ENU=The configuration package %1 was successfully imported to the %2 company.';
+      ApplicationStartedMsg@1002 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Die Anwendung des Konfigurationspakets %1 für das Unternehmen %2 wurde gestartet.;ENU=Application of the %1 configuration package to the %2 company has started.';
+      ApplicationSuccessfulMsg@1005 : TextConst '@@@="%1 = Configuration Package Code, %2 = Company Name";DEU=Das Konfigurationspaket %1 wurde auf das Unternehmen %2 angewendet.;ENU=The configuration package %1 was successfully applied to the %2 company.';
+      ApplicationFailedMsg@1004 : TextConst '@@@="%1 = No. of errors, %2 = Package Code, %3 = Company Name";DEU=Kritischer Fehler: %1 Fehler sind beim Anwenden des Pakets %2 auf das Unternehmen %3 aufgetreten. Wenden Sie sich an Ihren Systemadministrator.;ENU=Critical Error: %1 errors occurred during the application of the %2 package to the %3 company. Please contact your system administrator.';
+
+    LOCAL PROCEDURE ImportConfigurationPackageFiles@1(VAR ConfigurationPackageFile@1000 : Record 2000000170);
+    VAR
+      AssistedCompanySetupStatus@1007 : Record 1802;
+      TempConfigSetupSystemRapidStart@1006 : TEMPORARY Record 8627;
+      ConfigPackageImport@1005 : Codeunit 8620;
+      AssistedCompanySetup@1004 : Codeunit 1800;
+      ServerTempFileName@1003 : Text;
+      ErrorCount@1002 : Integer;
+      TotalNoOfErrors@1001 : Integer;
+    BEGIN
+      AssistedCompanySetupStatus.GET(COMPANYNAME);
+      AssistedCompanySetupStatus."Company Setup Session ID" := SESSIONID;
+      AssistedCompanySetupStatus.MODIFY;
+      COMMIT;
+
+      ConfigurationPackageFile.SETCURRENTKEY("Processing Order");
+      IF ConfigurationPackageFile.FINDSET THEN BEGIN
+        REPEAT
+          MESSAGE(ImportStartedMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          ServerTempFileName := AssistedCompanySetup.GetConfigurationPackageFile(ConfigurationPackageFile);
+          ConfigPackageImport.ImportRapidStartPackage(ServerTempFileName,TempConfigSetupSystemRapidStart);
+          MESSAGE(ImportSuccessfulMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+
+          MESSAGE(ApplicationStartedMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+          ErrorCount := TempConfigSetupSystemRapidStart.ApplyPackages;
+          TotalNoOfErrors += ErrorCount;
+          TempConfigSetupSystemRapidStart.DELETE;
+          ERASE(ServerTempFileName);
+          IF ErrorCount > 0 THEN
+            MESSAGE(ApplicationFailedMsg,ErrorCount,ConfigurationPackageFile.Code,COMPANYNAME)
+          ELSE
+            MESSAGE(ApplicationSuccessfulMsg,ConfigurationPackageFile.Code,COMPANYNAME);
+        UNTIL ConfigurationPackageFile.NEXT = 0;
+        IF TotalNoOfErrors > 0 THEN
+          AssistedCompanySetupStatus.VALIDATE("Import Failed",TRUE)
+        ELSE
+          AssistedCompanySetupStatus.VALIDATE("Package Imported",TRUE);
+      END ELSE BEGIN
+        AssistedCompanySetupStatus.VALIDATE("Import Failed",TRUE);
+        MESSAGE(NoPackDefinedMsg,ConfigurationPackageFile.GETFILTERS);
+      END;
+      AssistedCompanySetupStatus."Company Setup Session ID" := 0;
+      AssistedCompanySetupStatus.MODIFY;
+      COMMIT;
+    END;
+
+    BEGIN
+    {
+      // This code unit is executed in a separate session. Messages and errors will be output to the event log.
+    }
+    END.
+  }
+}
+

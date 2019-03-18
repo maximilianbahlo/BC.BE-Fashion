@@ -1,0 +1,89 @@
+﻿OBJECT Page 7606 Customized Calendar Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Spezifische Kalenderposten;
+               ENU=Customized Calendar Entries];
+    SourceTable=Table7603;
+    DataCaptionExpr=GetCaption;
+    PageType=ListPlus;
+    OnAfterGetRecord=BEGIN
+                       CurrPage.BaseCalendarEntries.PAGE.SetCalendarCode("Source Type","Source Code","Additional Source Code","Base Calendar Code");
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 9       ;2   ;Action    ;
+                      CaptionML=[DEU=Spezifische &Kalenderänderungen verwalten;
+                                 ENU=&Maintain Customized Calendar Changes];
+                      RunObject=Page 7603;
+                      RunPageLink=Source Type=FIELD(Source Type),
+                                  Source Code=FIELD(FILTER(Source Code)),
+                                  Additional Source Code=FIELD(Additional Source Code),
+                                  Base Calendar Code=FIELD(Base Calendar Code);
+                      Image=Edit }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Herkunftsart;
+                           ENU=Source Type];
+                ToolTipML=[DEU=Gibt an, ob dieser spezifische Kalenderposten für Ihre Firma, Ihren Kunden, Lieferanten, Lagerort, Zusteller oder Service angelegt wurde.;
+                           ENU=Specifies whether this customized calendar entry was set up for your company, a customer, vendor, location, shipping agent, or a service.];
+                SourceExpr="Source Type" }
+
+    { 10  ;2   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Basiskalendercode;
+                           ENU=Base Calendar Code];
+                ToolTipML=[DEU=Gibt an, welcher Basiskalender als Grundlage für diesen spezifischen Kalender verwendet wurde.;
+                           ENU=Specifies which base calendar was used as the basis for this customized calendar.];
+                SourceExpr="Base Calendar Code" }
+
+    { 23  ;1   ;Part      ;
+                Name=BaseCalendarEntries;
+                PagePartID=Page7605 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

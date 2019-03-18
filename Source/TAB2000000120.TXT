@@ -1,0 +1,65 @@
+﻿OBJECT Table 2000000120 User
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Benutzer;
+               ENU=User];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User Security ID    ;GUID          ;CaptionML=[DEU=Benutzersicherheitskennung;
+                                                              ENU=User Security ID] }
+    { 2   ;   ;User Name           ;Code50        ;CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name] }
+    { 3   ;   ;Full Name           ;Text80        ;CaptionML=[DEU=Vollständiger Name;
+                                                              ENU=Full Name] }
+    { 4   ;   ;State               ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=State];
+                                                   OptionCaptionML=[DEU=Aktiviert,Deaktiviert;
+                                                                    ENU=Enabled,Disabled];
+                                                   OptionString=Enabled,Disabled }
+    { 5   ;   ;Expiry Date         ;DateTime      ;CaptionML=[DEU=Ablaufdatum;
+                                                              ENU=Expiry Date] }
+    { 7   ;   ;Windows Security ID ;Text119       ;CaptionML=[DEU=Windows-Sicherheitskennung;
+                                                              ENU=Windows Security ID] }
+    { 8   ;   ;Change Password     ;Boolean       ;CaptionML=[DEU=Kennwort ändern;
+                                                              ENU=Change Password] }
+    { 10  ;   ;License Type        ;Option        ;CaptionML=[DEU=Lizenztyp;
+                                                              ENU=License Type];
+                                                   OptionCaptionML=[DEU=Vollständiger Benutzer,Eingeschränkter Benutzer,Einziger Benutzer des Geräts,Windows-Gruppe,Externer Benutzer;
+                                                                    ENU=Full User,Limited User,Device Only User,Windows Group,External User];
+                                                   OptionString=Full User,Limited User,Device Only User,Windows Group,External User }
+    { 11  ;   ;Authentication Email;Text250       ;CaptionML=[DEU=Authentifizierungs-E-Mail;
+                                                              ENU=Authentication Email] }
+    { 14  ;   ;Contact Email       ;Text250       ;CaptionML=[DEU=Kontakt-E-Mail;
+                                                              ENU=Contact Email] }
+    { 15  ;   ;Exchange Identifier ;Text250       ;CaptionML=[DEU=Exchange-Bezeichner;
+                                                              ENU=Exchange Identifier] }
+    { 16  ;   ;Application ID      ;GUID          ;CaptionML=[DEU=Ausgleichs-ID;
+                                                              ENU=Application ID] }
+  }
+  KEYS
+  {
+    {    ;User Security ID                        ;Clustered=Yes }
+    {    ;User Name                                }
+    {    ;Windows Security ID                      }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;User Name                                }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

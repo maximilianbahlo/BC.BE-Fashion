@@ -1,0 +1,384 @@
+﻿OBJECT Page 7336 Whse. Shipment Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    InsertAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table7321;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       CrossDockMgt.CalcCrossDockedItems("Item No.","Variant Code","Unit of Measure Code","Location Code",
+                         QtyCrossDockedUOMBase,
+                         QtyCrossDockedAllUOMBase);
+                       QtyCrossDockedUOM := 0;
+                       IF  "Qty. per Unit of Measure" <> 0 THEN
+                         QtyCrossDockedUOM := ROUND(QtyCrossDockedUOMBase / "Qty. per Unit of Measure",0.00001);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900724404;2 ;Action    ;
+                      CaptionML=[DEU=&Herkunftsbelegzeile;
+                                 ENU=Source &Document Line];
+                      Image=SourceDocLine;
+                      OnAction=BEGIN
+                                 ShowSourceLine;
+                               END;
+                                }
+      { 1903866704;2 ;Action    ;
+                      AccessByPermission=TableData 7302=R;
+                      CaptionML=[DEU=&Lagerplatzinhaltsübersicht;
+                                 ENU=&Bin Contents List];
+                      Image=BinContent;
+                      OnAction=BEGIN
+                                 ShowBinContents;
+                               END;
+                                }
+      { 1900295504;2 ;Action    ;
+                      Name=ItemTrackingLines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+      { 5       ;2   ;Action    ;
+                      AccessByPermission=TableData 90=R;
+                      CaptionML=[DEU=Auftragsmontage;
+                                 ENU=Assemble to Order];
+                      Image=AssemblyBOM;
+                      OnAction=VAR
+                                 ATOLink@1001 : Record 904;
+                                 ATOSalesLine@1000 : Record 37;
+                               BEGIN
+                                 TESTFIELD("Assemble to Order",TRUE);
+                                 TESTFIELD("Source Type",DATABASE::"Sales Line");
+                                 ATOSalesLine.GET("Source Subtype","Source No.","Source Line No.");
+                                 ATOLink.ShowAsm(ATOSalesLine);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, auf den sich die Zeile bezieht.;
+                           ENU=Specifies the type of document to which the line relates.];
+                SourceExpr="Source Document" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsnummer des Belegs an, aus dem die Zeile stammt.;
+                           ENU=Specifies the source number of the document from which the line originates.];
+                SourceExpr="Source No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftszeilennummer des Belegs an, aus dem der Posten stammt.;
+                           ENU=Specifies the source line number of the document from which the entry originates.];
+                SourceExpr="Source Line No.";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Ziels an, das mit der Warenausgangszeile verknüpft ist.;
+                           ENU=Specifies the type of destination associated with the warehouse shipment line.];
+                SourceExpr="Destination Type";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors, Kreditors oder Lagerorts an, an den die Artikel geliefert werden sollen.;
+                           ENU=Specifies the number of the customer, vendor, or location to which the items should be shipped.];
+                SourceExpr="Destination No.";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der ausgeliefert werden soll.;
+                           ENU=Specifies the number of the item that should be shipped.];
+                SourceExpr="Item No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode des Artikels in der Zeile an, wenn vorhanden.;
+                           ENU=Specifies the variant code of the item in the line, if any.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies the description of the item in the line.];
+                SourceExpr=Description }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel in der Zeile geliefert werden.;
+                           ENU=Specifies the code of the location from which the items on the line are being shipped.];
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz für diese Lieferzeile befindet.;
+                           ENU=Specifies the code of the zone where the bin on this shipment line is located.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem die Artikel vor der Lieferung gelagert werden.;
+                           ENU=Specifies the code of the bin in which the items will be placed before shipment.];
+                SourceExpr="Bin Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             BinCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
+                           ENU=Specifies the shelf number of the item for informational use.];
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die geliefert werden soll.;
+                           ENU=Specifies the quantity that should be shipped.];
+                SourceExpr=Quantity;
+                OnValidate=BEGIN
+                             QuantityOnAfterValidate;
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die ausgeliefert werden soll.;
+                           ENU=Specifies the quantity that should be shipped, in the base unit of measure.];
+                SourceExpr="Qty. (Base)";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die geliefert wird, wenn der Warenausgang gebucht wird.;
+                           ENU=Specifies the quantity that will be shipped when the warehouse shipment is posted.];
+                SourceExpr="Qty. to Ship" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels aus der Zeile an, die als geliefert gebucht wurde.;
+                           ENU=Specifies the quantity of the item on the line that is posted as shipped.];
+                SourceExpr="Qty. Shipped" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge in Basiseinheiten an, die geliefert wird, wenn der Warenausgang gebucht wird.;
+                           ENU=Specifies the quantity, in base units of measure, that will be shipped when the warehouse shipment is posted.];
+                SourceExpr="Qty. to Ship (Base)";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Menge in Basiseinheiten fest, die als ausgeliefert gebucht wurde.;
+                           ENU=Specifies the quantity that is posted as shipped expressed in the base unit of measure.];
+                SourceExpr="Qty. Shipped (Base)";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die noch bewegt werden muss.;
+                           ENU=Specifies the quantity that still needs to be handled.];
+                SourceExpr="Qty. Outstanding";
+                Visible=TRUE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge in der Basiseinheit an, die noch bewegt werden muss.;
+                           ENU=Specifies the quantity that still needs to be handled, expressed in the base unit of measure.];
+                SourceExpr="Qty. Outstanding (Base)";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge aus Kommissionieranweisungen an, die für die Kommissionierung der Warenausgangszeile zugewiesen wurde.;
+                           ENU=Specifies the quantity in pick instructions assigned to be picked for the warehouse shipment line.];
+                SourceExpr="Pick Qty.";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge aus Kommissionieranweisungen in der Basiseinheit an, die für die Kommissionierung der Warenausgangszeile zugewiesen wurde.;
+                           ENU=Specifies the quantity, in the base unit of measure, in pick instructions, that is assigned to be picked for the warehouse shipment line.];
+                SourceExpr="Pick Qty. (Base)";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Teil der gesamten Lieferungsmenge als kommissioniert erfasst wurde.;
+                           ENU=Specifies how many of the total shipment quantity have been registered as picked.];
+                SourceExpr="Qty. Picked";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt in der Basiseinheit an, welcher Teil der gesamten Lieferungsmenge als kommissioniert erfasst wurde.;
+                           ENU=Specifies how many of the total shipment quantity in the base unit of measure have been registered as picked.];
+                SourceExpr="Qty. Picked (Base)";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die zugehörige Lageraktivität, z.B. eine Kommissionierung, abgeschlossen sein muss, um die Lieferung der Artikel zum Lieferdatum sicherzustellen.;
+                           ENU=Specifies the date when the related warehouse activity, such as a pick, must be completed to ensure items can be shipped by the shipment date.];
+                SourceExpr="Due Date" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des Artikels in der Zeile an.;
+                           ENU=Specifies the unit of measure code of the item on the line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Basiseinheiten an, die der Einheit des Artikels in dieser Zeile entsprechen.;
+                           ENU=Specifies the number of base units of measure that are in the unit of measure specified for the item on the line.];
+                SourceExpr="Qty. per Unit of Measure" }
+
+    { 54  ;2   ;Field     ;
+                CaptionML=[DEU=Menge in Zuord.-Lagerplätzen;
+                           ENU=Qty. on Cross-Dock Bin];
+                DecimalPlaces=0:5;
+                SourceExpr=QtyCrossDockedUOM;
+                Visible=FALSE;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              CrossDockMgt.ShowBinContentsCrossDocked("Item No.","Variant Code","Unit of Measure Code","Location Code",TRUE);
+                            END;
+                             }
+
+    { 56  ;2   ;Field     ;
+                CaptionML=[DEU=Mg. in Zuord.-Lagerpl. (Basis);
+                           ENU=Qty. on Cross-Dock Bin (Base)];
+                DecimalPlaces=0:5;
+                SourceExpr=QtyCrossDockedUOMBase;
+                Visible=FALSE;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              CrossDockMgt.ShowBinContentsCrossDocked("Item No.","Variant Code","Unit of Measure Code","Location Code",TRUE);
+                            END;
+                             }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Mg. in Zuord.-Lagerpl. (Bas. alle Einh.);
+                           ENU=Qty. on Cross-Dock Bin (Base all UOM)];
+                DecimalPlaces=0:5;
+                SourceExpr=QtyCrossDockedAllUOMBase;
+                Visible=FALSE;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              CrossDockMgt.ShowBinContentsCrossDocked("Item No.","Variant Code","Unit of Measure Code","Location Code",FALSE);
+                            END;
+                             }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Warenausgangszeile für Artikel gilt, die mit einem Auftrag montiert werden, bevor er geliefert wird.;
+                           ENU=Specifies if the warehouse shipment line is for items that are assembled to a sales order before it is shipped.];
+                SourceExpr="Assemble to Order";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      WMSMgt@1000 : Codeunit 7302;
+      CrossDockMgt@1004 : Codeunit 5780;
+      QtyCrossDockedUOM@1003 : Decimal;
+      QtyCrossDockedAllUOMBase@1002 : Decimal;
+      QtyCrossDockedUOMBase@1001 : Decimal;
+
+    LOCAL PROCEDURE ShowSourceLine@1();
+    BEGIN
+      WMSMgt.ShowSourceDocLine("Source Type","Source Subtype","Source No.","Source Line No.",0);
+    END;
+
+    PROCEDURE PostShipmentYesNo@3();
+    VAR
+      WhseShptLine@1001 : Record 7321;
+    BEGIN
+      WhseShptLine.COPY(Rec);
+      CODEUNIT.RUN(CODEUNIT::"Whse.-Post Ship. (Ship/Invoic)",WhseShptLine);
+      RESET;
+      SETCURRENTKEY("No.","Sorting Sequence No.");
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE PostShipmentPrintYesNo@2();
+    VAR
+      WhseShptLine@1001 : Record 7321;
+    BEGIN
+      WhseShptLine.COPY(Rec);
+      CODEUNIT.RUN(CODEUNIT::"Whse.-Post Shipment + Print",WhseShptLine);
+      RESET;
+      SETCURRENTKEY("No.","Sorting Sequence No.");
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE AutofillQtyToHandle@10();
+    VAR
+      WhseShptLine@1000 : Record 7321;
+    BEGIN
+      WhseShptLine.COPY(Rec);
+      AutofillQtyToHandle(WhseShptLine);
+    END;
+
+    PROCEDURE DeleteQtyToHandle@8();
+    VAR
+      WhseShptLine@1000 : Record 7321;
+    BEGIN
+      WhseShptLine.COPY(Rec);
+      DeleteQtyToHandle(WhseShptLine);
+    END;
+
+    LOCAL PROCEDURE ShowBinContents@6();
+    VAR
+      BinContent@1000 : Record 7302;
+    BEGIN
+      BinContent.ShowBinContents("Location Code","Item No.","Variant Code","Bin Code");
+    END;
+
+    PROCEDURE PickCreate@4();
+    VAR
+      WhseShptHeader@1001 : Record 7320;
+      WhseShptLine@1000 : Record 7321;
+      ReleaseWhseShipment@1002 : Codeunit 7310;
+    BEGIN
+      WhseShptLine.COPY(Rec);
+      WhseShptHeader.GET(WhseShptLine."No.");
+      IF WhseShptHeader.Status = WhseShptHeader.Status::Open THEN
+        ReleaseWhseShipment.Release(WhseShptHeader);
+      CreatePickDoc(WhseShptLine,WhseShptHeader);
+    END;
+
+    LOCAL PROCEDURE OpenItemTrackingLines@6500();
+    BEGIN
+      OpenItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE BinCodeOnAfterValidate@19073508();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE QuantityOnAfterValidate@19032465();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

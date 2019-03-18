@@ -1,0 +1,221 @@
+﻿OBJECT Page 5904 Service Line List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Servicezeilenübersicht;
+               ENU=Service Line List];
+    SourceTable=Table5902;
+    DataCaptionFields=Fault Reason Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 85      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 86      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      Image=View;
+                      OnAction=VAR
+                                 PageManagement@1000 : Codeunit 700;
+                               BEGIN
+                                 IF ServHeader.GET("Document Type","Document No.") THEN
+                                   PageManagement.PageRun(ServHeader);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Zeile an.;
+                           ENU=Specifies the number of the line.];
+                SourceExpr="Line No." }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem die Servicezeile gebucht werden soll.;
+                           ENU=Specifies the date when the service line should be posted.];
+                SourceExpr="Posting Date" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Servicebelegs an, der dieser Zeile zugeordnet ist.;
+                           ENU=Specifies the type of the service document associated with this line.];
+                SourceExpr="Document Type" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit dieser Zeile verbundene Serviceauftragsnummer an.;
+                           ENU=Specifies the service order number associated with this line.];
+                SourceExpr="Document No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ der Servicezeile an.;
+                           ENU=Specifies the type of the service line.];
+                SourceExpr=Type }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines Artikels, ein Sachkonto, einen Ressourcencode oder Standardtext an.;
+                           ENU=Specifies the number of an item, general ledger account, resource code, cost, or standard text.];
+                SourceExpr="No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die Artikel entnommen und wo sie erfasst werden sollen.;
+                           ENU=Specifies the inventory location from where the items on the line should be taken and where they should be registered.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf dem Serviceauftrag gehören.;
+                           ENU=Specifies the number of the customer who owns the items to be serviced under the service order.];
+                SourceExpr="Customer No." }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lieferadresse des Debitors an.;
+                           ENU=Specifies the code of the customer shipment address.];
+                SourceExpr="Ship-to Code" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code einer Einheit des Artikels, der Ressourcenzeit oder der Kosten in dieser Zeile an.;
+                           ENU=Specifies the code of one unit of measure of the item, resource time, or cost on this line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an, zu dem der Serviceauftrag gehört.;
+                           ENU=Specifies the number of the job corresponding to the service order.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Projektaufgabe dieser Artikel, diese Ressource, dieser Einstandspreis oder dieses Sachkonto zugeordnet wird.;
+                           ENU=Specifies to which job task this item, resource, cost, or general ledger account will be assigned to.];
+                SourceExpr="Job Task No.";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Buchungsblattzeile an, die in der Tabelle "Projektplanungszeile" aus dieser Zeile erstellt wird.;
+                           ENU=Specifies the type of journal line that is created in the Job Planning Line table from this line.];
+                SourceExpr="Job Line Type";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Artikel für einen Serviceauftrag verfügbar sein muss.;
+                           ENU=Specifies the date when you require the item to be available for a service order.];
+                SourceExpr="Needed by Date" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, Arbeitsstunden, Kosten in der Servicezeile an.;
+                           ENU=Specifies the number of item units, resource hours, cost on the service line.];
+                SourceExpr=Quantity }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der Artikel, der Ressourcenzeit, der Kosten oder der Sachkontozahlungen an, die in Basiseinheiten angegeben werden.;
+                           ENU=Specifies the quantity of items, resource time, costs, or general ledger account payments, expressed in base units of measure.];
+                SourceExpr="Quantity (Base)" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der erfassten Artikel, Ressourcenstunden, Kosten oder Zahlungen auf Sachkonten an, die noch nicht ausgeliefert wurden.;
+                           ENU=Specifies the quantity of registered items, resource time, costs, or payments to the general ledger account that have not been shipped.];
+                SourceExpr="Outstanding Qty. (Base)" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nettobetrag (ohne Rechnungsrabattbetrag) der Zeile in der Währung des Servicebelegs an.;
+                           ENU=Specifies the net amount (excluding the invoice discount amount) on the line, in the currency of the service document.];
+                SourceExpr="Line Amount" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabatt an, der für bestimmte Gruppen, Artikel oder eine Kombination daraus definiert ist.;
+                           ENU=Specifies the discount defined for a particular group, item, or combination of the two.];
+                SourceExpr="Line Discount %" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Rabatts an, der für diese Zeile berechnet wurde.;
+                           ENU=Specifies the amount of discount calculated for this line.];
+                SourceExpr="Line Discount Amount" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ des Zeilenrabatts an, der dieser Zeile zugeordnet ist.;
+                           ENU=Specifies the type of the line discount assigned to this line.];
+                SourceExpr="Line Discount Type" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Artikel verwendet wurde, um den gesamten Serviceartikel oder eine der Serviceartikelkomponenten zu ersetzen oder ob der Artikel als neue Komponente installiert bzw. als besonderes Tool verwendet wurde.;
+                           ENU=Specifies whether the item was used to replace the whole service item, one of the service item components, installed as a new component, or used as a supplementary tool.];
+                SourceExpr="Spare Part Action";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Problemursache für diese Servicezeile an.;
+                           ENU=Specifies the code of the fault reason for this service line.];
+                SourceExpr="Fault Reason Code";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass in dieser Zeile der Garantierabatt ausgeschlossen ist.;
+                           ENU=Specifies that the warranty discount is excluded on this line.];
+                SourceExpr="Exclude Warranty" }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass in dieser Zeile des Typs "Artikel" oder "Ressource" ein Garantierabatt verfügbar ist.;
+                           ENU=Specifies that a warranty discount is available on this line of type Item or Resource.];
+                SourceExpr=Warranty }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer dieses Vertrags an, wenn der Serviceauftrag von einem Servicevertrag stammt.;
+                           ENU=Specifies the number of the contract, if the service order originated from a service contract.];
+                SourceExpr="Contract No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Serviceartikelzeile an, die mit dieser Servicezeile verknüpft ist.;
+                           ENU=Specifies the service item line number linked to this service line.];
+                SourceExpr="Service Item Line No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der mit dieser Servicezeile verknüpft ist.;
+                           ENU=Specifies the service item number linked to this service line.];
+                SourceExpr="Service Item No." }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der mit dieser Zeile verknüpft ist.;
+                           ENU=Specifies the service item serial number linked to this line.];
+                SourceExpr="Service Item Serial No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ServHeader@1000 : Record 5900;
+
+    BEGIN
+    END.
+  }
+}
+

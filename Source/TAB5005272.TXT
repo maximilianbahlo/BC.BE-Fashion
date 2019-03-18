@@ -1,0 +1,122 @@
+﻿OBJECT Table 5005272 Issued Deliv. Reminder Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVDACH7.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Name;
+    OnDelete=BEGIN
+               TESTFIELD("No. Printed");
+               LOCKTABLE;
+               DelivReminderIssue.DeleteIssuedDelivReminderLines(Rec);
+
+               DeliveryReminderCommentLine.RESET;
+               DeliveryReminderCommentLine.SETRANGE("Document Type",DeliveryReminderCommentLine."Document Type"::"Issued Delivery Reminder");
+               DeliveryReminderCommentLine.SETRANGE("No.","No.");
+               DeliveryReminderCommentLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Reg. Lieferanmahnungskopf;
+               ENU=Issued Deliv. Reminder Header];
+    LookupPageID=Page5005275;
+    DrillDownPageID=Page5005275;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 4   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2] }
+    { 5   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address] }
+    { 6   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2] }
+    { 7   ;   ;Post Code           ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ Code;
+                                                              ENU=Post Code] }
+    { 8   ;   ;City                ;Text30        ;CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 9   ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
+                                                              ENU=County] }
+    { 10  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 11  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 12  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code];
+                                                   Editable=No }
+    { 13  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+                                                              ENU=Contact] }
+    { 14  ;   ;Your Reference      ;Text30        ;CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 21  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 22  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 24  ;   ;Reminder Terms Code ;Code10        ;TableRelation="Delivery Reminder Term";
+                                                   CaptionML=[DEU=Mahnmethodencode;
+                                                              ENU=Reminder Terms Code] }
+    { 27  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 28  ;   ;Reminder Level      ;Integer       ;CaptionML=[DEU=Mahnstufe;
+                                                              ENU=Reminder Level] }
+    { 29  ;   ;Posting Description ;Text50        ;CaptionML=[DEU=Buchungsbeschreibung;
+                                                              ENU=Posting Description] }
+    { 30  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Delivery Reminder Comment Line" WHERE (Document Type=CONST(Issued Delivery Reminder),
+                                                                                                             No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 31  ;   ;No. Printed         ;Integer       ;CaptionML=[DEU=Anzahl gedruckt;
+                                                              ENU=No. Printed];
+                                                   Editable=No }
+    { 32  ;   ;User ID             ;Code50        ;CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 37  ;   ;Pre-Assigned No. Series;Code10     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zugeordnete Nr. Serie;
+                                                              ENU=Pre-Assigned No. Series];
+                                                   Editable=No }
+    { 38  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 39  ;   ;Pre-Assigned No.    ;Code20        ;CaptionML=[DEU=Zugeordnete Nr.;
+                                                              ENU=Pre-Assigned No.] }
+    { 40  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Vendor No.                               }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name                                 }
+  }
+  CODE
+  {
+    VAR
+      DeliveryReminderCommentLine@1140002 : Record 5005275;
+      DelivReminderIssue@1140003 : Codeunit 5005270;
+
+    BEGIN
+    END.
+  }
+}
+

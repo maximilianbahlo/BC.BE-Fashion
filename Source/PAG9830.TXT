@@ -1,0 +1,196 @@
+﻿OBJECT Page 9830 User Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Benutzergruppen;
+               ENU=User Groups];
+    SourceTable=Table9000;
+    DataCaptionFields=Code,Name;
+    PageType=List;
+    OnOpenPage=VAR
+                 PermissionManager@1000 : Codeunit 9002;
+               BEGIN
+                 SoftwareAsAService := PermissionManager.SoftwareAsAService;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;Action    ;
+                      Name=UserGroupMembers;
+                      CaptionML=[DEU=Benutzergruppenmitglieder;
+                                 ENU=User Group Members];
+                      ToolTipML=[DEU=Mitglieder der Benutzergruppe anzeigen oder bearbeiten;
+                                 ENU=View or edit the members of the user group.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9831;
+                      RunPageLink=User Group Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedCategory=Process;
+                      Scope=Repeater }
+      { 13      ;1   ;Action    ;
+                      Name=UserGroupPermissionSets;
+                      CaptionML=[DEU=Benutzergruppen-Berechtigungssätze;
+                                 ENU=User Group Permission Sets];
+                      ToolTipML=[DEU=Berechtigungssätze anzeigen oder bearbeiten, die der Benutzergruppe zugewiesen sind;
+                                 ENU=View or edit the permission sets that are assigned to the user group.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9834;
+                      RunPageLink=User Group Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Permission;
+                      PromotedCategory=Process;
+                      Scope=Repeater }
+      { 15      ;1   ;Action    ;
+                      Name=PageUserbyUserGroup;
+                      CaptionML=[DEU=Benutzer nach Benutzergruppe;
+                                 ENU=User by User Group];
+                      ToolTipML=[DEU=Benutzergruppen anzeigen und Benutzern zuweisen;
+                                 ENU=View and assign user groups to users.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9838;
+                      Promoted=Yes;
+                      Image=User;
+                      PromotedCategory=Process }
+      { 14      ;1   ;Action    ;
+                      Name=PagePermissionSetbyUserGroup;
+                      CaptionML=[DEU=Berechtigungssatz nach Benutzergruppe;
+                                 ENU=Permission Set by User Group];
+                      ToolTipML=[DEU=Verfügbare Berechtigungssätze anzeigen oder bearbeiten und Berechtigungssätze auf vorhandene Benutzergruppen anwenden;
+                                 ENU=View or edit the available permission sets and apply permission sets to existing user groups.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9837;
+                      Promoted=Yes;
+                      Image=Permission;
+                      PromotedCategory=Process }
+      { 16      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 19      ;1   ;Action    ;
+                      Name=CopyUserGroup;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Benutzergruppe kopieren;
+                                 ENU=Copy User Group];
+                      ToolTipML=[DEU=Dient zum Erstellen einer Kopie der aktuellen Benutzergruppe mit einem von Ihnen angegebenen Namen.;
+                                 ENU=Create a copy of the current user group with a name that you specify.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Copy;
+                      OnAction=VAR
+                                 UserGroup@1035 : Record 9000;
+                               BEGIN
+                                 UserGroup.SETRANGE(Code,Code);
+                                 REPORT.RUNMODAL(REPORT::"Copy User Group",TRUE,FALSE,UserGroup);
+                               END;
+                                }
+      { 17      ;1   ;Action    ;
+                      Name=ExportUserGroups;
+                      CaptionML=[DEU=Benutzergruppen exportieren;
+                                 ENU=Export User Groups];
+                      ToolTipML=[DEU=Vorhandene Benutzergruppen in eine XML-Datei exportieren;
+                                 ENU=Export the existing user groups to an XML file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ExportFile;
+                      OnAction=BEGIN
+                                 ExportUserGroups('');
+                               END;
+                                }
+      { 18      ;1   ;Action    ;
+                      Name=ImportUserGroups;
+                      CaptionML=[DEU=Benutzergruppen importieren;
+                                 ENU=Import User Groups];
+                      ToolTipML=[DEU=Benutzergruppen aus einer XML-Datei importieren;
+                                 ENU=Import user groups from an XML file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 ImportUserGroups('');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
+                           ENU=Specifies the code of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Standardprofil;
+                           ENU=Default Profile];
+                ToolTipML=[DEU=Gibt das Standardprofil für Mitglieder in dieser Benutzergruppe an. Das Profil bestimmt das Layout der Homepage.;
+                           ENU=Specifies the default profile for members in this user group. The profile determines the layout of the home page.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default Profile ID" }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Allen neuen Benutzern zuweisen;
+                           ENU=Assign to All New Users];
+                ToolTipML=[DEU=Gibt an, dass neue Benutzer dieser Benutzergruppe automatisch hinzugefügt werden, wenn Sie diese aus Office 365 importieren.;
+                           ENU=Specifies that new users are automatically added to this user group when you import them from Office 365.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Assign to All New Users";
+                Visible=SoftwareAsAService }
+
+    { 5   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 12  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=User Group Code=FIELD(Code);
+                PagePartID=Page9835;
+                PartType=Page }
+
+    { 11  ;1   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=User Group Code=FIELD(Code);
+                PagePartID=Page9832;
+                PartType=Page }
+
+    { 6   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 7   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 8   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      SoftwareAsAService@1000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

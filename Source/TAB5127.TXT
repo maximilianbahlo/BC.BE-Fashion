@@ -1,0 +1,101 @@
+﻿OBJECT Table 5127 Deferral Header Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=BEGIN
+               DeleteLines("Deferral Doc. Type","Document Type","Document No.","Doc. No. Occurrence","Version No.","Line No.");
+             END;
+
+    CaptionML=[DEU=Abgrenzungskopfarchiv;
+               ENU=Deferral Header Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Deferral Doc. Type  ;Option        ;CaptionML=[DEU=Abgrenzungsbelegtyp;
+                                                              ENU=Deferral Doc. Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf,Sachkonto;
+                                                                    ENU=Purchase,Sales,G/L];
+                                                   OptionString=Purchase,Sales,G/L }
+    { 4   ;   ;Document Type       ;Integer       ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type] }
+    { 5   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 7   ;   ;Deferral Code       ;Code10        ;CaptionML=[DEU=Abgrenzungscode;
+                                                              ENU=Deferral Code];
+                                                   NotBlank=Yes }
+    { 8   ;   ;Amount to Defer     ;Decimal       ;CaptionML=[DEU=Abzugrenzender Betrag;
+                                                              ENU=Amount to Defer];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 9   ;   ;Amount to Defer (LCY);Decimal      ;CaptionML=[DEU=Abzugrenzender Betrag (MW);
+                                                              ENU=Amount to Defer (LCY)];
+                                                   AutoFormatType=1 }
+    { 10  ;   ;Calc. Method        ;Option        ;CaptionML=[DEU=Berech.-Methode;
+                                                              ENU=Calc. Method];
+                                                   OptionCaptionML=[DEU=Linear,Gleich pro Periode,Tage pro Periode,Benutzerdefiniert;
+                                                                    ENU=Straight-Line,Equal per Period,Days per Period,User-Defined];
+                                                   OptionString=Straight-Line,Equal per Period,Days per Period,User-Defined }
+    { 11  ;   ;Start Date          ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 12  ;   ;No. of Periods      ;Integer       ;CaptionML=[DEU=Anzahl Perioden;
+                                                              ENU=No. of Periods];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 13  ;   ;Schedule Description;Text50        ;CaptionML=[DEU=Schemabeschreibung;
+                                                              ENU=Schedule Description] }
+    { 14  ;   ;Initial Amount to Defer;Decimal    ;CaptionML=[DEU=Erster Abgrenzungsbetrag;
+                                                              ENU=Initial Amount to Defer] }
+    { 15  ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 5047;   ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 5048;   ;Doc. No. Occurrence ;Integer       ;CaptionML=[DEU=Belegnr.-Häufigkeit;
+                                                              ENU=Doc. No. Occurrence] }
+  }
+  KEYS
+  {
+    {    ;Deferral Doc. Type,Document Type,Document No.,Doc. No. Occurrence,Version No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE DeleteHeader@1(DeferralDocType@1000 : Integer;DocumentType@1003 : Integer;DocumentNo@1001 : Code[20];DocNoOcurrence@1005 : Integer;VersionNo@1004 : Integer;LineNo@1002 : Integer);
+    BEGIN
+      IF GET(DeferralDocType,DocumentType,DocumentNo,LineNo) THEN BEGIN
+        DELETE;
+        DeleteLines(DeferralDocType,DocumentType,DocumentNo,DocNoOcurrence,VersionNo,LineNo);
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteLines@2(DeferralDocType@1003 : Integer;DocumentType@1002 : Integer;DocumentNo@1001 : Code[20];DocNoOcurrence@1005 : Integer;VersionNo@1006 : Integer;LineNo@1000 : Integer);
+    VAR
+      DeferralLineArchive@1004 : Record 5128;
+    BEGIN
+      DeferralLineArchive.SETRANGE("Deferral Doc. Type",DeferralDocType);
+      DeferralLineArchive.SETRANGE("Document Type",DocumentType);
+      DeferralLineArchive.SETRANGE("Document No.",DocumentNo);
+      DeferralLineArchive.SETRANGE("Doc. No. Occurrence",DocNoOcurrence);
+      DeferralLineArchive.SETRANGE("Version No.",VersionNo);
+      DeferralLineArchive.SETRANGE("Line No.",LineNo);
+      IF DeferralLineArchive.FINDFIRST THEN
+        DeferralLineArchive.DELETEALL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

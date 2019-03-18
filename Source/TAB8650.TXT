@@ -1,0 +1,35 @@
+﻿OBJECT Table 8650 DataExch-RapidStart Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=DataExch-RapidStart-Puffer;
+               ENU=DataExch-RapidStart Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Node ID             ;Text250       ;CaptionML=[DEU=Knoten-ID;
+                                                              ENU=Node ID] }
+    { 2   ;   ;RapidStart No.      ;Integer       ;CaptionML=[DEU=RapidStart-Nr.;
+                                                              ENU=RapidStart No.] }
+  }
+  KEYS
+  {
+    {    ;Node ID                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

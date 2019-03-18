@@ -1,0 +1,99 @@
+﻿OBJECT Page 1705 Deferral Schedule View Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Abgrenzungsplan-Detail;
+               ENU=Deferral Schedule Detail];
+    SourceTable=Table1705;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       Changed := FALSE;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateTotal;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                           ENU=Specifies a description of the record.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nettobetrag der Zeile an.;
+                           ENU=Specifies the line's net amount.];
+                ApplicationArea=#Suite;
+                SourceExpr=Amount }
+
+    { 8   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 7   ;2   ;Group     ;
+                GroupType=Group }
+
+    { 6   ;3   ;Field     ;
+                CaptionML=[DEU=Abgrenzungstotalbetrag;
+                           ENU=Total Amount to Defer];
+                ToolTipML=[DEU=Gibt den abzugrenzenden Gesamtbetrag an.;
+                           ENU=Specifies the total amount to defer.];
+                ApplicationArea=#Suite;
+                SourceExpr=TotalDeferral;
+                Enabled=FALSE;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      TotalDeferral@1002 : Decimal;
+      Changed@1000 : Boolean;
+
+    LOCAL PROCEDURE UpdateTotal@1();
+    BEGIN
+      CalcTotal(Rec,TotalDeferral);
+    END;
+
+    LOCAL PROCEDURE CalcTotal@2(VAR PostedDeferralLine@1005 : Record 1705;VAR TotalDeferral@1002 : Decimal);
+    VAR
+      PostedDeferralLineTemp@1006 : Record 1705;
+      ShowTotalDeferral@1000 : Boolean;
+    BEGIN
+      PostedDeferralLineTemp.COPYFILTERS(PostedDeferralLine);
+      ShowTotalDeferral := PostedDeferralLineTemp.CALCSUMS(Amount);
+      IF ShowTotalDeferral THEN
+        TotalDeferral := PostedDeferralLineTemp.Amount;
+    END;
+
+    PROCEDURE GetChanged@3() : Boolean;
+    BEGIN
+      EXIT(Changed);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

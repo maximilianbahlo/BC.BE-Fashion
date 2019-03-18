@@ -1,0 +1,102 @@
+﻿OBJECT Page 905 Assembly Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Montageeinrichtung;
+               ENU=Assembly Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table905;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Montageverfügbarkeitswarnung während der Auftragserfassung angezeigt wird.;
+                           ENU=Specifies whether the assembly availability warning appears during sales order entry.];
+                SourceExpr="Stockout Warning" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Definiert, wie Dimensionscodes auf Montagekomponenten verteilt werden, wenn sie bei der Montageauftragsbuchung verbraucht werden.;
+                           ENU=Defines how dimension codes are distributed to assembly components when they are consumed in assembly order posting.];
+                SourceExpr="Copy Component Dimensions from" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, an welchem Lagerort Montageaufträge standardmäßig erstellt werden.;
+                           ENU=Specifies at which location assembly orders are created by default.];
+                SourceExpr="Default Location for Orders" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Es gibt mehrere Tabellen und Felder, die derzeit nicht dokumentiert sind. Für diese Tabellen und Felder ist keine spezielle Hilfe verfügbar.;
+                           ENU=There are a number of tables and fields that are not currently documented. There is no specific Help for these tables and fields.];
+                SourceExpr="Copy Comments when Posting" }
+
+    { 3   ;1   ;Group     ;
+                Name=Numbering;
+                CaptionML=[DEU=Nummerierung;
+                           ENU=Numbering];
+                GroupType=Group }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Montageaufträgen bei deren Erstellung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to assembly orders when they are created.];
+                SourceExpr="Assembly Order Nos." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Montageangeboten bei deren Erstellung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to assembly quotes when they are created.];
+                SourceExpr="Assembly Quote Nos." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Montagerahmenaufträgen bei deren Erstellung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to assembly blanket orders when they are created.];
+                SourceExpr="Blanket Assembly Order Nos." }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zu Montageaufträgen bei deren Buchung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to assembly orders when they are posted.];
+                SourceExpr="Posted Assembly Order Nos." }
+
+    { 14  ;1   ;Group     ;
+                Name=Warehouse;
+                CaptionML=[DEU=Lager;
+                           ENU=Warehouse];
+                GroupType=Group }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Lagerbestandsumlagerung für die benötigten Komponenten automatisch erstellt wird, wenn Sie eine Lagerkommissionierung erstellen.;
+                           ENU=Specifies that an inventory movement for the required components is created automatically when you create an inventory pick.];
+                SourceExpr="Create Movements Automatically" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

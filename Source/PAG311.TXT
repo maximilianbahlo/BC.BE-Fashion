@@ -1,0 +1,349 @@
+﻿OBJECT Page 311 Intrastat Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Intrastat Buch.-Blatt;
+               ENU=Intrastat Journal];
+    SaveValues=Yes;
+    SourceTable=Table263;
+    DataCaptionFields=Journal Batch Name;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             StatisticalValueVisible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 JnlSelected@1000 : Boolean;
+               BEGIN
+                 IF IsOpenedFromBatch THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   IntraJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   EXIT;
+                 END;
+                 IntraJnlManagement.TemplateSelection(PAGE::"Intrastat Journal",Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+                 IntraJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           UpdateStatisticalValue;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 47      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arti&kel;
+                                 ENU=&Item];
+                      Image=Item }
+      { 48      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 30;
+                      RunPageLink=No.=FIELD(Item No.);
+                      Image=EditLines }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 49      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Image=Print }
+      { 50      ;2   ;Action    ;
+                      Name=ChecklistReport;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Checklist Report];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintChecklistReport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintIntrastatJnlLine(Rec);
+                               END;
+                                }
+      { 51      ;2   ;Action    ;
+                      Name=Form;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Formular;
+                                 ENU=Form];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintForm;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DocPrint.PrintIntrastatForm(Rec);
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      Name=MakeDiskette;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Diskette erstellen;
+                                 ENU=Make Diskette];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MakeDiskette;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DocPrint.PrintIntrastatDisk(Rec);
+                               END;
+                                }
+      { 1140002 ;2   ;Action    ;
+                      Name=DiskLabels;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Diskette Etiketten;
+                                 ENU=Disk Labels];
+                      Image=Description;
+                      OnAction=BEGIN
+                                 DocPrint.PrintIntrastatDisklabel;
+                               END;
+                                }
+      { 53      ;1   ;Action    ;
+                      Name=GetEntries;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Posten holen;
+                                 ENU=&Get Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetEntries;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetItemEntries.SetIntrastatJnlLine(Rec);
+                                 GetItemEntries.RUNMODAL;
+                                 CLEAR(GetItemEntries);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 55  ;1   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Batch Name];
+                ToolTipML=[DEU=Gibt den Namen des Intrastat Buch.-Blattnamens an.;
+                           ENU=Specifies the name of the Intrastat journal batch.];
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             IntraJnlManagement.CheckName(CurrentJnlBatchName,Rec);
+                             CurrentJnlBatchNameOnAfterVali;
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(IntraJnlManagement.LookupName(GETRANGEMAX("Journal Template Name"),CurrentJnlBatchName,Text));
+                         END;
+                          }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Artikel vom Mandanten empfangen oder geliefert wurde.;
+                           ENU=Specifies whether the item was received or shipped by the company.];
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Artikelposten gebucht wurde.;
+                           ENU=Specifies the date the item entry was posted.];
+                SourceExpr=Date }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Postens an.;
+                           ENU=Specifies the document number on the entry.];
+                SourceExpr="Document No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                SourceExpr="Item No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Artikels an.;
+                           ENU=Specifies the name of the item.];
+                SourceExpr=Name }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zollposition des Artikels an.;
+                           ENU=Specifies the item's tariff number.];
+                SourceExpr="Tariff No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an.;
+                           ENU=Specifies a description of the item.];
+                SourceExpr="Item Description" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode für den Artikelposten an.;
+                           ENU=Specifies the country/region code for the item entry.];
+                SourceExpr="Country/Region Code" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Transaktionstyp für den Artikelposten an.;
+                           ENU=Specifies the transaction type for the item entry.];
+                SourceExpr="Transaction Type" }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Spezifikationscode für die Artikeltransaktion in der Buch.-Blattzeile an.;
+                           ENU=Specifies the transaction specification code for the item transaction on this journal line.];
+                SourceExpr="Transaction Specification" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkehrszweig für den Artikelposten an.;
+                           ENU=Specifies the transport method for the item entry.];
+                SourceExpr="Transport Method" }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt entweder den Code des Einfuhrhafens, an dem die Artikel in Ihr Land/Ihre Region gekommen sind, oder des Ausfuhrhafens an.;
+                           ENU=Specifies the code of either the port of entry where the items passed into your country/region or the port of exit.];
+                SourceExpr="Entry/Exit Point";
+                Visible=FALSE }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Region des Debitors oder Kreditors an, mit dem Sie die Artikel in der Buch.-Blattzeile gehandelt haben.;
+                           ENU=Specifies the code for the area of the customer or vendor with which you traded the items on this journal line.];
+                SourceExpr=Area;
+                Visible=FALSE }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Country/Region of Origin Code" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob Sie über die Menge und die Maßeinheit für diesen Artikel Bericht erstatten müssen.;
+                           ENU=Specifies if you must report information about quantity and units of measure for this item.];
+                SourceExpr="Supplementary Units" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Posten an.;
+                           ENU=Specifies the number of units of the item in the entry.];
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Nettogewicht einer Einheit des Artikels an.;
+                           ENU=Specifies the net weight of one unit of the item.];
+                SourceExpr="Net Weight" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gesamtgewicht für die Artikel im Artikelposten an.;
+                           ENU=Specifies the total weight for the items in the item entry.];
+                SourceExpr="Total Weight" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag des Postens (ohne MwSt.) an.;
+                           ENU=Specifies the total amount of the entry, excluding VAT.];
+                SourceExpr=Amount }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Statistikwert des Postens an, der an die Statistikbehörden übermittelt werden muss.;
+                           ENU=Specifies the entry's statistical value, which must be reported to the statistics authorities.];
+                SourceExpr="Statistical Value" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postenart an.;
+                           ENU=Specifies the entry type.];
+                SourceExpr="Source Type" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens in der Ursprungstabelle an.;
+                           ENU=Specifies the number that the item entry had in the table it came from.];
+                SourceExpr="Source Entry No." }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt sämtliche indirekten Kosten an, z. B. den Prozentsatz.;
+                           ENU=Specifies any indirect costs, as a percentage.];
+                SourceExpr="Cost Regulation %";
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kostenbetrag für Fracht und Versicherung an.;
+                           ENU=Specifies an amount that represents the costs for freight and insurance.];
+                SourceExpr="Indirect Cost";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine von den Zoll- und Steuerbehörden verwendete Referenznummer an.;
+                           ENU=Specifies a reference number used by the customs and tax authorities.];
+                SourceExpr="Internal Ref. No." }
+
+    { 40  ;1   ;Group      }
+
+    { 41  ;2   ;Field     ;
+                Name=StatisticalValue;
+                CaptionML=[DEU=Statistikwert;
+                           ENU=Statistical Value];
+                ToolTipML=[DEU=Gibt den im Intrastat Buch.-Blatt kumulierten Statistikwert an.;
+                           ENU=Specifies the statistical value that has accumulated in the Intrastat journal.];
+                SourceExpr=StatisticalValue + "Statistical Value" - xRec."Statistical Value";
+                AutoFormatType=1;
+                Visible=StatisticalValueVisible;
+                Editable=FALSE }
+
+    { 43  ;2   ;Field     ;
+                CaptionML=[DEU=Total Stat. Wert;
+                           ENU=Total Stat. Value];
+                ToolTipML=[DEU=Gibt den gesamten Statistikwert im Intrastat Buch.-Blatt an.;
+                           ENU=Specifies the total statistical value in the Intrastat journal.];
+                SourceExpr=TotalStatisticalValue + "Statistical Value" - xRec."Statistical Value";
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GetItemEntries@1001 : Report 594;
+      ReportPrint@1002 : Codeunit 228;
+      IntraJnlManagement@1003 : Codeunit 350;
+      DocPrint@1140000 : Codeunit 229;
+      StatisticalValue@1004 : Decimal;
+      TotalStatisticalValue@1005 : Decimal;
+      CurrentJnlBatchName@1006 : Code[10];
+      ShowStatisticalValue@1007 : Boolean;
+      ShowTotalStatisticalValue@1008 : Boolean;
+      StatisticalValueVisible@19056356 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateStatisticalValue@1();
+    BEGIN
+      IntraJnlManagement.CalcStatisticalValue(
+        Rec,xRec,StatisticalValue,TotalStatisticalValue,
+        ShowStatisticalValue,ShowTotalStatisticalValue);
+      StatisticalValueVisible := ShowStatisticalValue;
+      StatisticalValueVisible := ShowTotalStatisticalValue;
+    END;
+
+    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
+    BEGIN
+      CurrPage.SAVERECORD;
+      IntraJnlManagement.SetName(CurrentJnlBatchName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

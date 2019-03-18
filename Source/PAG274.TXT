@@ -1,0 +1,108 @@
+﻿OBJECT Page 274 Resource Registers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Ressourcenjournale;
+               ENU=Resource Registers];
+    SourceTable=Table240;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Journal;
+                                 ENU=&Register];
+                      Image=Register }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Ressourcenposten;
+                                 ENU=Resource Ledger];
+                      ToolTipML=[DEU=Zeigt die Posten für die Ressource an.;
+                                 ENU=View the ledger entries for the resource.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Codeunit 275;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ResourceLedger;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Ressourcenjournals an.;
+                           ENU=Specifies the number of the resource register.];
+                ApplicationArea=#Jobs;
+                SourceExpr="No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Posten im Buch.-Blatt gebucht haben.;
+                           ENU=Specifies the date when you posted the entries in the journal.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Creation Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Posten gebucht und das Ressourcenjournal erstellt hat.;
+                           ENU=Specifies the ID of the user who posted the entries and created the resource register.];
+                ApplicationArea=#Jobs;
+                SourceExpr="User ID" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunft des Postens an.;
+                           ENU=Specifies the source of the entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Source Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Buch.-Blattnamen an, der diesem Buch.-Blatt zugewiesen wurde.;
+                           ENU=Specifies the batch name that is assigned to this journal.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Journal Batch Name" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Postennummer im Journal an.;
+                           ENU=Specifies the first entry number in the register.];
+                ApplicationArea=#Jobs;
+                SourceExpr="From Entry No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der letzten Postenzeile an, die in der Buchung der Buch.-Blattposten enthalten war.;
+                           ENU=Specifies the number of the last entry line that you included before you posted the entries in the journal.];
+                ApplicationArea=#Jobs;
+                SourceExpr="To Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

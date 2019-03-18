@@ -1,0 +1,58 @@
+﻿OBJECT Page 980 Balancing Account Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Einrichtung Gegenkonto;
+               ENU=Balancing Account Setup];
+    SourceTable=Table980;
+    DataCaptionExpr=PageCaption;
+    PageType=StandardDialog;
+    OnOpenPage=BEGIN
+                 GET(USERID);
+                 PageCaption := '';
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 4   ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie das Gegenkonto aus, für das Sie Zahlungen registrieren möchten.;
+                                     ENU=Select the balance account that you want to register payments for.] }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Gegenkonto;
+                           ENU=Balancing Account];
+                ToolTipML=[DEU=Gibt die Kontonummer an, die als Gegenkonto für Zahlungen verwendet wird.;
+                           ENU=Specifies the account number that is used as the balancing account for payments.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bal. Account No." }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Dieses Konto als Standard verwenden;
+                           ENU=Use this Account as Default];
+                ToolTipML=[DEU=Gibt an, ob die Felder "Empfangsdatum" und "Erhaltener Betrag" automatisch ausgefüllt werden, wenn Sie das Kontrollkästchen "Zahlung erfolgt" aktivieren.;
+                           ENU=Specifies if the Date Received and the Amount Received fields are automatically filled when you select the Payment Made check box.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use this Account as Def." }
+
+  }
+  CODE
+  {
+    VAR
+      PageCaption@1000 : Text[10];
+
+    BEGIN
+    END.
+  }
+}
+

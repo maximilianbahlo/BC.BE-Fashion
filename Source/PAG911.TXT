@@ -1,0 +1,71 @@
+﻿OBJECT Page 911 Component - Item Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Komponente - Artikeldetails;
+               ENU=Component - Item Details];
+    SourceTable=Table27;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Artikelnr.;
+                           ENU=Item No.];
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                SourceExpr="No." }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
+                           ENU=Specifies the unit in which the item is held in inventory.];
+                SourceExpr="Base Unit of Measure" }
+
+    { 4   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels in MW an.;
+                           ENU=Specifies the price for one unit of the item, in LCY.];
+                SourceExpr="Unit Price" }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerwert pro Einheit des Artikels an.;
+                           ENU=Specifies the cost per unit of the item.];
+                SourceExpr="Unit Cost" }
+
+    { 6   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis an, der als Standardkennzahl verwendet wird.;
+                           ENU=Specifies the unit cost that is used as a standard measure.];
+                SourceExpr="Standard Cost" }
+
+    { 7   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Ersatzartikel an, die für den Artikel registriert wurden.;
+                           ENU=Specifies the number of substitutions that have been registered for the item.];
+                SourceExpr="No. of Substitutes" }
+
+    { 8   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Beschaffungsauftrags an, der vom Planungssystem erstellt wird, wenn der Artikel aufgefüllt werden muss.;
+                           ENU=Specifies the type of supply order created by the planning system when the item needs to be replenished.];
+                SourceExpr="Replenishment System" }
+
+    { 9   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Kreditors an, der diesen Artikel standardmäßig liefert.;
+                           ENU=Specifies the vendor code of who supplies this item by default.];
+                SourceExpr="Vendor No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

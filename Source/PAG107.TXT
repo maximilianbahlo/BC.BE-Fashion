@@ -1,0 +1,139 @@
+﻿OBJECT Page 107 Date Compr. Registers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Datumskomprimierungsjournal;
+               ENU=Date Compr. Registers];
+    SourceTable=Table87;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Datumskomprimierungsjournals an.;
+                           ENU=Specifies the number of the date compression register.];
+                ApplicationArea=#Suite;
+                SourceExpr="No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Datumskomprimierung erfolgte.;
+                           ENU=Specifies the date that the date compression took place.];
+                ApplicationArea=#Suite;
+                SourceExpr="Creation Date" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle an, die komprimiert wurde.;
+                           ENU=Specifies the number of the table that was compressed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Table ID";
+                LookupPageID=Objects }
+
+    { 29  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, die komprimiert wurde.;
+                           ENU=Specifies the name of the table that was compressed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Table Caption";
+                DrillDownPageID=Objects }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das erste Datum in der Periode an, für die Posten komprimiert wurden.;
+                           ENU=Specifies the first date in the period for which entries were compressed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Starting Date" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum in der Periode an, für die Posten komprimiert wurden.;
+                           ENU=Specifies the last date in the period for which entries were compressed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ending Date" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Journals an, das durch die Datumskomprimierung erstellt wurde und die komprimierten Posten enthält.;
+                           ENU=Specifies the number of the register that was created by the date compression and that contains the compressed entries.];
+                ApplicationArea=#Suite;
+                SourceExpr="Register No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der neuen Posten an, die durch die Datumskomprimierung erstellt wurden.;
+                           ENU=Specifies the number of new entries that were created by the date compression.];
+                ApplicationArea=#Suite;
+                SourceExpr="No. of New Records" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Posten an, die während der Datumskomprimierung gelöscht wurden.;
+                           ENU=Specifies the number of entries that were deleted during the date compression.];
+                ApplicationArea=#Suite;
+                SourceExpr="No. Records Deleted" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Filter an, die für die Datumskomprimierung gesetzt wurden.;
+                           ENU=Specifies the filters that were placed on the date compression.];
+                ApplicationArea=#Suite;
+                SourceExpr=Filter }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Länge der Periode an, deren Posten für die in den Feldern "Startdatum" und "Enddatum" in der Stapelverarbeitung festgelegte Periode zu einem Gesamtposten zusammengeführt wurden.;
+                           ENU=Specifies the time interval of entries combined into one for the period defined in the Starting Date and Ending Date fields in the batch job.];
+                ApplicationArea=#Suite;
+                SourceExpr="Period Length" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Übersicht der Felder an, für die vom Benutzer festgelegt wurde, dass ihr Inhalt bei der Datumskomprimierung erhalten bleibt.;
+                           ENU=Specifies a list of the fields whose contents the user chose to retain in the date compression.];
+                ApplicationArea=#Suite;
+                SourceExpr="Retain Field Contents" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Übersicht der Mengenfelder an, für die vom Benutzer festgelegt wurde, dass ihr Inhalt während der Stapelverarbeitung zur Datumskomprimierung erhalten bleibt.;
+                           ENU=Specifies a list of the quantity fields that the user chose to retain when they ran the date compression batch job.];
+                ApplicationArea=#Suite;
+                SourceExpr="Retain Totals" }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Datumskomprimierung durchgeführt hat.;
+                           ENU=Specifies the ID of the user who performed the date compression.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der mit der Stapelverarbeitung zur Datumskomprimierung verknüpft ist.;
+                           ENU=Specifies the code that is linked to the date compression batch job.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

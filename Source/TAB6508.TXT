@@ -1,0 +1,37 @@
+﻿OBJECT Table 6508 Value Entry Relation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Wertpostenverbindung;
+               ENU=Value Entry Relation];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Value Entry No.     ;Integer       ;TableRelation="Value Entry";
+                                                   CaptionML=[DEU=Wertposten Lfd. Nr.;
+                                                              ENU=Value Entry No.] }
+    { 11  ;   ;Source RowId        ;Text250       ;CaptionML=[DEU=Herkunftszeilen-ID;
+                                                              ENU=Source RowId] }
+  }
+  KEYS
+  {
+    {    ;Value Entry No.                         ;Clustered=Yes }
+    {    ;Source RowId                             }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

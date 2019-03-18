@@ -1,0 +1,128 @@
+﻿OBJECT Table 5629 Ins. Coverage Ledger Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versicherungsposten;
+               ENU=Ins. Coverage Ledger Entry];
+    LookupPageID=Page5647;
+    DrillDownPageID=Page5647;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Insurance No.       ;Code20        ;TableRelation=Insurance;
+                                                   CaptionML=[DEU=Versicherungsnr.;
+                                                              ENU=Insurance No.] }
+    { 3   ;   ;Disposed FA         ;Boolean       ;CaptionML=[DEU=Verkaufte Anlage;
+                                                              ENU=Disposed FA] }
+    { 4   ;   ;FA No.              ;Code20        ;TableRelation="Fixed Asset";
+                                                   CaptionML=[DEU=Anlagennr.;
+                                                              ENU=FA No.] }
+    { 5   ;   ;FA Description      ;Text50        ;CaptionML=[DEU=Anlagenbeschreibung;
+                                                              ENU=FA Description] }
+    { 6   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 7   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 8   ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 9   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 10  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 14  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1 }
+    { 16  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 17  ;   ;FA Class Code       ;Code10        ;TableRelation="FA Class";
+                                                   CaptionML=[DEU=Anlagenklassencode;
+                                                              ENU=FA Class Code] }
+    { 18  ;   ;FA Subclass Code    ;Code10        ;TableRelation="FA Subclass";
+                                                   CaptionML=[DEU=Anlagensachgruppencode;
+                                                              ENU=FA Subclass Code] }
+    { 19  ;   ;FA Location Code    ;Code10        ;TableRelation="FA Location";
+                                                   CaptionML=[DEU=Anlagenstandortcode;
+                                                              ENU=FA Location Code] }
+    { 20  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 21  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 22  ;   ;Location Code       ;Code10        ;TableRelation=Location WHERE (Use As In-Transit=CONST(No));
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 23  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 24  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 25  ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 26  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 27  ;   ;Index Entry         ;Boolean       ;CaptionML=[DEU=Indexierungsbuchung;
+                                                              ENU=Index Entry] }
+    { 28  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Insurance No.,Posting Date              ;SumIndexFields=Amount }
+    {    ;Insurance No.,Disposed FA,Posting Date  ;SumIndexFields=Amount }
+    {    ;FA No.,Insurance No.,Disposed FA,Posting Date;
+                                                   SumIndexFields=Amount }
+    {    ;FA No.,Disposed FA,Posting Date          }
+    {    ;Document No.,Posting Date                }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Insurance No.,FA No.,FA Description,Posting Date }
+  }
+  CODE
+  {
+    VAR
+      DimMgt@1000 : Codeunit 408;
+
+    PROCEDURE ShowDimensions@1();
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,37 @@
+﻿OBJECT Table 1638 Invoiced Booking Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fakturiertes Buchungselement;
+               ENU=Invoiced Booking Item];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Booking Item ID     ;Text50        ;CaptionML=[DEU=Buchungselement-ID;
+                                                              ENU=Booking Item ID] }
+    { 2   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 3   ;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
+                                                              ENU=Posted] }
+  }
+  KEYS
+  {
+    {    ;Booking Item ID                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,122 @@
+﻿OBJECT Page 210 Resource Units of Measure
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ressourceneinheiten;
+               ENU=Resource Units of Measure];
+    SourceTable=Table205;
+    DataCaptionFields=Resource No.;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF Res.GET("Resource No.") THEN
+                   ResBaseUOM := Res."Base Unit of Measure";
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetStyle;
+                     END;
+
+    OnNewRecord=BEGIN
+                  SetStyle;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource an.;
+                           ENU=Specifies the number of the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Resource No.";
+                Visible=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen der Einheitencodes an, der in der Tabelle "Einheit" eingerichtet wurde.;
+                           ENU=Specifies one of the unit of measure codes that has been set up in the Unit of Measure table.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Code;
+                Style=Strong;
+                StyleExpr=StyleName }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Codes an. Wenn z. B. "Stunde" die Basiseinheit und "Tag" der Code ist, geben Sie "8" in dieses Feld ein.;
+                           ENU=Specifies the number of units of the code. If, for example, the base unit of measure is hour, and the code is day, enter 8 in this field.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Qty. per Unit of Measure";
+                Style=Strong;
+                StyleExpr=StyleName }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Einheit in der Basiseinheit berechnet werden kann. Zum Beispiel sind 2 Tage gleich 16 Stunden.;
+                           ENU=Specifies that the unit of measure can be calculated into the base unit of measure. For example, 2 days equals 16 hours.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Related to Base Unit of Meas." }
+
+    { 4   ;1   ;Group     ;
+                CaptionML=[DEU=Aktuelle Basiseinheit;
+                           ENU=Current Base Unit of Measure];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                Name=ResUnitOfMeasure;
+                Lookup=Yes;
+                CaptionML=[DEU=Basiseinheitencode;
+                           ENU=Base Unit of Measure];
+                ToolTipML=[DEU=Gibt die Einheit an, in der die Ressource intern verwaltet wird. Die Basiseinheit dient auch als Konvertierungsbasis für alternative Einheiten.;
+                           ENU=Specifies the unit in which the resource is managed internally. The base unit of measure also serves as the conversion basis for alternate units of measure.];
+                ApplicationArea=#Jobs;
+                SourceExpr=ResBaseUOM;
+                TableRelation="Unit of Measure".Code;
+                OnValidate=BEGIN
+                             Res.VALIDATE("Base Unit of Measure",ResBaseUOM);
+                             Res.MODIFY(TRUE);
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Res@1002 : Record 156;
+      ResBaseUOM@1001 : Code[10];
+      StyleName@1000 : Text;
+
+    LOCAL PROCEDURE SetStyle@2();
+    BEGIN
+      IF Code = ResBaseUOM THEN
+        StyleName := 'Strong'
+      ELSE
+        StyleName := '';
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

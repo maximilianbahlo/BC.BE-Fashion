@@ -1,0 +1,159 @@
+﻿OBJECT Page 5005357 Phys. Invt. Recording Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Inventurerfassungszeilen;
+               ENU=Phys. Invt. Recording Lines];
+    SourceTable=Table5005353;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140044 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1140045 ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=&Karte;
+                                 ENU=Show &Card];
+                      RunObject=Page 5005354;
+                      RunPageView=SORTING(Order No.,Recording No.);
+                      RunPageLink=Order No.=FIELD(Order No.),
+                                  Recording No.=FIELD(Recording No.) }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Auftragsnummer an.;
+                           ENU=Specifies the order number.];
+                SourceExpr="Order No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die der Inventurerfassung zugeordnet ist.;
+                           ENU=Specifies a number that is assigned to the physical inventory recording.];
+                SourceExpr="Recording No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Zeile an.;
+                           ENU=Specifies the number of the line.];
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die Lfd. Nr. der verbundenen Inventurauftragszeile an.;
+                           ENU=Specifies the Line No. of the linked physical inventory order line.];
+                SourceExpr="Order Line No.";
+                Visible=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der bei der Inventur gezählt wurde.;
+                           ENU=Specifies the number of the item that was counted when taking the physical inventory.];
+                SourceExpr="Item No." }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
+                           ENU=Specifies a variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Artikels an.;
+                           ENU=Specifies the description of the item.];
+                SourceExpr=Description }
+
+    { 1140015;2;Field     ;
+                ToolTipML=[DEU=Enthält die zusätzliche Beschreibung des Artikels.;
+                           ENU=Contains the additional description of the item.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 1140017;2;Field     ;
+                ToolTipML=[DEU=Enthält den Namen der Einheit für den Artikel (z. B. Flasche oder Stück).;
+                           ENU=Contains the name of the unit of measure for the item (bottle or piece, for example).];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Einheit, mit der die Inventur des Artikels durchgeführt wurde.;
+                           ENU=Shows the unit of measure in which the item was counted.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 1140021;2;Field     ;
+                ToolTipML=[DEU=Enthält den Code des Lagerorts, an dem der Artikel während der Inventur gezählt wurde.;
+                           ENU=Contains the code of the location where the item was counted during taking the physical inventory.];
+                SourceExpr="Location Code" }
+
+    { 1140023;2;Field     ;
+                ToolTipML=[DEU=Zeigt, ob es notwendig ist, den Artikel unter Verwendung der Seriennummern oder der Chargennummern zu erfassen.;
+                           ENU=Shows if it is necessary to record the item using serial numbers or lot numbers.];
+                SourceExpr="Use Tracking Lines" }
+
+    { 1140025;2;Field     ;
+                ToolTipML=[DEU=Enthält die Seriennummer des eingegebenen Artikels.;
+                           ENU=Contains the serial number of the entered item.];
+                SourceExpr="Serial No." }
+
+    { 1140027;2;Field     ;
+                ToolTipML=[DEU=Enthält die Chargennummer des eingegebenen Artikels.;
+                           ENU=Contains the lot number of the entered item.];
+                SourceExpr="Lot No." }
+
+    { 1140029;2;Field     ;
+                ToolTipML=[DEU=Zeigt die Menge des Artikels in der Inventurerfassungszeile an.;
+                           ENU=Shows the quantity of the item of the physical inventory recording line.];
+                SourceExpr=Quantity }
+
+    { 1140031;2;Field     ;
+                ToolTipML=[DEU=Enthält die Menge der Zeile in Basiseinheiten.;
+                           ENU=Contains the Quantity on the line, expressed in base units of measure.];
+                SourceExpr="Quantity (Base)";
+                Visible=FALSE }
+
+    { 1140033;2;Field     ;
+                ToolTipML=[DEU=Zeigt an, ob ein Wert in das Feld "Menge" in der Inventurerfassungszeile eingegeben wurde.;
+                           ENU=Shows if a value was entered in Quantity of the physical inventory recording line.];
+                SourceExpr=Recorded }
+
+    { 1140035;2;Field     ;
+                ToolTipML=[DEU=Enthält das Datum, an dem die Inventur durchgeführt wurde.;
+                           ENU=Contains the date when the physical inventory was taken.];
+                SourceExpr="Date Recorded";
+                Visible=FALSE }
+
+    { 1140037;2;Field     ;
+                ToolTipML=[DEU=Enthält die Uhrzeit, zu der die Inventur durchgeführt wurde.;
+                           ENU=Contains the time when the physical inventory was taken.];
+                SourceExpr="Time Recorded";
+                Visible=FALSE }
+
+    { 1140039;2;Field     ;
+                ToolTipML=[DEU=Enthält den Code der Person, die die Inventur durchgeführt hat.;
+                           ENU=Contains the code of the person who performed the physical inventory.];
+                SourceExpr="Person Recorded";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

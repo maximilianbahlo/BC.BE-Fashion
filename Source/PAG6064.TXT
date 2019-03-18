@@ -1,0 +1,107 @@
+﻿OBJECT Page 6064 Contract Gain/Loss Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vertrag Gewinn-/Verlustposten;
+               ENU=Contract Gain/Loss Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5969;
+    DataCaptionFields=Contract No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vertragsnummer an, die mit diesem "Vertrag Gewinn-/Verlustposten" verknüpft ist.;
+                           ENU=Specifies the contract number linked to this contract gain/loss entry.];
+                SourceExpr="Contract No.";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Vertragsgruppencode an, der mit diesem "Vertrag Gewinn-/Verlustposten" verknüpft ist.;
+                           ENU=Specifies the contract group code linked to this contract gain/loss entry.];
+                SourceExpr="Contract Group Code";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der Änderung des Servicevertrags an.;
+                           ENU=Specifies the date when the change on the service contract occurred.];
+                SourceExpr="Change Date";
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zuständigkeitseinheitencode an, der mit diesem "Vertrag Gewinn-/Verlustposten" verknüpft ist.;
+                           ENU=Specifies the responsibility center code that is linked to this contract gain/loss entry.];
+                SourceExpr="Responsibility Center" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die mit diesem Posten verknüpfte Benutzer-ID fest.;
+                           ENU=Specifies the user ID linked to this entry.];
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, der mit diesem "Vertrag Gewinn-/Verlustposten" verknüpft ist.;
+                           ENU=Specifies the reason code linked to this contract gain/loss entry.];
+                SourceExpr="Reason Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Änderungen des Servicevertrags an.;
+                           ENU=Specifies the type of change on the service contract.];
+                SourceExpr="Type of Change";
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der mit diesem "Vertrag Gewinn-/Verlustposten" verknüpft ist.;
+                           ENU=Specifies the customer number that is linked to this contract gain/loss entry.];
+                SourceExpr="Customer No.";
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lieferadresscode des Debitors an, der mit dem "Vertrag Gewinn-/Verlustposten" verknüpft ist.;
+                           ENU=Specifies the ship-to code for the customer linked to the contract gain/loss entry.];
+                SourceExpr="Ship-to Code";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Änderung des jährlichen Betrags im Servicevertrag an.;
+                           ENU=Specifies the change in annual amount on the service contract.];
+                SourceExpr=Amount;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

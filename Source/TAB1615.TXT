@@ -1,0 +1,52 @@
+﻿OBJECT Table 1615 Office Job Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Office-Projekt Buch.-Blatt;
+               ENU=Office Job Journal];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Job No.             ;Code20        ;CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.] }
+    { 2   ;   ;Job Task No.        ;Code20        ;CaptionML=[DEU=Projektaufgabennr.;
+                                                              ENU=Job Task No.] }
+    { 3   ;   ;Job Planning Line No.;Integer      ;CaptionML=[DEU=Projektplanzeilennr.;
+                                                              ENU=Job Planning Line No.] }
+    { 4   ;   ;Job Journal Template Name;Code10   ;TableRelation="Job Journal Template".Name WHERE (Page ID=CONST(201),
+                                                                                                    Recurring=CONST(No));
+                                                   CaptionML=[DEU=Projekt Buch.-Blattvorlagenname;
+                                                              ENU=Job Journal Template Name] }
+    { 5   ;   ;Job Journal Batch Name;Code10      ;TableRelation="Job Journal Batch".Name WHERE (Journal Template Name=FIELD(Job Journal Template Name));
+                                                   CaptionML=[DEU=Projekt Buch.-Blattname;
+                                                              ENU=Job Journal Batch Name] }
+  }
+  KEYS
+  {
+    {    ;Job No.,Job Task No.,Job Planning Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Initialize@1(JobPlanningLine@1000 : Record 1003);
+    BEGIN
+      "Job No." := JobPlanningLine."Job No.";
+      "Job Task No." := JobPlanningLine."Job Task No.";
+      "Job Planning Line No." := JobPlanningLine."Line No.";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,86 @@
+﻿OBJECT Page 1701 Deferral Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Abgrenzungsvorlagenliste;
+               ENU=Deferral Template List];
+    SourceTable=Table1700;
+    PageType=List;
+    CardPageID=Deferral Template Card;
+  }
+  CONTROLS
+  {
+    { 7   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 6   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Abgrenzungscode;
+                           ENU=Deferral Code];
+                ToolTipML=[DEU=Gibt den Code für die Abgrenzungsvorlage an.;
+                           ENU=Specifies the code for the deferral template.];
+                ApplicationArea=#Suite;
+                SourceExpr="Deferral Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Datensatzes an.;
+                           ENU=Specifies a description of the record.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, auf das die abgegrenzten Ausgaben gebucht werden.;
+                           ENU=Specifies the G/L account that the deferred expenses are posted to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Deferral Account" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viel vom Gesamtbetrag abgegrenzt wird.;
+                           ENU=Specifies how much of the total amount will be deferred.];
+                ApplicationArea=#Suite;
+                SourceExpr="Deferral %" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie das Feld "Betrag" für jede Periode berechnet wird. "Linear": Berechnung pro Anzahl der Perioden, verteilt nach Periodenlänge. "Gleich pro Periode": Berechnung pro Anzahl der Perioden, gleichmäßig verteilt auf Perioden. "Tage pro Periode": Berechnung pro Anzahl der Tage in der Periode. "Benutzerdefiniert": Keine Berechnung. Das Feld "Betrag" muss für jede Periode manuell ausgefüllt werden.;
+                           ENU=Specifies how the Amount field for each period is calculated. Straight-Line: Calculated per the number of periods, distributed by period length. Equal Per Period: Calculated per the number of periods, distributed evenly on periods. Days Per Period: Calculated per the number of days in the period. User-Defined: Not calculated. You must manually fill the Amount field for each period.];
+                ApplicationArea=#Suite;
+                SourceExpr="Calc. Method" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Berechnung von Abgrenzungsbeträgen beginnt.;
+                           ENU=Specifies when to start calculating deferral amounts.];
+                ApplicationArea=#Suite;
+                SourceExpr="Start Date" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, für wie viele Buchhaltungsperioden die Gesamtbeträge abgegrenzt werden.;
+                           ENU=Specifies how many accounting periods the total amounts will be deferred to.];
+                ApplicationArea=#Suite;
+                SourceExpr="No. of Periods" }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Periodenbeschr.;
+                           ENU=Period Desc.];
+                ToolTipML=[DEU=Gibt eine Beschreibung an, die in Posten für die Abgrenzungsbuchung angezeigt wird.;
+                           ENU=Specifies a description that will be shown on entries for the deferral posting.];
+                ApplicationArea=#Suite;
+                SourceExpr="Period Description" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

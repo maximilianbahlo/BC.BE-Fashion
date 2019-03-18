@@ -1,0 +1,150 @@
+﻿OBJECT Page 9050 Whse Ship & Receive Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9050;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETRANGE("Date Filter",0D,WORKDATE);
+                 SETRANGE("Date Filter2",WORKDATE,WORKDATE);
+
+                 LocationCode := WhseWMSCue.GetEmployeeLocation(USERID);
+                 SETFILTER("Location Filter",LocationCode);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Ausgehend - Heute;
+                           ENU=Outbound - Today];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 8       ;0   ;Action    ;
+                                  CaptionML=[DEU=Neuer Umlagerungsauftrag;
+                                             ENU=New Transfer Order];
+                                  RunObject=Page 5740;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5   ;2   ;Field     ;
+                DrillDown=Yes;
+                CaptionML=[DEU=Freigegebene Verkaufsaufträge bis heute;
+                           ENU=Released Sales Orders Until Today];
+                ToolTipML=[DEU=Gibt die Anzahl freigegebener Verkaufsaufträge an, die im Rollencenter im Lagerstandardstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of released sales orders that are displayed in the Warehouse Basic Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Rlsd. Sales Orders Until Today";
+                DrillDownPageID=Sales Order List }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl gebuchter Verkaufslieferungen an, die im Rollencenter im Lagerstandardstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of posted sales shipments that are displayed in the Basic Warehouse Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Posted Sales Shipments - Today";
+                DrillDownPageID=Posted Sales Shipments }
+
+    { 7   ;1   ;Group     ;
+                CaptionML=[DEU=Eingehend - Heute;
+                           ENU=Inbound - Today];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 14      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Bestellung;
+                                             ENU=New Purchase Order];
+                                  RunObject=Page 50;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Erwartete Bestellungen bis heute;
+                           ENU=Expected Purch. Orders Until Today];
+                ToolTipML=[DEU=Gibt die Anzahl erwarteter Bestellungen an, die im Rollencenter im Lagerstandardstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of expected purchase orders that are displayed in the Basic Warehouse Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Exp. Purch. Orders Until Today";
+                DrillDownPageID=Purchase Order List }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl gebuchter Einkaufslieferungen an, die im Rollencenter im Lagerstandardstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of posted purchase receipts that are displayed in the Warehouse Basic Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Posted Purch. Receipts - Today";
+                DrillDownPageID=Posted Purchase Receipts }
+
+    { 15  ;1   ;Group     ;
+                CaptionML=[DEU=Intern;
+                           ENU=Internal];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 21      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Lagerkommissionierung;
+                                             ENU=New Inventory Pick];
+                                  RunObject=Page 7377;
+                                  RunPageMode=Create }
+                  { 22      ;0   ;Action    ;
+                                  CaptionML=[DEU=Neue Lagereinlagerung;
+                                             ENU=New Inventory Put-away];
+                                  RunObject=Page 7375;
+                                  RunPageMode=Create }
+                  { 23      ;0   ;Action    ;
+                                  CaptionML=[DEU=Artikel Umlag. Buch.-Blatt bearbeiten;
+                                             ENU=Edit Item Reclassification Journal];
+                                  RunObject=Page 393;
+                                  Image=OpenWorksheet }
+                }
+                 }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Lagerkommissionierungen bis heute;
+                           ENU=Inventory Picks Until Today];
+                ToolTipML=[DEU=Gibt die Anzahl von Lagerkommissionierungen an, die im Rollencenter im Lagerstandardstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of inventory picks that are displayed in the Warehouse Basic Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Invt. Picks Until Today";
+                DrillDownPageID=Inventory Picks }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Lagereinlagerungen bis heute;
+                           ENU=Inventory Put-aways Until Today];
+                ToolTipML=[DEU=Gibt die Anzahl von Lagereinlagerungen an, die im Rollencenter im Lagerstandardstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of inventory put-always that are displayed in the Warehouse Basic Cue on the Role Center. The documents are filtered by today's date.];
+                SourceExpr="Invt. Put-aways Until Today";
+                DrillDownPageID=Inventory Put-aways }
+
+    { 114000;2 ;Field     ;
+                ToolTipML=[DEU=Gibt die offenen Aufträge an.;
+                           ENU=Specifies the open orders.];
+                SourceExpr="Open Phys. Invt. Orders";
+                DrillDownPageID=Phys. Inventory Order List }
+
+  }
+  CODE
+  {
+    VAR
+      WhseWMSCue@1001 : Record 9051;
+      LocationCode@1000 : Text[1024];
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,405 @@
+﻿OBJECT Page 5741 Transfer Order Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5741;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    OnDeleteRecord=VAR
+                     ReserveTransferLine@1000 : Codeunit 99000836;
+                   BEGIN
+                     COMMIT;
+                     IF NOT ReserveTransferLine.DeleteLineConfirm(Rec) THEN
+                       EXIT(FALSE);
+                     ReserveTransferLine.DeleteLine(Rec);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1906587504;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1900295304;2 ;Action    ;
+                      Name=Reserve;
+                      CaptionML=[DEU=Re&servieren;
+                                 ENU=&Reserve];
+                      Image=Reserve;
+                      OnAction=BEGIN
+                                 FIND;
+                                 ShowReservation;
+                               END;
+                                }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1901742204;2 ;ActionGroup;
+                      CaptionML=[DEU=Artikelverfügbarkeit nach;
+                                 ENU=Item Availability by];
+                      Image=ItemAvailability }
+      { 3       ;3   ;Action    ;
+                      CaptionML=[DEU=Ereignis;
+                                 ENU=Event];
+                      Image=Event;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByEvent);
+                               END;
+                                }
+      { 1903866904;3 ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      Image=Period;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByPeriod);
+                               END;
+                                }
+      { 1901313304;3 ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      Image=ItemVariant;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByVariant);
+                               END;
+                                }
+      { 1901991604;3 ;Action    ;
+                      AccessByPermission=TableData 14=R;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      Image=Warehouse;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByLocation);
+                               END;
+                                }
+      { 5       ;3   ;Action    ;
+                      CaptionML=[DEU=Stücklistenebene;
+                                 ENU=BOM Level];
+                      Image=BOMLevel;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromTransLine(Rec,ItemAvailFormsMgt.ByBOM);
+                               END;
+                                }
+      { 1901652204;2 ;Action    ;
+                      Name=Dimensions;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1900295404;2 ;ActionGroup;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=AllLines }
+      { 1901992804;3 ;Action    ;
+                      CaptionML=[DEU=Warenausgang;
+                                 ENU=Shipment];
+                      Image=Shipment;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines(0);
+                               END;
+                                }
+      { 1900296804;3 ;Action    ;
+                      CaptionML=[DEU=Wareneingang;
+                                 ENU=Receipt];
+                      Image=Receipt;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines(1);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der umgelagert werden soll.;
+                           ENU=Specifies the number of the item that will be transferred.];
+                SourceExpr="Item No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Variantencode für den Artikel an.;
+                           ENU=Specifies a variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob das durch die Umlagerungszeile dargestellte Angebot bei der Berechnung von Aktionsmeldungen durch das Planungssystem berücksichtigt wird.;
+                           ENU=Specifies whether the supply, represented by the transfer line, is considered by the planning system when calculating action messages.];
+                SourceExpr="Planning Flexibility";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                SourceExpr=Description }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzcode an, von dem aus die Artikel umgelagert werden sollen.;
+                           ENU=Specifies the bin code from which the items should be transferred.];
+                SourceExpr="Transfer-from Bin Code";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzcode an, an den die Artikel umgelagert werden sollen.;
+                           ENU=Specifies the bin code to which the items should be transferred.];
+                SourceExpr="Transfer-To Bin Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Menge des Artikels fest, die so weitergeleitet wird, wie es der Beleg fordert.;
+                           ENU=Specifies the quantity of the item that will be processed as the document stipulates.];
+                BlankZero=Yes;
+                SourceExpr=Quantity }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am "Umlag. nach Lagerort" an.;
+                           ENU=Specifies the quantity of the item reserved at the transfer-to location.];
+                BlankZero=Yes;
+                SourceExpr="Reserved Quantity Inbnd." }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten im gelieferten Umlagerungsauftrag reserviert sind.;
+                           ENU=Specifies how many units on the shipped transfer order are reserved.];
+                BlankZero=Yes;
+                SourceExpr="Reserved Quantity Shipped" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die reservierte Menge des Artikels am "Umlag. von Lagerort" an.;
+                           ENU=Specifies the quantity of the item reserved at the transfer-from location.];
+                BlankZero=Yes;
+                SourceExpr="Reserved Quantity Outbnd." }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode der Artikel an, die Sie umlagern.;
+                           ENU=Specifies the unit of measure code of the items you are transferring.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode des Artikels an.;
+                           ENU=Specifies the unit of measure code of the item.];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch ausgeliefert werden müssen.;
+                           ENU=Specifies the quantity of items that remains to be shipped.];
+                BlankZero=Yes;
+                SourceExpr="Qty. to Ship" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die versendet wurde.;
+                           ENU=Specifies the quantity of the item that has been shipped.];
+                BlankZero=Yes;
+                SourceExpr="Quantity Shipped";
+                OnDrillDown=VAR
+                              TransShptLine@1001 : Record 5745;
+                            BEGIN
+                              TESTFIELD("Document No.");
+                              TESTFIELD("Item No.");
+                              TransShptLine.SETCURRENTKEY("Transfer Order No.","Item No.","Shipment Date");
+                              TransShptLine.SETRANGE("Transfer Order No.","Document No.");
+                              TransShptLine.SETRANGE("Item No.","Item No.");
+                              PAGE.RUNMODAL(0,TransShptLine);
+                            END;
+                             }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der Artikel an, die noch erwartet wird.;
+                           ENU=Specifies the quantity of items that remains to be received.];
+                BlankZero=Yes;
+                SourceExpr="Qty. to Receive" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die empfangen wurde.;
+                           ENU=Specifies the quantity of the item that has been received.];
+                BlankZero=Yes;
+                SourceExpr="Quantity Received";
+                OnDrillDown=VAR
+                              TransRcptLine@1001 : Record 5747;
+                            BEGIN
+                              TESTFIELD("Document No.");
+                              TESTFIELD("Item No.");
+                              TransRcptLine.SETCURRENTKEY("Transfer Order No.","Item No.","Receipt Date");
+                              TransRcptLine.SETRANGE("Transfer Order No.","Document No.");
+                              TransRcptLine.SETRANGE("Item No.","Item No.");
+                              PAGE.RUNMODAL(0,TransRcptLine);
+                            END;
+                             }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Warenausgangsdatum des Umlagerungsauftrags an.;
+                           ENU=Specifies the shipment date of the transfer order.];
+                SourceExpr="Shipment Date" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie die Artikel der Zeile am Lagerort von "Umlag. nach Lagerort" erwarten.;
+                           ENU=Specifies the date that you expect the transfer-to location to receive the items on this line.];
+                SourceExpr="Receipt Date" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Zusteller an, den Sie beauftragen, die Artikel dieser Umlagerungszeile auszuliefern.;
+                           ENU=Specifies the code for the shipping agent you are using to ship the items on this transfer line.];
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zustellertransportart an, die Sie beauftragen, die Artikel dieser Umlagerungszeile auszuliefern.;
+                           ENU=Specifies the code for the shipping agent service you are using to ship the items on this transfer line.];
+                SourceExpr="Shipping Agent Service Code";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Transportzeit zur Berechnung des Wareneingangsdatums an.;
+                           ENU=Specifies the shipping time, which is used to calculate the receipt date.];
+                SourceExpr="Shipping Time";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit an, die benötigt wird, um die Lieferung der Artikel aus dem Umlag. von Lagerort in den Umlag. nach Lagerort vorzubereiten.;
+                           ENU=Specifies how long it takes for the transfer-from location to prepare the shipment of the items to the transfer-to location.];
+                SourceExpr="Outbound Whse. Handling Time";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die benötigte Zeit für das Lager an, um Artikel dem verfügbaren Lagerbestand hinzuzufügen, nachdem sie als "geliefert" gebucht wurden.;
+                           ENU=Specifies how long it takes the warehouse to make items part of available inventory after they are been posted as received.];
+                SourceExpr="Inbound Whse. Handling Time";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 1 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 1.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 300 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 302 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 304 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 306 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 308 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 310 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      ItemAvailFormsMgt@1001 : Codeunit 353;
+      ShortcutDimCode@1000 : ARRAY [8] OF Code[20];
+
+    PROCEDURE UpdateForm@2(SetSaveRecord@1000 : Boolean);
+    BEGIN
+      CurrPage.UPDATE(SetSaveRecord);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

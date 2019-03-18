@@ -1,0 +1,87 @@
+﻿OBJECT Page 5005351 Phys. Inventory Order List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Inventurauftragsübersicht;
+               ENU=Phys. Inventory Order List];
+    SourceTable=Table5005350;
+    PageType=List;
+    CardPageID=Phys. Inventory Order;
+    ActionList=ACTIONS
+    {
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1903115606;1 ;Action    ;
+                      CaptionML=[DEU=Inventurauftragsdifferenz;
+                                 ENU=Phys. Inventory Order Diff.];
+                      RunObject=Report 5005350;
+                      Promoted=No;
+                      PromotedCategory=Report }
+      { 1905170706;1 ;Action    ;
+                      CaptionML=[DEU=Inventurauftrag - Test;
+                                 ENU=Phys. Invt. Order - Test];
+                      RunObject=Report 5005352;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer für den Inventurauftrag an.;
+                           ENU=Specifies a number for the physical inventory order.];
+                SourceExpr="No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Kurzbeschreibung für den Inventurauftrag an.;
+                           ENU=Specifies a short description of the physical inventory order.];
+                SourceExpr=Description }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Inventurauftrag offen oder erledigt ist.;
+                           ENU=Specifies if the physical inventory order is open or finished.];
+                SourceExpr=Status }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt das Bestelldatum für den Inventurauftrag an.;
+                           ENU=Specifies the order date for the physical inventory order.];
+                SourceExpr="Order Date" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Inventurauftrags an.;
+                           ENU=Specifies the posting date of the physical inventory order.];
+                SourceExpr="Posting Date" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung des Inventurauftrags verantwortlich ist.;
+                           ENU=Specifies the code of the person who is responsible for performing this physical inventory order.];
+                SourceExpr="Person Responsible" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der eingegebenen Inventurerfassungsbelege an, deren Status "Erledigt" lautet.;
+                           ENU=Specifies the number of entered physical inventory recording documents that have the status set to finished.];
+                SourceExpr="No. Finished Recordings" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

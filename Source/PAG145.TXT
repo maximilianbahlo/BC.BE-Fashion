@@ -1,0 +1,278 @@
+﻿OBJECT Page 145 Posted Purchase Receipts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Einkaufslieferungen;
+               ENU=Posted Purchase Receipts];
+    SourceTable=Table120;
+    SourceTableView=SORTING(Posting Date)
+                    ORDER(Descending);
+    PageType=List;
+    CardPageID=Posted Purchase Receipt;
+    OnOpenPage=VAR
+                 OfficeMgt@1000 : Codeunit 1630;
+               BEGIN
+                 SetSecurityFilterOnRespCenter;
+                 IF FINDFIRST THEN;
+                 IsOfficeAddin := OfficeMgt.IsAvailable;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 8       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Lieferung;
+                                 ENU=&Receipt];
+                      Image=Receipt }
+      { 23      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 399;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 24      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 66;
+                      RunPageLink=Document Type=CONST(Receipt),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1102601000;2 ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Visible=NOT IsOfficeAddin;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PurchRcptHeader@1102 : Record 120;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(PurchRcptHeader);
+                                 PurchRcptHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 17      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Visible=NOT IsOfficeAddin;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Wareneingangs an.;
+                           ENU=Specifies the receipt number.];
+                ApplicationArea=#Suite;
+                SourceExpr="No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie die Artikel gekauft haben.;
+                           ENU=Specifies the number of the vendor that you bought the items from.];
+                SourceExpr="Buy-from Vendor No." }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Bestelladresscode an, der im Wareneingang verwendet wird.;
+                           ENU=Specifies the order address code used in the receipt.];
+                SourceExpr="Order Address Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from Vendor Name" }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Buy-from Post Code";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
+                           ENU=Specifies the country/region code of the address.];
+                SourceExpr="Buy-from Country/Region Code";
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
+                           ENU=Specifies the name of the person to contact at the vendor who shipped the items.];
+                SourceExpr="Buy-from Contact";
+                Visible=FALSE }
+
+    { 103 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der die Lieferung fakturiert hat.;
+                           ENU=Specifies the number of the vendor who invoiced the shipment.];
+                SourceExpr="Pay-to Vendor No.";
+                Visible=FALSE }
+
+    { 101 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kreditors an, der die Lieferung fakturiert hat.;
+                           ENU=Specifies the name of the vendor who invoiced the shipment.];
+                SourceExpr="Pay-to Name";
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Pay-to Post Code";
+                Visible=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
+                           ENU=Specifies the country/region code of the address.];
+                SourceExpr="Pay-to Country/Region Code";
+                Visible=FALSE }
+
+    { 91  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Lieferung fakturiert hat.;
+                           ENU=Specifies the name of the person you should contact at the vendor who invoiced the shipment.];
+                SourceExpr="Pay-to Contact";
+                Visible=FALSE }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Lieferung des Verkaufsauftrags fest, die mit der Bestellung für die Direktlieferung vom Kreditor an einen Debitor verknüpft ist.;
+                           ENU=Specifies the shipment of the sales order that is linked to the purchase order for drop shipment from the vendor to a customer.];
+                SourceExpr="Ship-to Code";
+                Visible=FALSE }
+
+    { 85  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zu der Adresse gehörenden Firmennamen an, an die die Artikel geliefert wurden.;
+                           ENU=Specifies the name of the company at the address to which the items were shipped.];
+                SourceExpr="Ship-to Name";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Ship-to Post Code";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
+                           ENU=Specifies the country/region code of the address.];
+                SourceExpr="Ship-to Country/Region Code";
+                Visible=FALSE }
+
+    { 75  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen einer Kontaktperson an der Adresse an, an die die Artikel geliefert wurden.;
+                           ENU=Specifies the name of a contact person at the address that the items were shipped to.];
+                SourceExpr="Ship-to Contact";
+                Visible=FALSE }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Einkaufskopf gebucht wurde.;
+                           ENU=Specifies the date the purchase header was posted.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkäufer an, der dem Wareneingang zugeordnet ist.;
+                           ENU=Specifies which purchaser is associated with the receipt.];
+                ApplicationArea=#Suite;
+                SourceExpr="Purchaser Code";
+                Visible=FALSE }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
+                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
+                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode an, an dem die Artikel dieser Lieferung verzeichnet wurden.;
+                           ENU=Specifies the code for the location where the items on the receipt were registered.];
+                SourceExpr="Location Code";
+                Visible=TRUE }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig der Wareneingang gedruckt wurde.;
+                           ENU=Specifies how many times the receipt has been printed.];
+                SourceExpr="No. Printed" }
+
+    { 1102601001;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Einkaufsbeleg erstellt wurde.;
+                           ENU=Specifies the date when the purchase document was created.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 1102601003;2;Field  ;
+                ToolTipML=[DEU=Gibt den Lieferbedingungscode für diesen Wareneingang an.;
+                           ENU=Specifies the code used to find the shipment method for this receipt.];
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      IsOfficeAddin@1000 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

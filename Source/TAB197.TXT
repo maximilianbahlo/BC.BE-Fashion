@@ -1,0 +1,121 @@
+﻿OBJECT Table 197 Acc. Sched. KPI Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontenschema KPI-Puffer;
+               ENU=Acc. Sched. KPI Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 3   ;   ;Closed Period       ;Boolean       ;CaptionML=[DEU=Geschlossene Periode;
+                                                              ENU=Closed Period] }
+    { 4   ;   ;Account Schedule Name;Code10       ;CaptionML=[DEU=Kontenschemaname;
+                                                              ENU=Account Schedule Name] }
+    { 5   ;   ;KPI Code            ;Code10        ;CaptionML=[DEU=KPI-Code;
+                                                              ENU=KPI Code] }
+    { 6   ;   ;KPI Name            ;Text50        ;CaptionML=[DEU=KPI-Name;
+                                                              ENU=KPI Name] }
+    { 7   ;   ;Net Change Actual   ;Decimal       ;CaptionML=[DEU=Nettoänderung - Ist;
+                                                              ENU=Net Change Actual] }
+    { 8   ;   ;Balance at Date Actual;Decimal     ;CaptionML=[DEU=Saldo bis Datum - Ist;
+                                                              ENU=Balance at Date Actual] }
+    { 9   ;   ;Net Change Budget   ;Decimal       ;CaptionML=[DEU=Nettoänderung Budget;
+                                                              ENU=Net Change Budget] }
+    { 10  ;   ;Balance at Date Budget;Decimal     ;CaptionML=[DEU="Saldo bis Datum - Budget  ";
+                                                              ENU=Balance at Date Budget] }
+    { 11  ;   ;Net Change Actual Last Year;Decimal;CaptionML=[DEU=Nettoänderung - Ist - Vorjahr;
+                                                              ENU=Net Change Actual Last Year] }
+    { 12  ;   ;Balance at Date Act. Last Year;Decimal;
+                                                   CaptionML=[DEU=Saldo bis Datum - Ist - Vorjahr;
+                                                              ENU=Balance at Date Act. Last Year] }
+    { 13  ;   ;Net Change Budget Last Year;Decimal;CaptionML=[DEU=Nettoänderung - Budget - Vorjahr;
+                                                              ENU=Net Change Budget Last Year] }
+    { 14  ;   ;Balance at Date Bud. Last Year;Decimal;
+                                                   CaptionML=[DEU=Saldo bis Datum - Budget - Vorjahr;
+                                                              ENU=Balance at Date Bud. Last Year] }
+    { 15  ;   ;Net Change Forecast ;Decimal       ;CaptionML=[DEU=Nettoänderung - Plan;
+                                                              ENU=Net Change Forecast] }
+    { 16  ;   ;Balance at Date Forecast;Decimal   ;CaptionML=[DEU=Saldo bis Datum - Plan;
+                                                              ENU=Balance at Date Forecast] }
+    { 17  ;   ;Dimension Set ID    ;Integer       ;CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Account Schedule Name,KPI Code,Dimension Set ID }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE AddColumnValue@1(ColumnLayout@1000 : Record 334;Value@1001 : Decimal);
+    BEGIN
+      IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::"Net Change" THEN
+        IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            "Net Change Actual Last Year" += Value
+          ELSE
+            "Net Change Actual" += Value
+        ELSE
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            "Net Change Budget Last Year" += Value
+          ELSE
+            "Net Change Budget" += Value
+      ELSE
+        IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            "Balance at Date Act. Last Year" += Value
+          ELSE
+            "Balance at Date Actual" += Value
+        ELSE
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            "Balance at Date Bud. Last Year" += Value
+          ELSE
+            "Balance at Date Budget" += Value;
+    END;
+
+    PROCEDURE GetColumnValue@2(ColumnLayout@1000 : Record 334) Result : Decimal;
+    BEGIN
+      IF ColumnLayout."Column Type" = ColumnLayout."Column Type"::"Net Change" THEN
+        IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            Result := "Net Change Actual Last Year"
+          ELSE
+            Result := "Net Change Actual"
+        ELSE
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            Result := "Net Change Budget Last Year"
+          ELSE
+            Result := "Net Change Budget"
+      ELSE
+        IF ColumnLayout."Ledger Entry Type" = ColumnLayout."Ledger Entry Type"::Entries THEN
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            Result := "Balance at Date Act. Last Year"
+          ELSE
+            Result := "Balance at Date Actual"
+        ELSE
+          IF FORMAT(ColumnLayout."Comparison Date Formula") = '-1Y' THEN
+            Result := "Balance at Date Bud. Last Year"
+          ELSE
+            Result := "Balance at Date Budget";
+      EXIT(Result)
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

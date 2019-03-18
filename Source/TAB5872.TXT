@@ -1,0 +1,43 @@
+﻿OBJECT Table 5872 Item Availability by Date
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelverfügbarkeit nach Datum;
+               ENU=Item Availability by Date];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 3   ;   ;Available Qty       ;Decimal       ;CaptionML=[DEU=Verfügbare Menge;
+                                                              ENU=Available Qty] }
+    { 4   ;   ;Updated Available Qty;Decimal      ;CaptionML=[DEU=Aktualisierte verfügbare Menge;
+                                                              ENU=Updated Available Qty] }
+    { 5   ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 6   ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Variant Code,Location Code,Date;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

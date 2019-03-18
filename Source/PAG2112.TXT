@@ -1,0 +1,89 @@
+﻿OBJECT Page 2112 O365 Sales Item Lookup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Artikelübersicht;
+               ENU=Item List];
+    ModifyAllowed=Yes;
+    SourceTable=Table27;
+    SourceTableView=SORTING(Description);
+    PageType=List;
+    CardPageID=O365 Item Card;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Item];
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an.;
+                           ENU=Specifies the number of the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels an. Sie können bis zu 30 Zeichen (Ziffern oder Buchstaben) eingeben.;
+                           ENU=Specifies a description of the item. You can enter a maximum of 30 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
+                           ENU=Specifies the unit in which the item is held in inventory.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Base Unit of Measure";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Artikelkarte einen physischen Artikel (Lagerbestand) oder einen Dienst (Service) darstellt.;
+                           ENU=Specifies if the item card represents a physical item (Inventory) or a service (Service).];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type;
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Preis einer Einheit des Artikels in MW an.;
+                           ENU=Specifies the price for one unit of the item, in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit Price" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) eines Artikels im Lager vorhanden sind.;
+                           ENU=Specifies how many units, such as pieces, boxes, or cans, of the item are in inventory.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Inventory;
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Artikelbild an.;
+                           ENU=Specifies the item picture.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Picture }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

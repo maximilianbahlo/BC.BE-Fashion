@@ -1,0 +1,198 @@
+﻿OBJECT Page 5793 Source Documents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Herkunftsbelege;
+               ENU=Source Documents];
+    SourceTable=Table5765;
+    SourceTableView=SORTING(Type,Location Code,Completely Handled,Document Status,Expected Receipt Date,Shipment Date,Source Document,Source No.);
+    DataCaptionFields=Type,Location Code;
+    PageType=List;
+    OnInit=BEGIN
+             ShipmentDateVisible := TRUE;
+             ExpectedReceiptDateVisible := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       UpdateVisible;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 25      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PurchHeader@1001 : Record 38;
+                                 SalesHeader@1002 : Record 36;
+                                 TransHeader@1003 : Record 5740;
+                                 ProdOrder@1004 : Record 5405;
+                                 ServiceHeader@1005 : Record 5900;
+                               BEGIN
+                                 CASE "Source Document" OF
+                                   "Source Document"::"Purchase Order":
+                                     BEGIN
+                                       PurchHeader.GET("Source Subtype","Source No.");
+                                       PAGE.RUN(PAGE::"Purchase Order",PurchHeader);
+                                     END;
+                                   "Source Document"::"Purchase Return Order":
+                                     BEGIN
+                                       PurchHeader.GET("Source Subtype","Source No.");
+                                       PAGE.RUN(PAGE::"Purchase Return Order",PurchHeader);
+                                     END;
+                                   "Source Document"::"Sales Order":
+                                     BEGIN
+                                       SalesHeader.GET("Source Subtype","Source No.");
+                                       PAGE.RUN(PAGE::"Sales Order",SalesHeader);
+                                     END;
+                                   "Source Document"::"Sales Return Order":
+                                     BEGIN
+                                       SalesHeader.GET("Source Subtype","Source No.");
+                                       PAGE.RUN(PAGE::"Sales Return Order",SalesHeader);
+                                     END;
+                                   "Source Document"::"Inbound Transfer","Source Document"::"Outbound Transfer":
+                                     BEGIN
+                                       TransHeader.GET("Source No.");
+                                       PAGE.RUN(PAGE::"Transfer Order",TransHeader);
+                                     END;
+                                   "Source Document"::"Prod. Consumption","Source Document"::"Prod. Output":
+                                     BEGIN
+                                       ProdOrder.GET("Source Subtype","Source No.");
+                                       PAGE.RUN(PAGE::"Released Production Order",ProdOrder);
+                                     END;
+                                   "Source Document"::"Service Order":
+                                     BEGIN
+                                       ServiceHeader.GET("Source Subtype","Source No.");
+                                       PAGE.RUN(PAGE::"Service Order",ServiceHeader);
+                                     END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Lagerortcode fest, mit dem die Anforderungszeile verknüpft ist.;
+                           ENU=Specifies the location code to which the request line is linked.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Eingang der Artikel erwartet wird.;
+                           ENU=Specifies the date when receipt of the items is expected.];
+                SourceExpr="Expected Receipt Date";
+                Visible=ExpectedReceiptDateVisible }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Artikel ausgeliefert werden sollen.;
+                           ENU=Specifies the date on which the items are expected to be shipped.];
+                SourceExpr="Shipment Date";
+                Visible=ShipmentDateVisible }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Lagereinlagerung oder -kommissionierung an, die von dieser erwarteten Lagerbewegung aus erstellt wurde.;
+                           ENU=Specifies the number of the inventory put-away or pick that was created from this warehouse request.];
+                SourceExpr="Put-away / Pick No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, wie etwa Verkaufsauftrag, auf den sich die Anforderung bezieht.;
+                           ENU=Specifies the type of document, such as sales order, to which the request relates.];
+                SourceExpr="Source Document" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Quellbelegs an, von dem die Anforderungszeile stammt.;
+                           ENU=Specifies the number of the source document from which the request line originates.];
+                SourceExpr="Source No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die externe Belegnummer vom Herkunftsbeleg an, mit dem die erwartete Lagerbewegung verknüpft ist.;
+                           ENU=Specifies the external document number from the source document related to the warehouse request.];
+                SourceExpr="External Document No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Art des Ziels, das mit dieser erwarteten Lagerbewegung verknüpft ist, ein Debitor oder ein Kreditor ist.;
+                           ENU=Specifies whether the type of destination associated with the warehouse request is a customer or a vendor.];
+                SourceExpr="Destination Type" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer oder den Code des Debitors oder Kreditors an, der mit der erwarteten Lagerbewegung verknüpft ist.;
+                           ENU=Specifies the number or code of the customer or vendor related to the warehouse request.];
+                SourceExpr="Destination No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lieferbedingungscode für die Lieferung an.;
+                           ENU=Specifies the shipment method code for the shipment.];
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der die Lieferung ausliefert.;
+                           ENU=Specifies the code of the shipping agent who delivers the shipment.];
+                SourceExpr="Shipping Agent Code" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Versandanweisung an, die informiert, ob Teillieferungen akzeptiert werden, kopiert aus dem Kopf des Herkunftsbelegs.;
+                           ENU=Specifies the shipping advice, which informs whether partial deliveries are acceptable, copied from the source document header.];
+                SourceExpr="Shipping Advice" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ExpectedReceiptDateVisible@19074269 : Boolean INDATASET;
+      ShipmentDateVisible@19011539 : Boolean INDATASET;
+
+    PROCEDURE GetResult@1(VAR WhseReq@1000 : Record 5765);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(WhseReq);
+    END;
+
+    LOCAL PROCEDURE UpdateVisible@2();
+    BEGIN
+      ExpectedReceiptDateVisible := Type = Type::Inbound;
+      ShipmentDateVisible := Type = Type::Outbound;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

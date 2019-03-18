@@ -1,0 +1,388 @@
+﻿OBJECT Page 1500 Workflows
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Workflows;
+               ENU=Workflows];
+    SourceTable=Table1500;
+    SourceTableView=WHERE(Template=CONST(No));
+    PageType=List;
+    SourceTableTemporary=Yes;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Verwalten;
+                                ENU=New,Process,Report,Manage];
+    OnOpenPage=BEGIN
+                 WorkflowSetup.InitWorkflow;
+                 IF NOT WorkflowBufferInitialized THEN
+                   InitBufferForWorkflows(Rec);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       RefreshTempWorkflowBuffer;
+                       ExportEnabled := NOT ISEMPTY;
+                       IF "Workflow Code" = '' THEN
+                         DescriptionStyle := 'Strong'
+                       ELSE
+                         DescriptionStyle := 'Standard';
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           RefreshTempWorkflowBufferRow;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New] }
+      { 17      ;2   ;Action    ;
+                      Name=NewAction;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Workflow.;
+                                 ENU=Create a new workflow.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 Workflow@1000 : Record 1501;
+                                 WorkflowPage@1001 : Page 1501;
+                               BEGIN
+                                 IF ISEMPTY THEN BEGIN
+                                   CLEAR(Rec);
+                                   INSERT;
+                                 END;
+                                 Workflow.SETRANGE(Template,FALSE);
+                                 IF Workflow.ISEMPTY THEN
+                                   Workflow.INSERT;
+                                 Workflow.FILTERGROUP := 2;
+                                 WorkflowPage.SetOpenNew(TRUE);
+                                 WorkflowPage.SETTABLEVIEW(Workflow);
+                                 WorkflowPage.SETRECORD(Workflow);
+                                 WorkflowPage.RUN;
+                               END;
+                                }
+      { 18      ;2   ;Action    ;
+                      Name=CopyFromTemplate;
+                      CaptionML=[DEU=Neuer Workflow aus Vorlage;
+                                 ENU=New Workflow from Template];
+                      ToolTipML=[DEU=Erstellen Sie einen neuen Workflow schnell mithilfe einer Vorlage.;
+                                 ENU=Create a new workflow quickly using a template.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 TempWorkflowBuffer@1000 : TEMPORARY Record 1500;
+                               BEGIN
+                                 IF ISEMPTY THEN BEGIN
+                                   CLEAR(Rec);
+                                   INSERT;
+                                 END;
+                                 IF PAGE.RUNMODAL(PAGE::"Workflow Templates",TempWorkflowBuffer) = ACTION::LookupOK THEN BEGIN
+                                   CopyWorkflow(TempWorkflowBuffer);
+
+                                   // If first workflow on an empty page
+                                   IF COUNT = 1 THEN
+                                     Rec := TempWorkflowBuffer;
+
+                                   RefreshTempWorkflowBuffer;
+                                 END;
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      Name=CopyWorkflow;
+                      CaptionML=[DEU=Workflow kopieren;
+                                 ENU=Copy Workflow];
+                      ToolTipML=[DEU=Kopieren Sie einen vorhandenen Workflow.;
+                                 ENU=Copy an existing workflow.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled="Workflow Code" <> '';
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 CopyWorkflow(Rec);
+                               END;
+                                }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verwalten;
+                                 ENU=Manage] }
+      { 10      ;2   ;Action    ;
+                      Name=EditAction;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Bearbeiten;
+                                 ENU=Edit];
+                      ToolTipML=[DEU=Bearbeiten Sie einen vorhandenen Workflow.;
+                                 ENU=Edit an existing workflow.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled="Workflow Code" <> '';
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Workflow@1000 : Record 1501;
+                               BEGIN
+                                 IF Workflow.GET("Workflow Code") THEN
+                                   PAGE.RUN(PAGE::Workflow,Workflow);
+                               END;
+                                }
+      { 12      ;2   ;Action    ;
+                      Name=ViewAction;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Zeigen Sie einen vorhandenen Workflow an.;
+                                 ENU=View an existing workflow.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled="Workflow Code" <> '';
+                      PromotedIsBig=Yes;
+                      Image=View;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Workflow@1000 : Record 1501;
+                                 WorkflowPage@1001 : Page 1501;
+                               BEGIN
+                                 Workflow.GET("Workflow Code");
+                                 WorkflowPage.SETRECORD(Workflow);
+                                 WorkflowPage.SetOpenView(TRUE);
+                                 WorkflowPage.RUN;
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=DeleteAction;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Delete];
+                      ToolTipML=[DEU=Löscht den Datensatz.;
+                                 ENU=Delete the record.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled="Workflow Code" <> '';
+                      PromotedIsBig=Yes;
+                      Image=Delete;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 DELETE(TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 22      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Vorgang;
+                                 ENU=Process] }
+      { 20      ;2   ;Action    ;
+                      Name=ImportWorkflow;
+                      CaptionML=[DEU=Aus Datei importieren;
+                                 ENU=Import from File];
+                      ToolTipML=[DEU=Importieren Sie einen Workflow aus einer Datei.;
+                                 ENU=Import workflow from a file.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Workflow@1003 : Record 1501;
+                                 TempBlob@1000 : Record 99008535;
+                                 FileManagement@1001 : Codeunit 419;
+                               BEGIN
+                                 IF FileManagement.BLOBImport(TempBlob,'') <> '' THEN BEGIN
+                                   Workflow.ImportFromBlob(TempBlob);
+                                   RefreshTempWorkflowBuffer;
+                                 END;
+                               END;
+                                }
+      { 21      ;2   ;Action    ;
+                      Name=ExportWorkflow;
+                      CaptionML=[DEU=In Datei exportieren;
+                                 ENU=Export to File];
+                      ToolTipML=[DEU=Exportiert den Workflow in eine Datei, die in eine andere Dynamics NAV-Datenbank importiert werden kann.;
+                                 ENU=Export the workflow to a file that can be imported in another Dynamics NAV database.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=ExportEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Workflow@1003 : Record 1501;
+                                 TempBlob@1005 : Record 99008535;
+                                 FileManagement@1006 : Codeunit 419;
+                                 Filter@1004 : Text;
+                               BEGIN
+                                 Filter := GetFilterFromSelection;
+                                 IF Filter = '' THEN
+                                   EXIT;
+                                 Workflow.SETFILTER(Code,Filter);
+                                 Workflow.ExportToBlob(TempBlob);
+                                 FileManagement.BLOBExport(TempBlob,'*.xml',TRUE);
+                               END;
+                                }
+      { 9       ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 16      ;1   ;Action    ;
+                      Name=ViewTemplates;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Vorlagen anzeigen;
+                                 ENU=View Templates];
+                      ToolTipML=[DEU=Zeigen Sie die vorhandenen Workflowvorlagen an.;
+                                 ENU=View the existing workflow templates.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1505;
+                      Image=ViewPage }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                IndentationColumnName=Indentation;
+                IndentationControls=Description;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Workflows an.;
+                           ENU=Specifies a description of the workflow.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description;
+                StyleExpr=DescriptionStyle }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
+                           ENU=This field is used internally.];
+                SourceExpr="Category Code";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
+                           ENU=This field is used internally.];
+                SourceExpr="Workflow Code";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Workflow aktiviert ist.;
+                           ENU=Specifies if the workflow is enabled.];
+                ApplicationArea=#Suite;
+                BlankZero=Yes;
+                SourceExpr=Enabled }
+
+    { 6   ;    ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 7   ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 8   ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      WorkflowSetup@1000 : Codeunit 1502;
+      DescriptionStyle@1002 : Text;
+      ExportEnabled@1001 : Boolean;
+      Refresh@1003 : Boolean;
+      WorkflowBufferInitialized@1004 : Boolean;
+
+    LOCAL PROCEDURE RefreshTempWorkflowBuffer@1();
+    VAR
+      Workflow@1001 : Record 1501;
+      TempWorkflowBuffer@1000 : TEMPORARY Record 1500;
+      WorkflowCode@1004 : Code[20];
+      CurrentWorkflowChanged@1002 : Boolean;
+      WorkflowCountChanged@1003 : Boolean;
+    BEGIN
+      WorkflowCode := "Workflow Code";
+      IF Workflow.GET(WorkflowCode) THEN
+        CurrentWorkflowChanged := ("Category Code" <> Workflow.Category) OR (Description <> Workflow.Description)
+      ELSE
+        CurrentWorkflowChanged := WorkflowCode <> '';
+
+      Workflow.SETRANGE(Template,FALSE);
+
+      TempWorkflowBuffer.COPY(Rec,TRUE);
+      TempWorkflowBuffer.RESET;
+      TempWorkflowBuffer.SETFILTER("Workflow Code",'<>%1','');
+      TempWorkflowBuffer.SETRANGE(Template,FALSE);
+
+      WorkflowCountChanged := Workflow.COUNT <> TempWorkflowBuffer.COUNT;
+
+      IF CurrentWorkflowChanged OR WorkflowCountChanged THEN BEGIN
+        InitBufferForWorkflows(Rec);
+        Refresh := TRUE;
+      END;
+    END;
+
+    LOCAL PROCEDURE RefreshTempWorkflowBufferRow@9();
+    VAR
+      Workflow@1001 : Record 1501;
+    BEGIN
+      IF Refresh THEN BEGIN
+        CurrPage.UPDATE(FALSE);
+        Refresh := FALSE;
+        EXIT;
+      END;
+
+      IF "Workflow Code" = '' THEN
+        EXIT;
+
+      Workflow.GET("Workflow Code");
+      "Category Code" := Workflow.Category;
+      Description := Workflow.Description;
+      MODIFY;
+    END;
+
+    LOCAL PROCEDURE GetFilterFromSelection@3() Filter : Text;
+    VAR
+      TempWorkflowBuffer@1000 : TEMPORARY Record 1500;
+    BEGIN
+      TempWorkflowBuffer.COPY(Rec,TRUE);
+      CurrPage.SETSELECTIONFILTER(TempWorkflowBuffer);
+
+      IF TempWorkflowBuffer.FINDSET THEN
+        REPEAT
+          IF TempWorkflowBuffer."Workflow Code" <> '' THEN
+            IF Filter = '' THEN
+              Filter := TempWorkflowBuffer."Workflow Code"
+            ELSE
+              Filter := STRSUBSTNO('%1|%2',Filter,TempWorkflowBuffer."Workflow Code");
+        UNTIL TempWorkflowBuffer.NEXT = 0;
+    END;
+
+    PROCEDURE SetWorkflowBufferRec@2(VAR TempWorkflowBuffer@1000 : TEMPORARY Record 1500);
+    BEGIN
+      WorkflowBufferInitialized := TRUE;
+      InitBufferForWorkflows(Rec);
+      COPYFILTERS(TempWorkflowBuffer);
+      IF STRLEN(GETFILTER("Workflow Code")) > 0 THEN
+        SETFILTER("Workflow Code",TempWorkflowBuffer.GETFILTER("Workflow Code") + '|''''');
+      IF FINDLAST THEN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

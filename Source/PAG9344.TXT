@@ -1,0 +1,151 @@
+﻿OBJECT Page 9344 Registered Whse. Picks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Registr. Kommissionierübers.;
+               ENU=Registered Whse. Pick List];
+    SourceTable=Table5772;
+    SourceTableView=WHERE(Type=CONST(Pick));
+    PageType=List;
+    CardPageID=Registered Pick;
+    OnFindRecord=BEGIN
+                   IF FIND(Which) THEN BEGIN
+                     RegisteredWhseActivHeader := Rec;
+                     WHILE TRUE DO BEGIN
+                       IF WMSManagement.LocationIsAllowed("Location Code") THEN
+                         EXIT(TRUE);
+                       IF NEXT(1) = 0 THEN BEGIN
+                         Rec := RegisteredWhseActivHeader;
+                         IF FIND(Which) THEN
+                           WHILE TRUE DO BEGIN
+                             IF WMSManagement.LocationIsAllowed("Location Code") THEN
+                               EXIT(TRUE);
+                             IF NEXT(-1) = 0 THEN
+                               EXIT(FALSE);
+                           END;
+                       END;
+                     END;
+                   END;
+                   EXIT(FALSE);
+                 END;
+
+    OnNextRecord=VAR
+                   RealSteps@1001 : Integer;
+                   NextSteps@1000 : Integer;
+                 BEGIN
+                   IF Steps = 0 THEN
+                     EXIT;
+
+                   RegisteredWhseActivHeader := Rec;
+                   REPEAT
+                     NextSteps := NEXT(Steps / ABS(Steps));
+                     IF WMSManagement.LocationIsAllowed("Location Code") THEN BEGIN
+                       RealSteps := RealSteps + NextSteps;
+                       RegisteredWhseActivHeader := Rec;
+                     END;
+                   UNTIL (NextSteps = 0) OR (RealSteps = Steps);
+                   Rec := RegisteredWhseActivHeader;
+                   FIND;
+                   EXIT(RealSteps);
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1102601000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Kommissionierung;
+                                 ENU=P&ick];
+                      Image=CreateInventoryPickup }
+      { 1102601002;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Rgstrd. Whse. Activity Header),
+                                  Type=FIELD(Type),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Aktivität an, die das Lager in den Zeilen am Kopf ausgeführt hat, wie etwa Einlagerung, Kommissionierung oder Umlagerung.;
+                           ENU=Specifies the type of activity that the warehouse performed on the lines attached to the header, such as put-away, pick or movement.];
+                SourceExpr=Type;
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die registrierte Lageraktivitätsnummer an.;
+                           ENU=Specifies the registered warehouse activity number.];
+                SourceExpr="No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lageraktivitätsnummer an, von der aus die Aktivität registriert wurde.;
+                           ENU=Specifies the warehouse activity number from which the activity was registered.];
+                SourceExpr="Whse. Activity No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerortes an, in dem die registrierte Lageraktivität erfolgt ist.;
+                           ENU=Specifies the code of the location in which the registered warehouse activity occurred.];
+                SourceExpr="Location Code" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Mitarbeiters an, der für den Beleg verantwortlich ist und der eingeteilt ist, die Lageraktivität auszuführen.;
+                           ENU=Specifies the ID of the employee who is responsible for the document and assigned to perform the warehouse activity.];
+                SourceExpr="Assigned User ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode an, nach der die Zeilen im Lagerkopf sortiert wurden, etwa nach Artikel oder Lagerplatzcode.;
+                           ENU=Specifies the method by which the lines were sorted on the warehouse header, such as by item, or bin code.];
+                SourceExpr="Sorting Method" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die dem registrierten Lageraktivitätskopf zugewiesen wurde.;
+                           ENU=Specifies the number series code used if a number was assigned to the registered warehouse activity header.];
+                SourceExpr="No. Series" }
+
+    { 1102601001;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Aktivität dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date the user was assigned the activity.];
+                SourceExpr="Assignment Date";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      RegisteredWhseActivHeader@1001 : Record 5772;
+      WMSManagement@1000 : Codeunit 7302;
+
+    BEGIN
+    END.
+  }
+}
+

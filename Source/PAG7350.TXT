@@ -1,0 +1,164 @@
+﻿OBJECT Page 7350 Registered Movement Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5773;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1901991904;2 ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhaltsübersicht;
+                                 ENU=Bin Contents List];
+                      Image=BinContent;
+                      OnAction=BEGIN
+                                 ShowBinContents;
+                               END;
+                                }
+      { 1905282704;1 ;ActionGroup;
+                      CaptionML=[DEU=U&mlagerung;
+                                 ENU=&Movement];
+                      Image=CreateMovement }
+      { 1900545504;2 ;Action    ;
+                      CaptionML=[DEU=&Lagerplatzposten;
+                                 ENU=&Warehouse Entries];
+                      Image=BinLedger;
+                      OnAction=BEGIN
+                                 ShowWhseEnt;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Aktion an, die für die Artikel dieser Zeile ausgeführt werden muss.;
+                           ENU=Specifies the action you must perform for the items on the line.];
+                SourceExpr="Action Type" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer des Artikels an, der bearbeitet (z. B. kommissioniert oder eingelagert) werden soll.;
+                           ENU=Specifies the item number of the item to be handled, such as picked or put away.];
+                SourceExpr="Item No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode des zu bearbeitenden Artikels an.;
+                           ENU=Specifies the variant code of the item to be handled.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies a description of the item on the line.];
+                SourceExpr=Description }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Zeile an.;
+                           ENU=Specifies a description of the item on the line.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer an, die bearbeitet wurde.;
+                           ENU=Specifies the serial number that was handled.];
+                SourceExpr="Serial No.";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Chargennummer an, die bearbeitet wurde.;
+                           ENU=Specifies the lot number that was handled.];
+                SourceExpr="Lot No.";
+                Visible=FALSE }
+
+    { 1106000000;2;Field  ;
+                ToolTipML=[DEU=Gibt das Ablaufdatum der Seriennummer an, die bearbeitet wurde.;
+                           ENU=Specifies the expiration date of the serial number that was handled.];
+                SourceExpr="Expiration Date";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zone an, in der sich der Lagerplatz dieser Zeile befindet.;
+                           ENU=Specifies the code of the zone in which the bin on this line is located.];
+                SourceExpr="Zone Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes in der registrierten Lageraktivitätszeile an.;
+                           ENU=Specifies the code of the bin on the registered warehouse activity line.];
+                SourceExpr="Bin Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge des Artikels an, die eingelagert, kommissioniert oder zwischen Lagerplätzen umgelagert wurde.;
+                           ENU=Specifies the quantity of the item that was put-away, picked or moved.];
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des Artikels in der Zeile an.;
+                           ENU=Specifies the unit of measure code of the item on the line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gesamtvolumen der Artikel in der Zeile an, berechnet auf Grundlage des Felds "Menge".;
+                           ENU=Specifies the total cubage of items on the line, calculated based on the Quantity field.];
+                SourceExpr=Cubage;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gesamtgewicht der Artikel in der Zeile an, berechnet auf Grundlage des Felds "Menge".;
+                           ENU=Specifies the total weight of the items on the line, calculated based on the Quantity field.];
+                SourceExpr=Weight;
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der erforderlichen Ausstattung zur Ausführung der Aktion in dieser Zeile an.;
+                           ENU=Specifies the code of the equipment required when you perform the action on the line.];
+                SourceExpr="Special Equipment Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowBinContents@7301();
+    VAR
+      BinContent@1000 : Record 7302;
+    BEGIN
+      BinContent.ShowBinContents("Location Code","Item No.","Variant Code","Bin Code");
+    END;
+
+    LOCAL PROCEDURE ShowWhseEnt@4();
+    VAR
+      RegisteredWhseActivityHdr@1000 : Record 5772;
+    BEGIN
+      RegisteredWhseActivityHdr.GET("Activity Type","No.");
+      ShowWhseEntries(RegisteredWhseActivityHdr."Registering Date");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

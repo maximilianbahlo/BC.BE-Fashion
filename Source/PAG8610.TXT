@@ -1,0 +1,191 @@
+﻿OBJECT Page 8610 Config. Questionnaire
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fragebogen konfigurieren;
+               ENU=Config. Questionnaire];
+    SourceTable=Table8610;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Excel;
+                                ENU=New,Process,Report,Excel];
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 14      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Frage&bogen;
+                                 ENU=&Questionnaire];
+                      Image=Questionaire }
+      { 11      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=In Excel e&xportieren;
+                                 ENU=E&xport to Excel];
+                      ToolTipML=[DEU=Exportiert Daten im Fragebogen in Excel.;
+                                 ENU=Export data in the questionnaire to Excel.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ExportToExcel;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 TESTFIELD(Code);
+
+                                 FileName := FileMgt.SaveFileDialog(Text002,FileName,'');
+                                 IF FileName = '' THEN
+                                   EXIT;
+
+                                 IF QuestionnaireMgt.ExportQuestionnaireToExcel(FileName,Rec) THEN
+                                   MESSAGE(Text000);
+                               END;
+                                }
+      { 10      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aus Excel &importieren;
+                                 ENU=&Import from Excel];
+                      ToolTipML=[DEU=Importiert Informationen aus Excel in den Fragebogen.;
+                                 ENU=Import information from Excel into the questionnaire.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ImportExcel;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 FileName := FileMgt.OpenFileDialog(Text002,FileName,'');
+                                 IF FileName = '' THEN
+                                   EXIT;
+
+                                 IF QuestionnaireMgt.ImportQuestionnaireFromExcel(FileName) THEN
+                                   MESSAGE(Text001);
+                               END;
+                                }
+      { 9       ;2   ;Separator  }
+      { 8       ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=In XML &exportieren;
+                                 ENU=&Export to XML];
+                      ToolTipML=[DEU=Exportiert Informationen im Fragebogen in Excel.;
+                                 ENU=Export information in the questionnaire to Excel.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Export;
+                      OnAction=BEGIN
+                                 IF QuestionnaireMgt.ExportQuestionnaireAsXML(FileName,Rec) THEN
+                                   MESSAGE(Text000)
+                                 ELSE
+                                   MESSAGE(Text003);
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Aus XML &importieren;
+                                 ENU=&Import from XML];
+                      ToolTipML=[DEU=Importiert Informationen aus XML in den Fragebogen.;
+                                 ENU=Import information from XML into the questionnaire.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 IF QuestionnaireMgt.ImportQuestionnaireAsXMLFromClient THEN
+                                   MESSAGE(Text001);
+                               END;
+                                }
+      { 6       ;2   ;Separator  }
+      { 5       ;2   ;Action    ;
+                      CaptionML=[DEU=Fragebogen akt&ualisieren;
+                                 ENU=&Update Questionnaire];
+                      ToolTipML=[DEU=Füllen Sie den Fragebogen auf Grundlage der Felder in der Tabelle aus, auf denen der Fragebereich basiert.;
+                                 ENU=Fill the question list based on the fields in the table on which the question area is based.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF QuestionnaireMgt.UpdateQuestionnaire(Rec) THEN
+                                   MESSAGE(Text004);
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      CaptionML=[DEU=&Antworten übernehmen;
+                                 ENU=&Apply Answers];
+                      ToolTipML=[DEU=Implementiert Antworten in die entsprechenden Feldereinstellungen im Fragebogen.;
+                                 ENU=Implement answers in the questionnaire in the related setup fields.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF QuestionnaireMgt.ApplyAnswers(Rec) THEN
+                                   MESSAGE(Text005);
+                               END;
+                                }
+      { 15      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bundesländer;
+                                 ENU=Areas] }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=&Fragenbereiche;
+                                 ENU=&Question Areas];
+                      ToolTipML=[DEU=Zeigt die Bereiche an, nach denen die Fragen gruppiert sind.;
+                                 ENU=View the areas that questions are grouped by.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 8613;
+                      RunPageLink=Questionnaire Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für den Konfigurationsfragebogen an, den Sie erstellen.;
+                           ENU=Specifies a code for the configuration questionnaire that you are creating.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Konfigurationsfragebogens an. Sie können einen Namen oder eine Beschreibung mit bis zu 50 Zeichen, Ziffern und Leerzeichen angeben.;
+                           ENU=Specifies the description of the configuration questionnaire. You can provide a name or description of up to 50 characters, numbers, and spaces.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1001 : TextConst 'DEU=Der Fragebogen wurde erfolgreich exportiert.;ENU=The questionnaire has been successfully exported.';
+      Text001@1000 : TextConst 'DEU=Der Fragebogen wurde erfolgreich importiert.;ENU=The questionnaire has been successfully imported.';
+      Text002@1002 : TextConst 'DEU=Als Excel-Arbeitsmappe speichern;ENU=Save as Excel workbook';
+      Text003@1003 : TextConst 'DEU=Der Fragebogenexport wurde abgebrochen.;ENU=The export of the questionnaire has been canceled.';
+      QuestionnaireMgt@1004 : Codeunit 8610;
+      FileMgt@1009 : Codeunit 419;
+      FileName@1005 : Text;
+      Text004@1006 : TextConst 'DEU=Der Fragebogen wurde aktualisiert.;ENU=The questionnaire has been updated.';
+      Text005@1010 : TextConst 'DEU=Die Antworten wurden übernommen.;ENU=Answers have been applied.';
+
+    BEGIN
+    END.
+  }
+}
+

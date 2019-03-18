@@ -1,0 +1,52 @@
+﻿OBJECT Page 9840 Tenant Permissions FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Infobox 'Tenant-Berechtigungen';
+               ENU=Tenant Permissions FactBox];
+    SourceTable=Table2000000166;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 5   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ des Objekts an.;
+                           ENU=Specifies the type of the object.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object Type" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Objekts an.;
+                           ENU=Specifies the ID of the object.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object ID" }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Objekts an.;
+                           ENU=Specifies the name of the object.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Object Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

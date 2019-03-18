@@ -1,0 +1,125 @@
+﻿OBJECT Page 5073 Sales Cycle Stages List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verkaufsprozess-Stufenübers.;
+               ENU=Sales Cycle Stages List];
+    SourceTable=Table5091;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Verkaufsprozess-Stufe;
+                                 ENU=&Sales Cycle Stage];
+                      Image=Stages }
+      { 20      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#RelationshipMgmt;
+                      RunObject=Page 5122;
+                      RunPageLink=Sales Cycle Code=FIELD(Sales Cycle Code),
+                                  Stage=FIELD(Stage);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      RunObject=Page 5072;
+                      RunPageLink=Table Name=CONST(Sales Cycle Stage),
+                                  No.=FIELD(Sales Cycle Code),
+                                  Sub No.=FIELD(Stage);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Stufe im Verkaufsprozess an.;
+                           ENU=Specifies the number of the stage within the sales cycle.];
+                ApplicationArea=#All;
+                SourceExpr=Stage }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Verkaufsprozessstufe an.;
+                           ENU=Specifies the description of the sales cycle stage.];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz des Verkaufsprozesses an, der abgeschlossen wurde, wenn die Verkaufschance diese Stufe erreicht.;
+                           ENU=Specifies the percentage of the sales cycle that has been completed when the opportunity reaches this stage.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Completed %" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Aktion an, die mit dieser Verkaufsprozessstufe verknüpft ist (wenn vorhanden).;
+                           ENU=Specifies the code of the activity linked to this sales cycle stage (if there is one).];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Activity Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass auf dieser Stufe ein Angebot erforderlich ist, bevor die Verkaufschance zur nächsten Stufe im Verkaufsprozess verschoben werden kann.;
+                           ENU=Specifies that a quote is required at this stage before the opportunity can move to the next stage in the sales cycle.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Quote Required" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass diese Stufe übersprungen und die Verkaufschance zur nächsten Stufe verschoben werden kann.;
+                           ENU=Specifies that it is possible to skip this stage and move the opportunity to the next stage.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Allow Skip" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Datumsangaben für geplante Aktivitäten an, wenn Sie den Bericht "Verkaufschance - Details" ausführen.;
+                           ENU=Specifies dates for planned activities when you run the Opportunity - Details report.];
+                ApplicationArea=#RelationshipMgmt;
+                SourceExpr="Date Formula" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass für diese Verkaufsprozessstufe Bemerkungen vorhanden sind.;
+                           ENU=Specifies that comments exist for this sales cycle stage.];
+                SourceExpr=Comment }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

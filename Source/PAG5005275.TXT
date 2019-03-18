@@ -1,0 +1,89 @@
+﻿OBJECT Page 5005275 Issued Delivery Reminders List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Reg. Lieferanmahnungenübers.;
+               ENU=Issued Delivery Reminders List];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5005272;
+    PageType=List;
+    CardPageID=Issued Delivery Reminder;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1903330304;1 ;Action    ;
+                      CaptionML=[DEU=Navigate;
+                                 ENU=Navigate];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 344;
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1903565206;1 ;Action    ;
+                      CaptionML=[DEU=Reg. Lieferanmahnung;
+                                 ENU=Issued Delivery Reminder];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 5005273;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im selben Feld in der ursprünglichen Lieferanmahnung an.;
+                           ENU=Specifies the value of the same field in the original delivery reminder.];
+                SourceExpr=City;
+                Visible=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig die Lieferanmahnung gedruckt wurde.;
+                           ENU=Specifies how many times the delivery reminder has been printed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. Printed" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

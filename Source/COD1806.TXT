@@ -1,0 +1,797 @@
+﻿OBJECT Codeunit 1806 Excel Data Migrator
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PackageCodeTxt@1000 : TextConst 'DEU=GB.ENU.EXCEL;ENU=GB.ENU.EXCEL';
+      PackageNameTxt@1001 : TextConst 'DEU=Excel-Datenmigration;ENU=Excel Data Migration';
+      ConfigPackageManagement@1002 : Codeunit 8611;
+      ConfigExcelExchange@1003 : Codeunit 8618;
+      DataMigratorDescriptionTxt@1004 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
+      Instruction1Txt@1008 : TextConst 'DEU=1) Laden Sie die Excel-Vorlage herunter.;ENU=1) Download the Excel template.';
+      Instruction2Txt@1005 : TextConst 'DEU=2) Füllen Sie die Vorlage mit Ihren Daten aus.;ENU=2) Fill in the template with your data.';
+      ImportingMsg@1007 : TextConst 'DEU=Daten werden importiert...;ENU=Importing Data...';
+      ApplyingMsg@1006 : TextConst 'DEU=Daten werden angewendet...;ENU=Applying Data...';
+      ImportFromExcelTxt@1009 : TextConst 'DEU=Aus Excel importieren;ENU=Import from Excel';
+      ExcelFileExtensionTok@1010 : TextConst 'DEU=*.xlsx;ENU=*.xlsx';
+      ExcelValidationErr@1013 : TextConst 'DEU=Die importierte Datei ist beschädigt. Sie enthält Spalten, die in Dynamics 365 for Financials nicht zugeordnet werden können.;ENU=The file that you imported is corrupted. It contains columns that cannot be mapped to Dynamics 365 for Financials.';
+      OpenAdvancedQst@1011 : TextConst 'DEU=Die erweiterte Einrichtungsumgebung erfordert das Festlegen der Konfiguration der Datenbanktabellen. Wir empfehlen, dass Sie nur auf die erweiterte Einrichtung zugreifen, wenn Sie mit RapidStart Services vertraut sind.\\Möchten Sie fortfahren?;ENU=The advanced setup experience requires you to specify how database tables are configured. We recommend that you only access the advanced setup if you are familiar with RapidStart Services.\\Do you want to continue?';
+      ExcelFileNameTok@1012 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=DataImport_Dynamics365%1.xlsx;ENU=DataImport_Dynamics365%1.xlsx';
+      SettingsMissingQst@1014 : TextConst 'DEU=Sie haben keine Importeinstellungen für diese Datenquelle angegeben.\\Möchten Sie wirklich fortfahren?;ENU=You have not specified import settings for this data source.\\Are you sure you want to continue?';
+      TransactionExistsMsg@1020 : TextConst 'DEU=Transaktionen wurden bereits eingegeben. Damit Sie den Assistenten verwenden können, müssen Sie ein neues Unternehmen erstellen, um Ihre Daten zu migrieren.;ENU=Transactions have already been entered. In order to use the wizard, you will need to create a new company to migrate your data.';
+      TransactionforGLExistsMsg@1019 : TextConst 'DEU=Transaktionen wurden bereits für "Sachkonto" eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Sachkonto".;ENU=Transactions have already been entered for "G/L Account". In order to use the wizard, unmark "G/L Account".';
+      TransactionforCustExistsMsg@1018 : TextConst 'DEU=Transaktionen wurden für "Debitor" bereits eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Debitor".;ENU=Transactions have already been entered for "Customer". In order to use the wizard, unmark "Customer".';
+      TransactionforVendExistsMsg@1017 : TextConst 'DEU=Transaktionen wurden für "Kreditor" bereits eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Kreditor".;ENU=Transactions have already been entered for "Vendor". In order to use the wizard, unmark "Vendor".';
+      TransactionforItemExistsMsg@1016 : TextConst 'DEU=Transaktionen wurden für "Artikel" bereits eingegeben. Um den Assistenten verwenden zu können, deaktivieren Sie "Artikel".;ENU=Transactions have already been entered for "Item". In order to use the wizard, unmark "Item".';
+      SavedJrnlLinesFoundMsg@1015 : TextConst 'DEU=Gespeicherte Buch.-Blattzeilen wurden gefunden. Um den Assistenten verwenden zu können, müssen Sie die Buch.-Blattzeilen löschen, bevor Sie Ihre Daten migrieren.;ENU=Saved journal lines are found. In order to use the wizard, you will need to delete the journal lines before you migrate your data.';
+
+    PROCEDURE ImportExcelData@2() : Boolean;
+    VAR
+      FileManagement@1000 : Codeunit 419;
+      ServerFile@1005 : Text[250];
+    BEGIN
+      OnUploadFile(ServerFile);
+      IF ServerFile = '' THEN
+        ServerFile := COPYSTR(FileManagement.UploadFile(ImportFromExcelTxt,ExcelFileExtensionTok),
+            1,MAXSTRLEN(ServerFile));
+
+      IF ServerFile <> '' THEN BEGIN
+        ImportExcelDataByFileName(ServerFile);
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ImportExcelDataByFileName@56(FileName@1000 : Text[250]);
+    VAR
+      FileManagement@1002 : Codeunit 419;
+      Window@1001 : Dialog;
+    BEGIN
+      Window.OPEN(ImportingMsg);
+
+      FileManagement.ValidateFileExtension(FileName,ExcelFileExtensionTok);
+      CreatePackageMetadata(FALSE);
+      ValidateTemplateAndImportData(FileName);
+
+      Window.CLOSE;
+    END;
+
+    PROCEDURE ExportExcelTemplate@4() : Boolean;
+    VAR
+      FileName@1001 : Text;
+      HideDialog@1002 : Boolean;
+    BEGIN
+      OnDownloadTemplate(HideDialog);
+      EXIT(ExportExcelTemplateByFileName(FileName,HideDialog));
+    END;
+
+    PROCEDURE ExportExcelTemplateByFileName@35(VAR FileName@1000 : Text;HideDialog@1001 : Boolean) : Boolean;
+    VAR
+      ConfigPackageTable@1002 : Record 8613;
+    BEGIN
+      IF FileName = '' THEN
+        FileName :=
+          STRSUBSTNO(ExcelFileNameTok,FORMAT(CURRENTDATETIME,0,'<Day,2>_<Month,2>_<Year4>_<Hours24>_<Minutes,2>_<Seconds,2>'));
+
+      CreatePackageMetadata(TRUE);
+      ConfigPackageTable.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigExcelExchange.SetHideDialog(HideDialog);
+      EXIT(ConfigExcelExchange.ExportExcel(FileName,ConfigPackageTable,FALSE,TRUE));
+    END;
+
+    PROCEDURE GetPackageCode@5() : Code[20];
+    BEGIN
+      EXIT(PackageCodeTxt);
+    END;
+
+    PROCEDURE CreatePackageMetadata@12(InsertConfigPackageFields@1004 : Boolean);
+    VAR
+      ConfigPackage@1000 : Record 8623;
+      ConfigPackageManagement@1009 : Codeunit 8611;
+      ApplicationManagement@1010 : Codeunit 1;
+    BEGIN
+      ConfigPackage.SETRANGE(Code,PackageCodeTxt);
+      ConfigPackage.DELETEALL(TRUE);
+
+      ConfigPackageManagement.InsertPackage(ConfigPackage,PackageCodeTxt,PackageNameTxt,FALSE);
+      ConfigPackage."Language ID" := ApplicationManagement.ApplicationLanguage;
+      ConfigPackage."Product Version" := ApplicationManagement.ApplicationVersion;
+      ConfigPackage.MODIFY;
+
+      InsertPackageTables;
+
+      IF InsertConfigPackageFields THEN
+        InsertPackageFields
+    END;
+
+    LOCAL PROCEDURE InsertPackageTables@32();
+    VAR
+      ConfigPackageField@1001 : Record 8616;
+      DataMigrationSetup@1005 : Record 1806;
+    BEGIN
+      IF NOT DataMigrationSetup.GET THEN BEGIN
+        DataMigrationSetup.INIT;
+        DataMigrationSetup.INSERT;
+      END;
+
+      InsertPackageTableCustomer(DataMigrationSetup);
+      InsertPackageTableVendor(DataMigrationSetup);
+      InsertPackageTableItem(DataMigrationSetup);
+      InsertPackageTableAccount(DataMigrationSetup);
+
+      ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigPackageField.MODIFYALL("Include Field",FALSE);
+    END;
+
+    LOCAL PROCEDURE InsertPackageFields@197();
+    BEGIN
+      InsertPackageFieldsCustomer;
+      InsertPackageFieldsVendor;
+      InsertPackageFieldsItem;
+      InsertPackageFieldsAccount;
+    END;
+
+    LOCAL PROCEDURE InsertPackageTableCustomer@17(VAR DataMigrationSetup@1002 : Record 1806);
+    VAR
+      ConfigPackageTable@1001 : Record 8613;
+      ConfigTableProcessingRule@1000 : Record 8631;
+    BEGIN
+      ConfigPackageManagement.InsertPackageTable(ConfigPackageTable,PackageCodeTxt,DATABASE::Customer);
+      ConfigPackageTable."Data Template" := DataMigrationSetup."Default Customer Template";
+      ConfigPackageTable.MODIFY;
+      ConfigPackageManagement.InsertProcessingRuleCustom(
+        ConfigTableProcessingRule,ConfigPackageTable,100000,CODEUNIT::"Excel Post Processor");
+    END;
+
+    LOCAL PROCEDURE InsertPackageFieldsCustomer@191();
+    VAR
+      ConfigPackageField@1001 : Record 8616;
+    BEGIN
+      ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigPackageField.SETRANGE("Table ID",DATABASE::Customer);
+      ConfigPackageField.DELETEALL(TRUE);
+
+      InsertPackageField(DATABASE::Customer,1,1);     // No.
+      InsertPackageField(DATABASE::Customer,2,2);     // Name
+      InsertPackageField(DATABASE::Customer,3,3);     // Search Name
+      InsertPackageField(DATABASE::Customer,5,4);     // Address
+      InsertPackageField(DATABASE::Customer,7,5);     // City
+      InsertPackageField(DATABASE::Customer,92,6);    // County
+      InsertPackageField(DATABASE::Customer,91,7);    // Post Code
+      InsertPackageField(DATABASE::Customer,35,8);    // Country/Region Code
+      InsertPackageField(DATABASE::Customer,8,9);     // Contact
+      InsertPackageField(DATABASE::Customer,9,10);    // Phone No.
+      InsertPackageField(DATABASE::Customer,102,11);  // E-Mail
+      InsertPackageField(DATABASE::Customer,20,12);   // Credit Limit (LCY)
+      InsertPackageField(DATABASE::Customer,21,13);   // Customer Posting Group
+      InsertPackageField(DATABASE::Customer,27,14);   // Payment Terms Code
+      InsertPackageField(DATABASE::Customer,88,15);   // Gen. Bus. Posting Group
+    END;
+
+    LOCAL PROCEDURE InsertPackageTableVendor@16(VAR DataMigrationSetup@1003 : Record 1806);
+    VAR
+      ConfigPackageTable@1001 : Record 8613;
+      ConfigTableProcessingRule@1000 : Record 8631;
+    BEGIN
+      ConfigPackageManagement.InsertPackageTable(ConfigPackageTable,PackageCodeTxt,DATABASE::Vendor);
+      ConfigPackageTable."Data Template" := DataMigrationSetup."Default Vendor Template";
+      ConfigPackageTable.MODIFY;
+      ConfigPackageManagement.InsertProcessingRuleCustom(
+        ConfigTableProcessingRule,ConfigPackageTable,100000,CODEUNIT::"Excel Post Processor");
+    END;
+
+    LOCAL PROCEDURE InsertPackageFieldsVendor@192();
+    VAR
+      ConfigPackageField@1001 : Record 8616;
+    BEGIN
+      ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigPackageField.SETRANGE("Table ID",DATABASE::Vendor);
+      ConfigPackageField.DELETEALL(TRUE);
+
+      InsertPackageField(DATABASE::Vendor,1,1);     // No.
+      InsertPackageField(DATABASE::Vendor,2,2);     // Name
+      InsertPackageField(DATABASE::Vendor,3,3);     // Search Name
+      InsertPackageField(DATABASE::Vendor,5,4);     // Address
+      InsertPackageField(DATABASE::Vendor,7,5);     // City
+      InsertPackageField(DATABASE::Vendor,92,6);    // County
+      InsertPackageField(DATABASE::Vendor,91,7);    // Post Code
+      InsertPackageField(DATABASE::Vendor,35,8);    // Country/Region Code
+      InsertPackageField(DATABASE::Vendor,8,9);     // Contact
+      InsertPackageField(DATABASE::Vendor,9,10);    // Phone No.
+      InsertPackageField(DATABASE::Vendor,102,11);  // E-Mail
+      InsertPackageField(DATABASE::Vendor,21,12);   // Vendor Posting Group
+      InsertPackageField(DATABASE::Vendor,27,13);   // Payment Terms Code
+      InsertPackageField(DATABASE::Vendor,88,14);   // Gen. Bus. Posting Group
+    END;
+
+    LOCAL PROCEDURE InsertPackageTableItem@18(VAR DataMigrationSetup@1003 : Record 1806);
+    VAR
+      ConfigPackageTable@1001 : Record 8613;
+      ConfigPackageField@1000 : Record 8616;
+      ConfigTableProcessingRule@1004 : Record 8631;
+      Item@1002 : Record 27;
+    BEGIN
+      ConfigPackageManagement.InsertPackageTable(ConfigPackageTable,PackageCodeTxt,DATABASE::Item);
+      ConfigPackageManagement.InsertPackageField(ConfigPackageField,PackageCodeTxt,DATABASE::Item,
+        Item.FIELDNO(Inventory),Item.FIELDNAME(Inventory),Item.FIELDCAPTION(Inventory),
+        TRUE,TRUE,FALSE,FALSE);
+      ConfigPackageTable."Data Template" := DataMigrationSetup."Default Item Template";
+      ConfigPackageTable.MODIFY;
+      ConfigPackageManagement.InsertProcessingRuleCustom(
+        ConfigTableProcessingRule,ConfigPackageTable,100000,CODEUNIT::"Excel Post Processor")
+    END;
+
+    LOCAL PROCEDURE InsertPackageFieldsItem@193();
+    VAR
+      ConfigPackageField@1001 : Record 8616;
+    BEGIN
+      ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigPackageField.SETRANGE("Table ID",DATABASE::Item);
+      ConfigPackageField.DELETEALL(TRUE);
+
+      InsertPackageField(DATABASE::Item,1,1);     // No.
+      InsertPackageField(DATABASE::Item,3,2);     // Description
+      InsertPackageField(DATABASE::Item,4,3);     // Search Description
+      InsertPackageField(DATABASE::Item,8,4);     // Base Unit of Measure
+      InsertPackageField(DATABASE::Item,18,5);    // Unit Price
+      InsertPackageField(DATABASE::Item,20,6);    // Profit %
+      InsertPackageField(DATABASE::Item,22,7);    // Unit Cost
+      InsertPackageField(DATABASE::Item,24,8);    // Standard Cost
+      InsertPackageField(DATABASE::Item,68,9);    // Inventory
+      InsertPackageField(DATABASE::Item,35,10);   // Maximum Inventory
+      InsertPackageField(DATABASE::Item,121,11);  // Prevent Negative Inventory
+      InsertPackageField(DATABASE::Item,34,12);   // Reorder Point
+      InsertPackageField(DATABASE::Item,36,13);   // Reorder Quantity
+      InsertPackageField(DATABASE::Item,38,14);   // Unit List Price
+      InsertPackageField(DATABASE::Item,41,15);   // Gross Weight
+      InsertPackageField(DATABASE::Item,42,16);   // Net Weight
+      InsertPackageField(DATABASE::Item,5411,17); // Minimum Order Quantity
+      InsertPackageField(DATABASE::Item,5412,18); // Maximum Order Quantity
+      InsertPackageField(DATABASE::Item,5413,19); // Safety Stock Quantity
+    END;
+
+    LOCAL PROCEDURE InsertPackageField@33(TableNo@1000 : Integer;FieldNo@1001 : Integer;ProcessingOrderNo@1002 : Integer);
+    VAR
+      ConfigPackageField@1004 : Record 8616;
+      RecordRef@1003 : RecordRef;
+      FieldRef@1005 : FieldRef;
+    BEGIN
+      RecordRef.OPEN(TableNo);
+      FieldRef := RecordRef.FIELD(FieldNo);
+
+      ConfigPackageManagement.InsertPackageField(ConfigPackageField,PackageCodeTxt,TableNo,
+        FieldRef.NUMBER,FieldRef.NAME,FieldRef.CAPTION,TRUE,TRUE,FALSE,FALSE);
+      ConfigPackageField.VALIDATE("Processing Order",ProcessingOrderNo);
+      ConfigPackageField.MODIFY(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetCodeunitNumber@8() : Integer;
+    BEGIN
+      EXIT(CODEUNIT::"Excel Data Migrator");
+    END;
+
+    LOCAL PROCEDURE ValidateTemplateAndImportData@29(FileName@1000 : Text);
+    VAR
+      TempExcelBuffer@1001 : TEMPORARY Record 370;
+      ConfigPackage@1002 : Record 8623;
+      ConfigPackageTable@1003 : Record 8613;
+      ConfigPackageRecord@1005 : Record 8614;
+      ConfigPackageField@1004 : Record 8616;
+      ColumnHeaderRow@1006 : Integer;
+      ColumnCount@1007 : Integer;
+      RecordNo@1008 : Integer;
+      FieldID@1009 : ARRAY [250] OF Integer;
+      I@1010 : Integer;
+    BEGIN
+      ConfigPackage.GET(PackageCodeTxt);
+      ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
+
+      ColumnHeaderRow := 3; // Data is stored in the Excel sheets starting from row 3
+
+      IF ConfigPackageTable.FINDSET THEN
+        REPEAT
+          ConfigPackageField.RESET;
+          ConfigPackageTable.CALCFIELDS("Table Name");
+
+          // Check if Excel file contains data sheets with the supported master tables (Customer, Vendor, Item)
+          IF IsTableInExcel(TempExcelBuffer,FileName,ConfigPackageTable."Table Name") THEN BEGIN
+            TempExcelBuffer.ReadSheet;
+            // Jump to the Columns' header row
+            TempExcelBuffer.SETFILTER("Row No.",'%1..',ColumnHeaderRow);
+
+            ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+            ConfigPackageField.SETRANGE("Table ID",ConfigPackageTable."Table ID");
+
+            ColumnCount := 0;
+
+            IF TempExcelBuffer.FINDSET THEN
+              REPEAT
+                IF TempExcelBuffer."Row No." = ColumnHeaderRow THEN BEGIN // Columns' header row
+                  ConfigPackageField.SETRANGE("Field Caption",TempExcelBuffer."Cell Value as Text");
+
+                  // Column can be mapped to a field, data will be imported to NAV
+                  IF ConfigPackageField.FINDFIRST THEN BEGIN
+                    FieldID[TempExcelBuffer."Column No."] := ConfigPackageField."Field ID";
+                    ConfigPackageField."Include Field" := TRUE;
+                    ConfigPackageField.MODIFY;
+                    ColumnCount += 1;
+                  END ELSE // Error is thrown when the template is corrupted (i.e., there are columns in Excel file that cannot be mapped to NAV)
+                    ERROR(ExcelValidationErr);
+                END ELSE BEGIN // Read data row by row
+                  // A record is created with every new row
+                  ConfigPackageManagement.InitPackageRecord(ConfigPackageRecord,PackageCodeTxt,
+                    ConfigPackageTable."Table ID");
+                  RecordNo := ConfigPackageRecord."No.";
+                  IF ConfigPackageTable."Table ID" = 15 THEN BEGIN
+                    FOR I := 1 TO ColumnCount DO
+                      IF TempExcelBuffer.GET(TempExcelBuffer."Row No.",I) THEN // Mapping for Account fields
+                        InsertAccountsFieldData(ConfigPackageTable."Table ID",RecordNo,FieldID[I],TempExcelBuffer."Cell Value as Text")
+                  END ELSE BEGIN
+                    FOR I := 1 TO ColumnCount DO
+                      IF TempExcelBuffer.GET(TempExcelBuffer."Row No.",I) THEN
+                        // Fields are populated in the record created
+                        InsertFieldData(
+                          ConfigPackageTable."Table ID",RecordNo,FieldID[I],TempExcelBuffer."Cell Value as Text")
+                      ELSE
+                        InsertFieldData(
+                          ConfigPackageTable."Table ID",RecordNo,FieldID[I],'');
+                  END;
+
+                  // Go to next line
+                  TempExcelBuffer.SETFILTER("Row No.",'%1..',TempExcelBuffer."Row No." + 1);
+                END;
+              UNTIL TempExcelBuffer.NEXT = 0;
+
+            TempExcelBuffer.RESET;
+            TempExcelBuffer.DELETEALL;
+            TempExcelBuffer.CloseBook;
+          END ELSE BEGIN
+            // Table is removed from the configuration package because it doen't exist in the Excel file
+            TempExcelBuffer.QuitExcel;
+            ConfigPackageTable.DELETE(TRUE);
+          END;
+        UNTIL ConfigPackageTable.NEXT = 0;
+    END;
+
+    [TryFunction]
+    LOCAL PROCEDURE IsTableInExcel@40(VAR TempExcelBuffer@1004 : TEMPORARY Record 370;FileName@1003 : Text;TableName@1000 : Text[250]);
+    BEGIN
+      TempExcelBuffer.OpenBook(FileName,TableName);
+    END;
+
+    LOCAL PROCEDURE InsertFieldData@69(TableNo@1000 : Integer;RecordNo@1001 : Integer;FieldNo@1002 : Integer;Value@1003 : Text[250]);
+    VAR
+      ConfigPackageData@1004 : Record 8615;
+    BEGIN
+      ConfigPackageManagement.InsertPackageData(ConfigPackageData,PackageCodeTxt,
+        TableNo,RecordNo,FieldNo,Value,FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateDataMigrationEntites@24(VAR DataMigrationEntity@1002 : Record 1801);
+    VAR
+      ConfigPackage@1001 : Record 8623;
+      ConfigPackageTable@1000 : Record 8613;
+    BEGIN
+      ConfigPackage.GET(PackageCodeTxt);
+      ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
+      DataMigrationEntity.DELETEALL;
+
+      WITH ConfigPackageTable DO
+        IF FINDSET THEN
+          REPEAT
+            CALCFIELDS("No. of Package Records");
+            DataMigrationEntity.InsertRecord("Table ID","No. of Package Records");
+          UNTIL NEXT = 0;
+    END;
+
+    [EventSubscriber(Table,1800,OnRegisterDataMigrator)]
+    LOCAL PROCEDURE RegisterExcelDataMigrator@3(VAR Sender@1000 : Record 1800);
+    BEGIN
+      Sender.RegisterDataMigrator(GetCodeunitNumber,DataMigratorDescriptionTxt);
+    END;
+
+    [EventSubscriber(Table,1800,OnHasSettings)]
+    LOCAL PROCEDURE HasSettings@15(VAR Sender@1000 : Record 1800;VAR HasSettings@1001 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      HasSettings := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnOpenSettings)]
+    LOCAL PROCEDURE OpenSettings@11(VAR Sender@1000 : Record 1800;VAR Handled@1001 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      PAGE.RUNMODAL(PAGE::"Data Migration Settings");
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnValidateSettings)]
+    LOCAL PROCEDURE ValidateSettings@26(VAR Sender@1000 : Record 1800);
+    VAR
+      DataMigrationSetup@1002 : Record 1806;
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      DataMigrationSetup.GET;
+      IF (DataMigrationSetup."Default Customer Template" = '') AND
+         (DataMigrationSetup."Default Vendor Template" = '') AND
+         (DataMigrationSetup."Default Item Template" = '')
+      THEN
+        IF NOT CONFIRM(SettingsMissingQst,TRUE) THEN
+          ERROR('');
+    END;
+
+    [EventSubscriber(Table,1800,OnHasTemplate)]
+    LOCAL PROCEDURE HasTemplate@13(VAR Sender@1000 : Record 1800;VAR HasTemplate@1001 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      HasTemplate := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnGetInstructions)]
+    LOCAL PROCEDURE GetInstructions@9(VAR Sender@1000 : Record 1800;VAR Instructions@1001 : Text;VAR Handled@1002 : Boolean);
+    VAR
+      CRLF@1003 : Text[2];
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      CRLF := '';
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+
+      Instructions := Instruction1Txt + CRLF + Instruction2Txt;
+
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnDownloadTemplate)]
+    LOCAL PROCEDURE DownloadTemplate@1(VAR Sender@1000 : Record 1800;VAR Handled@1001 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      IF ExportExcelTemplate THEN BEGIN
+        Handled := TRUE;
+        EXIT;
+      END;
+    END;
+
+    [EventSubscriber(Table,1800,OnDataImport)]
+    LOCAL PROCEDURE ImportData@6(VAR Sender@1000 : Record 1800;VAR Handled@1001 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      IF ImportExcelData THEN BEGIN
+        Handled := TRUE;
+        EXIT;
+      END;
+
+      Handled := FALSE;
+    END;
+
+    [EventSubscriber(Table,1800,OnSelectDataToApply)]
+    LOCAL PROCEDURE SelectDataToApply@10(VAR Sender@1000 : Record 1800;VAR DataMigrationEntity@1001 : Record 1801;VAR Handled@1002 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      CreateDataMigrationEntites(DataMigrationEntity);
+
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnHasAdvancedApply)]
+    LOCAL PROCEDURE HasAdvancedApply@20(VAR Sender@1000 : Record 1800;VAR HasAdvancedApply@1001 : Boolean);
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      HasAdvancedApply := FALSE;
+    END;
+
+    [EventSubscriber(Table,1800,OnOpenAdvancedApply)]
+    LOCAL PROCEDURE OpenAdvancedApply@19(VAR Sender@1000 : Record 1800;VAR DataMigrationEntity@1001 : Record 1801;VAR Handled@1003 : Boolean);
+    VAR
+      ConfigPackage@1002 : Record 8623;
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      IF NOT CONFIRM(OpenAdvancedQst,TRUE) THEN
+        EXIT;
+
+      ConfigPackage.GET(PackageCodeTxt);
+      PAGE.RUNMODAL(PAGE::"Config. Package Card",ConfigPackage);
+
+      CreateDataMigrationEntites(DataMigrationEntity);
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnApplySelectedData)]
+    LOCAL PROCEDURE ApplySelectedData@7(VAR Sender@1000 : Record 1800;VAR DataMigrationEntity@1001 : Record 1801;VAR Handled@1003 : Boolean);
+    VAR
+      ConfigPackage@1006 : Record 8623;
+      ConfigPackageTable@1005 : Record 8613;
+      ConfigPackageManagement@1002 : Codeunit 8611;
+      Window@1004 : Dialog;
+      ErrorNo@1007 : Integer;
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      IF DataMigrationEntity.FINDSET THEN
+        REPEAT
+          IF NOT DataMigrationEntity.Selected THEN BEGIN
+            ConfigPackageTable.GET(PackageCodeTxt,DataMigrationEntity."Table ID");
+            ConfigPackageTable.DELETE(TRUE);
+          END ELSE BEGIN
+            ErrorNo := 0;
+            CheckBegBalTransactions(DataMigrationEntity."Table ID",ErrorNo);
+            IF ErrorNo > 0 THEN BEGIN
+              DisplayErrorMessage(ErrorNo);
+              EXIT;
+            END;
+          END;
+        UNTIL DataMigrationEntity.NEXT = 0;
+
+      ConfigPackage.GET(PackageCodeTxt);
+      ConfigPackageTable.SETRANGE("Package Code",ConfigPackage.Code);
+      Window.OPEN(ApplyingMsg);
+      RemoveDemoData(ConfigPackageTable);// Remove the demo data before importing Accounts(if any)
+      ConfigPackageManagement.ApplyPackage(ConfigPackage,ConfigPackageTable,TRUE);
+      Window.CLOSE;
+      Handled := TRUE;
+    END;
+
+    [EventSubscriber(Table,1800,OnHasErrors)]
+    LOCAL PROCEDURE HasErrors@22(VAR Sender@1000 : Record 1800;VAR HasErrors@1001 : Boolean);
+    VAR
+      ConfigPackage@1002 : Record 8623;
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      ConfigPackage.GET(PackageCodeTxt);
+      ConfigPackage.CALCFIELDS("No. of Errors");
+      HasErrors := ConfigPackage."No. of Errors" <> 0;
+    END;
+
+    [EventSubscriber(Table,1800,OnShowErrors)]
+    LOCAL PROCEDURE ShowErrors@21(VAR Sender@1000 : Record 1800;VAR Handled@1001 : Boolean);
+    VAR
+      ConfigPackageError@1002 : Record 8617;
+    BEGIN
+      IF Sender."No." <> GetCodeunitNumber THEN
+        EXIT;
+
+      ConfigPackageError.SETRANGE("Package Code",PackageCodeTxt);
+      PAGE.RUNMODAL(PAGE::"Config. Package Errors",ConfigPackageError);
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnUploadFile@23(VAR ServerFileName@1000 : Text);
+    BEGIN
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnDownloadTemplate@31(VAR HideDialog@1000 : Boolean);
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CheckBegBalTransactions@27(TableID@1001 : Integer;VAR ErrorNo@1002 : Integer);
+    VAR
+      GLEntry@1007 : Record 17;
+      ItemLedgerEntry@1008 : Record 32;
+      GenJournalLine@1003 : Record 81;
+      ItemJournalLine@1004 : Record 83;
+      CustLedgerEntry@1005 : Record 21;
+      VendLedgerEntry@1006 : Record 25;
+    BEGIN
+      IF ErrorNo = 0 THEN
+        IF TableID = 15 THEN BEGIN
+          GLEntry.RESET;
+          GenJournalLine.RESET;
+          IF GLEntry.FINDFIRST THEN
+            ErrorNo := 2// Already Beginning balance exists and G/L Accounts is selected
+          ELSE
+            IF GenJournalLine.FINDFIRST THEN
+              ErrorNo := 6;// Saved General Journal line exists.
+        END ELSE BEGIN
+          IF TableID = 18 THEN BEGIN // Customer
+            CustLedgerEntry.RESET;
+            GenJournalLine.RESET;
+            IF CustLedgerEntry.FINDFIRST THEN
+              ErrorNo := 3// Already Customer is imported or transactions exists.
+            ELSE
+              IF GenJournalLine.FINDFIRST THEN
+                ErrorNo := 6;// Saved General Journal line exists.
+          END ELSE
+            IF TableID = 23 THEN BEGIN // Vendor
+              VendLedgerEntry.RESET;
+              GenJournalLine.RESET;
+              IF VendLedgerEntry.FINDFIRST THEN
+                ErrorNo := 4// Already Vendor is imported or transactions exists.
+              ELSE
+                IF GenJournalLine.FINDFIRST THEN
+                  ErrorNo := 6;// Saved General Journal line exists.
+            END ELSE
+              IF TableID = 27 THEN BEGIN // Item
+                ItemLedgerEntry.RESET;
+                ItemJournalLine.RESET;
+                IF ItemLedgerEntry.FINDFIRST THEN
+                  ErrorNo := 5// Already Item is imported or transactions exists.
+                ELSE
+                  IF ItemJournalLine.FINDFIRST THEN
+                    ErrorNo := 6;// Saved Item Journal line exists.
+              END
+        END;
+    END;
+
+    LOCAL PROCEDURE DisplayErrorMessage@30(ErrorNo@1001 : Integer);
+    BEGIN
+      CASE ErrorNo OF
+        1:
+          MESSAGE(TransactionExistsMsg);
+        2:
+          MESSAGE(TransactionforGLExistsMsg);
+        3:
+          MESSAGE(TransactionforCustExistsMsg);
+        4:
+          MESSAGE(TransactionforVendExistsMsg);
+        5:
+          MESSAGE(TransactionforItemExistsMsg);
+        6:
+          MESSAGE(SavedJrnlLinesFoundMsg);
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertPackageTableAccount@14(VAR DataMigrationSetup@1002 : Record 1806);
+    VAR
+      ConfigPackageTable@1001 : Record 8613;
+      ConfigTableProcessingRule@1000 : Record 8631;
+    BEGIN
+      ConfigPackageManagement.InsertPackageTable(ConfigPackageTable,PackageCodeTxt,DATABASE::"G/L Account");
+      ConfigPackageTable."Data Template" := DataMigrationSetup."Default Account Template";
+      ConfigPackageTable.MODIFY;
+      ConfigPackageManagement.InsertProcessingRuleCustom(
+        ConfigTableProcessingRule,ConfigPackageTable,100000,CODEUNIT::"Excel Post Processor");
+    END;
+
+    LOCAL PROCEDURE InsertPackageFieldsAccount@28();
+    VAR
+      ConfigPackageField@1001 : Record 8616;
+    BEGIN
+      ConfigPackageField.SETRANGE("Package Code",PackageCodeTxt);
+      ConfigPackageField.SETRANGE("Table ID",DATABASE::"G/L Account");
+      ConfigPackageField.DELETEALL(TRUE);
+
+      InsertPackageField(DATABASE::"G/L Account",1,1);     // No.
+      InsertPackageField(DATABASE::"G/L Account",2,2);     // Name
+      InsertPackageField(DATABASE::"G/L Account",3,3);     // Search Name
+      InsertPackageField(DATABASE::"G/L Account",4,4);     // Account Type
+      InsertPackageField(DATABASE::"G/L Account",8,5);     // Account Category
+      InsertPackageField(DATABASE::"G/L Account",9,6);     // Income/Balance
+      InsertPackageField(DATABASE::"G/L Account",10,7);    // Debit/Credit
+      InsertPackageField(DATABASE::"G/L Account",13,8);    // Blocked
+      InsertPackageField(DATABASE::"G/L Account",43,9);   // Gen. Posting Type
+      InsertPackageField(DATABASE::"G/L Account",44,10);   // Gen. Bus. Posting Group
+      InsertPackageField(DATABASE::"G/L Account",45,11);   // Gen. Prod. Posting Group
+      InsertPackageField(DATABASE::"G/L Account",80,12);   // Account Subcategory Entry No.
+    END;
+
+    LOCAL PROCEDURE RemoveDemoData@25(VAR ConfigPackageTable@1002 : Record 8613);
+    VAR
+      ConfigPackageData@1001 : Record 8615;
+      ConfigPackageRecord@1000 : Record 8614;
+    BEGIN
+      IF ConfigPackageTable.GET(PackageCodeTxt,DATABASE::"G/L Account") THEN BEGIN
+        ConfigPackageRecord.SETRANGE("Package Code",ConfigPackageTable."Package Code");
+        ConfigPackageRecord.SETRANGE("Table ID",ConfigPackageTable."Table ID");
+        IF ConfigPackageRecord.FINDFIRST THEN BEGIN
+          ConfigPackageData.SETRANGE("Package Code",ConfigPackageRecord."Package Code");
+          ConfigPackageData.SETRANGE("Table ID",ConfigPackageRecord."Table ID");
+          IF ConfigPackageData.FINDFIRST THEN
+            CODEUNIT.RUN(CODEUNIT::"Data Migration Del G/L Account");
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertAccountsFieldData@36(TableNo@1000 : Integer;RecordNo@1001 : Integer;FieldNo@1002 : Integer;Value@1003 : Text[250]);
+    VAR
+      GLAccount@1005 : Record 15;
+    BEGIN
+      IF FieldNo = 4 THEN BEGIN
+        IF Value = '0' THEN
+          InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Type"::Posting))
+        ELSE
+          IF Value = '1' THEN
+            InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Type"::Heading))
+          ELSE
+            IF Value = '2' THEN
+              InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Type"::Total))
+            ELSE
+              IF Value = '3' THEN
+                InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Type"::"Begin-Total"))
+              ELSE
+                IF Value = '4' THEN
+                  InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Type"::"End-Total"))
+      END ELSE
+        IF FieldNo = 8 THEN BEGIN
+          IF Value = '0' THEN
+            InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::" "))
+          ELSE
+            IF Value = '1' THEN
+              InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::Assets))
+            ELSE
+              IF Value = '2' THEN
+                InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::Liabilities))
+              ELSE
+                IF Value = '3' THEN
+                  InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::Equity))
+                ELSE
+                  IF Value = '4' THEN
+                    InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::Income))
+                  ELSE
+                    IF Value = '5' THEN
+                      InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::"Cost of Goods Sold"))
+                    ELSE
+                      IF Value = '6' THEN
+                        InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Account Category"::Expense))
+        END ELSE
+          IF FieldNo = 9 THEN BEGIN
+            IF Value = '0' THEN
+              InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Income/Balance"::"Income Statement"))
+            ELSE
+              IF Value = '1' THEN
+                InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Income/Balance"::"Balance Sheet"))
+          END ELSE
+            IF FieldNo = 10 THEN BEGIN
+              IF Value = '0' THEN
+                InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Debit/Credit"::Both))
+              ELSE
+                IF Value = '1' THEN
+                  InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Debit/Credit"::Debit))
+                ELSE
+                  IF Value = '2' THEN
+                    InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Debit/Credit"::Credit))
+            END ELSE
+              IF FieldNo = 43 THEN BEGIN
+                IF Value = '0' THEN
+                  InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Gen. Posting Type"::" "))
+                ELSE
+                  IF Value = '1' THEN
+                    InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Gen. Posting Type"::Purchase))
+                  ELSE
+                    IF Value = '2' THEN
+                      InsertFieldData(TableNo,RecordNo,FieldNo,FORMAT(GLAccount."Gen. Posting Type"::Sale))
+              END ELSE
+                InsertFieldData(TableNo,RecordNo,FieldNo,Value)
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

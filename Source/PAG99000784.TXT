@@ -1,0 +1,57 @@
+﻿OBJECT Page 99000784 Manufacturing Comment Sheet
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bemerkungen;
+               ENU=Comment Sheet];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table99000770;
+    DelayedInsert=Yes;
+    DataCaptionFields=No.;
+    PageType=List;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  SetUpNewLine;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
+                           ENU=Specifies the date when the comment was created.];
+                SourceExpr=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die eigentliche Bemerkung an.;
+                           ENU=Specifies the actual comment.];
+                SourceExpr=Comment }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt einen Code für die Bemerkung an.;
+                           ENU=Specifies a code for the comment.];
+                SourceExpr=Code;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

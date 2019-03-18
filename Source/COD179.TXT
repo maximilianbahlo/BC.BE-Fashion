@@ -1,0 +1,92 @@
+﻿OBJECT Codeunit 179 Reversal-Post
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    TableNo=179;
+    OnRun=VAR
+            GLReg@1003 : Record 45;
+            GenJnlTemplate@1002 : Record 80;
+            GenJnlPostReverse@1001 : Codeunit 17;
+            Txt@1004 : Text[1024];
+            WarningText@1000 : Text[250];
+            Number@1005 : Integer;
+          BEGIN
+            RESET;
+            SETRANGE("Entry Type","Entry Type"::"Fixed Asset");
+            IF FINDFIRST THEN
+              WarningText := Text007;
+            SETRANGE("Entry Type");
+            IF PrintRegister THEN
+              Txt := Text004 + WarningText + '\' + Text005
+            ELSE
+              Txt := Text004 + WarningText + '\' + Text002;
+            IF NOT FINDFIRST THEN
+              ERROR(Text006);
+
+            IF NOT HideDialog THEN
+              IF NOT CONFIRM(Txt,FALSE) THEN
+                EXIT;
+
+            ReversalEntry := Rec;
+            IF "Reversal Type" = "Reversal Type"::Transaction THEN
+              ReversalEntry.SetReverseFilter("Transaction No.","Reversal Type")
+            ELSE
+              ReversalEntry.SetReverseFilter("G/L Register No.","Reversal Type");
+            ReversalEntry.CheckEntries;
+            GET(1);
+            IF "Reversal Type" = "Reversal Type"::Register THEN
+              Number := "G/L Register No."
+            ELSE
+              Number := "Transaction No.";
+            IF NOT ReversalEntry.VerifyReversalEntries(Rec,Number,"Reversal Type") THEN
+              ERROR(Text008);
+            GenJnlPostReverse.Reverse(ReversalEntry,Rec);
+            IF PrintRegister THEN BEGIN
+              GenJnlTemplate.VALIDATE(Type);
+              IF GenJnlTemplate."Posting Report ID" <> 0 THEN
+                IF GLReg.FINDLAST THEN BEGIN;
+                  GLReg.SETRECFILTER;
+                  REPORT.RUN(GenJnlTemplate."Posting Report ID",FALSE,FALSE,GLReg);
+                END;
+            END;
+            DELETEALL;
+            IF NOT HideDialog THEN
+              MESSAGE(Text003);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text002@1007 : TextConst 'DEU=Sollen die Posten storniert werden?;ENU=Do you want to reverse the entries?';
+      Text003@1005 : TextConst 'DEU=Die Posten wurden erfolgreich storniert.;ENU=The entries were successfully reversed.';
+      Text004@1012 : TextConst 'DEU=Zum Stornieren der Posten werden Korrekturposten gebucht.;ENU=To reverse these entries, correcting entries will be posted.';
+      Text005@1000 : TextConst 'DEU=Möchten Sie die Posten stornieren und den Bericht drucken?;ENU=Do you want to reverse the entries and print the report?';
+      Text006@1001 : TextConst 'DEU=Es kann nichts storniert werden.;ENU=There is nothing to reverse.';
+      Text007@1004 : TextConst 'DEU=\Es ist mindestens ein Anlagenposten vorhanden. Verwenden Sie ggf. die Funktion ''Posten stornieren'' für Anlagen.;ENU=\There are one or more FA Ledger Entries. You should consider using the fixed asset function Cancel Entries.';
+      Text008@1003 : TextConst 'DEU=Nach dem Öffnen des Fensters wurden Änderungen an gebuchten Posten vorgenommen.\Schließen Sie das Fenster, und öffnen Sie es anschließend erneut, um den Vorgang fortzusetzen.;ENU=Changes have been made to posted entries after the window was opened.\Close and reopen the window to continue.';
+      ReversalEntry@1002 : Record 179;
+      PrintRegister@1009 : Boolean;
+      HideDialog@1006 : Boolean;
+
+    PROCEDURE SetPrint@1000(NewPrintRegister@1001 : Boolean);
+    BEGIN
+      PrintRegister := NewPrintRegister;
+    END;
+
+    PROCEDURE SetHideDialog@1(NewHideDialog@1000 : Boolean);
+    BEGIN
+      HideDialog := NewHideDialog;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,82 @@
+﻿OBJECT Page 11009 Data Export Field List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Datenexport - Felderübersicht;
+               ENU=Data Export Field List];
+    SourceTable=Table2000000041;
+    DataCaptionExpr=GetCaption;
+    SourceTableView=SORTING(TableNo,No.);
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF Class = Class::FlowField THEN
+                         ClassColumnStyle := 'StandardAccent'
+                       ELSE
+                         ClassColumnStyle := 'Normal';
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                CaptionML=[DEU=Feldnr.;
+                           ENU=Field No.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                StyleExpr=ClassColumnStyle }
+
+    { 1140003;2;Field     ;
+                CaptionML=[DEU=Feldname;
+                           ENU=Field Name];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Field Caption";
+                StyleExpr=ClassColumnStyle }
+
+    { 1140005;2;Field     ;
+                CaptionML=[DEU=Typ;
+                           ENU=Type];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type;
+                StyleExpr=ClassColumnStyle }
+
+    { 1140002;2;Field     ;
+                CaptionML=[DEU=Klasse;
+                           ENU=Class];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Class;
+                StyleExpr=ClassColumnStyle }
+
+  }
+  CODE
+  {
+    VAR
+      ClassColumnStyle@1140001 : Text[30];
+
+    LOCAL PROCEDURE GetCaption@1140000() : Text[250];
+    VAR
+      AllObjWithCaption@1140000 : Record 2000000058;
+    BEGIN
+      IF AllObjWithCaption.GET(AllObjWithCaption."Object Type"::Table,TableNo) THEN
+        EXIT(FORMAT(TableNo) + ' ' + AllObjWithCaption."Object Caption");
+
+      EXIT('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

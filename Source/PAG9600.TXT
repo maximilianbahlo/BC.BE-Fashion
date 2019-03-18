@@ -1,0 +1,155 @@
+﻿OBJECT Page 9600 XML Schemas
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=XML-Schemata;
+               ENU=XML Schemas];
+    SourceTable=Table9600;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Anzeigen;
+                                ENU=New,Process,Report,Show];
+    OnOpenPage=BEGIN
+                 SETRANGE(Indentation,0);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;Action    ;
+                      CaptionML=[DEU=Schema laden;
+                                 ENU=Load Schema];
+                      ToolTipML=[DEU=Lädt ein XML-Schema in die Datenbank.;
+                                 ENU=Load an XML schema into the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LoadSchema;
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Schema exportieren;
+                                 ENU=Export Schema];
+                      ToolTipML=[DEU=Exportiert ein XML-Schema in eine Datei.;
+                                 ENU=Export an XML schema to a file.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ExportSchema(TRUE);
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      CaptionML=[DEU=Schema-Viewer öffnen;
+                                 ENU=Open Schema Viewer];
+                      ToolTipML=[DEU=Zeigt das XML-Schema einer Datei an, für die Sie einen XMLport oder eine Datenaustauschdefinition erstellen möchten, damit Benutzer Daten in die jeweilige Datei importieren oder daraus exportieren können.;
+                                 ENU=View the XML schema of a file for which you want to create an XMLport or a data exchange definition so that users can import/export data to or from the file in question.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ViewWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 XMLSchemaViewer@1000 : Page 9610;
+                               BEGIN
+                                 XMLSchemaViewer.SetXMLSchemaCode(Code);
+                                 XMLSchemaViewer.RUN;
+                               END;
+                                }
+      { 14      ;1   ;Action    ;
+                      CaptionML=[DEU=Alle aufklappen;
+                                 ENU=Expand All];
+                      ToolTipML=[DEU=Alle Elemente erweitern;
+                                 ENU=Expand all elements.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExpandAll;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETRANGE(Indentation);
+                               END;
+                                }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=Alle zusammenklappen;
+                                 ENU=Collapse All];
+                      ToolTipML=[DEU=Alle Elemente reduzieren;
+                                 ENU=Collapse all elements.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CollapseAll;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETRANGE(Indentation,0);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                IndentationColumnName=Indentation;
+                IndentationControls=Code;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für das XML-Schema an.;
+                           ENU=Specifies a code for the XML schema.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der XML-Schemadatei an, die für die Zeile geladen wurde.;
+                           ENU=Specifies the description of the XML schema file that has been loaded for the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namespace der XML-Schemadatei an, die für die Zeile geladen wurde.;
+                           ENU=Specifies the namespace of the XML schema file that has been loaded for the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Target Namespace" }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Schema ist geladen;
+                           ENU=Schema is Loaded];
+                ToolTipML=[DEU=Gibt an, dass eine XML-Schemadatei für die Zeile geladen wurde.;
+                           ENU=Specifies that an XML schema file has been loaded for the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=XSD.HASVALUE }
+
+    { 6   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 7   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 8   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

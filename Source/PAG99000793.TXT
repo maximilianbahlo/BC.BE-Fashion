@@ -1,0 +1,78 @@
+﻿OBJECT Page 99000793 Family Line List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Fert.-Familienzeilenübersicht;
+               ENU=Family Line List];
+    SourceTable=Table99000774;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer für die Fertigungsfamilienzeile an.;
+                           ENU=Specifies the line number of the product family line.];
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Artikel zu einer Familie gehören.;
+                           ENU=Specifies which items belong to a family.];
+                SourceExpr="Item No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Produktfamilienzeile an.;
+                           ENU=Specifies a description for the product family line.];
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine erweiterte Beschreibung an, falls im Feld "Beschreibung" nicht genügend Platz ist.;
+                           ENU=Specifies an extended description if there is not enough space in the Description field.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Maßeinheit an, auf die sich die Fert.-Familienzeile bezieht.;
+                           ENU=Specifies the unit of measure the family line refers to.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge für den Artikel dieser Fertigungsfamilienzeile an.;
+                           ENU=Specifies the quantity for the item in this family line.];
+                SourceExpr=Quantity }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

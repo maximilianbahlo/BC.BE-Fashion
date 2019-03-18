@@ -1,0 +1,72 @@
+﻿OBJECT Table 2118 O365 Email Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Code := Email;
+             END;
+
+    CaptionML=[DEU=O365-E-Mail-Einrichtung;
+               ENU=O365 Email Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code80        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Email               ;Text80        ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                MailManagement.CheckValidEmailAddress(Email);
+                                                              END;
+
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=Email] }
+    { 3   ;   ;RecipientType       ;Option        ;CaptionML=[DEU=RecipientType;
+                                                              ENU=RecipientType];
+                                                   OptionCaptionML=[DEU=CC,BCC;
+                                                                    ENU=CC,BCC];
+                                                   OptionString=CC,BCC }
+  }
+  KEYS
+  {
+    {    ;Code,RecipientType                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetCCAddressesFromO365EmailSetup@1() Addresses : Text[250];
+    BEGIN
+      SETRANGE(RecipientType,RecipientType::CC);
+      IF FINDSET THEN BEGIN
+        REPEAT
+          Addresses += Email + ';';
+        UNTIL NEXT = 0;
+      END;
+      Addresses := DELCHR(Addresses,'>',';');
+    END;
+
+    PROCEDURE GetBCCAddressesFromO365EmailSetup@3() Addresses : Text[250];
+    BEGIN
+      SETRANGE(RecipientType,RecipientType::BCC);
+      IF FINDSET THEN BEGIN
+        REPEAT
+          Addresses += Email + ';';
+        UNTIL NEXT = 0;
+      END;
+      Addresses := DELCHR(Addresses,'>',';');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

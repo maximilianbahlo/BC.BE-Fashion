@@ -1,0 +1,288 @@
+﻿OBJECT Page 940 Blanket Assembly Order
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Montagerahmenauftrag;
+               ENU=Blanket Assembly Order];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table900;
+    SourceTableView=SORTING(Document Type,No.)
+                    ORDER(Ascending)
+                    WHERE(Document Type=CONST(Blanket Order));
+    PageType=Document;
+    OnOpenPage=BEGIN
+                 IsUnitCostEditable := TRUE;
+                 IsAsmToOrderEditable := TRUE;
+
+                 UpdateWarningOnLines;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IsUnitCostEditable := NOT IsStandardCostItem;
+                       IsAsmToOrderEditable := NOT IsAsmToOrder;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 18      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 14      ;1   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunPageOnRec=Yes;
+                      Image=Statistics;
+                      OnAction=BEGIN
+                                 ShowStatistics;
+                               END;
+                                }
+      { 15      ;1   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Enabled="No." <> '';
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 31      ;1   ;Action    ;
+                      CaptionML=[DEU=Montagestückliste;
+                                 ENU=Assembly BOM];
+                      Image=AssemblyBOM;
+                      OnAction=BEGIN
+                                 ShowAssemblyList;
+                               END;
+                                }
+      { 32      ;1   ;Action    ;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      RunObject=Page 907;
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(No.),
+                                  Document Line No.=CONST(0);
+                      Image=ViewComments }
+      { 42      ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=ActionItems;
+                      Image=Action }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Einstandspreis aktualisieren;
+                                 ENU=Update Unit Cost];
+                      Enabled=IsUnitCostEditable;
+                      Image=UpdateUnitCost;
+                      OnAction=BEGIN
+                                 UpdateUnitCost;
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Zeilen aktualisieren;
+                                 ENU=Refresh Lines];
+                      Image=RefreshLines;
+                      OnAction=BEGIN
+                                 RefreshBOM;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=Verfügbarkeit anzeigen;
+                                 ENU=Show Availability];
+                      Image=ItemAvailbyLoc;
+                      OnAction=BEGIN
+                                 ShowAvailability;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Gibt die Nummer an, die dem Montageauftrag über die im Fenster "Montageeinrichtung" eingerichteten Nummernserien zugewiesen wurde.;
+                           ENU=Specifies the number assigned to the assembly order from the number series that you set up in the Assembly Setup window.];
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit dem Montageauftrag montiert wird.;
+                           ENU=Specifies the number of the item that is being assembled with the assembly order.];
+                SourceExpr="Item No.";
+                TableRelation=Item.No. WHERE (Assembly BOM=CONST(Yes));
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Montageartikels an.;
+                           ENU=Specifies the description of the assembly item.];
+                SourceExpr=Description }
+
+    { 33  ;2   ;Group     ;
+                GroupType=Group }
+
+    { 6   ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels voraussichtlich mit dem Montageauftrag montiert werden.;
+                           ENU=Specifies how many units of the assembly item that you expect to assemble with the assembly order.];
+                SourceExpr=Quantity;
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable }
+
+    { 30  ;3   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des Montageartikels an.;
+                           ENU=Specifies the unit of measure code of the assembly item.];
+                SourceExpr="Unit of Measure Code";
+                Editable=IsAsmToOrderEditable }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gebucht wird.;
+                           ENU=Specifies the date on which the assembly order is posted.];
+                SourceExpr="Posting Date";
+                Importance=Promoted }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der montierte Artikel verfügbar sein muss.;
+                           ENU=Specifies the date when the assembled item is due to be available for use.];
+                SourceExpr="Due Date";
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag gestartet werden soll.;
+                           ENU=Specifies the date when the assembly order is expected to start.];
+                SourceExpr="Starting Date" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Montageauftrag beendet werden soll.;
+                           ENU=Specifies the date when the assembly order is expected to finish.];
+                SourceExpr="Ending Date" }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Montageauftrag mit einem Verkaufsauftrag verknüpft ist, der angibt, dass der Artikel nach Auftrag montiert wird.;
+                           ENU=Specifies if the assembly order is linked to a sales order, which indicates that the item is assembled to order.];
+                SourceExpr="Assemble to Order";
+                OnDrillDown=BEGIN
+                              ShowAsmToOrder;
+                            END;
+                             }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
+                           ENU=Specifies if the document is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
+                SourceExpr=Status }
+
+    { 34  ;1   ;Part      ;
+                Name=Lines;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                SubPageLink=Document Type=FIELD(Document Type),
+                            Document No.=FIELD(No.);
+                PagePartID=Page941;
+                PartType=Page }
+
+    { 23  ;1   ;Group     ;
+                CaptionML=[DEU=Buchung;
+                           ENU=Posting];
+                GroupType=Group }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikelvariante des Artikels an, der montiert wird.;
+                           ENU=Specifies the code of the item variant of the item that is being assembled.];
+                SourceExpr="Variant Code";
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, auf den die Ausgabe des Montageartikels gebucht werden soll.;
+                           ENU=Specifies the location to which you want to post output of the assembly item.];
+                SourceExpr="Location Code";
+                Importance=Promoted;
+                Editable=IsAsmToOrderEditable }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, an dem der Montageartikel als Ausgabe gebucht wird und von dem er als Einlagerung oder Lieferung entnommen wird, falls er nach Auftrag montiert wird.;
+                           ENU=Specifies the bin the assembly item is posted to as output and from where it is taken to storage or shipped if it is assembled to a sales order.];
+                SourceExpr="Bin Code";
+                Editable=IsAsmToOrderEditable }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis des Montageartikels an.;
+                           ENU=Specifies the unit cost of the assembly item.];
+                SourceExpr="Unit Cost";
+                Editable=IsUnitCostEditable }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamteinstandspreis des Montageauftrags an.;
+                           ENU=Specifies the total unit cost of the assembly order.];
+                SourceExpr="Cost Amount";
+                Editable=IsUnitCostEditable }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID";
+                Visible=False }
+
+    { 7   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 11  ;1   ;Part      ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page910;
+                PartType=Page }
+
+    { 44  ;1   ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page911;
+                ProviderID=34;
+                PartType=Page }
+
+    { 43  ;1   ;Part      ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page912;
+                ProviderID=34;
+                PartType=Page }
+
+    { 8   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 9   ;1   ;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      IsUnitCostEditable@1000 : Boolean INDATASET;
+      IsAsmToOrderEditable@1001 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,210 @@
+﻿OBJECT Page 99000788 Production BOM Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SaveValues=Yes;
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table99000772;
+    DelayedInsert=Yes;
+    DataCaptionFields=Production BOM No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnNewRecord=BEGIN
+                  Type := xRec.Type;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907988304;1 ;ActionGroup;
+                      CaptionML=[DEU=K&omponente;
+                                 ENU=&Component];
+                      Image=Components }
+      { 1900295804;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      Image=ViewComments;
+                      OnAction=BEGIN
+                                 ShowComment;
+                               END;
+                                }
+      { 1901313304;2 ;Action    ;
+                      CaptionML=[DEU=Verwendung;
+                                 ENU=Where-Used];
+                      Image=Where-Used;
+                      OnAction=BEGIN
+                                 ShowWhereUsed;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ der Fert.-Stücklistenzeile an.;
+                           ENU=Specifies the type of production BOM line.];
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer abhängig von der ausgewählten Option im Feld "Art" an.;
+                           ENU=Specifies the number depending on the type selected in the Type field.];
+                SourceExpr="No." }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Variantencode an, falls die Komponente eine spezielle Artikelvariante ist.;
+                           ENU=Specifies a variant code if the component is a specific item variant.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Fert.-Stücklistenzeile an.;
+                           ENU=Specifies a description of the production BOM line.];
+                SourceExpr=Description }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie das Feld "Menge" berechnet wird.;
+                           ENU=Specifies how to calculate the Quantity field.];
+                SourceExpr="Calculation Formula";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Länge des benötigten Artikels an.;
+                           ENU=Specifies the length of the required item.];
+                SourceExpr=Length;
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Breite des benötigten Artikels an.;
+                           ENU=Specifies the width of the required item.];
+                SourceExpr=Width;
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Höhe des benötigten Artikels an.;
+                           ENU=Specifies the height of the required item.];
+                SourceExpr=Depth;
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Gewicht des benötigten Artikels an.;
+                           ENU=Specifies the weight of the required item.];
+                SourceExpr=Weight;
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für den Montageartikel benötigte Menge an.;
+                           ENU=Specifies the quantity required to make an assembly item.];
+                SourceExpr="Quantity per" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, auf die sich die Fertigungsstücklistenzeile bezieht.;
+                           ENU=Specifies the unit of measure that the production BOM line refers to.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ausschuss der Fert.-Stücklistenzeile in Prozent an.;
+                           ENU=Specifies the scrap percentage of the production BOM line.];
+                SourceExpr="Scrap %" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verbindungscode an.;
+                           ENU=Specifies the routing link code.];
+                SourceExpr="Routing Link Code" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Komponenten an einer bestimmten Position innerhalb der Stückliste erscheinen sollen, damit ein bestimmter Prozess dargestellt wird.;
+                           ENU=Specifies whether the components are to appear at a certain position in the BOM to represent a specific process.];
+                SourceExpr=Position;
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt genauer an, ob die Komponente an einer bestimmten Position innerhalb der Stückliste erscheinen soll, damit ein bestimmter Verarbeitungsablauf dargestellt wird.;
+                           ENU=Specifies more exactly whether the component is to appear at a certain position in the BOM to represent a certain production process.];
+                SourceExpr="Position 2";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt noch genauer an, ob die Komponente an einer bestimmten Position in der Stückliste erscheinen soll.;
+                           ENU=Specifies even more exactly whether the component is to appear at a certain position in the BOM.];
+                SourceExpr="Position 3";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Tage für die Herstellung dieses Artikels an.;
+                           ENU=Specifies the total number of days required to produce this item.];
+                SourceExpr="Lead-Time Offset";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem diese Fertigungsstückliste gilt.;
+                           ENU=Specifies the date from which this production BOM is valid.];
+                SourceExpr="Starting Date";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem diese Fertigungsstückliste nicht mehr gilt.;
+                           ENU=Specifies the date from which this production BOM is no longer valid.];
+                SourceExpr="Ending Date";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowComment@1();
+    VAR
+      ProdOrderCompComment@1000 : Record 99000776;
+    BEGIN
+      ProdOrderCompComment.SETRANGE("Production BOM No.","Production BOM No.");
+      ProdOrderCompComment.SETRANGE("BOM Line No.","Line No.");
+      ProdOrderCompComment.SETRANGE("Version Code","Version Code");
+
+      PAGE.RUN(PAGE::"Prod. Order BOM Cmt. Sheet",ProdOrderCompComment);
+    END;
+
+    LOCAL PROCEDURE ShowWhereUsed@2();
+    VAR
+      Item@1000 : Record 27;
+      ProdBomHeader@1001 : Record 99000771;
+      ProdBOMWhereUsed@1002 : Page 99000811;
+    BEGIN
+      IF Type = Type::" " THEN
+        EXIT;
+
+      CASE Type OF
+        Type::Item:
+          BEGIN
+            Item.GET("No.");
+            ProdBOMWhereUsed.SetItem(Item,WORKDATE);
+          END;
+        Type::"Production BOM":
+          BEGIN
+            ProdBomHeader.GET("No.");
+            ProdBOMWhereUsed.SetProdBOM(ProdBomHeader,WORKDATE);
+          END;
+      END;
+      ProdBOMWhereUsed.RUNMODAL;
+      CLEAR(ProdBOMWhereUsed);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

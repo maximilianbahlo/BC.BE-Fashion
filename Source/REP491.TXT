@@ -1,0 +1,103 @@
+﻿OBJECT Report 491 Delete Invd Blnkt Purch Orders
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15052,NAVDACH10.00.00.15052;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erledigte Rahmenbest. löschen;
+               ENU=Delete Invd Blnkt Purch Orders];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 4458;    ;DataItem;                    ;
+               DataItemTable=Table38;
+               DataItemTableView=SORTING(Document Type,No.)
+                                 WHERE(Document Type=CONST(Blanket Order));
+               ReqFilterHeadingML=[DEU=Einkauf Rahmenbestellung;
+                                   ENU=Blanket Purchase Order];
+               OnPreDataItem=BEGIN
+                               Window.OPEN(Text000);
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ApprovalsMgmt@1000 : Codeunit 1535;
+                                BEGIN
+                                  Window.UPDATE(1,"No.");
+
+                                  PurchLine.RESET;
+                                  PurchLine.SETRANGE("Document Type","Document Type");
+                                  PurchLine.SETRANGE("Document No.","No.");
+                                  PurchLine.SETFILTER("Quantity Invoiced",'<>0');
+                                  IF PurchLine.FINDFIRST THEN BEGIN
+                                    PurchLine.SETRANGE("Quantity Invoiced");
+                                    PurchLine.SETFILTER("Outstanding Quantity",'<>0');
+                                    IF NOT PurchLine.FINDFIRST THEN BEGIN
+                                      PurchLine.SETRANGE("Outstanding Quantity");
+                                      PurchLine.SETFILTER("Qty. Rcd. Not Invoiced",'<>0');
+                                      IF NOT PurchLine.FINDFIRST THEN BEGIN
+                                        PurchLine.LOCKTABLE;
+                                        IF NOT PurchLine.FINDFIRST THEN BEGIN
+                                          PurchLine.SETRANGE("Qty. Rcd. Not Invoiced");
+                                          PurchLine2.SETRANGE("Blanket Order No.","No.");
+                                          IF NOT PurchLine2.FINDFIRST THEN BEGIN
+                                            PurchSetup.GET;
+                                            IF PurchSetup."Archiving Blanket Purch. Order" THEN
+                                              ArchiveManagement.ArchPurchDocumentNoConfirm("Purchase Header");
+
+                                            PurchLine.DELETEALL;
+
+                                            PurchCommentLine.SETRANGE("Document Type","Document Type");
+                                            PurchCommentLine.SETRANGE("No.","No.");
+                                            PurchCommentLine.DELETEALL;
+
+                                            ApprovalsMgmt.DeleteApprovalEntries(RECORDID);
+
+                                            DELETE;
+
+                                            COMMIT;
+                                          END;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+                                END;
+
+               ReqFilterFields=No.,Buy-from Vendor No.,Pay-to Vendor No. }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Bearbeite Bestellungen #1##########;ENU=Processing purch. orders #1##########';
+      PurchLine@1001 : Record 39;
+      PurchLine2@1002 : Record 39;
+      PurchCommentLine@1003 : Record 43;
+      Window@1005 : Dialog;
+      PurchSetup@1140000 : Record 312;
+      ArchiveManagement@1140001 : Codeunit 5063;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

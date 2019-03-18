@@ -1,0 +1,548 @@
+﻿OBJECT Page 5330 CRM Connection Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Microsoft Dynamics CRM-Verbindungseinrichtung;
+               ENU=Microsoft Dynamics CRM Connection Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5330;
+    PromotedActionCategoriesML=[DEU=Neu,Verbindung,Zuordnung,Synchronisierung,Verschlüsselung;
+                                ENU=New,Connection,Mapping,Synchronization,Encryption];
+    ShowFilter=No;
+    OnInit=BEGIN
+             CODEUNIT.RUN(CODEUNIT::"Check App. Area Only Basic");
+             AssistedSetupAvailable :=
+               AssistedSetup.GET(PAGE::"CRM Connection Setup Wizard") AND
+               AssistedSetup.Visible;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF HasPassword THEN
+                         CRMPassword := '*';
+                       RefreshData;
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       IF NOT "Is Enabled" THEN
+                         IF NOT CONFIRM(STRSUBSTNO(EnableServiceQst,CurrPage.CAPTION),TRUE) THEN
+                           EXIT(FALSE);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 35      ;1   ;Action    ;
+                      Name=Assisted Setup;
+                      CaptionML=[DEU=Unterstützte Einrichtung;
+                                 ENU=Assisted Setup];
+                      ToolTipML=[DEU=Führt den Assistenten für die Microsoft Dynamics CRM-Verbindungseinrichtung aus.;
+                                 ENU=Runs Microsoft Dynamics CRM Connection Setup Wizard.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=AssistedSetupAvailable;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF AssistedSetupAvailable THEN BEGIN
+                                   AssistedSetup.Run;
+                                   CurrPage.UPDATE(FALSE);
+                                 END;
+                               END;
+                                }
+      { 5       ;1   ;Action    ;
+                      Name=Test Connection;
+                      CaptionML=[@@@=Test is a verb.;
+                                 DEU=Verbindung testen;
+                                 ENU=Test Connection];
+                      ToolTipML=[DEU=Testet die Verbindung mit Microsoft Dynamics CRM mithilfe der angegebenen Einstellungen.;
+                                 ENU=Tests the connection to Microsoft Dynamics CRM using the specified settings.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Image=ValidateEmailLoggingSetup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PerformTestConnection;
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      Name=ResetConfiguration;
+                      CaptionML=[DEU=Standard-Synchronisierungskonfiguration verwenden;
+                                 ENU=Use Default Synchronization Setup];
+                      ToolTipML=[DEU=Setzt die Integrationstabellenzuordnungen und Synchronisierungsaufträge für eine Verbindung mit Microsoft Dynamics CRM auf die Standardwerte zurück. Alle aktuellen Zuordnungen werden gelöscht.;
+                                 ENU=Resets the integration table mappings and synchronization jobs to the default values for a connection with Microsoft Dynamics CRM. All current mappings are deleted.];
+                      ApplicationArea=#Suite;
+                      Enabled="Is Enabled";
+                      Image=ResetStatus;
+                      OnAction=VAR
+                                 CRMSetupDefaults@1000 : Codeunit 5334;
+                               BEGIN
+                                 IF CONFIRM(ResetIntegrationTableMappingConfirmQst,FALSE) THEN BEGIN
+                                   CRMSetupDefaults.ResetConfiguration(Rec);
+                                   MESSAGE(SetupSuccessfulMsg);
+                                 END;
+                                 RefreshDataFromCRM;
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=StartInitialSynchAction;
+                      CaptionML=[DEU=Vollständige Synchronisierung ausführen;
+                                 ENU=Run Full Synchronization];
+                      ToolTipML=[DEU=Startet alle vorgegebenen Integrationsaufträge zur Synchronisierung von Dynamics NAV-Datensatzarten und Dynamics CRM-Entitäten gemäß der Definition auf der Seite "Integrationstabellenzuordnungen".;
+                                 ENU=Start all the default integration jobs for synchronizing Dynamics NAV record types and Dynamics CRM entities, as defined in the Integration Table Mappings page.];
+                      ApplicationArea=#Suite;
+                      Enabled="Is Enabled For User";
+                      Image=RefreshLines;
+                      OnAction=BEGIN
+                                 IF CONFIRM(STRSUBSTNO(StartInitialSynchQst,PRODUCTNAME.SHORT)) THEN
+                                   PerformInitialSynch;
+                               END;
+                                }
+      { 17      ;1   ;Action    ;
+                      Name=Reset Web Client URL;
+                      CaptionML=[DEU=Webclient-URL zurücksetzen;
+                                 ENU=Reset Web Client URL];
+                      ToolTipML=[DEU=Nimmt Ihre Änderung zurück und gibt die Vorgabe-URL in das Dynamics NAV-Webclient-URL-Feld ein.;
+                                 ENU=Undo your change and enter the default URL in the Dynamics NAV Web Client URL field.];
+                      ApplicationArea=#Suite;
+                      Enabled=IsWebCliResetEnabled;
+                      Image=ResetStatus;
+                      OnAction=BEGIN
+                                 PerformWebClientUrlReset;
+                                 MESSAGE(WebClientUrlResetMsg,PRODUCTNAME.SHORT);
+                               END;
+                                }
+      { 23      ;1   ;Action    ;
+                      Name=SynchronizeNow;
+                      CaptionML=[DEU=Bearbeitete Datensätze synchronisieren;
+                                 ENU=Synchronize Modified Records];
+                      ToolTipML=[DEU=Synchronisiert Datensätze, die seit der letzten Synchronisierung geändert wurden.;
+                                 ENU=Synchronize records that have been modified since the last time they were synchronized.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled="Is Enabled For User";
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 IntegrationSynchJobList@1000 : Page 5338;
+                               BEGIN
+                                 IF NOT CONFIRM(SynchronizeModifiedQst) THEN
+                                   EXIT;
+
+                                 SynchronizeNow(FALSE);
+                                 MESSAGE(SyncNowSuccessMsg,IntegrationSynchJobList.CAPTION);
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=Generate Integration IDs;
+                      CaptionML=[DEU=Integrations-IDs generieren;
+                                 ENU=Generate Integration IDs];
+                      ToolTipML=[DEU=Erstellt Integrations-IDs für neue Datensätze, die hinzugefügt wurden, während die Verbindung deaktiviert wurde, beispielsweise nach dem Wiederherstellen einer Dynamics CRM-Verbindung.;
+                                 ENU=Create integration IDs for new records that were added while the connection was disabled, for example, after you re-enable a Dynamics CRM connection.];
+                      ApplicationArea=#Suite;
+                      Image=Reconcile;
+                      OnAction=VAR
+                                 IntegrationManagement@1000 : Codeunit 5150;
+                               BEGIN
+                                 IF CONFIRM(ConfirmGenerateIntegrationIdsQst,TRUE) THEN BEGIN
+                                   IntegrationManagement.SetupIntegrationTables;
+                                   MESSAGE(GenerateIntegrationIdsSuccessMsg);
+                                 END;
+                               END;
+                                }
+      { 14      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;Action    ;
+                      Name=Integration Table Mappings;
+                      CaptionML=[DEU=Integrationstabellenzuordnungen;
+                                 ENU=Integration Table Mappings];
+                      ToolTipML=[DEU=Zeigt Posten an, die Integrationstabellen zu Geschäftsdatentabellen in Dynamics NAV zuordnen. Integrationstabellen fungieren als Schnittstellen für die Synchronisierung von Daten zwischen einer externen Datentabelle, wie etwa Dynamics CRM, und einer entsprechenden Geschäftsdatentabelle in Dynamics NAV.;
+                                 ENU=View entries that map integration tables to business data tables in Dynamics NAV. Integration tables are set up to act as interfaces for synchronizing data between an external database table, such as Dynamics CRM, and a corresponding business data table in Dynamics NAV.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 5335;
+                      Promoted=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Report;
+                      RunPageMode=Edit }
+      { 12      ;1   ;Action    ;
+                      Name=Synch. Job Queue Entries;
+                      CaptionML=[DEU=Posten der Synchronisierungsauftragswarteschlange;
+                                 ENU=Synch. Job Queue Entries];
+                      ToolTipML=[DEU=Zeigt die Aufgabenwarteschlangenposten, die die geplante Synchronisierung zwischen Dynamics CRM und Dynamics NAV verwalten.;
+                                 ENU=View the job queue entries that manage the scheduled synchronization between Dynamics CRM and Dynamics NAV.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Image=JobListSetup;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 JobQueueEntry@1000 : Record 472;
+                               BEGIN
+                                 JobQueueEntry.FILTERGROUP := 2;
+                                 JobQueueEntry.SETRANGE("Object Type to Run",JobQueueEntry."Object Type to Run"::Codeunit);
+                                 JobQueueEntry.SETFILTER("Object ID to Run",'%1|%2',CODEUNIT::"Integration Synch. Job Runner",CODEUNIT::"CRM Statistics Job");
+                                 JobQueueEntry.FILTERGROUP := 0;
+
+                                 PAGE.RUN(PAGE::"Job Queue Entries",JobQueueEntry);
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Name=EncryptionManagement;
+                      CaptionML=[DEU=Verschlüsselungsverwaltung;
+                                 ENU=Encryption Management];
+                      ToolTipML=[DEU=Aktivieren oder deaktivieren Sie die Datenverschlüsselung. Mit der Datenverschlüsselung wird sichergestellt, dass nicht autorisierte Benutzer keine Unternehmensdaten lesen können.;
+                                 ENU=Enable or disable data encryption. Data encryption helps make sure that unauthorized users cannot read business data.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 9905;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EncryptionKeys;
+                      PromotedCategory=Category5;
+                      RunPageMode=View }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Name=NAVToCRM;
+                CaptionML=[DEU=Verbindung zwischen Dynamics NAV und Dynamics CRM;
+                           ENU=Connection from Dynamics NAV to Dynamics CRM];
+                GroupType=Group }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die URL des Dynamics CRM-Servers an, der die Dynamics CRM-Lösung hostet, zu der Sie eine Verbindung herstellen möchten.;
+                           ENU=Specifies the URL of the Dynamics CRM server that hosts the Dynamics CRM solution that you want to connect to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Server Address";
+                Editable=IsEditable }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Benutzernamen eines Dynamics CRM-Kontos an.;
+                           ENU=Specifies the user name of a Dynamics CRM account.];
+                ApplicationArea=#Suite;
+                SourceExpr="User Name";
+                Editable=IsEditable }
+
+    { 7   ;2   ;Field     ;
+                Name=Password;
+                ExtendedDatatype=Masked;
+                ToolTipML=[DEU=Gibt das Kennwort eines Dynamics CRM-Benutzerkontos an.;
+                           ENU=Specifies the password of a Dynamics CRM user account.];
+                ApplicationArea=#Suite;
+                SourceExpr=CRMPassword;
+                Enabled=IsEditable;
+                OnValidate=BEGIN
+                             IF (CRMPassword <> '') AND (NOT ENCRYPTIONENABLED) THEN
+                               IF CONFIRM(EncryptionIsNotActivatedQst) THEN
+                                 PAGE.RUN(PAGE::"Data Encryption Management");
+                             SetPassword(CRMPassword);
+                           END;
+                            }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[@@@=Name of tickbox which shows whether the connection is enabled or disabled;
+                           DEU=Aktiviert;
+                           ENU=Enabled];
+                ToolTipML=[DEU=Gibt an, ob die Verbindung mit Dynamics CRM aktiviert ist.;
+                           ENU=Specifies if the connection to Dynamics CRM is enabled.];
+                ApplicationArea=#Suite;
+                SourceExpr="Is Enabled";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 22  ;2   ;Field     ;
+                Name=ScheduledSynchJobsActive;
+                CaptionML=[DEU=Aktive geplante Synchronisierungsaufträge;
+                           ENU=Active scheduled synchronization jobs];
+                ToolTipML=[DEU=Gibt an, wie viele der standardmäßigen Integrationssynchronisierungs-Aufgabenwarteschlangenposten Daten zwischen Dynamics NAV und Dynamics CRM automatisch synchronisieren können.;
+                           ENU=Specifies how many of the default integration synchronization job queue entries ready to automatically synchronize data between Dynamics NAV and Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr=ScheduledSynchJobsRunning;
+                Editable=false;
+                StyleExpr=ScheduledSynchJobsRunningStyleExpr;
+                OnDrillDown=VAR
+                              ScheduledSynchJobsRunningMsg@1000 : Text;
+                            BEGIN
+                              IF TotalJobs = 0 THEN
+                                ScheduledSynchJobsRunningMsg := JobQueueIsNotRunningMsg
+                              ELSE
+                                IF ActiveJobs = TotalJobs THEN
+                                  ScheduledSynchJobsRunningMsg := AllScheduledJobsAreRunningMsg
+                                ELSE
+                                  ScheduledSynchJobsRunningMsg := STRSUBSTNO(PartialScheduledJobsAreRunningMsg,ActiveJobs,TotalJobs);
+                              MESSAGE(ScheduledSynchJobsRunningMsg);
+                            END;
+                             }
+
+    { 33  ;2   ;Field     ;
+                ApplicationArea=#Suite }
+
+    { 8   ;1   ;Group     ;
+                Name=CRMToNAV;
+                CaptionML=[DEU=Verbindung zwischen Dynamics CRM und Dynamics NAV;
+                           ENU=Connection from Dynamics CRM to Dynamics NAV];
+                Visible="Is Enabled";
+                GroupType=Group }
+
+    { 16  ;2   ;Field     ;
+                Name=NAVURL;
+                CaptionML=[DEU=Dynamics NAV-Webclient-URL;
+                           ENU=Dynamics NAV Web Client URL];
+                ToolTipML=[DEU=Gibt die URL des Dynamics NAV-Webclients an. Benutzer können aus Datensätzen in Dynamics CRM, wie einem Konto oder Produkt, einen entsprechenden (gekoppelten) Datensatz in Dynamics NAV öffnen, der im Dynamics NAV-Webclient geöffnet wird. Legen Sie die Einstellung in diesem Feld auf die URL der zu verwendenden Dynamics NAV-Webclient-Instanz fest.;
+                           ENU=Specifies the URL of Dynamics NAV Web client. From records in Dynamics CRM, such as an account or product, users can open a corresponding (coupled) record in Dynamics NAV, which opens in the Dynamics NAV Web client. Set this field to the URL of the Dynamics NAV Web client instance to use.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dynamics NAV URL";
+                Enabled="Is CRM Solution Installed" }
+
+    { 28  ;2   ;Field     ;
+                ApplicationArea=#Suite }
+
+    { 34  ;2   ;Field     ;
+                ApplicationArea=#Suite }
+
+    { 24  ;2   ;Field     ;
+                Name=NAVODataURL;
+                CaptionML=[DEU=Dynamics NAV OData-Webdienst-URL;
+                           ENU=Dynamics NAV OData Webservice URL];
+                ToolTipML=[DEU=Gibt die URL der Dynamics NAV OData-Webdienste an. Aus "Von Verkaufsauftrag"-Datensätzen in Dynamics CRM können Benutzer Artikelverfügbarkeitsinformationen für Dynamics NAV-Artikel in Verbindung mit Auftragsdetail-Datensätzen in Dynamics CRM abrufen. Legen Sie in diesem Feld die URL der zu verwendenden Dynamics NAV OData-Webdienste fest.;
+                           ENU=Specifies the URL of Dynamics NAV OData web services. From sales order records in Dynamics CRM, users can retrieve item availability information for Dynamics NAV items coupled to sales order detail records in Dynamics CRM. Set this field to the URL of the Dynamics NAV OData web services to use.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dynamics NAV OData URL";
+                Enabled="Is CRM Solution Installed" }
+
+    { 31  ;2   ;Field     ;
+                Name=NAVODataUsername;
+                Lookup=Yes;
+                CaptionML=[DEU=Dynamics NAV OData-Webdienst-Benutzername;
+                           ENU=Dynamics NAV OData Webservice Username];
+                ToolTipML=[DEU=Legt den Benutzernamen für den Zugriff auf die Dynamics NAV OData-Webdienste fest.;
+                           ENU=Specifies the user name to access Dynamics NAV OData web services.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dynamics NAV OData Username";
+                Enabled="Is CRM Solution Installed";
+                LookupPageID=Users }
+
+    { 32  ;2   ;Field     ;
+                Name=NAVODataAccesskey;
+                CaptionML=[DEU=Dynamics NAV OData-Webdienste-Zugriffsschlüssel;
+                           ENU=Dynamics NAV OData Webservice Accesskey];
+                ToolTipML=[DEU=Legt den Zugriffsschlüssel für den Zugriff auf die Dynamics NAV OData-Webdienste fest.;
+                           ENU=Specifies the access key to access Dynamics NAV OData web services.];
+                ApplicationArea=#Suite;
+                SourceExpr="Dynamics NAV OData Accesskey";
+                Enabled="Is CRM Solution Installed";
+                Editable=FALSE }
+
+    { 20  ;1   ;Group     ;
+                Name=CRMSettings;
+                CaptionML=[DEU=Dynamics CRM-Einstellungen;
+                           ENU=Dynamics CRM Settings];
+                Visible="Is Enabled";
+                GroupType=Group }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Version;
+                           ENU=Version];
+                ToolTipML=[DEU=Gibt die Version von Dynamics CRM an.;
+                           ENU=Specifies the version of Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr="CRM Version";
+                Editable=FALSE;
+                StyleExpr=CRMVersionStyleExpr;
+                OnDrillDown=BEGIN
+                              IF IsVersionValid THEN
+                                MESSAGE(FavorableCRMVersionMsg)
+                              ELSE
+                                MESSAGE(UnfavorableCRMVersionMsg,PRODUCTNAME.SHORT);
+                            END;
+                             }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Dynamics NAV-Integrationslösung importiert;
+                           ENU=Dynamics NAV Integration Solution Imported];
+                ToolTipML=[DEU=Gibt an, ob die Dynamics NAV-Integrationslösung in Dynamics CRM installiert und konfiguriert ist. Diese Einstellung kann nicht geändert werden.;
+                           ENU=Specifies whether the Dynamics NAV Integration Solution is installed and configured in Dynamics CRM. You cannot change this setting.];
+                ApplicationArea=#Suite;
+                SourceExpr="Is CRM Solution Installed";
+                Editable=FALSE;
+                StyleExpr=CRMSolutionInstalledStyleExpr;
+                OnDrillDown=BEGIN
+                              IF "Is CRM Solution Installed" THEN
+                                MESSAGE(FavorableCRMSolutionInstalledMsg,PRODUCTNAME.SHORT)
+                              ELSE
+                                MESSAGE(UnfavorableCRMSolutionInstalledMsg,PRODUCTNAME.SHORT);
+                            END;
+                             }
+
+    { 21  ;2   ;Field     ;
+                DrillDown=Yes;
+                CaptionML=[DEU=Verkaufsauftragsintegration aktiviert;
+                           ENU=Sales Order Integration Enabled];
+                ToolTipML=[DEU=Gibt an, dass Dynamics CRM-Benutzer Aufträge senden können, die dann in Dynamics NAV angezeigt und importiert werden können.;
+                           ENU=Specifies that it is possible for Dynamics CRM users to submit sales orders that can then be viewed and imported in Dynamics NAV.];
+                ApplicationArea=#Suite;
+                SourceExpr="Is S.Order Integration Enabled";
+                Editable=FALSE;
+                StyleExpr=SalesOrderIntegrationStyleExpr;
+                OnDrillDown=BEGIN
+                              IF NOT "Is S.Order Integration Enabled" THEN
+                                IF CONFIRM(STRSUBSTNO(SetCRMSOPEnableQst,PRODUCTNAME.SHORT)) THEN
+                                  SetCRMSOPEnabled;
+
+                              RefreshDataFromCRM;
+                              SalesOrderIntegrationStyleExpr := GetStyleExpr("Is S.Order Integration Enabled");
+
+                              IF "Is S.Order Integration Enabled" THEN
+                                MESSAGE(SetCRMSOPEnableConfirmMsg);
+                            END;
+                             }
+
+    { 26  ;1   ;Group     ;
+                Name=AdvancedSettings;
+                CaptionML=[DEU=Erweiterte Einstellungen;
+                           ENU=Advanced Settings];
+                Visible="Is Enabled";
+                GroupType=Group }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass Dynamics NAV-Benutzer ein zugehöriges Benutzerkonto in Dynamics CRM haben müssen, um über Dynamics CRM-Integrationsfunktionen auf der Benutzeroberfläche zu verfügen.;
+                           ENU=Specifies that Dynamics NAV users must have a matching user account in Dynamics CRM to have Dynamics CRM integration capabilities in the user interface.];
+                ApplicationArea=#Suite;
+                SourceExpr="Is User Mapping Required";
+                OnValidate=BEGIN
+                             UpdateIsEnabledState
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Der aktuelle Dynamics NAV-Benutzer ist einem Dynamics CRM-Benutzer zugeordnet;
+                           ENU=Current Dynamics NAV User is Mapped to a Dynamics CRM User];
+                ToolTipML=[DEU=Gibt an, dass das Benutzerkonto, mit dem Sie sich angemeldet haben, ein zugehöriges Benutzerkonto in Dynamics CRM hat.;
+                           ENU=Specifies that the user account that you used to sign in with has a matching user account in Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr="Is User Mapped To CRM User";
+                Visible="Is User Mapping Required";
+                Editable=FALSE;
+                StyleExpr=UserMappedToCRMUserStyleExpr;
+                OnDrillDown=BEGIN
+                              IF "Is User Mapped To CRM User" THEN
+                                MESSAGE(CurrentuserIsMappedToCRMUserMsg,USERID,PRODUCTNAME.SHORT)
+                              ELSE
+                                MESSAGE(CurrentuserIsNotMappedToCRMUserMsg,USERID,PRODUCTNAME.SHORT)
+                            END;
+                             }
+
+    { 30  ;2   ;Field     ;
+                ApplicationArea=#Suite }
+
+  }
+  CODE
+  {
+    VAR
+      AssistedSetup@1010 : Record 1803;
+      CRMPassword@1000 : Text;
+      ResetIntegrationTableMappingConfirmQst@1003 : TextConst 'DEU=Dadurch werden sämtliche vorhandenen Integrationstabellenzuordnungen und Dynamics CRM-Synchronisierungsaufträge gelöscht, und die Standardtabellenzuordnungen und Aufträge für die Dynamics CRM-Synchronisierung werden installiert.\\Möchten Sie wirklich fortfahren?;ENU=This will delete all existing integration table mappings and Dynamics CRM synchronization jobs and install the default integration table mappings and jobs for Dynamics CRM synchronization.\\Are you sure that you want to continue?';
+      ConfirmGenerateIntegrationIdsQst@1006 : TextConst 'DEU=Sie sind im Begriff, Tabellen Integrationsdaten hinzuzufügen. Dieser Vorgang kann mehrere Minuten dauern. Möchten Sie fortfahren?;ENU=You are about to add integration data to tables. This process may take several minutes. Do you want to continue?';
+      GenerateIntegrationIdsSuccessMsg@1005 : TextConst 'DEU=Die Integrationsdaten wurden den Tabellen hinzugefügt.;ENU=The integration data has been added to the tables.';
+      EncryptionIsNotActivatedQst@1016 : TextConst 'DEU=Die Datenverschlüsselung ist derzeit nicht aktiviert. Das Verschlüsseln der Daten wird empfohlen. \Möchten Sie das Fenster "Datenverschlüsselungsverwaltung" öffnen?;ENU=Data encryption is currently not enabled. We recommend that you encrypt data. \Do you want to open the Data Encryption Management window?';
+      WebClientUrlResetMsg@1014 : TextConst '@@@=%1 - product name;DEU=Die URL des %1-Webclients wurde auf den Standardwert zurückgesetzt.;ENU=The %1 Web Client URL has been reset to the default value.';
+      SyncNowSuccessMsg@1018 : TextConst '@@@="%1 = Page 5338 Caption";DEU=Das Synchronisieren der bearbeiteten Datensätze ist abgeschlossen.\Details finden Sie im Fenster %1.;ENU=Synchronize Modified Records completed.\See the %1 window for details.';
+      SetCRMSOPEnableQst@1020 : TextConst '@@@=%1 - product name;DEU=Durch Aktivieren der Verkaufsauftragsintegration können Sie %1-Verkaufsaufträge in Dynamics CRM erstellen.\\Zum Aktivieren dieser Einstellung müssen Sie Dynamics CRM-Administratoranmeldeinformationen angeben (Benutzername und Kennwort).\\Möchten Sie fortfahren?;ENU=Enabling Sales Order Integration will allow you to create %1 Sales Orders from Dynamics CRM.\\To enable this setting, you must provide Dynamics CRM administrator credentials (user name and password).\\Do you want to continue?';
+      SetCRMSOPEnableConfirmMsg@1021 : TextConst 'DEU=Die Dynamics CRM-Verkaufsauftragsintegration ist aktiviert.;ENU=Dynamics CRM Sales Order Integration is enabled.';
+      StartInitialSynchQst@1024 : TextConst '@@@=%1 - product name;DEU=Dadurch werden Datensätze in allen Integrationstabellenzuordnungen einschließlich nicht gekoppelter Datensätze synchronisiert.\\Vor der Ausführung der vollständigen Synchronisierung müssen alle %1-Verkäufer mit Dynamics CRM-Benutzern gekoppelt werden.\\Zum Verhindern der Datenduplizierung wird ebenso empfohlen, andere vorhandene Datensätze im Voraus zu koppeln und zu synchronisieren.\\Möchten Sie fortfahren?;ENU=This will synchronize records in all Integration Table Mappings including uncoupled records.\\Before running full synchronization, you should couple all %1 Salespeople to Dynamics CRM Users.\\To prevent data duplication, it is also recommended to couple and synchronize other existing records in advance.\\Do you want to continue?';
+      UnfavorableCRMVersionMsg@1033 : TextConst '@@@=%1 - product name;DEU=Diese Version von Dynamics CRM funktioniert möglicherweise nicht ordnungsgemäß mit %1. Wir empfehlen ein Upgrade auf eine unterstützte Version.;ENU=This version of Dynamics CRM might not work correctly with %1. We recommend you upgrade to a supported version.';
+      FavorableCRMVersionMsg@1034 : TextConst 'DEU=Die Version von Dynamics CRM ist gültig.;ENU=The version of Dynamics CRM is valid.';
+      UnfavorableCRMSolutionInstalledMsg@1036 : TextConst '@@@=%1 - product name;DEU=Die %1-Integrationslösung wurde nicht erkannt.;ENU=The %1 Integration Solution was not detected.';
+      FavorableCRMSolutionInstalledMsg@1037 : TextConst '@@@=%1 - product name;DEU=Die %1-Integrationslösung ist in Dynamics CRM installiert.;ENU=The %1 Integration Solution is installed in Dynamics CRM.';
+      SynchronizeModifiedQst@1038 : TextConst 'DEU=Dadurch werden alle bearbeiteten Datensätze in allen Integrationstabellenzuordnungen synchronisiert.\\Möchten Sie fortfahren?;ENU=This will synchronize all modified records in all Integration Table Mappings.\\Do you want to continue?';
+      ReadyScheduledSynchJobsTok@1049 : TextConst '@@@="%1 = Count of scheduled job queue entries in ready or in process state, %2 count of all scheduled jobs";DEU=%1 von %2;ENU=%1 of %2';
+      ScheduledSynchJobsRunning@1002 : Text;
+      CurrentuserIsMappedToCRMUserMsg@1053 : TextConst '@@@="%1 = Current User ID, %2 - product name";DEU=%2-Benutzer (%1) ist einem Dynamics CRM-Benutzer zugeordnet.;ENU=%2 user (%1) is mapped to a Dynamics CRM user.';
+      CurrentuserIsNotMappedToCRMUserMsg@1054 : TextConst '@@@="%1 = Current User ID, %2 - product name";DEU=Da das Feld "%2-Benutzer müssen zu Dynamics CRM-Benutzern zugeordnet werden" aktiviert ist, ist die Dynamics CRM-Aktivierung für %1 nicht aktiviert.\\Zum Aktivieren der Dynamics CRM-Integration für %2-Benutzer %1 muss die Authentifizierungs-E-Mail-Adresse mit der primären E-Mail-Adresse eines Dynamics CRM-Benutzers übereinstimmen.;ENU=Because the %2 Users Must Map to Dynamics CRM Users field is set, Dynamics CRM integration is not enabled for %1.\\To enable Dynamics CRM integration for %2 user %1, the authentication email must match the primary email of a Dynamics CRM user.';
+      EnableServiceQst@1057 : TextConst '@@@="%1 = This Page Caption (Microsoft Dynamics CRM Connection Setup)";DEU=%1 ist nicht aktiviert. Möchten Sie den Vorgang wirklich beenden?;ENU=The %1 is not enabled. Are you sure you want to exit?';
+      PartialScheduledJobsAreRunningMsg@1046 : TextConst '@@@="%1 = Count of scheduled job queue entries in ready or in process state, %2 count of all scheduled jobs";DEU=Eine aktive Aufgabenwarteliste ist verfügbar, aber nur %1 der %2 geplanten Synchronisierungsaufgaben sind bereit oder in Bearbeitung.;ENU=An active job queue is available but only %1 of the %2 scheduled synchronization jobs are ready or in process.';
+      JobQueueIsNotRunningMsg@1048 : TextConst 'DEU=Es wurde keine Aufgabenwarteschlange gestartet. Geplante Synchronisierungsaufgaben erfordern eine aktive Aufgabenwarteschlange, damit Aufgaben verarbeitet werden.\\Wenden Sie sich an Ihren Administrator, um eine Aufgabenwarteschlange konfigurieren und starten zu lassen.;ENU=There is no job queue started. Scheduled synchronization jobs require an active job queue to process jobs.\\Contact your administrator to get a job queue configured and started.';
+      AllScheduledJobsAreRunningMsg@1045 : TextConst 'DEU=Eine Aufgabenwarteschlange wird gestartet und alle geplanten Synchronisierungsaufgaben sind bereit oder werden bereits verarbeitet.;ENU=An job queue is started and all scheduled synchronization jobs are ready or already processing.';
+      SetupSuccessfulMsg@1001 : TextConst 'DEU=Die Standardeinrichtung für die Microsoft Dynamics CRM-Synchronisierung wurde erfolgreich abgeschlossen.;ENU=The default setup for Microsoft Dynamics CRM synchronization has completed successfully.';
+      ScheduledSynchJobsRunningStyleExpr@1011 : Text;
+      CRMSolutionInstalledStyleExpr@1012 : Text;
+      CRMVersionStyleExpr@1013 : Text;
+      SalesOrderIntegrationStyleExpr@1017 : Text;
+      UserMappedToCRMUserStyleExpr@1019 : Text;
+      ActiveJobs@1007 : Integer;
+      TotalJobs@1004 : Integer;
+      IsEditable@1008 : Boolean;
+      IsWebCliResetEnabled@1009 : Boolean;
+      AssistedSetupAvailable@1058 : Boolean;
+
+    LOCAL PROCEDURE RefreshData@19();
+    BEGIN
+      UpdateIsEnabledState;
+      RefreshDataFromCRM;
+      RefreshSynchJobsData;
+      UpdateEnableFlags;
+      SetStyleExpr;
+    END;
+
+    LOCAL PROCEDURE RefreshSynchJobsData@20();
+    BEGIN
+      CountCRMJobQueueEntries(ActiveJobs,TotalJobs);
+      ScheduledSynchJobsRunning := STRSUBSTNO(ReadyScheduledSynchJobsTok,ActiveJobs,TotalJobs);
+      ScheduledSynchJobsRunningStyleExpr := GetRunningJobsStyleExpr;
+    END;
+
+    LOCAL PROCEDURE SetStyleExpr@9();
+    BEGIN
+      CRMSolutionInstalledStyleExpr := GetStyleExpr("Is CRM Solution Installed");
+      CRMVersionStyleExpr := GetStyleExpr(IsVersionValid);
+      SalesOrderIntegrationStyleExpr := GetStyleExpr("Is S.Order Integration Enabled");
+      UserMappedToCRMUserStyleExpr := GetStyleExpr("Is User Mapped To CRM User");
+    END;
+
+    LOCAL PROCEDURE GetRunningJobsStyleExpr@1() StyleExpr : Text;
+    BEGIN
+      IF ActiveJobs < TotalJobs THEN
+        StyleExpr := 'Ambiguous'
+      ELSE
+        StyleExpr := GetStyleExpr((ActiveJobs = TotalJobs) AND (TotalJobs <> 0))
+    END;
+
+    LOCAL PROCEDURE GetStyleExpr@6(Favorable@1000 : Boolean) StyleExpr : Text;
+    BEGIN
+      IF Favorable THEN
+        StyleExpr := 'Favorable'
+      ELSE
+        StyleExpr := 'Unfavorable'
+    END;
+
+    LOCAL PROCEDURE UpdateEnableFlags@3();
+    BEGIN
+      IsEditable := NOT "Is Enabled";
+      IsWebCliResetEnabled := "Is CRM Solution Installed" AND "Is Enabled For User";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

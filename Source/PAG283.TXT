@@ -1,0 +1,658 @@
+﻿OBJECT Page 283 Recurring General Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Wiederk. Fibu Buch.-Blatt;
+               ENU=Recurring General Journal];
+    SaveValues=Yes;
+    SourceTable=Table81;
+    DataCaptionExpr=DataCaption;
+    DelayedInsert=Yes;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             TotalBalanceVisible := TRUE;
+             BalanceVisible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 JnlSelected@1000 : Boolean;
+               BEGIN
+                 IF IsOpenedFromBatch THEN BEGIN
+                   CurrentJnlBatchName := "Journal Batch Name";
+                   GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+                   EXIT;
+                 END;
+                 GenJnlManagement.TemplateSelection(PAGE::"Recurring General Journal",0,TRUE,Rec,JnlSelected);
+                 IF NOT JnlSelected THEN
+                   ERROR('');
+                 GenJnlManagement.OpenJnl(CurrentJnlBatchName,Rec);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowShortcutDimCode(ShortcutDimCode);
+                     END;
+
+    OnNewRecord=BEGIN
+                  UpdateBalance;
+                  SetUpNewLine(xRec,Balance,BelowxRec);
+                  CLEAR(ShortcutDimCode);
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                           UpdateBalance;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 56      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 84      ;2   ;Action    ;
+                      CaptionML=[DEU=Verteilungen;
+                                 ENU=Allocations];
+                      ToolTipML=[DEU=Ordnen Sie den Betrag in der ausgewählten Buch.-Blattzeile den von Ihnen festgelegten Konten zu.;
+                                 ENU=Allocate the amount on the selected journal line to the accounts that you specify.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 284;
+                      RunPageLink=Journal Template Name=FIELD(Journal Template Name),
+                                  Journal Batch Name=FIELD(Journal Batch Name),
+                                  Journal Line No.=FIELD(Line No.);
+                      Promoted=Yes;
+                      Image=Allocations;
+                      PromotedCategory=Process }
+      { 57      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Zeigt Dimensionen an oder bearbeitet sie, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edits dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 41      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      Image=ChartOfAccounts }
+      { 42      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den in der Buch.-Blattzeile verarbeiteten Datensatz an, oder ändern Sie sie.;
+                                 ENU=View or change detailed information about the record that is being processed on the journal line.];
+                      ApplicationArea=#Suite;
+                      RunObject=Codeunit 15;
+                      Image=EditLines }
+      { 43      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Codeunit 14;
+                      Promoted=No;
+                      Image=GLRegisters;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 85      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 87      ;2   ;Action    ;
+                      CaptionML=[DEU=Rundungszeilen f. MW-Konvertierung einfügen;
+                                 ENU=Insert Conv. LCY Rndg. Lines];
+                      ToolTipML=[DEU=Fügen Sie eine Rundungskorrekturzeile in das Buch.-Blatt ein. Diese Rundungskorrekturzeile wird in MW ausgeglichen, wenn auch Beträge in der Fremdwährung ausgeglichen werden. Danach können Sie das Buch.-Blatt buchen.;
+                                 ENU=Insert a rounding correction line in the journal. This rounding correction line will balance in LCY when amounts in the foreign currency also balance. You can then post the journal.];
+                      ApplicationArea=#Suite;
+                      RunObject=Codeunit 407;
+                      Image=InsertCurrency }
+      { 44      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chung;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 45      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
+                                 ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      ApplicationArea=#Suite;
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintGenJnlLine(Rec);
+                               END;
+                                }
+      { 46      ;2   ;Action    ;
+                      Name=Post;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt durch Buchen der Beträge und Mengen auf den entsprechenden Konten in den Firmenbüchern ab.;
+                                 ENU=Finalize the document or journal by posting the amounts and quantities to the related accounts in your company books.];
+                      ApplicationArea=#Suite;
+                      RunObject=Codeunit 231;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process }
+      { 5       ;2   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Buchungsvorschau;
+                                 ENU=Preview Posting];
+                      ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
+                                 ENU=Review the different types of entries that will be created when you post the document or journal.];
+                      ApplicationArea=#Suite;
+                      Image=ViewPostedOrder;
+                      OnAction=VAR
+                                 GenJnlPost@1001 : Codeunit 231;
+                               BEGIN
+                                 GenJnlPost.Preview(Rec);
+                               END;
+                                }
+      { 47      ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      ToolTipML=[DEU=Schließt den Beleg oder das Buch.-Blatt ab und bereitet das Drucken vor. Die Werte und Mengen werden auf den entsprechenden Konten gebucht. Ein Berichtanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Finalize and prepare to print the document or journal. The values and quantities are posted to the related accounts. A report request window where you can specify what to include on the print-out.];
+                      ApplicationArea=#Suite;
+                      RunObject=Codeunit 232;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 37  ;1   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Buch.-Blattname;
+                           ENU=Batch Name];
+                ToolTipML=[DEU=Gibt den Buch.-Blattnamen des Wiederk. Fibu Buch.-Blatts an.;
+                           ENU=Specifies the batch name on the recurring general journal.];
+                ApplicationArea=#Suite;
+                SourceExpr=CurrentJnlBatchName;
+                OnValidate=BEGIN
+                             GenJnlManagement.CheckName(CurrentJnlBatchName,Rec);
+                             CurrentJnlBatchNameOnAfterVali;
+                           END;
+
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           GenJnlManagement.LookupName(CurrentJnlBatchName,Rec);
+                           CurrPage.UPDATE(FALSE);
+                         END;
+                          }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt eine Wiederholungsart fest, wenn im Feld "Wiederkehrend" der Fibu Buch.-Blattvorlage festgelegt ist, dass das Buch.-Blatt wiederkehrend ist.;
+                           ENU=Specifies a recurring method if the Recurring field of the General Journal Template table indicates the journal is recurring.];
+                ApplicationArea=#Suite;
+                SourceExpr="Recurring Method" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt eine Wiederholungsrate fest, wenn im Feld "Wiederkehrend" der Fibu Buch.-Blattvorlage festgelegt ist, dass das Buch.-Blatt wiederkehrend ist.;
+                           ENU=Specifies a recurring frequency if the Recurring field of the General Journal Template table indicates the journal is recurring.];
+                ApplicationArea=#Suite;
+                SourceExpr="Recurring Frequency" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Postens an.;
+                           ENU=Specifies the posting date for the entry.];
+                ApplicationArea=#Suite;
+                SourceExpr="Posting Date" }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des Belegs an, der als Grundlage für den Posten in der Buch.-Blattzeile dient.;
+                           ENU=Specifies the date on the document that provides the basis for the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Date";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs an, der dem Posten in der Buch.-Blattzeile entspricht.;
+                           ENU=Specifies the type of document that the entry on the journal line is.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document Type" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Belegnummer für die Buch.-Blattzeile an.;
+                           ENU=Specifies a document number for the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Document No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontoart an, auf die der Posten der Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the type of account that the entry on the journal line will be posted to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Account Type";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                           END;
+                            }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontonummer an, auf die der Posten der Buch.-Blattzeile gebucht wird.;
+                           ENU=Specifies the account number that the entry on the journal line will be posted to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Account No.";
+                OnValidate=BEGIN
+                             GenJnlManagement.GetAccounts(Rec,AccName,BalAccName);
+                             ShowShortcutDimCode(ShortcutDimCode);
+                           END;
+                            }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, in das die Zeile gebucht wird, wenn Sie im Feld "Kontoart" die Option "Anlage" ausgewählt haben.;
+                           ENU=Specifies the code for the depreciation book to which the line will be posted, if you have selected Fixed Asset in the Account Type field.];
+                SourceExpr="Depreciation Book Code";
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anlagenbuchungsart an, wenn Sie im Feld "Kontoart" die Option "Anlage" ausgewählt haben.;
+                           ENU=Specifies the FA posting type, if you have selected Fixed Asset in the Account Type field.];
+                SourceExpr="FA Posting Type";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Das Feld wird automatisch ausgefüllt, wenn das Feld "Kontonr." ausgefüllt wird.;
+                           ENU=Specifies a description of the entry. The field is automatically filled when the Account No. field is filled.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 68  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Konzernmandanten an, von dem der Posten in einem Konsolidierungsmandanten abgeleitet ist.;
+                           ENU=Specifies the code of the business unit that the entry derives from in a consolidated company.];
+                SourceExpr="Business Unit Code";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkäufer bzw. Einkäufer an, der mit der Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the salesperson or purchaser who is linked to the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Salespers./Purch. Code";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kampagne an, mit der die Buch.-Blattzeile verknüpft ist.;
+                           ENU=Specifies the number of the campaign the journal line is linked to.];
+                SourceExpr="Campaign No.";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge in der Buch.-Blattzeile an.;
+                           ENU=Specifies the code of the currency for the amounts on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Visible=FALSE;
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsart an, die bei der Buchung des Postens in dieser Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general posting type that will be used when you post the entry on this journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Posting Type" }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general business posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Produktbuchungsgruppe an, die bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the general product posting group that will be used when you post the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Geschäftsbuchungsgruppencode an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the VAT business posting group code that will be used when you post the entry on the journal line.];
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der MwSt.-Produktbuchungsgruppe an, der bei der Buchung des Postens in der Buch.-Blattzeile verwendet wird.;
+                           ENU=Specifies the code of the VAT product posting group that will be used when you post the entry on the journal line.];
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an.;
+                           ENU=Specifies the total amount (including VAT) that the journal line consists of.];
+                ApplicationArea=#Suite;
+                SourceExpr=Amount }
+
+    { 1000;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an (sofern es sich um einen Sollbetrag handelt).;
+                           ENU=Specifies the total amount (including VAT) that the journal line consists of, if it is a debit amount.];
+                ApplicationArea=#Suite;
+                SourceExpr="Debit Amount";
+                Visible=False }
+
+    { 1001;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (inkl. MwSt.) für die Buch.-Blattzeile an (sofern es sich um einen Habenbetrag handelt).;
+                           ENU=Specifies the total amount (including VAT) that the journal line consists of, if it is a credit amount.];
+                ApplicationArea=#Suite;
+                SourceExpr="Credit Amount";
+                Visible=False }
+
+    { 92  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den MwSt.-Betrag an, der im Gesamtbetrag enthalten ist.;
+                           ENU=Specifies the amount of VAT included in the total amount.];
+                ApplicationArea=#Suite;
+                SourceExpr="VAT Amount";
+                Visible=FALSE }
+
+    { 96  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Differenz zwischen dem berechneten MwSt.-Betrag und dem MwSt.-Betrag an, den Sie manuell eingegeben haben.;
+                           ENU=Specifies the difference between the calculate VAT amount and the VAT amount that you have entered manually.];
+                ApplicationArea=#Suite;
+                SourceExpr="VAT Difference";
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
+                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
+                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 300 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[3];
+                CaptionClass='1,2,3';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(3),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(3,ShortcutDimCode[3]);
+                           END;
+                            }
+
+    { 302 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[4];
+                CaptionClass='1,2,4';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(4),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(4,ShortcutDimCode[4]);
+                           END;
+                            }
+
+    { 304 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[5];
+                CaptionClass='1,2,5';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(5),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(5,ShortcutDimCode[5]);
+                           END;
+                            }
+
+    { 306 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[6];
+                CaptionClass='1,2,6';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(6),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(6,ShortcutDimCode[6]);
+                           END;
+                            }
+
+    { 308 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[7];
+                CaptionClass='1,2,7';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(7),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(7,ShortcutDimCode[7]);
+                           END;
+                            }
+
+    { 310 ;2   ;Field     ;
+                SourceExpr=ShortcutDimCode[8];
+                CaptionClass='1,2,8';
+                TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(8),
+                                                            Dimension Value Type=CONST(Standard),
+                                                            Blocked=CONST(No));
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ValidateShortcutDimCode(8,ShortcutDimCode[8]);
+                           END;
+                            }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsbedingungen für den Posten in der Buch.-Blattzeile an.;
+                           ENU=Specifies the code that represents the payments terms that apply to the entry on the journal line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattzeile mit einem bereits gebuchten Beleg ausgeglichen wird.;
+                           ENU=Specifies if the journal line will be applied to an already-posted document.];
+                SourceExpr="Applies-to Doc. Type";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattzeile mit einem bereits gebuchten Beleg ausgeglichen wird.;
+                           ENU=Specifies if the journal line will be applied to an already-posted document.];
+                SourceExpr="Applies-to Doc. No.";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Posten an, die von der Buch.-Blattzeile ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" verwenden.;
+                           ENU=Specifies the entries that will be applied to by the journal line if you use the Apply Entries facility.];
+                SourceExpr="Applies-to ID";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Buch.-Blattzeile fakturiert wurde und Sie die Stapelverarbeitung "Zahlungsvorschlag" ausführen oder eine Zinsrechnung oder Mahnung.;
+                           ENU=Specifies if the journal line has been invoiced and you execute the payment suggestions batch job, or a finance charge memo or reminder.];
+                SourceExpr="On Hold";
+                Visible=FALSE }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsart an, die für den Posten in der Zahlungs-Buch.-Blattzeile verwendet werden soll.;
+                           ENU=Specifies the code for the payment type to be used for the entry on the payment journal line.];
+                SourceExpr="Bank Payment Type";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, der in die Buch.-Blattzeilen eingegeben wurde.;
+                           ENU=Specifies the reason code that has been entered on the journal lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, der über die Verteilungsfunktion in der Tabelle "Fibu Buch.-Blatt Verteilung" zugeordnet wurde.;
+                           ENU=Specifies the amount that has been allocated when you have used the Allocations function in the Gen. Jnl. Allocation table.];
+                ApplicationArea=#Suite;
+                SourceExpr="Allocated Amt. (LCY)";
+                OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
+                              COMMIT;
+                              GenJnlAlloc.RESET;
+                              GenJnlAlloc.SETRANGE("Journal Template Name","Journal Template Name");
+                              GenJnlAlloc.SETRANGE("Journal Batch Name","Journal Batch Name");
+                              GenJnlAlloc.SETRANGE("Journal Line No.","Line No.");
+                              PAGE.RUNMODAL(PAGE::Allocations,GenJnlAlloc);
+                              CurrPage.UPDATE(FALSE);
+                            END;
+                             }
+
+    { 88  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den mit dem Posten verknüpften Adresscode des Debitors an, an den verkauft wurde, oder des Kreditors, von dem eingekauft wurde.;
+                           ENU=Specifies the address code of the bill-to customer or pay-to vendor that the entry is linked to.];
+                ApplicationArea=#Suite;
+                SourceExpr="Bill-to/Pay-to No.";
+                Visible=FALSE }
+
+    { 90  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den "Verk. an/Eink. von Adresscode" an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the address code of the ship-to customer or order-from vendor that the entry is linked to.];
+                SourceExpr="Ship-to/Order Address Code";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem das Wiederk. Buch.-Blatt gebucht wird, falls Sie angegeben haben, dass das Buch.-Blatt wiederkehrend ist.;
+                           ENU=Specifies the last date the recurring journal will be posted, if you have indicated in the journal is recurring.];
+                ApplicationArea=#Suite;
+                SourceExpr="Expiration Date" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Bemerkung an, die sich auf die Registrierung einer Zahlung bezieht.;
+                           ENU=Specifies a comment related to registering a payment.];
+                SourceExpr=Comment;
+                Visible=FALSE }
+
+    { 28  ;1   ;Group      }
+
+    { 1902205001;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1901652501;3;Group  ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Account Name] }
+
+    { 33  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kontos an.;
+                           ENU=Specifies the name of the account.];
+                ApplicationArea=#Suite;
+                SourceExpr=AccName;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 1903866901;3;Group  ;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance] }
+
+    { 29  ;4   ;Field     ;
+                Name=Balance;
+                CaptionML=[DEU=Saldo;
+                           ENU=Balance];
+                ToolTipML=[DEU=Gibt den im Wiederk. Fibu Buch.-Blatt in der Zeile, in der sich der Cursor befindet, kumulierten Saldo an.;
+                           ENU=Specifies the balance that has accumulated in the recurring general journal on the line where the cursor is.];
+                ApplicationArea=#All;
+                SourceExpr=Balance + "Balance (LCY)" - xRec."Balance (LCY)";
+                AutoFormatType=1;
+                Visible=BalanceVisible;
+                Editable=FALSE }
+
+    { 1902759701;3;Group  ;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance] }
+
+    { 31  ;4   ;Field     ;
+                Name=TotalBalance;
+                CaptionML=[DEU=Gesamtsaldo;
+                           ENU=Total Balance];
+                ToolTipML=[DEU=Gibt den Gesamtsaldo des Wiederk. Fibu Buch.-Blatts an.;
+                           ENU=Specifies the total balance in the recurring general journal.];
+                ApplicationArea=#All;
+                SourceExpr=TotalBalance + "Balance (LCY)" - xRec."Balance (LCY)";
+                AutoFormatType=1;
+                Visible=TotalBalanceVisible;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GenJnlAlloc@1001 : Record 221;
+      GenJnlManagement@1002 : Codeunit 230;
+      ReportPrint@1003 : Codeunit 228;
+      ChangeExchangeRate@1000 : Page 511;
+      CurrentJnlBatchName@1004 : Code[10];
+      AccName@1005 : Text[50];
+      BalAccName@1006 : Text[50];
+      Balance@1007 : Decimal;
+      TotalBalance@1008 : Decimal;
+      ShowBalance@1009 : Boolean;
+      ShowTotalBalance@1010 : Boolean;
+      ShortcutDimCode@1011 : ARRAY [8] OF Code[20];
+      BalanceVisible@19073040 : Boolean INDATASET;
+      TotalBalanceVisible@19063333 : Boolean INDATASET;
+
+    LOCAL PROCEDURE UpdateBalance@1();
+    BEGIN
+      GenJnlManagement.CalcBalance(
+        Rec,xRec,Balance,TotalBalance,ShowBalance,ShowTotalBalance);
+      BalanceVisible := ShowBalance;
+      TotalBalanceVisible := ShowTotalBalance;
+    END;
+
+    LOCAL PROCEDURE CurrentJnlBatchNameOnAfterVali@19002411();
+    BEGIN
+      CurrPage.SAVERECORD;
+      GenJnlManagement.SetName(CurrentJnlBatchName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

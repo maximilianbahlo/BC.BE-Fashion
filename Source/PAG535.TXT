@@ -1,0 +1,50 @@
+﻿OBJECT Page 535 Windows Languages
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verfügbare Sprachen;
+               ENU=Available Languages];
+    SourceTable=Table2000000045;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=ID;
+                           ENU=ID];
+                ToolTipML=[DEU=Gibt die Sprachen-ID für die Windows-Sprache an.;
+                           ENU=Specifies the unique language ID for the Windows language.];
+                ApplicationArea=#All;
+                SourceExpr="Language ID";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt die Namen der verfügbaren Windows-Sprachen an.;
+                           ENU=Specifies the names of the available Windows languages.];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

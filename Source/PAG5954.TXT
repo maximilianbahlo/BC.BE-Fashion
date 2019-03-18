@@ -1,0 +1,114 @@
+﻿OBJECT Page 5954 Service Item Substitutions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Serviceersatzartikel;
+               ENU=Service Item Substitutions];
+    SourceTable=Table5715;
+    DelayedInsert=Yes;
+    DataCaptionFields=Interchangeable;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       IF ("Substitute Type" <> "Substitute Type"::"Nonstock Item") AND
+                          ("Sub. Item No." <> '')
+                       THEN
+                         CLEAR("Sub. Item No.");
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 15      ;1   ;Action    ;
+                      CaptionML=[DEU=B&edingung;
+                                 ENU=&Condition];
+                      RunObject=Page 5719;
+                      RunPageLink=Type=FIELD(Type),
+                                  No.=FIELD(No.),
+                                  Variant Code=FIELD(Variant Code),
+                                  Substitute Type=FIELD(Substitute Type),
+                                  Substitute No.=FIELD(Substitute No.),
+                                  Substitute Variant Code=FIELD(Substitute Variant Code);
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ des Artikels an, der als Ersatzartikel verwendet werden kann.;
+                           ENU=Specifies the type of the item that can be used as a substitute.];
+                SourceExpr="Substitute Type" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der als Ersatzartikel verwendet werden kann.;
+                           ENU=Specifies the number of the item that can be used as a substitute.];
+                SourceExpr="Substitute No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Variante an, die als Ersatzartikel verwendet werden kann.;
+                           ENU=Specifies the code of the variant that can be used as a substitute.];
+                SourceExpr="Substitute Variant Code";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Beschreibung des Ersatzartikels fest.;
+                           ENU=Specifies the description of the substitute item.];
+                SourceExpr=Description }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer des Katalogersatzartikels an.;
+                           ENU=Specifies the item number of the nonstock substitute item.];
+                SourceExpr="Sub. Item No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Bedingung für diesen Ersatz vorhanden ist.;
+                           ENU=Specifies that a condition exists for this substitution.];
+                SourceExpr=Condition }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten (z. B. Stück, Schachteln oder Dosen) des Artikels verfügbar sind.;
+                           ENU=Specifies how many units (such as pieces, boxes, or cans) of the item are available.];
+                SourceExpr=Inventory }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Grad der Priorität des Ersatzartikels an.;
+                           ENU=Specifies the priority level of this substitute item.];
+                SourceExpr="Relations Level" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

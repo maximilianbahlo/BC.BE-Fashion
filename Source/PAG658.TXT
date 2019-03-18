@@ -1,0 +1,336 @@
+﻿OBJECT Page 658 Approval Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Genehmigungsposten;
+               ENU=Approval Entries];
+    SourceTable=Table454;
+    SourceTableView=SORTING(Record ID to Approve,Workflow Step Instance ID,Sequence No.)
+                    ORDER(Ascending);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF Usersetup.GET(USERID) THEN
+                   SETCURRENTKEY("Table ID","Document Type","Document No.");
+                 MarkAllWhereUserisApproverOrSender;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       Overdue := Overdue::" ";
+                       IF FormatField(Rec) THEN
+                         Overdue := Overdue::Yes;
+
+                       RecordIDText := FORMAT("Record ID to Approve",0,1);
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           RecRef@1000 : RecordRef;
+                         BEGIN
+                           ShowChangeFactBox := CurrPage.Change.PAGE.SetFilterFromApprovalEntry(Rec);
+                           DelegateEnable := CanCurrentUserEdit;
+                           ShowRecCommentsEnabled := RecRef.GET("Record ID to Approve");
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 33      ;1   ;ActionGroup;
+                      CaptionML=[DEU=An&zeigen;
+                                 ENU=&Show];
+                      Image=View }
+      { 38      ;2   ;Action    ;
+                      CaptionML=[DEU=Datensatz;
+                                 ENU=Record];
+                      ToolTipML=[DEU=Öffnet den Beleg, die Buch.-Blattzeile oder Karte, für den/die die Genehmigungsanforderung ist.;
+                                 ENU=Open the document, journal line, or card that the approval request is for.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=ShowRecCommentsEnabled;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowRecord;
+                               END;
+                                }
+      { 42      ;2   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Bemerkungen;
+                                 ENU=Comments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=View or add comments.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=ShowRecCommentsEnabled;
+                      PromotedIsBig=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ApprovalsMgmt@1001 : Codeunit 1535;
+                                 RecRef@1000 : RecordRef;
+                               BEGIN
+                                 RecRef.GET("Record ID to Approve");
+                                 ApprovalsMgmt.GetApprovalComment(RecRef);
+                               END;
+                                }
+      { 49      ;2   ;Action    ;
+                      CaptionML=[DEU=&Fällige Posten;
+                                 ENU=O&verdue Entries];
+                      ToolTipML=[DEU=Zeigt an, dass Genehmigungsanforderungen überfällig sind.;
+                                 ENU=View approval requests that are overdue.];
+                      ApplicationArea=#Suite;
+                      Image=OverdueEntries;
+                      OnAction=BEGIN
+                                 SETFILTER(Status,'%1|%2',Status::Created,Status::Open);
+                                 SETFILTER("Due Date",'<%1',TODAY);
+                               END;
+                                }
+      { 50      ;2   ;Action    ;
+                      CaptionML=[DEU=Alle Posten;
+                                 ENU=All Entries];
+                      ToolTipML=[DEU=Zeigen Sie alle Genehmigungsposten an.;
+                                 ENU=View all approval entries.];
+                      ApplicationArea=#Suite;
+                      Image=Entries;
+                      OnAction=BEGIN
+                                 SETRANGE(Status);
+                                 SETRANGE("Due Date");
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 35      ;1   ;Action    ;
+                      AccessByPermission=TableData 454=M;
+                      CaptionML=[DEU=&Delegieren;
+                                 ENU=&Delegate];
+                      ToolTipML=[DEU=Delegieren Sie die Genehmigungsanfrage an einen anderen Genehmiger, der als Ihr Ersatzgenehmiger eingerichtet ist.;
+                                 ENU=Delegate the approval request to another approver that has been set up as your substitute approver.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      Enabled=DelegateEnable;
+                      PromotedIsBig=Yes;
+                      Image=Delegate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ApprovalEntry@1001 : Record 454;
+                                 ApprovalsMgmt@1000 : Codeunit 1535;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ApprovalEntry);
+                                 ApprovalsMgmt.DelegateApprovalRequests(ApprovalEntry);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Überfällig;
+                           ENU=Overdue];
+                ToolTipML=[DEU=Legt fest, dass die Genehmigung überfällig ist.;
+                           ENU=Specifies that the approval is overdue.];
+                ApplicationArea=#Suite;
+                SourceExpr=Overdue;
+                Editable=False }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld wird intern verwendet.;
+                           ENU=This field is used internally.];
+                SourceExpr="Table ID";
+                Visible=FALSE }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für die Genehmigungsvorlage geltende Einschränkungsart an:;
+                           ENU=Specifies the type of limit that applies to the approval template:];
+                ApplicationArea=#Suite;
+                SourceExpr="Limit Type" }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Genehmiger für diese Genehmigungsvorlage gelten:;
+                           ENU=Specifies which approvers apply to this approval template:];
+                ApplicationArea=#Suite;
+                SourceExpr="Approval Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ist die Art des Belegs an, für den ein Genehmigungsposten erstellt wurde. Genehmigungsposten können für die folgenden sechs unterschiedlichen Arten von Verkaufs- oder Einkaufsbelegen erstellt werden:;
+                           ENU=Specifies the type of document that an approval entry has been created for. Approval entries can be created for six different types of sales or purchase documents:];
+                SourceExpr="Document Type";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Belegnummer fest, die aus dem entsprechenden Verkaufs- oder Einkaufsbeleg (zum Beispiel eine Bestellung oder ein Verkaufsangebot) kopiert wird.;
+                           ENU=Specifies the document number copied from the relevant sales or purchase document, such as a purchase order or a sales quote.];
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Zu genehmigen;
+                           ENU=To Approve];
+                ToolTipML=[DEU=Gibt den Datensatz an, den Sie genehmigen sollen.;
+                           ENU=Specifies the record that you are requested to approve.];
+                ApplicationArea=#Suite;
+                SourceExpr=RecordIDText }
+
+    { 9   ;2   ;Field     ;
+                Name=Details;
+                ApplicationArea=#Suite;
+                SourceExpr=RecordDetails }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Reihenfolge der Genehmiger fest, wenn mehrere Genehmiger an einem Genehmigungsworkflow beteiligt sind.;
+                           ENU=Specifies the order of approvers when an approval workflow involves more than one approver.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sequence No." }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Genehmigungsstatus für den Posten an:;
+                           ENU=Specifies the approval status for the entry:];
+                ApplicationArea=#Suite;
+                SourceExpr=Status }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Genehmigungsanforderung für den Beleg gesendet hat.;
+                           ENU=Specifies the ID of the user who sent the approval request for the document to be approved.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sender ID" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code des Verkäufers oder Einkäufers fest, der in dem zu genehmigenden Beleg angegeben ist. Dies ist kein obligatorisches Feld. Es ist jedoch nützlich, wenn ein für den Debitor/Kreditor verantwortlicher Verkäufer oder Einkäufer einen Beleg genehmigen muss, bevor dieser verarbeitet wird.;
+                           ENU=Specifies the code for the salesperson or purchaser that was in the document to be approved. It is not a mandatory field, but is useful if a salesperson or a purchaser responsible for the customer/vendor needs to approve the document before it is processed.];
+                ApplicationArea=#Suite;
+                SourceExpr="Salespers./Purch. Code" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Beleg genehmigen muss (der Genehmiger).;
+                           ENU=Specifies the ID of the user who must approve the document (the Approver).];
+                ApplicationArea=#Suite;
+                SourceExpr="Approver ID" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Verkaufs- oder Einkaufszeilen an.;
+                           ENU=Specifies the code of the currency of the amounts on the sales or purchase lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag (ohne MwSt.) des zu genehmigenden Belegs an. Der Betrag ist in der Mandantenwährung angegeben.;
+                           ENU=Specifies the total amount (excl. VAT) on the document awaiting approval. The amount is stated in the local currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Amount (LCY)" }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den verbleibenden Kredit (in MW) für den Debitor an.;
+                           ENU=Specifies the remaining credit (in LCY) that exists for the customer.];
+                ApplicationArea=#Suite;
+                SourceExpr="Available Credit Limit (LCY)" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Versendung des Belegs zur Genehmigung an.;
+                           ENU=Specifies the date and the time that the document was sent for approval.];
+                ApplicationArea=#Suite;
+                SourceExpr="Date-Time Sent for Approval" }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der letzten Änderung des Genehmigungspostens an. Wurde die Beleggenehmigung beispielsweise storniert, wird das Feld entsprechend aktualisiert.;
+                           ENU=Specifies the date when the approval entry was last modified. If, for example, the document approval is canceled, this field will be updated accordingly.];
+                ApplicationArea=#Suite;
+                SourceExpr="Last Date-Time Modified" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Genehmigungsposten zuletzt geändert hat. Wurde die Beleggenehmigung beispielsweise storniert, wird das Feld entsprechend aktualisiert.;
+                           ENU=Specifies the ID of the user who last modified the approval entry. If, for example, the document approval is canceled, this field will be updated accordingly.];
+                ApplicationArea=#Suite;
+                SourceExpr="Last Modified By User ID" }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Bemerkungen bezüglich der Genehmigung des Datensatzes vorhanden sind. Wenn Sie die Bemerkungen lesen möchten, wählen Sie das Feld, um das Fenster "Genehmigung Bemerkungen" zu öffnen.;
+                           ENU=Specifies whether there are comments relating to the approval of the record. If you want to read the comments, choose the field to open the Approval Comment Sheet window.];
+                ApplicationArea=#Suite;
+                SourceExpr=Comment }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann der Datensatz von mindestens einem Genehmiger genehmigt werden muss.;
+                           ENU=Specifies when the record must be approved, by one or more approvers.];
+                ApplicationArea=#Suite;
+                SourceExpr="Due Date" }
+
+    { 7   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 11  ;1   ;Part      ;
+                Name=Change;
+                ApplicationArea=#Suite;
+                PagePartID=Page1527;
+                Visible=ShowChangeFactBox;
+                Enabled=FALSE;
+                Editable=FALSE;
+                PartType=Page;
+                ShowFilter=No;
+                UpdatePropagation=SubPart }
+
+    { 5   ;1   ;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 4   ;1   ;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Usersetup@1000 : Record 91;
+      Overdue@1005 : 'Yes, ';
+      RecordIDText@1001 : Text;
+      ShowChangeFactBox@1002 : Boolean;
+      DelegateEnable@1003 : Boolean;
+      ShowRecCommentsEnabled@1004 : Boolean;
+
+    PROCEDURE Setfilters@1(TableId@1001 : Integer;DocumentType@1002 : 'Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order';DocumentNo@1003 : Code[20]);
+    BEGIN
+      IF TableId <> 0 THEN BEGIN
+        FILTERGROUP(2);
+        SETCURRENTKEY("Table ID","Document Type","Document No.");
+        SETRANGE("Table ID",TableId);
+        SETRANGE("Document Type",DocumentType);
+        IF DocumentNo <> '' THEN
+          SETRANGE("Document No.",DocumentNo);
+        FILTERGROUP(0);
+      END;
+    END;
+
+    LOCAL PROCEDURE FormatField@2(ApprovalEntry@1000 : Record 454) : Boolean;
+    BEGIN
+      IF Status IN [Status::Created,Status::Open] THEN BEGIN
+        IF ApprovalEntry."Due Date" < TODAY THEN
+          EXIT(TRUE);
+
+        EXIT(FALSE);
+      END;
+    END;
+
+    PROCEDURE CalledFrom@3();
+    BEGIN
+      Overdue := Overdue::" ";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

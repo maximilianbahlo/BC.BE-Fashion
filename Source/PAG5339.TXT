@@ -1,0 +1,265 @@
+﻿OBJECT Page 5339 Integration Synch. Error List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Integrationssynchronisierungsfehler;
+               ENU=Integration Synchronization Errors];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5339;
+    SourceTableView=SORTING(Date/Time,Integration Synch. Job ID)
+                    ORDER(Descending);
+    PageType=List;
+    OnAfterGetRecord=VAR
+                       ReferenceRecordRef@1000 : RecordRef;
+                     BEGIN
+                       IF ReferenceRecordRef.GET("Source Record ID") THEN
+                         OpenSourcePageTxt := OpenPageTok
+                       ELSE
+                         OpenSourcePageTxt := '';
+
+                       IF ReferenceRecordRef.GET("Destination Record ID") THEN
+                         OpenDestinationPageTxt := OpenPageTok
+                       ELSE
+                         OpenDestinationPageTxt := '';
+                       HasRecords := NOT ISEMPTY;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;Action    ;
+                      Name=Delete7days;
+                      CaptionML=[DEU=Posten löschen, die über 7 Tage alt sind;
+                                 ENU=Delete Entries Older Than 7 Days];
+                      Promoted=Yes;
+                      Enabled=HasRecords;
+                      Image=ClearLog;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DeleteEntries(7);
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=Delete0days;
+                      CaptionML=[DEU=Alle Posten löschen;
+                                 ENU=Delete All Entries];
+                      Promoted=Yes;
+                      Enabled=HasRecords;
+                      Image=Delete;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 DeleteEntries(0);
+                               END;
+                                }
+      { 17      ;1   ;ActionGroup;
+                      Name=ActionGroupCRM;
+                      CaptionML=[DEU=Dynamics CRM;
+                                 ENU=Dynamics CRM] }
+      { 15      ;2   ;Action    ;
+                      Name=CRMSynchronizeNow;
+                      CaptionML=[DEU=Jetzt synchronisieren;
+                                 ENU=Synchronize Now];
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Microsoft Dynamics CRM oder ruft diese ab.;
+                                 ENU=Send or get updated data to or from Microsoft Dynamics CRM.];
+                      Enabled=HasRecords;
+                      Image=Refresh;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1001 : Codeunit 5330;
+                                 LocalRecordID@1000 : RecordID;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   EXIT;
+
+                                 GetRecordID(LocalRecordID);
+                                 CRMIntegrationManagement.UpdateOneNow(LocalRecordID);
+                               END;
+                                }
+      { 14      ;2   ;ActionGroup;
+                      Name=Coupling;
+                      CaptionML=[@@@=Coupling is a noun;
+                                 DEU=Kopplung;
+                                 ENU=Coupling];
+                      ToolTipML=[DEU=Erstellt, ändert oder löscht eine Kopplung zwischen dem Microsoft Dynamics NAV-Datensatz und einem Microsoft Dynamics CRM-Datensatz.;
+                                 ENU=Create, change, or delete a coupling between the Microsoft Dynamics NAV record and a Microsoft Dynamics CRM record.];
+                      Image=LinkAccount }
+      { 13      ;3   ;Action    ;
+                      Name=ManageCRMCoupling;
+                      CaptionML=[DEU=Kopplung einrichten;
+                                 ENU=Set Up Coupling];
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Microsoft Dynamics CRM-Einheit.;
+                                 ENU=Create or modify the coupling to a Microsoft Dynamics CRM entity.];
+                      Enabled=HasRecords;
+                      Image=LinkAccount;
+                      OnAction=VAR
+                                 CRMIntegrationManagement@1000 : Codeunit 5330;
+                                 LocalRecordID@1001 : RecordID;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   EXIT;
+
+                                 GetRecordID(LocalRecordID);
+                                 CRMIntegrationManagement.DefineCoupling(LocalRecordID);
+                               END;
+                                }
+      { 12      ;3   ;Action    ;
+                      Name=DeleteCRMCoupling;
+                      CaptionML=[DEU=Kopplung löschen;
+                                 ENU=Delete Coupling];
+                      ToolTipML=[DEU=Löscht die Kopplung mit einer Microsoft Dynamics CRM-Einheit.;
+                                 ENU=Delete the coupling to a Microsoft Dynamics CRM entity.];
+                      Enabled=HasRecords;
+                      Image=UnLinkAccount;
+                      OnAction=VAR
+                                 CRMCouplingManagement@1000 : Codeunit 5331;
+                                 LocalRecordID@1001 : RecordID;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   EXIT;
+
+                                 GetRecordID(LocalRecordID);
+                                 CRMCouplingManagement.RemoveCoupling(LocalRecordID);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die fortlaufende Nummer an, die dem Synchronisierungsauftragsfehler zugeordnet ist.;
+                           ENU=Specifies the sequential number that is assigned to the synchronization job error.];
+                ApplicationArea=#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit an, zu der der Fehler im Integrationssynchronisierungsauftrag aufgetreten ist.;
+                           ENU=Specifies the date and time that the error in the integration synchronization job occurred.];
+                ApplicationArea=#Suite;
+                SourceExpr="Date/Time" }
+
+    { 3   ;2   ;Field     ;
+                Width=100;
+                ToolTipML=[DEU=Gibt den Fehler an, der im Integrationssynchronisierungsauftrag aufgetreten ist.;
+                           ENU=Specifies the error that occurred in the integration synchronization job.];
+                ApplicationArea=#Suite;
+                SourceExpr=Message }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Ausnahme an, die im Integrationssynchronisierungsauftrag aufgetreten ist.;
+                           ENU=Specifies the exception that occurred in the integration synchronization job.];
+                ApplicationArea=#Suite;
+                SourceExpr="Exception Detail" }
+
+    { 16  ;2   ;Field     ;
+                Name=Source;
+                CaptionML=[DEU=Herkunft;
+                           ENU=Source];
+                ToolTipML=[DEU=Gibt den Datensatz an, in dem sich Daten zum Zieldatensatz im fehlgeschlagenen Integrationssynchronisierungsauftrag befinden.;
+                           ENU=Specifies the record that supplied the data to destination record in integration synchronization job that failed.];
+                ApplicationArea=#Suite;
+                SourceExpr=OpenSourcePageTxt;
+                OnDrillDown=VAR
+                              OpenRecordID@1000 : RecordID;
+                            BEGIN
+                              OpenRecordID := "Source Record ID";
+                              ShowPage(OpenRecordID);
+                            END;
+                             }
+
+    { 18  ;2   ;Field     ;
+                Name=Destination;
+                CaptionML=[DEU=Ziel;
+                           ENU=Destination];
+                ToolTipML=[DEU=Gibt den Datensatz an, der die Daten aus dem Quelldatensatz im fehlgeschlagenen Integrationssynchronisierungsauftrag empfangen hat.;
+                           ENU=Specifies the record that received the data from the source record in integration synchronization job that failed.];
+                ApplicationArea=#Suite;
+                SourceExpr=OpenDestinationPageTxt;
+                OnDrillDown=VAR
+                              OpenRecordID@1000 : RecordID;
+                            BEGIN
+                              OpenRecordID := "Destination Record ID";
+                              ShowPage(OpenRecordID);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      UnableToFindPageForRecordErr@1002 : TextConst '@@@=%1 ID of the record;DEU=Die Seite für den Datensatz %1 wurde nicht gefunden.;ENU=Unable to find page for record %1.';
+      InvalidOrMissingSourceErr@1003 : TextConst 'DEU=Der Quelldatensatz wurde nicht gefunden.;ENU=The source record was not found.';
+      InvalidOrMissingDestinationErr@1004 : TextConst 'DEU=Der Zieldatensatz wurde nicht gefunden.;ENU=The destination record was not found.';
+      OpenSourcePageTxt@1005 : Text;
+      OpenDestinationPageTxt@1006 : Text;
+      OpenPageTok@1007 : TextConst 'DEU=Anzeigen;ENU=View';
+      HasRecords@1000 : Boolean;
+
+    LOCAL PROCEDURE ShowPage@5(RecordID@1000 : RecordID);
+    VAR
+      TableMetadata@1003 : Record 2000000136;
+      PageManagement@1002 : Codeunit 700;
+      CRMIntegrationManagement@1001 : Codeunit 5330;
+      CrmId@1007 : GUID;
+      CrmIdFormattet@1008 : Text;
+    BEGIN
+      IF RecordID.TABLENO = 0 THEN
+        EXIT;
+      IF NOT TableMetadata.GET(RecordID.TABLENO) THEN
+        EXIT;
+
+      IF NOT TableMetadata.DataIsExternal THEN BEGIN
+        PageManagement.PageRun(RecordID);
+        EXIT;
+      END;
+
+      IF TableMetadata.TableType = TableMetadata.TableType::CRM THEN BEGIN
+        CrmIdFormattet := FORMAT(RecordID);
+        CrmIdFormattet := COPYSTR(CrmIdFormattet,STRPOS(CrmIdFormattet,':') + 1);
+        EVALUATE(CrmId,CrmIdFormattet);
+        HYPERLINK(CRMIntegrationManagement.GetCRMEntityUrlFromCRMID(RecordID.TABLENO,CrmId));
+        EXIT;
+      END;
+
+      ERROR(STRSUBSTNO(UnableToFindPageForRecordErr,FORMAT(RecordID,0,1)));
+    END;
+
+    LOCAL PROCEDURE GetRecordID@8(VAR LocalRecordID@1001 : RecordID);
+    VAR
+      TableMetadata@1000 : Record 2000000136;
+    BEGIN
+      LocalRecordID := "Source Record ID";
+      IF LocalRecordID.TABLENO = 0 THEN
+        ERROR(InvalidOrMissingSourceErr);
+
+      IF NOT TableMetadata.GET(LocalRecordID.TABLENO) THEN
+        ERROR(InvalidOrMissingSourceErr);
+
+      IF TableMetadata.TableType <> TableMetadata.TableType::CRM THEN
+        EXIT;
+
+      LocalRecordID := "Destination Record ID";
+      IF LocalRecordID.TABLENO = 0 THEN
+        ERROR(InvalidOrMissingDestinationErr);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

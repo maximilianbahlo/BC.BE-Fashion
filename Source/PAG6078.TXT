@@ -1,0 +1,169 @@
+﻿OBJECT Page 6078 Service Contract Line List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Servicevertragszeilenübersicht;
+               ENU=Service Contract Line List];
+    SourceTable=Table5964;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 45      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 46      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=&Serviceartikelkarte;
+                                 ENU=Service &Item Card];
+                      RunObject=Page 5980;
+                      RunPageLink=No.=FIELD(Service Item No.);
+                      Image=ServiceItem }
+      { 47      ;2   ;Action    ;
+                      CaptionML=[DEU=Service&verträge;
+                                 ENU=Ser&vice Contracts];
+                      RunObject=Page 6075;
+                      RunPageView=SORTING(Service Item No.,Contract Status);
+                      RunPageLink=Service Item No.=FIELD(Service Item No.);
+                      Image=ServiceAgreement }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der dem Servicevertrag unterliegt.;
+                           ENU=Specifies the number of the service item that is subject to the service contract.];
+                SourceExpr="Service Item No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung des Serviceartikels an, der dem Vertrag unterliegt.;
+                           ENU=Specifies the description of the service item that is subject to the contract.];
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den "Lief. an Code" für den Debitor an, der dem Servicevertrag oder dem Serviceartikel zugeordnet ist.;
+                           ENU=Specifies the ship-to code for the customer associated with the service contract or service item.];
+                SourceExpr="Ship-to Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Einheit an, die verwendet wurde, als dieser Serviceartikel verkauft wurde.;
+                           ENU=Specifies the code of the unit of measure used when the service item was sold.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer des Serviceartikels an, der dem Vertrag unterliegt.;
+                           ENU=Specifies the serial number of the service item that is subject to the contract.];
+                SourceExpr="Serial No." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der mit diesem Serviceartikel im Servicevertrag verknüpft ist.;
+                           ENU=Specifies the number of the item linked to the service item in the service contract.];
+                SourceExpr="Item No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der die Variante des Serviceartikels in der Zeile festlegt.;
+                           ENU=Specifies the code that specifies the variant of the service item on this line.];
+                SourceExpr="Variant Code" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Reaktionszeit für den Serviceartikel an, die dem Servicevertrag zugeordnet ist.;
+                           ENU=Specifies the response time for the service item associated with the service contract.];
+                SourceExpr="Response Time (Hours)" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert der Serviceartikelzeile im Vertrag oder Vertragsangebot an.;
+                           ENU=Specifies the value of the service item line in the contract or contract quote.];
+                SourceExpr="Line Value" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den prozentualen Zeilenrabatt an, der in der Serviceartikelzeile angegeben wird.;
+                           ENU=Specifies the line discount percentage that will be provided on the service item line.];
+                SourceExpr="Line Discount %" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Nettobetrag (vor Abzug des Rechnungsrabatts) der Serviceartikelzeile an.;
+                           ENU=Specifies the net amount (excluding the invoice discount amount) of the service item line.];
+                SourceExpr="Line Amount" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zeitraum an, der zwischen jedem Bearbeiten eines Artikels liegen muss.;
+                           ENU=Specifies the period of time that must pass between each servicing of an item.];
+                SourceExpr="Service Period" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des nächsten geplanten Service für den Artikel aus dem Vertrag an.;
+                           ENU=Specifies the date of the next planned service on the item included in the contract.];
+                SourceExpr="Next Planned Service Date" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum des letzten geplanten Service in diesem Artikel an.;
+                           ENU=Specifies the date of the last planned service on this item.];
+                SourceExpr="Last Planned Service Date" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum der letzten durchgeführten präventiven Serviceleistung für diesen Artikel an.;
+                           ENU=Specifies the date when the last time preventative service was performed on this item.];
+                SourceExpr="Last Preventive Maint. Date" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Serviceartikel zuletzt gepflegt wurde.;
+                           ENU=Specifies the date when the service item on the line was last serviced.];
+                SourceExpr="Last Service Date" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum des Servicevertrags an.;
+                           ENU=Specifies the starting date of the service contract.];
+                SourceExpr="Starting Date" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem ein Artikel aus dem Vertrag entfernt werden soll.;
+                           ENU=Specifies the date when an item should be removed from the contract.];
+                SourceExpr="Contract Expiration Date" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Erstellungsdatum der Gutschrift für den Serviceartikel an, der aus dem Servicevertrag entfernt werden muss.;
+                           ENU=Specifies the date when you can create a credit memo for the service item that needs to be removed from the service contract.];
+                SourceExpr="Credit Memo Date" }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Servicevertragszeile neu oder bereits vorhanden ist.;
+                           ENU=Specifies whether the service contract line is new or existing.];
+                SourceExpr="New Line" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

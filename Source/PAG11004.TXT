@@ -1,0 +1,249 @@
+﻿OBJECT Page 11004 Data Export Record Source
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenexport - Datensatzherkunft;
+               ENU=Data Export Record Source];
+    SourceTable=Table11004;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    DataCaptionFields=Data Exp. Rec. Type Code,Data Exp. Rec. Type Code;
+    PageType=List;
+    AutoSplitKey=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrückung;
+                                ENU=New,Process,Report,Indentation];
+    OnOpenPage=BEGIN
+                 MoveFiltersToFilterGroup(2);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140023 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Vorgang;
+                                 ENU=Process];
+                      Image=Setup }
+      { 1140024 ;2   ;Action    ;
+                      CaptionML=[DEU=Überprüfen;
+                                 ENU=Validate];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DataExportRecordDefinition@1140000 : Record 11003;
+                               BEGIN
+                                 DataExportRecordDefinition.GET("Data Export Code","Data Exp. Rec. Type Code");
+                                 DataExportRecordDefinition.ValidateExportSources;
+                               END;
+                                }
+      { 1140010 ;1   ;ActionGroup;
+                      Name=Indentation;
+                      CaptionML=[DEU=Einrückung;
+                                 ENU=Indentation] }
+      { 1140021 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrücken;
+                                 ENU=Indent];
+                      ToolTipML=[DEU=Einrücken;
+                                 ENU=Indent];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Indent;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 VALIDATE(Indentation,Indentation + 1);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1140022 ;2   ;Action    ;
+                      CaptionML=[DEU=Ausrücken;
+                                 ENU=Unindent];
+                      ToolTipML=[DEU=Ausrücken;
+                                 ENU=Unindent];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=CancelIndent;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 VALIDATE(Indentation,Indentation - 1);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1140012 ;2   ;Action    ;
+                      CaptionML=[DEU=Verbindungen;
+                                 ENU=Relationships];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 DataExportManagement@1140000 : Codeunit 11000;
+                               BEGIN
+                                 DataExportManagement.UpdateTableRelation(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                IndentationColumnName=Indentation;
+                IndentationControls=Table Name;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Tabelle an, die Sie für die Datensatzquelle ausgewählt haben.;
+                           ENU=Specifies the number of the table that you selected for the record source.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table No.";
+                LookupPageID=Objects;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1140003;2;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen der im Feld "Tabellennr." ausgewählten Tabelle an.;
+                           ENU=Specifies the name of the table that you selected in the Table No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Name";
+                Enabled=FALSE }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt einen Namen für die Daten aus dieser Quelltabelle an, der von den Tools des Prüfers akzeptiert werden kann.;
+                           ENU=Specifies a name for the data from this source table that can be accepted by the auditor's tools.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Export Table Name" }
+
+    { 1140008;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Datumsfelds an, das zur Berechnung der Periode für den Datenexport verwendet wird.;
+                           ENU=Specifies the number of the date field used to calculate the period for the data export.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Period Field No." }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Datumsfelds an, das zur Berechnung der Periode für den Datenexport verwendet wird.;
+                           ENU=Specifies the name of the date field used to calculate the period for the data export.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Period Field Name" }
+
+    { 1140027;2;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU=Gibt einen Tabellenfilter in einer Datenexport-Datensatzquelle an.;
+                           ENU=Specifies a table filter in a data export record source.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Filter";
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               TableFilter@1140001 : Record 9805;
+                               TableFilterPage@1140000 : Page 9805;
+                               TableFilterText@1140002 : Text;
+                             BEGIN
+                               TableFilter.FILTERGROUP(2);
+                               TableFilter.SETRANGE("Table Number","Table No.");
+                               TableFilter.FILTERGROUP(0);
+                               TableFilterPage.SETTABLEVIEW(TableFilter);
+                               TableFilterPage.SetSourceTable(FORMAT("Table Filter"),"Table No.","Table Name");
+                               IF ACTION::OK = TableFilterPage.RUNMODAL THEN BEGIN
+                                 TableFilterText := TableFilterPage.CreateTextTableFilterWithoutTableName(FALSE);
+                                 IF TableFilterText = '' THEN
+                                   EVALUATE("Table Filter",'')
+                                 ELSE
+                                   EVALUATE("Table Filter",TableFilterPage.CreateTextTableFilter(FALSE));
+                                 VALIDATE("Table Filter");
+                               END;
+                             END;
+                              }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die ID für den Datumsfilter in der Quelltabelle für die Datensatzdefinition des Datenexports an.;
+                           ENU=Specifies the ID for the date filter on the data export record definition source table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Date Filter Field No." }
+
+    { 1140015;2;Field     ;
+                ToolTipML=[DEU=Legt fest, wie die Felder "Startdatum" und "Enddatum" in der Stapelverarbeitung "Geschäftsdaten exportieren" die Berechnung beeinflussen.;
+                           ENU=Specifies how the field Starting Date and Ending Date in the Export Business Data batch job, influence the calculation.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Date Filter Handling" }
+
+    { 1140029;2;Field     ;
+                ToolTipML=[DEU=Gibt den Tabellenschlüssel an, der zum Sortieren der exportierten Daten verwendet werden soll.;
+                           ENU=Specifies the table key to be used to sort the exported data.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Key No.";
+                Editable=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den Namen für die Datei an, in die die Daten exportiert werden sollen.;
+                           ENU=Specifies the name for the file that the data will be exported to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Export File Name" }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie eine Tabellenbeziehung für diese Tabelle definiert haben.;
+                           ENU=Specifies if you have defined a table relationship for this table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Relation Defined";
+                OnAssistEdit=VAR
+                               DataExportManagement@1140000 : Codeunit 11000;
+                             BEGIN
+                               CurrPage.UPDATE(TRUE);
+                               COMMIT;
+                               DataExportManagement.UpdateTableRelation(Rec);
+                               CurrPage.UPDATE(FALSE);
+                             END;
+                              }
+
+    { 1140002;1;Part      ;
+                Name=Fields;
+                CaptionML=[DEU=Felder;
+                           ENU=Fields];
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Data Export Code=FIELD(Data Export Code),
+                            Data Exp. Rec. Type Code=FIELD(Data Exp. Rec. Type Code),
+                            Source Line No.=FIELD(Line No.),
+                            Table No.=FIELD(Table No.);
+                PagePartID=Page11027;
+                PartType=Page }
+
+    { 1140004; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 1140006;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE MoveFiltersToFilterGroup@1140001(FilterGroupNo@1140000 : Integer);
+    VAR
+      Filters@1140001 : Text;
+    BEGIN
+      FILTERGROUP(0);
+      Filters := GETVIEW;
+      FILTERGROUP(FilterGroupNo);
+      SETVIEW(Filters);
+      FILTERGROUP(0);
+      SETVIEW('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,101 @@
+﻿OBJECT Page 9070 Accounting Services Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Buchhaltung;
+               ENU=Accounting Services];
+    SourceTable=Table9070;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETRANGE("User ID Filter",USERID);
+
+                 HasCamera := CameraProvider.IsAvailable;
+                 IF HasCamera THEN
+                   CameraProvider := CameraProvider.Create;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 7   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 4   ;1   ;Group     ;
+                CaptionML=[DEU=Belege;
+                           ENU=Documents];
+                GroupType=CueGroup }
+
+    { 3   ;2   ;Field     ;
+                SourceExpr="My Incoming Documents" }
+
+    { 5   ;2   ;Field     ;
+                SourceExpr="Ongoing Sales Invoices";
+                DrillDownPageID=Sales Invoice List }
+
+    { 8   ;1   ;Group     ;
+                CaptionML=[DEU=Kamera;
+                           ENU=Camera];
+                Visible=HasCamera;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 6       ;    ;Action    ;
+                                  Name=CreateIncomingDocumentFromCamera;
+                                  CaptionML=[DEU=Eingehenden Beleg aus Kamera erstellen;
+                                             ENU=Create Incoming Doc. from Camera];
+                                  Image=TileCamera;
+                                  OnAction=VAR
+                                             CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                                           BEGIN
+                                             IF NOT HasCamera THEN
+                                               EXIT;
+
+                                             CameraOptions := CameraOptions.CameraOptions;
+                                             CameraOptions.Quality := 100; // 100%
+                                             CameraProvider.RequestPictureAsync(CameraOptions);
+                                           END;
+                                            }
+                }
+                 }
+
+    { 2   ;1   ;Group     ;
+                CaptionML=[DEU=Genehmigungen;
+                           ENU=Approvals];
+                GroupType=CueGroup }
+
+    { 1   ;2   ;Field     ;
+                SourceExpr="Requests to Approve" }
+
+  }
+  CODE
+  {
+    VAR
+      CameraProvider@1001 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      HasCamera@1000 : Boolean;
+
+    EVENT CameraProvider@1001::PictureAvailable@10(PictureName@1001 : Text;PictureFilePath@1000 : Text);
+    VAR
+      IncomingDocument@1002 : Record 130;
+    BEGIN
+      IncomingDocument.CreateIncomingDocumentFromServerFile(PictureName,PictureFilePath);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

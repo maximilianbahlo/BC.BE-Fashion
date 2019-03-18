@@ -1,0 +1,83 @@
+﻿OBJECT Page 5213 Unions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gewerkschaften;
+               ENU=Unions];
+    SourceTable=Table5209;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Gewerkschaftscode an.;
+                           ENU=Specifies a union code.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Gewerkschaft an.;
+                           ENU=Specifies the name of the union.];
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse der Gewerkschaft an.;
+                           ENU=Specifies the union's address.];
+                SourceExpr=Address;
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr=City;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer der Gewerkschaft an.;
+                           ENU=Specifies the union's telephone number.];
+                SourceExpr="Phone No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl angestellter Mitglieder an.;
+                           ENU=Specifies the number of members employed.];
+                SourceExpr="No. of Members Employed" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

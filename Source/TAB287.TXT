@@ -1,0 +1,154 @@
+﻿OBJECT Table 287 Customer Bank Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Customer No.,Code,Name;
+    OnDelete=VAR
+               CustLedgerEntry@1000 : Record 21;
+               Customer@1001 : Record 18;
+             BEGIN
+               CustLedgerEntry.SETRANGE("Customer No.","Customer No.");
+               CustLedgerEntry.SETRANGE("Recipient Bank Account",Code);
+               CustLedgerEntry.SETRANGE(Open,TRUE);
+               IF NOT CustLedgerEntry.ISEMPTY THEN
+                 ERROR(BankAccDeleteErr);
+               IF Customer.GET("Customer No.") AND (Customer."Preferred Bank Account Code" = Code) THEN BEGIN
+                 Customer."Preferred Bank Account Code" := '';
+                 Customer.MODIFY;
+               END;
+             END;
+
+    CaptionML=[DEU=Debitor Bankkonto;
+               ENU=Customer Bank Account];
+    LookupPageID=Page424;
+    DrillDownPageID=Page424;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 5   ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2] }
+    { 6   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address] }
+    { 7   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2] }
+    { 8   ;   ;City                ;Text30        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Country/Region Code));
+                                                   OnValidate=BEGIN
+                                                                PostCode.ValidateCity(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 9   ;   ;Post Code           ;Code20        ;TableRelation=IF (Country/Region Code=CONST()) "Post Code"
+                                                                 ELSE IF (Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Country/Region Code));
+                                                   OnValidate=BEGIN
+                                                                PostCode.ValidatePostCode(City,"Post Code",County,"Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ-Code;
+                                                              ENU=Post Code] }
+    { 10  ;   ;Contact             ;Text50        ;CaptionML=[DEU=Kontakt;
+                                                              ENU=Contact] }
+    { 11  ;   ;Phone No.           ;Text30        ;ExtendedDatatype=Phone No.;
+                                                   CaptionML=[DEU=Telefonnr.;
+                                                              ENU=Phone No.] }
+    { 12  ;   ;Telex No.           ;Text20        ;CaptionML=[DEU=Telexnr.;
+                                                              ENU=Telex No.] }
+    { 13  ;   ;Bank Branch No.     ;Text20        ;CaptionML=[DEU=BLZ;
+                                                              ENU=Bank Branch No.] }
+    { 14  ;   ;Bank Account No.    ;Text30        ;CaptionML=[DEU=Bankkontonummer;
+                                                              ENU=Bank Account No.] }
+    { 15  ;   ;Transit No.         ;Text20        ;CaptionML=[DEU=Transitnr.;
+                                                              ENU=Transit No.] }
+    { 16  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 17  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 18  ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
+                                                              ENU=County] }
+    { 19  ;   ;Fax No.             ;Text30        ;CaptionML=[DEU=Faxnr.;
+                                                              ENU=Fax No.] }
+    { 20  ;   ;Telex Answer Back   ;Text20        ;CaptionML=[DEU=Telex Namengeber;
+                                                              ENU=Telex Answer Back] }
+    { 21  ;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code] }
+    { 22  ;   ;E-Mail              ;Text80        ;ExtendedDatatype=E-Mail;
+                                                   CaptionML=[DEU=E-Mail;
+                                                              ENU=Email] }
+    { 23  ;   ;Home Page           ;Text80        ;ExtendedDatatype=URL;
+                                                   CaptionML=[DEU=Homepage;
+                                                              ENU=Home Page] }
+    { 24  ;   ;IBAN                ;Code50        ;OnValidate=VAR
+                                                                CompanyInfo@1000 : Record 79;
+                                                              BEGIN
+                                                                CompanyInfo.CheckIBAN(IBAN);
+                                                              END;
+
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN] }
+    { 25  ;   ;SWIFT Code          ;Code20        ;CaptionML=[DEU=SWIFT-Code;
+                                                              ENU=SWIFT Code] }
+    { 1211;   ;Bank Clearing Code  ;Text50        ;CaptionML=[DEU=Bank-Clearing-Code;
+                                                              ENU=Bank Clearing Code] }
+    { 1212;   ;Bank Clearing Standard;Text50      ;TableRelation="Bank Clearing Standard";
+                                                   CaptionML=[DEU=Bank-Clearing-Standard;
+                                                              ENU=Bank Clearing Standard] }
+  }
+  KEYS
+  {
+    {    ;Customer No.,Code                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;Code,Name,Phone No.,Contact              }
+  }
+  CODE
+  {
+    VAR
+      PostCode@1000 : Record 225;
+      BankAccIdentifierIsEmptyErr@1001 : TextConst 'DEU=Sie müssen eine Bankkontonummer oder eine IBAN angeben.;ENU=You must specify either a Bank Account No. or an IBAN.';
+      BankAccDeleteErr@1002 : TextConst 'DEU=Sie können dieses Bankkonto nicht löschen, da es mindestens einem offenen Posten zugeordnet ist.;ENU=You cannot delete this bank account because it is associated with one or more open ledger entries.';
+
+    PROCEDURE GetBankAccountNoWithCheck@14() AccountNo : Text;
+    BEGIN
+      AccountNo := GetBankAccountNo;
+      IF AccountNo = '' THEN
+        ERROR(BankAccIdentifierIsEmptyErr);
+    END;
+
+    PROCEDURE GetBankAccountNo@1() : Text;
+    BEGIN
+      IF IBAN <> '' THEN
+        EXIT(DELCHR(IBAN,'=<>'));
+
+      IF "Bank Account No." <> '' THEN
+        EXIT("Bank Account No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

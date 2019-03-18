@@ -1,0 +1,42 @@
+﻿OBJECT Table 5890 Error Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fehlerpuffer;
+               ENU=Error Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Error No.           ;Integer       ;CaptionML=[DEU=Fehlernr.;
+                                                              ENU=Error No.] }
+    { 2   ;   ;Error Text          ;Text250       ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 3   ;   ;Source Table        ;Integer       ;CaptionML=[DEU=Herkunftstabelle;
+                                                              ENU=Source Table] }
+    { 4   ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 5   ;   ;Source Ref. No.     ;Integer       ;CaptionML=[DEU=Herkunftsref.-Nr.;
+                                                              ENU=Source Ref. No.] }
+  }
+  KEYS
+  {
+    {    ;Error No.                               ;Clustered=Yes }
+    {    ;Source Table,Source No.,Source Ref. No.  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

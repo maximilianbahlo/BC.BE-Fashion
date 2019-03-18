@@ -1,0 +1,134 @@
+﻿OBJECT Page 301 Ship-to Address List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lief. an Adressen Übersicht;
+               ENU=Ship-to Address List];
+    SourceTable=Table222;
+    DataCaptionFields=Customer No.;
+    PageType=List;
+    CardPageID=Ship-to Address;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ad&resse;
+                                 ENU=&Address];
+                      Image=Addresses }
+      { 1102601000;2 ;Action    ;
+                      CaptionML=[DEU=Online Map;
+                                 ENU=Online Map];
+                      ToolTipML=[DEU=Zeigt die Adresse auf einer Onlinekarte an.;
+                                 ENU=View the address on an online map.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Map;
+                      OnAction=BEGIN
+                                 DisplayMap;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Lieferadresscode fest.;
+                           ENU=Specifies a ship-to address code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den zur Lieferadresse gehörenden Namen an.;
+                           ENU=Specifies the name associated with the ship-to address.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Lieferadresse fest.;
+                           ENU=Specifies the ship-to address.];
+                SourceExpr=Address;
+                Visible=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                SourceExpr="Address 2";
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an den die Artikel geliefert werden.;
+                           ENU=Specifies the city the items are being shipped to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=City }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode des Empfängers an.;
+                           ENU=Specifies the recipient's country/region code.];
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Empfängers an.;
+                           ENU=Specifies the recipient's telephone number.];
+                SourceExpr="Phone No.";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Faxnummer des Empfängers an.;
+                           ENU=Specifies the recipient's fax number.];
+                SourceExpr="Fax No.";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson für Lieferungen an diese Adresse an.;
+                           ENU=Specifies the name of the person you contact about orders shipped to this address.];
+                SourceExpr=Contact;
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Lagerortcode fest, der für den Empfänger verwendet werden soll.;
+                           ENU=Specifies the location code to be used for the recipient.];
+                SourceExpr="Location Code";
+                Visible=TRUE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

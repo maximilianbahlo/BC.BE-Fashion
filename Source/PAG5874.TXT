@@ -1,0 +1,66 @@
+﻿OBJECT Page 5874 BOM Warning Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Stücklistenwarnung - Protokoll;
+               ENU=BOM Warning Log];
+    SourceTable=Table5874;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 7       ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 6       ;1   ;Action    ;
+                      CaptionML=[DEU=&Anzeigen;
+                                 ENU=&Show];
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowWarning;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Warnung an, die mit dem Posten verknüpft ist.;
+                           ENU=Specifies the description of the warning associated with the entry.];
+                SourceExpr="Warning Description" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabellen-ID an, die mit dem Posten verknüpft ist.;
+                           ENU=Specifies the table ID associated with the entry.];
+                SourceExpr="Table ID";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabellenposition an, die mit dem Posten verknüpft ist.;
+                           ENU=Specifies the table position associated with the entry.];
+                SourceExpr="Table Position";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

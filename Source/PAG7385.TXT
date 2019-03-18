@@ -1,0 +1,186 @@
+﻿OBJECT Page 7385 Reg. Invt. Movement Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    InsertAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table7345;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=Zei&le;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1900206304;2 ;Action    ;
+                      CaptionML=[DEU=Lagerplatzinhaltsübersicht;
+                                 ENU=Bin Contents List];
+                      Image=BinContent;
+                      OnAction=BEGIN
+                                 ShowBinContents;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Aktionsart für die Lagerbestandsumlagerungszeile fest.;
+                           ENU=Specifies the action type for the inventory movement line.];
+                SourceExpr="Action Type" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                OptionCaptionML=[DEU=,,,,,,,,,,,FA-Verbrauch,,,,,,,,,Verbrauch für Montage;
+                                 ENU=,,,,,,,,,,,Prod. Consumption,,,,,,,,,Assembly Consumption];
+                SourceExpr="Source Document";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Source No.";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Item No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer des Artikels an, der umgelagert wurde.;
+                           ENU=Specifies the serial number of the item that was moved.];
+                SourceExpr="Serial No.";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Chargennummer des Artikels an, der umgelagert wurde.;
+                           ENU=Specifies the lot number of the item that was moved.];
+                SourceExpr="Lot No.";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Ablaufdatum der Seriennummer oder Chargennummer an, die umgelagert wurde.;
+                           ENU=Specifies the expiration date of the serial number or lot number that was moved.];
+                SourceExpr="Expiration Date";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Bin Code";
+                OnValidate=BEGIN
+                             BinCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Regalnummer des Artikels zu Informationszwecken an.;
+                           ENU=Specifies the shelf number of the item for informational use.];
+                SourceExpr="Shelf No.";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr=Quantity }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Qty. (Base)";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätskopf" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Hdr. table.];
+                SourceExpr="Due Date" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Ziels an, das mit der registrierten Lagerbestandsumlagerungszeile verknüpft ist.;
+                           ENU=Specifies the type of destination that is associated with the registered inventory movement line.];
+                SourceExpr="Destination Type";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Destination No.";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Wert im Feld mit demselben Namen in der Tabelle "Reg. Lageraktivitätszeile" an.;
+                           ENU=Specifies the same as the field with the same name in the Registered Whse. Activity Line table.];
+                SourceExpr="Special Equipment Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE ShowBinContents@7301();
+    VAR
+      BinContent@1000 : Record 7302;
+    BEGIN
+      BinContent.ShowBinContents("Location Code","Item No.","Variant Code","Bin Code");
+    END;
+
+    LOCAL PROCEDURE BinCodeOnAfterValidate@19073508();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

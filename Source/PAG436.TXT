@@ -1,0 +1,262 @@
+﻿OBJECT Page 436 Reminder List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mahnungen Übersicht;
+               ENU=Reminder List];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table295;
+    PageType=List;
+    CardPageID=Reminder;
+    OnDeleteRecord=BEGIN
+                     EXIT(ConfirmDeletion);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 10      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Mahnung;
+                                 ENU=&Reminder];
+                      Image=Reminder }
+      { 13      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 442;
+                      RunPageLink=Type=CONST(Reminder),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=D&ebitor;
+                                 ENU=C&ustomer];
+                      RunObject=Page 22;
+                      RunPageLink=No.=FIELD(Customer No.);
+                      Image=Customer }
+      { 8       ;2   ;Separator  }
+      { 9       ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 437;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 20      ;2   ;Action    ;
+                      Name=CreateReminders;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mahnungen erstellen;
+                                 ENU=Create Reminders];
+                      Promoted=Yes;
+                      Image=CreateReminders;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Create Reminders");
+                               END;
+                                }
+      { 26      ;2   ;Action    ;
+                      Name=SuggestReminderLines;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mahnungszeilen vorschlagen;
+                                 ENU=Suggest Reminder Lines];
+                      Promoted=Yes;
+                      Image=SuggestReminderLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ReminderHeader);
+                                 REPORT.RUNMODAL(REPORT::"Suggest Reminder Lines",TRUE,FALSE,ReminderHeader);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      Name=UpdateReminderText;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Mahnungstext aktualisieren;
+                                 ENU=Update Reminder Text];
+                      Image=RefreshText;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ReminderHeader);
+                                 REPORT.RUNMODAL(REPORT::"Update Reminder Text",TRUE,FALSE,ReminderHeader);
+                               END;
+                                }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Registrieren;
+                                 ENU=&Issuing];
+                      Image=Add }
+      { 28      ;2   ;Action    ;
+                      Name=TestReport;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      ToolTipML=[DEU=Zeigt einen Testbericht an, um mögliche Fehler vor dem tatsächlichen Buchen des Buch.-Blatts oder Belegs finden und korrigieren zu können.;
+                                 ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      Promoted=Yes;
+                      Image=TestReport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ReminderHeader);
+                                 ReminderHeader.PrintRecords;
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      Name=Issue;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Registrieren;
+                                 ENU=Issue];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ReminderHeader);
+                                 REPORT.RUNMODAL(REPORT::"Issue Reminders",TRUE,TRUE,ReminderHeader);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1904202406;1 ;Action    ;
+                      CaptionML=[DEU=Mahnungsnummern;
+                                 ENU=Reminder Nos.];
+                      RunObject=Report 126;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1905203206;1 ;Action    ;
+                      CaptionML=[DEU=Mahnung - Test;
+                                 ENU=Reminder Test];
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ReminderHeader);
+                                 REPORT.RUNMODAL(REPORT::"Reminder - Test",TRUE,TRUE,ReminderHeader);
+                               END;
+                                }
+      { 1902299006;1 ;Action    ;
+                      CaptionML=[DEU=Debitorenposten per;
+                                 ENU=Customer - Balance to Date];
+                      RunObject=Report 121;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1906871306;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Kontoblatt;
+                                 ENU=Customer - Detail Trial Bal.];
+                      RunObject=Report 104;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Mahnbelegs an.;
+                           ENU=Specifies the number of the reminder document.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, für den Sie eine Mahnung registrieren möchten.;
+                           ENU=Specifies the number of the customer you want to post a reminder for.];
+                SourceExpr="Customer No." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, für den die Mahnung bestimmt ist.;
+                           ENU=Specifies the name of the customer the reminder is for.];
+                SourceExpr=Name }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode der Mahnung an.;
+                           ENU=Specifies the currency code of the reminder.];
+                SourceExpr="Currency Code" }
+
+    { 40  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt die Summe der Restbeträge der Mahnungszeilen an.;
+                           ENU=Specifies the total of the remaining amounts on the reminder lines.];
+                SourceExpr="Remaining Amount" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Debitors an, für den die Mahnung bestimmt ist.;
+                           ENU=Specifies the city name of the customer the reminder is for.];
+                SourceExpr=City;
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit dem Einkauf verknüpft ist.;
+                           ENU=Specifies the dimension value code linked to the purchase.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Mahnung verknüpft ist.;
+                           ENU=Specifies the shortcut dimension value code that the reminder is linked to.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ReminderHeader@1000 : Record 295;
+
+    PROCEDURE GetSelectionFilter@3() : Text;
+    VAR
+      ReminderHeader@1001 : Record 295;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(ReminderHeader);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForIssueReminder(ReminderHeader));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,127 @@
+﻿OBJECT Page 951 Time Sheet List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Arbeitszeittabellenübersicht;
+               ENU=Time Sheet List];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table950;
+    SourceTableView=SORTING(Resource No.,Starting Date);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF UserSetup.GET(USERID) THEN
+                   CurrPage.EDITABLE := UserSetup."Time Sheet Admin.";
+                 TimeSheetMgt.FilterTimeSheets(Rec,FIELDNO("Owner User ID"));
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 12      ;1   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen erstellen;
+                                 ENU=Create Time Sheets];
+                      ToolTipML=[DEU=Erstellt neue Arbeitszeittabellen.;
+                                 ENU=Create new time sheets.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Report 950;
+                      Promoted=Yes;
+                      Image=NewTimesheet;
+                      PromotedCategory=Process }
+      { 5       ;1   ;Action    ;
+                      Name=EditTimeSheet;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Arbeitszeittabelle b&earbeiten;
+                                 ENU=&Edit Time Sheet];
+                      ToolTipML=[DEU=Öffnet die Arbeitszeittabelle im Bearbeitungsmodus.;
+                                 ENU=Open the time sheet in edit mode.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EditTimeSheet;
+                               END;
+                                }
+      { 9       ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 7       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arbei&tszeittabelle;
+                                 ENU=&Time Sheet];
+                      ActionContainerType=RelatedInformation;
+                      Image=Timesheet }
+      { 8       ;2   ;Action    ;
+                      Name=Comments;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 955;
+                      RunPageLink=No.=FIELD(No.),
+                                  Time Sheet Line No.=CONST(0);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer einer Arbeitszeittabelle an.;
+                           ENU=Specifies the number of a time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="No." }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum für eine Arbeitszeittabelle an.;
+                           ENU=Specifies the starting date for a time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Starting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum für eine Arbeitszeittabelle an.;
+                           ENU=Specifies the ending date for a time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Ending Date" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource für die Arbeitszeittabelle an.;
+                           ENU=Specifies the number of the resource for the time sheet.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Resource No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Bemerkung zu diesem Beleg eingegeben wurde.;
+                           ENU=Specifies that a comment about this document has been entered.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+    VAR
+      UserSetup@1001 : Record 91;
+      TimeSheetMgt@1000 : Codeunit 950;
+
+    LOCAL PROCEDURE EditTimeSheet@1();
+    VAR
+      TimeSheetLine@1001 : Record 951;
+    BEGIN
+      TimeSheetMgt.SetTimeSheetNo("No.",TimeSheetLine);
+      PAGE.RUN(PAGE::"Time Sheet",TimeSheetLine);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

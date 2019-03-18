@@ -1,0 +1,96 @@
+﻿OBJECT Page 7322 Whse. Journal Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Logist. Buch.-Bl.-Vorl.-Übers.;
+               ENU=Whse. Journal Template List];
+    SourceTable=Table7309;
+    PageType=List;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Logistik Buch.-Blattvorlage an.;
+                           ENU=Specifies the name of the warehouse journal template.];
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Logistik Buch.-Blattvorlage an.;
+                           ENU=Specifies a description of the warehouse journal template.];
+                SourceExpr=Description }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der mit dem Logistik Buch.-Blatt verknüpft ist.;
+                           ENU=Specifies the source code linked to the warehouse journal.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, der mit dem Logistik Buch.-Blatt verknüpft ist.;
+                           ENU=Specifies the reason code linked to the warehouse journal.];
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Fensters an, die für diese Logistik Buch.-Blattvorlage verwendet wird.;
+                           ENU=Specifies the number of the window used by the program for this warehouse journal template.];
+                SourceExpr="Page ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Testberichts an, der gedruckt wird, wenn Sie auf "Registrieren", "Testbericht" klicken.;
+                           ENU=Specifies the number of the test report that is printed when you click Registering, Test Report.];
+                SourceExpr="Test Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Registrierungsberichts an, der gedruckt wird, wenn Sie auf "Registrieren", "Registrieren und drucken" klicken.;
+                           ENU=Specifies the number of the registering report that is printed when you click Registering, Register and Print.];
+                SourceExpr="Registering Report ID";
+                Visible=FALSE;
+                LookupPageID=Objects }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass automatisch ein Registrierungsbericht gedruckt wird, wenn Posten im Buch.-Blatt registriert werden.;
+                           ENU=Specifies that a registering report is printed automatically when you register entries from the journal.];
+                SourceExpr="Force Registering Report";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

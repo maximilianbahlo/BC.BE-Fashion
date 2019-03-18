@@ -1,0 +1,268 @@
+﻿OBJECT Table 271 Bank Account Ledger Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bankposten;
+               ENU=Bank Account Ledger Entry];
+    LookupPageID=Page372;
+    DrillDownPageID=Page372;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Bank Account No.    ;Code20        ;TableRelation="Bank Account";
+                                                   CaptionML=[DEU=Bankkontonummer;
+                                                              ENU=Bank Account No.] }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 7   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 11  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 13  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 14  ;   ;Remaining Amount    ;Decimal       ;CaptionML=[DEU=Restbetrag;
+                                                              ENU=Remaining Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 17  ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 22  ;   ;Bank Acc. Posting Group;Code10     ;TableRelation="Bank Account Posting Group";
+                                                   CaptionML=[DEU=Bankkontobuchungsgruppe;
+                                                              ENU=Bank Acc. Posting Group] }
+    { 23  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 24  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 25  ;   ;Our Contact Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Unser Kontaktcode;
+                                                              ENU=Our Contact Code] }
+    { 27  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 28  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 36  ;   ;Open                ;Boolean       ;CaptionML=[DEU=Offen;
+                                                              ENU=Open] }
+    { 43  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+                                                              ENU=Positive] }
+    { 44  ;   ;Closed by Entry No. ;Integer       ;TableRelation="Bank Account Ledger Entry";
+                                                   CaptionML=[DEU=Geschlossen von Lfd. Nr.;
+                                                              ENU=Closed by Entry No.] }
+    { 45  ;   ;Closed at Date      ;Date          ;CaptionML=[DEU=Geschlossen am;
+                                                              ENU=Closed at Date] }
+    { 49  ;   ;Journal Batch Name  ;Code10        ;CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 50  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 51  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+                                                              ENU=Bal. Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto,Anlage;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account,Fixed Asset];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account,Fixed Asset }
+    { 52  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Bal. Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Bal. Account Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account"
+                                                                 ELSE IF (Bal. Account Type=CONST(Fixed Asset)) "Fixed Asset";
+                                                   CaptionML=[DEU=Gegenkontonr.;
+                                                              ENU=Bal. Account No.] }
+    { 53  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Transaction No.] }
+    { 55  ;   ;Statement Status    ;Option        ;CaptionML=[DEU=Auszugsstatus;
+                                                              ENU=Statement Status];
+                                                   OptionCaptionML=[DEU=Offen,Bankpostenausgleich,Scheckpostenausgleich,Geschlossen;
+                                                                    ENU=Open,Bank Acc. Entry Applied,Check Entry Applied,Closed];
+                                                   OptionString=Open,Bank Acc. Entry Applied,Check Entry Applied,Closed }
+    { 56  ;   ;Statement No.       ;Code20        ;TableRelation="Bank Acc. Reconciliation Line"."Statement No." WHERE (Bank Account No.=FIELD(Bank Account No.));
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Auszugsnr.;
+                                                              ENU=Statement No.] }
+    { 57  ;   ;Statement Line No.  ;Integer       ;TableRelation="Bank Acc. Reconciliation Line"."Statement Line No." WHERE (Bank Account No.=FIELD(Bank Account No.),
+                                                                                                                             Statement No.=FIELD(Statement No.));
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Auszugszeilennr.;
+                                                              ENU=Statement Line No.] }
+    { 58  ;   ;Debit Amount        ;Decimal       ;CaptionML=[DEU=Sollbetrag;
+                                                              ENU=Debit Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 59  ;   ;Credit Amount       ;Decimal       ;CaptionML=[DEU=Habenbetrag;
+                                                              ENU=Credit Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 60  ;   ;Debit Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Sollbetrag (MW);
+                                                              ENU=Debit Amount (LCY)];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 61  ;   ;Credit Amount (LCY) ;Decimal       ;CaptionML=[DEU=Habenbetrag (MW);
+                                                              ENU=Credit Amount (LCY)];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 62  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date];
+                                                   ClosingDates=Yes }
+    { 63  ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+                                                              ENU=External Document No.] }
+    { 64  ;   ;Reversed            ;Boolean       ;CaptionML=[DEU=Storniert;
+                                                              ENU=Reversed] }
+    { 65  ;   ;Reversed by Entry No.;Integer      ;TableRelation="Bank Account Ledger Entry";
+                                                   CaptionML=[DEU=Storniert durch Lfd. Nr.;
+                                                              ENU=Reversed by Entry No.];
+                                                   BlankZero=Yes }
+    { 66  ;   ;Reversed Entry No.  ;Integer       ;TableRelation="Bank Account Ledger Entry";
+                                                   CaptionML=[DEU=Stornierter Posten Lfd. Nr.;
+                                                              ENU=Reversed Entry No.];
+                                                   BlankZero=Yes }
+    { 70  ;   ;Check Ledger Entries;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Check Ledger Entry" WHERE (Bank Account Ledger Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Scheckposten;
+                                                              ENU=Check Ledger Entries] }
+    { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   OnLookup=BEGIN
+                                                              ShowDimensions;
+                                                            END;
+
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
+                                                              ENU=Dimension Set ID];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Bank Account No.,Posting Date           ;SumIndexFields=Amount,Amount (LCY),Debit Amount,Credit Amount,Debit Amount (LCY),Credit Amount (LCY) }
+    {    ;Bank Account No.,Open                    }
+    {    ;Document Type,Bank Account No.,Posting Date;
+                                                   SumIndexFields=Amount;
+                                                   MaintainSQLIndex=No }
+    {    ;Document No.,Posting Date                }
+    {    ;Transaction No.                          }
+    { No ;Bank Account No.,Global Dimension 1 Code,Global Dimension 2 Code,Posting Date;
+                                                   SumIndexFields=Amount,Amount (LCY),Debit Amount,Credit Amount,Debit Amount (LCY),Credit Amount (LCY) }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Entry No.,Description,Bank Account No.,Posting Date,Document Type,Document No. }
+  }
+  CODE
+  {
+    VAR
+      DimMgt@1000 : Codeunit 408;
+
+    PROCEDURE ShowDimensions@1();
+    BEGIN
+      DimMgt.ShowDimensionSet("Dimension Set ID",STRSUBSTNO('%1 %2',TABLECAPTION,"Entry No."));
+    END;
+
+    PROCEDURE CopyFromGenJnlLine@3(GenJnlLine@1000 : Record 81);
+    BEGIN
+      "Bank Account No." := GenJnlLine."Account No.";
+      "Posting Date" := GenJnlLine."Posting Date";
+      "Document Date" := GenJnlLine."Document Date";
+      "Document Type" := GenJnlLine."Document Type";
+      "Document No." := GenJnlLine."Document No.";
+      "External Document No." := GenJnlLine."External Document No.";
+      Description := GenJnlLine.Description;
+      "Global Dimension 1 Code" := GenJnlLine."Shortcut Dimension 1 Code";
+      "Global Dimension 2 Code" := GenJnlLine."Shortcut Dimension 2 Code";
+      "Dimension Set ID" := GenJnlLine."Dimension Set ID";
+      "Our Contact Code" := GenJnlLine."Salespers./Purch. Code";
+      "Source Code" := GenJnlLine."Source Code";
+      "Journal Batch Name" := GenJnlLine."Journal Batch Name";
+      "Reason Code" := GenJnlLine."Reason Code";
+      "Currency Code" := GenJnlLine."Currency Code";
+      "User ID" := USERID;
+      "Bal. Account Type" := GenJnlLine."Bal. Account Type";
+      "Bal. Account No." := GenJnlLine."Bal. Account No.";
+    END;
+
+    PROCEDURE UpdateDebitCredit@2(Correction@1000 : Boolean);
+    BEGIN
+      IF (Amount > 0) AND (NOT Correction) OR
+         (Amount < 0) AND Correction
+      THEN BEGIN
+        "Debit Amount" := Amount;
+        "Credit Amount" := 0;
+        "Debit Amount (LCY)" := "Amount (LCY)";
+        "Credit Amount (LCY)" := 0;
+      END ELSE BEGIN
+        "Debit Amount" := 0;
+        "Credit Amount" := -Amount;
+        "Debit Amount (LCY)" := 0;
+        "Credit Amount (LCY)" := -"Amount (LCY)";
+      END;
+    END;
+
+    PROCEDURE IsApplied@4() IsApplied : Boolean;
+    VAR
+      CheckLedgerEntry@1000 : Record 272;
+    BEGIN
+      CheckLedgerEntry.SETRANGE("Bank Account No.","Bank Account No.");
+      CheckLedgerEntry.SETRANGE("Bank Account Ledger Entry No.","Entry No.");
+      CheckLedgerEntry.SETRANGE(Open,TRUE);
+      CheckLedgerEntry.SETRANGE("Statement Status",CheckLedgerEntry."Statement Status"::"Check Entry Applied");
+      CheckLedgerEntry.SETFILTER("Statement No.",'<>%1','');
+      CheckLedgerEntry.SETFILTER("Statement Line No.",'<>%1',0);
+      IsApplied := NOT CheckLedgerEntry.ISEMPTY;
+
+      IsApplied := IsApplied OR
+        (("Statement Status" = "Statement Status"::"Bank Acc. Entry Applied") AND
+         ("Statement No." <> '') AND ("Statement Line No." <> 0));
+
+      EXIT(IsApplied);
+    END;
+
+    PROCEDURE SetStyle@5() : Text;
+    BEGIN
+      IF IsApplied THEN
+        EXIT('Favorable');
+
+      EXIT('');
+    END;
+
+    PROCEDURE SetFilterBankAccNoOpen@6(BankAccNo@1000 : Code[20]);
+    BEGIN
+      RESET;
+      SETCURRENTKEY("Bank Account No.",Open);
+      SETRANGE("Bank Account No.",BankAccNo);
+      SETRANGE(Open,TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,180 @@
+﻿OBJECT Table 5531 Inventory Page Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerseitendaten;
+               ENU=Inventory Page Data];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   Editable=No }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.];
+                                                   Editable=No }
+    { 3   ;   ;Period Type         ;Option        ;CaptionML=[DEU=Periodentyp;
+                                                              ENU=Period Type];
+                                                   OptionCaptionML=[DEU=Tag,Woche,Monat,Quartal,Jahr;
+                                                                    ENU=Day,Week,Month,Quarter,Year];
+                                                   OptionString=Day,Week,Month,Quarter,Year;
+                                                   Editable=No }
+    { 4   ;   ;Period Start        ;Date          ;CaptionML=[DEU=Periodenanfang;
+                                                              ENU=Period Start];
+                                                   Editable=No }
+    { 5   ;   ;Period End          ;Date          ;CaptionML=[DEU=Periodenende;
+                                                              ENU=Period End];
+                                                   Editable=No }
+    { 6   ;   ;Period No.          ;Integer       ;CaptionML=[DEU=Periodennr.;
+                                                              ENU=Period No.];
+                                                   Editable=No }
+    { 7   ;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
+                                                              ENU=Level];
+                                                   Editable=No }
+    { 9   ;   ;Source Line ID      ;RecordID      ;CaptionML=[DEU=Herkunftszeilen-ID;
+                                                              ENU=Source Line ID];
+                                                   Editable=No }
+    { 10  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   Editable=No }
+    { 11  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code];
+                                                   Editable=No }
+    { 12  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code];
+                                                   Editable=No }
+    { 13  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 14  ;   ;Availability Date   ;Date          ;CaptionML=[DEU=Verfügbarkeitsdatum;
+                                                              ENU=Availability Date];
+                                                   Editable=No }
+    { 15  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Einkauf,Verkauf,Eink.-Reklamation,Verkaufsrücksendung,Umlagerung,Komponente,Fertigung,Service,Projekt,Planung,Rahmenauftrag,Plan,Plan wiederherstellen,Montageauftrag,Montagekomponente";
+                                                                    ENU=" ,Purchase,Sale,Purch. Return,Sales Return,Transfer,Component,Production,Service,Job,Forecast,Blanket Sales Order,Plan,Plan Revert,Assembly Order,Assembly Component"];
+                                                   OptionString=[ ,Purchase,Sale,Purch. Return,Sales Return,Transfer,Component,Production,Service,Job,Forecast,Blanket Sales Order,Plan,Plan Revert,Assembly Order,Assembly Component];
+                                                   Editable=No }
+    { 16  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 19  ;   ;Source              ;Text50        ;CaptionML=[DEU=Herkunft;
+                                                              ENU=Source];
+                                                   Editable=No }
+    { 20  ;   ;Remaining Quantity (Base);Decimal  ;CaptionML=[DEU=Restmenge (Basis);
+                                                              ENU=Remaining Quantity (Base)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 21  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+                                                              ENU=Positive];
+                                                   Editable=No }
+    { 22  ;   ;Gross Requirement   ;Decimal       ;CaptionML=[DEU=Bruttobedarf;
+                                                              ENU=Gross Requirement];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 23  ;   ;Scheduled Receipt   ;Decimal       ;CaptionML=[DEU=Geplanter Zugang;
+                                                              ENU=Scheduled Receipt];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 24  ;   ;Forecast            ;Decimal       ;CaptionML=[DEU=Absatzplanung;
+                                                              ENU=Forecast];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 25  ;   ;Remaining Forecast  ;Decimal       ;CaptionML=[DEU=Restliche Planung;
+                                                              ENU=Remaining Forecast];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 26  ;   ;Action Message Qty. ;Decimal       ;CaptionML=[DEU=Ereignismeldungsmenge;
+                                                              ENU=Action Message Qty.];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 29  ;   ;Action Message      ;Option        ;CaptionML=[DEU=Ereignismeldung;
+                                                              ENU=Action Message];
+                                                   OptionCaptionML=[DEU=" ,Neu,Menge ändern,Neu berechnen,Neu berechnen & Menge ändern,Stornieren";
+                                                                    ENU=" ,New,Change Qty.,Reschedule,Resched. & Chg. Qty.,Cancel"];
+                                                   OptionString=[ ,New,Change Qty.,Reschedule,Resched. & Chg. Qty.,Cancel];
+                                                   Editable=No }
+    { 30  ;   ;Source Document ID  ;RecordID      ;CaptionML=[DEU=Herkunftsbeleg-ID;
+                                                              ENU=Source Document ID];
+                                                   Editable=No }
+    { 31  ;   ;Attached to Line No.;Integer       ;CaptionML=[DEU=Gehört zu Zeilennr.;
+                                                              ENU=Attached to Line No.];
+                                                   Editable=No }
+    { 34  ;   ;Ref. Order No.      ;Code20        ;CaptionML=[DEU=Ref.-Nr.;
+                                                              ENU=Ref. Order No.];
+                                                   Editable=No }
+    { 36  ;   ;Projected Inventory ;Decimal       ;CaptionML=[DEU=Voraussichtlicher Lagerbestand;
+                                                              ENU=Projected Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 37  ;   ;Forecasted Projected Inventory;Decimal;
+                                                   CaptionML=[DEU=Geplanter voraussichtlicher Lagerbestand;
+                                                              ENU=Forecasted Projected Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 38  ;   ;Suggested Projected Inventory;Decimal;
+                                                   CaptionML=[DEU=Vorgeschlagener voraussichtlicher Lagerbestand;
+                                                              ENU=Suggested Projected Inventory];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 39  ;   ;Reserved Requirement;Decimal       ;CaptionML=[DEU=Reservierter Bedarf;
+                                                              ENU=Reserved Requirement];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 40  ;   ;Reserved Receipt    ;Decimal       ;CaptionML=[DEU=Reservierter Zugang;
+                                                              ENU=Reserved Receipt];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Line No.                                 }
+    {    ;Code,Line No.                           ;Clustered=Yes }
+    {    ;Period Start,Line No.                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE UpdateInventorys@1(VAR RunningInventory@1000 : Decimal;VAR RunningInventoryForecast@1003 : Decimal;VAR RunningInventorySuggestion@1004 : Decimal);
+    BEGIN
+      "Projected Inventory" :=
+        RunningInventory +
+        ("Gross Requirement" - "Reserved Requirement") + ("Scheduled Receipt" - "Reserved Receipt");
+      "Forecasted Projected Inventory" :=
+        RunningInventoryForecast + "Remaining Forecast" +
+        ("Gross Requirement" - "Reserved Requirement") + ("Scheduled Receipt" - "Reserved Receipt");
+      "Suggested Projected Inventory" :=
+        RunningInventorySuggestion + "Action Message Qty." + "Remaining Forecast" +
+        ("Gross Requirement" - "Reserved Requirement") + ("Scheduled Receipt" - "Reserved Receipt");
+      IF Level = 1 THEN BEGIN
+        RunningInventory := "Projected Inventory";
+        RunningInventoryForecast := "Forecasted Projected Inventory";
+        RunningInventorySuggestion := "Suggested Projected Inventory"
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

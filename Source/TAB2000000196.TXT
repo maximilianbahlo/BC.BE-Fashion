@@ -1,0 +1,57 @@
+﻿OBJECT Table 2000000196 Object Options
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Objektoptionen;
+               ENU=Object Options];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Parameter Name      ;Text50        ;CaptionML=[DEU=Parametername;
+                                                              ENU=Parameter Name] }
+    { 2   ;   ;Object ID           ;Integer       ;CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID] }
+    { 3   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=,,,Bericht,,,XMLport;
+                                                                    ENU=,,,Report,,,XMLport];
+                                                   OptionString=,,,Report,,,XMLport }
+    { 4   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Unternehmensname;
+                                                              ENU=Company Name] }
+    { 5   ;   ;User Name           ;Code50        ;CaptionML=[DEU=Benutzername;
+                                                              ENU=User Name] }
+    { 6   ;   ;Option Data         ;BLOB          ;CaptionML=[DEU=Optionsdaten;
+                                                              ENU=Option Data];
+                                                   SubType=User-Defined }
+    { 7   ;   ;Public Visible      ;Boolean       ;CaptionML=[DEU=Öffentlich sichtbar;
+                                                              ENU=Public Visible] }
+    { 8   ;   ;Temporary           ;Boolean       ;CaptionML=[DEU=Temporär;
+                                                              ENU=Temporary] }
+    { 9   ;   ;Created By          ;Code50        ;CaptionML=[DEU=Erstellt von;
+                                                              ENU=Created By] }
+  }
+  KEYS
+  {
+    {    ;Parameter Name,Object ID,Object Type,User Name,Company Name;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Parameter Name                           }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

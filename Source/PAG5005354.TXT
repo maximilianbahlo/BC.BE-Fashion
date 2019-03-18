@@ -1,0 +1,188 @@
+﻿OBJECT Page 5005354 Phys. Inventory Recording
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventurerfassung;
+               ENU=Phys. Inventory Recording];
+    SourceTable=Table5005352;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140025 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Erfa&ssung;
+                                 ENU=&Recording];
+                      Image=Document }
+      { 1140027 ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5005366;
+                      RunPageLink=Document Type=CONST(Recording),
+                                  Order No.=FIELD(Order No.),
+                                  Recording No.=FIELD(Recording No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140028 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1140029 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erfassungszeilen e&xportieren;
+                                 ENU=E&xport Recording Lines];
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PhysInvtRecordingHeader.COPY(Rec);
+
+                                 ExportPhysInvtRecLines2.Def(PhysInvtRecordingHeader);
+                                 ExportPhysInvtRecLines2.IMPORTFILE := FALSE;
+                                 ExportPhysInvtRecLines2.RUN;
+                                 CLEAR(ExportPhysInvtRecLines2);
+                               END;
+                                }
+      { 1140030 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Erfassungszeilen i&mportieren;
+                                 ENU=I&mport Recording Lines];
+                      Promoted=Yes;
+                      Image=Import;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PhysInvtRecordingHeader.COPY(Rec);
+
+                                 ImportPhysInvtRecLines2.Def(PhysInvtRecordingHeader);
+                                 ImportPhysInvtRecLines2.IMPORTFILE := TRUE;
+                                 ImportPhysInvtRecLines2.RUN;
+                                 CLEAR(ImportPhysInvtRecLines2);
+                               END;
+                                }
+      { 1140031 ;2   ;Separator  }
+      { 1140034 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Bee&nden;
+                                 ENU=Fi&nish];
+                      RunObject=Codeunit 5005350;
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process }
+      { 1140035 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Reo&pen];
+                      RunObject=Codeunit 5005352;
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process }
+      { 1140036 ;1   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PrintDocumentComfort.PhysInvtRecPrint(Rec,TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140014;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nr. des Inventurauftragskopfes an, die mit der Inventurerfassung verknüpft ist.;
+                           ENU=Specifies the physical inventory header number that is linked to the physical inventory recording.];
+                SourceExpr="Order No." }
+
+    { 1140016;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die der Inventurerfassung zugeordnet wird, wenn Sie einem Inventurauftrag eine Inventurerfassung zuordnen.;
+                           ENU=Specifies a number that is assigned to the physical inventory recording, when you link a physical inventory recording to a physical inventory order.];
+                SourceExpr="Recording No." }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Inventurerfassung an.;
+                           ENU=Specifies the description of the inventory recording.];
+                SourceExpr=Description }
+
+    { 1140012;2;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Artikel während der Inventur gezählt werden sollen.;
+                           ENU=Specifies the code of the location where the items should be counted during physical inventory.];
+                SourceExpr="Location Code" }
+
+    { 1140002;2;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung der Inventurerfassung verantwortlich ist.;
+                           ENU=Specifies the code of the person responsible for performing this physical inventory recording.];
+                SourceExpr="Person Responsible" }
+
+    { 1140010;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Inventurerfassung offen oder erledigt ist.;
+                           ENU=Specifies if the physical inventory recording is open or finished.];
+                SourceExpr=Status }
+
+    { 1140008;2;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die die Inventur durchgeführt hat.;
+                           ENU=Specifies the User ID of the person who performed the physical inventory.];
+                SourceExpr="Person Recorded" }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Inventur durchgeführt wurde.;
+                           ENU=Specifies the date when the physical inventory was taken.];
+                SourceExpr="Date Recorded" }
+
+    { 1140006;2;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Inventur durchgeführt wurde.;
+                           ENU=Specifies the time when physical inventory was taken.];
+                SourceExpr="Time Recorded" }
+
+    { 1140021;2;Field     ;
+                ToolTipML=[DEU=Gibt möglichst an, ob bei der Erfassung auch Zeilen erfasst werden dürfen, deren Werte in den vier Feldern "Artikelnr.", "Variantencode", "Lagerortcode" und "Lagerplatzcode" in keiner Inventurauftragszeile enthalten sind.;
+                           ENU=Specifies, if possible, to record lines for this physical inventory recording, if the contents of the four fields, Item No., Variant Code, Location Code, and Bin Code, do not exist in some physical inventory order line.];
+                SourceExpr="Recording without order permit" }
+
+    { 1140024;1;Part      ;
+                Name=Lines;
+                SubPageView=SORTING(Order No.,Recording No.,Line No.);
+                SubPageLink=Order No.=FIELD(Order No.),
+                            Recording No.=FIELD(Recording No.);
+                PagePartID=Page5005356 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PhysInvtRecordingHeader@1140000 : Record 5005352;
+      PrintDocumentComfort@1140001 : Codeunit 5005396;
+      ExportPhysInvtRecLines2@1461000 : XMLport 5005350;
+      ImportPhysInvtRecLines2@1461001 : XMLport 5005351;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,45 @@
+﻿OBJECT Page 6506 Item Tracking Comments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelverfolgungsbemerkungen;
+               ENU=Item Tracking Comments];
+    LinksAllowed=No;
+    SourceTable=Table6506;
+    DelayedInsert=Yes;
+    PageType=List;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ein Datum zum Verweisen auf die Bemerkung an.;
+                           ENU=Specifies a date to reference the comment.];
+                SourceExpr=Date }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelverfolgungsbemerkung an.;
+                           ENU=Specifies the item tracking comment.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,638 @@
+﻿OBJECT Page 118 General Ledger Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Finanzbuchhaltung Einrichtung;
+               ENU=General Ledger Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table98;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Prozess,Bericht,Allgemein,Buchung,MwSt.,Bank,Buch.-Blattvorlagen;
+                                ENU=New,Process,Report,General,Posting,VAT,Bank,Journal Templates];
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 42      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 44      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=M;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Globale Dimensionen ändern;
+                                 ENU=Change Global Dimensions];
+                      ToolTipML=[DEU=Ändern Sie entweder eine oder beide der globalen Dimensionen.;
+                                 ENU=Change either one or both of the global dimensions.];
+                      ApplicationArea=#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ChangeDimensions;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Change Global Dimensions");
+                               END;
+                                }
+      { 2       ;2   ;Action    ;
+                      CaptionML=[DEU=Za&hlungstoleranz ändern;
+                                 ENU=Change Payment &Tolerance];
+                      ToolTipML=[DEU=Ändern Sie entweder die maximale Zahlungstoleranz oder die Zahlungstoleranz in Prozent und die Filter nach Währung.;
+                                 ENU=Change either or both the maximum payment tolerance and the payment tolerance percentage and filters by currency.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ChangePaymentTolerance;
+                      OnAction=VAR
+                                 Currency@1002 : Record 4;
+                                 ChangePmtTol@1000 : Report 34;
+                               BEGIN
+                                 Currency.INIT;
+                                 ChangePmtTol.SetCurrency(Currency);
+                                 ChangePmtTol.RUNMODAL;
+                               END;
+                                }
+      { 13      ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 53      ;1   ;Action    ;
+                      CaptionML=[DEU=Buchhaltungsperioden;
+                                 ENU=Accounting Periods];
+                      ToolTipML=[DEU=Richtet die Anzahl der Buchhaltungsperioden, z. B. 12 Perioden (monatlich), im Geschäftsjahr ein, und gibt an, mit welcher Periode das neue Geschäftsjahr beginnt.;
+                                 ENU=Set up the number of accounting periods, such as 12 monthly periods, within the fiscal year and specify which period is the start of the new fiscal year.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 100;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AccountingPeriods;
+                      PromotedCategory=Category4 }
+      { 52      ;1   ;Action    ;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Richtet Dimensionen ein, wie etwa einen Bereich, ein Projekt oder eine Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=Set up dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 536;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Category4 }
+      { 50      ;1   ;Action    ;
+                      CaptionML=[DEU=Benutzer Einrichtung;
+                                 ENU=User Setup];
+                      ToolTipML=[DEU=Benutzer einrichten, um den Zugriff zum Buchen in die Finanzbuchhaltung zu beschränken;
+                                 ENU=Set up users to restrict access to post to the general ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 119;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UserSetup;
+                      PromotedCategory=Category4 }
+      { 48      ;1   ;Action    ;
+                      CaptionML=[DEU=Cashfloweinrichtung;
+                                 ENU=Cash Flow Setup];
+                      ToolTipML=[DEU=Richten Sie die Konten ein, in denen Cashflow-Zahlen für Verkäufe, Einkäufe und Anlagenbuchungen gespeichert werden.;
+                                 ENU=Set up the accounts where cash flow figures for sales, purchase, and fixed-asset transactions are stored.];
+                      RunObject=Page 846;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CashFlowSetup;
+                      PromotedCategory=Category4 }
+      { 46      ;1   ;Action    ;
+                      CaptionML=[DEU=Einrichtung Bankexport/-import;
+                                 ENU=Bank Export/Import Setup];
+                      ToolTipML=[DEU=Richten Sie die Formate zum Exportieren von Kreditorenzahlungen und zum Importieren von Bankauszügen ein.;
+                                 ENU=Set up the formats for exporting vendor payments and for importing bank statements.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1200;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Category7 }
+      { 45      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Sachbuchung;
+                                 ENU=General Ledger Posting] }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=Buchungsmatrix Einrichtung;
+                                 ENU=General Posting Setup];
+                      ToolTipML=[DEU=Richten Sie Kombinationen aus Geschäftsbuchungs- und Produktbuchungsgruppen durch Angabe von Kontonummern für Buchungen von Einkaufs- und Verkaufstransaktionen ein.;
+                                 ENU=Set up combinations of general business and general product posting groups by specifying account numbers for posting of sales and purchase transactions.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 314;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GeneralPostingSetup;
+                      PromotedCategory=Category5 }
+      { 39      ;2   ;Action    ;
+                      CaptionML=[DEU=Geschäftsbuchungsgruppen;
+                                 ENU=Gen. Business Posting Groups];
+                      ToolTipML=[DEU=Richten Sie die Handelstypbuchungsgruppen ein, die Sie Debitoren- und Kreditorenkarten zuordnen, um Transaktionen mit dem entsprechenden Sachkonto zu verknüpfen.;
+                                 ENU=Set up the trade-type posting groups that you assign to customer and vendor cards to link transactions with the appropriate general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 312;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GeneralPostingSetup;
+                      PromotedCategory=Category5 }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=Produktbuchungsgruppen;
+                                 ENU=Gen. Product Posting Groups];
+                      ToolTipML=[DEU=Richten Sie die Artikelartbuchungsgruppen ein, die Sie Debitoren- und Kreditorenkarten zuordnen, um Transaktionen mit dem entsprechenden Sachkonto zu verknüpfen.;
+                                 ENU=Set up the item-type posting groups that you assign to customer and vendor cards to link transactions with the appropriate general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 313;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GeneralPostingSetup;
+                      PromotedCategory=Category5 }
+      { 35      ;1   ;ActionGroup;
+                      CaptionML=[DEU=MwSt.-Buchung;
+                                 ENU=VAT Posting] }
+      { 33      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Buchungsmatrix Einr.;
+                                 ENU=VAT Posting Setup];
+                      ToolTipML=[DEU=Richten Sie ein, wie die Steuer in die Finanzbuchhaltung gebucht werden muss.;
+                                 ENU=Set up how tax must be posted to the general ledger.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 472;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=VATPostingSetup;
+                      PromotedCategory=Category6 }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppen;
+                                 ENU=VAT Business Posting Groups];
+                      ToolTipML=[DEU=Richten Sie die Handelstypbuchungsgruppen ein, die Sie Debitoren- und Kreditorenkarten zuordnen, um MwSt.-Beträge mit dem entsprechenden Sachkonto zu verknüpfen.;
+                                 ENU=Set up the trade-type posting groups that you assign to customer and vendor cards to link VAT amounts with the appropriate general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 470;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=VATPostingSetup;
+                      PromotedCategory=Category6 }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Produktbuchungsgruppen;
+                                 ENU=VAT Product Posting Groups];
+                      ToolTipML=[DEU=Richten Sie die Artikelartbuchungsgruppen ein, die Sie Debitoren- und Kreditorenkarten zuordnen, um MwSt.-Beträge mit dem entsprechenden Sachkonto zu verknüpfen.;
+                                 ENU=Set up the item-type posting groups that you assign to customer and vendor cards to link VAT amounts with the appropriate general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 471;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=VATPostingSetup;
+                      PromotedCategory=Category6 }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Bericht - Einrichtung;
+                                 ENU=VAT Report Setup];
+                      ToolTipML=[DEU=Richten Sie Nummernserien und Optionen für den Bericht ein, den Sie regelmäßig an die Behörden zum Deklarieren der MwSt. senden.;
+                                 ENU=Set up number series and options for the report that you periodically send to the authorities to declare your VAT.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 743;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=VATPostingSetup;
+                      PromotedCategory=Category6 }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bankbuchung;
+                                 ENU=Bank Posting] }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkontobuchungsgruppen;
+                                 ENU=Bank Account Posting Groups];
+                      ToolTipML=[DEU=Richtet Buchungsgruppen ein, sodass Zahlungen auf und von jedem Bankkonto auf das angegebene Sachkonto gebucht werden.;
+                                 ENU=Set up posting groups, so that payments in and out of each bank account are posted to the specified general ledger account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 373;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Category7 }
+      { 20      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Buch.-Blattvorlagen;
+                                 ENU=Journal Templates] }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Fibu Buch.-Blattvorlagen;
+                                 ENU=General Journal Templates];
+                      ToolTipML=[DEU=Richten Sie Vorlagen für die für Buchhaltungsaufgaben verwendeten Buch.-Blätter ein. Mithilfe von Vorlagen können Sie in einem Buch.-Blattfenster arbeiten, das für einen bestimmten Zweck erstellt wurde.;
+                                 ENU=Set up templates for the journals that you use for bookkeeping tasks. Templates allow you to work in a journal window that is designed for a specific purpose.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 101;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=JournalSetup;
+                      PromotedCategory=Category8 }
+      { 17      ;2   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung Vorlagen;
+                                 ENU=VAT Statement Templates];
+                      ToolTipML=[DEU=Richten Sie die Berichte ein, die Sie zum Abrechnen der MwSt. und für die Berichterstattung an die Zoll- und Steuerbehörden verwenden.;
+                                 ENU=Set up the reports that you use to settle VAT and report to the customs and tax authorities.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 318;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=VATStatement;
+                      PromotedCategory=Category8 }
+      { 15      ;2   ;Action    ;
+                      CaptionML=[DEU=Intrastat-Vorlagen;
+                                 ENU=Intrastat Templates];
+                      ToolTipML=[DEU=Legen Sie fest, wie Buch.-Blätter für Intrastat-Berichte eingerichtet und nachverfolgt werden sollen.;
+                                 ENU=Define how you want to set up and keep track of journals to report Intrastat.];
+                      RunObject=Page 325;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Template;
+                      PromotedCategory=Category8 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das früheste Datum an, an dem Buchungen an den Mandanten zulässig sind.;
+                           ENU=Specifies the earliest date on which posting to the company is allowed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Posting From" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem Buchungen an den Mandanten zulässig sind.;
+                           ENU=Specifies the last date on which posting to the company is allowed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow Posting To" }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Zeitaufwand des Benutzers vom Programm erfasst wird. Aktivieren Sie das Feld, wenn die Zeit für jeden Benutzer erfasst werden soll.;
+                           ENU=Specifies whether the program will register the user's time usage. Place a check mark in the field if you want the program to register time for each user.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Register Time";
+                Importance=Additional }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Format an, in dem Adressen auf Ausdrucken angezeigt werden müssen.;
+                           ENU=Specifies the format in which addresses must appear on printouts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Local Address Format" }
+
+    { 73  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, an welcher Stelle in einer Postanschrift der Name der Kontaktperson erscheinen soll.;
+                           ENU=Specifies where you want the contact name to appear in mailing addresses.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Local Cont. Addr. Format";
+                Importance=Additional }
+
+    { 77  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Intervallgröße beim Runden von Beträgen in Ihrer Landeswährung an. In der Tabelle "Währung" können Sie auch für jede Währung eine eigene Rechnungsrundung angeben.;
+                           ENU=Specifies the size of the interval to be used when rounding amounts in your local currency. You can also specify invoice rounding for each currency in the Currency table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inv. Rounding Precision (LCY)" }
+
+    { 75  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Rechnungsbetrag auf- oder abgerundet wird. Die Anwendung verwendet diese Informationen zusammen mit dem Rundungsintervall, das Sie im Feld "Rechnungsrundungspräz. (MW)" angegeben haben.;
+                           ENU=Specifies whether an invoice amount will be rounded up or down. The program uses this information together with the interval for rounding that you have specified in the Inv. Rounding Precision (LCY) field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Inv. Rounding Type (LCY)" }
+
+    { 55  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob und wann Sachkonten gelöscht werden können. Wenn Sie ein Datum eingeben, können Sachkonten mit Posten an oder nach diesem Datum nicht gelöscht werden.;
+                           ENU=Specifies if and when general ledger accounts can be deleted. If you enter a date, G/L accounts with entries on or after this date cannot be deleted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Allow G/L Acc. Deletion Before";
+                Importance=Additional }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass in Einrichtungstabellen verwendete Sachkonten vor dem Löschen geschützt werden sollen.;
+                           ENU=Specifies that you want the program to protect G/L accounts that are used in setup tables from being deleted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Check G/L Account Usage";
+                Importance=Additional }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Mandantenwährung eine EWU-Währung ist.;
+                           ENU=Specifies whether LCY is an EMU currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="EMU Currency";
+                Importance=Additional }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Mandantenwährung an.;
+                           ENU=Specifies the currency code for LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="LCY Code" }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Symbol für diese Währung fest, das auf Schecks und in Diagrammen angezeigt werden soll: $ für USD, CAD oder MXP.;
+                           ENU=Specifies the symbol for this currency that you wish to appear on checks and charts, $ for USD, CAD or MXP for example.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Local Currency Symbol" }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Skonto auf Grundlage von Beträgen berechnet wird, die MwSt. enthalten oder ausschließen.;
+                           ENU=Specifies whether the payment discount is calculated based on amounts including or excluding VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pmt. Disc. Excl. VAT";
+                Importance=Additional }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Steuerbeträge neu berechnet werden sollen, wenn Sie Zahlungen buchen, die Skonti auslösen.;
+                           ENU=Specifies whether to recalculate tax amounts when you post payments that trigger payment discounts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Adjust for Payment Disc.";
+                Importance=Additional }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob unrealisierte MwSt. verarbeitet wird.;
+                           ENU=Specifies whether to handle unrealized VAT.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unrealized VAT";
+                Importance=Additional }
+
+    { 86  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie Sie unrealisierte MwSt. für Vorauszahlungen verarbeiten möchten.;
+                           ENU=Specifies how you want to handle unrealized VAT on prepayments.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Prepayment Unrealized VAT";
+                Importance=Additional }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die maximale erlaubte MwSt.-Korrektur für die Landeswährung an.;
+                           ENU=Specifies the maximum VAT correction amount allowed for the local currency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Max. VAT Difference Allowed";
+                Importance=Additional }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Anwendung die MwSt. bei der Berechnung für die Landeswährung rundet.;
+                           ENU=Specifies how the program will round VAT when calculated for the local currency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Rounding Type" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Bankkonten verwendet wird.;
+                           ENU=Specifies the code for the number series that will be used to assign numbers to bank accounts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Account Nos." }
+
+    { 1140010;2;Field     ;
+                ToolTipML=[DEU=Gibt den Nummernseriencode an, der zum Zuweisen von Nummern zur Umsatzsteuervoranmeldung verwendet wird.;
+                           ENU=Specifies the number series code used to assign numbers to sales VAT advance notifications.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales VAT Advance Notif. Nos." }
+
+    { 82  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, woher der Code für die MwSt.-Geschäftsbuchungsgruppe in einem Auftrag oder in einer Rechnung übernommen wird.;
+                           ENU=Specifies where the VAT Bus. Posting Group code on an order or invoice is copied from.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bill-to/Sell-to VAT Calc.";
+                Importance=Additional }
+
+    { 84  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass in Belege in Fremdwährung eine zusätzliche MwSt.-Angabe in Landeswährung eingefügt wird.;
+                           ENU=Specifies that an extra VAT specification in local currency will be included on documents in a foreign currency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Print VAT specification in LCY";
+                Importance=Additional }
+
+    { 1140006;2;Field     ;
+                ToolTipML=[DEU=Gibt einen Währungscode an, der nicht mehr verwendet wird.;
+                           ENU=Specifies a currency code that is not used anymore.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Currency Code For EURO" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Tabelle "Sachposten" während der Verkaufs-, Einkaufs- und Servicebuchungen gesperrt wird.;
+                           ENU=Specifies when the G/L Entry table should be locked during sales, purchase and service posting.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use Legacy G/L Entry Locking";
+                Importance=Additional }
+
+    { 1900309501;1;Group  ;
+                CaptionML=[DEU=Dimensionen;
+                           ENU=Dimensions] }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
+                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
+                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 1 an.;
+                           ENU=Specifies the code for Shortcut Dimension 1.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Importance=Additional }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 2 an.;
+                           ENU=Specifies the code for Shortcut Dimension 2.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Importance=Additional }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 3 an.;
+                           ENU=Specifies the code for Shortcut Dimension 3.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 3 Code";
+                Importance=Additional }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 4 an.;
+                           ENU=Specifies the code for Shortcut Dimension 4.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 4 Code";
+                Importance=Additional }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 5 an.;
+                           ENU=Specifies the code for Shortcut Dimension 5.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 5 Code";
+                Importance=Additional }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 6 an.;
+                           ENU=Specifies the code for Shortcut Dimension 6.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 6 Code";
+                Importance=Additional }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 7 an.;
+                           ENU=Specifies the code for Shortcut Dimension 7.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 7 Code";
+                Importance=Additional }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Shortcutdimension 8 an.;
+                           ENU=Specifies the code for Shortcut Dimension 8.];
+                ApplicationArea=#Suite;
+                SourceExpr="Shortcut Dimension 8 Code";
+                Importance=Additional }
+
+    { 1904488501;1;Group  ;
+                CaptionML=[DEU=Berichtswesen;
+                           ENU=Reporting] }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Kontenschemaname zum Generieren des Berichts "Bilanz" verwendet wird.;
+                           ENU=Specifies which account schedule name is used to generate the Balance Sheet report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Acc. Sched. for Balance Sheet" }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Kontenschemaname zum Generieren des Berichts "GuV" verwendet wird.;
+                           ENU=Specifies which account schedule name is used to generate the Income Statement report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Acc. Sched. for Income Stmt." }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Kontenschemaname zum Generieren des Berichts "Cashflowauszug" verwendet wird.;
+                           ENU=Specifies which account schedule name is used to generate the Cash Flow Statement report.];
+                SourceExpr="Acc. Sched. for Cash Flow Stmt" }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Kontenschemaname zum Generieren des Berichts "Nicht ausgeschüttete Gewinne" verwendet wird.;
+                           ENU=Specifies which account schedule name is used to generate the Retained Earnings report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Acc. Sched. for Retained Earn." }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Währung an, die im Anwendungsbereich "Finanzbuchhaltung" als zusätzliche Berichtswährung verwendet wird.;
+                           ENU=Specifies the currency that will be used as an additional reporting currency in the general ledger application area.];
+                SourceExpr="Additional Reporting Currency";
+                OnValidate=VAR
+                             Confirmed@1001 : Boolean;
+                           BEGIN
+                             IF "Additional Reporting Currency" <> xRec."Additional Reporting Currency" THEN BEGIN
+                               IF "Additional Reporting Currency" = '' THEN
+                                 Confirmed := CONFIRM(Text002,FALSE)
+                               ELSE
+                                 Confirmed := CONFIRM(Text003,FALSE);
+                               IF NOT Confirmed THEN
+                                 ERROR('');
+                             END;
+                           END;
+                            }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Konten für MwSt.-Buchung in der Tabelle "MwSt.-Buchungsmatrix Einr." bei Kursschwankungen angepasst werden.;
+                           ENU=Specifies how the accounts set up for VAT posting in the VAT Posting Setup table will be adjusted for exchange rate fluctuations.];
+                SourceExpr="VAT Exchange Rate Adjustment" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die URL des EU-Webdiensts an, der standardmäßig verwendet wird, um Mehrwertsteuernummern zu prüfen.;
+                           ENU=Specifies the URL of the EU web service that is used by default to verify VAT registration numbers.];
+                SourceExpr="VAT Reg. No. Validation URL" }
+
+    { 1904409301;1;Group  ;
+                CaptionML=[DEU=Ausgleich;
+                           ENU=Application] }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erlaubte Rundungsdifferenz an, wenn mit Posten in MW Posten in einer anderen Währung ausgeglichen werden sollen.;
+                           ENU=Specifies the rounding difference that will be allowed when you apply entries in LCY to entries in a different currency.];
+                SourceExpr="Appln. Rounding Precision" }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass jedes Mal eine Warnung erscheint, wenn ein Ausgleich vorgenommen wird, der im Zeitraum erfolgt, der in der Finanzbuchhaltung Einrichtung in den Feldern "Skontodatum" und "Skontotoleranzdatum" festgelegt wurde.;
+                           ENU=Specifies a warning will appear every time an application occurs between the dates specified in the Payment Discount Date field and the Pmt. Disc. Tolerance Date field in the General Ledger Setup table.];
+                SourceExpr="Pmt. Disc. Tolerance Warning" }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsmethode an, nach der Zahlungstoleranzen verbucht werden.;
+                           ENU=Specifies the posting method, which the program follows when posting a payment tolerance.];
+                SourceExpr="Pmt. Disc. Tolerance Posting" }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Tage an, die eine Zahlung oder Erstattung über dem Fälligkeitsdatum liegen kann und trotzdem Skonto gewährt wird.;
+                           ENU=Specifies the number of days that a payment or refund can pass the payment discount due date and still receive payment discount.];
+                SourceExpr="Payment Discount Grace Period";
+                OnValidate=VAR
+                             PaymentToleranceMgt@1000 : Codeunit 426;
+                           BEGIN
+                             IF CONFIRM(Text001,TRUE) THEN
+                               PaymentToleranceMgt.CalcGracePeriodCVLedgEntry("Payment Discount Grace Period");
+                           END;
+                            }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass eine Warnung erscheint, wenn ein Ausgleich einen Saldo innerhalb des Toleranzbereichs aufweist, den Sie im Feld "Maximale Zahlungstoleranz" in der Tabelle "Finanzbuchhaltung Einrichtung" angegeben haben.;
+                           ENU=Specifies a warning will appear when an application has a balance within the tolerance specified in the Max. Payment Tolerance field in the General Ledger Setup table.];
+                SourceExpr="Payment Tolerance Warning" }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Buchungsmethoden beim Buchen einer Zahlungstoleranz an.;
+                           ENU=Specifies the posting methods when posting a payment tolerance.];
+                SourceExpr="Payment Tolerance Posting" }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz an, um den die Zahlung oder die Erstattung von dem Betrag auf der Rechnung oder der Gutschrift abweichen darf.;
+                           ENU=Specifies the percentage that the payment or refund is allowed to be less than the amount on the invoice or credit memo.];
+                SourceExpr="Payment Tolerance %" }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den maximalen Betrag an, um den die Zahlung oder die Erstattung von dem Betrag auf der Rechnung oder der Gutschrift abweichen darf.;
+                           ENU=Specifies the maximum allowed amount that the payment or refund can differ from the amount on the invoice or credit memo.];
+                SourceExpr="Max. Payment Tolerance Amount" }
+
+    { 7   ;1   ;Group     ;
+                CaptionML=[DEU=Lohntransaktionsimport;
+                           ENU=Payroll Transaction Import];
+                Visible=FALSE;
+                GroupType=Group }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Format der Lohntransaktionsdatei an, die in das Fenster "Fibu Buch.-Blatt" importiert werden kann.;
+                           ENU=Specifies the format of the payroll transaction file that can be imported into the General Journal window.];
+                SourceExpr="Payroll Trans. Import Format";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1000 : TextConst 'DEU=Möchten Sie für jeden nicht gesperrten Debitor und Kreditor alle offenen Posten ändern?;ENU=Do you want to change all open entries for every customer and vendor that are not blocked?';
+      Text002@1002 : TextConst 'DEU=Wenn Sie die Berichtswährung löschen, werden zukünftige Sachposten nur in MW gebucht. Das Löschen der Berichtswährung wirkt sich nicht auf bereits gebuchte Sachposten aus.\\Möchten Sie die Berichtswährung wirklich löschen?;ENU=If you delete the additional reporting currency, future general ledger entries are posted in LCY only. Deleting the additional reporting currency does not affect already posted general ledger entries.\\Are you sure that you want to delete the additional reporting currency?';
+      Text003@1001 : TextConst 'DEU=Wenn Sie die Berichtswährung löschen, werden zukünftige Sachposten in der neuen Berichtswährung und in MW gebucht. Um die zusätzliche Berichtswährung zu aktivieren, wird ein Batchauftrag geöffnet. Das Ausführen dieses Batchauftrags führt dazu, dass bereits gebuchte Sachposten in der neuen Berichtswährung neu berechnet werden.\Posten werden in der Analyseansicht gelöscht, wenn die Sperre aufgehoben wird. Eine Aktualisierung ist erforderlich.\\Möchten Sie die zusätzliche Berichtswährung wirklich ändern?;ENU=If you change the additional reporting currency, future general ledger entries are posted in the new reporting currency and in LCY. To enable the additional reporting currency, a batch job opens, and running the batch job recalculates already posted general ledger entries in the new additional reporting currency.\Entries will be deleted in the Analysis View if it is unblocked, and an update will be necessary.\\Are you sure that you want to change the additional reporting currency?';
+
+    BEGIN
+    END.
+  }
+}
+

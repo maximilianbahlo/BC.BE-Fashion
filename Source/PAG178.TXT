@@ -1,0 +1,92 @@
+﻿OBJECT Page 178 Standard Vendor Purchase Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Standardkreditoreneinkaufscodes;
+               ENU=Standard Vendor Purchase Codes];
+    SourceTable=Table175;
+    DataCaptionFields=Vendor No.;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einkauf;
+                                 ENU=&Purchase];
+                      Image=Purchasing }
+      { 12      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Enthält den Standardeinkaufscode der Tabelle "Standardeinkaufscode".;
+                                 ENU=Specifies a standard purchase code from the Standard Purchase Code table.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 175;
+                      RunPageLink=Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      Scope=Repeater }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die Nummer des Kreditors an, dem der Standardeinkaufscode zugeordnet ist.;
+                           ENU=Specifies the number of the vendor to which the standard purchase code is assigned.];
+                SourceExpr="Vendor No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält den Standardeinkaufscode der Tabelle "Standardeinkaufscode".;
+                           ENU=Specifies a standard purchase code from the Standard Purchase Code table.];
+                ApplicationArea=#Suite;
+                SourceExpr=Code }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Standardeinkaufscodes an.;
+                           ENU=Specifies a description of the standard purchase code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelected@1(VAR StdVendPurchCode@1000 : Record 175);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(StdVendPurchCode);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

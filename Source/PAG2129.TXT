@@ -1,0 +1,92 @@
+﻿OBJECT Page 2129 O365 Export Invoices
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15052;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rechnungen exportieren;
+               ENU=Export Invoices];
+    PageType=List;
+    OnInit=BEGIN
+             Initialize;
+           END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Startdatum;
+                           ENU=Start Date];
+                ToolTipML=[DEU=Gibt das Startdatum des Zeitraums für die zu exportierenden Rechnungen an.;
+                           ENU=Specifies the starting date of the time period to export invoices];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=StartDate;
+                ShowMandatory=TRUE }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Enddatum;
+                           ENU=End Date];
+                ToolTipML=[DEU=Gibt das Enddatum des Zeitraums für die zu exportierenden Rechnungen an.;
+                           ENU=Specifies the ending date of the time period to export invoices];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=EndDate;
+                ShowMandatory=TRUE }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=E-Mail;
+                           ENU=Email];
+                ToolTipML=[DEU=Gibt den E-Mail-Empfänger für die exportierten Rechnungen an.;
+                           ENU=Specifies the email receipient for the exported invoices];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Email;
+                OnValidate=BEGIN
+                             MailManagement.CheckValidEmailAddress(Email);
+                           END;
+
+                ShowMandatory=TRUE }
+
+    { 6   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ExportInvoicesLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              O365ExportInvoicesEmail.ExportInvoicesToExcelandEmail(StartDate,EndDate,Email);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      MailManagement@1007 : Codeunit 9520;
+      O365ExportInvoicesEmail@1006 : Codeunit 2129;
+      StartDate@1000 : Date;
+      EndDate@1001 : Date;
+      Email@1002 : Text[80];
+      ExportInvoicesLbl@1004 : TextConst 'DEU=Rechnungen exportieren;ENU=Export Invoices';
+
+    LOCAL PROCEDURE Initialize@2();
+    VAR
+      O365EmailSetup@1000 : Record 2118;
+    BEGIN
+      StartDate := CALCDATE('<-CM>',WORKDATE);
+      EndDate := WORKDATE;
+      IF O365EmailSetup.FINDLAST THEN
+        Email := O365EmailSetup.Email;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

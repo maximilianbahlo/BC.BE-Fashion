@@ -1,0 +1,67 @@
+﻿OBJECT Table 1805 Encrypted Key/Value
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Verschlüsselter Schlüssel/Wert;
+               ENU=Encrypted Key/Value];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code50        ;CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key] }
+    { 2   ;   ;Value               ;BLOB          ;CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetValue@2() : Text;
+    VAR
+      EncryptionManagement@1000 : Codeunit 1266;
+      InStr@1001 : InStream;
+      Result@1002 : Text;
+    BEGIN
+      IF NOT Value.HASVALUE THEN
+        EXIT('');
+
+      CALCFIELDS(Value);
+      Value.CREATEINSTREAM(InStr);
+      InStr.READ(Result);
+
+      IF EncryptionManagement.IsEncryptionEnabled THEN
+        EXIT(EncryptionManagement.Decrypt(Result));
+
+      EXIT('');
+    END;
+
+    PROCEDURE InsertValue@1(NewValue@1000 : Text);
+    VAR
+      EncryptionManagement@1002 : Codeunit 1266;
+      OutStr@1001 : OutStream;
+      EncryptedText@1003 : Text;
+    BEGIN
+      // Encryption must be enabled on insert
+      EncryptedText := EncryptionManagement.Encrypt(NewValue);
+      Value.CREATEOUTSTREAM(OutStr);
+      OutStr.WRITE(EncryptedText);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

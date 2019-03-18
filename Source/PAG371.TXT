@@ -1,0 +1,479 @@
+﻿OBJECT Page 371 Bank Account List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bankkontenübersicht;
+               ENU=Bank Account List];
+    SourceTable=Table270;
+    PageType=List;
+    CardPageID=Bank Account Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bankauszugsservice;
+                                ENU=New,Process,Report,Bank Statement Service];
+    OnOpenPage=BEGIN
+                 ShowBankLinkingActions := StatementProvidersExist;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Check Report Name");
+                       GetOnlineFeedStatementStatus(OnlineFeedStatementStatus,Linked);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GetOnlineFeedStatementStatus(OnlineFeedStatementStatus,Linked);
+                           ShowBankLinkingActions := StatementProvidersExist;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 15      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bank&konto;
+                                 ENU=&Bank Acc.];
+                      Image=Bank }
+      { 17      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ToolTipML=[DEU=Zeigt statistische Informationen für den Datensatz an, wie etwa den Wert der gebuchten Posten.;
+                                 ENU=View statistical information, such as the value of posted entries, for the record.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 375;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 18      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Erstellen Sie einen Kommentar, der an das ausgewählte Bankkonto angehängt ist.;
+                                 ENU=Create a comment attached to the selected bank account.];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Bank Account),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 9       ;2   ;Action    ;
+                      Name=PositivePayExport;
+                      CaptionML=[DEU=Positive Pay-Export;
+                                 ENU=Positive Pay Export];
+                      ToolTipML=[DEU=Exportiert eine Positive Pay-Datei mit relevanten Zahlungsinformationen, die Sie als Referenz an die Bank senden, wenn Sie Zahlungen verarbeiten, um sicherzustellen, dass Ihre Bank nur geprüfte Schecks und Beträge einlöst.;
+                                 ENU=Export a Positive Pay file with relevant payment information that you then send to the bank for reference when you process payments to make sure that your bank only clears validated checks and amounts.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1233;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Visible=FALSE;
+                      Image=Export;
+                      PromotedCategory=Process }
+      { 22      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 84      ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
+                                 ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(270),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 21      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      ApplicationArea=#Suite;
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 BankAcc@1001 : Record 270;
+                                 DefaultDimMultiple@1002 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(BankAcc);
+                                 DefaultDimMultiple.SetMultiBankAcc(BankAcc);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 6       ;2   ;Action    ;
+                      CaptionML=[DEU=Saldo;
+                                 ENU=Balance];
+                      ToolTipML=[DEU=Zeigen Sie eine nach verschiedenen Perioden aufgeschlüsselte Zusammenfassung des Bankkontosaldos an.;
+                                 ENU=View a summary of the bank account balance at different periods.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 377;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
+                      Promoted=Yes;
+                      Image=Balance;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 7       ;2   ;Action    ;
+                      Name=Statements;
+                      CaptionML=[DEU=&Auszüge;
+                                 ENU=St&atements];
+                      ToolTipML=[DEU=Zeigen Sie gebuchte Bankauszüge und Abstimmungen an.;
+                                 ENU=View posted bank statements and reconciliations.];
+                      RunObject=Page 389;
+                      RunPageLink=Bank Account No.=FIELD(No.);
+                      Image=List }
+      { 19      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      RunObject=Page 372;
+                      RunPageView=SORTING(Bank Account No.)
+                                  ORDER(Descending);
+                      RunPageLink=Bank Account No.=FIELD(No.);
+                      Promoted=No;
+                      Image=BankAccountLedger;
+                      PromotedCategory=Process }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=S&checkposten;
+                                 ENU=Chec&k Ledger Entries];
+                      ToolTipML=[DEU=Zeigen Sie Scheckposten an, die aus dem Buchen von Transaktionen in einem Zahlungs-Buch.-Blatt für das relevante Bankkonto resultieren.;
+                                 ENU=View check ledger entries that result from posting transactions in a payment journal for the relevant bank account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 374;
+                      RunPageView=SORTING(Bank Account No.)
+                                  ORDER(Descending);
+                      RunPageLink=Bank Account No.=FIELD(No.);
+                      Image=CheckLedger }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Ko&ntakt;
+                                 ENU=C&ontact];
+                      ToolTipML=[DEU=Zeigt detaillierte Informationen über die Kontaktperson beim Debitor an oder bearbeitet diese.;
+                                 ENU=View or edit detailed information about the contact person at the customer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ContactPerson;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ShowContact;
+                               END;
+                                }
+      { 16      ;2   ;Action    ;
+                      Name=CreateNewLinkedBankAccount;
+                      CaptionML=[DEU=Neues verknüpftes Bankkonto erstellen;
+                                 ENU=Create New Linked Bank Account];
+                      ToolTipML=[DEU=Erstellen Sie ein neues Onlinebankkonto, das auf das ausgewählte Bankkonto verweist.;
+                                 ENU=Create a new online bank account to link to the selected bank account.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowBankLinkingActions;
+                      PromotedIsBig=Yes;
+                      Image=NewBank;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 BankAccount@1001 : Record 270;
+                               BEGIN
+                                 BankAccount.INIT;
+                                 BankAccount.LinkStatementProvider(BankAccount);
+                               END;
+                                }
+      { 11      ;2   ;Action    ;
+                      Name=LinkToOnlineBankAccount;
+                      CaptionML=[DEU=Verknüpfen mit Onlinebankkonto;
+                                 ENU=Link to Online Bank Account];
+                      ToolTipML=[DEU=Erstellen Sie vom ausgewählten Bankkonto einen Link zu einem Onlinebankkonto.;
+                                 ENU=Create a link to an online bank account from the selected bank account.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowBankLinkingActions;
+                      Enabled=NOT Linked;
+                      PromotedIsBig=Yes;
+                      Image=LinkAccount;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 VerifySingleSelection;
+                                 LinkStatementProvider(Rec);
+                               END;
+                                }
+      { 13      ;2   ;Action    ;
+                      Name=UnlinkOnlineBankAccount;
+                      CaptionML=[DEU=Verknüpfung mit Onlinebankkonto aufheben;
+                                 ENU=Unlink Online Bank Account];
+                      ToolTipML=[DEU=Entfernen Sie einen Link vom ausgewählten Bankkonto zu einem Onlinebankkonto.;
+                                 ENU=Remove a link to an online bank account from the selected bank account.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowBankLinkingActions;
+                      Enabled=Linked;
+                      PromotedIsBig=Yes;
+                      Image=UnLinkAccount;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 VerifySingleSelection;
+                                 UnlinkStatementProvider;
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      Name=UpdateBankAccountLinking;
+                      CaptionML=[DEU=Bankkontoverknüpfung aktualisieren;
+                                 ENU=Update Bank Account Linking];
+                      ToolTipML=[DEU=Verknüpft nicht verknüpfte Bankkonten mit den zugehörigen Bankkonten.;
+                                 ENU=Link any non-linked bank accounts to their related bank accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=ShowBankLinkingActions;
+                      PromotedIsBig=Yes;
+                      Image=MapAccounts;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 UpdateBankAccountLinking;
+                               END;
+                                }
+      { 24      ;2   ;Action    ;
+                      Name=AutomaticBankStatementImportSetup;
+                      CaptionML=[DEU=Setup für automatischen Bankauszugsimport;
+                                 ENU=Automatic Bank Statement Import Setup];
+                      ToolTipML=[DEU=Richten Sie die Informationen zum Importieren von Bankauszugsdateien ein.;
+                                 ENU=Set up the information for importing bank statement files.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 1269;
+                      RunPageOnRec=Yes;
+                      Promoted=Yes;
+                      Visible=ShowBankLinkingActions;
+                      Enabled=Linked;
+                      PromotedIsBig=Yes;
+                      Image=ElectronicBanking;
+                      PromotedCategory=Category4 }
+      { 5       ;2   ;Action    ;
+                      Name=PagePosPayEntries;
+                      CaptionML=[DEU="Positive Pay-Posten ";
+                                 ENU=Positive Pay Entries];
+                      ToolTipML=[DEU=Zeigt die Bankposten an, die mit Positive Pay-Transaktionen in Verbindung stehen.;
+                                 ENU=View the bank ledger entries that are related to Positive Pay transactions.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 1231;
+                      RunPageView=SORTING(Bank Account No.,Upload Date-Time)
+                                  ORDER(Descending);
+                      RunPageLink=Bank Account No.=FIELD(No.);
+                      Visible=FALSE;
+                      Image=CheckLedger }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1900670506;1 ;Action    ;
+                      CaptionML=[DEU=Sachkonto - Kontoblatt;
+                                 ENU=Detail Trial Balance];
+                      ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
+                                 ENU=View a detailed trial balance for selected checks.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 1404;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes }
+      { 1904208406;1 ;Action    ;
+                      CaptionML=[DEU=Scheckdetails;
+                                 ENU=Check Details];
+                      ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks an.;
+                                 ENU=View a detailed trial balance for selected checks.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 1406;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1902174606;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz nach Periode;
+                                 ENU=Trial Balance by Period];
+                      ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für ausgewählte Schecks innerhalb eines ausgewählten Zeitraums an.;
+                                 ENU=View a detailed trial balance for selected checks within a selected period.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 38;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes }
+      { 1904082706;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=Trial Balance];
+                      ToolTipML=[DEU=Zeigt ein detailliertes Kontoblatt für das ausgewählte Bankkonto an.;
+                                 ENU=View a detailed trial balance for the selected bank account.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 6;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 3       ;1   ;Action    ;
+                      CaptionML=[DEU=Bankkontoauszüge;
+                                 ENU=Bank Account Statements];
+                      ToolTipML=[DEU=Zeigt Auszüge für ausgewählte Bankkonten an. Der Bericht enthält für jede Banktransaktion eine Beschreibung, einen Ausgleichsbetrag, einen Auszugsbetrag und andere Daten.;
+                                 ENU=View statements for selected bank accounts. For each bank transaction, the report shows a description, an applied amount, a statement amount, and other information.];
+                      ApplicationArea=#Suite;
+                      RunObject=Report 1407;
+                      Image=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Bankkontos an.;
+                           ENU=Specifies the number of the bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Bank an, bei der das Bankkonto geführt wird.;
+                           ENU=Specifies the name of the bank where you have the bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Bankkonto-Verknüpfungsstatus;
+                           ENU=Bank Account Linking Status];
+                ToolTipML=[DEU=Legt fest, ob das Bankkonto über den Bankauszugsservice mit einem Onlinebankkonto verknüpft ist.;
+                           ENU=Specifies if the bank account is linked to an online bank account through the bank statement service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=OnlineFeedStatementStatus;
+                Visible=ShowBankLinkingActions;
+                Editable=FALSE }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 89  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
+                           ENU=Specifies the country/region code of the address.];
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 91  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer der Bank an, bei der Sie das Konto führen.;
+                           ENU=Specifies the telephone number of the bank where you have the bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phone No." }
+
+    { 93  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit der Adresse verbundene Faxnummer an.;
+                           ENU=Specifies the fax number associated with the address.];
+                SourceExpr="Fax No.";
+                Visible=FALSE }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Bankangestellten an, mit dem Sie in Zusammenhang mit diesem Bankkonto regelmäßig Kontakt aufnehmen.;
+                           ENU=Specifies the name of the bank employee regularly contacted in connection with this bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Contact }
+
+    { 105 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer an, die die Bank für das Bankkonto verwendet.;
+                           ENU=Specifies the number used by the bank for the bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Bank Account No.";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den SWIFT Code (internationaler Bankidentifizierungscode) der Bank an, wo Sie Ihr Konto haben.;
+                           ENU=Specifies the international bank identifier code (SWIFT) of the bank where you have the account.];
+                SourceExpr="SWIFT Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die internationale Bankkontonummer des Bankkontos an.;
+                           ENU=Specifies the bank account's international bank account number.];
+                SourceExpr=IBAN;
+                Visible=FALSE }
+
+    { 95  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Code fest, um den Mitarbeiter anzugeben, der gewöhnlich das Bankkonto betreut.;
+                           ENU=Specifies a code to specify the employee who is responsible for this bank account.];
+                SourceExpr="Our Contact Code";
+                Visible=FALSE }
+
+    { 97  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Bankkontobuchungsgruppe des Bankkontos an.;
+                           ENU=Specifies a code for the bank account posting group for the bank account.];
+                SourceExpr="Bank Acc. Posting Group";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den entsprechenden Währungscode für das Bankkonto fest.;
+                           ENU=Specifies the relevant currency code for the bank account.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 103 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der die im Zusammenhang mit dem Bankkonto verwendete Sprache festlegt.;
+                           ENU=Specifies a code that determines the language associated with this bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt einen Suchnamen für das Bankkonto fest.;
+                           ENU=Specifies a search name for the bank account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Search Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905532107;1;Part   ;
+                SubPageLink=Table ID=CONST(270),
+                            No.=FIELD(No.);
+                PagePartID=Page9083;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      MultiselectNotSupportedErr@1001 : TextConst 'DEU=Sie können nur ein Onlinebankkonto auf einmal verknüpfen.;ENU=You can only link to one online bank account at a time.';
+      Linked@1000 : Boolean;
+      ShowBankLinkingActions@1002 : Boolean;
+      OnlineFeedStatementStatus@1003 : 'Not Linked,Linked,Linked and Auto. Bank Statement Enabled';
+
+    LOCAL PROCEDURE VerifySingleSelection@1();
+    VAR
+      BankAccount@1000 : Record 270;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(BankAccount);
+
+      IF BankAccount.COUNT > 1 THEN
+        ERROR(MultiselectNotSupportedErr);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

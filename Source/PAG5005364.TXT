@@ -1,0 +1,119 @@
+﻿OBJECT Page 5005364 Posted Phys. Invt. Rec. Subf.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    SourceTable=Table5005357;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Enthält die Artikelnummer der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Item No. of the table physical inventory recording line.];
+                SourceExpr="Item No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Enthält den Variantencode der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Variant Code of the table physical inventory recording line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Description of the table physical inventory recording line.];
+                SourceExpr=Description }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung 2 der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Description 2 of the table physical inventory recording line.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Enthält den Lagerortcode der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Location Code of the table physical inventory recording line.];
+                SourceExpr="Location Code" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Enthält den Lagerplatzcode der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Bin Code of the table physical inventory recording line.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Enthält die Seriennummer der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Serial No. of the table physical inventory recording line.];
+                SourceExpr="Serial No." }
+
+    { 1140015;2;Field     ;
+                ToolTipML=[DEU=Enthält die Chargennummer der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Lot No. of the table physical inventory recording line.];
+                SourceExpr="Lot No." }
+
+    { 1140017;2;Field     ;
+                ToolTipML=[DEU=Enthält die Einheit der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Unit of Measure of the table physical inventory recording line.];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Enthält den Einheitencode der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Unit of Measure Code of the table physical inventory recording line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 1140021;2;Field     ;
+                ToolTipML=[DEU=Enthält die Menge der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Quantity of the table physical inventory recording line.];
+                SourceExpr=Quantity }
+
+    { 1140023;2;Field     ;
+                ToolTipML=[DEU=Enthält die Menge (Basis) der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Quantity (Base) of the table physical inventory recording line.];
+                SourceExpr="Quantity (Base)";
+                Visible=FALSE }
+
+    { 1140025;2;Field     ;
+                ToolTipML=[DEU=Enthält das Erfassungsdatum der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Date Recorded of the table physical inventory recording line.];
+                SourceExpr="Date Recorded";
+                Visible=FALSE }
+
+    { 1140027;2;Field     ;
+                ToolTipML=[DEU=Enthält die Erfassungszeit der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Time Recorded of the table physical inventory recording line.];
+                SourceExpr="Time Recorded";
+                Visible=FALSE }
+
+    { 1140029;2;Field     ;
+                ToolTipML=[DEU=Enthält "Erfasst von" der Tabelle "Inventurerfassungszeile".;
+                           ENU=Contains the Person Recorded of the table physical inventory recording line.];
+                SourceExpr="Person Recorded";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

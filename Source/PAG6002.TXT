@@ -1,0 +1,135 @@
+﻿OBJECT Page 6002 Cancelled Allocation Reasons
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stornierte Zuordnungen - Ursachen;
+               ENU=Canceled Allocation Reasons];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5950;
+    DataCaptionExpr='';
+    PageType=ConfirmationDialog;
+    InstructionalTextML=[DEU=Möchten Sie die Zuordnung stornieren?;
+                         ENU=Do you want to cancel the allocation?];
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       ServHeader.GET("Document Type","Document No.");
+                       IF NOT ServItemLine.GET("Document Type","Document No.","Service Item Line No.") THEN
+                         ServPriority := ServHeader.Priority
+                       ELSE
+                         ServPriority := ServItemLine.Priority;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Details;
+                           ENU=Details] }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Belegs (Auftrag oder Angebot) an, über den der Zuordnungsposten erstellt wurde.;
+                           ENU=Specifies the type of the document (Order or Quote) from which the allocation entry was created.];
+                SourceExpr="Document Type";
+                Editable=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, der diesem Posten zugeordnet ist.;
+                           ENU=Specifies the number of the service order associated with this entry.];
+                SourceExpr="Document No.";
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Ressourcenzuordnung beginnen sollte.;
+                           ENU=Specifies the date when the resource allocation should start.];
+                SourceExpr="Allocation Date";
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Ressource an, die der Serviceaufgabe in diesem Posten zugeordnet wurde.;
+                           ENU=Specifies the number of the resource allocated to the service task in this entry.];
+                SourceExpr="Resource No.";
+                Editable=FALSE }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Serviceartikelzeile an, die mit dieser Position verknüpft ist.;
+                           ENU=Specifies the number of the service item line linked to this entry.];
+                SourceExpr="Service Item Line No.";
+                Editable=FALSE }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die der Ressource oder der Ressourcengruppe zugeordneten Stunden für die Serviceaufgabe in diesem Posten an.;
+                           ENU=Specifies the hours allocated to the resource or resource group for the service task in this entry.];
+                DecimalPlaces=0:0;
+                SourceExpr="Allocated Hours";
+                Editable=FALSE }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung starten soll.;
+                           ENU=Specifies the time when you want the allocation to start.];
+                SourceExpr="Starting Time";
+                Editable=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeit an, zu der die Zuordnung enden soll.;
+                           ENU=Specifies the time when you want the allocation to finish.];
+                SourceExpr="Finishing Time";
+                Editable=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Serviceauftragszuordnung an.;
+                           ENU=Specifies a description for the service order allocation.];
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 10  ;1   ;Field     ;
+                CaptionML=[DEU=Priorität;
+                           ENU=Priority];
+                OptionCaptionML=[DEU=Niedrig,Normal,Hoch;
+                                 ENU=Low,Medium,High];
+                SourceExpr=ServPriority }
+
+    { 30  ;1   ;Field     ;
+                CaptionML=[DEU=Ursachencode;
+                           ENU=Reason Code];
+                SourceExpr=ReasonCode;
+                TableRelation="Reason Code" }
+
+  }
+  CODE
+  {
+    VAR
+      ServHeader@1000 : Record 5900;
+      ServItemLine@1001 : Record 5901;
+      ReasonCode@1002 : Code[10];
+      ServPriority@1003 : 'Low,Medium,High';
+
+    PROCEDURE ReturnReasonCode@1() : Code[10];
+    BEGIN
+      EXIT(ReasonCode);
+    END;
+
+    PROCEDURE ReturnPriority@2() : Integer;
+    BEGIN
+      EXIT(ServPriority);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

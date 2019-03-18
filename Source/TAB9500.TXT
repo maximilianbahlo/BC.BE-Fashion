@@ -1,0 +1,164 @@
+﻿OBJECT Table 9500 Email Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=E-Mail-Element;
+               ENU=Email Item];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;From Name           ;Text100       ;CaptionML=[DEU=Von-Name;
+                                                              ENU=From Name] }
+    { 3   ;   ;From Address        ;Text250       ;OnValidate=VAR
+                                                                MailManagement@1000 : Codeunit 9520;
+                                                              BEGIN
+                                                                IF "From Address" <> '' THEN
+                                                                  MailManagement.CheckValidEmailAddresses("From Address");
+                                                              END;
+
+                                                   CaptionML=[DEU=Von-Adresse;
+                                                              ENU=From Address] }
+    { 4   ;   ;Send to             ;Text250       ;OnValidate=BEGIN
+                                                                IF "Send to" <> '' THEN
+                                                                  CorrectAndValidateEmailList("Send to");
+                                                              END;
+
+                                                   CaptionML=[DEU=Senden an;
+                                                              ENU=Send to] }
+    { 5   ;   ;Send CC             ;Text250       ;OnValidate=BEGIN
+                                                                IF "Send CC" <> '' THEN
+                                                                  CorrectAndValidateEmailList("Send CC");
+                                                              END;
+
+                                                   CaptionML=[DEU=CC senden;
+                                                              ENU=Send CC] }
+    { 6   ;   ;Send BCC            ;Text250       ;OnValidate=BEGIN
+                                                                IF "Send BCC" <> '' THEN
+                                                                  CorrectAndValidateEmailList("Send BCC");
+                                                              END;
+
+                                                   CaptionML=[DEU=BCC senden;
+                                                              ENU=Send BCC] }
+    { 7   ;   ;Subject             ;Text250       ;CaptionML=[DEU=Betreff;
+                                                              ENU=Subject] }
+    { 8   ;   ;Body                ;BLOB          ;CaptionML=[DEU=Text;
+                                                              ENU=Body] }
+    { 9   ;   ;Attachment File Path;Text250       ;CaptionML=[DEU=Pfad Dateianhang;
+                                                              ENU=Attachment File Path] }
+    { 10  ;   ;Attachment Name     ;Text250       ;CaptionML=[DEU=Name Dateianhang;
+                                                              ENU=Attachment Name] }
+    { 11  ;   ;Plaintext Formatted ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF "Plaintext Formatted" THEN
+                                                                  VALIDATE("Body File Path",'')
+                                                                ELSE
+                                                                  SetBodyText('');
+                                                              END;
+
+                                                   CaptionML=[DEU=Freitext formatiert;
+                                                              ENU=Plaintext Formatted] }
+    { 12  ;   ;Body File Path      ;Text250       ;OnValidate=BEGIN
+                                                                IF "Body File Path" <> '' THEN
+                                                                  TESTFIELD("Plaintext Formatted",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Textdateipfad;
+                                                              ENU=Body File Path] }
+    { 13  ;   ;Message Type        ;Option        ;CaptionML=[DEU=Nachrichtentyp;
+                                                              ENU=Message Type];
+                                                   OptionCaptionML=[DEU=Benutzerdefinierte Nachricht,Von E-Mail-Textvorlage;
+                                                                    ENU=Custom Message,From Email Body Template];
+                                                   OptionString=Custom Message,From Email Body Template }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Init@1();
+    BEGIN
+      ID := CREATEGUID;
+    END;
+
+    PROCEDURE Send@2(HideMailDialog@1000 : Boolean) : Boolean;
+    VAR
+      MailManagement@1001 : Codeunit 9520;
+    BEGIN
+      MailManagement.SendMailOrDownload(Rec,HideMailDialog);
+      EXIT(MailManagement.IsSent);
+    END;
+
+    PROCEDURE SetBodyText@5(Value@1000 : Text);
+    VAR
+      DataStream@1001 : OutStream;
+      BodyText@1002 : BigText;
+    BEGIN
+      CLEAR(Body);
+      BodyText.ADDTEXT(Value);
+      Body.CREATEOUTSTREAM(DataStream,TEXTENCODING::UTF8);
+      BodyText.WRITE(DataStream);
+    END;
+
+    PROCEDURE GetBodyText@3() Value : Text;
+    VAR
+      TempBlob@1005 : Record 99008535;
+      FileManagement@1001 : Codeunit 419;
+      DataStream@1004 : InStream;
+      BlobInStream@1003 : InStream;
+      BodyOutStream@1002 : OutStream;
+      BodyText@1000 : BigText;
+    BEGIN
+      // Note this is intended only to get the body in memory - not from the database.
+      Value := '';
+
+      // If the body doesn't have a value, attempt to import the value from the file path, otherwise exit.
+      IF NOT Body.HASVALUE THEN BEGIN
+        IF ("Body File Path" <> '') AND FileManagement.ServerFileExists("Body File Path") THEN BEGIN
+          TempBlob.INIT;
+          FileManagement.BLOBImportFromServerFile(TempBlob,"Body File Path");
+          TempBlob.Blob.CREATEINSTREAM(BlobInStream);
+          Body.CREATEOUTSTREAM(BodyOutStream);
+          COPYSTREAM(BodyOutStream,BlobInStream);
+        END ELSE
+          EXIT;
+      END;
+
+      IF "Plaintext Formatted" THEN BEGIN
+        Body.CREATEINSTREAM(DataStream,TEXTENCODING::UTF8);
+        BodyText.READ(DataStream);
+        BodyText.GETSUBTEXT(Value,1);
+      END ELSE BEGIN
+        Body.CREATEINSTREAM(DataStream,TEXTENCODING::UTF8);
+        DataStream.READ(Value);
+      END;
+
+      EXIT(Value);
+    END;
+
+    LOCAL PROCEDURE CorrectAndValidateEmailList@6(VAR EmailAddresses@1000 : Text[250]);
+    VAR
+      MailManagement@1001 : Codeunit 9520;
+    BEGIN
+      EmailAddresses := CONVERTSTR(EmailAddresses,',',';');
+      EmailAddresses := DELCHR(EmailAddresses,'<>');
+      MailManagement.CheckValidEmailAddresses(EmailAddresses);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

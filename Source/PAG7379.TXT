@@ -1,0 +1,166 @@
+﻿OBJECT Page 7379 Item Bin Contents
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerplatzinhalt Artikel;
+               ENU=Item Bin Contents];
+    SourceTable=Table7302;
+    DataCaptionExpr=GetCaption;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  IF xRec."Location Code" <> '' THEN
+                    "Location Code" := xRec."Location Code";
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der in dem Lagerplatz aufbewahrt werden soll.;
+                           ENU=Specifies the number of the item that will be stored in the bin.];
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel im Lagerplatz an.;
+                           ENU=Specifies the variant code for the item in the bin.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode für den Lagerplatz an.;
+                           ENU=Specifies the location code of the bin.];
+                SourceExpr="Location Code" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzcode an.;
+                           ENU=Specifies the bin code.];
+                SourceExpr="Bin Code" }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Artikel (der Lagerplatzinhalt) mit diesem Lagerplatz verknüpft wurde und dass der Lagerplatz normalerweise diesen Artikel enthalten sollte.;
+                           ENU=Specifies that the item (bin content) has been associated with this bin, and that the bin should normally contain the item.];
+                SourceExpr=Fixed }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerplatz der Standardlagerplatz für den zugeordneten Artikel ist.;
+                           ENU=Specifies if the bin is the default bin for the associated item.];
+                SourceExpr=Default }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerplatz als dedizierter Lagerplatz verwendet wird, das heißt, dass sein Inhalt nur für bestimmte Ressourcen verfügbar ist.;
+                           ENU=Specifies if the bin is used as a dedicated bin, which means that its bin content is available only to certain resources.];
+                SourceExpr=Dedicated }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:5;
+                SourceExpr=CalcQtyUOM }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des Artikels am Lagerplatz an.;
+                           ENU=Specifies the unit of measure code of the item in the bin.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Basiseinheiten am Lagerplatz eingelagert sind.;
+                           ENU=Specifies how many units of the item, in the base unit of measure, are stored in the bin.];
+                SourceExpr="Quantity (Base)" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerplatzart, die für diesen Lagerplatz ausgewählt wurde.;
+                           ENU=Specifies the code of the bin type that was selected for this bin.];
+                SourceExpr="Bin Type Code";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zonencode für den Lagerplatz an.;
+                           ENU=Specifies the zone code of the bin.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 7   ;1   ;Part      ;
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Variant Code=FIELD(Variant Code),
+                            Location Code=FIELD(Location Code);
+                PagePartID=Page9126;
+                Visible=false;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE GetCaption@3() : Text[250];
+    VAR
+      ObjTransl@1000 : Record 377;
+      ItemNo@1003 : Code[20];
+      VariantCode@1004 : Code[10];
+      BinCode@1001 : Code[20];
+      FormCaption@1005 : Text[250];
+      SourceTableName@1002 : Text[250];
+    BEGIN
+      SourceTableName := ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,14);
+      FormCaption := STRSUBSTNO('%1 %2',SourceTableName,"Location Code");
+      IF GETFILTER("Item No.") <> '' THEN
+        IF GETRANGEMIN("Item No.") = GETRANGEMAX("Item No.") THEN BEGIN
+          ItemNo := GETRANGEMIN("Item No.");
+          IF ItemNo <> '' THEN BEGIN
+            SourceTableName := ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,27);
+            FormCaption := STRSUBSTNO('%1 %2 %3',FormCaption,SourceTableName,ItemNo)
+          END;
+        END;
+
+      IF GETFILTER("Variant Code") <> '' THEN
+        IF GETRANGEMIN("Variant Code") = GETRANGEMAX("Variant Code") THEN BEGIN
+          VariantCode := GETRANGEMIN("Variant Code");
+          IF VariantCode <> '' THEN BEGIN
+            SourceTableName := ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,5401);
+            FormCaption := STRSUBSTNO('%1 %2 %3',FormCaption,SourceTableName,VariantCode)
+          END;
+        END;
+
+      IF GETFILTER("Bin Code") <> '' THEN
+        IF GETRANGEMIN("Bin Code") = GETRANGEMAX("Bin Code") THEN BEGIN
+          BinCode := GETRANGEMIN("Bin Code");
+          IF BinCode <> '' THEN BEGIN
+            SourceTableName := ObjTransl.TranslateObject(ObjTransl."Object Type"::Table,7354);
+            FormCaption := STRSUBSTNO('%1 %2 %3',FormCaption,SourceTableName,BinCode);
+          END;
+        END;
+
+      EXIT(FormCaption);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

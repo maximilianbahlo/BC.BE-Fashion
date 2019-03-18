@@ -1,0 +1,435 @@
+﻿OBJECT Page 901 Assembly Order Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table901;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetRecord=BEGIN
+                       ReservationStatusField := ReservationStatus;
+                     END;
+
+    OnDeleteRecord=VAR
+                     AssemblyLineReserve@1000 : Codeunit 926;
+                   BEGIN
+                     IF (Quantity <> 0) AND ItemExists("No.") THEN BEGIN
+                       COMMIT;
+                       IF NOT AssemblyLineReserve.DeleteLineConfirm(Rec) THEN
+                         EXIT(FALSE);
+                       AssemblyLineReserve.DeleteLine(Rec);
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 40      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 27      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zei&le;
+                                 ENU=&Line];
+                      ActionContainerType=ActionItems;
+                      Image=Line }
+      { 25      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Artikelverfügbarkeit nach;
+                                 ENU=Item Availability by];
+                      ActionContainerType=NewDocumentItems;
+                      Image=ItemAvailability }
+      { 39      ;3   ;Action    ;
+                      CaptionML=[DEU=Ereignis;
+                                 ENU=Event];
+                      Image=Event;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromAsmLine(Rec,ItemAvailFormsMgt.ByEvent);
+                               END;
+                                }
+      { 28      ;3   ;Action    ;
+                      CaptionML=[DEU=Periode;
+                                 ENU=Period];
+                      Image=Period;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromAsmLine(Rec,ItemAvailFormsMgt.ByPeriod);
+                               END;
+                                }
+      { 32      ;3   ;Action    ;
+                      CaptionML=[DEU=Variante;
+                                 ENU=Variant];
+                      Image=ItemVariant;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromAsmLine(Rec,ItemAvailFormsMgt.ByVariant);
+                               END;
+                                }
+      { 29      ;3   ;Action    ;
+                      AccessByPermission=TableData 14=R;
+                      CaptionML=[DEU=Lagerort;
+                                 ENU=Location];
+                      Image=Warehouse;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromAsmLine(Rec,ItemAvailFormsMgt.ByLocation);
+                               END;
+                                }
+      { 44      ;3   ;Action    ;
+                      CaptionML=[DEU=Stücklistenebene;
+                                 ENU=BOM Level];
+                      Image=BOMLevel;
+                      OnAction=BEGIN
+                                 ItemAvailFormsMgt.ShowItemAvailFromAsmLine(Rec,ItemAvailFormsMgt.ByBOM);
+                               END;
+                                }
+      { 94      ;2   ;Action    ;
+                      AccessByPermission=TableData 27=R;
+                      CaptionML=[DEU=Reservierungsposten;
+                                 ENU=Reservation Entries];
+                      Image=ReservationLedger;
+                      OnAction=BEGIN
+                                 ShowReservationEntries(TRUE);
+                               END;
+                                }
+      { 45      ;2   ;Action    ;
+                      Name=Item Tracking Lines;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Ar&tikelverfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+      { 34      ;2   ;Action    ;
+                      CaptionML=[DEU=Warnung anzeigen;
+                                 ENU=Show Warning];
+                      Image=ShowWarning;
+                      OnAction=BEGIN
+                                 ShowAvailabilityWarning;
+                               END;
+                                }
+      { 23      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 907;
+                      RunPageLink=Document Type=FIELD(Document Type),
+                                  Document No.=FIELD(Document No.),
+                                  Document Line No.=FIELD(Line No.);
+                      Image=ViewComments }
+      { 16      ;2   ;Action    ;
+                      Name=AssemblyBOM;
+                      CaptionML=[DEU=Montagestückliste;
+                                 ENU=Assembly BOM];
+                      Image=AssemblyBOM;
+                      OnAction=BEGIN
+                                 ShowAssemblyList;
+                               END;
+                                }
+      { 41      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      ActionContainerType=NewDocumentItems;
+                      Image=Action }
+      { 26      ;2   ;Action    ;
+                      Name=SelectItemSubstitution;
+                      CaptionML=[DEU=Ersatzartikel auswählen;
+                                 ENU=Select Item Substitution];
+                      Image=SelectItemSubstitution;
+                      OnAction=BEGIN
+                                 ShowItemSub;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      Name=ExplodeBOM;
+                      CaptionML=[DEU=Stückliste ent&falten;
+                                 ENU=E&xplode BOM];
+                      Image=ExplodeBOM;
+                      OnAction=BEGIN
+                                 ExplodeAssemblyList;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 93      ;2   ;Action    ;
+                      Name=Reserve;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Reservieren;
+                                 ENU=&Reserve];
+                      Image=Reserve;
+                      OnAction=BEGIN
+                                 ShowReservation;
+                               END;
+                                }
+      { 42      ;2   ;Action    ;
+                      CaptionML=[DEU=&Bedarfsverursacher;
+                                 ENU=Order &Tracking];
+                      Image=OrderTracking;
+                      OnAction=BEGIN
+                                 ShowTracking;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 33  ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt "Ja" an, wenn die Montagekomponente nicht in der Menge und am Fälligkeitsdatum der Montageauftragszeile verfügbar ist.;
+                           ENU=Specifies Yes if the assembly component is not available in the quantity and on the due date of the assembly order line.];
+                BlankZero=Yes;
+                SourceExpr="Avail. Warning";
+                OnDrillDown=BEGIN
+                              ShowAvailabilityWarning;
+                            END;
+                             }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Montageauftragszeile den Typ "Artikel" oder "Ressource" aufweist.;
+                           ENU=Specifies if the assembly order line is of type Item or Resource.];
+                SourceExpr=Type }
+
+    { 35  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den durch die Montageauftragszeile dargestellten Artikel oder die Ressource an.;
+                           ENU=Specifies the item or resource that is represented by the assembly order line.];
+                SourceExpr="No.";
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Montagekomponente an.;
+                           ENU=Specifies the description of the assembly component.];
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die zweite Beschreibung der Montagekomponente an.;
+                           ENU=Specifies the second description of the assembly component.];
+                SourceExpr="Description 2";
+                Visible=False }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Artikelvariante der Montagekomponente an.;
+                           ENU=Specifies the code of the item variant of the assembly component.];
+                SourceExpr="Variant Code";
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, von dem der Verbrauch der Montagekomponente gebucht werden soll.;
+                           ENU=Specifies the location from which you want to post consumption of the assembly component.];
+                SourceExpr="Location Code";
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, in der die Montagekomponente im Montageauftrag verbraucht wird.;
+                           ENU=Specifies the unit of measure in which the assembly component is consumed on the assembly order.];
+                SourceExpr="Unit of Measure Code";
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente für die Montage eines Montageartikels erforderlich sind.;
+                           ENU=Specifies how many units of the assembly component are required to assemble one assembly item.];
+                SourceExpr="Quantity per";
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente voraussichtlich verbraucht werden.;
+                           ENU=Specifies how many units of the assembly component are expected to be consumed.];
+                SourceExpr=Quantity;
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente beim Buchen des Montageauftrags als verbraucht gebucht werden sollen.;
+                           ENU=Specifies how many units of the assembly component you want to post as consumed when you post the assembly order.];
+                SourceExpr="Quantity to Consume" }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente als während der Montage verbraucht gebucht wurden.;
+                           ENU=Specifies how many units of the assembly component have been posted as consumed during the assembly.];
+                SourceExpr="Consumed Quantity" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente während der Montage zugeordnet noch verbraucht werden.;
+                           ENU=Specifies how many units of the assembly component remain to be consumed during assembly.];
+                SourceExpr="Remaining Quantity" }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente für die Montageauftragszeile umgelagert oder kommissioniert wurden.;
+                           ENU=Specifies how many units of the assembly component have been moved or picked for the assembly order line.];
+                SourceExpr="Qty. Picked";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente sich derzeit in Kommissionierzeilen befinden.;
+                           ENU=Specifies how many units of the assembly component are currently on warehouse pick lines.];
+                SourceExpr="Pick Qty.";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Montagekomponente für den Verbrauch durch den Montageauftrag verfügbar sein muss.;
+                           ENU=Specifies the date when the assembly component must be available for consumption by the assembly order.];
+                SourceExpr="Due Date";
+                Visible=False;
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorlaufzeitverschiebung an, die in der Montagestückliste für die Montagekomponente definiert ist.;
+                           ENU=Specifies the lead-time offset that is defined for the assembly component on the assembly BOM.];
+                SourceExpr="Lead-Time Offset";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Shortcutdimensionswerts 1 an, mit dem die Montageauftragszeile verknüpft ist.;
+                           ENU=Specifies the code of the shortcut dimension 1 value that the assembly order line is linked to.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=false }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Shortcutdimensionswerts 2 an, mit dem die Montageauftragszeile verknüpft ist.;
+                           ENU=Specifies the code of the shortcut dimension 2 value that the assembly order line is linked to.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=False }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem Montagekomponenten vor der Montage gelagert werden müssen und von wo sie als verbraucht gebucht werden.;
+                           ENU=Specifies the code of the bin where assembly components must be placed prior to assembly and from where they are posted as consumed.];
+                SourceExpr="Bin Code";
+                Visible=False }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lagerbuchungsgruppe an, in die der Artikel in dieser Montageauftragszeile gebucht wird.;
+                           ENU=Specifies the inventory posting group to which the item on this assembly order line is posted.];
+                SourceExpr="Inventory Posting Group";
+                Visible=False }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis der Montagekomponente an.;
+                           ENU=Specifies the unit cost of the assembly component.];
+                SourceExpr="Unit Cost" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten der Montageauftragszeile an.;
+                           ENU=Specifies the cost of the assembly order line.];
+                SourceExpr="Cost Amount" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagekomponente für die Montageauftragszeile reserviert wurden.;
+                           ENU=Specifies how many units of the assembly component have been reserved for this assembly order line.];
+                SourceExpr="Reserved Quantity" }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Reservierungsoption für die Montageauftragszeile an.;
+                           ENU=Specifies the reserve option for the assembly order line.];
+                SourceExpr=Reserve;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             ReserveItem;
+                           END;
+                            }
+
+    { 43  ;2   ;Field     ;
+                Name=ReservationStatusField;
+                CaptionML=[DEU=Reservierungsstatus;
+                           ENU=Reservation Status];
+                ToolTipML=[DEU=Gibt an, ob der Wert im Feld "Menge" in der Montageauftragszeile teilweise oder vollständig reserviert ist.;
+                           ENU=Specifies if the value in the Quantity field on the assembly order line is fully or partially reserved.];
+                OptionCaptionML=[DEU=" ,Teillieferung,Vollständig";
+                                 ENU=" ,Partial,Full"];
+                SourceExpr=ReservationStatusField;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge pro Einheit des Komponentenartikels in der Montageauftragszeile an.;
+                           ENU=Specifies the quantity per unit of measure of the component item on the assembly order line.];
+                SourceExpr="Qty. per Unit of Measure" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Kosten der Ressource in der Montageauftragszeile dem Montageartikel zugeordnet sind.;
+                           ENU=Specifies how the cost of the resource on the assembly order line is allocated to the assembly item.];
+                SourceExpr="Resource Usage Type" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines bestimmten Artikelpostens an, mit dem die Montageauftragszeile ausgeglichen wird.;
+                           ENU=Specifies the number of a particular item ledger entry that the assembly order line is applied to.];
+                SourceExpr="Appl.-to Item Entry" }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem aus die Montageauftragszeile ausgeglichen wird.;
+                           ENU=Specifies the number of the item ledger entry that the assembly order line is applied from.];
+                SourceExpr="Appl.-from Item Entry" }
+
+  }
+  CODE
+  {
+    VAR
+      ItemAvailFormsMgt@1001 : Codeunit 353;
+      ReservationStatusField@1000 : ' ,Partial,Full';
+
+    LOCAL PROCEDURE ReserveItem@1();
+    BEGIN
+      IF Type <> Type::Item THEN
+        EXIT;
+
+      IF ("Remaining Quantity (Base)" <> xRec."Remaining Quantity (Base)") OR
+         ("No." <> xRec."No.") OR
+         ("Location Code" <> xRec."Location Code") OR
+         ("Variant Code" <> xRec."Variant Code") OR
+         ("Due Date" <> xRec."Due Date") OR
+         ((Reserve <> xRec.Reserve) AND ("Remaining Quantity (Base)" <> 0))
+      THEN
+        IF Reserve = Reserve::Always THEN BEGIN
+          CurrPage.SAVERECORD;
+          AutoReserve;
+          CurrPage.UPDATE(FALSE);
+        END;
+
+      ReservationStatusField := ReservationStatus;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

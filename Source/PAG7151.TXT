@@ -1,0 +1,119 @@
+﻿OBJECT Page 7151 Item Analysis View List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikelanalyseansichtenübersicht;
+               ENU=Analysis View List];
+    SourceTable=Table7152;
+    DataCaptionFields=Analysis Area;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=A&nalyseansicht;
+                                 ENU=&Analysis];
+                      Image=AnalysisView }
+      { 20      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=EditLines;
+                      OnAction=VAR
+                                 PageManagement@1000 : Codeunit 700;
+                               BEGIN
+                                 PageManagement.PageRun(Rec);
+                               END;
+                                }
+      { 14      ;2   ;Action    ;
+                      CaptionML=[DEU=Filter;
+                                 ENU=Filter];
+                      RunObject=Page 7152;
+                      RunPageLink=Analysis Area=FIELD(Analysis Area),
+                                  Analysis View Code=FIELD(Code);
+                      Image=Filter }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 21      ;1   ;Action    ;
+                      CaptionML=[DEU=A&ktualisieren;
+                                 ENU=&Update];
+                      RunObject=Codeunit 7150;
+                      Promoted=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Analyseansicht an.;
+                           ENU=Specifies a code for the analysis view.];
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Analyseansicht an.;
+                           ENU=Specifies the name of the analysis view.];
+                SourceExpr=Name }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Aktualisieren einer Analyseansicht eine Aktualisierung der Analyseansichtsbudgetposten eingeschlossen werden soll.;
+                           ENU=Specifies whether to include an update of analysis view budget entries, when updating an analysis view.];
+                SourceExpr="Include Budgets" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Analyseansicht zuletzt aktualisiert wurde.;
+                           ENU=Specifies the date on which the analysis view was last updated.];
+                SourceExpr="Last Date Updated";
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der drei Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the three dimensions that you can include in an analysis view.];
+                SourceExpr="Dimension 1 Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der drei Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the three dimensions that you can include in an analysis view.];
+                SourceExpr="Dimension 2 Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine der drei Dimensionen an, die Sie in eine Analyseansicht aufnehmen können.;
+                           ENU=Specifies one of the three dimensions that you can include in an analysis view.];
+                SourceExpr="Dimension 3 Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

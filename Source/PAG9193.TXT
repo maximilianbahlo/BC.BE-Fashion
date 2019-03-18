@@ -1,0 +1,257 @@
+﻿OBJECT Page 9193 Thirty Day Trial Dialog
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=30-tägiger Testzeitraum;
+               ENU=30-Day Trial];
+    PageType=NavigatePage;
+    OnOpenPage=BEGIN
+                 Step := Step::Start;
+                 EnableControls;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF CloseAction = ACTION::OK THEN
+                         IF NOT TrialWizardCompleted THEN
+                           IF NOT CONFIRM(AbortTrialQst,FALSE) THEN
+                             ERROR('');
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 2       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=ActionBack;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Back];
+                      ToolTipML=;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=BackActionEnabled;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 NextStep(TRUE);
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      Name=ActionNext;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NextActionEnabled;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 NextStep(FALSE);
+                               END;
+                                }
+      { 5       ;1   ;Action    ;
+                      Name=ActionStartTrial;
+                      CaptionML=[DEU=Testversion starten;
+                                 ENU=Start Trial];
+                      ToolTipML=;
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=TermsAndConditionsAccepted;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 StartTrialAction;
+                               END;
+
+                      Gesture=None }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                Visible=FirstStepVisible;
+                GroupType=Group }
+
+    { 10  ;2   ;Group     ;
+                CaptionML=[DEU=Erste Schritte mit einer kostenlosen 30-tägigen Testversion;
+                           ENU=Get started with a free 30-day trial];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Lernen Sie die Vorteile von Dynamics 365 for Financials über Ihre eigenen Unternehmensdaten kennen.;
+                                     ENU=Explore the benefits of Dynamics 365 for Financials with your own company data.] }
+
+    { 9   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Content1Lbl;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Content2Lbl;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Content3Lbl;
+                Visible=NOT MyCompanyExists;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+    { 14  ;2   ;Group     ;
+                Visible=MyCompanyExists;
+                GroupType=Group }
+
+    { 15  ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Content4Lbl;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+    { 16  ;3   ;Field     ;
+                CaptionML=[DEU=Unternehmensname;
+                           ENU=Company Name];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NewCompanyName;
+                OnValidate=BEGIN
+                             IF NewCompanyName <> DELCHR(NewCompanyName,'=','''') THEN
+                               ERROR(InvalidCharErr);
+                           END;
+                            }
+
+    { 17  ;1   ;Group     ;
+                Visible=FinalStepVisible;
+                GroupType=Group }
+
+    { 18  ;2   ;Group     ;
+                CaptionML=[DEU=Alles ist bereit. Legen wir los.;
+                           ENU=We're ready, let's get started];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Lesen und akzeptieren Sie die Nutzungsbedingungen, und wählen Sie dann 'Test beginnen', um Ihren 30-Tage-Testzeitraum zu starten.;
+                                     ENU=Read and accept the terms and conditions, and then choose Start Trial to start your 30-day trial period.] }
+
+    { 6   ;2   ;Field     ;
+                Name=LinkControl;
+                ExtendedDatatype=URL;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=LinkLbl;
+                Editable=FALSE;
+                MultiLine=No;
+                OnDrillDown=BEGIN
+                              HYPERLINK(UrlTxt);
+                            END;
+
+                ShowCaption=No }
+
+    { 7   ;2   ;Field     ;
+                Name=TermsAndConditionsCheckBox;
+                CaptionML=[DEU=Ich akzeptiere die Nutzungsbedingungen;
+                           ENU=I accept the Terms & Conditions];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=TermsAndConditionsAccepted }
+
+  }
+  CODE
+  {
+    VAR
+      Company@1015 : Record 2000000006;
+      Step@1002 : 'Start,Finish';
+      FirstStepVisible@1004 : Boolean;
+      FinalStepVisible@1006 : Boolean;
+      BackActionEnabled@1008 : Boolean;
+      NextActionEnabled@1009 : Boolean;
+      MyCompanyExists@1003 : Boolean;
+      NewCompanyName@1013 : Text[30];
+      TrialWizardCompleted@1019 : Boolean;
+      TermsAndConditionsAccepted@1005 : Boolean;
+      LinkLbl@1001 : TextConst 'DEU=Nutzungsbedingungen anzeigen;ENU=View Terms & Conditions';
+      UrlTxt@1000 : TextConst '@@@={locked};DEU="http://go.microsoft.com/fwlink/?LinkId=828977";ENU="http://go.microsoft.com/fwlink/?LinkId=828977"';
+      Content1Lbl@1010 : TextConst 'DEU=Nutzen Sie die von uns bereitgestellten Einrichtungen, und importieren oder erstellen Sie Artikel, Debitoren und Kreditoren, um Rechnungen zu buchen oder Ihre Finanzen über Diagramme und Berichte zu analysieren.;ENU=Use the setups that we provide, and import or create items, customers, and vendors to do things like post invoices or use graphs and reports to analyze your finances.';
+      Content2Lbl@1011 : TextConst 'DEU=Wenn Sie ein Abonnement beginnen, können Sie die während des Tests erstellten Daten und die Konfigurationen weiter nutzen.;ENU=If you decide to subscribe, you can continue using the data and setup that you create during the trial.';
+      Content3Lbl@1012 : TextConst 'DEU=Wählen Sie ''Weiter'', um weitere Informationen zu den ersten Schritten zu erhalten.;ENU=Choose Next to learn more about how to get started.';
+      Content4Lbl@1007 : TextConst 'DEU=Geben Sie Ihren Unternehmensnamen ein, und wählen Sie ''Weiter''. Der Name wird auf von Ihnen erstellten Rechnungen und Belegen angezeigt.;ENU=Enter your company name and then choose Next. The name will appear on invoices and documents that you create.';
+      SpecifyCompanyNameErr@1017 : TextConst 'DEU=Geben Sie einen Namen für das neue Unternehmen an.;ENU=Please specify a name for your new company.';
+      AbortTrialQst@1018 : TextConst 'DEU=Möchten Sie wirklich abbrechen?;ENU=Are you sure that you want to cancel?';
+      InvalidCharErr@1014 : TextConst 'DEU=Der Unternehmensname darf keines der folgenden Zeichen enthalten: ''.;ENU=The company name cannot contain the following characters: ''.';
+
+    LOCAL PROCEDURE EnableControls@1();
+    BEGIN
+      ResetControls;
+
+      CASE Step OF
+        Step::Start:
+          ShowStartStep;
+        Step::Finish:
+          ShowFinalStep;
+      END;
+    END;
+
+    LOCAL PROCEDURE NextStep@3(Backwards@1000 : Boolean);
+    BEGIN
+      IF (Step = Step::Start) AND NOT Backwards AND MyCompanyExists THEN
+        IF NewCompanyName = '' THEN
+          ERROR(SpecifyCompanyNameErr);
+
+      IF Backwards THEN
+        Step := Step - 1
+      ELSE
+        Step := Step + 1;
+
+      EnableControls;
+    END;
+
+    LOCAL PROCEDURE ShowStartStep@4();
+    BEGIN
+      FirstStepVisible := TRUE;
+      BackActionEnabled := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowFinalStep@6();
+    BEGIN
+      FinalStepVisible := TRUE;
+      NextActionEnabled := FALSE;
+    END;
+
+    LOCAL PROCEDURE ResetControls@7();
+    BEGIN
+      BackActionEnabled := TRUE;
+      NextActionEnabled := TRUE;
+
+      FirstStepVisible := FALSE;
+      FinalStepVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE StartTrialAction@2();
+    VAR
+      PendingCompanyRename@1000 : Record 9192;
+    BEGIN
+      IF MyCompanyExists THEN BEGIN
+        PendingCompanyRename.INIT;
+        PendingCompanyRename."Current Company Name" := Company.Name;
+        PendingCompanyRename."New Company Name" := NewCompanyName;
+        PendingCompanyRename.INSERT;
+      END;
+      TrialWizardCompleted := TRUE;
+      CurrPage.CLOSE;
+    END;
+
+    PROCEDURE SetMyCompany@5(MyCompanyName@1000 : Text[30]);
+    BEGIN
+      MyCompanyExists := Company.GET(MyCompanyName);
+    END;
+
+    PROCEDURE Confirmed@10() : Boolean;
+    BEGIN
+      EXIT(TermsAndConditionsAccepted AND TrialWizardCompleted);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

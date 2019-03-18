@@ -1,0 +1,536 @@
+﻿OBJECT Page 16 Chart of Accounts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontenplan;
+               ENU=Chart of Accounts];
+    SourceTable=Table15;
+    PageType=List;
+    CardPageID=G/L Account Card;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Periodische Aktivitäten;
+                                ENU=New,Process,Report,Periodic Activities];
+    OnAfterGetRecord=BEGIN
+                       NoEmphasize := "Account Type" <> "Account Type"::Posting;
+                       NameIndent := Indentation;
+                       NameEmphasize := "Account Type" <> "Account Type"::Posting;
+                     END;
+
+    OnNewRecord=BEGIN
+                  SetupNewGLAcc(xRec,BelowxRec);
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 22      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      Image=ChartOfAccounts }
+      { 28      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      ToolTipML=[DEU=Zeigt die Historie der Transaktionen an, die für den ausgewählten Datensatz gebucht wurden.;
+                                 ENU=View the history of transactions that have been posted for the selected record.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 20;
+                      RunPageView=SORTING(G/L Account No.);
+                      RunPageLink=G/L Account No.=FIELD(No.);
+                      Promoted=No;
+                      Image=GLRegisters;
+                      PromotedCategory=Process }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ToolTipML=[DEU=Zeigt Bemerkungen an oder fügt diese hinzu.;
+                                 ENU=Show or add comments.];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(G/L Account),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 34      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 84      ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      ToolTipML=[DEU=Zeigen Sie den für den ausgewählten Datensatz eingerichteten einzelnen Dimensionssatz an, oder bearbeiten Sie ihn.;
+                                 ENU=View or edit the single set of dimensions that are set up for the selected record.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(15),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 33      ;3   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Standarddimensionen für eine Gruppe von Datensätzen. Sie können Transaktionen Dimensionscodes zuweisen, um die Kosten zu verteilen und historische Informationen zu analysieren.;
+                                 ENU=View or edit dimensions for a group of records. You can assign dimension codes to transactions to distribute costs and analyze historical information.];
+                      ApplicationArea=#Suite;
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 GLAcc@1001 : Record 15;
+                                 DefaultDimMultiple@1002 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(GLAcc);
+                                 DefaultDimMultiple.SetMultiGLAcc(GLAcc);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=&Textbausteine;
+                                 ENU=E&xtended Texts];
+                      ToolTipML=[DEU=Zeigt zusätzliche Informationen an, die der Beschreibung für das aktuelle Konto hinzugefügt wurden.;
+                                 ENU=View additional information that has been added to the description for the current account.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 391;
+                      RunPageView=SORTING(Table Name,No.,Language Code,All Language Codes,Starting Date,Ending Date);
+                      RunPageLink=Table Name=CONST(G/L Account),
+                                  No.=FIELD(No.);
+                      Image=Text }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Liquidität;
+                                 ENU=Receivables-Payables];
+                      ToolTipML=[DEU=Zeigen Sie eine Zusammenfassung der Forderungen und Verbindlichkeiten an.;
+                                 ENU=Show a summary of receivables and payables.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 159;
+                      Image=ReceivablesPayables }
+      { 54      ;2   ;Action    ;
+                      CaptionML=[DEU=Verwendungsübersicht;
+                                 ENU=Where-Used List];
+                      ToolTipML=[DEU=Zeigen Sie Einrichtungstabellen an, in denen das aktuelle Konto verwendet wird.;
+                                 ENU=Show setup tables where the current account is used.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Track;
+                      OnAction=VAR
+                                 CalcGLAccWhereUsed@1000 : Codeunit 100;
+                               BEGIN
+                                 CalcGLAccWhereUsed.CheckGLAcc("No.");
+                               END;
+                                }
+      { 123     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Saldo;
+                                 ENU=&Balance];
+                      Image=Balance }
+      { 36      ;2   ;Action    ;
+                      CaptionML=[DEU=Sachk&ontensaldo;
+                                 ENU=G/L &Account Balance];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Soll- und Habensalden für verschiedene Zeitperioden für das aktuelle Konto an.;
+                                 ENU=View a summary of the debit and credit balances for different time periods for the current account.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 415;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Business Unit Filter=FIELD(Business Unit Filter);
+                      Image=GLAccountBalance }
+      { 132     ;2   ;Action    ;
+                      CaptionML=[DEU=&Saldo;
+                                 ENU=G/L &Balance];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Soll- und Habensalden für verschiedene Zeitperioden für alle Konten an.;
+                                 ENU=View a summary of the debit and credit balances for different time periods for all accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 414;
+                      RunPageOnRec=Yes;
+                      RunPageLink=Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Business Unit Filter=FIELD(Business Unit Filter);
+                      Image=GLBalance }
+      { 126     ;2   ;Action    ;
+                      CaptionML=[DEU=Saldo nach &Dimension;
+                                 ENU=G/L Balance by &Dimension];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Soll- und Habensalden nach Dimensionen für alle Konten an.;
+                                 ENU=View a summary of the debit and credit balances by dimensions for all accounts.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 408;
+                      Image=GLBalanceDimension }
+      { 52      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 53      ;2   ;Action    ;
+                      CaptionML=[DEU=Sach&kontensaldo/Budget;
+                                 ENU=G/L Account Balance/Bud&get];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Soll- und Habensalden und die budgetierten Beträge für verschiedene Zeitperioden für das aktuelle Konto an.;
+                                 ENU=View a summary of the debit and credit balances and the budgeted amounts for different time periods for the current account.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 154;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Business Unit Filter=FIELD(Business Unit Filter),
+                                  Budget Filter=FIELD(Budget Filter);
+                      Image=Period }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Saldo/&Budget;
+                                 ENU=G/L Balance/B&udget];
+                      ToolTipML=[DEU=Zeigt eine Zusammenfassung der Soll- und Habensalden und die budgetierten Beträge für verschiedene Zeitperioden für das aktuelle Konto an.;
+                                 ENU=View a summary of the debit and credit balances and the budgeted amounts for different time periods for the current account.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 422;
+                      RunPageOnRec=Yes;
+                      RunPageLink=Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter),
+                                  Business Unit Filter=FIELD(Business Unit Filter),
+                                  Budget Filter=FIELD(Budget Filter);
+                      Image=ChartOfAccounts }
+      { 55      ;2   ;Separator  }
+      { 56      ;2   ;Action    ;
+                      CaptionML=[DEU=&Kontenplanübersicht;
+                                 ENU=Chart of Accounts &Overview];
+                      ToolTipML=[DEU=Zeigt den Kontenplan mit verschiedenen Detailebenen an, auf denen ein Bereich des Kontenplans erweitert oder reduziert werden kann.;
+                                 ENU=View the chart of accounts with different levels of detail where you can expand or collapse a section of the chart of accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 634;
+                      Image=Accounts }
+      { 1900210203;1 ;Action    ;
+                      CaptionML=[DEU=Fibujournal;
+                                 ENU=G/L Register];
+                      ToolTipML=[DEU=Zeigt Sachposten an.;
+                                 ENU=View posted G/L entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 116;
+                      Promoted=Yes;
+                      Image=GLRegisters;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 122     ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 30      ;2   ;Action    ;
+                      Name=IndentChartOfAccounts;
+                      CaptionML=[DEU=Einrückung des Kontenplans;
+                                 ENU=Indent Chart of Accounts];
+                      ToolTipML=[DEU=Rücken Sie Konten zwischen einer Von-Summe und der zugehörigen Bis-Summe ein, um die Lesbarkeit des Kontenplans zu verbessern.;
+                                 ENU=Indent accounts between a Begin-Total and the matching End-Total one level to make the chart of accounts easier to read.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 3;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=IndentChartOfAccounts;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 40      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Periodische Aktivitäten;
+                                 ENU=Periodic Activities] }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=Fibu Buch.-Blatt;
+                                 ENU=General Journal];
+                      ToolTipML=[DEU=Öffnet das Fibu Buch.-Blatt, z. B. um eine Zahlung aufzuzeichnen oder zu buchen, die keinen zugehörigen Beleg aufweist.;
+                                 ENU=Open the general journal, for example, to record or post a payment that has no related document.];
+                      RunObject=Page 39;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Journal;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=GuV-Konten Nullstellung;
+                                 ENU=Close Income Statement];
+                      ToolTipML=[DEU=Starten Sie die Übertragung des Jahresergebnisses auf ein Bilanzkonto, und führen Sie die GuV-Kontennullstellung durch.;
+                                 ENU=Start the transfer of the year's result to an account in the balance sheet and close the income statement accounts.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 94;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CloseYear;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes }
+      { 5       ;2   ;Action    ;
+                      Name=DocsWithoutIC;
+                      CaptionML=[DEU=Gebuchte Belege ohne eingehenden Beleg;
+                                 ENU=Posted Documents without Incoming Document];
+                      ToolTipML=[DEU=Zeigen Sie eine Liste gebuchter Einkaufs- und Verkaufsbelege unter dem Sachkonto an, die nicht über entsprechende Eingangsbelege verfügen.;
+                                 ENU=Show a list of posted purchase and sales documents under the G/L account that do not have related incoming document records.];
+                      Image=Documents;
+                      OnAction=VAR
+                                 PostedDocsWithNoIncBuf@1001 : Record 134;
+                               BEGIN
+                                 IF "Account Type" = "Account Type"::Posting THEN
+                                   PostedDocsWithNoIncBuf.SETRANGE("G/L Account No. Filter","No.")
+                                 ELSE
+                                   IF Totaling <> '' THEN
+                                     PostedDocsWithNoIncBuf.SETFILTER("G/L Account No. Filter",Totaling)
+                                   ELSE
+                                     EXIT;
+                                 PAGE.RUN(PAGE::"Posted Docs. With No Inc. Doc.",PostedDocsWithNoIncBuf);
+                               END;
+                                }
+      { 1900000006;  ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1900670506;1 ;Action    ;
+                      CaptionML=[DEU=Sachkonto - Kontoblatt;
+                                 ENU=Detail Trial Balance];
+                      ToolTipML=[DEU=Zeigt ein Detailkontoblatt für die angegebenen Sachkonten an.;
+                                 ENU=View a detail trial balance for the general ledger accounts that you specify.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 4;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes }
+      { 1904082706;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz;
+                                 ENU=Trial Balance];
+                      ToolTipML=[DEU=Zeigt den Kontenplan mit Salden und Bewegungen an.;
+                                 ENU=View the chart of accounts that have balances and net changes.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 6;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes }
+      { 1902174606;1 ;Action    ;
+                      CaptionML=[DEU=Rohbilanz nach Periode;
+                                 ENU=Trial Balance by Period];
+                      ToolTipML=[DEU=Zeigt die Eröffnungsbilanz nach Sachkonto, die Bewegungen in der ausgewählten Periode (Monat, Quartal oder Jahr) und die resultierende Abschlussbilanz an.;
+                                 ENU=View the opening balance by general ledger account, the movements in the selected period of month, quarter, or year, and the resulting closing balance.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 38;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1900210206;1 ;Action    ;
+                      CaptionML=[DEU=Fibujournal;
+                                 ENU=G/L Register];
+                      ToolTipML=[DEU=Zeigt Sachposten an.;
+                                 ENU=View posted G/L entries.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Report 3;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      PromotedOnly=Yes }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                IndentationColumnName=NameIndent;
+                IndentationControls=Name;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nr. des Sachkontos an, das Sie einrichten.;
+                           ENU=Specifies the No. of the G/L Account you are setting up.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No.";
+                Style=Strong;
+                StyleExpr=NoEmphasize }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Sachkontos an.;
+                           ENU=Specifies the name of the general ledger account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name;
+                Style=Strong;
+                StyleExpr=NameEmphasize }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob es sich bei dem Sachkonto um ein GuV-Konto oder ein Bilanzkonto handelt.;
+                           ENU=Specifies whether a general ledger account is an income statement account or a balance sheet account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Income/Balance" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kategorie des Sachkontos an.;
+                           ENU=Specifies the category of the G/L account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Account Category";
+                Visible=FALSE }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Kontounterkategorie;
+                           ENU=Account Subcategory];
+                ToolTipML=[DEU=Gibt die Unterkategorie der Kontokategorie des Sachkontos an.;
+                           ENU=Specifies the subcategory of the account category of the G/L account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Account Subcategory Descript." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zweck des Kontos an. Neu erstellten Konten wird automatisch die Kontoart "Buchen" zugewiesen, die Sie jedoch manuell ändern können.;
+                           ENU=Specifies the purpose of the account. Newly created accounts are automatically assigned the Posting account type, but you can change this.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Account Type" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Buchungen direkt oder indirekt auf dieses Sachkonto vorgenommen werden können.;
+                           ENU=Specifies whether you will be able to post directly or only indirectly to this general ledger account.];
+                SourceExpr="Direct Posting";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ein Kontointervall oder eine Liste von Kontonummern an.;
+                           ENU=Specifies an account interval or a list of account numbers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Totaling;
+                OnLookup=VAR
+                           GLaccList@1000 : Page 18;
+                         BEGIN
+                           GLaccList.LOOKUPMODE(TRUE);
+                           IF NOT (GLaccList.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE);
+
+                           Text := GLaccList.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die allgemeine Buchungsart an, die beim Buchen auf dieses Konto verwendet wird.;
+                           ENU=Specifies the general posting type to use when posting to this account.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Posting Type" }
+
+    { 37  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Geschäftsbuchungsgruppe an, die für den Posten gilt.;
+                           ENU=Specifies the general business posting group that applies to the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code einer Produktbuchungsgruppe an.;
+                           ENU=Specifies a general product posting group code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine MwSt.-Geschäftsbuchungsgruppe an.;
+                           ENU=Specifies a VAT Bus. Posting Group.];
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen MwSt.-Produktbuchungsgruppencode an.;
+                           ENU=Specifies a VAT Prod. Posting Group code.];
+                SourceExpr="VAT Prod. Posting Group";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bewegung des Kontensaldos für die im Feld "Datumsfilter" angegebene Periode an.;
+                           ENU=Specifies the net change in the account balance during the time period in the Date Filter field.];
+                ApplicationArea=#Basic,#Suite;
+                BlankZero=Yes;
+                SourceExpr="Net Change" }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Sachkontensaldo am letzten im Feld "Datumsfilter" festgelegten Datum an.;
+                           ENU=Specifies the G/L account balance on the last date included in the Date Filter field.];
+                BlankZero=Yes;
+                SourceExpr="Balance at Date";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Saldo für dieses Konto an.;
+                           ENU=Specifies the balance on this account.];
+                ApplicationArea=#Basic,#Suite;
+                BlankZero=Yes;
+                SourceExpr=Balance }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bewegung im Kontensaldo an.;
+                           ENU=Specifies the net change in the account balance.];
+                BlankZero=Yes;
+                SourceExpr="Additional-Currency Net Change";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Sachkontensaldo (in Berichtswährung) am letzten im Feld "Datumsfilter" festgelegten Datum an.;
+                           ENU=Specifies the G/L account balance (in the additional reporting currency) on the last date included in the Date Filter field.];
+                BlankZero=Yes;
+                SourceExpr="Add.-Currency Balance at Date";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Saldo für dieses Konto in der Berichtswährung an.;
+                           ENU=Specifies the balance on this account, in the additional reporting currency.];
+                BlankZero=Yes;
+                SourceExpr="Additional-Currency Balance";
+                Visible=FALSE }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontonummer in einem konsolidierten Mandanten an, auf den Habensaldo übertragen werden soll.;
+                           ENU=Specifies the account number in a consolidated company to transfer credit balances.];
+                SourceExpr="Consol. Debit Acc.";
+                Visible=FALSE }
+
+    { 41  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Beträge ohne Zahlungstoleranzbetrag von Debitoren- und Kreditorenposten verwendet werden.;
+                           ENU=Specifies if amounts without any payment tolerance amount from the customer and vendor ledger entries are used.];
+                SourceExpr="Consol. Credit Acc.";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Kostenartnummer an, um festzulegen, zu welcher Kostenart ein Sachkonto gehört.;
+                           ENU=Specifies a cost type number to establish which cost type a general ledger account belongs to.];
+                SourceExpr="Cost Type No." }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für das Konto verwendete Konsolidierungsumrechnungsmethode an.;
+                           ENU=Specifies the consolidation translation method that will be used for the account.];
+                SourceExpr="Consol. Translation Method";
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Konten an, die Sie häufig im Feld "Gegenkontonr." in IC-Buch.-Blatt- oder Belegzeilen eingeben.;
+                           ENU=Specifies accounts that you often enter in the Bal. Account No. field on intercompany journal or document lines.];
+                SourceExpr="Default IC Partner G/L Acc. No";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Standard-Abgrenzungsvorlage;
+                           ENU=Default Deferral Template];
+                ToolTipML=[DEU=Gibt die Standardabgrenzungsvorlage an, die regelt, wie Einnahmen und Ausgaben von den Perioden des Auftretens abgegrenzt werden.;
+                           ENU=Specifies the default deferral template that governs how to defer revenues and expenses to the periods when they occurred.];
+                ApplicationArea=#Suite;
+                SourceExpr="Default Deferral Template Code" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905532107;1;Part   ;
+                SubPageLink=Table ID=CONST(15),
+                            No.=FIELD(No.);
+                PagePartID=Page9083;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      NoEmphasize@1000 : Boolean INDATASET;
+      NameEmphasize@1001 : Boolean INDATASET;
+      NameIndent@1002 : Integer INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

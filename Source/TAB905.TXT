@@ -1,0 +1,66 @@
+﻿OBJECT Table 905 Assembly Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.09.14;
+    Time=12:00:00;
+    Version List=NAVW18.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Montageeinrichtung;
+               ENU=Assembly Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 5   ;   ;Stockout Warning    ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bestandswarnung;
+                                                              ENU=Stockout Warning] }
+    { 10  ;   ;Assembly Order Nos. ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Montageauftragsnummern;
+                                                              ENU=Assembly Order Nos.] }
+    { 20  ;   ;Assembly Quote Nos. ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Montageangebotsnummern;
+                                                              ENU=Assembly Quote Nos.] }
+    { 30  ;   ;Blanket Assembly Order Nos.;Code10 ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 110=R;
+                                                   CaptionML=[DEU=Montagerahmenauftragsnummern;
+                                                              ENU=Blanket Assembly Order Nos.] }
+    { 50  ;   ;Posted Assembly Order Nos.;Code10  ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Geb. Montageauftragsnummern;
+                                                              ENU=Posted Assembly Order Nos.] }
+    { 100 ;   ;Copy Component Dimensions from;Option;
+                                                   AccessByPermission=TableData 348=R;
+                                                   CaptionML=[DEU=Komponentendimensionen kopieren von;
+                                                              ENU=Copy Component Dimensions from];
+                                                   OptionCaptionML=[DEU=Artikel-/Ressourcenkarte,Auftragskopf;
+                                                                    ENU=Item/Resource Card,Order Header];
+                                                   OptionString=Item/Resource Card,Order Header }
+    { 110 ;   ;Default Location for Orders;Code10 ;TableRelation=Location;
+                                                   CaptionML=[DEU=Standardlagerort für Aufträge;
+                                                              ENU=Default Location for Orders] }
+    { 120 ;   ;Copy Comments when Posting;Boolean ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bemerkungen beim Buchen kopieren;
+                                                              ENU=Copy Comments when Posting] }
+    { 130 ;   ;Create Movements Automatically;Boolean;
+                                                   CaptionML=[DEU=Umlagerungen automatisch erstellen;
+                                                              ENU=Create Movements Automatically] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

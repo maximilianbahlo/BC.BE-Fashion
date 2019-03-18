@@ -1,0 +1,103 @@
+﻿OBJECT Page 6056 Service Contract Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Servicevertragsvorl.-Übersicht;
+               ENU=Service Contract Template List];
+    SourceTable=Table5968;
+    PageType=List;
+    CardPageID=Service Contract Template;
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := TRUE;
+           END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 6       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Vertrag;
+                                 ENU=&Contract];
+                      Image=Agreement }
+      { 21      ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5968),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 19      ;2   ;Separator  }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Servicera&batte;
+                                 ENU=Service Dis&counts];
+                      RunObject=Page 6058;
+                      RunPageLink=Contract Type=CONST(Template),
+                                  Contract No.=FIELD(No.);
+                      Image=Discount }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Servicevertragsvorlage an.;
+                           ENU=Specifies the number of the service contract template.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Servicevertrags an.;
+                           ENU=Specifies a description of the service contract.];
+                SourceExpr=Description }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass dieser Servicevertrag vorausbezahlt wurde.;
+                           ENU=Specifies that this service contract is prepaid.];
+                SourceExpr=Prepaid }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Code an, der mit der Servicevertragskontengruppe verknüpft ist.;
+                           ENU=Specifies the code associated with the service contract account group.];
+                SourceExpr="Serv. Contract Acc. Gr. Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fakturierungsintervall für den Servicevertrag an.;
+                           ENU=Specifies the invoice period for the service contract.];
+                SourceExpr="Invoice Period" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

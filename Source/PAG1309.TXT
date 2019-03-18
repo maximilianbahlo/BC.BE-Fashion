@@ -1,0 +1,688 @@
+﻿OBJECT Page 1309 O365 Getting Started
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erste Schritte;
+               ENU=Getting Started];
+    SourceTable=Table1309;
+    PageType=NavigatePage;
+    OnInit=BEGIN
+             SETRANGE("User ID",USERID);
+           END;
+
+    OnOpenPage=BEGIN
+                 IF NOT AlreadyShown THEN BEGIN
+                   FirstRun := TRUE;
+                   MarkAsShown;
+                 END;
+
+                 IF UserTours.IsAvailable THEN BEGIN
+                   UserTours := UserTours.Create;
+                   UserTours.StopUserTour;
+                 END;
+
+                 MaxNumberOfSteps := 5;
+                 LastPageIndex := 9;
+                 LoadImages;
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF DisableConfirmationOnPageClose THEN
+                         EXIT(TRUE);
+
+                       "Tour in Progress" := FALSE;
+                       MODIFY;
+
+                       IF UserTours.IsAvailable THEN
+                         UserTours.StartUserTour(O365GettingStartedMgt.GetReturnToGettingStartedTourID);
+
+                       EXIT(TRUE);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF CurrentPage = 0 THEN
+                             CurrentPage := "Current Page";
+
+                           IF CurrentPage = 1 THEN
+                             NextPageVisible := NOT FirstRun
+                           ELSE
+                             NextPageVisible := CurrentPage < LastPageIndex;
+
+                           UpdatePageControls;
+                           SetPageCaption;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 19      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 45      ;1   ;Action    ;
+                      Name=SkipWizard;
+                      CaptionML=[DEU=Nicht jetzt;
+                                 ENU=Not now];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 1;
+                      InFooterBar=Yes;
+                      OnAction=BEGIN
+                                 MarkWizardAsDone;
+                                 DisableConfirmationOnPageClose := FALSE;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 14      ;1   ;Action    ;
+                      Name=GetStarted;
+                      CaptionML=[DEU=Erste Schritte;
+                                 ENU=Get started];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=(CurrentPage = 1) AND FirstRun;
+                      InFooterBar=Yes;
+                      Image=Start;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(O365GettingStartedMgt.GetGettingStartedTourID);
+                               END;
+                                }
+      { 54      ;1   ;Action    ;
+                      Name=GetStartedSecondView;
+                      CaptionML=[DEU=Willkommenstour anzeigen;
+                                 ENU=Show me welcome tour];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=(CurrentPage = 1) AND (NOT FirstRun);
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(O365GettingStartedMgt.GetGettingStartedTourID);
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      Name=Back;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Go Back];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=(CurrentPage > 1) AND (CurrentPage < LastPageIndex);
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 CurrentPage := GetNextPageID(-1,CurrentPage);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 53      ;1   ;Action    ;
+                      Name=BackLastPage;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Go Back];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = LastPageIndex;
+                      InFooterBar=Yes;
+                      OnAction=BEGIN
+                                 CurrentPage := GetNextPageID(-1,CurrentPage);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 13      ;1   ;Action    ;
+                      Name=ShowMeInvoicing;
+                      CaptionML=[DEU=Fakturierung anzeigen;
+                                 ENU=Show me Invoicing];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 2;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(O365GettingStartedMgt.GetInvoicingTourID);
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=ShowMePurchasing;
+                      CaptionML=[DEU=Einkauf anzeigen;
+                                 ENU=Show me Purchasing];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 3;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(-1);
+                               END;
+                                }
+      { 46      ;1   ;Action    ;
+                      Name=ShowMeInventory;
+                      CaptionML=[DEU=Lager anzeigen;
+                                 ENU=Show me Inventory];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 4;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(-1);
+                               END;
+                                }
+      { 8       ;1   ;Action    ;
+                      Name=ShowMeReporting;
+                      CaptionML=[DEU=Berichterstellung anzeigen;
+                                 ENU=Show me Reporting];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 5;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(O365GettingStartedMgt.GetReportingTourID);
+                               END;
+                                }
+      { 51      ;1   ;Action    ;
+                      Name=SetUpInOutlook;
+                      CaptionML=[DEU=In Outlook einrichten;
+                                 ENU=Set up in Outlook];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 6;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 AddToOutlook;
+                               END;
+                                }
+      { 52      ;1   ;Action    ;
+                      Name=SetupDevice;
+                      CaptionML=[DEU=Art und Weise anzeigen;
+                                 ENU=Show me how];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 7;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 PAGE.RUNMODAL(PAGE::"O365 Device Setup");
+                               END;
+                                }
+      { 10      ;1   ;Action    ;
+                      Name=ShowMeImport;
+                      CaptionML=[DEU=Import anzeigen;
+                                 ENU=Show me Import];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = 8;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 InvokeWalkMeButton(-1);
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      Name=Next;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=NextPageVisible;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 CurrentPage := GetNextPageID(1,CurrentPage);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 34      ;1   ;Action    ;
+                      Name=Done;
+                      CaptionML=[DEU=Erledigt;
+                                 ENU=Done];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Visible=CurrentPage = LastPageIndex;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 MarkWizardAsDone;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Visible=CurrentPage = 1;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 35  ;2   ;Field     ;
+                Name=Image1;
+                CaptionML=[DEU=Bild1;
+                           ENU=Image1];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData1.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 5   ;2   ;Group     ;
+                Name=Page1Group;
+                CaptionML=[DEU=Willkommen bei Dynamics 365 for Financials. Testen Sie die Lösung.;
+                           ENU=Welcome to Dynamics 365 for Financials. Try it out!];
+                GroupType=Group }
+
+    { 16  ;3   ;Field     ;
+                Name=BodyText1;
+                CaptionML=[DEU=Text1;
+                           ENU=BodyText1];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 17  ;1   ;Group     ;
+                Visible=CurrentPage = 2;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 36  ;2   ;Field     ;
+                Name=Image2;
+                CaptionML=[DEU=Bild2;
+                           ENU=Image2];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData2.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 15  ;2   ;Group     ;
+                Name=Page2Group;
+                CaptionML=[DEU=Steigern Sie den Verkauf, verwalten Sie Ihre Kunden und vereinfachen Sie die Abrechnung;
+                           ENU=Grow sales, manage your customers, and make billing easy];
+                GroupType=Group }
+
+    { 12  ;3   ;Field     ;
+                Name=BodyText2;
+                CaptionML=[DEU=Text2;
+                           ENU=BodyText2];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 21  ;1   ;Group     ;
+                Visible=CurrentPage = 3;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 37  ;2   ;Field     ;
+                Name=Image3;
+                CaptionML=[DEU=Bild3;
+                           ENU=Image3];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData3.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 20  ;2   ;Group     ;
+                Name=Page3Group;
+                CaptionML=[DEU=Verwalten Ihrer Kreditoren;
+                           ENU=Managing your vendors];
+                GroupType=Group }
+
+    { 18  ;3   ;Field     ;
+                Name=BodyText3;
+                CaptionML=[DEU=Text3;
+                           ENU=BodyText3];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 24  ;1   ;Group     ;
+                Visible=CurrentPage = 4;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 38  ;2   ;Field     ;
+                Name=Image4;
+                CaptionML=[DEU=Bild4;
+                           ENU=Image4];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData4.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 23  ;2   ;Group     ;
+                Name=Page4Group;
+                CaptionML=[DEU=Verfügen Sie über eine Lagerhaltung und müssen Sie Ihren Bestand nachverfolgen?;
+                           ENU=Do you keep stock and need to track your inventory?];
+                GroupType=Group }
+
+    { 22  ;3   ;Field     ;
+                Name=BodyText4;
+                CaptionML=[DEU=Text4;
+                           ENU=BodyText4];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 27  ;1   ;Group     ;
+                Visible=CurrentPage = 5;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 39  ;2   ;Field     ;
+                Name=Image5;
+                CaptionML=[DEU=Bild5;
+                           ENU=Image5];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData5.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 26  ;2   ;Group     ;
+                Name=Page5Group;
+                CaptionML=[DEU=Berichterstellung vereinfachen;
+                           ENU=Simplify reporting];
+                GroupType=Group }
+
+    { 25  ;3   ;Field     ;
+                Name=BodyText5;
+                CaptionML=[DEU=Text5;
+                           ENU=BodyText5];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 49  ;1   ;Group     ;
+                Visible=CurrentPage = 6;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 48  ;2   ;Field     ;
+                Name=Image6;
+                CaptionML=[DEU=Bild6;
+                           ENU=Image6];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData6.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 47  ;2   ;Group     ;
+                Name=Page6Group;
+                CaptionML=[DEU=Führen Sie Ihr Unternehmen in Office 365;
+                           ENU=Run your business within Office 365];
+                GroupType=Group }
+
+    { 9   ;3   ;Field     ;
+                Name=BodyText6;
+                CaptionML=[DEU=Text6;
+                           ENU=BodyText6];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 30  ;1   ;Group     ;
+                Visible=CurrentPage = 7;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 40  ;2   ;Field     ;
+                Name=Image7;
+                CaptionML=[DEU=Bild7;
+                           ENU=Image7];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData7.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 29  ;2   ;Group     ;
+                Name=Page7Group;
+                CaptionML=[DEU=Überall Geschäfte tätigen;
+                           ENU=Do business anywhere];
+                GroupType=Group }
+
+    { 28  ;3   ;Field     ;
+                Name=BodyText7;
+                CaptionML=[DEU=Text7;
+                           ENU=BodyText7];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 33  ;1   ;Group     ;
+                Visible=CurrentPage = 8;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 41  ;2   ;Field     ;
+                Name=Image8;
+                CaptionML=[DEU=Bild8;
+                           ENU=Image8];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData8.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 32  ;2   ;Group     ;
+                Name=Page8Group;
+                CaptionML=[DEU=Importieren Sie Daten einfach aus Ihrem aktuellen Buchhaltungssystem;
+                           ENU=Easily import data from your current accounting system];
+                GroupType=Group }
+
+    { 31  ;3   ;Field     ;
+                Name=BodyText8;
+                CaptionML=[DEU=Text8;
+                           ENU=BodyText8];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 44  ;1   ;Group     ;
+                Visible=CurrentPage = 9;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 43  ;2   ;Field     ;
+                Name=Image9;
+                CaptionML=[DEU=Bild9;
+                           ENU=Image9];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=O365GettingStartedPageData9.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 42  ;2   ;Group     ;
+                Name=Page9Group;
+                CaptionML=[DEU=Testen;
+                           ENU=Try it out];
+                GroupType=Group }
+
+    { 6   ;3   ;Field     ;
+                Name=BodyText9;
+                CaptionML=[DEU=Text9;
+                           ENU=BodyText9];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=BodyText;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 11  ;2   ;Field     ;
+                Name=DocumentationLink;
+                CaptionML=[DEU=DocumentationLink;
+                           ENU=DocumentationLink];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=DocumentationLinkCaptionLbl;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              HYPERLINK(DocumentationLinkCaptionLbl);
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      O365GettingStartedPageData1@1000 : Record 1308;
+      O365GettingStartedPageData2@1007 : Record 1308;
+      O365GettingStartedPageData3@1009 : Record 1308;
+      O365GettingStartedPageData4@1010 : Record 1308;
+      O365GettingStartedPageData5@1014 : Record 1308;
+      O365GettingStartedPageData6@1013 : Record 1308;
+      O365GettingStartedPageData7@1012 : Record 1308;
+      O365GettingStartedPageData8@1011 : Record 1308;
+      O365GettingStartedPageData9@1015 : Record 1308;
+      O365GettingStartedMgt@1002 : Codeunit 1309;
+      UserTours@1019 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      CurrentPage@1003 : Integer INDATASET;
+      NextPageVisible@1004 : Boolean;
+      FirstRun@1001 : Boolean;
+      BodyText@1005 : BigText;
+      LastPageIndex@1006 : Integer;
+      MaxNumberOfSteps@1021 : Integer;
+      DisableConfirmationOnPageClose@1026 : Boolean;
+      UserToursAreNotAvailableMsg@1016 : TextConst 'DEU=Touren sind für diese Installation nicht verfügbar.;ENU=Tours are not available for this installation.';
+      GettingStartedPageTxt@1017 : TextConst 'DEU=ERSTE SCHRITTE;ENU=GETTING STARTED';
+      StepCaptionTxt@1020 : TextConst '@@@=%1 Current page number, %2 total number of pages;DEU=(%1 VON %2);ENU=(%1 OF %2)';
+      OutlookSetupCompleteMsg@1008 : TextConst 'DEU=Ihr Unternehmenspostfach ist eingerichtet. Wenn Sie bereit sind, können Sie mit der Verwendung von Dynamics 365 for Financials in Outlook beginnen.;ENU=Your Business Inbox is all set up. When you''re ready, you can start using Dynamics 365 for Financials in Outlook.';
+      DocumentationLinkCaptionLbl@1022 : TextConst '@@@={Locked};DEU=https://aka.ms/financialsgetstarted;ENU=https://aka.ms/financialsgetstarted';
+
+    LOCAL PROCEDURE InvokeWalkMeButton@6(TourID@1000 : Integer);
+    BEGIN
+      IF NOT UserTours.IsAvailable THEN BEGIN
+        MESSAGE(UserToursAreNotAvailableMsg);
+        CurrPage.CLOSE;
+        EXIT;
+      END;
+
+      IF (TourID <> O365GettingStartedMgt.GetWizardDoneTourID) AND
+         (TourID <> O365GettingStartedMgt.GetChangeCompanyTourID)
+      THEN BEGIN
+        "Current Page" := CurrentPage;
+        "Tour in Progress" := TRUE;
+        MODIFY;
+      END;
+
+      UserTours.StartUserTour(TourID);
+      DisableConfirmationOnPageClose := TRUE;
+      CurrPage.CLOSE;
+    END;
+
+    LOCAL PROCEDURE UpdatePageControls@1();
+    BEGIN
+      GetBodyTextForCurrentPage;
+    END;
+
+    LOCAL PROCEDURE MarkWizardAsDone@7();
+    BEGIN
+      "Tour in Progress" := FALSE;
+      "Tour Completed" := TRUE;
+      MODIFY;
+
+      IF UserTours.IsAvailable THEN
+        UserTours.StopNotifyShowTourWizard;
+    END;
+
+    LOCAL PROCEDURE GetBodyTextForCurrentPage@2();
+    VAR
+      BodyTextO365GettingStartedPageData@1001 : Record 1308;
+      TextInStream@1000 : InStream;
+    BEGIN
+      BodyTextO365GettingStartedPageData.GetPageBodyText(BodyTextO365GettingStartedPageData,CurrentPage,PAGE::"O365 Getting Started");
+      BodyTextO365GettingStartedPageData."Body Text".CREATEINSTREAM(TextInStream,TEXTENCODING::UTF8);
+      BodyText.READ(TextInStream);
+    END;
+
+    LOCAL PROCEDURE LoadImages@4();
+    VAR
+      Index@1000 : Integer;
+    BEGIN
+      Index := 1;
+      LoadImage(O365GettingStartedPageData1,Index);
+      LoadImage(O365GettingStartedPageData2,Index);
+      LoadImage(O365GettingStartedPageData3,Index);
+      LoadImage(O365GettingStartedPageData4,Index);
+      LoadImage(O365GettingStartedPageData5,Index);
+      LoadImage(O365GettingStartedPageData6,Index);
+      LoadImage(O365GettingStartedPageData7,Index);
+      LoadImage(O365GettingStartedPageData8,Index);
+      LoadImage(O365GettingStartedPageData9,Index);
+    END;
+
+    LOCAL PROCEDURE LoadImage@5(VAR O365GettingStartedPageData@1000 : Record 1308;VAR CurrentPageID@1001 : Integer);
+    BEGIN
+      O365GettingStartedPageData.GetPageImage(O365GettingStartedPageData,CurrentPageID,PAGE::"O365 Getting Started");
+      CurrentPageID += 1;
+    END;
+
+    PROCEDURE GetNextPageID@14(Increment@1000 : Integer;CurrentPageID@1002 : Integer) NextPageID : Integer;
+    BEGIN
+      NextPageID := CurrentPageID + Increment;
+
+      // Pages 3,4 and 8 are currently skipped in the wizard. They should be removed.
+      IF NextPageID IN [3,4] THEN
+        NextPageID += Increment * 2;
+
+      IF NextPageID IN [8] THEN
+        NextPageID += Increment;
+    END;
+
+    LOCAL PROCEDURE SetPageCaption@3();
+    VAR
+      StepIndex@1000 : Integer;
+    BEGIN
+      CurrPage.CAPTION := GettingStartedPageTxt;
+      IF CurrentPage IN [1,LastPageIndex] THEN
+        EXIT;
+
+      StepIndex := CurrentPage;
+
+      IF CurrentPage IN [5,6,7] THEN
+        StepIndex := CurrentPage - 2;
+
+      CurrPage.CAPTION := STRSUBSTNO('%1 %2',GettingStartedPageTxt,STRSUBSTNO(StepCaptionTxt,StepIndex,MaxNumberOfSteps));
+    END;
+
+    LOCAL PROCEDURE AddToOutlook@8();
+    VAR
+      AssistedSetup@1003 : Record 1803;
+      ExchangeAddinSetup@1002 : Codeunit 5323;
+    BEGIN
+      IF ExchangeAddinSetup.PromptForCredentials THEN BEGIN
+        ExchangeAddinSetup.DeployAddins;
+        ExchangeAddinSetup.DeploySampleEmails;
+        AssistedSetup.SetStatus(PAGE::"Exchange Setup Wizard",AssistedSetup.Status::Completed);
+        MESSAGE(OutlookSetupCompleteMsg);
+      END;
+    END;
+
+    EVENT UserTours@1019::ShowTourWizard@13(hasTourCompleted@1000 : Boolean);
+    BEGIN
+    END;
+
+    EVENT UserTours@1019::IsTourInProgressResultReady@14(isInProgress@1000 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

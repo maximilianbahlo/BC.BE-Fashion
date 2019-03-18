@@ -1,0 +1,80 @@
+﻿OBJECT Page 359 Document Sending Profiles
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Belegsendeprofile;
+               ENU=Document Sending Profiles];
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table60;
+    PageType=List;
+    CardPageID=Document Sending Profile;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code zur Kennzeichnung der Belegsendemethode im System an.;
+                           ENU=Specifies a code to identify the document sending method in the system.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Belegsendeformat an.;
+                           ENU=Specifies the document sending format.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob die Belegsendemethode als Standardmethode für alle Debitoren verwendet wird.;
+                           ENU=Specifies if this document sending method will be used as the default method for all customers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Default }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg gedruckt wird, wenn Sie die Schaltfläche "Buchen und senden" wählen. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen in der Druckereinrichtung entsprechend gedruckt.;
+                           ENU=Specifies if and how the document is printed when you choose the Post and Send button. If you choose the Yes (Prompt for Settings) option, the document is printed according to settings that you must make on the printer setup dialog.];
+                SourceExpr=Printer;
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob und wie der Beleg als PDF-Datei an eine E-Mail an den beteiligten Debitor angehängt wird, wenn Sie die Schaltfläche "Buchen und senden" wählen. Falls Sie die Option "Ja" (Aufforderung für Einstellungen) wählen, wird der Beleg den Einstellungen im Fenster "E-Mail senden" entsprechend gedruckt an die E-Mail angehängt.;
+                           ENU=Specifies if and how the document is attached as a PDF file to an email to the involved customer when you choose the Post and Send button. If you choose the Yes (Prompt for Settings) option, the document is attached to an email according to settings that you must make in the Send Email window.];
+                SourceExpr="E-Mail";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob der Beleg als elektronischer Beleg gesendet wird, den der Debitor in sein System importieren kann, wenn Sie die Schaltfläche "Buchen und senden" wählen. Zur Verwendung dieser Option müssen Sie auch das Feld "Elektronisches Format" ausfüllen. Alternativ kann die Datei auf der Festplatte gespeichert werden.;
+                           ENU=Specifies if the document is sent as an electronic document that the customer can import into their system when you choose the Post and Send button. To use this option, you must also fill the Electronic Format field. Alternatively, the file can be saved to disk.];
+                SourceExpr="Electronic Document";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Format;
+                           ENU=Format];
+                ToolTipML=[DEU=Legt fest, welches Format für das Senden elektronischer Belege verwendet wird. Füllen Sie dieses Feld aus, wenn Sie im Feld "Elektronischer Beleg" die Option "Lautlos" ausgewählt haben.;
+                           ENU=Specifies which format to use for electronic document sending. You must fill this field if you selected the Silent option in the Electronic Document field.];
+                SourceExpr="Electronic Format";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

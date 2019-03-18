@@ -1,0 +1,29 @@
+﻿OBJECT Codeunit 2300 Tenant License State
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TenantLicenseStatePeriodProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.Ncl, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Runtime.TenantLicenseStatePeriodProvider";
+
+    PROCEDURE GetPeriod@3(TenantLicenseState@1000 : Option) : Integer;
+    BEGIN
+      EXIT(TenantLicenseStatePeriodProvider.ALGetPeriod(TenantLicenseState));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

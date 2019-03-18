@@ -1,0 +1,237 @@
+﻿OBJECT Page 7354 Whse. Internal Put-away
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Interne Einlag.-Anforderung;
+               ENU=Whse. Internal Put-away];
+    SourceTable=Table7331;
+    PopulateAllFields=Yes;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 SetWhseLocationFilter;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 100     ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einlagerung;
+                                 ENU=&Put-away];
+                      Image=CreatePutAway }
+      { 101     ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      Image=OpportunitiesList;
+                      OnAction=BEGIN
+                                 LookupInternalPutAwayHeader(Rec);
+                               END;
+                                }
+      { 31      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Internal Put-away),
+                                  Type=CONST(" "),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 29      ;2   ;Action    ;
+                      CaptionML=[DEU=Einlagerungszeilen;
+                                 ENU=Put-away Lines];
+                      RunObject=Page 5785;
+                      RunPageView=SORTING(Whse. Document No.,Whse. Document Type,Activity Type)
+                                  WHERE(Activity Type=CONST(Put-away));
+                      RunPageLink=Whse. Document Type=CONST(Internal Put-away),
+                                  Whse. Document No.=FIELD(No.);
+                      Image=PutawayLines }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 7       ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease];
+                      Image=ReleaseDoc;
+                      OnAction=VAR
+                                 ReleaseWhseInternalPutAway@1000 : Codeunit 7316;
+                               BEGIN
+                                 IF Status = Status::Open THEN
+                                   ReleaseWhseInternalPutAway.Release(Rec);
+                               END;
+                                }
+      { 10      ;2   ;Action    ;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      Image=ReOpen;
+                      OnAction=VAR
+                                 ReleaseWhseInternalPutaway@1000 : Codeunit 7316;
+                               BEGIN
+                                 ReleaseWhseInternalPutaway.Reopen(Rec);
+                               END;
+                                }
+      { 26      ;2   ;Separator  }
+      { 35      ;2   ;Action    ;
+                      AccessByPermission=TableData 7302=R;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Lagerplatzinhalt holen;
+                                 ENU=Get Bin Content];
+                      Image=GetBinContent;
+                      OnAction=VAR
+                                 DummyRec@1001 : Record 7326;
+                                 BinContent@1000 : Record 7302;
+                                 GetBinContent@1002 : Report 7391;
+                               BEGIN
+                                 BinContent.SETRANGE("Location Code","Location Code");
+                                 GetBinContent.SETTABLEVIEW(BinContent);
+                                 GetBinContent.InitializeReport(DummyRec,Rec,1);
+                                 GetBinContent.RUN;
+                               END;
+                                }
+      { 34      ;2   ;Separator  }
+      { 28      ;2   ;Action    ;
+                      Name=CreatePutAway;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einlagerung erstellen;
+                                 ENU=Create Put-away];
+                      Image=CreatePutAway;
+                      OnAction=BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                                 CurrPage.WhseInternalPutAwayLines.PAGE.PutAwayCreate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des erstellten internen Einlagerungskopfs an.;
+                           ENU=Specifies the number of the internal put-away header that was created.];
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die interne Einlagerung ausgeführt wird.;
+                           ENU=Specifies the code of the location where the internal put-away is being performed.];
+                SourceExpr="Location Code";
+                OnLookup=BEGIN
+                           CurrPage.SAVERECORD;
+                           LookupLocation(Rec);
+                           CurrPage.UPDATE(TRUE);
+                         END;
+                          }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zone an, aus der die einzulagernden Artikel entnommen werden sollen.;
+                           ENU=Indicates the zone from which the items to be put away should be taken.];
+                SourceExpr="From Zone Code" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatz an, aus dem die einzulagernden Artikel entnommen werden sollen.;
+                           ENU=Indicates the bin from which the items to be put away should be taken.];
+                SourceExpr="From Bin Code" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der internen Einlagerung an.;
+                           ENU=Specifies the status of the internal put-away.];
+                SourceExpr="Document Status" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der internen Einlagerung an.;
+                           ENU=Specifies the status of the internal put-away.];
+                SourceExpr=Status }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Fälligkeitsdatum der internen Einlagerung an.;
+                           ENU=Indicates the due date of the internal put-away.];
+                SourceExpr="Due Date" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID" }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date on which the document was assigned to the user.];
+                SourceExpr="Assignment Date";
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Uhrzeit an, zu der der Beleg dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the time that the document was assigned to the user.];
+                SourceExpr="Assignment Time";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode an, nach der die internen Einlagerungen sortiert werden.;
+                           ENU=Specifies the method by which the warehouse internal put-always are sorted.];
+                SourceExpr="Sorting Method";
+                OnValidate=BEGIN
+                             SortingMethodOnAfterValidate;
+                           END;
+                            }
+
+    { 97  ;1   ;Part      ;
+                Name=WhseInternalPutAwayLines;
+                SubPageView=SORTING(No.,Sorting Sequence No.);
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page7355 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5   ;1   ;Part      ;
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Variant Code=FIELD(Variant Code),
+                            Location Code=FIELD(Location Code);
+                PagePartID=Page9126;
+                ProviderID=97;
+                Visible=false;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE SortingMethodOnAfterValidate@19063061();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

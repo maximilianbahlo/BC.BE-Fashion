@@ -1,0 +1,60 @@
+﻿OBJECT Table 743 VAT Report Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00,NAVDACH9.00,NAVDE9.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Bericht - Einrichtung;
+               ENU=VAT Report Setup];
+    LookupPageID=Page743;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary key] }
+    { 2   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 3   ;   ;Modify Submitted Reports;Boolean   ;CaptionML=[DEU=Übermittelte Berichte ändern;
+                                                              ENU=Modify Submitted Reports] }
+    { 11000;  ;Source Identifier   ;Text11        ;CaptionML=[DEU=Quellenbezeichner;
+                                                              ENU=Source Identifier] }
+    { 11001;  ;Transmission Process ID;Text3      ;CaptionML=[DEU=Übertragungsprozess-ID;
+                                                              ENU=Transmission Process ID] }
+    { 11002;  ;Supplier ID         ;Text3         ;CaptionML=[DEU=Lieferanten-ID;
+                                                              ENU=Supplier ID] }
+    { 11003;  ;Codepage            ;Option        ;CaptionML=[DEU=Codepage;
+                                                              ENU=Codepage];
+                                                   OptionCaptionML=[DEU=IBM-850,EBCDIC273,EBCDIC1141;
+                                                                    ENU=IBM-850,EBCDIC273,EBCDIC1141];
+                                                   OptionString=IBM-850,EBCDIC273,EBCDIC1141 }
+    { 11004;  ;Registration ID     ;Text6         ;CaptionML=[DEU=Steuer-ID;
+                                                              ENU=Registration ID] }
+    { 11005;  ;Export Cancellation Lines;Boolean  ;CaptionML=[DEU=Stornozeilen exportieren;
+                                                              ENU=Export Cancellation Lines] }
+    { 11006;  ;Company Name        ;Text100       ;CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name] }
+    { 11007;  ;Company Address     ;Text30        ;CaptionML=[DEU=Mandantenadresse;
+                                                              ENU=Company Address] }
+    { 11008;  ;Company City        ;Text30        ;CaptionML=[DEU=Ort des Unternehmens;
+                                                              ENU=Company City] }
+  }
+  KEYS
+  {
+    {    ;Primary key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

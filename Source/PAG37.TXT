@@ -1,0 +1,98 @@
+﻿OBJECT Page 37 Where-Used List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Komponenten;
+               ENU=Where-Used List];
+    SourceTable=Table90;
+    DataCaptionFields=No.;
+    PageType=List;
+    RefreshOnActivate=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Montageartikels an, zu der die Montagestücklisten-Komponente gehört.;
+                           ENU=Specifies the number of the assembly item that the assembly BOM component belongs to.];
+                SourceExpr="Parent Item No." }
+
+    { 23  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Montagestückliste an, wenn der Artikel in der Zeile eine Montagestückliste ist.;
+                           ENU=Specifies a description of the assembly BOM if the item on the line is an assembly BOM.];
+                SourceExpr="BOM Description" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten der Montagestücklisten-Komponente in der Montagestückliste erforderlich sind.;
+                           ENU=Specifies how many units of the assembly BOM component are required in the assembly BOM.];
+                SourceExpr="Quantity per" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit der Montagestücklisten-Komponente an.;
+                           ENU=Specifies the assembly BOM component's unit of measure.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
+                           ENU=Specifies the component's position in the assembly BOM structure.];
+                SourceExpr=Position }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
+                           ENU=Specifies the component's position in the assembly BOM structure.];
+                SourceExpr="Position 2";
+                Visible=FALSE }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position der Komponente in der Montagestücklistenstruktur an.;
+                           ENU=Specifies the component's position in the assembly BOM structure.];
+                SourceExpr="Position 3";
+                Visible=FALSE }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Maschine an, die beim Verarbeiten der Komponente in dieser Zeile der Montagestückliste verwendet werden soll.;
+                           ENU=Specifies a machine that should be used when processing the component on this line of the assembly BOM.];
+                SourceExpr="Machine No.";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für die Montage dieses Artikels in der Montagestücklistenzeile erforderliche Anzahl der Tage an.;
+                           ENU=Specifies the total number of days required to assemble the item on the assembly BOM line.];
+                SourceExpr="Lead-Time Offset";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

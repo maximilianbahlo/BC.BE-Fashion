@@ -1,0 +1,170 @@
+﻿OBJECT Page 9658 Vendor Report Selections
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditorenberichtsauswahl;
+               ENU=Vendor Report Selections];
+    SourceTable=Table9657;
+    DelayedInsert=Yes;
+    DataCaptionFields=Source No.;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       MapTableUsageValueToPageValue;
+                     END;
+
+    OnNewRecord=BEGIN
+                  // Set the default usage to the same as the page default.
+                  IF Usage = 0 THEN
+                    Usage := Usage::"P.Order";
+
+                  MapTableUsageValueToPageValue;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                FreezeColumnID=Custom Report Description }
+
+    { 8   ;2   ;Field     ;
+                Name=Usage2;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
+                           ENU=Specifies which type of document the report is used for.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Usage2;
+                OnValidate=BEGIN
+                             CASE Usage2 OF
+                               Usage2::"Purchase Order":
+                                 Usage := Usage::"P.Order";
+                             END;
+                           END;
+                            }
+
+    { 3   ;2   ;Field     ;
+                Name=ReportID;
+                CaptionML=[DEU=Berichts-ID;
+                           ENU=Report ID];
+                ToolTipML=[DEU=Gibt die ID des Berichts an.;
+                           ENU=Specifies the ID of the report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report ID" }
+
+    { 4   ;2   ;Field     ;
+                Name=ReportCaption;
+                CaptionML=[DEU=Berichtsbezeichnung;
+                           ENU=Report Caption];
+                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
+                           ENU=Specifies the name of the report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Caption" }
+
+    { 6   ;2   ;Field     ;
+                Name=Custom Report Description;
+                Lookup=Yes;
+                DrillDown=Yes;
+                CaptionML=[DEU=Beschreibung des benutzerdefinierten Layouts;
+                           ENU=Custom Layout Description];
+                ToolTipML=[DEU=Gibt eine Beschreibung des benutzerdefinierten Berichtslayouts an.;
+                           ENU=Specifies a description of the custom report layout.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Custom Report Description";
+                OnValidate=VAR
+                             CustomReportLayout@1000 : Record 9650;
+                           BEGIN
+                             IF "Custom Report Description" = '' THEN BEGIN
+                               VALIDATE("Custom Report Layout Code",'');
+                               MODIFY(TRUE);
+                             END ELSE BEGIN
+                               CustomReportLayout.SETRANGE("Report ID","Report ID");
+                               CustomReportLayout.SETFILTER(Description,STRSUBSTNO('@*%1*',"Custom Report Description"));
+                               IF NOT CustomReportLayout.FINDFIRST THEN
+                                 ERROR(CouldNotFindCustomReportLayoutErr,"Custom Report Description");
+
+                               VALIDATE("Custom Report Layout Code",CustomReportLayout.Code);
+                               MODIFY(TRUE);
+                             END;
+                           END;
+
+                OnLookup=BEGIN
+                           LookupCustomReportDescription;
+                           CurrPage.UPDATE(TRUE);
+                         END;
+
+                OnDrillDown=BEGIN
+                              LookupCustomReportDescription;
+                              CurrPage.UPDATE(TRUE);
+                            END;
+                             }
+
+    { 7   ;2   ;Field     ;
+                Name=SendToEmail;
+                CaptionML=[DEU=Empfänger-E-Mail;
+                           ENU=Send To Email];
+                ToolTipML=[DEU=Gibt an, dass der Bericht beim Senden von E-Mails verwendet wird.;
+                           ENU=Specifies that the report is used when sending emails.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Send To Email" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass zusammengefasste Informationen, z. B. Rechnungsnummer, Fälligkeitsdatum und Zahlungsservicelink, in den Text der gesendeten E-Mail eingefügt werden.;
+                           ENU=Specifies that summarized information, such as invoice number, due date, and payment service link, will be inserted in the body of the email that you send.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use for Email Body" }
+
+    { 9   ;2   ;Field     ;
+                SourceExpr="Email Body Layout Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                Lookup=Yes;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt eine Beschreibung des verwendeten Layouts für den E-Mail-Text an.;
+                           ENU=Specifies a description of the email body layout that is used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Email Body Layout Description";
+                OnLookup=BEGIN
+                           LookupEmailBodyDescription;
+                           CurrPage.UPDATE(TRUE);
+                         END;
+
+                OnDrillDown=BEGIN
+                              LookupEmailBodyDescription;
+                              CurrPage.UPDATE(TRUE);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      Usage2@1001 : 'Purchase Order';
+      CouldNotFindCustomReportLayoutErr@1000 : TextConst '@@@=%1 Description of custom report layout;DEU=In der Beschreibung ist kein benutzerdefiniertes Berichtslayout mit %1 vorhanden.;ENU=There is no custom report layout with %1 in the description.';
+
+    LOCAL PROCEDURE MapTableUsageValueToPageValue@1();
+    VAR
+      CustomReportSelection@1000 : Record 9657;
+    BEGIN
+      CASE Usage OF
+        CustomReportSelection.Usage::"P.Order":
+          Usage2 := Usage2::"Purchase Order";
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

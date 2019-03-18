@@ -1,0 +1,76 @@
+﻿OBJECT Page 35 Item Translations
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelübersetzungen;
+               ENU=Item Translations];
+    SourceTable=Table30;
+    DataCaptionFields=Item No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer des Artikels auf der Karte an.;
+                           ENU=Specifies the item number of the item on the card.];
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode an, von dem aus Sie das Fenster "Artikelübersetzungen" geöffnet haben.;
+                           ENU=Specifies the variant code from which you opened the Item Translations window.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Sprachcode an.;
+                           ENU=Specifies a language code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Language Code" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelbeschreibung an, die verwendet wird, wenn dieser Sprachcode ausgewählt wurde.;
+                           ENU=Specifies the item description to use when this language code is selected.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt weitere Informationen über den Artikel an.;
+                           ENU=Specifies more information about the item.];
+                SourceExpr="Description 2";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

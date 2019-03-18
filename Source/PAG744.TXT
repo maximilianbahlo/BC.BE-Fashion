@@ -1,0 +1,91 @@
+﻿OBJECT Page 744 VAT Report List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=MwSt.-Bericht - Liste;
+               ENU=VAT Report List];
+    SourceTable=Table740;
+    PageType=List;
+    CardPageID=VAT Report;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 18      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      ToolTipML=[DEU=Zeigt oder ändert detaillierte Informationen über den MwSt.-Bericht.;
+                                 ENU=View or change detailed information about the VAT report.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"VAT Report",Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die eindeutige Nummer für den MwSt.-Bericht an.;
+                           ENU=Specifies the unique number for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Konfigurationscode an.;
+                           ENU=Specifies the appropriate configuration code.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Report Config. Code" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob es sich bei dem MwSt.-Bericht um einen Standardbericht handelt oder er mit einem zuvor übermittelten MwSt.-Bericht zusammenhängt.;
+                           ENU=Specifies if the VAT report is a standard report, or if it is related to a previously submitted VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Report Type" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum der Berichtsperiode für den MwSt.-Bericht an.;
+                           ENU=Specifies the start date of the report period for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Start Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum der Berichtsperiode für den MwSt.-Bericht an.;
+                           ENU=Specifies the end date of the report period for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="End Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des MwSt.-Berichts an.;
+                           ENU=Specifies the status of the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

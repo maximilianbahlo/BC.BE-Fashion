@@ -1,0 +1,682 @@
+﻿OBJECT Page 5935 Service Credit Memo
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Servicegutschrift;
+               ENU=Service Credit Memo];
+    SourceTable=Table5900;
+    SourceTableView=WHERE(Document Type=FILTER(Credit Memo));
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 SetSecurityFilterOnRespCenter;
+               END;
+
+    OnFindRecord=BEGIN
+                   IF FIND(Which) THEN
+                     EXIT(TRUE);
+
+                   SETRANGE("No.");
+                   EXIT(FIND(Which));
+                 END;
+
+    OnNewRecord=BEGIN
+                  "Responsibility Center" := UserMgt.GetServiceFilter;
+
+                  IF "No." = '' THEN
+                    SetCustomerFromFilter;
+                END;
+
+    OnDeleteRecord=BEGIN
+                     CurrPage.SAVERECORD;
+                     CLEAR(ServLogMgt);
+                     ServLogMgt.ServHeaderManualDelete(Rec);
+                     EXIT(ConfirmDeletion);
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       IF NOT DocumentIsPosted THEN
+                         EXIT(ConfirmCloseUnposted);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 49      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Gutschrift;
+                                 ENU=&Cr. Memo];
+                      Image=CreditMemo }
+      { 51      ;2   ;Action    ;
+                      Name=Statistics;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CalcInvDiscForHeader;
+                                 COMMIT;
+                                 PAGE.RUNMODAL(PAGE::"Service Statistics",Rec);
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      RunObject=Page 21;
+                      RunPageLink=No.=FIELD(Customer No.);
+                      Image=EditLines }
+      { 53      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Service Header),
+                                  Table Subtype=FIELD(Document Type),
+                                  No.=FIELD(No.),
+                                  Type=CONST(General);
+                      Image=ViewComments }
+      { 105     ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Enabled="No." <> '';
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDocDim;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 27      ;2   ;Separator  }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Servicebele&gprotokoll;
+                                 ENU=Service Document Lo&g];
+                      Image=Log;
+                      OnAction=VAR
+                                 ServDocLog@1001 : Record 5912;
+                                 TempServDocLog@1000 : TEMPORARY Record 5912;
+                               BEGIN
+                                 TempServDocLog.RESET;
+                                 TempServDocLog.DELETEALL;
+
+                                 ServDocLog.RESET;
+                                 ServDocLog.SETRANGE("Document Type",ServDocLog."Document Type"::"Credit Memo");
+                                 ServDocLog.SETRANGE("Document No.","No.");
+                                 IF ServDocLog.FINDSET THEN
+                                   REPEAT
+                                     TempServDocLog := ServDocLog;
+                                     TempServDocLog.INSERT;
+                                   UNTIL ServDocLog.NEXT = 0;
+
+                                 TempServDocLog.RESET;
+                                 TempServDocLog.SETCURRENTKEY("Change Date","Change Time");
+                                 TempServDocLog.ASCENDING(FALSE);
+
+                                 PAGE.RUN(0,TempServDocLog);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 58      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 114     ;2   ;Action    ;
+                      Name=Calculate Invoice Discount;
+                      AccessByPermission=TableData 19=R;
+                      CaptionML=[DEU=&Rechnungsrabatt berechnen;
+                                 ENU=Calculate &Invoice Discount];
+                      Image=CalculateInvoiceDiscount;
+                      OnAction=BEGIN
+                                 ApproveCalcInvDisc;
+                               END;
+                                }
+      { 113     ;2   ;Separator  }
+      { 121     ;2   ;Action    ;
+                      Name=ApplyEntries;
+                      ShortCutKey=Shift+F11;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Posten ausgleichen;
+                                 ENU=Apply Entries];
+                      Image=ApplyEntries;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Service Header Apply",Rec);
+                               END;
+                                }
+      { 126     ;2   ;Separator  }
+      { 112     ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=St&d.-Servicecodes abrufen;
+                                 ENU=Get St&d. Service Codes];
+                      Image=ServiceCode;
+                      OnAction=VAR
+                                 StdServCode@1001 : Record 5996;
+                               BEGIN
+                                 StdServCode.InsertServiceLines(Rec);
+                               END;
+                                }
+      { 128     ;2   ;Separator  }
+      { 120     ;2   ;Action    ;
+                      CaptionML=[DEU=V&orausbez. Vertragsposten abrufen;
+                                 ENU=Get Prepaid Contract E&ntries];
+                      Image=ContractPayment;
+                      OnAction=BEGIN
+                                 CLEAR(GetPrepaidTransactions);
+                                 GetPrepaidTransactions.Initialize(Rec);
+                                 GetPrepaidTransactions.RUNMODAL;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 59      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bu&chung;
+                                 ENU=P&osting];
+                      Image=Post }
+      { 60      ;2   ;Action    ;
+                      Name=TestReport;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Testbericht;
+                                 ENU=Test Report];
+                      ToolTipML=[DEU=Zeigt einen Testbericht an, damit Sie mögliche Fehler vor dem Buchen des Buch.-Blatts oder Belegs finden und korrigieren können.;
+                                 ENU=View a test report so that you can find and correct any errors before you perform the actual posting of the journal or document.];
+                      Image=TestReport;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintServiceHeader(Rec);
+                               END;
+                                }
+      { 61      ;2   ;Action    ;
+                      Name=Post;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Bu&chen;
+                                 ENU=P&ost];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ServiceHeader@1001 : Record 5900;
+                                 ServPostYesNo@1000 : Codeunit 5981;
+                                 InstructionMgt@1003 : Codeunit 1330;
+                                 PreAssignedNo@1002 : Code[20];
+                               BEGIN
+                                 PreAssignedNo := "No.";
+                                 ServPostYesNo.PostDocument(Rec);
+
+                                 DocumentIsPosted := NOT ServiceHeader.GET("Document Type","No.");
+
+                                 IF InstructionMgt.IsEnabled(InstructionMgt.ShowPostedConfirmationMessageCode) THEN
+                                   ShowPostedConfirmationMessage(PreAssignedNo);
+                               END;
+                                }
+      { 5       ;2   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Buchungsvorschau;
+                                 ENU=Preview Posting];
+                      ToolTipML=[DEU=Prüft die verschiedenen Postenarten, die beim Buchen des Belegs oder Buch.-Blatts erstellt werden.;
+                                 ENU=Review the different types of entries that will be created when you post the document or journal.];
+                      Image=ViewPostedOrder;
+                      OnAction=VAR
+                                 ServiceHeader@1001 : Record 5900;
+                                 ServPostYesNo@1000 : Codeunit 5981;
+                               BEGIN
+                                 ServPostYesNo.PreviewDocument(Rec);
+                                 DocumentIsPosted := NOT ServiceHeader.GET("Document Type","No.");
+                               END;
+                                }
+      { 3       ;2   ;Action    ;
+                      Name=PostAndSend;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Buchen und &senden;
+                                 ENU=Post and &Send];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostSendTo;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ServiceHeader@1000 : Record 5900;
+                               BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Service-Post and Send",Rec);
+                                 DocumentIsPosted := NOT ServiceHeader.GET("Document Type","No.");
+                               END;
+                                }
+      { 62      ;2   ;Action    ;
+                      ShortCutKey=Shift+F9;
+                      CaptionML=[DEU=Buchen und d&rucken;
+                                 ENU=Post and &Print];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PostPrint;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ServPostPrint@1000 : Codeunit 5982;
+                               BEGIN
+                                 ServPostPrint.PostDocument(Rec);
+                               END;
+                                }
+      { 63      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Stapelbuchen;
+                                 ENU=Post &Batch];
+                      Image=PostBatch;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Batch Post Service Cr. Memos",TRUE,TRUE,Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicebelegs an, den Sie erstellen.;
+                           ENU=Specifies the number of the service document you are creating.];
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf dem Servicebeleg gehören.;
+                           ENU=Specifies the number of the customer who owns the items in the service document.];
+                SourceExpr="Customer No.";
+                OnValidate=BEGIN
+                             CustomerNoOnAfterValidate;
+                           END;
+                            }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den Sie den Service ausliefern möchten.;
+                           ENU=Specifies the number of the contact to whom you will deliver the service.];
+                SourceExpr="Contact No.";
+                OnValidate=BEGIN
+                             IF GETFILTER("Contact No.") = xRec."Contact No." THEN
+                               IF "Contact No." <> xRec."Contact No." THEN
+                                 SETRANGE("Contact No.");
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den die auf dem Beleg aufgeführten Artikel geliefert werden sollen.;
+                           ENU=Specifies the name of the customer to whom the items on the document will be shipped.];
+                SourceExpr=Name }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den dieser Service ausgeliefert wird.;
+                           ENU=Specifies the address of the customer to whom the service will be shipped.];
+                SourceExpr=Address }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine alternative Adresse des Debitors an.;
+                           ENU=Specifies an alternate address of the customer.];
+                SourceExpr="Address 2" }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code" }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr=City }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Kontakts an, der den Service erhalten wird.;
+                           ENU=Specifies the name of the contact who will receive the service.];
+                SourceExpr="Contact Name" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem der Servicebeleg gebucht werden soll.;
+                           ENU=Specifies the date when the service document should be posted.];
+                SourceExpr="Posting Date" }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Servicebeleg erstellt wurde.;
+                           ENU=Specifies the date when the service document was created.];
+                SourceExpr="Document Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkäufers an, der diesem Servicebeleg zugewiesen ist.;
+                           ENU=Specifies the code of the salesperson assigned to this service document.];
+                SourceExpr="Salesperson Code";
+                OnValidate=BEGIN
+                             SalespersonCodeOnAfterValidate;
+                           END;
+                            }
+
+    { 107 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Zuständigkeitseinheit an, die dem Benutzer zugeordnet ist, der den Serviceauftrag erstellt hat.;
+                           ENU=Specifies the code of the responsibility center associated with the user who created the service order.];
+                SourceExpr="Responsibility Center";
+                OnValidate=BEGIN
+                             ResponsibilityCenterOnAfterVal;
+                           END;
+                            }
+
+    { 111 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID" }
+
+    { 48  ;1   ;Part      ;
+                Name=ServLines;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5936 }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Auftragsrechnung senden.;
+                           ENU=Specifies the number of the customer to whom you send the order invoice.];
+                SourceExpr="Bill-to Customer No.";
+                OnValidate=BEGIN
+                             BilltoCustomerNoOnAfterValidat;
+                           END;
+                            }
+
+    { 124 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den Sie die Rechnung senden.;
+                           ENU=Specifies the number of the contact to whom you will send the invoice.];
+                SourceExpr="Bill-to Contact No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie Rechnungen senden.;
+                           ENU=Specifies the name of the customer to whom you will send invoices.];
+                SourceExpr="Bill-to Name" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an, an den Sie die Rechnung senden.;
+                           ENU=Specifies the address of the customer to whom you will send the invoice.];
+                SourceExpr="Bill-to Address" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine alternative Adresse des Debitors an.;
+                           ENU=Specifies an alternate address of the customer.];
+                SourceExpr="Bill-to Address 2" }
+
+    { 75  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Bill-to Post Code" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr="Bill-to City" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Person an, die Sie beim Senden von Rechnungen an den Debitor kontaktieren.;
+                           ENU=Specifies the name of the person to contact when sending invoices to the customer.];
+                SourceExpr="Bill-to Contact" }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 1 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension chosen as Global Dimension 1.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                OnValidate=BEGIN
+                             ShortcutDimension1CodeOnAfterV;
+                           END;
+                            }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension chosen as Global Dimension 2.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                OnValidate=BEGIN
+                             ShortcutDimension2CodeOnAfterV;
+                           END;
+                            }
+
+    { 131 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Zahlungsbedingungen für den Servicekopf an, die zum Berechnen des Fälligkeitsdatums und des Skontodatums verwendet werden.;
+                           ENU=Specifies the code that represents the service header payment terms, which are used to calculate the due date and payment discount date.];
+                SourceExpr="Payment Terms Code" }
+
+    { 133 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Rechnung fällig ist.;
+                           ENU=Specifies when the invoice is due.];
+                SourceExpr="Due Date" }
+
+    { 135 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Skontoprozentsatz an, der gewährt wird, wenn der Debitor bis zum im Feld "Skontodatum" eingegebenen Datum bezahlt.;
+                           ENU=Specifies the percentage of payment discount given, if the customer pays by the date entered in the Pmt. Discount Date field.];
+                SourceExpr="Payment Discount %" }
+
+    { 137 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Debitor die Rechnung spätestens zahlen muss, um Skonto zu erhalten.;
+                           ENU=Specifies the last date for the customer to pay the invoice and receive a payment discount.];
+                SourceExpr="Pmt. Discount Date" }
+
+    { 100 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der VK-Preis in der Servicezeile mit MwSt. angezeigt werden soll.;
+                           ENU=Specifies that the unit price on the Service Line will be displayed including VAT.];
+                SourceExpr="Prices Including VAT";
+                OnValidate=BEGIN
+                             PricesIncludingVATOnAfterValid;
+                           END;
+                            }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie den auf dem Beleg aufgeführten Service liefern.;
+                           ENU=Specifies the name of the customer to whom you will ship the service on the document.];
+                SourceExpr="Ship-to Name" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse an, an die der Service auf dem Beleg ausgeliefert werden soll.;
+                           ENU=Specifies the address where the service on the document should be shipped to.];
+                SourceExpr="Ship-to Address" }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
+                           ENU=Specifies an additional line of the address.];
+                SourceExpr="Ship-to Address 2" }
+
+    { 83  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Ship-to Post Code" }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr="Ship-to City" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an dem Ort an, an den der Service ausgeliefert werden soll.;
+                           ENU=Specifies the name of the contact person at the place where the service should be shipped to.];
+                SourceExpr="Ship-to Contact" }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts (z. B. Lager oder Verteilungszentrum) der in den Serviceartikelzeilen angegebenen Artikel an.;
+                           ENU=Specifies the code of the location (for example, warehouse or distribution center) of the items specified on the service item lines.];
+                SourceExpr="Location Code" }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Außenhandel;
+                           ENU=Foreign Trade] }
+
+    { 91  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für verschiedene Beträge in den Servicezeilen an.;
+                           ENU=Specifies the currency code for various amounts on the service lines.];
+                SourceExpr="Currency Code";
+                OnAssistEdit=BEGIN
+                               CLEAR(ChangeExchangeRate);
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 VALIDATE("Currency Factor",ChangeExchangeRate.GetParameter);
+                                 CurrPage.UPDATE;
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ein Häkchen an, wenn der Serviceauftrag Teil eines EU-Dreiecksgeschäfts ist.;
+                           ENU=Specifies a check box in this field if the service order is part of an EU 3-party trade transaction.];
+                SourceExpr="EU 3-Party Trade" }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Art des Geschäfts an, das dem Servicebeleg zugeordnet ist.;
+                           ENU=Specifies the code for the transaction type assigned to the service document.];
+                SourceExpr="Transaction Type" }
+
+    { 89  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den auf dem Servicebeleg verwendeten Spezifikationscode für das Verfahren an.;
+                           ENU=Specifies the transaction specification code used on the service document.];
+                SourceExpr="Transaction Specification" }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code für den für die Lieferung zu verwendenden Verkehrszweig fest.;
+                           ENU=Specifies the code for the transport method to be used for shipment.];
+                SourceExpr="Transport Method" }
+
+    { 85  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Code des Einladehafens an, über den Sie den Service aus Ihrem Land/Ihrer Region exportieren.;
+                           ENU=Specifies the code of the port of exit through which you ship the service out of your country/region.];
+                SourceExpr="Exit Point" }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Region an, in der der Debitor seinen Sitz hat.;
+                           ENU=Specifies the code for the area where the customer company is located.];
+                SourceExpr=Area }
+
+    { 1904409301;1;Group  ;
+                CaptionML=[DEU=Ausgleich;
+                           ENU=Application] }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie auf einen Servicebeleg, der gebucht wird, eine Rechnung oder eine Gutschrift anwenden möchten.;
+                           ENU=Specifies if you want to apply an invoice or a credit memo to a service document that is posted.];
+                SourceExpr="Applies-to Doc. Type" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie auf einen Servicebeleg, der gebucht wird, eine Rechnung oder eine Gutschrift anwenden möchten.;
+                           ENU=Specifies if you want to apply an invoice or a credit memo to a service document that is posted.];
+                SourceExpr="Applies-to Doc. No." }
+
+    { 94  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Ausgleichs-ID der gebuchten Posten an, der der angegebene Servicebeleg zugeordnet wird, wenn Sie die Funktion "Posten ausgleichen" verwenden.;
+                           ENU=Specifies the applies-to ID of the posted entries, to which the given service document will be applied, if you use the Apply Entries function.];
+                SourceExpr="Applies-to ID" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1902018507;1;Part   ;
+                SubPageLink=No.=FIELD(Bill-to Customer No.);
+                PagePartID=Page9082;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900316107;1;Part   ;
+                SubPageLink=No.=FIELD(Customer No.);
+                PagePartID=Page9084;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GetPrepaidTransactions@1006 : Report 6033;
+      ReportPrint@1004 : Codeunit 228;
+      UserMgt@1005 : Codeunit 5700;
+      ServLogMgt@1000 : Codeunit 5906;
+      ChangeExchangeRate@1002 : Page 511;
+      DocumentIsPosted@1001 : Boolean;
+      OpenPostedServiceCrMemoQst@1003 : TextConst 'DEU=Die Gutschrift wurde gebucht und in das Fenster "Gebuchte Servicegutschriften" verschoben.\\Möchten Sie die gebuchte Gutschrift öffnen?;ENU=The credit memo has been posted and moved to the Posted Service Credit Memos window.\\Do you want to open the posted credit memo?';
+
+    LOCAL PROCEDURE ApproveCalcInvDisc@1();
+    BEGIN
+      CurrPage.ServLines.PAGE.ApproveCalcInvDisc;
+    END;
+
+    LOCAL PROCEDURE CustomerNoOnAfterValidate@19016267();
+    BEGIN
+      IF GETFILTER("Customer No.") = xRec."Customer No." THEN
+        IF "Customer No." <> xRec."Customer No." THEN
+          SETRANGE("Customer No.");
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE SalespersonCodeOnAfterValidate@19011896();
+    BEGIN
+      CurrPage.ServLines.PAGE.UpdateForm(TRUE);
+    END;
+
+    LOCAL PROCEDURE ResponsibilityCenterOnAfterVal@19032024();
+    BEGIN
+      CurrPage.ServLines.PAGE.UpdateForm(TRUE);
+    END;
+
+    LOCAL PROCEDURE BilltoCustomerNoOnAfterValidat@19044114();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ShortcutDimension1CodeOnAfterV@19029405();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ShortcutDimension2CodeOnAfterV@19008725();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE PricesIncludingVATOnAfterValid@19009096();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ShowPostedConfirmationMessage@17(PreAssignedNo@1001 : Code[20]);
+    VAR
+      ServiceCrMemoHeader@1000 : Record 5994;
+      InstructionMgt@1002 : Codeunit 1330;
+    BEGIN
+      ServiceCrMemoHeader.SETCURRENTKEY("Pre-Assigned No.");
+      ServiceCrMemoHeader.SETRANGE("Pre-Assigned No.",PreAssignedNo);
+      IF ServiceCrMemoHeader.FINDFIRST THEN
+        IF InstructionMgt.ShowConfirm(OpenPostedServiceCrMemoQst,InstructionMgt.ShowPostedConfirmationMessageCode) THEN
+          PAGE.RUN(PAGE::"Posted Service Credit Memo",ServiceCrMemoHeader);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

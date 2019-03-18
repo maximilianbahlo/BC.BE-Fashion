@@ -1,0 +1,145 @@
+﻿OBJECT Page 765 Acc. Sched. Chart Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontenschema-Diagrammzeile;
+               ENU=Acc. Sched. Chart Line];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table763;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       Show := "Chart Type" <> "Chart Type"::" ";
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 9       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 13      ;1   ;Action    ;
+                      Name=ShowAll;
+                      CaptionML=[DEU=Alles auswählen;
+                                 ENU=Select All];
+                      ToolTipML=[DEU=Wählt alle Zeilen aus.;
+                                 ENU=Select all lines.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=AllLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AccSchedChartSetupLine@1000 : Record 763;
+                                 AccSchedChartManagement@1001 : Codeunit 762;
+                               BEGIN
+                                 AccSchedChartSetupLine.COPY(Rec);
+                                 AccSchedChartManagement.SelectAll(AccSchedChartSetupLine,IsMeasure);
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      Name=ShowNone;
+                      CaptionML=[DEU=Auswahl aufheben;
+                                 ENU=Deselect All];
+                      ToolTipML=[DEU=Hebt die Auswahl aller Zeilen auf.;
+                                 ENU=Unselect all lines.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CancelAllLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AccSchedChartSetupLine@1001 : Record 763;
+                                 AccSchedChartManagement@1000 : Codeunit 762;
+                               BEGIN
+                                 AccSchedChartSetupLine.COPY(Rec);
+                                 AccSchedChartManagement.DeselectAll(AccSchedChartSetupLine,IsMeasure);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Kontenschemanamen an.;
+                           ENU=Specifies the account schedule name.];
+                SourceExpr="Account Schedule Name";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Kontenschemazeile an, auf der das Diagramm basiert.;
+                           ENU=Specifies the number of the account schedule line that the chart is based on.];
+                SourceExpr="Account Schedule Line No.";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the name. This field is intended only for internal use.];
+                SourceExpr="Column Layout Name";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilennummer an. Dieses Feld ist nur zur internen Verwendung vorgesehen.;
+                           ENU=Specifies the line number. This field is intended only for internal use.];
+                SourceExpr="Column Layout Line No.";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kontenschemaspalten oder -zeilen an, die Sie im Fenster "Diagrammeinrichtung für Kontenschemata" zur Anzeige auswählen.;
+                           ENU=Specifies the account schedule columns or lines that you select to include in the Account Schedules Chart Setup window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Original Measure Name" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie die Kontenschemawerte im Diagramm grafisch dargestellt werden.;
+                           ENU=Specifies how the account schedule values are represented graphically in the chart.];
+                ApplicationArea=#All;
+                SourceExpr="Chart Type";
+                Visible=IsMeasure;
+                Editable=IsMeasure }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Anzeigen;
+                           ENU=Show];
+                ToolTipML=[DEU=Gibt an, ob der ausgewählte Wert im Fenster angezeigt wird.;
+                           ENU=Specifies if the selected value is shown in the window.];
+                ApplicationArea=#All;
+                SourceExpr=Show;
+                Visible=NOT IsMeasure;
+                Editable=NOT IsMeasure;
+                OnValidate=BEGIN
+                             IF Show THEN
+                               "Chart Type" := GetDefaultChartType
+                             ELSE
+                               "Chart Type" := "Chart Type"::" ";
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      Show@1000 : Boolean;
+      IsMeasure@1001 : Boolean;
+
+    PROCEDURE SetViewAsMeasure@1(Value@1000 : Boolean);
+    BEGIN
+      IsMeasure := Value;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

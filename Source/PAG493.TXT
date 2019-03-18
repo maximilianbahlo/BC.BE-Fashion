@@ -1,0 +1,126 @@
+﻿OBJECT Page 493 Resource Price Changes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ressourcen-VK-Preisvorschläge;
+               ENU=Resource Price Changes];
+    SourceTable=Table335;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 20      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Res.-VK-P&reisvorschlag (Res.);
+                                 ENU=Suggest &Res. Price Chg. (Res.)];
+                      ToolTipML=[DEU=Bestimmt, ob sich der VK-Preis für eine Ressource vom VK-Preis auf der Ressourcenkarte unterscheidet. Falls sich die beiden Preise unterschieden, können Sie den Vorschlag verwenden, um den alternativen VK-Preis für die Ressource im Fenster "Ressourcen VK-Preise" zum Preis auf der Ressourcenkarte zu ändern. Wenn die Stapelverarbeitung abgeschlossen ist, können Sie die Ergebnisse im Fenster "Ressourcen-VK-Preisvorschläge" anzeigen.;
+                                 ENU=Determine if the unit price for a resource differs from the unit price on its resource card. If the two prices are different, you can use the suggestion to change the alternative unit price for the resource in the Resource Prices window to the price on the resource card. When the batch job has been completed, you can see the result in the Resource Price Changes window.];
+                      ApplicationArea=#Jobs;
+                      Image=Report;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Suggest Res. Price Chg. (Res.)",TRUE,TRUE);
+                               END;
+                                }
+      { 21      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Res.-VK-&Preisvorschlag (Preis);
+                                 ENU=Suggest Res. &Price Chg.(Price)];
+                      ToolTipML=[DEU=Bestimmt, ob sich der VK-Preis für eine Ressource vom VK-Preis auf der Ressourcenkarte unterscheidet. Falls sich die beiden Preise unterschieden, können Sie den Vorschlag verwenden, um den alternativen VK-Preis für die Ressource im Fenster "Ressourcen VK-Preise" zum Preis auf der Ressourcenkarte zu ändern. Wenn die Stapelverarbeitung abgeschlossen ist, können Sie die Ergebnisse im Fenster "Ressourcen-VK-Preisvorschläge" anzeigen.;
+                                 ENU=Determine if the unit price for a resource differs from the unit price on its resource card. If the two prices are different, you can use the suggestion to change the alternative unit price for the resource in the Resource Prices window to the price on the resource card. When the batch job has been completed, you can see the result in the Resource Price Changes window.];
+                      ApplicationArea=#Jobs;
+                      Image=Report;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Suggest Res. Price Chg.(Price)",TRUE,TRUE);
+                               END;
+                                }
+      { 22      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Res.-VK-Preisv&orschl. überneh.;
+                                 ENU=I&mplement Res. Price Change];
+                      ToolTipML=[DEU=Aktualisiert die alternativen VK-Preise im Fenster "Ressourcen VK-Preise" mit denen im Fenster "Ressourcen-VK-Preisvorschläge". Preisänderungsvorschläge können mit den Stapelverarbeitungen "Res.-VK-Preisvorschlag (Preis)" oder "Res.-VK-Preisvorschlag (Res.)" erstellt werden. Sie können die Preisänderungsvorschläge außerdem im Fenster "Ressourcen-VK-Preisvorschläge" bearbeiten, bevor Sie die Vorschläge umsetzen.;
+                                 ENU=Update the alternate prices in the Resource Prices window with the ones in the Resource Price Changes window. Price change suggestions can be created with the Suggest Res. Price Chg.(Price) or the Suggest Res. Price Chg. (Res.) batch job. You can also modify the price change suggestions in the Resource Price Changes window before you implement them.];
+                      ApplicationArea=#Jobs;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 REPORT.RUNMODAL(REPORT::"Implement Res. Price Change",TRUE,TRUE,Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Ressource an, für die der alternative VK-Preis gilt.;
+                           ENU=Specifies the type of resource for which the alternate unit price is valid.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Type }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ressourcencode an, für den der alternative VK-Preis gilt.;
+                           ENU=Specifies the resource code for which the alternate unit price is valid.];
+                ApplicationArea=#Jobs;
+                SourceExpr=Code }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, zu welchem Arbeitstyp die Ressource gehört. Die Preise werden auf Grundlage dieses Postens aktualisiert.;
+                           ENU=Specifies which work type the resource applies to. Prices are updated based on this entry.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Work Type Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für den alternativen VK-Preis an.;
+                           ENU=Specifies the currency code that the alternate unit price is in.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Currency Code" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den alternativen VK-Preis der Ressource an.;
+                           ENU=Specifies the alternate unit price of the resource.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Current Unit Price" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den neuen VK-Preis an, der für die ausgewählte Kombination aus Ressourcenart, Ressourcencode, Projektnummer oder Arbeitstyp gilt.;
+                           ENU=Specifies the new unit price that is valid for the selected combination of resource type, resource code, job number, or work type.];
+                ApplicationArea=#Jobs;
+                SourceExpr="New Unit Price" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,54 @@
+﻿OBJECT Table 953 Time Sheet Comment Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bemerkungszeile für Arbeitszeittabelle;
+               ENU=Time Sheet Comment Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Time Sheet Line No. ;Integer       ;CaptionML=[DEU=Arbeitszeittabelle - Zeilennr.;
+                                                              ENU=Time Sheet Line No.] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 5   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 6   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+  }
+  KEYS
+  {
+    {    ;No.,Time Sheet Line No.,Line No.        ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetUpNewLine@1();
+    VAR
+      TimeSheetCommentLine@1000 : Record 953;
+    BEGIN
+      TimeSheetCommentLine.SETRANGE("No.","No.");
+      TimeSheetCommentLine.SETRANGE("Time Sheet Line No.","Time Sheet Line No.");
+      TimeSheetCommentLine.SETRANGE(Date,WORKDATE);
+      IF TimeSheetCommentLine.ISEMPTY THEN
+        Date := WORKDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

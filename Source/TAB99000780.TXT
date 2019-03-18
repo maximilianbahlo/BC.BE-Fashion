@@ -1,0 +1,43 @@
+﻿OBJECT Table 99000780 Capacity Unit of Measure
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVW17.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kapazitätseinheit;
+               ENU=Capacity Unit of Measure];
+    LookupPageID=Page99000802;
+    DrillDownPageID=Page99000802;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,100/Stunde,Minuten,Stunden,Tage";
+                                                                    ENU=" ,100/Hour,Minutes,Hours,Days"];
+                                                   OptionString=[ ,100/Hour,Minutes,Hours,Days] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

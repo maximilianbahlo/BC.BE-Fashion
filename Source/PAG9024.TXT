@@ -1,0 +1,142 @@
+﻿OBJECT Page 9024 Security Admin Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Rollencenter: Sicherheitsadministrator;
+               ENU=Security Admin Role Center];
+    Description=Manage users, users groups and permissions;
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      Name=HomeItemsContainer;
+                      ActionContainerType=HomeItems }
+      { 10      ;1   ;Action    ;
+                      Name=User Groups;
+                      CaptionML=[DEU=Benutzergruppen;
+                                 ENU=User Groups];
+                      ToolTipML=[DEU=Richtet Benutzergruppen oder ändert diese, um Benutzern schnell Zugriff auf Funktionen zu gewähren, die für ihre Arbeit relevant sind.;
+                                 ENU=Set up or modify user groups as a fast way of giving users access to the functionality that is relevant to their work.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9830 }
+      { 9       ;1   ;Action    ;
+                      Name=Users;
+                      CaptionML=[DEU=Benutzer;
+                                 ENU=Users];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9800 }
+      { 13      ;1   ;Action    ;
+                      Name=User Review Log;
+                      CaptionML=[DEU=Benutzerüberprüfungsprotokoll;
+                                 ENU=User Review Log];
+                      ToolTipML=[DEU=Zeigt ein Protokoll der Benutzeraktivitäten in der Datenbank an.;
+                                 ENU=View a log of users' activities in the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 710;
+                      RunPageView=WHERE(Table No Filter=FILTER(9062)) }
+      { 2       ;1   ;Action    ;
+                      Name=Permission Sets;
+                      CaptionML=[DEU=Berechtigungssätze;
+                                 ENU=Permission Sets];
+                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, auf welche Featureobjekte Benutzer zugreifen müssen, und richten Sie die entsprechenden Berechtigungen in Berechtigungssätzen ein, die Sie den Benutzern der Datenbank zuweisen können.;
+                                 ENU=View or edit which feature objects that users need to access and set up the related permissions in permission sets that you can assign to the users of the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9802 }
+      { 11      ;1   ;Action    ;
+                      Name=Plans;
+                      CaptionML=[DEU=Pläne;
+                                 ENU=Plans];
+                      ToolTipML=[DEU=Zeigt Abonnementpläne an.;
+                                 ENU=View subscription plans.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9824;
+                      RunPageMode=View }
+      { 18      ;0   ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Self-Service;
+                                 ENU=Self-Service];
+                      ToolTipML=[DEU=Verwalten Sie Ihre Arbeitszeittabellen und Zuweisungen.;
+                                 ENU=Manage your time sheets and assignments.];
+                      Image=HumanResources }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=Arbeitszeittabellen;
+                                 ENU=Time Sheets];
+                      ToolTipML=[DEU=Zeigt alle Arbeitszeittabellen an.;
+                                 ENU=View all time sheets.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 951;
+                      Gesture=None }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 6   ;1   ;Group     ;
+                Name=CueGroup;
+                CaptionML=[DEU=Stapelgruppe;
+                           ENU=Cue Group];
+                GroupType=Group }
+
+    { 7   ;2   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9062;
+                PartType=Page }
+
+    { 15  ;2   ;Part      ;
+                ApplicationArea=#Suite;
+                PagePartID=Page9042;
+                PartType=Page }
+
+    { 8   ;1   ;Group     ;
+                Name=Lists;
+                CaptionML=[DEU=Listen;
+                           ENU=Lists];
+                GroupType=Group }
+
+    { 12  ;2   ;Part      ;
+                PagePartID=Page773;
+                PartType=Page }
+
+    { 3   ;2   ;Part      ;
+                CaptionML=[DEU=Abonnementpläne;
+                           ENU=Subscription Plans];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9825;
+                Editable=FALSE;
+                PartType=Page }
+
+    { 4   ;2   ;Part      ;
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9829;
+                Editable=FALSE;
+                PartType=Page }
+
+    { 14  ;2   ;Part      ;
+                CaptionML=[DEU=Plan-Berechtigungssatz;
+                           ENU=Plan Permission Set];
+                ToolTipML=[DEU=Gibt die in Plänen enthaltenen Berechtigungssätze an.;
+                           ENU=Specifies the permission sets included in plans.];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page9844;
+                Editable=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

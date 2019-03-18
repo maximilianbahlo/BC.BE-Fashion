@@ -1,0 +1,215 @@
+﻿OBJECT Page 6039 Service Cr. Memo Lines Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table5995;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       StyleIsStrong := IsFirstDocLine;
+                       DocumentNoHideValue := NOT IsFirstDocLine;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer der Gutschrift an.;
+                           ENU=Specifies the number of the credit memo.];
+                SourceExpr="Document No.";
+                HideValue=DocumentNoHideValue;
+                Style=Strong;
+                StyleExpr=StyleIsStrong }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den Sie die Rechnung gesendet haben.;
+                           ENU=Specifies the number of the customer to whom you sent the invoice.];
+                SourceExpr="Bill-to Customer No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der den Service auf der Gutschrift erhält.;
+                           ENU=Specifies the number of the customer to receive the service on the credit memo.];
+                SourceExpr="Customer No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Gutschriftenzeile an.;
+                           ENU=Specifies the type of the credit memo line.];
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Sachkontos, einen Artikel, eine Ressource oder die Kosten in der Zeile an.;
+                           ENU=Specifies the number of the general ledger account, item, resource, or cost on the line.];
+                SourceExpr="No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für eine Variante an, die für den Artikel in der Gutschriftenzeile eingerichtet wurde.;
+                           ENU=Specifies the code for the variant set up for the item on the credit memo line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Artikel in der Gutschriftenzeile ein Katalogartikel ist.;
+                           ENU=Specifies that the item on the credit memo line is a nonstock item.];
+                SourceExpr=Nonstock;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen eines Artikels, eine Ressource, Kosten, Sachkonto oder einen beschreibenden Text in der Servicegutschriftenzeile an.;
+                           ENU=Specifies the name of an item, resource, cost, general ledger account, or some descriptive text on the service credit memo line.];
+                SourceExpr=Description }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
+                           ENU=Specifies the code explaining why the item was returned.];
+                SourceExpr="Return Reason Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Lagerort fest, wie etwa Lager oder Verteilungszentrum, in dem die Gutschriftenzeile erfasst wurde.;
+                           ENU=Specifies the location, such as warehouse or distribution center, in which the credit memo line was registered.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, von dem aus die Serviceartikel geliefert wurden.;
+                           ENU=Specifies the code of the bin from which the service items were shipped.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der der Gutschriftenzeile zugewiesen ist.;
+                           ENU=Specifies the dimension value code assigned to the credit memo line.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der der Gutschrift zugewiesen ist.;
+                           ENU=Specifies the dimension value code assigned to the credit memo.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code einer Einheit des Artikels, der Ressourcenzeit oder der Kosten in der Gutschriftenzeile an.;
+                           ENU=Specifies the code of one unit of measure of the item, resource time, or cost on the credit memo line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, der Ressourcenstunden, der Sachkontozahlungen oder Kosten an, die in der Gutschriftenzeile angegeben wurden.;
+                           ENU=Specifies the number of item units, resource hours, general ledger account payments, or cost specified on the credit memo line.];
+                SourceExpr=Quantity }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Einheit für den Artikel, die Ressource oder die Kosten in der Gutschriftenzeile an.;
+                           ENU=Specifies the name of the unit of measure for the item, resource, or cost on the credit memo line.];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten pro Einheit des Artikels, Ressource oder der Kosten in dieser Zeile an.;
+                           ENU=Specifies the cost per unit of item, resource, or cost on this line.];
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den in dieser Zeile bereitgestellten Rabattprozentsatz an.;
+                           ENU=Specifies the percentage of the discount that was provided on this line.];
+                BlankZero=Yes;
+                SourceExpr="Line Discount %" }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabattbetrag an, der für diese Zeile berechnet wurde.;
+                           ENU=Specifies the amount of the discount calculated for the line.];
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Rechnungsrabatt für diese Zeile berechnet werden konnte.;
+                           ENU=Specifies that an invoice discount could be calculated for this line.];
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE }
+
+    { 54  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
+                           ENU=Specifies the invoice discount amount calculated on the line.];
+                SourceExpr="Inv. Discount Amount";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Vertrags an, der der gebuchten Servicegutschrift zugeordnet ist.;
+                           ENU=Specifies the number of the contract associated with the posted service credit memo.];
+                SourceExpr="Contract No.";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der gebuchten Lieferung für diese Gutschriftenzeile an.;
+                           ENU=Specifies the number of the posted shipment for this credit memo line.];
+                SourceExpr="Shipment No.";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der mit dieser Gutschriftenzeile verknüpft ist.;
+                           ENU=Specifies the number of the service item linked to this credit memo line.];
+                SourceExpr="Service Item No.";
+                Visible=FALSE }
+
+    { 66  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die laufende Nummer des Servicepostens an, mit dem diese Servicegutschrift ausgeglichen wurde.;
+                           ENU=Specifies the number of the service ledger entry applied to this service credit memo.];
+                SourceExpr="Appl.-to Service Entry";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem aus die Servicegutschriftenzeile ausgeglichen wird.;
+                           ENU=Specifies the number of the item ledger entry that the service credit memo line is applied from.];
+                SourceExpr="Appl.-from Item Entry";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      TempServCrMemoLine@1002 : TEMPORARY Record 5995;
+      StyleIsStrong@1000 : Boolean INDATASET;
+      DocumentNoHideValue@1001 : Boolean INDATASET;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    VAR
+      ServCrMemoLine@1000 : Record 5995;
+    BEGIN
+      TempServCrMemoLine.RESET;
+      TempServCrMemoLine.COPYFILTERS(Rec);
+      TempServCrMemoLine.SETRANGE("Document No.","Document No.");
+      IF NOT TempServCrMemoLine.FINDFIRST THEN BEGIN
+        ServCrMemoLine.COPYFILTERS(Rec);
+        ServCrMemoLine.SETRANGE("Document No.","Document No.");
+        IF NOT ServCrMemoLine.FINDFIRST THEN
+          EXIT(FALSE);
+        TempServCrMemoLine := ServCrMemoLine;
+        TempServCrMemoLine.INSERT;
+      END;
+      EXIT("Line No." = TempServCrMemoLine."Line No.");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

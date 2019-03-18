@@ -1,0 +1,408 @@
+﻿OBJECT Page 8625 Config. Package Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tabellen;
+               ENU=Tables];
+    SourceTable=Table8613;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 SETFILTER("Company Filter (Source Table)",'%1',COMPANYNAME);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       NoOfErrorsStyleTxt := SetFieldStyle(FIELDNO("No. of Package Errors"));
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 23      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Tabelle;
+                                 ENU=Table] }
+      { 32      ;2   ;Action    ;
+                      Name=PackageRecords;
+                      CaptionML=[DEU=Paketdaten;
+                                 ENU=Package Data];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet Informationen über das Paket.;
+                                 ENU=View or edit information about the package.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Grid;
+                      OnAction=BEGIN
+                                 ShowPackageRecords(Show::Records,"Dimensions as Columns");
+                               END;
+                                }
+      { 30      ;2   ;Action    ;
+                      Name=DatabaseRecords;
+                      CaptionML=[DEU=Datenbankdaten;
+                                 ENU=Database Data];
+                      ToolTipML=[DEU=Zeigt die Daten an, die auf die Datenbank angewendet wurden.;
+                                 ENU=View the data that has been applied to the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Database;
+                      OnAction=BEGIN
+                                 ShowDatabaseRecords;
+                               END;
+                                }
+      { 29      ;2   ;Action    ;
+                      Name=PackageErrors;
+                      CaptionML=[DEU=Fehler;
+                                 ENU=Errors];
+                      ToolTipML=[DEU=Zeigt eine Liste der Fehler an, die bei der Datenmigration entstanden sind. Wenn Sie beispielsweise einen Debitor in Dynamics NAV importieren und diesem Debitor einen Verkäufer zuordnen, der sich nicht in der Datenbank befindet, wird Ihnen während der Migration ein Fehler ausgegeben. Sie können den Fehler korrigieren, indem Sie die falsche Verkäufer-ID entfernen oder die Informationen zum Verkäufer aktualisieren, sodass die Liste der Verkäufer korrekt und auf dem neuesten Stand ist.;
+                                 ENU=View a list of errors that resulted from the data migration. For example, if you are importing a customer into Dynamics NAV and assign to that customer a salesperson who is not in the database, you get an error during migration. You can fix the error by removing the incorrect salesperson ID or by updating the information about salespeople so that the list of salespeople is correct and up-to-date.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ErrorLog;
+                      OnAction=BEGIN
+                                 ShowPackageRecords(Show::Errors,"Dimensions as Columns");
+                               END;
+                                }
+      { 24      ;2   ;Action    ;
+                      Name=PackageFields;
+                      CaptionML=[DEU=Felder;
+                                 ENU=Fields];
+                      ToolTipML=[DEU=Zeigt die Felder an, die im Unternehmenskonfigurationsprozess verwendet werden. Für jede Tabelle, die in der Liste der Konfigurationstabellen vorhanden ist, wird im Fenster "Paketfelder konfigurieren" eine Liste mit allen Feldern in der Tabelle an und angegeben, in welcher Reihenfolge die Daten in einem Feld verarbeitet werden sollen.;
+                                 ENU=View the fields that are used in the company configuration process. For each table in the list of configuration tables, the Config. Package Fields window displays a list of all the fields in the table and indicates the order in which the data in a field is to be processed.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=CheckList;
+                      OnAction=BEGIN
+                                 ShowPackageFields;
+                               END;
+                                }
+      { 7       ;2   ;Action    ;
+                      Name=PackageFilters;
+                      CaptionML=[DEU=Filter;
+                                 ENU=Filters];
+                      ToolTipML=[DEU=Zeigt Feldfilterwerte für einen Konfigurationspaketfilter an oder legt diese fest. Durch das Setzen eines Werts legen Sie fest, dass nur Datensätze mit diesem Wert in das Konfigurationspaket aufgenommen werden.;
+                                 ENU=View or set field filter values for a configuration package filter. By setting a value, you specify that only records with that value are included in the configuration package.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Filter;
+                      OnAction=BEGIN
+                                 ShowFilters;
+                               END;
+                                }
+      { 36      ;2   ;Action    ;
+                      Name=ProcessingRules;
+                      CaptionML=[DEU=Verarbeitungsregeln;
+                                 ENU=Processing Rules];
+                      ToolTipML=[DEU=Zeigt oder bearbeitet die Filter, die zum Verarbeiten der Daten verwendet werden.;
+                                 ENU=View or edit the filters that are used to process data.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=SetupList;
+                      OnAction=BEGIN
+                                 ShowProcessingRules;
+                               END;
+                                }
+      { 26      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 34      ;2   ;Action    ;
+                      Name=GetRelatedTables;
+                      CaptionML=[DEU=Zugehörige Tabellen abrufen;
+                                 ENU=Get Related Tables];
+                      ToolTipML=[DEU=Wählt Tabellen aus, die auf die vorhandenen ausgewählten Tabellen verweisen, die Sie auch dem Konfigurationspaket hinzufügen möchten.;
+                                 ENU=Select tables that relate to existing selected tables that you also want to add to the configuration package.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=GetLines;
+                      OnAction=VAR
+                                 ConfigPackageTable@1000 : Record 8613;
+                                 ConfigPackageMgt@1004 : Codeunit 8611;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ConfigPackageTable);
+                                 ConfigPackageMgt.GetRelatedTables(ConfigPackageTable);
+                               END;
+                                }
+      { 9       ;2   ;Action    ;
+                      Name=ValidateRelations;
+                      CaptionML=[DEU=Beziehungen prüfen;
+                                 ENU=Validate Relations];
+                      ToolTipML=[DEU=Ermittelt, ob Sie Fehler eingeführt haben, wie etwa Tabellen nicht einzufügen, auf denen die Konfiguration beruht.;
+                                 ENU=Determine if you have introduced errors, such as not including tables that the configuration relies on.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=CheckRulesSyntax;
+                      OnAction=VAR
+                                 TempConfigPackageTable@1001 : TEMPORARY Record 8613;
+                                 ConfigPackageMgt@1002 : Codeunit 8611;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ConfigPackageTable);
+
+                                 IF CONFIRM(SelectionConfirmMessage,TRUE) THEN
+                                   ConfigPackageMgt.ValidatePackageRelations(ConfigPackageTable,TempConfigPackageTable,TRUE);
+                               END;
+                                }
+      { 8       ;2   ;Action    ;
+                      Name=ApplyData;
+                      CaptionML=[DEU=Daten übernehmen;
+                                 ENU=Apply Data];
+                      ToolTipML=[DEU=Übernimmt Daten im Paket in die Datenbank. Nach dem Übernehmen der Daten können Sie sie nur in der Datenbank anzeigen.;
+                                 ENU=Apply the data in the package to the database. After you apply data, you can only see it in the database.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Apply;
+                      OnAction=VAR
+                                 ConfigPackage@1000 : Record 8623;
+                                 ConfigPackageMgt@1001 : Codeunit 8611;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ConfigPackageTable);
+                                 IF CONFIRM(SelectionConfirmMessage,TRUE) THEN BEGIN
+                                   ConfigPackage.GET("Package Code");
+                                   ConfigPackageMgt.ApplyPackage(ConfigPackage,ConfigPackageTable,TRUE);
+                                 END;
+                               END;
+                                }
+      { 19      ;1   ;ActionGroup;
+                      CaptionML=[DEU=E&xcel;
+                                 ENU=E&xcel] }
+      { 21      ;2   ;Action    ;
+                      Name=ExportToExcel;
+                      CaptionML=[DEU=In Excel exportieren;
+                                 ENU=Export to Excel];
+                      ToolTipML=[DEU=Exportiert die Daten im Paket in Excel.;
+                                 ENU=Export the data in the package to Excel.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ExportToExcel;
+                      OnAction=VAR
+                                 ConfigExcelExchange@1001 : Codeunit 8618;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ConfigPackageTable);
+                                 IF CONFIRM(SelectionConfirmMessage,TRUE) THEN
+                                   ConfigExcelExchange.ExportExcelFromTables(ConfigPackageTable);
+                               END;
+                                }
+      { 20      ;2   ;Action    ;
+                      Name=ImportFromExcel;
+                      CaptionML=[DEU=Aus Excel importieren;
+                                 ENU=Import from Excel];
+                      ToolTipML=[DEU=Beginnt die Migration der Stammdaten.;
+                                 ENU=Begin the migration of legacy data.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ImportExcel;
+                      OnAction=VAR
+                                 ConfigExcelExchange@1000 : Codeunit 8618;
+                               BEGIN
+                                 ConfigExcelExchange.ImportExcelFromPackage;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, die Teil des Migrationsprozesses ist. Der Name wird aus der Eigenschaft "Name" der Tabelle übernommen.;
+                           ENU=Specifies the name of the table that is part of the migration process. The name comes from the Name property of the table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID";
+                StyleExpr=NoOfErrorsStyleTxt;
+                OnValidate=BEGIN
+                             CALCFIELDS("Table Name");
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen der Konfigurationstabelle an. Nachdem Sie eine Tabellen-ID aus der Liste der Tabellen ausgewählt haben, wird der Tabellenname automatisch eingetragen.;
+                           ENU=Specifies the name of the configuration table. After you select a table ID from the list of tables, the table name is automatically filled in.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Name";
+                StyleExpr=NoOfErrorsStyleTxt }
+
+    { 13  ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt die Caption der Tabelle an, die Teil des Migrationsprozesses ist. Der Name wird aus der Eigenschaft "Caption" der Tabelle übernommen.;
+                           ENU=Specifies the caption of the table that is part of the migration process. The name comes from the Caption property of the table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Caption";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Tabelle an, die die Konfigurationsdaten enthält.;
+                           ENU=Specifies the table that holds the configuration data.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Parent Table ID" }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Datenvorlage an, die als Teil des Migrationsprozesses verwendet wird.;
+                           ENU=Specifies the name of the data template that is being used as part of the migration process.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Template";
+                OnLookup=VAR
+                           ConfigTemplateHeader@1001 : Record 8618;
+                         BEGIN
+                           ConfigTemplateHeader.SETRANGE("Table ID","Table ID");
+                           IF PAGE.RUNMODAL(PAGE::"Config. Template List",ConfigTemplateHeader,ConfigTemplateHeader.Code) = ACTION::LookupOK THEN
+                             "Data Template" := ConfigTemplateHeader.Code;
+                         END;
+                          }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Verarbeitungsauftrags an. Diese wird zum Nachverfolgen des Migrationsprozesses verwendet.;
+                           ENU=Specifies the number of the processing order. This is used to track the migration process.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing Order";
+                Visible=FALSE }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Codeunit-Trigger, die sich auf Tabellen beziehen, während des Konfigurationsprozesses übersprungen werden sollen.;
+                           ENU=Specifies whether codeunit triggers related to tables should be skipped during the configuration process.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Skip Table Triggers" }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Tabellendatensätze vor der Verarbeitung löschen;
+                           ENU=Delete Table Records Before Processing];
+                ToolTipML=[DEU=Gibt an, ob Tabellendatensätze vor Beginn des Migrationsprozesses gelöscht werden sollen.;
+                           ENU=Specifies whether table records should be deleted before the migration process is begun.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Delete Recs Before Processing" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die eingerichtet wurde, um Daten zu verarbeiten, bevor Sie diese auf eine Microsoft Dynamics NAV-Datenbank anwenden. Standardmäßig verwendet Microsoft Dynamics NAV die Codeunit 8621.;
+                           ENU=Specifies the codeunit that has been set up to process data before you apply it to a Microsoft Dynamics NAV database. By default, Microsoft Dynamics NAV uses codeunit 8621.];
+                ApplicationArea=#Basic,#Suite;
+                BlankZero=Yes;
+                SourceExpr="Processing Report ID";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der Konfigurationspaketdatensätze an.;
+                           ENU=Specifies the count of the number of configuration package records.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Package Records";
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              ShowPackageRecords(Show::All,"Dimensions as Columns");
+                              CurrPage.UPDATE;
+                            END;
+                             }
+
+    { 11  ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der Felder an, die in der Migrationstabelle verfügbar sind.;
+                           ENU=Specifies the count of the number of fields that are available in the migration table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Fields Available";
+                DrillDownPageID=Config. Package Fields }
+
+    { 15  ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der Felder an, die in der Migrationstabelle enthalten sind.;
+                           ENU=Specifies the count of the number of fields that are included in the migration table.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Fields Included";
+                DrillDownPageID=Config. Package Fields }
+
+    { 25  ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der zu prüfenden Felder an. Die Anzahl der zu prüfenden Felder basiert darauf, für wie viele Felder in der Tabelle das Kontrollkästchen "Feld prüfen" aktiviert ist.;
+                           ENU=Specifies the number of fields to validate. The count of the number of fields to validate is based on how many fields in the table have the Validate Field check box selected.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Fields to Validate";
+                DrillDownPageID=Config. Package Fields }
+
+    { 31  ;2   ;Field     ;
+                DrillDown=Yes;
+                ToolTipML=[DEU=Gibt die Anzahl der Paketfehler an.;
+                           ENU=Specifies the count of the number of package errors.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Package Errors";
+                Editable=FALSE;
+                StyleExpr=NoOfErrorsStyleTxt;
+                OnDrillDown=BEGIN
+                              ShowPackageRecords(Show::Errors,"Dimensions as Columns");
+                              CurrPage.UPDATE;
+                            END;
+                             }
+
+    { 10  ;2   ;Field     ;
+                Name=NoOfDatabaseRecords;
+                DrillDown=Yes;
+                CaptionML=[DEU=Anzahl der Datenbankdatensätze;
+                           ENU=No. of Database Records];
+                ToolTipML=[DEU=Legt fest, wie viele Datenbankdatensätze in Verbindung mit der Migration erstellt wurden.;
+                           ENU=Specifies how many database records have been created in connection with the migration.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetNoOfDatabaseRecords;
+                OnDrillDown=BEGIN
+                              ShowDatabaseRecords;
+                            END;
+                             }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Paket gefiltert wird. Die Einstellungen dieses Felds sind von den Filtereinstellungen abhängig, die Sie festgelegt haben.;
+                           ENU=Specifies whether the package is filtered. This field is set depending on filter settings you have specified.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Filtered }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Seite an, die mit der Konfigurationstabelle verknüpft ist. Sie können eine ID aus der Liste im Fenster "Objekte" auswählen.;
+                           ENU=Specifies the ID of the page that is associated with the migration table. You can choose an ID from the list in the Objects window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Page ID" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Bemerkung an, in der Sie eine Beschreibung angeben können.;
+                           ENU=Specifies a comment in which you can provide a description];
+                SourceExpr=Comments }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Erstellung des Konfigurationspakets an. Das Feld wird bei jedem Speichern des Pakets aktualisiert.;
+                           ENU=Specifies the date and time that the configuration package was created. The field is updated each time you save the package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created Date and Time" }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der das Konfigurationspaket erstellt hat.;
+                           ENU=Specifies the ID of the user who created the configuration package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created by User ID" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit des Imports der Migrationsdatensätze aus Excel oder einer XML-Datei an.;
+                           ENU=Specifies the date and time that migration records were imported from Excel or from an .xml file.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Imported Date and Time";
+                Editable=FALSE }
+
+    { 33  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der das Paket importiert hat.;
+                           ENU=Specifies the ID of the user who has imported the package.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Imported by User ID" }
+
+  }
+  CODE
+  {
+    VAR
+      MultipleTablesSelectedQst@1003 : TextConst '@@@="%1 = Number of selected tables";DEU=%1 Tabellen wurden ausgewählt. Möchten Sie fortfahren?;ENU=%1 tables have been selected. Do you want to continue?';
+      ConfigPackageTable@1005 : Record 8613;
+      Show@1000 : 'Records,Errors,All';
+      NoOfErrorsStyleTxt@1001 : Text INDATASET;
+      SingleTableSelectedQst@1002 : TextConst '@@@="%1 = Table name";DEU=Eine Tabelle wurde ausgewählt. Möchten Sie fortfahren?;ENU=One table has been selected. Do you want to continue?';
+
+    LOCAL PROCEDURE SelectionConfirmMessage@1() : Text;
+    BEGIN
+      IF ConfigPackageTable.COUNT <> 1 THEN
+        EXIT(STRSUBSTNO(MultipleTablesSelectedQst,ConfigPackageTable.COUNT));
+
+      EXIT(SingleTableSelectedQst);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,50 @@
+﻿OBJECT Page 5777 Warehouse Comment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bemerkungsübersicht;
+               ENU=Comment List];
+    LinksAllowed=No;
+    SourceTable=Table5770;
+    DataCaptionExpr=FormCaption;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Lageraktivität an, für die die Bemerkung erstellt wird.;
+                           ENU=Specifies the number of the warehouse activity for which the comment is created.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Bemerkung erstellt wurde.;
+                           ENU=Specifies the date when the comment was created.];
+                SourceExpr=Date }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bemerkung an.;
+                           ENU=Specifies the comment.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

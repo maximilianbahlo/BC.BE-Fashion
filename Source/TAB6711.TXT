@@ -1,0 +1,65 @@
+﻿OBJECT Table 6711 Tenant Web Service Columns
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Tenant-Webdienst-Spalten;
+               ENU=Tenant Web Service Columns];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry ID            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Posten-ID;
+                                                              ENU=Entry ID] }
+    { 2   ;   ;Data Item           ;Integer       ;CaptionML=[DEU=Dateneintrag;
+                                                              ENU=Data Item] }
+    { 3   ;   ;Field Number        ;Integer       ;CaptionML=[DEU=Feldnummer;
+                                                              ENU=Field Number] }
+    { 4   ;   ;Field Name          ;Text250       ;CaptionML=[DEU=Berichtsbezeichnung;
+                                                              ENU=Report Caption] }
+    { 5   ;   ;TenantWebServiceID  ;RecordID      ;CaptionML=[DEU=TenantWebServiceID;
+                                                              ENU=TenantWebServiceID] }
+    { 6   ;   ;Data Item Caption   ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),
+                                                                                                                Object ID=FIELD(Data Item)));
+                                                   CaptionML=[DEU=Tabelle;
+                                                              ENU=Table] }
+    { 7   ;   ;Include             ;Boolean       ;CaptionML=[DEU=Einschließen;
+                                                              ENU=Include] }
+    { 8   ;   ;Field Caption       ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field."Field Caption" WHERE (TableNo=FIELD(Data Item),
+                                                                                                   No.=FIELD(Field Number)));
+                                                   CaptionML=[DEU=Feldbezeichnung;
+                                                              ENU=Field Caption] }
+  }
+  KEYS
+  {
+    {    ;Entry ID                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetTableName@1(DataItem@1001 : Integer) : Text;
+    VAR
+      AllObjWithCaption@1000 : Record 2000000058;
+    BEGIN
+      AllObjWithCaption."Object Type" := AllObjWithCaption."Object Type"::Table;
+      AllObjWithCaption."Object ID" := DataItem;
+      IF AllObjWithCaption.FINDFIRST THEN
+        EXIT(AllObjWithCaption."Object Caption");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

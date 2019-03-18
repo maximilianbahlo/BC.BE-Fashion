@@ -1,0 +1,41 @@
+﻿OBJECT Table 8401 Record Set Tree
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datensatzmengenstruktur;
+               ENU=Record Set Tree];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table No.           ;Integer       ;CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.] }
+    { 3   ;   ;Node ID             ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Knoten-ID;
+                                                              ENU=Node ID] }
+    { 10  ;   ;Value               ;RecordID      ;CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+    { 11  ;   ;Parent Node ID      ;Integer       ;CaptionML=[DEU=ID des übergeordneten Knotens;
+                                                              ENU=Parent Node ID] }
+  }
+  KEYS
+  {
+    {    ;Table No.,Node ID                       ;Clustered=Yes }
+    {    ;Table No.,Parent Node ID,Value           }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,89 @@
+﻿OBJECT Page 471 VAT Product Posting Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Produktbuchungsgruppen;
+               ENU=VAT Product Posting Groups];
+    SourceTable=Table324;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 8       ;1   ;Action    ;
+                      CaptionML=[DEU=&Einrichtung;
+                                 ENU=&Setup];
+                      ToolTipML=[DEU=Zeigen Sie Kombinationen aus MwSt.-Geschäftsbuchungsgruppen und MwSt.-Produktbuchungsgruppen an, oder bearbeiten Sie sie. Füllen Sie für jede Kombination aus MwSt.-Geschäftsbuchungsgruppe und MwSt.-Produktbuchungsgruppe eine Zeile aus.;
+                                 ENU=View or edit combinations of Tax business posting groups and Tax product posting groups. Fill in a line for each combination of VAT business posting group and VAT product posting group.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 472;
+                      RunPageLink=VAT Prod. Posting Group=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die MwSt.-Produktbuchungsgruppe an.;
+                           ENU=Specifies a code for the VAT product posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für die Produktbuchungsgruppe an.;
+                           ENU=Specifies a description for the product posting group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@1140000() : Text;
+    VAR
+      VATProductPostingGroup@1140000 : Record 324;
+      FilterString@1140001 : Text;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(VATProductPostingGroup);
+      // Creating a simple filter, instead of using SelectionFilterManagement code unit.
+      IF VATProductPostingGroup.FINDFIRST THEN
+        REPEAT
+          IF FilterString <> '' THEN
+            FilterString := FilterString + '|';
+          FilterString := FilterString + '''' + VATProductPostingGroup.Code + '''';
+        UNTIL VATProductPostingGroup.NEXT = 0;
+      EXIT(FilterString);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

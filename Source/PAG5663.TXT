@@ -1,0 +1,71 @@
+﻿OBJECT Page 5663 Depreciation Table List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=AfA-Tabelle Übersicht;
+               ENU=Depreciation Table List];
+    SourceTable=Table5642;
+    PageType=List;
+    CardPageID=Depreciation Table Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für die Abschreibungstabelle an.;
+                           ENU=Specifies a code for the depreciation table.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Abschreibungstabelle an.;
+                           ENU=Specifies a description of the depreciation table.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Periodenlänge an, die auf die einzelnen Abschreibungstabellenzeilen angewendet wird.;
+                           ENU=Specifies the length of period that each of the depreciation table lines will apply to.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Period Length" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtzahl der Einheiten an, die die Anlage in der erwarteten Nutzungsdauer produzieren wird.;
+                           ENU=Specifies the total number of units the asset is expected to produce in its lifetime.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Total No. of Units" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

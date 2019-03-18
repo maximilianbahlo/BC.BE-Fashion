@@ -1,0 +1,56 @@
+﻿OBJECT Table 9154 My Job
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mein Projekt;
+               ENU=My Job];
+  }
+  FIELDS
+  {
+    { 1   ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 2   ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   CaptionML=[DEU=Projektnr.;
+                                                              ENU=Job No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Exclude from Business Chart;Boolean;CaptionML=[DEU=Vom Geschäftsdiagramm ausschließen;
+                                                              ENU=Exclude from Business Chart] }
+    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Status              ;Option        ;InitValue=Open;
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Planung,Angebot,Offen,Abgeschlossen;
+                                                                    ENU=Planning,Quote,Open,Completed];
+                                                   OptionString=Planning,Quote,Open,Completed }
+    { 6   ;   ;Bill-to Name        ;Text50        ;CaptionML=[DEU=Rech. an Name;
+                                                              ENU=Bill-to Name] }
+    { 7   ;   ;Percent Completed   ;Decimal       ;CaptionML=[DEU=Prozent abgeschlossen;
+                                                              ENU=Percent Completed] }
+    { 8   ;   ;Percent Invoiced    ;Decimal       ;CaptionML=[DEU=Prozent fakturiert;
+                                                              ENU=Percent Invoiced] }
+  }
+  KEYS
+  {
+    {    ;User ID,Job No.                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

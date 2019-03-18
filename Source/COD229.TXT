@@ -1,0 +1,449 @@
+﻿OBJECT Codeunit 229 Document-Print
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1001 : TextConst 'DEU=Es fehlt %1 für %2 %3.;ENU=%1 is missing for %2 %3.';
+      Text002@1002 : TextConst 'DEU=%1 für %2 fehlt in %3.;ENU=%1 for %2 is missing in %3.';
+      SalesSetup@1003 : Record 311;
+      PurchSetup@1004 : Record 312;
+      QuoteTxt@1000 : TextConst 'DEU=Angebot;ENU=Quote';
+      OrderTxt@1005 : TextConst 'DEU=Auftrag;ENU=Order';
+
+    PROCEDURE EmailSalesHeader@12(SalesHeader@1000 : Record 36);
+    BEGIN
+      DoPrintSalesHeader(SalesHeader,TRUE);
+    END;
+
+    PROCEDURE PrintSalesHeader@1(SalesHeader@1000 : Record 36);
+    BEGIN
+      DoPrintSalesHeader(SalesHeader,FALSE);
+    END;
+
+    LOCAL PROCEDURE DoPrintSalesHeader@14(SalesHeader@1000 : Record 36;SendAsEmail@1002 : Boolean);
+    VAR
+      ReportSelections@1001 : Record 77;
+      DocName@1003 : Text[10];
+    BEGIN
+      SalesHeader.SETRANGE("No.",SalesHeader."No.");
+      CalcSalesDisc(SalesHeader);
+      IF SendAsEmail THEN BEGIN
+        CASE SalesHeader."Document Type" OF
+          SalesHeader."Document Type"::Quote:
+            DocName := QuoteTxt;
+          SalesHeader."Document Type"::Order:
+            DocName := OrderTxt;
+        END;
+        ReportSelections.SendEmailToCust(
+          GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."No.",DocName,TRUE,SalesHeader."Bill-to Customer No.")
+      END ELSE
+        ReportSelections.Print(GetSalesDocTypeUsage(SalesHeader),SalesHeader,SalesHeader."Bill-to Customer No.");
+    END;
+
+    PROCEDURE PrintPurchHeader@5(PurchHeader@1000 : Record 38);
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      PurchHeader.SETRANGE("No.",PurchHeader."No.");
+      CalcPurchDisc(PurchHeader);
+
+      ReportSelections.Print(GetPurchDocTypeUsage(PurchHeader),PurchHeader,'');
+    END;
+
+    PROCEDURE PrintBankAccStmt@10(BankAccStmt@1000 : Record 275);
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      BankAccStmt.SETRECFILTER;
+
+      ReportSelections.Print(ReportSelections.Usage::"B.Stmt",BankAccStmt,'');
+    END;
+
+    PROCEDURE PrintCheck@11(VAR NewGenJnlLine@1000 : Record 81);
+    VAR
+      GenJnlLine@1001 : Record 81;
+      ReportSelections@1002 : Record 77;
+    BEGIN
+      GenJnlLine.COPY(NewGenJnlLine);
+      GenJnlLine.OnCheckGenJournalLinePrintCheckRestrictions;
+
+      ReportSelections.Print(ReportSelections.Usage::"B.Check",GenJnlLine,'');
+    END;
+
+    PROCEDURE PrintTransferHeader@2(TransHeader@1000 : Record 5740);
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      TransHeader.SETRANGE("No.",TransHeader."No.");
+
+      ReportSelections.Print(ReportSelections.Usage::Inv1,TransHeader,'');
+    END;
+
+    PROCEDURE PrintServiceContract@3(ServiceContract@1000 : Record 5965);
+    VAR
+      ReportSelection@1001 : Record 77;
+    BEGIN
+      ServiceContract.SETRANGE("Contract No.",ServiceContract."Contract No.");
+
+      ReportSelection.FilterPrintUsage(GetServContractTypeUsage(ServiceContract));
+      IF ReportSelection.ISEMPTY THEN
+        ERROR(Text001,ReportSelection.TABLECAPTION,FORMAT(ServiceContract."Contract Type"),ServiceContract."Contract No.");
+
+      ReportSelection.Print(GetServContractTypeUsage(ServiceContract),ServiceContract,ServiceContract."Bill-to Customer No.");
+    END;
+
+    PROCEDURE PrintServiceHeader@4(ServiceHeader@1000 : Record 5900);
+    VAR
+      ReportSelection@1001 : Record 77;
+    BEGIN
+      ServiceHeader.SETRANGE("No.",ServiceHeader."No.");
+      CalcServDisc(ServiceHeader);
+
+      ReportSelection.FilterPrintUsage(GetServHeaderDocTypeUsage(ServiceHeader));
+      IF ReportSelection.ISEMPTY THEN
+        ERROR(Text002,ReportSelection.FIELDCAPTION("Report ID"),ServiceHeader.TABLECAPTION,ReportSelection.TABLECAPTION);
+
+      ReportSelection.Print(GetServHeaderDocTypeUsage(ServiceHeader),ServiceHeader,ServiceHeader."Customer No.");
+    END;
+
+    PROCEDURE PrintAsmHeader@9(AsmHeader@1000 : Record 900);
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      AsmHeader.SETRANGE("No.",AsmHeader."No.");
+
+      ReportSelections.Print(GetAsmHeaderDocTypeUsage(AsmHeader),AsmHeader,'');
+    END;
+
+    PROCEDURE PrintSalesOrder@6(SalesHeader@1000 : Record 36;Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction');
+    VAR
+      ReportSelection@1002 : Record 77;
+    BEGIN
+      IF SalesHeader."Document Type" <> SalesHeader."Document Type"::Order THEN
+        EXIT;
+
+      SalesHeader.SETRANGE("No.",SalesHeader."No.");
+      CalcSalesDisc(SalesHeader);
+
+      ReportSelection.PrintWithGUIYesNo(GetSalesOrderUsage(Usage),SalesHeader,GUIALLOWED,SalesHeader."Bill-to Customer No.");
+    END;
+
+    PROCEDURE PrintSalesHeaderArch@7(SalesHeaderArch@1000 : Record 5107);
+    VAR
+      ReportSelection@1001 : Record 77;
+    BEGIN
+      SalesHeaderArch.SETRECFILTER;
+
+      ReportSelection.Print(GetSalesArchDocTypeUsage(SalesHeaderArch),SalesHeaderArch,SalesHeaderArch."Bill-to Customer No.");
+    END;
+
+    PROCEDURE PrintPurchHeaderArch@8(PurchHeaderArch@1000 : Record 5109);
+    VAR
+      ReportSelection@1001 : Record 77;
+    BEGIN
+      PurchHeaderArch.SETRECFILTER;
+
+      ReportSelection.Print(GetPurchArchDocTypeUsage(PurchHeaderArch),PurchHeaderArch,'');
+    END;
+
+    PROCEDURE PrintIntrastatForm@1140000(NewIntrastatJnlLine@1140000 : Record 263);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+      IntrastatJnlLine@1140002 : Record 263;
+    BEGIN
+      IntrastatJnlLine.COPY(NewIntrastatJnlLine);
+      IntrastatJnlLine.SETRANGE("Journal Template Name",IntrastatJnlLine."Journal Template Name");
+      IntrastatJnlLine.SETRANGE("Journal Batch Name",IntrastatJnlLine."Journal Batch Name");
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Intrastat Form");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,IntrastatJnlLine);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintIntrastatDisk@1140001(NewIntrastatJnlLine@1140000 : Record 263);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+      IntrastatJnlLine@1140002 : Record 263;
+    BEGIN
+      IntrastatJnlLine.COPY(NewIntrastatJnlLine);
+      IntrastatJnlLine.SETRANGE("Journal Template Name",IntrastatJnlLine."Journal Template Name");
+      IntrastatJnlLine.SETRANGE("Journal Batch Name",IntrastatJnlLine."Journal Batch Name");
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Intrastat Disk");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,IntrastatJnlLine);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintIntrastatDisklabel@1140002();
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Intrastat Disklabel");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintSalesVATAdvNotAccProof@1140003(VATStatementName@1140000 : Record 257);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      VATStatementName.SETRECFILTER;
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"Sales VAT Acc. Proof");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,VATStatementName);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintVATStatementSchedule@1140004(VATStatementName@1140000 : Record 257);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      VATStatementName.SETRECFILTER;
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"VAT Statement Schedule");
+      DACHReportSelection.SETFILTER("Report ID", '<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUN(DACHReportSelection."Report ID",TRUE,FALSE,VATStatementName);
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintDACHSalesHeaderArch@1140005(SalesHeaderArch@1140000 : Record 5107);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      SalesHeaderArch.SETRANGE("No.",SalesHeaderArch."No.");
+      SalesHeaderArch.SETRANGE("Doc. No. Occurrence",SalesHeaderArch."Doc. No. Occurrence");
+      SalesHeaderArch.SETRANGE("Version No.",SalesHeaderArch."Version No.");
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"S.Arch. Blanket Order");
+      SalesHeaderArch.SETRANGE("Document Type",SalesHeaderArch."Document Type"::"Blanket Order");
+      DACHReportSelection.SETFILTER("Report ID",'<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUNMODAL(DACHReportSelection."Report ID",TRUE,FALSE,SalesHeaderArch)
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    PROCEDURE PrintDACHPurchHeaderArch@1140006(PurchHeaderArch@1140000 : Record 5109);
+    VAR
+      DACHReportSelection@1140001 : Record 26100;
+    BEGIN
+      PurchHeaderArch.SETRANGE("No.",PurchHeaderArch."No.");
+      PurchHeaderArch.SETRANGE("Doc. No. Occurrence",PurchHeaderArch."Doc. No. Occurrence");
+      PurchHeaderArch.SETRANGE("Version No.",PurchHeaderArch."Version No.");
+      DACHReportSelection.SETRANGE(Usage,DACHReportSelection.Usage::"P.Arch. Blanket Order");
+      PurchHeaderArch.SETRANGE("Document Type",PurchHeaderArch."Document Type"::"Blanket Order");
+      DACHReportSelection.SETFILTER("Report ID",'<>0');
+      DACHReportSelection.FIND('-');
+      REPEAT
+        REPORT.RUNMODAL(DACHReportSelection."Report ID",TRUE,FALSE,PurchHeaderArch)
+      UNTIL DACHReportSelection.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetSalesDocTypeUsage@23(SalesHeader@1000 : Record 36) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE SalesHeader."Document Type" OF
+        SalesHeader."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"S.Quote");
+        SalesHeader."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"S.Blanket");
+        SalesHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"S.Order");
+        SalesHeader."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"S.Return");
+        SalesHeader."Document Type"::Invoice:
+          EXIT(ReportSelections.Usage::"S.Invoice Draft");
+        SalesHeader."Document Type"::"Credit Memo":
+          EXIT(ReportSelections.Usage::"S.Cr.Memo");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetPurchDocTypeUsage@13(PurchHeader@1000 : Record 38) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE PurchHeader."Document Type" OF
+        PurchHeader."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"P.Quote");
+        PurchHeader."Document Type"::"Blanket Order":
+          EXIT(ReportSelections.Usage::"P.Blanket");
+        PurchHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"P.Order");
+        PurchHeader."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"P.Return");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetServContractTypeUsage@21(ServiceContractHeader@1000 : Record 5965) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE ServiceContractHeader."Contract Type" OF
+        ServiceContractHeader."Contract Type"::Quote:
+          EXIT(ReportSelections.Usage::"SM.Contract Quote");
+        ServiceContractHeader."Contract Type"::Contract:
+          EXIT(ReportSelections.Usage::"SM.Contract");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetServHeaderDocTypeUsage@22(ServiceHeader@1000 : Record 5900) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE ServiceHeader."Document Type" OF
+        ServiceHeader."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"SM.Quote");
+        ServiceHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"SM.Order");
+        ServiceHeader."Document Type"::Invoice:
+          EXIT(ReportSelections.Usage::"SM.Invoice");
+        ServiceHeader."Document Type"::"Credit Memo":
+          EXIT(ReportSelections.Usage::"SM.Credit Memo");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetAsmHeaderDocTypeUsage@18(AsmHeader@1000 : Record 900) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE AsmHeader."Document Type" OF
+        AsmHeader."Document Type"::Quote,
+        AsmHeader."Document Type"::"Blanket Order",
+        AsmHeader."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"Asm. Order");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSalesOrderUsage@24(Usage@1001 : 'Order Confirmation,Work Order,Pick Instruction') : Integer;
+    VAR
+      ReportSelections@1000 : Record 77;
+    BEGIN
+      CASE Usage OF
+        Usage::"Order Confirmation":
+          EXIT(ReportSelections.Usage::"S.Order");
+        Usage::"Work Order":
+          EXIT(ReportSelections.Usage::"S.Work Order");
+        Usage::"Pick Instruction":
+          EXIT(ReportSelections.Usage::"S.Order Pick Instruction");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSalesArchDocTypeUsage@29(SalesHeaderArchive@1000 : Record 5107) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE SalesHeaderArchive."Document Type" OF
+        SalesHeaderArchive."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"S.Arch. Quote");
+        SalesHeaderArchive."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"S.Arch. Order");
+        SalesHeaderArchive."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"S. Arch. Return Order");
+        ELSE
+          ERROR('');
+      END
+    END;
+
+    LOCAL PROCEDURE GetPurchArchDocTypeUsage@35(PurchHeaderArchive@1000 : Record 5109) : Integer;
+    VAR
+      ReportSelections@1001 : Record 77;
+    BEGIN
+      CASE PurchHeaderArchive."Document Type" OF
+        PurchHeaderArchive."Document Type"::Quote:
+          EXIT(ReportSelections.Usage::"P.Arch. Quote");
+        PurchHeaderArchive."Document Type"::Order:
+          EXIT(ReportSelections.Usage::"P.Arch. Order");
+        PurchHeaderArchive."Document Type"::"Return Order":
+          EXIT(ReportSelections.Usage::"P. Arch. Return Order");
+        ELSE
+          ERROR('');
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcSalesDisc@25(VAR SalesHeader@1000 : Record 36);
+    VAR
+      SalesLine@1004 : Record 37;
+    BEGIN
+      SalesSetup.GET;
+      IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
+        SalesLine.RESET;
+        SalesLine.SETRANGE("Document Type",SalesHeader."Document Type");
+        SalesLine.SETRANGE("Document No.",SalesHeader."No.");
+        SalesLine.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
+        SalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
+        COMMIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcPurchDisc@28(VAR PurchHeader@1000 : Record 38);
+    VAR
+      PurchLine@1003 : Record 39;
+    BEGIN
+      PurchSetup.GET;
+      IF PurchSetup."Calc. Inv. Discount" THEN BEGIN
+        PurchLine.RESET;
+        PurchLine.SETRANGE("Document Type",PurchHeader."Document Type");
+        PurchLine.SETRANGE("Document No.",PurchHeader."No.");
+        PurchLine.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
+        PurchHeader.GET(PurchHeader."Document Type",PurchHeader."No.");
+        COMMIT;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcServDisc@31(VAR ServHeader@1000 : Record 5900);
+    VAR
+      ServLine@1002 : Record 5902;
+    BEGIN
+      SalesSetup.GET;
+      IF SalesSetup."Calc. Inv. Discount" THEN BEGIN
+        ServLine.RESET;
+        ServLine.SETRANGE("Document Type",ServHeader."Document Type");
+        ServLine.SETRANGE("Document No.",ServHeader."No.");
+        ServLine.FINDFIRST;
+        CODEUNIT.RUN(CODEUNIT::"Service-Calc. Discount",ServLine);
+        ServHeader.GET(ServHeader."Document Type",ServHeader."No.");
+        COMMIT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

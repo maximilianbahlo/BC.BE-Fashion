@@ -1,0 +1,63 @@
+﻿OBJECT Page 5334 CRM Option Mapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CRM-Optionszuordnung;
+               ENU=CRM Option Mapping];
+    SourceTable=Table5334;
+    SourceTableView=SORTING(Integration Table ID,Integration Field ID,Option Value);
+    PageType=List;
+    ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+                       RecordIDText := FORMAT("Record ID");
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=Record;
+                CaptionML=[DEU=Datensatz;
+                           ENU=Record];
+                ToolTipML=[DEU=Gibt den Datensatz in Dynamics NAV an, der dem Optionswert in Dynamics CRM zugeordnet ist.;
+                           ENU=Specifies the record in Dynamics NAV that is mapped to the option value in Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr=RecordIDText }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den numerischen Wert des zugeordneten Optionswerts in Dynamics CRM an.;
+                           ENU=Specifies the numeric value of the mapped option value in Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr="Option Value" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption des zugeordneten Optionswerts in Dynamics CRM an.;
+                           ENU=Specifies the caption of the mapped option value in Dynamics CRM.];
+                ApplicationArea=#Suite;
+                SourceExpr="Option Value Caption" }
+
+  }
+  CODE
+  {
+    VAR
+      RecordIDText@1000 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

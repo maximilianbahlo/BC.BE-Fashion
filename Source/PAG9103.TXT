@@ -1,0 +1,64 @@
+﻿OBJECT Page 9103 Pending Approval FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15052;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ausstehende Genehmigung;
+               ENU=Pending Approval];
+    SourceTable=Table454;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       ApprovalCommentLine.SETRANGE("Table ID","Table ID");
+                       ApprovalCommentLine.SETRANGE("Record ID to Approve","Record ID to Approve");
+                       ApprovalCommentLine.SETRANGE("Workflow Step Instance ID","Workflow Step Instance ID");
+                       IF ApprovalCommentLine.FINDFIRST THEN;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Genehmigungsanforderung für den Beleg gesendet hat.;
+                           ENU=Specifies the ID of the user who sent the approval request for the document to be approved.];
+                ApplicationArea=#Suite;
+                SourceExpr="Sender ID" }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann der Datensatz von mindestens einem Genehmiger genehmigt werden muss.;
+                           ENU=Specifies when the record must be approved, by one or more approvers.];
+                ApplicationArea=#Suite;
+                SourceExpr="Due Date" }
+
+    { 2   ;1   ;Field     ;
+                Name=Comment;
+                CaptionML=[DEU=Bemerkung;
+                           ENU=Comment];
+                ToolTipML=[DEU=Gibt einen Kommentar an, der für den Genehmigungsposten gilt.;
+                           ENU=Specifies a comment that applies to the approval entry.];
+                ApplicationArea=#Suite;
+                SourceExpr=ApprovalCommentLine.Comment;
+                OnDrillDown=BEGIN
+                              PAGE.RUNMODAL(PAGE::"Approval Comments",ApprovalCommentLine);
+                              CurrPage.UPDATE;
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      ApprovalCommentLine@1000 : Record 455;
+
+    BEGIN
+    END.
+  }
+}
+

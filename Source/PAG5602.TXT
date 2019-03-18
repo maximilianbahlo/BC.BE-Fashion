@@ -1,0 +1,311 @@
+﻿OBJECT Page 5602 Fixed Asset Statistics
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Anlagenstatistik;
+               ENU=Fixed Asset Statistics];
+    LinksAllowed=No;
+    SourceTable=Table5612;
+    DataCaptionExpr=Caption;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             DisposalDateVisible := TRUE;
+             GainLossVisible := TRUE;
+             ProceedsOnDisposalVisible := TRUE;
+             DisposalValueVisible := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       Disposed := "Disposal Date" > 0D;
+                       DisposalValueVisible := Disposed;
+                       ProceedsOnDisposalVisible := Disposed;
+                       GainLossVisible := Disposed;
+                       DisposalDateVisible := Disposed;
+                       CalcBookValue;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 59  ;2   ;Field     ;
+                CaptionML=[DEU=Anschaffungsdatum;
+                           ENU=Acquisition Date];
+                ToolTipML=[DEU=Gibt das Anlagedatum der zuerst gebuchten Anschaffungskosten an.;
+                           ENU=Specifies the FA posting date of the first posted acquisition cost.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Acquisition Date" }
+
+    { 8   ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                CaptionML=[DEU=Fibu-Anschaffungsdatum;
+                           ENU=G/L Acquisition Date];
+                ToolTipML=[DEU=Gibt das Fibu-Buchungsdatum der zuerst gebuchten Anschaffungskosten an.;
+                           ENU=Specifies the G/L posting date of the first posted acquisition cost.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="G/L Acquisition Date" }
+
+    { 9   ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                CaptionML=[DEU=Verkauft;
+                           ENU=Disposed Of];
+                ToolTipML=[DEU=Gibt an, ob die Anlage verkauft wurde.;
+                           ENU=Specifies whether the fixed asset has been disposed of.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Disposed }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Anlagedatum des zuerst gebuchten Verkaufsbetrags an.;
+                           ENU=Specifies the FA posting date of the first posted disposal amount.];
+                ApplicationArea=#All;
+                SourceExpr="Disposal Date";
+                Visible=DisposalDateVisible }
+
+    { 11  ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 57  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den gesamten Verkaufspreis der Anlage als FlowField an.;
+                           ENU=Specifies the total proceeds on disposal for the fixed asset as a FlowField.];
+                ApplicationArea=#All;
+                SourceExpr="Proceeds on Disposal";
+                Visible=ProceedsOnDisposalVisible }
+
+    { 12  ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 58  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die gesamten Gewinne (Haben) oder Verluste (Soll) der Anlage als FlowField an.;
+                           ENU=Specifies the total gain (credit) or loss (debit) for the fixed asset as a FlowField.];
+                ApplicationArea=#All;
+                SourceExpr="Gain/Loss";
+                Visible=GainLossVisible }
+
+    { 13  ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                Name=DisposalValue;
+                CaptionML=[DEU=Buchwert nach Verkauf;
+                           ENU=Book Value after Disposal];
+                ToolTipML=[DEU=Legt die Gesamtsumme der mit der Buchungsart "Buchwert bei Verkauf" gebuchten Posten in MW fest. Posten dieses Typs werden erzeugt, wenn Sie den Verkauf einer Anlage auf ein AfA-Buch buchen, bei dem im Feld "Abgangsmethode Brutto" gewählt wurde.;
+                           ENU=Specifies the total LCY amount of entries posted with the Book Value on Disposal posting type. Entries of this kind are created when you post disposal of a fixed asset to a depreciation book where the Gross method has been selected in the Disposal Calculation Method field.];
+                ApplicationArea=#All;
+                SourceExpr=BookValueAfterDisposal;
+                AutoFormatType=1;
+                Visible=DisposalValueVisible;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              ShowBookValueAfterDisposal;
+                            END;
+                             }
+
+    { 14  ;2   ;Field     ;
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 1903895301;2;Group  ;
+                GroupType=FixedLayout }
+
+    { 1900206201;3;Group  ;
+                CaptionML=[DEU=Letztes Anl.-Buch.-Datum;
+                           ENU=Last FA Posting Date] }
+
+    { 17  ;4   ;Field     ;
+                CaptionML=[DEU=Anschaffungskosten;
+                           ENU=Acquisition Cost];
+                ToolTipML=[DEU=Gibt den Gesamtprozentsatz der Anschaffungskosten an, der beim Buchen der Anschaffungskosten verteilt werden kann.;
+                           ENU=Specifies the total percentage of acquisition cost that can be allocated when acquisition cost is posted.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Acquisition Cost Date" }
+
+    { 19  ;4   ;Field     ;
+                CaptionML=[DEU=Normal-AfA;
+                           ENU=Depreciation];
+                ToolTipML=[DEU=Gibt das Anlagedatum der zuletzt gebuchten Abschreibung an.;
+                           ENU=Specifies the FA posting date of the last posted depreciation.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Depreciation Date" }
+
+    { 20  ;4   ;Field     ;
+                CaptionML=[DEU=Erhöhte AfA;
+                           ENU=Write-Down];
+                ToolTipML=[DEU=Gibt das Anlagedatum der zuletzt gebuchten AfA an.;
+                           ENU=Specifies the FA posting date of the last posted write-down.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Write-Down Date" }
+
+    { 21  ;4   ;Field     ;
+                CaptionML=[DEU=Zuschreibung;
+                           ENU=Appreciation];
+                ToolTipML=[DEU=Legt die Summe fest, die für Abschreibungen gilt.;
+                           ENU=Specifies the sum that applies to appreciations.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Appreciation Date" }
+
+    { 22  ;4   ;Field     ;
+                CaptionML=[DEU=Sonder-AfA;
+                           ENU=Custom 1];
+                ToolTipML=[DEU=Gibt das Anlagedatum der zuletzt gebuchten Sonderabschreibung an.;
+                           ENU=Specifies the FA posting date of the last posted custom 1 entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Custom 1 Date" }
+
+    { 2   ;4   ;Field     ;
+                CaptionML=[DEU=Buchwert;
+                           ENU=Book Value];
+                ToolTipML=[DEU=Legt die Summe fest, die für Buchwerte gilt.;
+                           ENU=Specifies the sum that applies to book values.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 40  ;4   ;Field     ;
+                CaptionML=[DEU=Restwert;
+                           ENU=Salvage Value];
+                ToolTipML=[DEU=Gibt an, ob die zugehörigen Restwertposten in der Stapelverarbeitung enthalten sind.;
+                           ENU=Specifies if related salvage value entries are included in the batch job .];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Salvage Value Date" }
+
+    { 6   ;4   ;Field     ;
+                CaptionML=[DEU=Grundlage für AfA;
+                           ENU=Depreciable Basis];
+                ToolTipML=[DEU=Gibt den Betrag der AfA-Grundlage der Anlage an. Dieser wird auf Grundlage der Beträge in den Anl.-Posten berechnet, die in der AfA-Grundlage enthalten sind.;
+                           ENU=Specifies the depreciable basis amount for the fixed asset. This is calculated based on the amounts in those FA ledger entries that are included in the depreciable basis.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 45  ;4   ;Field     ;
+                CaptionML=[DEU=Benutzerdef. AfA;
+                           ENU=Custom 2];
+                ToolTipML=[DEU=Gibt das Anlagedatum der zuletzt gebuchten benutzerdefinierten AfA an.;
+                           ENU=Specifies the FA posting date of the last posted custom 2 entry.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Last Custom 2 Date" }
+
+    { 7   ;4   ;Field     ;
+                CaptionML=[DEU=Wartung;
+                           ENU=Maintenance];
+                ToolTipML=[DEU=Gibt die gesamten Wartungskosten der Anlage an. Diese werden aus den Wartungsposten berechnet.;
+                           ENU=Specifies the total maintenance cost for the fixed asset. This is calculated from the maintenance ledger entries.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Text000;
+                Visible=FALSE }
+
+    { 1900295901;3;Group  ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount] }
+
+    { 24  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die gesamten Anschaffungskosten der Anlage als FlowField an.;
+                           ENU=Specifies the total acquisition cost for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Acquisition Cost" }
+
+    { 26  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die gesamten Abschreibungen der Anlage als FlowField an.;
+                           ENU=Specifies the total depreciation for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Depreciation }
+
+    { 28  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtsumme der auf diese Anlage gebuchten erhöhten AfA in MW als FlowField an.;
+                           ENU=Specifies the total LCY amount of write-down entries for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Write-Down" }
+
+    { 30  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die gesamten Zuschreibungen der Anlage als FlowField an.;
+                           ENU=Specifies the total appreciation for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Appreciation }
+
+    { 32  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtsumme der auf diese Anlage gebuchten Sonder-AfA in MW als FlowField an.;
+                           ENU=Specifies the total LCY amount for custom 1 entries for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Custom 1" }
+
+    { 34  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Buchwert der Anlage als FlowField an.;
+                           ENU=Specifies the book value for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Book Value" }
+
+    { 36  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Restbetrag der Anlage an.;
+                           ENU=Specifies the salvage value for the fixed asset.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Salvage Value" }
+
+    { 38  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag der AfA-Grundlage der Anlage als FlowField an.;
+                           ENU=Specifies the depreciable basis amount for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciable Basis" }
+
+    { 41  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die Gesamtsumme der auf diese Anlage gebuchten benutzerdefinierten AfA in MW als FlowField an.;
+                           ENU=Specifies the total LCY amount for custom 2 entries for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Custom 2" }
+
+    { 43  ;4   ;Field     ;
+                ToolTipML=[DEU=Gibt die gesamten Wartungskosten der Anlage als FlowField an.;
+                           ENU=Specifies the total maintenance cost for the fixed asset as a FlowField.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr=Maintenance }
+
+  }
+  CODE
+  {
+    VAR
+      Disposed@1000 : Boolean;
+      BookValueAfterDisposal@1001 : Decimal;
+      Text000@1002 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
+      DisposalValueVisible@19039552 : Boolean INDATASET;
+      ProceedsOnDisposalVisible@19043726 : Boolean INDATASET;
+      GainLossVisible@19008122 : Boolean INDATASET;
+      DisposalDateVisible@19073611 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

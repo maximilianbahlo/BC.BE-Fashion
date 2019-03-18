@@ -1,0 +1,473 @@
+﻿OBJECT Table 376 G/L Account (Analysis View)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Name;
+    CaptionML=[DEU=Sachkonto (Analyseansicht);
+               ENU=G/L Account (Analysis View)];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;TableRelation=IF (Account Source=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Source=CONST(Cash Flow Account)) "Cash Flow Account";
+                                                   AltSearchField=Search Name;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name] }
+    { 4   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Konto,Überschrift,Summe,Von-Summe,Bis-Summe;
+                                                                    ENU=Posting,Heading,Total,Begin-Total,End-Total];
+                                                   OptionString=Posting,Heading,Total,Begin-Total,End-Total }
+    { 5   ;   ;Account Source      ;Option        ;CaptionML=[DEU=Kontoquelle;
+                                                              ENU=Account Source];
+                                                   OptionCaptionML=[DEU=Sachkonto,Cashflowkonto;
+                                                                    ENU=G/L Account,Cash Flow Account];
+                                                   OptionString=G/L Account,Cash Flow Account }
+    { 6   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 7   ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 9   ;   ;Income/Balance      ;Option        ;CaptionML=[DEU=GuV/Bilanz;
+                                                              ENU=Income/Balance];
+                                                   OptionCaptionML=[DEU=GuV,Bilanz;
+                                                                    ENU=Income Statement,Balance Sheet];
+                                                   OptionString=Income Statement,Balance Sheet }
+    { 10  ;   ;Debit/Credit        ;Option        ;CaptionML=[DEU=Soll/Haben;
+                                                              ENU=Debit/Credit];
+                                                   OptionCaptionML=[DEU=Beides,Soll,Haben;
+                                                                    ENU=Both,Debit,Credit];
+                                                   OptionString=Both,Debit,Credit }
+    { 11  ;   ;No. 2               ;Code20        ;CaptionML=[DEU=Nummer 2;
+                                                              ENU=No. 2] }
+    { 12  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Comment Line" WHERE (Table Name=CONST(G/L Account),
+                                                                                           No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 13  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 14  ;   ;Direct Posting      ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Direkt;
+                                                              ENU=Direct Posting] }
+    { 16  ;   ;Reconciliation Account;Boolean     ;CaptionML=[DEU=Abstimmbar;
+                                                              ENU=Reconciliation Account] }
+    { 17  ;   ;New Page            ;Boolean       ;CaptionML=[DEU=Neue Seite;
+                                                              ENU=New Page] }
+    { 18  ;   ;No. of Blank Lines  ;Integer       ;CaptionML=[DEU=Leerzeilen;
+                                                              ENU=No. of Blank Lines];
+                                                   MinValue=0 }
+    { 19  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation];
+                                                   MinValue=0 }
+    { 26  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 27  ;   ;Cash Flow Forecast Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Cash Flow Forecast";
+                                                   CaptionML=[DEU=Cashflowplanungsfilter;
+                                                              ENU=Cash Flow Forecast Filter] }
+    { 28  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 29  ;   ;Global Dimension 1 Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionsfilter 1;
+                                                              ENU=Global Dimension 1 Filter];
+                                                   CaptionClass='1,3,1' }
+    { 30  ;   ;Global Dimension 2 Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionsfilter 2;
+                                                              ENU=Global Dimension 2 Filter];
+                                                   CaptionClass='1,3,2' }
+    { 31  ;   ;Balance at Date     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                       Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                       Account No.=FIELD(No.),
+                                                                                                       Account Source=FIELD(Account Source),
+                                                                                                       Account No.=FIELD(FILTER(Totaling)),
+                                                                                                       Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                       Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                       Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                       Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                       Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                   CaptionML=[DEU=Saldo bis Datum;
+                                                              ENU=Balance at Date];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 32  ;   ;Net Change          ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                       Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                       Account No.=FIELD(No.),
+                                                                                                       Account Source=FIELD(Account Source),
+                                                                                                       Account No.=FIELD(FILTER(Totaling)),
+                                                                                                       Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                       Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                       Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                       Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                       Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Bewegung;
+                                                              ENU=Net Change];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 33  ;   ;Budgeted Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Budget Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                              Budget Name=FIELD(Budget Filter),
+                                                                                                              Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                              G/L Account No.=FIELD(No.),
+                                                                                                              G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                              Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                              Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                              Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                              Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                              Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Budgetierter Betrag;
+                                                              ENU=Budgeted Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 34  ;   ;Totaling            ;Text250       ;TableRelation=IF (Account Source=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Source=CONST(Cash Flow Account)) "Cash Flow Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Zusammenzählung;
+                                                              ENU=Totaling] }
+    { 35  ;   ;Budget Filter       ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="G/L Budget Name";
+                                                   CaptionML=[DEU=Budgetfilter;
+                                                              ENU=Budget Filter] }
+    { 36  ;   ;Balance             ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                       Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                       Account No.=FIELD(No.),
+                                                                                                       Account Source=FIELD(Account Source),
+                                                                                                       Account No.=FIELD(FILTER(Totaling)),
+                                                                                                       Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                       Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                       Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                       Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                       Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Saldo;
+                                                              ENU=Balance];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 37  ;   ;Budgeted at Date    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Budget Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                              Budget Name=FIELD(Budget Filter),
+                                                                                                              Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                              G/L Account No.=FIELD(No.),
+                                                                                                              G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                              Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                              Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                              Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                              Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                              Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                   CaptionML=[DEU=Budgetiert bis Datum;
+                                                              ENU=Budgeted at Date];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 40  ;   ;Consol. Debit Acc.  ;Code20        ;AccessByPermission=TableData 220=R;
+                                                   CaptionML=[DEU=Konsol. Sollkonto;
+                                                              ENU=Consol. Debit Acc.] }
+    { 41  ;   ;Consol. Credit Acc. ;Code20        ;AccessByPermission=TableData 220=R;
+                                                   CaptionML=[DEU=Konsol. Habenkonto;
+                                                              ENU=Consol. Credit Acc.] }
+    { 42  ;   ;Business Unit Filter;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Business Unit";
+                                                   CaptionML=[DEU=Konzernmandantenfilter;
+                                                              ENU=Business Unit Filter] }
+    { 43  ;   ;Gen. Posting Type   ;Option        ;CaptionML=[DEU=Buchungsart;
+                                                              ENU=Gen. Posting Type];
+                                                   OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
+                                                                    ENU=" ,Purchase,Sale"];
+                                                   OptionString=[ ,Purchase,Sale] }
+    { 44  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 45  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 47  ;   ;Debit Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Debit Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                               Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                               Account No.=FIELD(No.),
+                                                                                                               Account Source=FIELD(Account Source),
+                                                                                                               Account No.=FIELD(Totaling),
+                                                                                                               Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                               Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                               Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                               Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                               Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Sollbetrag;
+                                                              ENU=Debit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 48  ;   ;Credit Amount       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Credit Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                                Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                Account No.=FIELD(No.),
+                                                                                                                Account Source=FIELD(Account Source),
+                                                                                                                Account No.=FIELD(Totaling),
+                                                                                                                Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                                Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                                Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                                Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                                Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Habenbetrag;
+                                                              ENU=Credit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 49  ;   ;Automatic Ext. Texts;Boolean       ;CaptionML=[DEU=Automat. Textbaustein;
+                                                              ENU=Automatic Ext. Texts] }
+    { 52  ;   ;Budgeted Debit Amount;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Budget Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                              Budget Name=FIELD(Budget Filter),
+                                                                                                              Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                              G/L Account No.=FIELD(No.),
+                                                                                                              G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                              Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                              Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                              Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                              Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                              Posting Date=FIELD(Date Filter),
+                                                                                                              Amount=FILTER(>0)));
+                                                   CaptionML=[DEU=Budgetierter Sollbetrag;
+                                                              ENU=Budgeted Debit Amount];
+                                                   BlankNumbers=BlankNegAndZero;
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 53  ;   ;Budgeted Credit Amount;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("Analysis View Budget Entry".Amount WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                               Budget Name=FIELD(Budget Filter),
+                                                                                                               Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                               G/L Account No.=FIELD(No.),
+                                                                                                               G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                               Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                               Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                               Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                               Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                               Posting Date=FIELD(Date Filter),
+                                                                                                               Amount=FILTER(<0)));
+                                                   CaptionML=[DEU=Budgetierter Habenbetrag;
+                                                              ENU=Budgeted Credit Amount];
+                                                   BlankNumbers=BlankZeroAndPos;
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 54  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
+                                                   CaptionML=[DEU=Steuergebietscode;
+                                                              ENU=Tax Area Code] }
+    { 55  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+                                                              ENU=Tax Liable] }
+    { 56  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+                                                   CaptionML=[DEU=Steuergruppencode;
+                                                              ENU=Tax Group Code] }
+    { 57  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 58  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group] }
+    { 60  ;   ;Additional-Currency Net Change;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Add.-Curr. Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                    Account No.=FIELD(No.),
+                                                                                                                    Account Source=FIELD(Account Source),
+                                                                                                                    Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                    Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                                    Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                                    Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                                    Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                                    Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Bewegung (BW);
+                                                              ENU=Additional-Currency Net Change];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 61  ;   ;Add.-Currency Balance at Date;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Add.-Curr. Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                    Account No.=FIELD(No.),
+                                                                                                                    Account Source=FIELD(Account Source),
+                                                                                                                    Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                    Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                                    Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                                    Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                                    Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                                    Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                   CaptionML=[DEU=Saldo bis Datum (BW);
+                                                              ENU=Add.-Currency Balance at Date];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 62  ;   ;Additional-Currency Balance;Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Add.-Curr. Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                    Account No.=FIELD(No.),
+                                                                                                                    Account Source=FIELD(Account Source),
+                                                                                                                    Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                    Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                                    Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                                    Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                                    Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                                    Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Saldo (BW);
+                                                              ENU=Additional-Currency Balance];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 63  ;   ;Exchange Rate Adjustment;Option    ;CaptionML=[DEU=Kursregulierung;
+                                                              ENU=Exchange Rate Adjustment];
+                                                   OptionCaptionML=[DEU=Keine Regulierung,Betrag regulieren,Betrag (BW) regulieren;
+                                                                    ENU=No Adjustment,Adjust Amount,Adjust Additional-Currency Amount];
+                                                   OptionString=No Adjustment,Adjust Amount,Adjust Additional-Currency Amount }
+    { 64  ;   ;Add.-Currency Debit Amount;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Add.-Curr. Debit Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                                          Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                          Account No.=FIELD(No.),
+                                                                                                                          Account Source=FIELD(Account Source),
+                                                                                                                          Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                          Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                                          Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                                          Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                                          Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                                          Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Sollbetrag (BW);
+                                                              ENU=Add.-Currency Debit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 65  ;   ;Add.-Currency Credit Amount;Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Analysis View Entry"."Add.-Curr. Credit Amount" WHERE (Analysis View Code=FIELD(Analysis View Filter),
+                                                                                                                           Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                           Account No.=FIELD(No.),
+                                                                                                                           Account Source=FIELD(Account Source),
+                                                                                                                           Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                           Dimension 1 Value Code=FIELD(Dimension 1 Filter),
+                                                                                                                           Dimension 2 Value Code=FIELD(Dimension 2 Filter),
+                                                                                                                           Dimension 3 Value Code=FIELD(Dimension 3 Filter),
+                                                                                                                           Dimension 4 Value Code=FIELD(Dimension 4 Filter),
+                                                                                                                           Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Habenbetrag (BW);
+                                                              ENU=Add.-Currency Credit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 66  ;   ;Analysis View Filter;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Analysis View";
+                                                   CaptionML=[DEU=Analyseansichtsfilter;
+                                                              ENU=Analysis View Filter] }
+    { 67  ;   ;Dimension 1 Filter  ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dimensionsfilter 1;
+                                                              ENU=Dimension 1 Filter];
+                                                   CaptionClass=GetCaptionClass(1) }
+    { 68  ;   ;Dimension 2 Filter  ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dimensionsfilter 2;
+                                                              ENU=Dimension 2 Filter];
+                                                   CaptionClass=GetCaptionClass(2) }
+    { 69  ;   ;Dimension 3 Filter  ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dimensionsfilter 3;
+                                                              ENU=Dimension 3 Filter];
+                                                   CaptionClass=GetCaptionClass(3) }
+    { 70  ;   ;Dimension 4 Filter  ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Dimensionsfilter 4;
+                                                              ENU=Dimension 4 Filter];
+                                                   CaptionClass=GetCaptionClass(4) }
+  }
+  KEYS
+  {
+    {    ;No.,Account Source                      ;Clustered=Yes }
+    {    ;Search Name                              }
+    {    ;Reconciliation Account                   }
+    {    ;Gen. Bus. Posting Group                  }
+    {    ;Gen. Prod. Posting Group                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=1,6,,Dimensionsfilter 1;ENU=1,6,,Dimension 1 Filter';
+      Text001@1001 : TextConst 'DEU=1,6,,Dimensionsfilter 2;ENU=1,6,,Dimension 2 Filter';
+      Text002@1002 : TextConst 'DEU=1,6,,Dimensionsfilter 3;ENU=1,6,,Dimension 3 Filter';
+      Text003@1003 : TextConst 'DEU=1,6,,Dimensionsfilter 4;ENU=1,6,,Dimension 4 Filter';
+      AnalysisView@1007 : Record 363;
+
+    LOCAL PROCEDURE GetCaptionClass@7(AnalysisViewDimType@1000 : Integer) : Text[250];
+    BEGIN
+      IF AnalysisView.Code <> GETFILTER("Analysis View Filter") THEN
+        AnalysisView.GET(GETFILTER("Analysis View Filter"));
+      CASE AnalysisViewDimType OF
+        1:
+          BEGIN
+            IF AnalysisView."Dimension 1 Code" <> '' THEN
+              EXIT('1,6,' + AnalysisView."Dimension 1 Code");
+
+            EXIT(Text000);
+          END;
+        2:
+          BEGIN
+            IF AnalysisView."Dimension 2 Code" <> '' THEN
+              EXIT('1,6,' + AnalysisView."Dimension 2 Code");
+
+            EXIT(Text001);
+          END;
+        3:
+          BEGIN
+            IF AnalysisView."Dimension 3 Code" <> '' THEN
+              EXIT('1,6,' + AnalysisView."Dimension 3 Code");
+
+            EXIT(Text002);
+          END;
+        4:
+          BEGIN
+            IF AnalysisView."Dimension 4 Code" <> '' THEN
+              EXIT('1,6,' + AnalysisView."Dimension 4 Code");
+
+            EXIT(Text003);
+          END;
+      END;
+    END;
+
+    PROCEDURE CopyDimFilters@2(VAR AccSchedLine@1000 : Record 85);
+    BEGIN
+      AccSchedLine.COPYFILTER("Dimension 1 Filter","Dimension 1 Filter");
+      AccSchedLine.COPYFILTER("Dimension 2 Filter","Dimension 2 Filter");
+      AccSchedLine.COPYFILTER("Dimension 3 Filter","Dimension 3 Filter");
+      AccSchedLine.COPYFILTER("Dimension 4 Filter","Dimension 4 Filter");
+    END;
+
+    PROCEDURE SetDimFilters@3(DimFilter1@1000 : Text;DimFilter2@1001 : Text;DimFilter3@1002 : Text;DimFilter4@1003 : Text);
+    BEGIN
+      SETFILTER("Dimension 1 Filter",DimFilter1);
+      SETFILTER("Dimension 2 Filter",DimFilter2);
+      SETFILTER("Dimension 3 Filter",DimFilter3);
+      SETFILTER("Dimension 4 Filter",DimFilter4);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

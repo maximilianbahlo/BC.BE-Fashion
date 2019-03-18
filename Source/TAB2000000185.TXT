@@ -1,0 +1,52 @@
+﻿OBJECT Table 2000000185 Tenant Media Thumbnails
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Tenant-Medien - Miniaturansichten;
+               ENU=Tenant Media Thumbnails];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Media ID            ;GUID          ;TableRelation="Tenant Media".ID WHERE (ID=FIELD(Media ID));
+                                                   CaptionML=[DEU=Medien-ID;
+                                                              ENU=Media ID] }
+    { 3   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
+                                                              ENU=Content];
+                                                   SubType=Bitmap }
+    { 4   ;   ;Mime Type           ;Text100       ;CaptionML=[DEU=MIME-Typ;
+                                                              ENU=Mime Type] }
+    { 5   ;   ;Height              ;Integer       ;CaptionML=[DEU=Höhe;
+                                                              ENU=Height] }
+    { 6   ;   ;Width               ;Integer       ;CaptionML=[DEU=Breite;
+                                                              ENU=Width] }
+    { 7   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name] }
+    { 8   ;   ;Embedded            ;Boolean       ;CaptionML=[DEU=Eingebettet;
+                                                              ENU=Embedded] }
+  }
+  KEYS
+  {
+    {    ;ID                                      ;Clustered=Yes }
+    {    ;Media ID                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

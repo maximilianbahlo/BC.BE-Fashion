@@ -1,0 +1,302 @@
+﻿OBJECT Page 740 VAT Report
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDE10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Bericht;
+               ENU=VAT Report];
+    SourceTable=Table740;
+    SourceTableView=WHERE(VAT Report Config. Code=CONST(VIES));
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 22      ;2   ;Action    ;
+                      Name=SuggestLines;
+                      CaptionML=[DEU=&Vorschlagszeilen;
+                                 ENU=&Suggest Lines];
+                      ToolTipML=[DEU=Schlägt Steuerzeilen vor.;
+                                 ENU=Suggest Tax lines.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=SuggestGrid;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATReportMediator.GetLines(Rec);
+                               END;
+                                }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=Zeilen ko&rrigieren;
+                                 ENU=Co&rrect Lines];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=SuggestLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATReportMediator.CorrectLines(Rec);
+                               END;
+                                }
+      { 23      ;2   ;Separator  }
+      { 24      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=&Release];
+                      ToolTipML=[DEU=Gibt den Steuerbericht frei, um anzugeben, dass er gedruckt oder exportiert wurde. Der Status ändert sich daraufhin in "Freigegeben".;
+                                 ENU=Release the Tax report to indicate that it has been printed or exported. The status then changes to Released.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATReportMediator.Release(Rec);
+                               END;
+                                }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Als "Ü&bermittelt" markieren;
+                                 ENU=Mark as Su&bmitted];
+                      ToolTipML=[DEU=Markiert die Zeilen zur Übermittlung an die Steuerbehörde.;
+                                 ENU=Mark the lines for submission to the Tax authorities.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATReportMediator.Submit(Rec);
+                               END;
+                                }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      ToolTipML=[DEU=Öffnet den Steuerbericht erneut, um anzugeben, dass er erneut gedruckt oder exportiert werden muss (z. B. weil er korrigiert wurde).;
+                                 ENU=Reopen the Tax report to indicate that it must be printed or exported again, for example because it has been corrected.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATReportMediator.Reopen(Rec);
+                               END;
+                                }
+      { 26      ;2   ;Separator  }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=&Exportieren;
+                                 ENU=&Export];
+                      ToolTipML=[DEU=Exportiert den Steuerbericht.;
+                                 ENU=Export the Tax report.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATReportMediator.Export(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die eindeutige Nummer für den MwSt.-Bericht an.;
+                           ENU=Specifies the unique number for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No.";
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob es sich bei dem MwSt.-Bericht um einen Standardbericht handelt oder er mit einem zuvor übermittelten MwSt.-Bericht zusammenhängt.;
+                           ENU=Specifies if the VAT report is a standard report, or if it is related to a previously submitted VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Report Type" }
+
+    { 1140027;2;Field     ;
+                ToolTipML=[DEU=Gibt den Typ des Handels an, wie etwa Verkauf.;
+                           ENU=Specifies the type of the trade, such as sales.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Trade Type" }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[DEU=Gibt an, welche Geschäftsarten der Bericht abdeckt, wie etwa Waren oder Dienste.;
+                           ENU=Specifies what types of transactions the report covers, such as goods or services.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="EU Goods/Services" }
+
+    { 1140006;2;Field     ;
+                ToolTipML=[DEU=Gibt die Berichtsperiode für den MwSt.-Bericht an.;
+                           ENU=Specifies the reporting period for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Period Type" }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Periode an.;
+                           ENU=Indicates the VAT period.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Period No." }
+
+    { 1140008;2;Field     ;
+                ToolTipML=[DEU=Gibt das Jahr an, das der MwSt.-Bericht abdeckt.;
+                           ENU=Specifies the year that the VAT report covers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Year" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der MwSt.-Bericht erstellt wurde.;
+                           ENU=Specifies the date when the VAT report was created.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Processing Date" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum der Berichtsperiode für den MwSt.-Bericht an.;
+                           ENU=Specifies the start date of the report period for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Start Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum der Berichtsperiode für den MwSt.-Bericht an.;
+                           ENU=Specifies the end date of the report period for the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="End Date" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des MwSt.-Berichts an.;
+                           ENU=Specifies the status of the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+    { 1140002;2;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Original Report No." }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Exportdatei zuerst getestet werden soll. Im Bericht muss der Status "Offen" lauten, um das Kontrollkästchen "Export testen" zu aktivieren.;
+                           ENU=Specifies whether to test the export file first. The report must have the Status Open in order to select the Test Export check box.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Test Export" }
+
+    { 1140010;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob eine Notiz in den MwSt.-Bericht eingefügt werden soll.;
+                           ENU=Specifies whether to include notice in the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Notice }
+
+    { 1140014;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Bericht widerrufen wurde.;
+                           ENU=Indicates whether the report has been revoked .];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Revocation }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt die berechnete Summe des Basisbetrags der exportierten Zeilen an.;
+                           ENU=Specifies the calculated sum of the base amount of the exported lines.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Total Base" }
+
+    { 1140004;2;Field     ;
+                ToolTipML=[DEU=Gibt den berechneten Gesamtbetrag der MwSt. in Euro an.;
+                           ENU=Specifies the calculated total amount of VAT, in euros.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Total Amount" }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Sachtransaktionen an, die den Gesamtbetrag ausmachen.;
+                           ENU=Specifies the number of G/L transactions that make up the Total Amount.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Total Number of Supplies" }
+
+    { 1140011;1;Group     ;
+                CaptionML=[DEU=Mandant;
+                           ENU=Company];
+                Visible=FALSE;
+                GroupType=Group }
+
+    { 1140012;2;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Unternehmens an, das dem MwSt.-Bericht zugeordnet ist.;
+                           ENU=Specifies the company name that is associated with the VAT report.];
+                SourceExpr="Company Name" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Unternehmens an, das dem MwSt.-Bericht zugeordnet ist.;
+                           ENU=Specifies the address of the company associated with the VAT report.];
+                SourceExpr="Company Address" }
+
+    { 1140019;2;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Unternehmens an, das den MwSt.-Bericht einreicht.;
+                           ENU=Specifies the city of the company submitting the VAT report.];
+                SourceExpr=City }
+
+    { 1140020;2;Field     ;
+                ToolTipML=[DEU=Gibt die PLZ des Unternehmens an, das den MwSt.-Bericht einreicht.;
+                           ENU=Specifies the postal code of the company submitting the VAT report.];
+                SourceExpr="Post Code" }
+
+    { 1140021;2;Field     ;
+                ToolTipML=[DEU=Gibt die Steuerbehörden-ID des Unternehmens an, das den MwSt.-Bericht einreicht.;
+                           ENU=Specifies the Tax Office ID of the company submitting the VAT report.];
+                SourceExpr="Tax Office ID" }
+
+    { 1140022;1;Group     ;
+                CaptionML=[DEU=Abzeichnen;
+                           ENU=Sign-off];
+                GroupType=Group }
+
+    { 1140023;2;Field     ;
+                ToolTipML=[DEU=Gibt den Ort an, an dem der MwSt.-Bericht unterzeichnet wurde.;
+                           ENU=Specifies the location where the VAT report has been signed off.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sign-off Place" }
+
+    { 1140024;2;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der MwSt.-Bericht unterzeichnet wurde.;
+                           ENU=Specifies the date when the VAT report has been signed off.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sign-off Date" }
+
+    { 1140025;2;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Mitarbeiter an, die den MwSt.-Bericht unterzeichnet haben.;
+                           ENU=Specifies the number of the employee who signed the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Signed by Employee No." }
+
+    { 1140026;2;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Mitarbeiter an, die den MwSt.-Bericht erstellt haben.;
+                           ENU=Specifies the number of the employee who created the VAT report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created by Employee No." }
+
+    { 13  ;1   ;Part      ;
+                Name=VATReportLines;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=VAT Report No.=FIELD(No.);
+                PagePartID=Page741 }
+
+  }
+  CODE
+  {
+    VAR
+      VATReportMediator@1000 : Codeunit 740;
+
+    BEGIN
+    END.
+  }
+}
+

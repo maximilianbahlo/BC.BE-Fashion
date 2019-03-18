@@ -1,0 +1,298 @@
+﻿OBJECT Page 5381 CRM Sales Order Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5354;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater;
+                FreezeColumnID=ProductIdName }
+
+    { 4   ;2   ;Field     ;
+                CaptionML=[DEU=Produkt-ID;
+                           ENU=Product Id];
+                ApplicationArea=#Suite;
+                SourceExpr=ProductIdName;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              CRMProduct@1000 : Record 5348;
+                            BEGIN
+                              CRMProduct.SETRANGE(StateCode,CRMProduct.StateCode::Active);
+                              PAGE.RUN(PAGE::"CRM Product List",CRMProduct);
+                            END;
+                             }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                ToolTipML=[DEU=Gibt die Menge des Artikels in der Verkaufszeile an.;
+                           ENU=Specifies the quantity of the item on the sales line.];
+                ApplicationArea=#Suite;
+                SourceExpr=Quantity }
+
+    { 7   ;2   ;Field     ;
+                CaptionML=[DEU=Einheit;
+                           ENU=Unit of Measure];
+                ToolTipML=[DEU=Gibt die Einheit an, in der der Artikel im Lager geführt wird.;
+                           ENU=Specifies the unit in which the item is held in inventory.];
+                ApplicationArea=#Suite;
+                SourceExpr=UoMIdName;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              CRMUomschedule@1000 : Record 5362;
+                            BEGIN
+                              CRMUomschedule.SETRANGE(StateCode,CRMUomschedule.StateCode::Active);
+                              PAGE.RUN(PAGE::"CRM UnitGroup List",CRMUomschedule);
+                            END;
+                             }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Preis pro Einheit;
+                           ENU=Price Per Unit];
+                ApplicationArea=#Suite;
+                SourceExpr=PricePerUnit }
+
+    { 9   ;2   ;Field     ;
+                CaptionML=[DEU=Betrag;
+                           ENU=Amount];
+                ToolTipML=[DEU=Gibt den Nettobetrag aller Zeilen an.;
+                           ENU=Specifies the net amount of all the lines.];
+                ApplicationArea=#Suite;
+                SourceExpr=BaseAmount }
+
+    { 10  ;2   ;Field     ;
+                CaptionML=[DEU=Erweiterter Betrag;
+                           ENU=Extended Amount];
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag ohne Rundung an.;
+                           ENU=Specifies the sales amount without rounding.];
+                ApplicationArea=#Suite;
+                SourceExpr=ExtendedAmount }
+
+    { 11  ;2   ;Field     ;
+                CaptionML=[DEU=Mengenrabatt;
+                           ENU=Volume Discount];
+                ApplicationArea=#Suite;
+                SourceExpr=VolumeDiscountAmount }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Manueller Rabatt;
+                           ENU=Manual Discount];
+                ToolTipML=[DEU=Gibt an, dass für den Verkaufsauftrag ein manueller Rabatt zutrifft.;
+                           ENU=Specifies that the sales order is subject to manual discount.];
+                ApplicationArea=#Suite;
+                SourceExpr=ManualDiscountAmount }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Steuer;
+                           ENU=Tax];
+                ApplicationArea=#Suite;
+                SourceExpr=Tax }
+
+    { 14  ;2   ;Field     ;
+                CaptionML=[DEU=Erstellt am;
+                           ENU=Created On];
+                ToolTipML=[DEU=Gibt an, wann der Verkaufsauftrag erstellt wurde.;
+                           ENU=Specifies when the sales order was created.];
+                ApplicationArea=#Suite;
+                SourceExpr=CreatedOn }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Geändert am;
+                           ENU=Modified On];
+                ToolTipML=[DEU=Gibt das Datum der letzten Änderung des Verkaufsauftrags an.;
+                           ENU=Specifies when the sales order was last modified.];
+                ApplicationArea=#Suite;
+                SourceExpr=ModifiedOn }
+
+    { 16  ;2   ;Field     ;
+                CaptionML=[DEU=Verkäufer;
+                           ENU=Sales Rep];
+                ApplicationArea=#Suite;
+                SourceExpr=SalesRepIdName;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              PAGE.RUN(PAGE::"CRM Systemuser List");
+                            END;
+                             }
+
+    { 17  ;2   ;Field     ;
+                CaptionML=[DEU=Währung;
+                           ENU=Currency];
+                ToolTipML=[DEU=Gibt die Währung an, in der die Beträge angezeigt werden.;
+                           ENU=Specifies the currency that amounts are shown in.];
+                ApplicationArea=#Suite;
+                SourceExpr=TransactionCurrencyIdName;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              CRMTransactioncurrency@1000 : Record 5345;
+                            BEGIN
+                              CRMTransactioncurrency.SETRANGE(StateCode,CRMTransactioncurrency.StateCode::Active);
+                              PAGE.RUN(PAGE::"CRM TransactionCurrency List",CRMTransactioncurrency);
+                            END;
+                             }
+
+    { 18  ;2   ;Field     ;
+                CaptionML=[DEU=Wechselkurs;
+                           ENU=Exchange Rate];
+                ToolTipML=[DEU=Gibt den Währungswechselkurs an.;
+                           ENU=Specifies the currency exchange rate.];
+                ApplicationArea=#Suite;
+                SourceExpr=ExchangeRate }
+
+    { 19  ;2   ;Field     ;
+                CaptionML=[DEU=Menge geliefert;
+                           ENU=Quantity Shipped];
+                ApplicationArea=#Suite;
+                SourceExpr=QuantityShipped }
+
+    { 20  ;2   ;Field     ;
+                CaptionML=[DEU=Bestellrückstandsmenge;
+                           ENU=Quantity Back Ordered];
+                ApplicationArea=#Suite;
+                SourceExpr=QuantityBackordered }
+
+    { 21  ;2   ;Field     ;
+                CaptionML=[DEU=Stornierte Menge;
+                           ENU=Quantity Canceled];
+                ApplicationArea=#Suite;
+                SourceExpr=QuantityCancelled }
+
+    { 22  ;2   ;Field     ;
+                CaptionML=[DEU=Manuell einzutragendes Produkt;
+                           ENU=Write-In Product];
+                ToolTipML=[DEU=Gibt an, ob der Artikel ein manuell einzutragendes Produkt ist.;
+                           ENU=Specifies if the item is a write-in product.];
+                ApplicationArea=#Suite;
+                SourceExpr=ProductDescription;
+                Importance=Additional }
+
+    { 23  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Name;
+                           ENU=Ship To Name];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Name;
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Straße 1;
+                           ENU=Ship To Street 1];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Line1;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Straße 2;
+                           ENU=Ship To Street 2];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Line2;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Straße 3;
+                           ENU=Ship To Street 3];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Line3;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 27  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Ort;
+                           ENU=Ship To City];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_City;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Bundesland/Kanton;
+                           ENU=Ship To State/Province];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_StateOrProvince;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 29  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Land/Region;
+                           ENU=Ship To Country/Region];
+                ToolTipML=[DEU=Gibt das Land/die Region der Adresse an.;
+                           ENU=Specifies the country/region of the address.];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Country;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an PLZ;
+                           ENU=Ship To ZIP/Postal Code];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_PostalCode;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an;
+                           ENU=Ship To];
+                ApplicationArea=#Suite;
+                SourceExpr=WillCall;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Telefonnr.;
+                           ENU=Ship To Phone];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Telephone;
+                Visible=FALSE }
+
+    { 33  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Fax;
+                           ENU=Ship To Fax];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_Fax;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                CaptionML=[DEU=Frachtbedingungen;
+                           ENU=Freight Terms];
+                ToolTipML=[DEU=Gibt die Lieferbedingung an.;
+                           ENU=Specifies the shipment method.];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_FreightTermsCode;
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 35  ;2   ;Field     ;
+                CaptionML=[DEU=Lief. an Kontaktname;
+                           ENU=Ship To Contact Name];
+                ApplicationArea=#Suite;
+                SourceExpr=ShipTo_ContactName;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,132 @@
+﻿OBJECT Page 862 Cash Flow Account Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Cashflowkontokarte;
+               ENU=Cash Flow Account Card];
+    SourceTable=Table841;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1024    ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      Image=ChartOfAccounts }
+      { 1026    ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 850;
+                      RunPageView=SORTING(Cash Flow Account No.);
+                      RunPageLink=Cash Flow Account No.=FIELD(No.);
+                      Image=Entries }
+      { 1027    ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 848;
+                      RunPageLink=Table Name=CONST(Cash Flow Account),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1001;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
+                           ENU=Specifies the number of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 1003;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 1005;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zweck des Cashflowkontos an. Neu erstellten Cashflowkonten wird automatisch die Kontoart "Posten" zugewiesen, die Sie jedoch manuell ändern können.;
+                           ENU=Specifies the purpose of the cash flow account. Newly created cash flow accounts are automatically assigned the Entry account type, but you can change this.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Account Type" }
+
+    { 1007;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Totaling }
+
+    { 1009;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl von Leerzeilen an, die vor diesem Cashflowkonto im Cashflowkontenplan eingefügt werden sollen.;
+                           ENU=Specifies the number of blank lines that you want to be inserted before this cash flow account in the chart of cash flow accounts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. of Blank Lines" }
+
+    { 1011;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Ausdruck des Cashflowkontenplans eine neue Seite nach diesem Cashflowkonto begonnen werden soll.;
+                           ENU=Specifies if you want a new page to start immediately after this cash flow account when you print the chart of cash flow accounts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="New Page" }
+
+    { 1013;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen weiteren Namen für den Cashflow für Suchvorgänge an.;
+                           ENU=Specifies an additional name for the cash flow for searching purposes.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Search Name" }
+
+    { 1015;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass das Cashflowkonto nicht in Planungen verwendet werden kann.;
+                           ENU=Specifies that the cash flow account cannot be used in forecasts.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Blocked }
+
+    { 1017;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsart für die Herkunftsnummer an, die im Feld "Herkunftsnr." angezeigt wird.;
+                           ENU=Specifies the source type that applies to the source number that is shown in the Source No. field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source Type";
+                Importance=Promoted }
+
+    { 1019;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Cashflowkonto in die Finanzbuchhaltung integriert ist. Wenn ein Cashflowkonto in die Finanzbuchhaltung integriert ist, werden entweder die Salden der Sachkonten oder ihre budgetierten Werte in der Cashflowplanung verwendet.;
+                           ENU=Specifies if the cash flow account has integration with the general ledger. When a cash flow account has integration with the general ledger, either the balances of the general ledger accounts or their budgeted values are used in the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="G/L Integration";
+                Importance=Promoted }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass nur Cashflowposten, die für die gefilterten Sachkonten registriert sind, in die Cashflowplanung einbezogen werden.;
+                           ENU=Specifies that only the cash flow entries that are registered to the filtered general ledger accounts are included in the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="G/L Account Filter" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905767507;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

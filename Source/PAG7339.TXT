@@ -1,0 +1,222 @@
+﻿OBJECT Page 7339 Warehouse Shipment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Warenausgangsübersicht;
+               ENU=Warehouse Shipment List];
+    SourceTable=Table7320;
+    DataCaptionFields=No.;
+    PageType=List;
+    CardPageID=Warehouse Shipment;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee;
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec(Which));
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec(Steps));
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1102601000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Lieferung;
+                                 ENU=&Shipment];
+                      Image=Shipment }
+      { 1102601002;2 ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Whse. Shipment),
+                                  Type=CONST(" "),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1102601003;2 ;Action    ;
+                      CaptionML=[DEU=Kommissionierzeilen;
+                                 ENU=Pick Lines];
+                      RunObject=Page 5785;
+                      RunPageView=SORTING(Whse. Document No.,Whse. Document Type,Activity Type)
+                                  WHERE(Activity Type=CONST(Pick));
+                      RunPageLink=Whse. Document Type=CONST(Shipment),
+                                  Whse. Document No.=FIELD(No.);
+                      Image=PickLines }
+      { 1102601004;2 ;Action    ;
+                      CaptionML=[DEU=&Registrierte Kommissionierzeilen;
+                                 ENU=Registered P&ick Lines];
+                      RunObject=Page 7364;
+                      RunPageView=SORTING(Whse. Document Type,Whse. Document No.,Whse. Document Line No.)
+                                  WHERE(Whse. Document Type=CONST(Shipment));
+                      RunPageLink=Whse. Document No.=FIELD(No.);
+                      Image=RegisteredDocs }
+      { 1102601005;2 ;Action    ;
+                      CaptionML=[DEU=Gebuchte &Warenausgänge;
+                                 ENU=Posted &Whse. Shipments];
+                      RunObject=Page 7340;
+                      RunPageView=SORTING(Whse. Shipment No.);
+                      RunPageLink=Whse. Shipment No.=FIELD(No.);
+                      Image=PostedReceipt }
+      { 17      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 18      ;2   ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=EditLines;
+                      OnAction=BEGIN
+                                 PAGE.RUN(PAGE::"Warehouse Shipment",Rec);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1102601009;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1102601013;2 ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=&Freigeben;
+                                 ENU=Re&lease];
+                      Image=ReleaseDoc;
+                      OnAction=VAR
+                                 ReleaseWhseShptDoc@1000 : Codeunit 7310;
+                               BEGIN
+                                 CurrPage.UPDATE(TRUE);
+                                 IF Status = Status::Open THEN
+                                   ReleaseWhseShptDoc.Release(Rec);
+                               END;
+                                }
+      { 1102601014;2 ;Action    ;
+                      CaptionML=[DEU=Stat&us zurücksetzen;
+                                 ENU=Re&open];
+                      Image=ReOpen;
+                      OnAction=VAR
+                                 ReleaseWhseShptDoc@1000 : Codeunit 7310;
+                               BEGIN
+                                 ReleaseWhseShptDoc.Reopen(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des erstellten Warenausgangskopfs an.;
+                           ENU=Specifies the number of the warehouse shipment header that was created.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, von dem aus die Artikel geliefert werden.;
+                           ENU=Specifies the code of the location from which the items are being shipped.];
+                SourceExpr="Location Code" }
+
+    { 19  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
+                           ENU=Specifies the ID of the user who is responsible for the document.];
+                SourceExpr="Assigned User ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Methode an, nach der die Lieferungen sortiert werden.;
+                           ENU=Specifies the method by which the shipments are sorted.];
+                SourceExpr="Sorting Method" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status des Warenausgangs an und wird automatisch ausgefüllt.;
+                           ENU=Specifies the status of the shipment and is filled in by the program.];
+                SourceExpr=Status }
+
+    { 1102601001;2;Field  ;
+                ToolTipML=[DEU=Gibt den Zonencode dieses Lieferungskopfs an.;
+                           ENU=Specifies the code of the zone on this shipment header.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 1102601007;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, an dem Artikel platziert werden sollen, deren Auslieferung ansteht.;
+                           ENU=Indicates the bin code to place the items that are about to be shipped.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 1102601010;2;Field  ;
+                ToolTipML=[DEU=Gibt den Status des Lagerdurchlaufs in Zeilen im Warenausgang an.;
+                           ENU=Specifies the progress level of warehouse handling on lines in the warehouse shipment.];
+                SourceExpr="Document Status";
+                Visible=FALSE }
+
+    { 1102601012;2;Field  ;
+                ToolTipML=[DEU=Gibt ein Buchungsdatum an. Wenn Sie ein Datum eintragen, wird bei der Buchung das Buchungsdatum der Herkunftsbelege aktualisiert.;
+                           ENU=Specifies a posting date. If you enter a date, the posting date of the source documents is updated during posting.];
+                SourceExpr="Posting Date";
+                Visible=FALSE }
+
+    { 1102601016;2;Field  ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Beleg dem Benutzer zugewiesen wurde.;
+                           ENU=Specifies the date on which the document was assigned to the user.];
+                SourceExpr="Assignment Date";
+                Visible=FALSE }
+
+    { 1102601018;2;Field  ;
+                ToolTipML=[DEU=Gibt das Warenausgangsdatum des Warenausgangs an.;
+                           ENU=Specifies the shipment date of the warehouse shipment.];
+                SourceExpr="Shipment Date";
+                Visible=FALSE }
+
+    { 1102601020;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code des Zustellers an, der für diesen Warenausgang verwendet wird.;
+                           ENU=Specifies the codes of the shipping agent being used for this warehouse shipment.];
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 1102601022;2;Field  ;
+                ToolTipML=[DEU=Gibt den Code der Zustellertransportart an, die für diesen Warenausgang angewendet wird.;
+                           ENU=Specifies the code of the shipping agent service that applies to this warehouse shipment.];
+                SourceExpr="Shipping Agent Service Code";
+                Visible=FALSE }
+
+    { 1102601024;2;Field  ;
+                ToolTipML=[DEU=Gibt den Lieferbedingungscode an, der für diese Lieferung verwendet wird.;
+                           ENU=Specifies the code of the shipment method being used for this shipment.];
+                SourceExpr="Shipment Method Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

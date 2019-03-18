@@ -1,0 +1,157 @@
+﻿OBJECT Table 1701 Deferral Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Schedule Description;
+    OnDelete=VAR
+               DeferralLine@1000 : Record 1702;
+             BEGIN
+               // If the user deletes the header, all associated lines should also be deleted
+               DeferralLine.SETRANGE("Deferral Doc. Type","Deferral Doc. Type");
+               DeferralLine.SETRANGE("Gen. Jnl. Template Name","Gen. Jnl. Template Name");
+               DeferralLine.SETRANGE("Gen. Jnl. Batch Name","Gen. Jnl. Batch Name");
+               DeferralLine.SETRANGE("Document Type","Document Type");
+               DeferralLine.SETRANGE("Document No.","Document No.");
+               DeferralLine.SETRANGE("Line No.","Line No.");
+               DeferralLine.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Abgrenzungskopf;
+               ENU=Deferral Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Deferral Doc. Type  ;Option        ;CaptionML=[DEU=Abgrenzungsbelegtyp;
+                                                              ENU=Deferral Doc. Type];
+                                                   OptionCaptionML=[DEU=Einkauf,Verkauf,Sachkonto;
+                                                                    ENU=Purchase,Sales,G/L];
+                                                   OptionString=Purchase,Sales,G/L }
+    { 2   ;   ;Gen. Jnl. Template Name;Code10     ;CaptionML=[DEU=Fibu Buch.-Bl.-Vorlagenname;
+                                                              ENU=Gen. Jnl. Template Name] }
+    { 3   ;   ;Gen. Jnl. Batch Name;Code10        ;CaptionML=[DEU=Fibu Buch.-Blattname;
+                                                              ENU=Gen. Jnl. Batch Name] }
+    { 4   ;   ;Document Type       ;Integer       ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type] }
+    { 5   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 7   ;   ;Deferral Code       ;Code10        ;CaptionML=[DEU=Abgrenzungscode;
+                                                              ENU=Deferral Code];
+                                                   NotBlank=Yes }
+    { 8   ;   ;Amount to Defer     ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Initial Amount to Defer" < 0 THEN BEGIN// Negative amount
+                                                                  IF "Amount to Defer" < "Initial Amount to Defer" THEN
+                                                                    ERROR(AmountToDeferErr);
+                                                                  IF "Amount to Defer" > 0 THEN
+                                                                    ERROR(AmountToDeferErr)
+                                                                END;
+
+                                                                IF "Initial Amount to Defer" >= 0 THEN BEGIN// Positive amount
+                                                                  IF "Amount to Defer" > "Initial Amount to Defer" THEN
+                                                                    ERROR(AmountToDeferErr);
+                                                                  IF "Amount to Defer" < 0 THEN
+                                                                    ERROR(AmountToDeferErr);
+                                                                END;
+
+                                                                IF "Amount to Defer" = 0 THEN
+                                                                  ERROR(ZeroAmountToDeferErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Abzugrenzender Betrag;
+                                                              ENU=Amount to Defer];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 9   ;   ;Amount to Defer (LCY);Decimal      ;CaptionML=[DEU=Abzugrenzender Betrag (MW);
+                                                              ENU=Amount to Defer (LCY)];
+                                                   AutoFormatType=1 }
+    { 10  ;   ;Calc. Method        ;Option        ;CaptionML=[DEU=Berech.-Methode;
+                                                              ENU=Calc. Method];
+                                                   OptionCaptionML=[DEU=Linear,Gleich pro Periode,Tage pro Periode,Benutzerdefiniert;
+                                                                    ENU=Straight-Line,Equal per Period,Days per Period,User-Defined];
+                                                   OptionString=Straight-Line,Equal per Period,Days per Period,User-Defined }
+    { 11  ;   ;Start Date          ;Date          ;OnValidate=VAR
+                                                                AccountingPeriod@1000 : Record 50;
+                                                              BEGIN
+                                                                IF GenJnlCheckLine.DateNotAllowed("Start Date") THEN
+                                                                  ERROR(InvalidPostingDateErr,"Start Date");
+
+                                                                AccountingPeriod.SETFILTER("Starting Date",'>=%1',"Start Date");
+                                                                IF AccountingPeriod.ISEMPTY THEN
+                                                                  ERROR(DeferSchedOutOfBoundsErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Startdatum;
+                                                              ENU=Start Date] }
+    { 12  ;   ;No. of Periods      ;Integer       ;OnValidate=BEGIN
+                                                                IF "No. of Periods" < 1 THEN
+                                                                  ERROR(NumberofPeriodsErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzahl Perioden;
+                                                              ENU=No. of Periods];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 13  ;   ;Schedule Description;Text50        ;CaptionML=[DEU=Schemabeschreibung;
+                                                              ENU=Schedule Description] }
+    { 14  ;   ;Initial Amount to Defer;Decimal    ;CaptionML=[DEU=Erster Abgrenzungsbetrag;
+                                                              ENU=Initial Amount to Defer] }
+    { 15  ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 20  ;   ;Schedule Line Total ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Deferral Line".Amount WHERE (Deferral Doc. Type=FIELD(Deferral Doc. Type),
+                                                                                                 Gen. Jnl. Template Name=FIELD(Gen. Jnl. Template Name),
+                                                                                                 Gen. Jnl. Batch Name=FIELD(Gen. Jnl. Batch Name),
+                                                                                                 Document Type=FIELD(Document Type),
+                                                                                                 Document No.=FIELD(Document No.),
+                                                                                                 Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Schemazeile - Gesamt;
+                                                              ENU=Schedule Line Total] }
+  }
+  KEYS
+  {
+    {    ;Deferral Doc. Type,Gen. Jnl. Template Name,Gen. Jnl. Batch Name,Document Type,Document No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AmountToDeferErr@1000 : TextConst 'DEU=Der Abgrenzungsbetrag darf nicht höher sein als der Belegzeilenbetrag.;ENU=The deferred amount cannot be greater than the document line amount.';
+      GenJnlCheckLine@1001 : Codeunit 11;
+      InvalidPostingDateErr@1004 : TextConst '@@@="%1=The date passed in for the posting date.";DEU=%1 liegt nicht innerhalb des Buchungszeitraums Ihres Unternehmens.;ENU=%1 is not within the range of posting dates for your company.';
+      DeferSchedOutOfBoundsErr@1003 : TextConst 'DEU=Das Rechnungsabgrenzungsschema liegt außerhalb der festgelegten Buchhaltungsperioden des Unternehmens.;ENU=The deferral schedule falls outside the accounting periods that have been set up for the company.';
+      SelectionMsg@1005 : TextConst 'DEU=Sie müssen einen Abgrenzungscode für diese Zeile eingeben, um den Abgrenzungsplan anzuzeigen.;ENU=You must specify a deferral code for this line before you can view the deferral schedule.';
+      DeferralUtilities@1006 : Codeunit 1720;
+      NumberofPeriodsErr@1007 : TextConst 'DEU=Sie müssen mindestens einen Zeitraum angeben.;ENU=You must specify one or more periods.';
+      ZeroAmountToDeferErr@1008 : TextConst 'DEU=Der abzugrenzende Betrag darf nicht 0 sein.;ENU=The Amount to Defer cannot be 0.';
+
+    PROCEDURE CalculateSchedule@1() : Boolean;
+    VAR
+      DeferralDescription@1000 : Text[50];
+    BEGIN
+      IF "Deferral Code" = '' THEN BEGIN
+        MESSAGE(SelectionMsg);
+        EXIT(FALSE);
+      END;
+      DeferralDescription := "Schedule Description";
+      DeferralUtilities.CreateDeferralSchedule("Deferral Code","Deferral Doc. Type","Gen. Jnl. Template Name",
+        "Gen. Jnl. Batch Name","Document Type","Document No.","Line No.","Amount to Defer",
+        "Calc. Method","Start Date","No. of Periods",FALSE,DeferralDescription,FALSE,"Currency Code");
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

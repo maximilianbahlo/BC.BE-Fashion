@@ -1,0 +1,241 @@
+﻿OBJECT Page 1612 Office Admin. Credentials
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1612=rimd;
+    CaptionML=[DEU=Anmeldeinformationen Office-Administrator;
+               ENU=Office Admin. Credentials];
+    SaveValues=Yes;
+    MultipleNewLines=No;
+    InsertAllowed=Yes;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table1612;
+    PageType=NavigatePage;
+    OnOpenPage=BEGIN
+                 ShowQuestion;
+                 EmailHostedInO365 := TRUE;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 2       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=ActionBack;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Back];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=BackEnabled;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 NextStep(TRUE);
+                               END;
+                                }
+      { 8       ;1   ;Action    ;
+                      Name=ActionNext;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NextEnabled;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=BEGIN
+                                 NextStep(FALSE);
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=ActionFinish;
+                      CaptionML=[DEU=Fertig stellen;
+                                 ENU=Finish];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=FinishEnabled;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 IF (Email = '') OR (Password = '') OR (EmailHostedInO365 AND (Endpoint = '')) THEN
+                                   ERROR(MissingCredentialErr);
+
+                                 IF NOT INSERT(TRUE) THEN
+                                   MODIFY(TRUE);
+
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 10  ;1   ;Group     ;
+                Name=Question;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=QuestionVisible;
+                GroupType=Group }
+
+    { 12  ;2   ;Field     ;
+                Name=UseO365;
+                DrillDown=Yes;
+                CaptionML=[DEU=Verwenden Sie ein Office 365-Postfach?;
+                           ENU=Are you using an Office 365 mailbox?];
+                ToolTipML=[DEU=Gibt an, ob Sie Office 365 für Ihre E-Mails verwenden.;
+                           ENU=Specifies whether you use Office 365 for your email.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=EmailHostedInO365 }
+
+    { 11  ;1   ;Group     ;
+                Name=O365Credential;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=O365CredentialVisible;
+                GroupType=Group }
+
+    { 14  ;2   ;Field     ;
+                Name=O365Email;
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=E-Mail-Adresse des Office 365-Administrators;
+                           ENU=Office 365 admin email address];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse eines Benutzerkontos an, das zum Verwalten von Office-Add-Ins berechtigt ist. Beispielsweise verfügt dieses Konto in Office 365 über die Administratorrolle.;
+                           ENU=Specifies the email address of a user account that has permission to manage Office add-ins. For example, with Office 365, this account has the administrator role.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr=Email }
+
+    { 13  ;2   ;Field     ;
+                Name=O365Password;
+                CaptionML=[DEU=Kennwort des Office 365-Administrators;
+                           ENU=Office 365 admin password];
+                ToolTipML=[DEU=Gibt das Kennwort eines Benutzerkontos an, das zum Verwalten von Office-Add-Ins berechtigt ist.;
+                           ENU=Specifies the password of a user account that has permission to manage Office add-ins.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr=Password }
+
+    { 6   ;1   ;Group     ;
+                Name=OnPremCredential;
+                CaptionML=[DEU="";
+                           ENU=""];
+                Visible=OnPremCredentialVisible;
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                Name=OnPremUsername;
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=Benutzername des Exchange-Administrators;
+                           ENU=Exchange admin username];
+                ToolTipML=[DEU=Gibt den Domänenbenutzernamen eines Benutzerkontos an, das zum Bereitstellen von Exchange berechtigt ist. Beispielsweise kann dieses Konto in Exchange über die Administratorrolle verfügen.;
+                           ENU=Specifies the domain username of a user account that has permission to deploy Exchange. For example, with Exchange, this account could have the administrator role.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr=Email }
+
+    { 4   ;2   ;Field     ;
+                Name=OnPremPassword;
+                CaptionML=[DEU=Kennwort des Exchange-Administrators;
+                           ENU=Exchange admin password];
+                ToolTipML=[DEU=Gibt das Kennwort eines Benutzerkontos an, das zum Verwalten von Exchange Add-Ins berechtigt ist.;
+                           ENU=Specifies the password of a user account that has permission to manage Exchange add-ins.];
+                ApplicationArea=#Basic,#Suite;
+                NotBlank=Yes;
+                SourceExpr=Password }
+
+    { 5   ;2   ;Field     ;
+                Name=Endpoint;
+                CaptionML=[DEU=Exchange PowerShell-Endpunkt;
+                           ENU=Exchange PowerShell Endpoint];
+                ToolTipML=[DEU=Gibt den Exchange PowerShell-Remoteendpunkt für den Exchange Server an.;
+                           ENU=Specifies the Exchange remote PowerShell endpoint for your Exchange server.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Endpoint }
+
+  }
+  CODE
+  {
+    VAR
+      Step@1005 : 'Question,O365Credential,OnPremCredential';
+      EmailHostedInO365@1009 : Boolean;
+      QuestionVisible@1006 : Boolean;
+      O365CredentialVisible@1007 : Boolean;
+      OnPremCredentialVisible@1008 : Boolean;
+      BackEnabled@1002 : Boolean;
+      NextEnabled@1003 : Boolean;
+      FinishEnabled@1004 : Boolean;
+      MissingCredentialErr@1000 : TextConst 'DEU=Sie müssen eine E-Mail-Adresse und ein Kennwort angeben.;ENU=You must specify both an email address and a password.';
+
+    LOCAL PROCEDURE NextStep@1(Backwards@1000 : Boolean);
+    BEGIN
+      IF Backwards THEN
+        Step := Step - 1
+      ELSE
+        Step := Step + 1;
+
+      CASE Step OF
+        Step::Question:
+          ShowQuestion;
+        Step::O365Credential:
+          ShowO365Credential(Backwards);
+        Step::OnPremCredential:
+          ShowOnPremCredential;
+      END;
+
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowQuestion@2();
+    BEGIN
+      ResetControls;
+
+      BackEnabled := FALSE;
+      QuestionVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowO365Credential@3(Backwards@1000 : Boolean);
+    BEGIN
+      ResetControls;
+
+      // Skip to the next window if we're not using O365.
+      IF NOT EmailHostedInO365 THEN BEGIN
+        NextStep(Backwards);
+        EXIT;
+      END;
+
+      FinishEnabled := TRUE;
+      NextEnabled := FALSE;
+      O365CredentialVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowOnPremCredential@4();
+    BEGIN
+      ResetControls;
+
+      FinishEnabled := TRUE;
+      NextEnabled := FALSE;
+      OnPremCredentialVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ResetControls@9();
+    BEGIN
+      NextEnabled := TRUE;
+      BackEnabled := TRUE;
+      FinishEnabled := FALSE;
+
+      QuestionVisible := FALSE;
+      O365CredentialVisible := FALSE;
+      OnPremCredentialVisible := FALSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,167 @@
+﻿OBJECT Page 7304 Bin Content
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerplatzinhalt;
+               ENU=Bin Content];
+    SourceTable=Table7302;
+    DataCaptionExpr=GetCaption;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  IF xRec."Location Code" <> '' THEN
+                    "Location Code" := xRec."Location Code";
+                  IF xRec."Bin Code" <> '' THEN
+                    "Bin Code" := xRec."Bin Code";
+                  SetUpNewLine;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerortcode für den Lagerplatz an.;
+                           ENU=Specifies the location code of the bin.];
+                SourceExpr="Location Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zonencode für den Lagerplatz an.;
+                           ENU=Specifies the zone code of the bin.];
+                SourceExpr="Zone Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerplatzcode an.;
+                           ENU=Specifies the bin code.];
+                SourceExpr="Bin Code";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Lagerplatzart, die für diesen Lagerplatz ausgewählt wurde.;
+                           ENU=Specifies the code of the bin type that was selected for this bin.];
+                SourceExpr="Bin Type Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Umlagerung eines bestimmten Artikels oder Lagerplatzinhalts in oder von diesem Lagerplatz gesperrt ist.;
+                           ENU=Specifies how the movement of a particular item, or bin content, into or out of this bin, is blocked.];
+                SourceExpr="Block Movement";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Lagerplatzpriorität an.;
+                           ENU=Specifies the bin ranking.];
+                SourceExpr="Bin Ranking";
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Artikel (der Lagerplatzinhalt) mit diesem Lagerplatz verknüpft wurde und dass der Lagerplatz normalerweise diesen Artikel enthalten sollte.;
+                           ENU=Specifies that the item (bin content) has been associated with this bin, and that the bin should normally contain the item.];
+                SourceExpr=Fixed }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerplatz der Standardlagerplatz für den zugeordneten Artikel ist.;
+                           ENU=Specifies if the bin is the default bin for the associated item.];
+                SourceExpr=Default }
+
+    { 39  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Lagerplatz als dedizierter Lagerplatz verwendet wird, das heißt, dass sein Inhalt nur für bestimmte Ressourcen verfügbar ist.;
+                           ENU=Specifies if the bin is used as a dedicated bin, which means that its bin content is available only to certain resources.];
+                SourceExpr=Dedicated }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerklassencode an. Nur Artikel, die denselben Lagerklassencode haben, können an diesem Lagerplatz eingelagert werden.;
+                           ENU=Specifies the warehouse class code. Only items with the same warehouse class can be stored in this bin.];
+                SourceExpr="Warehouse Class Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, der in dem Lagerplatz aufbewahrt werden soll.;
+                           ENU=Specifies the number of the item that will be stored in the bin.];
+                SourceExpr="Item No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel im Lagerplatz an.;
+                           ENU=Specifies the variant code for the item in the bin.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:5;
+                SourceExpr=CalcQtyUOM }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie viele Einheiten des Artikels in Basiseinheiten am Lagerplatz eingelagert sind.;
+                           ENU=Specifies how many units of the item, in the base unit of measure, are stored in the bin.];
+                SourceExpr="Quantity (Base)" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Minimalbestand an Artikeleinheiten an, der immer in diesem Lagerplatz vorhanden sein soll.;
+                           ENU=Indicates the minimum number of units of the item that you want to have in the bin at all times.];
+                SourceExpr="Min. Qty.";
+                Visible=FALSE }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maximalbestand an Artikeleinheiten an, der an diesem Lagerplatz vorhanden sein soll.;
+                           ENU=Indicates the maximum number of units of the item that you want to have in the bin.];
+                SourceExpr="Max. Qty.";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Basiseinheiten an, die der Einheit des Artikels am Lagerplatz entsprechen.;
+                           ENU=Specifies the number of base units of measure that are in the unit of measure specified for the item in the bin.];
+                SourceExpr="Qty. per Unit of Measure";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode des Artikels am Lagerplatz an.;
+                           ENU=Specifies the unit of measure code of the item in the bin.];
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 3   ;1   ;Part      ;
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Variant Code=FIELD(Variant Code),
+                            Location Code=FIELD(Location Code);
+                PagePartID=Page9126;
+                Visible=false;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,52 @@
+﻿OBJECT Page 9828 User Group Plan FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Benutzergruppen in Plan;
+               ENU=User Groups in Plan];
+    SourceTable=Table9007;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Abonnementplan an.;
+                           ENU=Specifies the subscription plan.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Plan Name" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Benutzergruppe an.;
+                           ENU=Specifies a user group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Group Code" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Benutzergruppe an.;
+                           ENU=Specifies the name of the user group.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User Group Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

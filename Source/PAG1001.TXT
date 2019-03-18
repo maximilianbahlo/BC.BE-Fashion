@@ -1,0 +1,479 @@
+﻿OBJECT Page 1001 Job Task Lines Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Subform Projektaufgabenzeilen;
+               ENU=Job Task Lines Subform];
+    SaveValues=Yes;
+    SourceTable=Table1001;
+    DataCaptionFields=Job No.;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       DescriptionIndent := Indentation;
+                       StyleIsStrong := "Job Task Type" <> "Job Task Type"::Posting;
+                     END;
+
+    OnNewRecord=BEGIN
+                  ClearTempDim;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 6       ;1   ;ActionGroup;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line] }
+      { 14      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Pro&jekt;
+                                 ENU=&Job];
+                      Image=Job }
+      { 7       ;3   ;Action    ;
+                      Name=JobPlanningLines;
+                      ShortCutKey=Shift+Ctrl+P;
+                      CaptionML=[DEU=&Projektplanzeilen;
+                                 ENU=Job &Planning Lines];
+                      ToolTipML=[DEU=Zeigt alle Planungszeilen für das Projekt an. Mithilfe dieses Fensters planen Sie, welche Artikel, Ressourcen und Aufwands-Finanzbuchhaltungsposten für ein Projekt verwendet werden sollen (Budget). Sie können aber auch angeben, was tatsächlich mit dem Debitor als für das Projekt zahlbar vereinbart wurde (Fakturierbar).;
+                                 ENU=View all planning lines for the job. You use this window to plan what items, resources, and general ledger expenses that you expect to use on a job (budget) or you can specify what you actually agreed with your customer that he should pay for the job (billable).];
+                      ApplicationArea=#Jobs;
+                      Image=JobLines;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 JobPlanningLine@1001 : Record 1003;
+                                 JobPlanningLines@1000 : Page 1007;
+                               BEGIN
+                                 TESTFIELD("Job No.");
+                                 JobPlanningLine.FILTERGROUP(2);
+                                 JobPlanningLine.SETRANGE("Job No.","Job No.");
+                                 JobPlanningLine.FILTERGROUP(0);
+                                 JobPlanningLines.SETTABLEVIEW(JobPlanningLine);
+                                 JobPlanningLines.SetJobNo("Job No.");
+                                 JobPlanningLines.EDITABLE := TRUE;
+                                 JobPlanningLines.RUN;
+                               END;
+                                }
+      { 31      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Neue Belege;
+                                 ENU=New Documents];
+                      Image=Invoice }
+      { 15      ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Verkauf&srechnung erstellen;
+                                 ENU=Create &Sales Invoice];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um Verkaufsrechnungen für die beteiligten Projektaufgaben zu erstellen.;
+                                 ENU=Use a batch job to help you create sales invoices for the involved job tasks.];
+                      ApplicationArea=#Jobs;
+                      Image=JobSalesInvoice;
+                      OnAction=VAR
+                                 Job@1000 : Record 167;
+                                 JobTask@1002 : Record 1001;
+                               BEGIN
+                                 TESTFIELD("Job No.");
+                                 Job.GET("Job No.");
+                                 IF Job.Blocked = Job.Blocked::All THEN
+                                   Job.TestBlocked;
+
+                                 JobTask.SETRANGE("Job No.",Job."No.");
+                                 IF "Job Task No." <> '' THEN
+                                   JobTask.SETRANGE("Job Task No.","Job Task No.");
+
+                                 REPORT.RUNMODAL(REPORT::"Job Create Sales Invoice",TRUE,FALSE,JobTask);
+                               END;
+                                }
+      { 4       ;2   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktionen;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 17      ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&Planzeilen aufteilen;
+                                 ENU=Split &Planning Lines];
+                      ToolTipML=[DEU=Teilt Planungszeilen der Art "Budget und Fakturierbar" in zwei separate Planungszeilen auf. Dies sind die Planungszeilenarten "Budget" und "Fakturierbar".;
+                                 ENU=Split planning lines of type Budget and Billable into two separate planning lines: Budget and Billable.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=Splitlines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Job@1000 : Record 167;
+                                 JobTask@1002 : Record 1001;
+                               BEGIN
+                                 TESTFIELD("Job No.");
+                                 Job.GET("Job No.");
+                                 IF Job.Blocked = Job.Blocked::All THEN
+                                   Job.TestBlocked;
+
+                                 TESTFIELD("Job Task No.");
+                                 JobTask.SETRANGE("Job No.",Job."No.");
+                                 JobTask.SETRANGE("Job Task No.","Job Task No.");
+
+                                 REPORT.RUNMODAL(REPORT::"Job Split Planning Line",TRUE,FALSE,JobTask);
+                               END;
+                                }
+      { 22      ;3   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Datum &wechseln;
+                                 ENU=Change &Dates];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung zum Verschieben von Planungszeilen für ein Projekt von einem Datumsintervall in ein anderes.;
+                                 ENU=Use a batch job to help you move planning lines on a job from one date interval to another.];
+                      ApplicationArea=#Jobs;
+                      Image=ChangeDate;
+                      OnAction=VAR
+                                 Job@1000 : Record 167;
+                                 JobTask@1002 : Record 1001;
+                               BEGIN
+                                 TESTFIELD("Job No.");
+                                 Job.GET("Job No.");
+                                 IF Job.Blocked = Job.Blocked::All THEN
+                                   Job.TestBlocked;
+
+                                 JobTask.SETRANGE("Job No.",Job."No.");
+                                 IF "Job Task No." <> '' THEN
+                                   JobTask.SETRANGE("Job Task No.","Job Task No.");
+
+                                 REPORT.RUNMODAL(REPORT::"Change Job Dates",TRUE,FALSE,JobTask);
+                               END;
+                                }
+      { 13      ;3   ;Action    ;
+                      Name=<Action7>;
+                      CaptionML=[DEU=Projektaufgaben ei&nrücken;
+                                 ENU=I&ndent Job Tasks];
+                      ToolTipML=[DEU=Verschiebt die ausgewählten Zeilen an eine Position und zeigt so, dass die Aufgaben Unterkategorien anderer Aufgaben sind. Projektaufgaben, die aufaddiert werden, liegen zwischen einem Paar entsprechender "Von-Summe"- und "Bis-Summe"-Projektaufgaben.;
+                                 ENU=Move the selected lines in one position to show that the tasks are subcategories of other tasks. Job tasks that are totaled are the ones that lie between one pair of corresponding Begin-Total and End-Total job tasks.];
+                      ApplicationArea=#Jobs;
+                      RunObject=Codeunit 1003;
+                      Image=Indent }
+      { 23      ;3   ;ActionGroup;
+                      CaptionML=[DEU=&Kopieren;
+                                 ENU=&Copy];
+                      ActionContainerType=NewDocumentItems;
+                      Image=Copy }
+      { 32      ;4   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Projektplanzeilen kopieren &von...;
+                                 ENU=Copy Job Planning Lines &from...];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um Planungszeilen aus einer Projektaufgabe in eine andere zu kopieren. Sie können aus einer Aufgabe innerhalb des Projekts, mit dem Sie gerade arbeiten, oder aus einer Aufgabe kopieren, die mit einem anderen Projekt verknüpft ist.;
+                                 ENU=Use a batch job to help you copy planning lines from one job task to another. You can copy from a job task within the job you are working with or from a job task linked to a different job.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=CopyToTask;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CopyJobPlanningLines@1000 : Page 1042;
+                               BEGIN
+                                 TESTFIELD("Job Task Type","Job Task Type"::Posting);
+                                 CopyJobPlanningLines.SetToJobTask(Rec);
+                                 CopyJobPlanningLines.RUNMODAL;
+                               END;
+                                }
+      { 33      ;4   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Projektplanzeilen kopieren &nach...;
+                                 ENU=Copy Job Planning Lines &to...];
+                      ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um Planungszeilen aus einer Projektaufgabe in eine andere zu kopieren. Sie können aus einer Aufgabe innerhalb des Projekts, mit dem Sie gerade arbeiten, oder aus einer Aufgabe kopieren, die mit einem anderen Projekt verknüpft ist.;
+                                 ENU=Use a batch job to help you copy planning lines from one job task to another. You can copy from a job task within the job you are working with or from a job task linked to a different job.];
+                      ApplicationArea=#Jobs;
+                      Promoted=Yes;
+                      Image=CopyFromTask;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CopyJobPlanningLines@1000 : Page 1042;
+                               BEGIN
+                                 TESTFIELD("Job Task Type","Job Task Type"::Posting);
+                                 CopyJobPlanningLines.SetFromJobTask(Rec);
+                                 CopyJobPlanningLines.RUNMODAL;
+                               END;
+                                }
+      { 25      ;3   ;ActionGroup;
+                      Name=<Action13>;
+                      CaptionML=[DEU=W&IP;
+                                 ENU=W&IP];
+                      ActionContainerType=NewDocumentItems;
+                      Image=WIP }
+      { 3       ;4   ;Action    ;
+                      Name=<Action48>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=WIP bere&chnen;
+                                 ENU=&Calculate WIP];
+                      ToolTipML=[DEU=Führt die Stapelverarbeitung "WIP berechnen Projekt" aus.;
+                                 ENU=Run the Job Calculate WIP batch job.];
+                      ApplicationArea=#Jobs;
+                      Image=CalculateWIP;
+                      OnAction=VAR
+                                 Job@1002 : Record 167;
+                               BEGIN
+                                 TESTFIELD("Job No.");
+                                 Job.GET("Job No.");
+                                 Job.SETRANGE("No.",Job."No.");
+                                 REPORT.RUNMODAL(REPORT::"Job Calculate WIP",TRUE,FALSE,Job);
+                               END;
+                                }
+      { 11      ;4   ;Action    ;
+                      Name=<Action49>;
+                      ShortCutKey=F9;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=WI&P auf Sachkonten buchen;
+                                 ENU=&Post WIP to G/L];
+                      ToolTipML=[DEU=Führt die Stapelverarbeitung "WIP nach Sachkonten Projekt" aus.;
+                                 ENU=Run the Job Post WIP to G/L batch job.];
+                      ApplicationArea=#Jobs;
+                      Image=PostOrder;
+                      OnAction=VAR
+                                 Job@1001 : Record 167;
+                               BEGIN
+                                 TESTFIELD("Job No.");
+                                 Job.GET("Job No.");
+                                 Job.SETRANGE("No.",Job."No.");
+                                 REPORT.RUNMODAL(REPORT::"Job Post WIP to G/L",TRUE,FALSE,Job);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                IndentationColumnName=DescriptionIndent;
+                IndentationControls=Description;
+                GroupType=Repeater }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an, mit dem die Projektaufgabe verknüpft ist.;
+                           ENU=Specifies the number of the job that the job task is related to.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Job No.";
+                Visible=FALSE;
+                Style=Strong;
+                StyleExpr=StyleIsStrong }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der von Ihnen eingerichteten Projektaufgabe an. Sie können bis zu 20 Zeichen (sowohl Ziffern als auch Buchstaben) eingeben.;
+                           ENU=Specifies the number of the job task you are setting up. You can enter a maximum of 20 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Job Task No.";
+                Style=Strong;
+                StyleExpr=StyleIsStrong }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Projektaufgabe an. Sie können eine beliebige sinnvolle Beschreibung der Aufgabe eingeben. Die Beschreibung wird kopiert und in Beschreibungen in der Projektplanungszeile verwendet.;
+                           ENU=Specifies a description of the job task. You can enter anything that is meaningful in describing the task. The description is copied and used in descriptions on the job planning line.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr=Description;
+                Style=Strong;
+                StyleExpr=StyleIsStrong }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zweck des Kontos an. Neu erstellten Konten wird automatisch die Kontoart "Buchen" zugeordnet, die Sie jedoch manuell ändern können. Wählen Sie das Feld aus, um eine der folgenden fünf Optionen auszuwählen:;
+                           ENU=Specifies the purpose of the account. Newly created accounts are automatically assigned the Posting account type, but you can change this. Choose the field to select one of the following five options:];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Job Task Type" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ein Intervall oder eine Liste von Projektaufgabennummern an.;
+                           ENU=Specifies an interval or a list of job task numbers.];
+                ApplicationArea=#Suite;
+                SourceExpr=Totaling;
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Projektbuchungsgruppe der Aufgabe an.;
+                           ENU=Specifies the job posting group of the task.];
+                ApplicationArea=#Suite;
+                SourceExpr="Job Posting Group";
+                Visible=FALSE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die bei der Berechnung von WIP und Umsatzrealisierung zu gruppierenden Projektaufgaben an.;
+                           ENU=Specifies the job tasks you want to group together when calculating Work In Process (WIP) and Recognition.];
+                ApplicationArea=#Suite;
+                SourceExpr="WIP-Total";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der mit einem Projekt verknüpften WIP-Berechnungsmethode an. Der Wert in diesem Feld wird aus der auf der Projektkarte angegebenen WIP-Methode übernommen.;
+                           ENU=Specifies the name of the Work in Process calculation method that is associated with a job. The value in this field comes from the WIP method specified on the job card.];
+                ApplicationArea=#Suite;
+                SourceExpr="WIP Method";
+                Visible=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Startdatum für die Projektaufgabe an. Das Datum basiert auf dem Datum in der zugehörigen Projektplanzeile.;
+                           ENU=Specifies the start date for the job task. The date is based on the date on the related job planning line.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Start Date" }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Enddatum für die Projektaufgabe an. Das Datum basiert auf dem Datum in der zugehörigen Projektplanzeile.;
+                           ENU=Specifies the end date for the job task. The date is based on the date on the related job planning line.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="End Date" }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Einstandsbetrag Budget;
+                           ENU=Budget (Total Cost)];
+                ToolTipML=[DEU=Gibt den budgetierten Einstandsbetrag für die Projektaufgabe innerhalb des im Feld "Planungsdatumsfilter" angegebenen Zeitraums in der Landeswährung an.;
+                           ENU=Specifies, in the local currency, the total budgeted cost for the job task during the time period in the Planning Date Filter field.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Schedule (Total Cost)" }
+
+    { 42  ;2   ;Field     ;
+                CaptionML=[DEU=Verkaufsbetrag Budget;
+                           ENU=Budget (Total Price)];
+                ToolTipML=[DEU=Gibt den budgetierten Verkaufsbetrag für die Projektaufgabe innerhalb des im Feld "Planungsdatumsfilter" angegebenen Zeitraums in der Landeswährung an.;
+                           ENU=Specifies, in local currency, the total budgeted price for the job task during the time period in the Planning Date Filter field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Schedule (Total Price)";
+                Visible=FALSE }
+
+    { 44  ;2   ;Field     ;
+                CaptionML=[DEU=Ist-Einstandsbetrag;
+                           ENU=Actual (Total Cost)];
+                ToolTipML=[DEU=Gibt den Einstandsbetrag für den auf die Projektaufgabe gebuchten Verbrauch von Artikeln, Ressourcen und Aufwandssachposten innerhalb des im Feld "Buchungsdatumsfilter" angegebenen Zeitraums in der Landeswährung an.;
+                           ENU=Specifies, in local currency, the total cost of the usage of items, resources and general ledger expenses posted on the job task during the time period in the Posting Date Filter field.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Usage (Total Cost)" }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Ist-Verkaufsbetrag;
+                           ENU=Actual (Total Price)];
+                ToolTipML=[DEU=Gibt den Verkaufsbetrag für den auf die Projektaufgabe gebuchten Verbrauch von Artikeln, Ressourcen und Aufwandssachposten innerhalb des im Feld "Buchungsdatumsfilter" angegebenen Zeitraums in der Landeswährung an.;
+                           ENU=Specifies, in the local currency, the total price of the usage of items, resources and general ledger expenses posted on the job task during the time period in the Posting Date Filter field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Usage (Total Price)";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                CaptionML=[DEU=Fakturierbar (Gesamtkosten);
+                           ENU=Billable (Total Cost)];
+                ToolTipML=[DEU=Gibt den fakturierbaren Einstandsbetrag für die Projektaufgabe innerhalb des im Feld "Planungsdatumsfilter" angegebenen Zeitraums in der Landeswährung an.;
+                           ENU=Specifies, in local currency, the total billable cost for the job task during the time period in the Planning Date Filter field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Contract (Total Cost)";
+                Visible=FALSE }
+
+    { 47  ;2   ;Field     ;
+                CaptionML=[DEU=Fakturierbar (Verkaufsbetrag);
+                           ENU=Billable (Total Price)];
+                ToolTipML=[DEU=Gibt den fakturierbaren Verkaufsbetrag für die Projektaufgabe innerhalb des im Feld "Planungsdatumsfilter" angegebenen Zeitraums in der Landeswährung an.;
+                           ENU=Specifies, in the local currency, the total billable price for the job task during the time period in the Planning Date Filter field.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Contract (Total Price)" }
+
+    { 37  ;2   ;Field     ;
+                CaptionML=[DEU=Fakturierbar (Einstandsbetrag fakturiert);
+                           ENU=Billable (Invoiced Cost)];
+                ToolTipML=[DEU=Gibt den fakturierbaren Einstandsbetrag für die Projektaufgabe, der innerhalb des im Feld "Buchungsdatumsfilter" angegebenen Zeitraums fakturiert wurde, in der Landeswährung an.;
+                           ENU=Specifies, in the local currency, the total billable cost for the job task that has been invoiced during the time period in the Posting Date Filter field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Contract (Invoiced Cost)";
+                Visible=FALSE }
+
+    { 51  ;2   ;Field     ;
+                CaptionML=[DEU=Fakturierbar (Fakturierter VK-Preis);
+                           ENU=Billable (Invoiced Price)];
+                ToolTipML=[DEU=Gibt den fakturierbaren Verkaufsbetrag für die Projektaufgabe, der innerhalb des im Feld "Buchungsdatumsfilter" angegebenen Zeitraums fakturiert wurde, in der Landeswährung an.;
+                           ENU=Specifies, in the local currency, the total billable price for the job task that has been invoiced during the time period in the Posting Date Filter field.];
+                ApplicationArea=#Basic,#Suite,#Jobs;
+                SourceExpr="Contract (Invoiced Price)" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandsrestbetrag (MW) als die Summe von Kosten aus mit der Projektaufgabe verknüpften Projektplanzeilen an. Die Berechnung erfolgt, wenn Sie angegeben haben, dass ein Verbrauchslink zwischen dem Projektposten und den Projektplanzeilen vorhanden ist.;
+                           ENU=Specifies the remaining total cost (LCY) as the sum of costs from job planning lines associated with the job task. The calculation occurs when you have specified that there is a usage link between the job ledger and the job planning lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Remaining (Total Cost)";
+                Visible=FALSE }
+
+    { 71  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den restlichen Verkaufsbetrag (MW) als die Summe von Preisen aus mit der Projektaufgabe verknüpften Projektplanzeilen an. Die Berechnung erfolgt, wenn Sie angegeben haben, dass ein Verbrauchslink zwischen dem Projektposten und den Projektplanzeilen vorhanden ist.;
+                           ENU=Specifies the remaining total price (LCY) as the sum of prices from job planning lines associated with the job task. The calculation occurs when you have specified that there is a usage link between the job ledger and the job planning lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Remaining (Total Price)";
+                Visible=FALSE }
+
+    { 73  ;2   ;Field     ;
+                Name=EAC (Total Cost);
+                CaptionML=[DEU=BK (Einstandsbetrag);
+                           ENU=EAC (Total Cost)];
+                ToolTipML=[DEU=Gibt den erwarteten Einstandsbetrag für eine Projektaufgabenzeile an. Wenn das Kontrollkästchen "Verbrauchslink anwenden" für das Projekt aktiviert ist, wird der Inhalt des Felds "BK (Einstandsbetrag)" folgendermaßen berechnet:;
+                           ENU=Specifies the estimate at completion (EAC) total cost for a job task line. If the Apply Usage Link check box on the job is selected, then the EAC (Total Cost) field is calculated as follows:];
+                ApplicationArea=#Suite;
+                SourceExpr=CalcEACTotalCost;
+                Visible=FALSE }
+
+    { 75  ;2   ;Field     ;
+                Name=EAC (Total Price);
+                CaptionML=[DEU=BK (Verkaufsbetrag);
+                           ENU=EAC (Total Price)];
+                ToolTipML=[DEU=Gibt den erwarteten Verkaufsbetrag für eine Projektaufgabenzeile an. Wenn das Kontrollkästchen "Verbrauchslink anwenden" für das Projekt aktiviert ist, wird der Inhalt des Felds "BK (Verkaufsbetrag)" folgendermaßen berechnet:;
+                           ENU=Specifies the estimate at completion (EAC) total price for a job task line. If the Apply Usage Link check box on the job is selected, then the EAC (Total Price) field is calculated as follows:];
+                ApplicationArea=#Suite;
+                SourceExpr=CalcEACTotalPrice;
+                Visible=FALSE }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
+                           ENU=Specifies the dimension value code that the job task is linked to. You cannot change the code because the entry has been posted.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, mit dem die Projektaufgabe verknüpft ist. Sie können den Code nicht ändern, da der Posten gebucht wurde.;
+                           ENU=Specifies the dimension value code that the job task is linked to. You cannot change the code because the entry has been posted.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+    { 1000;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe des Auftragsbestands (in Landeswährung) für diese Projektaufgabe an. Der Wert des Felds "Restbestellbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
+                           ENU=Specifies the sum of outstanding orders, in local currency, for this job task. The value of the Outstanding Amount (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Outstanding Orders";
+                Visible=FALSE;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              PurchLine@1000 : Record 39;
+                            BEGIN
+                              JobTaskLines.SetPurchLineFilters(PurchLine);
+                              PurchLine.SETFILTER("Outstanding Amount (LCY)",'<> 0');
+                              PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
+                            END;
+                             }
+
+    { 1002;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe (in Landeswährung) für eingegangene Artikel an, die noch nicht fakturiert wurden. Der Wert des Felds "Nicht fakt. Lieferbetrag (MW)" wird bei Belegen des Typs "Auftrag" für Posten in der Tabelle "Einkaufszeile" verwendet, um den Inhalt dieses Felds zu berechnen und zu aktualisieren.;
+                           ENU=Specifies the sum, in the local currency, for items that you have received but have not yet been invoiced. The value in the Amt. Rcd. Not Invoiced (LCY) field is used for entries in the Purchase Line table of document type Order to calculate and update the contents of this field.];
+                ApplicationArea=#Suite;
+                SourceExpr="Amt. Rcd. Not Invoiced";
+                Visible=FALSE;
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              PurchLine@1000 : Record 39;
+                            BEGIN
+                              JobTaskLines.SetPurchLineFilters(PurchLine);
+                              PurchLine.SETFILTER("Amt. Rcd. Not Invoiced (LCY)",'<> 0');
+                              PAGE.RUNMODAL(PAGE::"Purchase Lines",PurchLine);
+                            END;
+                             }
+
+  }
+  CODE
+  {
+    VAR
+      JobTaskLines@1002 : Page 1002;
+      DescriptionIndent@1001 : Integer INDATASET;
+      StyleIsStrong@1000 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

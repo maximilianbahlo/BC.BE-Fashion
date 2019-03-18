@@ -1,0 +1,188 @@
+﻿OBJECT Page 6700 Exchange Sync. Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1261=rimd;
+    CaptionML=[DEU=Exchange-Synchronisierung einrichten;
+               ENU=Exchange Sync. Setup];
+    InsertAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table6700;
+    PageType=Card;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Navigieren;
+                                ENU=New,Process,Report,Navigate];
+    OnOpenPage=VAR
+                 User@1000 : Record 2000000120;
+                 AzureADMgt@1001 : Codeunit 6300;
+               BEGIN
+                 RESET;
+                 GetUser(User);
+
+                 IF User."Authentication Email" = '' THEN
+                   ERROR(EmailMissingErr);
+
+                 ExchangeAccountUserName := User."Authentication Email";
+
+                 IF NOT GET(USERID) THEN BEGIN
+                   INIT;
+                   "User ID" := USERID;
+                   "Folder ID" := PRODUCTNAME.SHORT;
+                   INSERT;
+                   COMMIT;
+                 END;
+
+                 PasswordRequired := AzureADMgt.GetAccessToken(AzureADMgt.GetO365Resource,AzureADMgt.GetO365ResourceName,FALSE) = '';
+
+                 IF (ExchangeAccountUserName <> '') AND (NOT ISNULLGUID("Exchange Account Password Key")) THEN
+                   ExchangeAccountPasswordTemp := '**********';
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 6       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 18      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Verarbeitung;
+                                 ENU=Process];
+                      Image=Action }
+      { 20      ;2   ;Action    ;
+                      Name=Validate Exchange Connection;
+                      CaptionML=[DEU=Exchange-Verbindung prüfen;
+                                 ENU=Validate Exchange Connection];
+                      ToolTipML=[DEU=Testet, ob die angegebene Verbindung mit dem Exchange Server funktioniert.;
+                                 ENU=Test that the provided exchange server connection works.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ValidateEmailLoggingSetup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ProgressWindow.OPEN(ProgressWindowMsg);
+
+                                 IF O365SyncManagement.CreateExchangeConnection(Rec) THEN
+                                   MESSAGE(ConnectionSuccessMsg)
+                                 ELSE BEGIN
+                                   ProgressWindow.CLOSE;
+                                   ERROR(ConnectionFailureErr);
+                                 END;
+
+                                 ProgressWindow.CLOSE;
+                               END;
+                                }
+      { 29      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Navigieren;
+                                 ENU=Navigate] }
+      { 30      ;2   ;Action    ;
+                      Name=SetupBookingSync;
+                      CaptionML=[DEU=Einrichtung der Booking-Synchronisierung;
+                                 ENU=Bookings Sync. Setup];
+                      ToolTipML=[DEU=Öffnet die Seite "Einrichtung der Bookings-Synchronisierung".;
+                                 ENU=Open the Bookings Sync. Setup page.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=BookingsLogo;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF PasswordRequired AND ISNULLGUID("Exchange Account Password Key") THEN
+                                   ERROR(PasswordMissingErr);
+
+                                 PAGE.RUNMODAL(PAGE::"Booking Sync. Setup");
+                               END;
+                                }
+      { 4       ;2   ;Action    ;
+                      Name=SetupContactSync;
+                      CaptionML=[DEU=Einrichtung der Kontaktsynchronisierung;
+                                 ENU=Contact Sync. Setup];
+                      ToolTipML=[DEU=Öffnet die Seite "Einrichtung der Kontaktsynchronisierung".;
+                                 ENU=Open the Contact Sync. Setup page.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ExportSalesPerson;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 IF PasswordRequired AND ISNULLGUID("Exchange Account Password Key") THEN
+                                   ERROR(PasswordMissingErr);
+
+                                 PAGE.RUNMODAL(PAGE::"Contact Sync. Setup",Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an.;
+                           ENU=Specifies the ID of the user.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID";
+                Editable=false }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Authentifizierungs-E-Mail;
+                           ENU=Authentication Email];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse an, die Sie bei Ihrer Authentifizierung auf dem Exchange-Server verwenden.;
+                           ENU=Specifies the email address that you use to authenticate yourself on the Exchange server.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ExchangeAccountUserName;
+                Enabled=false;
+                Editable=false }
+
+    { 19  ;2   ;Field     ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort Exchange-Konto;
+                           ENU=Exchange Account Password];
+                ToolTipML=[DEU=Gibt das Kennwort des Benutzerkontos an, das Zugriff auf Exchange hat.;
+                           ENU=Specifies the password of the user account that has access to Exchange.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ExchangeAccountPasswordTemp;
+                Visible=PasswordRequired;
+                OnValidate=BEGIN
+                             SetExchangeAccountPassword(ExchangeAccountPasswordTemp);
+                             COMMIT;
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      O365SyncManagement@1002 : Codeunit 6700;
+      ProgressWindow@1008 : Dialog;
+      ExchangeAccountPasswordTemp@1000 : Text;
+      ProgressWindowMsg@1004 : TextConst 'DEU=Überprüfen Sie die Exchange-Verbindung.;ENU=Validating the connection to Exchange.';
+      ConnectionSuccessMsg@1006 : TextConst 'DEU=Erfolgreich mit Exchange verbunden.;ENU=Connected successfully to Exchange.';
+      ExchangeAccountUserName@1001 : Text[250];
+      ConnectionFailureErr@1005 : TextConst 'DEU=Es kann keine Exchange-Verbindung hergestellt werden. Prüfen Sie Ihren Benutzernamen, Ihr Kennwort und die Ordner-ID, und versuchen Sie es dann erneut.;ENU=Cannot connect to Exchange. Check your user name, password and Folder ID, and then try again.';
+      EmailMissingErr@1007 : TextConst 'DEU=Sie müssen für diesen Benutzer eine E-Mail-Adresse zur Authentifizierung festlegen.;ENU=You must specify an authentication email address for this user.';
+      PasswordMissingErr@1009 : TextConst 'DEU=Sie müssen erst Ihre Exchange-Anmeldeinformationen für diesen Benutzer angeben.;ENU=You must specify your Exchange credentials for this user first.';
+      PasswordRequired@1010 : Boolean;
+
+    LOCAL PROCEDURE GetUser@3(VAR User@1000 : Record 2000000120) : Boolean;
+    BEGIN
+      WITH User DO BEGIN
+        SETRANGE("User Name",USERID);
+        IF FINDFIRST THEN
+          EXIT(TRUE);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

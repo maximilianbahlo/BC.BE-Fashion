@@ -1,0 +1,285 @@
+﻿OBJECT Page 5853 Get Pst.Doc-RtrnRcptLn Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    LinksAllowed=No;
+    SourceTable=Table6661;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       DocumentNoHideValue := FALSE;
+                       DocumentNoOnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907935204;1 ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 1901742204;2 ;Action    ;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=Show Document];
+                      ToolTipML=[DEU=Öffnet den Beleg, in dem die ausgewählte Zeile vorhanden ist.;
+                                 ENU=Open the document that the selected line exists on.];
+                      Image=View;
+                      OnAction=BEGIN
+                                 ShowDocument;
+                               END;
+                                }
+      { 1903866904;2 ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 1901313304;2 ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      ToolTipML=[DEU=Zeigt Seriennummern und Chargennummern, die dem Artikel im Beleg oder in der Buch.-Blattzeile zugewiesen sind, an oder bearbeitet diese.;
+                                 ENU=View or edit serial numbers and lot numbers that are assigned to the item on the document or journal line.];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 ItemTrackingLines;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Nummer der Rücksendung an.;
+                           ENU=Specifies the number of the return receipt.];
+                SourceExpr="Document No.";
+                HideValue=DocumentNoHideValue;
+                StyleExpr='Strong' }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Artikel in der Verkaufsreklamation eintreffen.;
+                           ENU=Specifies the date on which the item(s) on the sales return are received.];
+                SourceExpr="Shipment Date" }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den die Originalrechnung gesendet wurde.;
+                           ENU=Specifies the number of the customer you sent the original invoice to.];
+                SourceExpr="Bill-to Customer No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Artikel an Sie zurückgesendet hat.;
+                           ENU=Specifies the number of the customer who returned the items to you.];
+                SourceExpr="Sell-to Customer No.";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Zeilenart an.;
+                           ENU=Specifies the line type.];
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Rücksendungszeile an.;
+                           ENU=Specifies the number of the return receipt line.];
+                SourceExpr="No." }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die mit dem Artikel verbundene Referenznummer an.;
+                           ENU=Specifies the cross-reference number related to the item.];
+                SourceExpr="Cross-Reference No.";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variantennummer der zurückgesendeten Artikel an.;
+                           ENU=Specifies the variant number of the returned items.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass dieser Artikel ein Katalogartikel ist.;
+                           ENU=Specifies that this item is a nonstock item.];
+                SourceExpr=Nonstock;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt entweder den Namen oder die Beschreibung des Artikels, Sachkontos oder Artikel Zu-/Abschlags an.;
+                           ENU=Specifies either the name of, or the description of, the item, general ledger account, or item charge.];
+                SourceExpr=Description }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der erklärt, warum der Artikel zurückgesendet wird.;
+                           ENU=Specifies a code that explains why the item is returned.];
+                SourceExpr="Return Reason Code";
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Währungscode für den Betrag in dieser Zeile an.;
+                           ENU=Specifies the currency code for the amount on this line.];
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, für den die Rücksendungszeile erfasst wurde.;
+                           ENU=Specifies the location in which the return receipt line was registered.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerplatzes an, von dem aus die Artikel verkauft wurden.;
+                           ENU=Specifies the code of the bin from which the items were sold.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 1 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 1.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode für die Dimension an, die als Globale Dimension 2 ausgewählt wurde.;
+                           ENU=Specifies the dimension value code for the dimension that has been chosen as Global Dimension 2.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode für die verkauften Artikel an.;
+                           ENU=Specifies the unit of measure code for the items sold.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels, Sachkontos oder Artikel Zu-/Abschlags an, die in der Zeile angegeben wurden.;
+                           ENU=Specifies the number of units of the item, general ledger account, or item charge specified on the line.];
+                SourceExpr=Quantity }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge aus der Zeile an, die als eingegangen, aber noch nicht als fakturiert gebucht wurde.;
+                           ENU=Specifies the quantity from the line that has been posted as received but that has not yet been posted as invoiced.];
+                SourceExpr="Return Qty. Rcd. Not Invd." }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die für den Artikel verwendete Einheit an (z. B. Flasche oder Stück).;
+                           ENU=Specifies the unit of measure used for the item (bottle or piece, for example).];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Ihre Kosten einer Einheit des Artikels in der Landeswährung an.;
+                           ENU=Specifies your cost in local currency of one unit of the item.];
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Nummer des Projekts fest, das mit der Verkaufsrechnung bzw. -gutschrift verknüpft ist.;
+                           ENU=Specifies the job number corresponding to the sales invoice or credit memo.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 60  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem die Rücksendung stammt.;
+                           ENU=Specifies the number of the blanket order that the return receipt originates from.];
+                SourceExpr="Blanket Order No.";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der die Verkaufsgutschriftzeile stammt.;
+                           ENU=Specifies the number of the blanket order line that the sales credit memo line originates from.];
+                SourceExpr="Blanket Order Line No.";
+                Visible=FALSE }
+
+    { 64  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, von dem aus die Rücksendungszeile ausgeglichen wird.;
+                           ENU=Specifies the number of the item ledger entry that the return receipt line is applied from.];
+                SourceExpr="Appl.-from Item Entry";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, mit dem die Artikel ausgeglichen wurden, als die Rücksendung gebucht wurde.;
+                           ENU=Specifies the number of the item ledger entry that the items were applied to when the return receipt was posted.];
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ReturnRcptLine@1001 : Record 6661;
+      TempReturnRcptLine@1002 : TEMPORARY Record 6661;
+      DocumentNoHideValue@19020538 : Boolean INDATASET;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    BEGIN
+      TempReturnRcptLine.RESET;
+      TempReturnRcptLine.COPYFILTERS(Rec);
+      TempReturnRcptLine.SETRANGE("Document No.","Document No.");
+      IF NOT TempReturnRcptLine.FINDFIRST THEN BEGIN
+        ReturnRcptLine.COPYFILTERS(Rec);
+        ReturnRcptLine.SETRANGE("Document No.","Document No.");
+        IF NOT ReturnRcptLine.FINDFIRST THEN
+          EXIT(FALSE);
+        TempReturnRcptLine := ReturnRcptLine;
+        TempReturnRcptLine.INSERT;
+      END;
+
+      EXIT("Line No." = TempReturnRcptLine."Line No.");
+    END;
+
+    PROCEDURE GetSelectedLine@1(VAR FromReturnRcptLine@1000 : Record 6661);
+    BEGIN
+      FromReturnRcptLine.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(FromReturnRcptLine);
+    END;
+
+    LOCAL PROCEDURE ShowDocument@7();
+    VAR
+      ReturnRcptHeader@1000 : Record 6660;
+    BEGIN
+      IF NOT ReturnRcptHeader.GET("Document No.") THEN
+        EXIT;
+      PAGE.RUN(PAGE::"Posted Return Receipt",ReturnRcptHeader);
+    END;
+
+    LOCAL PROCEDURE ItemTrackingLines@12();
+    VAR
+      FromReturnRcptLine@1000 : Record 6661;
+    BEGIN
+      GetSelectedLine(FromReturnRcptLine);
+      FromReturnRcptLine.ShowItemTrackingLines;
+    END;
+
+    LOCAL PROCEDURE DocumentNoOnFormat@19001080();
+    BEGIN
+      IF NOT IsFirstDocLine THEN
+        DocumentNoHideValue := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

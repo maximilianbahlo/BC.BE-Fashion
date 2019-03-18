@@ -1,0 +1,63 @@
+﻿OBJECT Page 1308 O365 Device Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=App abrufen;
+               ENU=Get the App];
+    SourceTable=Table1307;
+    PageType=StandardDialog;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 7   ;1   ;Group     ;
+                CaptionML=[DEU=App auf Smartphone herunterladen;
+                           ENU=Get the app on your smartphone];
+                GroupType=Group }
+
+    { 2   ;2   ;Group     ;
+                CaptionML=[DEU=1. INSTALLIEREN SIE DIE APP;
+                           ENU=1. INSTALL THE APP];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Zum Installieren der App navigieren Sie in Ihrem Smartphone-Browser zu dieser URL oder scannen den QR-Code;
+                                     ENU=To install the app, point your smartphone browser to this URL or scan the QR code] }
+
+    { 4   ;3   ;Field     ;
+                CaptionML=[DEU=In Browser öffnen;
+                           ENU=Open in browser];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Setup URL";
+                Editable=false }
+
+    { 3   ;3   ;Field     ;
+                Name=QR;
+                CaptionML=[DEU=oder den QR-Code;
+                           ENU=or QR Code];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="QR Code";
+                Editable=FALSE }
+
+    { 6   ;2   ;Group     ;
+                CaptionML=[DEU=2. IN APP;
+                           ENU=2. IN APP];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Geben Sie den Benutzernamen und das Kennwort ein, die Sie bei der Anmeldung für Dynamics 365 for Financials erstellt haben, und führen Sie die Schritte auf dem Bildschirm aus.;
+                                     ENU=Enter your user name and password that you created during sign-up for Dynamics 365 for Financials and follow the instructions on the screen.] }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

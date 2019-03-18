@@ -1,0 +1,39 @@
+﻿OBJECT Table 2000000180 Media Set
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.01.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Mediensatz;
+               ENU=Media Set];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=ID] }
+    { 2   ;   ;Media ID            ;Media         ;CaptionML=[DEU=Medien-ID;
+                                                              ENU=Media ID] }
+    { 3   ;   ;Company Name        ;Text30        ;TableRelation=Company.Name;
+                                                   CaptionML=[DEU=Mandantenname;
+                                                              ENU=Company Name] }
+  }
+  KEYS
+  {
+    {    ;ID,Media ID                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

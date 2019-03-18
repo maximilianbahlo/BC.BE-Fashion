@@ -1,0 +1,143 @@
+﻿OBJECT Page 7390 Posted Invt. Put-away
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15052;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gebuchte Lagereinlagerung;
+               ENU=Posted Invt. Put-away];
+    SaveValues=Yes;
+    InsertAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table7340;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnDeleteRecord=BEGIN
+                     CurrPage.UPDATE;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 4       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Einlagerung;
+                                 ENU=Put-&away];
+                      Image=CreatePutAway }
+      { 16      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5776;
+                      RunPageLink=Table Name=CONST(Posted Invt. Put-Away),
+                                  Type=CONST(" "),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 22      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der gebuchten Lagereinlagerung an.;
+                           ENU=Specifies the posted inventory put-away number.];
+                SourceExpr="No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die gebuchte Lagereinlagerung erfolgt ist.;
+                           ENU=Specifies the code of the location in which the posted inventory put-away occurred.];
+                SourceExpr="Location Code" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des gebuchten Herkunftsbelegs an, auf dem die Lagereinlagerung basiert.;
+                           ENU=Specifies the number of the posted source document that the inventory put-away is based upon.];
+                SourceExpr="Source No." }
+
+    { 17  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer oder den Code von Debitor, Kreditor, Lagerort, Artikel, Fertigungsfamilie oder Auftrag an, mit dem/der die gebuchte Lagereinlagerung verknüpft ist.;
+                           ENU=Specifies the number or the code of the customer, vendor, location, item, family, or sales order linked to the posted inventory put-away.];
+                SourceExpr="Destination No.";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",0));
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=WMSMgt.GetDestinationName("Destination Type","Destination No.");
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",1));
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum der Lagereinlagerung an.;
+                           ENU=Specifies the posting date from the inventory put-away.];
+                SourceExpr="Posting Date" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem der Wareneingang für die Artikel in der gebuchten Lagereinlagerung erwartet wurde.;
+                           ENU=Specifies the date on which the receipt of the items on the posted inventory put-away was expected.];
+                SourceExpr="Expected Receipt Date";
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die externe Belegnummer aus dem Herkunftsbeleg an, dem die gebuchte Lagereinlagerung zugeordnet ist.;
+                           ENU=Specifies the external document number from the source document associated with the posted inventory put-away.];
+                SourceExpr="External Document No.";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",2)) }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zweite externe Belegnummer an.;
+                           ENU=Specifies a second external document number.];
+                SourceExpr="External Document No.2";
+                CaptionClass=FORMAT(WMSMgt.GetCaption("Destination Type","Source Document",3)) }
+
+    { 97  ;1   ;Part      ;
+                Name=WhseActivityLines;
+                SubPageView=SORTING(No.,Sorting Sequence No.);
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page7391 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      WMSMgt@1002 : Codeunit 7302;
+
+    BEGIN
+    END.
+  }
+}
+

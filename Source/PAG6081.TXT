@@ -1,0 +1,126 @@
+﻿OBJECT Page 6081 Serv. Price Group Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Servicepreisgruppe Einrichtung;
+               ENU=Serv. Price Group Setup];
+    SourceTable=Table6081;
+    DataCaptionExpr=FormCaption;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnInit=BEGIN
+             ServicePriceGroupCodeVisible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 ServPriceGroup@1001 : Record 6080;
+                 ShowColumn@1000 : Boolean;
+               BEGIN
+                 ShowColumn := TRUE;
+                 IF GETFILTER("Service Price Group Code") <> '' THEN
+                   IF ServPriceGroup.GET("Service Price Group Code") THEN
+                     ShowColumn := FALSE
+                   ELSE
+                     RESET;
+                 ServicePriceGroupCodeVisible := ShowColumn;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Servicepreiskorrekturgruppe an, die dem Serviceartikel zugeordnet wurde, der mit dieser Servicezeile verknüpft ist.;
+                           ENU=Specifies the code of the Service Price Adjustment Group that was assigned to the service item linked to this service line.];
+                SourceExpr="Service Price Group Code";
+                Visible=ServicePriceGroupCodeVisible }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code für den Problembereich an, der der angegebenen Servicepreisgruppe zugeordnet ist.;
+                           ENU=Specifies a code for the fault area assigned to the given service price group.];
+                SourceExpr="Fault Area Code" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Debitorenpreisgruppe an, die der angegebenen Servicepreisgruppe zugeordnet ist.;
+                           ENU=Specifies the code of the customer price group associated with the given service price group.];
+                SourceExpr="Cust. Price Group Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode an, der der Servicepreisgruppe zugeordnet ist.;
+                           ENU=Specifies the currency code assigned to the service price group.];
+                SourceExpr="Currency Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem die Servicezeiten auf die Servicepreisgruppe angewendet werden können.;
+                           ENU=Specifies the date when the service hours become applicable to the service price group.];
+                SourceExpr="Starting Date" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Servicepreiskorrekturgruppe an, der mit der gebuchten Servicezeile verknüpft ist.;
+                           ENU=Specifies the code of the service price adjustment group that applies to the posted service line.];
+                SourceExpr="Serv. Price Adjmt. Gr. Code" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass ein Verkaufszeilen- oder Rechnungsrabatt, der für den Debitor eingerichtet wurde, vom Preis des Artikels abgezogen wird, der der Servicepreisgruppe zugewiesen ist.;
+                           ENU=Specifies that any sales line or invoice discount set up for the customer will be deducted from the price of the item assigned to the service price group.];
+                SourceExpr="Include Discounts" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Korrekturart für die Serviceartikelzeile an.;
+                           ENU=Specifies the adjustment type for the service item line.];
+                SourceExpr="Adjustment Type" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag an, zu dem der VK-Preis in der Servicepreisgruppe korrigiert werden soll.;
+                           ENU=Specifies the amount to which the price on the service price group is going to be adjusted.];
+                SourceExpr=Amount }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der für die angegebene Servicepreisgruppe zu korrigierende Betrag die MwSt. enthalten soll.;
+                           ENU=Specifies that the amount to be adjusted for the given service price group should include VAT.];
+                SourceExpr="Include VAT" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ServicePriceGroupCodeVisible@19051279 : Boolean INDATASET;
+
+    LOCAL PROCEDURE FormCaption@1() : Text[180];
+    VAR
+      ServicePriceGroup@1000 : Record 6080;
+    BEGIN
+      IF GETFILTER("Service Price Group Code") <> '' THEN
+        IF ServicePriceGroup.GET("Service Price Group Code") THEN
+          EXIT(STRSUBSTNO('%1 %2',"Service Price Group Code",ServicePriceGroup.Description));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

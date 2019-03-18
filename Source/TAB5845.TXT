@@ -1,0 +1,56 @@
+﻿OBJECT Table 5845 Inventory Report Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lagerberichtskopf;
+               ENU=Inventory Report Header];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 3   ;   ;Item Filter         ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikelfilter;
+                                                              ENU=Item Filter] }
+    { 5   ;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 6   ;   ;Posting Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Buchungsdatumsfilter;
+                                                              ENU=Posting Date Filter] }
+    { 7   ;   ;Calculated          ;Boolean       ;CaptionML=[DEU=Berechnet;
+                                                              ENU=Calculated] }
+    { 9   ;   ;Line Option         ;Option        ;CaptionML=[DEU=Zeilenoption;
+                                                              ENU=Line Option];
+                                                   OptionCaptionML=[DEU=Bilanz,GuV;
+                                                                    ENU=Balance Sheet,Income Statement];
+                                                   OptionString=Balance Sheet,Income Statement }
+    { 10  ;   ;Column Option       ;Option        ;CaptionML=[DEU=Spaltenoption;
+                                                              ENU=Column Option];
+                                                   OptionCaptionML=[DEU=Bilanz,GuV;
+                                                                    ENU=Balance Sheet,Income Statement];
+                                                   OptionString=Balance Sheet,Income Statement }
+    { 11  ;   ;Show Warning        ;Boolean       ;CaptionML=[DEU=Warnung anzeigen;
+                                                              ENU=Show Warning] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

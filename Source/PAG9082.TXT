@@ -1,0 +1,186 @@
+﻿OBJECT Page 9082 Customer Statistics FactBox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kundenstatistik;
+               ENU=Customer Statistics];
+    SourceTable=Table18;
+    PageType=CardPart;
+    OnInit=BEGIN
+             ShowCustomerNo := TRUE;
+           END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 19  ;1   ;Field     ;
+                CaptionML=[DEU=Debitorennr.;
+                           ENU=Customer No.];
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an. Das Feld wird entweder automatisch aus einer definierten Nummernserie gefüllt, oder Sie geben die Nummer manuell ein, da Sie den manuellen Eintrag in der Einrichtung der Nummernserie aktiviert haben.;
+                           ENU=Specifies the number of the customer. The field is either filled automatically from a defined number series, or you enter the number manually because you have enabled manual number entry in the number-series setup.];
+                ApplicationArea=#All;
+                SourceExpr="No.";
+                Visible=ShowCustomerNo;
+                OnDrillDown=BEGIN
+                              ShowDetails;
+                            END;
+                             }
+
+    { 13  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet. Dieser Wert wird auch als der Saldo des Debitors bezeichnet.;
+                           ENU=Specifies the payment amount that the customer owes for completed sales. This value is also known as the customer's balance.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance (LCY)";
+                OnDrillDown=VAR
+                              DtldCustLedgEntry@1000 : Record 379;
+                              CustLedgEntry@1001 : Record 21;
+                            BEGIN
+                              DtldCustLedgEntry.SETRANGE("Customer No.","No.");
+                              COPYFILTER("Global Dimension 1 Filter",DtldCustLedgEntry."Initial Entry Global Dim. 1");
+                              COPYFILTER("Global Dimension 2 Filter",DtldCustLedgEntry."Initial Entry Global Dim. 2");
+                              COPYFILTER("Currency Filter",DtldCustLedgEntry."Currency Code");
+                              CustLedgEntry.DrillDownOnEntries(DtldCustLedgEntry);
+                            END;
+                             }
+
+    { 5   ;1   ;Group     ;
+                Name=Sales;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sales];
+                GroupType=Group }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage laufender Verkaufsaufträge an.;
+                           ENU=Specifies your expected sales income from the customer in LCY based on ongoing sales orders.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Outstanding Orders (LCY)" }
+
+    { 15  ;2   ;Field     ;
+                CaptionML=[DEU=Nicht fakt. Lieferungen (MW);
+                           ENU=Shipped Not Invd. (LCY)];
+                ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage laufender Verkaufsaufträge an, bei denen die Artikel ausgeliefert wurden.;
+                           ENU=Specifies your expected sales income from the customer in LCY based on ongoing sales orders where items have been shipped.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Shipped Not Invoiced (LCY)" }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Ihren erwarteten Verkaufserlös vom Debitor in Mandantenwährung auf Grundlage nicht bezahlter Verkaufsrechnungen an.;
+                           ENU=Specifies your expected sales income from the customer in LCY based on unpaid sales invoices.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Outstanding Invoices (LCY)" }
+
+    { 1   ;1   ;Group     ;
+                Name=Service;
+                CaptionML=[DEU=Service;
+                           ENU=Service];
+                GroupType=Group }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös vom Debitor in Mandantenwährung auf Grundlage laufender Serviceaufträge an.;
+                           ENU=Specifies your expected service income from the customer in LCY based on ongoing service orders.];
+                SourceExpr="Outstanding Serv. Orders (LCY)" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös für den Debitor in dessen Währung an, basierend auf Serviceaufträgen, die geliefert, jedoch nicht fakturiert wurden.;
+                           ENU=Specifies your expected service income from the customer in LCY based on service orders that are shipped but not invoiced.];
+                SourceExpr="Serv Shipped Not Invoiced(LCY)" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Ihren erwarteten Serviceerlös vom Debitor in Mandantenwährung auf Grundlage nicht bezahlter Servicerechnungen an.;
+                           ENU=Specifies your expected service income from the customer in LCY based on unpaid service invoices.];
+                SourceExpr="Outstanding Serv.Invoices(LCY)" }
+
+    { 10  ;1   ;Field     ;
+                Name=Total (LCY);
+                AccessByPermission=TableData 37=R;
+                CaptionML=[DEU=Gesamt (MW);
+                           ENU=Total (LCY)];
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe plus Verkäufe schuldet, die noch ausgeführt werden.;
+                           ENU=Specifies the payment amount that the customer owes for completed sales plus sales that are still ongoing.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetTotalAmountLCY;
+                AutoFormatType=1;
+                Importance=Promoted;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 11  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Höchstbetrag an, um den der Debitor die Zahlungsbilanz überschreiten darf, bevor Warnungen ausgegeben werden.;
+                           ENU=Specifies the maximum amount you allow the customer to exceed the payment balance before warnings are issued.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Limit (LCY)" }
+
+    { 12  ;1   ;Field     ;
+                Name=Balance Due (LCY);
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CalcOverdueBalance;
+                CaptionClass=FORMAT(STRSUBSTNO(Text000,FORMAT(WORKDATE)));
+                OnDrillDown=VAR
+                              DtldCustLedgEntry@1000 : Record 379;
+                              CustLedgEntry@1001 : Record 21;
+                            BEGIN
+                              DtldCustLedgEntry.SETFILTER("Customer No.","No.");
+                              COPYFILTER("Global Dimension 1 Filter",DtldCustLedgEntry."Initial Entry Global Dim. 1");
+                              COPYFILTER("Global Dimension 2 Filter",DtldCustLedgEntry."Initial Entry Global Dim. 2");
+                              COPYFILTER("Currency Filter",DtldCustLedgEntry."Currency Code");
+                              CustLedgEntry.DrillDownOnOverdueEntries(DtldCustLedgEntry);
+                            END;
+                             }
+
+    { 4   ;1   ;Field     ;
+                Name=Sales (LCY);
+                CaptionML=[DEU=Gesamtverkauf (MW);
+                           ENU=Total Sales (LCY)];
+                ToolTipML=[DEU=Gibt den gesamten Vertriebsumsatz mit dem Debitor im laufenden Geschäftsjahr an. Er wird aus den Beträgen ohne MwSt. für alle abgeschlossenen und offenen Verkaufsrechnungen und Gutschriften berechnet.;
+                           ENU=Specifies your total sales turnover with the customer in the current fiscal year. It is calculated from amounts excluding VAT on all completed and open sales invoices and credit memos.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetSalesLCY;
+                OnDrillDown=VAR
+                              CustLedgEntry@1000 : Record 21;
+                              AccountingPeriod@1001 : Record 50;
+                            BEGIN
+                              CustLedgEntry.RESET;
+                              CustLedgEntry.SETRANGE("Customer No.","No.");
+                              CustLedgEntry.SETRANGE(
+                                "Posting Date",AccountingPeriod.GetFiscalYearStartDate(WORKDATE),AccountingPeriod.GetFiscalYearEndDate(WORKDATE));
+                              PAGE.RUNMODAL(PAGE::"Customer Ledger Entries",CustLedgEntry);
+                            END;
+                             }
+
+    { 8   ;1   ;Field     ;
+                AccessByPermission=TableData 37=R;
+                CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
+                           ENU=Invoiced Prepayment Amount (LCY)];
+                SourceExpr=GetInvoicedPrepmtAmountLCY }
+
+  }
+  CODE
+  {
+    VAR
+      Text000@1024 : TextConst 'DEU=Fällige Beträge (MW) per %1;ENU=Overdue Amounts (LCY) as of %1';
+      ShowCustomerNo@1000 : Boolean;
+
+    LOCAL PROCEDURE ShowDetails@1102601000();
+    BEGIN
+      PAGE.RUN(PAGE::"Customer Card",Rec);
+    END;
+
+    PROCEDURE SetCustomerNoVisibility@1(Visible@1000 : Boolean);
+    BEGIN
+      ShowCustomerNo := Visible;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,284 @@
+﻿OBJECT Page 317 VAT Statement
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Abrechnung;
+               ENU=VAT Statement];
+    SaveValues=Yes;
+    MultipleNewLines=Yes;
+    SourceTable=Table256;
+    PageType=Worksheet;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 StmtSelected@1000 : Boolean;
+               BEGIN
+                 OpenedFromBatch := ("Statement Name" <> '') AND ("Statement Template Name" = '');
+                 IF OpenedFromBatch THEN BEGIN
+                   CurrentStmtName := "Statement Name";
+                   VATStmtManagement.OpenStmt(CurrentStmtName,Rec);
+                   EXIT;
+                 END;
+                 VATStmtManagement.TemplateSelection(PAGE::"VAT Statement",Rec,StmtSelected);
+                 IF NOT StmtSelected THEN
+                   ERROR('');
+                 VATStmtManagement.OpenStmt(CurrentStmtName,Rec);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 28      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&MwSt.-Abrechnung;
+                                 ENU=VAT &Statement];
+                      Image=Suggest }
+      { 37      ;2   ;Action    ;
+                      CaptionML=[DEU=&Vorschau;
+                                 ENU=P&review];
+                      ToolTipML=[DEU=Zeigen Sie eine Vorschau der MwSt.-Abrechnung an.;
+                                 ENU=Preview the Tax statement.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 474;
+                      RunPageLink=Statement Template Name=FIELD(Statement Template Name),
+                                  Name=FIELD(Statement Name);
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1902106506;1 ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung;
+                                 ENU=VAT Statement];
+                      ToolTipML=[DEU=Zeigt eine Abrechnung der gebuchten Steuer an. Berechnet die für die ausgewählte Periode fälligen Zahlungen an die Zollbehörden.;
+                                 ENU=View a statement of posted Tax and calculates the duty liable to the customs authorities for the selected period.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintVATStmtLine(Rec);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 31      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 32      ;2   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      ToolTipML=[DEU=Druckt die Informationen im Fenster. Ein Druckanforderungsfenster wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Print the information in the window. A print request window opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATStmtName.GET("Statement Template Name","Statement Name");
+                                 ReportPrint.PrintVATStmtName(VATStmtName);
+                               END;
+                                }
+      { 33      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=MwSt. abrechnen und buchen;
+                                 ENU=Calc. and Post VAT Settlement];
+                      ToolTipML=[DEU=Schließen Sie offene Steuerposten und übertragen Sie Einkaufs- und Verkaufssteuerbeträge in das MwSt.-Abrechnungskonto.;
+                                 ENU=Close open Tax entries and transfers purchase and sales Tax amounts to the Tax settlement account.];
+                      RunObject=Report 20;
+                      Promoted=Yes;
+                      Image=SettleOpenTransactions;
+                      PromotedCategory=Process }
+      { 1140000 ;2   ;Action    ;
+                      Name=SalesVATAdvNotAccProof;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=UVA Kontennachweis;
+                                 ENU=Sales VAT Adv. Not. Acc. Proof];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 VATStmtName.SETFILTER(Name,CurrentStmtName);
+                                 VATStmtName.SETFILTER("Statement Template Name","Statement Template Name");
+                                 VATStmtName.FINDFIRST;
+                                 VATStmtName.SETRECFILTER;
+                                 DocPrint.PrintSalesVATAdvNotAccProof(VATStmtName);
+                               END;
+                                }
+      { 1140001 ;2   ;Separator  }
+      { 1140002 ;2   ;Action    ;
+                      Name=VATStatementSchedule;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=MwSt.-Abrechnung Schema;
+                                 ENU=VAT Statement Schedule];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Planning;
+                      PromotedCategory=Report;
+                      OnAction=BEGIN
+                                 VATStmtName.SETFILTER(Name,CurrentStmtName);
+                                 VATStmtName.FINDFIRST;
+                                 VATStmtName.SETRECFILTER;
+                                 DocPrint.PrintVATStatementSchedule(VATStmtName);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 35  ;1   ;Field     ;
+                Lookup=Yes;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                ToolTipML=[DEU=Gibt den Namen der MwSt.-Abrechnung an.;
+                           ENU=Specifies the name of the VAT statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CurrentStmtName;
+                OnValidate=BEGIN
+                             VATStmtManagement.CheckName(CurrentStmtName,Rec);
+                             CurrentStmtNameOnAfterValidate;
+                           END;
+
+                OnLookup=BEGIN
+                           EXIT(VATStmtManagement.LookupName(GETRANGEMAX("Statement Template Name"),CurrentStmtName,Text));
+                         END;
+                          }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die diese Zeile kennzeichnet.;
+                           ENU=Specifies a number that identifies this row.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Row No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der MwSt.-Abrechnungszeile an.;
+                           ENU=Specifies a description of the VAT statement line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, was die MwSt.-Abrechnungszeile enthält.;
+                           ENU=Specifies what the VAT statement line will include.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Type }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt ein Kontointervall oder eine Reihe von Kontonummern an.;
+                           ENU=Specifies an account interval or a series of account numbers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Account Totaling";
+                OnLookup=VAR
+                           GLAccountList@1000 : Page 18;
+                         BEGIN
+                           GLAccountList.LOOKUPMODE(TRUE);
+                           IF NOT (GLAccountList.RUNMODAL = ACTION::LookupOK) THEN
+                             EXIT(FALSE);
+                           Text := GLAccountList.GetSelectionFilter;
+                           EXIT(TRUE);
+                         END;
+                          }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Buchungsart an, die für die MwSt.-Abrechnung verwendet wird.;
+                           ENU=Specifies a general posting type that will be used with the VAT statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Gen. Posting Type" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen MwSt.-Geschäftsbuchungsgruppencode für die MwSt.-Abrechnung an.;
+                           ENU=Specifies a VAT business posting group code for the VAT statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen MwSt.-Produktbuchungsgruppencode für die MwSt.-Abrechnung an.;
+                           ENU=Specifies a VAT product posting group code for the VAT Statement.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die MwSt.-Abrechnungszeile die MwSt.-Beträge oder die Bemessungsgrundlagen anzeigt, nach denen die MwSt. berechnet wird.;
+                           ENU=Specifies if the VAT statement line shows the VAT amounts, or the base amounts on which the VAT is calculated.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount Type" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Intervall von Rubrikennummern oder eine Folge von Rubrikennummern fest.;
+                           ENU=Specifies a row-number interval or a series of row numbers.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Row Totaling" }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob das Vorzeichen der MwSt.-Posten beim Durchführen der Berechnungen umgekehrt werden soll.;
+                           ENU=Specifies whether to reverse the sign of VAT entries when it performs calculations.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Calculate with" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, ob die MwSt.-Abrechnungszeile in dem Bericht gedruckt werden soll, der die fertige MwSt.-Abrechnung beinhaltet. Ist es mit einem Häkchen versehen, so wird die Zeile ausgedruckt.;
+                           ENU=Specifies whether the VAT statement line will be printed on the report that contains the finished VAT statement. A check mark in the field means that the line will be printed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Print }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Beträge auf der MwSt.-Abrechnung mit ihrem ursprünglichen oder mit einem umgekehrten Vorzeichen gedruckt werden sollen.;
+                           ENU=Specifies whether amounts on the VAT statement will be printed with their original sign or with the sign reversed.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Print with" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob beim Ausdruck der MwSt.-Abrechnung direkt nach dieser Zeile eine neue Seite beginnen soll. Um direkt nach dieser Zeile eine neue Seite zu beginnen, setzen Sie ein Häkchen in das Feld.;
+                           ENU=Specifies whether a new page should begin immediately after this line when the VAT statement is printed. To start a new page after this line, place a check mark in the field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="New Page" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      VATStmtName@1140000 : Record 257;
+      ReportPrint@1000 : Codeunit 228;
+      VATStmtManagement@1001 : Codeunit 340;
+      DocPrint@1140001 : Codeunit 229;
+      CurrentStmtName@1002 : Code[10];
+      OpenedFromBatch@1003 : Boolean;
+
+    LOCAL PROCEDURE CurrentStmtNameOnAfterValidate@19076269();
+    BEGIN
+      CurrPage.SAVERECORD;
+      VATStmtManagement.SetName(CurrentStmtName,Rec);
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

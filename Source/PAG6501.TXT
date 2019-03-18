@@ -1,0 +1,160 @@
+﻿OBJECT Page 6501 Item Tracking Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikelverfolgungsposten;
+               ENU=Item Tracking Entries];
+    SaveValues=Yes;
+    SourceTable=Table32;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 40      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Arti&kelverfolgungsposten;
+                                 ENU=&Item Tracking Entry];
+                      Image=Entry }
+      { 41      ;2   ;Action    ;
+                      CaptionML=[DEU=Seriennr.-Informationskarte;
+                                 ENU=Serial No. Information Card];
+                      RunObject=Page 6509;
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Variant Code=FIELD(Variant Code),
+                                  Serial No.=FIELD(Serial No.);
+                      Image=SNInfo }
+      { 42      ;2   ;Action    ;
+                      CaptionML=[DEU=Chargennr.-Informationskarte;
+                                 ENU=Lot No. Information Card];
+                      RunObject=Page 6508;
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Variant Code=FIELD(Variant Code),
+                                  Lot No.=FIELD(Lot No.);
+                      Image=LotInfo }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 39      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Artikel im Artikelposten positiv ist.;
+                           ENU=Specifies whether the item in the item ledge entry is positive.];
+                SourceExpr=Positive }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer des Postens an. Der Beleg ist das Dokument, das die Basis des Postens darstellte, z. B. ein Lieferschein.;
+                           ENU=Specifies the document number on the entry. The document is the voucher that the entry was based on, for example, a receipt.];
+                SourceExpr="Document No." }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels im Posten an.;
+                           ENU=Specifies the number of the item in the entry.];
+                SourceExpr="Item No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für die Artikel an.;
+                           ENU=Specifies the variant code for the items.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Postens an.;
+                           ENU=Specifies a description of the entry.];
+                SourceExpr=Description;
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Seriennummer an, wenn es für den gebuchten Artikel eine derartige Nummer gibt.;
+                           ENU=Specifies a serial number if the posted item carries such a number.];
+                SourceExpr="Serial No." }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Chargennummer an, wenn es für den gebuchten Artikel eine derartige Nummer gibt.;
+                           ENU=Specifies a lot number if the posted item carries such a number.];
+                SourceExpr="Lot No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Lagerorts an, mit dem der Posten verknüpft ist.;
+                           ENU=Specifies the code for the location that the entry is linked to.];
+                SourceExpr="Location Code" }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels im Artikelposten an.;
+                           ENU=Specifies the number of units of the item in the item entry.];
+                SourceExpr=Quantity }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die im Lager verbleibende Menge im Feld "Menge" an, wenn der Posten einen Zugang darstellt (einen Einkauf oder Zugang).;
+                           ENU=Specifies the quantity that remains in inventory in the Quantity field if the entry is an increase (a purchase or positive adjustment).];
+                SourceExpr="Remaining Quantity" }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Herkunftsart für die Herkunftsnummer an, die im Feld "Herkunftsnr." angezeigt wird.;
+                           ENU=Specifies the source type that applies to the source number, shown in the Source No. field.];
+                SourceExpr="Source Type";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt letzte Garantiedatum für den Artikel in der Zeile an.;
+                           ENU=Specifies the last day of warranty for the item on the line.];
+                SourceExpr="Warranty Date" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das letzte Datum an, an dem der Artikel in der Zeile verwendet werden kann.;
+                           ENU=Specifies the last date that the item on the line can be used.];
+                SourceExpr="Expiration Date" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer für den Posten an.;
+                           ENU=Specifies the entry number for the entry.];
+                SourceExpr="Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Navigate@1000 : Page 344;
+
+    BEGIN
+    END.
+  }
+}
+

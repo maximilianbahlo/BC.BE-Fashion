@@ -1,0 +1,388 @@
+﻿OBJECT Page 9068 Project Manager Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.14199;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table9057;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    ShowFilter=No;
+    OnInit=VAR
+             Job@1000 : Record 167;
+             JobsSetup@1001 : Record 315;
+             MyCompName@1002 : Text;
+           BEGIN
+             O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
+             JobSimplificationAvailable := Job.IsJobSimplificationAvailable;
+
+             SetupIsComplete := FALSE;
+
+             MyCompName := COMPANYNAME;
+
+             IF JobsSetup.FINDFIRST THEN BEGIN
+               IF MyCompName = MyCompanyTxt THEN
+                 SetupIsComplete := JobsSetup."Default Job Posting Group" <> ''
+               ELSE
+                 SetupIsComplete := JobsSetup."Job Nos." <> '';
+             END;
+           END;
+
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Date Filter",'>=%1',WORKDATE);
+                 SETFILTER("Date Filter2",'<%1&<>%2',WORKDATE,0D);
+
+                 IF SetupIsComplete THEN BEGIN
+                   ShowJobInvoicingActivities := SetupIsComplete;
+                   ShowJobWIPActivities := SetupIsComplete;
+                   ShowJobStartActivities := SetupIsComplete;
+                   ShowJobBudgetActivities := SetupIsComplete;
+                   ShowJobSetupActivities := NOT SetupIsComplete;
+                 END ELSE BEGIN
+                   ShowJobInvoicingActivities := NOT SetupIsComplete;
+                   ShowJobWIPActivities := NOT SetupIsComplete;
+                   ShowJobStartActivities := NOT SetupIsComplete;
+                   ShowJobBudgetActivities := NOT SetupIsComplete;
+                   ShowJobSetupActivities := SetupIsComplete;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       SetActivityGroupVisibility;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           O365GettingStartedMgt.UpdateGettingStartedVisible(TileGettingStartedVisible,ReplayGettingStartedVisible);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 17      ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 16      ;1   ;Action    ;
+                      Name=Set Up Cues;
+                      CaptionML=[DEU=Stapel einrichten;
+                                 ENU=Set Up Cues];
+                      ToolTipML=[DEU=Richtet die Stapel (Statuskacheln) ein, die mit der Rolle in Verbindung stehen.;
+                                 ENU=Set up the cues (status tiles) related to the role.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Setup;
+                      OnAction=VAR
+                                 CueRecordRef@1000 : RecordRef;
+                               BEGIN
+                                 CueRecordRef.GETTABLE(Rec);
+                                 CueSetup.OpenCustomizePageForCurrentUser(CueRecordRef.NUMBER);
+                               END;
+                                }
+      { 13      ;1   ;ActionGroup;
+                      Name=Show/Hide Activities;
+                      CaptionML=[DEU=Aktivitäten anzeigen/ausblenden;
+                                 ENU=Show/Hide Activities];
+                      Image=Answers }
+      { 10      ;2   ;Action    ;
+                      Name=Invoicing;
+                      CaptionML=[DEU=Fakturierung;
+                                 ENU=Invoicing];
+                      ToolTipML=[DEU=Blendet die Projektfakturierungsstapel ein oder aus.;
+                                 ENU=Show or hide the Job Invoicing cues.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1335;
+                      Image=Invoice }
+      { 9       ;2   ;Action    ;
+                      Name=Work in Progress;
+                      CaptionML=[DEU=Unfertige Arbeit;
+                                 ENU=Work in Progress];
+                      ToolTipML=[DEU=Blendet die Stapel "Projektarbeit in Bearbeitung" ein oder aus.;
+                                 ENU=Show or hide the Job Work in Progress cues.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1336;
+                      Image=WIP }
+      { 24      ;2   ;Action    ;
+                      Name=Jobs to Budget;
+                      CaptionML=[DEU=Vergleich Projekte und Budget;
+                                 ENU=Jobs to Budget];
+                      ToolTipML=[DEU=Blendet den Stapel "Vergleich Projekte und Budget" ein oder aus.;
+                                 ENU=Show or hide the Jobs to Budget cue.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1338;
+                      Image=Job }
+      { 21      ;2   ;Action    ;
+                      Name=Start;
+                      CaptionML=[DEU=Start;
+                                 ENU=Start];
+                      ToolTipML=;
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1337;
+                      Image=NewDocument }
+      { 27      ;2   ;Action    ;
+                      Name=Setup;
+                      CaptionML=[DEU=Erste Schritte mit Projekten;
+                                 ENU=Get Started with Jobs];
+                      ToolTipML=;
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 1340;
+                      Image=NewDocument }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 7   ;1   ;Group     ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing];
+                Visible=ShowJobInvoicingActivities;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 4       ;0   ;Action    ;
+                                  CaptionML=[DEU=Verkaufsrechnung erstellen Projekt;
+                                             ENU=Job Create Sales Invoice];
+                                  ToolTipML=[DEU=Erstellt eine Rechnung für ein Projekt oder für eine oder mehrere Projektunteraktivitäten für einen Debitor, wenn entweder die zu fakturierende Arbeit abgeschlossen ist oder das Datum für die Fakturierung basierend auf einem Fakturierungsplan erreicht ist.;
+                                             ENU=Create an invoice for a job or for one or more job tasks for a customer when either the work to be invoiced is complete or the date for invoicing based on an invoicing schedule has been reached.];
+                                  ApplicationArea=#Jobs;
+                                  RunObject=Report 1093;
+                                  Image=CreateJobSalesInvoice }
+                }
+                 }
+
+    { 1   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl anstehender Rechnungen an, die im Rollencenter im Projektstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of upcoming invoices that are displayed in the Job Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Upcoming Invoices";
+                DrillDownPageID=Job List }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Rechnungen an, die fällig sind, aber noch nicht erstellt wurden, die im Rollencenter im Projektstapel angezeigt werden. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the number of invoices that are due but not yet created that are displayed in the Job Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Invoices Due - Not Created";
+                DrillDownPageID=Job List }
+
+    { 8   ;1   ;Group     ;
+                CaptionML=[DEU=Umlaufbestand;
+                           ENU=Work in Process];
+                Visible=ShowJobWIPActivities;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 14      ;0   ;Action    ;
+                                  CaptionML=[DEU=Projektartikelpreise aktualisieren;
+                                             ENU=Update Job Item Cost];
+                                  ToolTipML=[DEU=Aktualisiert die Verbrauchskosten in den Projektposten, sodass diese den Ist-Kosten im Artikelposten entsprechen. Besitzen Regulierungswertposten ein anderes Datum als der ursprüngliche Wertposten - beispielsweise, wenn die Lagerbuchungsperiode abgeschlossen ist -, werden die Projektposten nicht aktualisiert.;
+                                             ENU=Update the usage costs in the job ledger entries to match the actual costs in the item ledger entry. If adjustment value entries have a different date than the original value entry, such as when the inventory period is closed, then the job ledger is not updated.];
+                                  ApplicationArea=#Jobs;
+                                  RunObject=Report 1095;
+                                  Image=Report }
+                  { 15      ;    ;Action    ;
+                                  Name=<Action15>;
+                                  CaptionML=[DEU=WIP-Cockpit für Projekte;
+                                             ENU=Job WIP Cockpit];
+                                  ToolTipML=[DEU="Zeigt eine Übersicht des Umlaufbestands (Work in Process; WIP) an. Das WIP-Cockpit für Projekte ist der zentrale Ort zur Erfassung des WIP für alle Ihre Projekte. Jede Zeile enthält Informationen für ein Projekt, einschließlich berechneter und gebuchter WIP.";
+                                             ENU=Get an overview of work in process (WIP). The Job WIP Cockpit is the central location to track WIP for all of your projects. Each line contains information about a job, including calculated and posted WIP.];
+                                  ApplicationArea=#Jobs;
+                                  RunObject=Page 1027 }
+                }
+                 }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Umlaufbestands an, der nicht gebucht wurde, der im Rollencenter im Servicestapel angezeigt wird. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the amount of work in process that has not been posted that is displayed in the Service Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Suite;
+                SourceExpr="WIP Not Posted";
+                DrillDownPageID=Job List }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe des Umlaufbestands an, der abgeschlossen, aber nicht berechnet wurde, der im Rollencenter im Projektstapel angezeigt wird. Die Belege werden nach dem heutigen Datum gefiltert.;
+                           ENU=Specifies the total of work in process that is complete but not calculated that is displayed in the Job Cue on the Role Center. The documents are filtered by today's date.];
+                ApplicationArea=#Suite;
+                SourceExpr="Completed - WIP Not Calculated";
+                DrillDownPageID=Job List }
+
+    { 22  ;1   ;Group     ;
+                CaptionML=[DEU=Vergleich Projekte und Budget;
+                           ENU=Jobs to Budget];
+                Visible=ShowJobBudgetActivities;
+                GroupType=CueGroup }
+
+    { 25  ;2   ;Field     ;
+                CaptionML=[DEU=Budgetüberschreitung;
+                           ENU=Over Budget];
+                ToolTipML=[DEU=Gibt die Anzahl der Projekte an, bei denen die Verbrauchskosten die budgetierten Kosten überschreiten.;
+                           ENU=Specifies the number of jobs where the usage cost exceeds the budgeted cost.];
+                ApplicationArea=#Jobs;
+                SourceExpr="Jobs Over Budget";
+                Editable=FALSE;
+                DrillDownPageID=Job List }
+
+    { 19  ;1   ;Group     ;
+                CaptionML=[DEU=Start;
+                           ENU=Start];
+                Visible=ShowJobStartActivities;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 6       ;    ;Action    ;
+                                  Name=<Page Job>;
+                                  CaptionML=[DEU=Neues Projekt;
+                                             ENU=New Job];
+                                  ToolTipML=[DEU=Erstellt ein neues Projekt.;
+                                             ENU=Create a new job.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 1816;
+                                  Image=TileNew;
+                                  RunPageMode=Create }
+                  { 2       ;    ;Action    ;
+                                  Name=<Page Job Journal>;
+                                  CaptionML=[DEU=Projekt Buch.-Blatt;
+                                             ENU=Job Journal];
+                                  ToolTipML=[DEU=Vorbereitung für die Buchung des Verbrauchs für ein Projekt.;
+                                             ENU=Prepare to post usage for a job.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 201;
+                                  Image=TileNew;
+                                  RunPageMode=Edit }
+                  { 23      ;0   ;Action    ;
+                                  CaptionML=[DEU=Projektverkauf&srechnung erstellen;
+                                             ENU=Create Job &Sales Invoice];
+                                  ToolTipML=[DEU=Verwendet eine Stapelverarbeitung, um Projektverkaufsrechnungen für die beteiligten Projektplanzeilen zu erstellen.;
+                                             ENU=Use a batch job to help you create job sales invoices for the involved job planning lines.];
+                                  ApplicationArea=#Jobs;
+                                  RunObject=Report 1093;
+                                  Promoted=Yes;
+                                  Visible=JobSimplificationAvailable;
+                                  Image=TileNew;
+                                  PromotedCategory=Process }
+                }
+                 }
+
+    { 20  ;1   ;Group     ;
+                CaptionML=[DEU=Erste Schritte;
+                           ENU=Get started];
+                Visible=ReplayGettingStartedVisible;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 3       ;    ;Action    ;
+                                  Name=ShowStartInMyCompany;
+                                  CaptionML=[DEU=Mit eigenen Daten probieren;
+                                             ENU=Try with my own data];
+                                  ToolTipML=[DEU=Richtet "Mein Unternehmen" mit den gewünschten Einstellungen ein. Wir zeigen Ihnen, wie es geht. Es ist ganz einfach.;
+                                             ENU=Set up My Company with the settings you choose. We'll show you how, it's easy.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Visible=FALSE;
+                                  Image=TileSettings;
+                                  OnAction=BEGIN
+                                             IF UserTours.IsAvailable THEN
+                                               UserTours.StartUserTour(O365GettingStartedMgt.GetChangeCompanyTourID);
+                                           END;
+                                            }
+                  { 18      ;    ;Action    ;
+                                  Name=ReplayGettingStarted;
+                                  CaptionML=[DEU=Erste Schritte wiederholen;
+                                             ENU=Replay Getting Started];
+                                  ToolTipML=[DEU=Zeigt die Anweisungen für die ersten Schritte erneut an.;
+                                             ENU=Show the Getting Started guide again.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  Image=TileVideo;
+                                  OnAction=VAR
+                                             O365GettingStarted@1000 : Record 1309;
+                                           BEGIN
+                                             IF O365GettingStarted.GET(USERID,CURRENTCLIENTTYPE) THEN BEGIN
+                                               O365GettingStarted."Tour in Progress" := FALSE;
+                                               O365GettingStarted."Current Page" := 1;
+                                               O365GettingStarted.MODIFY;
+                                               COMMIT;
+                                             END;
+
+                                             O365GettingStartedMgt.LaunchWizard(TRUE,FALSE);
+                                           END;
+                                            }
+                }
+                 }
+
+    { 26  ;1   ;Group     ;
+                CaptionML=[DEU=Projekte;
+                           ENU=Jobs];
+                Visible=ShowJobSetupActivities;
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 30      ;    ;Action    ;
+                                  Name=<PageJobSetup>;
+                                  CaptionML=[DEU=Einrichten von Projekten;
+                                             ENU=Set Up Jobs];
+                                  ToolTipML=[DEU=Öffnen Sie die unterstützte Einrichtung, um festzulegen, wie Sie Projekte verwenden möchten.;
+                                             ENU=Open the assisted setup guide to set up how you want to use jobs.];
+                                  ApplicationArea=#Basic,#Suite;
+                                  RunObject=Page 1824;
+                                  Image=TileSettings;
+                                  RunPageMode=Create }
+                }
+                 }
+
+  }
+  CODE
+  {
+    VAR
+      CueSetup@1002 : Codeunit 9701;
+      O365GettingStartedMgt@1006 : Codeunit 1309;
+      UserTours@1008 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.UserTours" WITHEVENTS RUNONCLIENT;
+      ReplayGettingStartedVisible@1004 : Boolean;
+      ShowJobBudgetActivities@1009 : Boolean;
+      ShowJobInvoicingActivities@1001 : Boolean;
+      ShowJobWIPActivities@1000 : Boolean;
+      ShowJobStartActivities@1003 : Boolean;
+      ShowJobSetupActivities@1010 : Boolean;
+      TileGettingStartedVisible@1005 : Boolean;
+      JobSimplificationAvailable@1007 : Boolean;
+      SetupIsComplete@1012 : Boolean;
+      MyCompanyTxt@1011 : TextConst 'DEU=Mein Unternehmen;ENU=My Company';
+
+    LOCAL PROCEDURE SetActivityGroupVisibility@12();
+    VAR
+      JobInvoicingActivitiesMgt@1000 : Codeunit 1335;
+      JobWIPActivitiesMgt@1006 : Codeunit 1336;
+      StartJobActivitiesMgt@1001 : Codeunit 1337;
+      JobBudgetActivitiesMgt@1002 : Codeunit 1338;
+      SetupJobActivitiesMgt@1003 : Codeunit 1343;
+    BEGIN
+      ShowJobStartActivities := SetupIsComplete AND StartJobActivitiesMgt.IsActivitiesVisible;
+      ShowJobInvoicingActivities := SetupIsComplete AND JobInvoicingActivitiesMgt.IsActivitiesVisible;
+      ShowJobBudgetActivities := SetupIsComplete AND JobBudgetActivitiesMgt.IsActivitiesVisible;
+      ShowJobWIPActivities := SetupIsComplete AND JobWIPActivitiesMgt.IsActivitiesVisible;
+      ShowJobSetupActivities := NOT SetupIsComplete AND SetupJobActivitiesMgt.IsActivitiesVisible;
+    END;
+
+    PROCEDURE RefreshRoleCenter@1();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    EVENT UserTours@1008::ShowTourWizard@15(hasTourCompleted@1000 : Boolean);
+    BEGIN
+    END;
+
+    EVENT UserTours@1008::IsTourInProgressResultReady@16(isInProgress@1000 : Boolean);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

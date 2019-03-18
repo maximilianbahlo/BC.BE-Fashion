@@ -1,0 +1,248 @@
+﻿OBJECT Page 849 Cash Flow Forecast List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Cashflowplanungsübersicht;
+               ENU=Cash Flow Forecast List];
+    SourceTable=Table840;
+    PageType=List;
+    CardPageID=Cash Flow Forecast Card;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1018    ;1   ;ActionGroup;
+                      CaptionML=[DEU=Cashflowplanung;
+                                 ENU=Cash Flow Forecast];
+                      Image=CashFlow }
+      { 1020    ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Poste&n;
+                                 ENU=E&ntries];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 850;
+                      RunPageLink=Cash Flow Forecast No.=FIELD(No.);
+                      Image=Entries }
+      { 1021    ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 868;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 1022    ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 848;
+                      RunPageLink=Table Name=CONST(Cash Flow Forecast),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 1023    ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 1024    ;2   ;Action    ;
+                      CaptionML=[DEU=Cashflowverfügb&arkeit nach Perioden;
+                                 ENU=CF &Availability by Periods];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 867;
+                      RunPageLink=No.=FIELD(No.);
+                      Image=ShowMatrix }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;Action    ;
+                      Name=CashFlowWorksheet;
+                      CaptionML=[DEU=Cashflowvorschlag;
+                                 ENU=Cash Flow Worksheet];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 841;
+                      Promoted=Yes;
+                      Image=Worksheet2;
+                      PromotedCategory=Process }
+      { 1025    ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Image=Print }
+      { 1026    ;2   ;Action    ;
+                      Name=CashFlowDateList;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Cashflow&datumsübersicht;
+                                 ENU=Cash Flow &Date List];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 CashFlowForecast@1002 : Record 840;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(CashFlowForecast);
+                                 CashFlowForecast.PrintRecords;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1001;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Datensatzes an.;
+                           ENU=Specifies the number of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 1002;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen weiteren Namen für den Cashflow für Suchvorgänge an.;
+                           ENU=Specifies an additional name for the cash flow for searching purposes.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Search Name";
+                Visible=FALSE }
+
+    { 1003;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Cashflowplanung an.;
+                           ENU=Specifies a description of the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1005;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung einer Planung an.;
+                           ENU=Specifies an additional description of a forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Description 2" }
+
+    { 1   ;2   ;Field     ;
+                Name=ShowInChart;
+                CaptionML=[DEU=In Diagramm im Rollencenter anzeigen;
+                           ENU=Show In Chart on Role Center];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetShowInChart }
+
+    { 1007;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Skonti, die in Posten und Belegen in der Cashflowplanung zugewiesen sind, einbezogen werden sollen.;
+                           ENU=Specifies if you want to include the cash discounts that are assigned in entries and documents in cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Consider Discount" }
+
+    { 1009;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Planung erstellt wurde.;
+                           ENU=Specifies the date that the forecast was created.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Creation Date" }
+
+    { 1011;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Benutzer an, der die Planung erstellt hat.;
+                           ENU=Specifies the user who created the forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created By" }
+
+    { 1013;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Startdatum fest, bis zu dem manuelle Zahlungen in die Cashflowplanung einbezogen werden sollen.;
+                           ENU=Specifies a starting date to which manual payments should be included in cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Manual Payments To";
+                Visible=FALSE }
+
+    { 1014;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bemerkung für den Datensatz an.;
+                           ENU=Specifies the comment for the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Comment;
+                Visible=FALSE }
+
+    { 1015;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen der Cashflowplanung verwendet wurde.;
+                           ENU=Specifies the code for the number series that was used to assign the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No. Series";
+                Visible=FALSE }
+
+    { 1016;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Startdatum fest, ab dem manuelle Zahlungen in die Cashflowplanung einbezogen werden sollen.;
+                           ENU=Specifies a starting date from which manual payments should be included in cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Manual Payments From";
+                Visible=FALSE }
+
+    { 1017;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Startdatum fest, ab dem Sie die Budgetwerte aus der Finanzbuchhaltung in der Cashflowplanung verwenden möchten.;
+                           ENU=Specifies the starting date from which you want to use the budget values from the general ledger in the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="G/L Budget From";
+                Visible=FALSE }
+
+    { 1010;2   ;Field     ;
+                ToolTipML=[DEU=Legt das letzte Datum fest, bis zu dem Sie die Budgetwerte aus der Finanzbuchhaltung in der Cashflowplanung verwenden möchten.;
+                           ENU=Specifies the last date to which you want to use the budget values from the general ledger in the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="G/L Budget To";
+                Visible=FALSE }
+
+    { 1019;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob Sie die Cashflow-Zahlungsbedingungen für die Cashflowplanung verwenden möchten. Die Cashflow-Zahlungsbedingungen setzen die standardmäßigen Zahlungsbedingungen außer Kraft, die Sie für Debitoren, Kreditoren und Aufträge definiert haben. Sie setzen zudem die Zahlungsbedingungen außer Kraft, die Sie manuell in Posten oder Belege eingegeben haben.;
+                           ENU=Specifies if you want to use cash flow payment terms for cash flow forecast. Cash flow payment terms overrule the standard payment terms that you have defined for customers, vendors, and orders. They also overrule the payment terms that you have manually entered on entries or documents.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Consider CF Payment Terms";
+                Visible=FALSE }
+
+    { 1027;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob das Skontotoleranzdatum einbezogen wird, wenn das Cashflowdatum berechnet wird. Falls das Kontrollkästchen gelöscht wird, werden das Fälligkeitsdatum oder das Skontodatum aus den Debitoren- und Kreditorenposten und aus dem Verkaufsauftrag oder der Bestellung verwendet.;
+                           ENU=Specifies if the payment discount tolerance date is considered when the cash flow date is calculated. If the check box is cleared, the due date or payment discount date from the customer and vendor ledger entries and the sales order or purchase order are used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Consider Pmt. Disc. Tol. Date";
+                Visible=FALSE }
+
+    { 1028;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Zahlungstoleranzbeträge aus den gebuchten Debitoren- und Kreditorenposten in der Cashflowplanung verwendet werden. Falls das Kontrollkästchen gelöscht wird, wird der Betrag ohne Zahlungstoleranzbetrag aus den Debitoren- und Kreditorenposten verwendet.;
+                           ENU=Specifies if the payment tolerance amounts from the posted customer and vendor ledger entries are used in the cash flow forecast. If the check box is cleared, the amount without any payment tolerance amount from the customer and vendor ledger entries are used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Consider Pmt. Tol. Amount";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1905906307;1;Part   ;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page840;
+                Visible=FALSE;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetSelection@1(VAR CashFlowAcc@1000 : Record 841);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(CashFlowAcc);
+    END;
+
+    PROCEDURE GetSelectionFilter@4() : Text;
+    VAR
+      CashFlowForecast@1001 : Record 840;
+      SelectionFilterManagement@1002 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(CashFlowForecast);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForCashFlow(CashFlowForecast));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

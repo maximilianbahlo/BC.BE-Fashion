@@ -1,0 +1,137 @@
+﻿OBJECT Page 560 Dimension Value List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Dimensionswerteübersicht;
+               ENU=Dimension Value List];
+    SourceTable=Table349;
+    DataCaptionExpr=GetFormCaption;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GLSetup.GET;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       NameIndent := 0;
+                       FormatLines;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                IndentationColumnName=NameIndent;
+                IndentationControls=Name;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Dimensionswert an.;
+                           ENU=Specifies the code for the dimension value.];
+                ApplicationArea=#Suite;
+                SourceExpr=Code;
+                Style=Strong;
+                StyleExpr=Emphasize }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen beschreibenden Namen für den Dimensionswert an.;
+                           ENU=Specifies a descriptive name for the dimension value.];
+                ApplicationArea=#Suite;
+                SourceExpr=Name;
+                Style=Strong;
+                StyleExpr=Emphasize }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zweck des Dimensionswerts an.;
+                           ENU=Specifies the purpose of the dimension value.];
+                SourceExpr="Dimension Value Type";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt ein Dimensionswerteintervall oder eine Liste von Dimensionswerten fest.;
+                           ENU=Specifies a dimension value interval or a list of dimension values.];
+                SourceExpr=Totaling;
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass Posten mit diesem Dimensionswert nicht gebucht werden können.;
+                           ENU=Specifies that entries with this dimension value cannot be posted.];
+                SourceExpr=Blocked;
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code fest, der für die Konsolidierung verwendet wird.;
+                           ENU=Specifies the code that is used for consolidation.];
+                SourceExpr="Consolidation Code";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1000 : Record 98;
+      Text000@1001 : TextConst 'DEU=Shortcutdimension %1;ENU=Shortcut Dimension %1';
+      Emphasize@19004235 : Boolean INDATASET;
+      NameIndent@19079073 : Integer INDATASET;
+
+    PROCEDURE GetSelectionFilter@4() : Text;
+    VAR
+      DimVal@1004 : Record 349;
+      SelectionFilterManagement@1001 : Codeunit 46;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(DimVal);
+      EXIT(SelectionFilterManagement.GetSelectionFilterForDimensionValue(DimVal));
+    END;
+
+    PROCEDURE SetSelection@3(VAR DimVal@1001 : Record 349);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(DimVal);
+    END;
+
+    LOCAL PROCEDURE GetFormCaption@1() : Text[250];
+    BEGIN
+      IF GETFILTER("Dimension Code") <> '' THEN
+        EXIT(GETFILTER("Dimension Code"));
+
+      IF GETFILTER("Global Dimension No.") = '1' THEN
+        EXIT(GLSetup."Global Dimension 1 Code");
+
+      IF GETFILTER("Global Dimension No.") = '2' THEN
+        EXIT(GLSetup."Global Dimension 2 Code");
+
+      EXIT(STRSUBSTNO(Text000,"Global Dimension No."));
+    END;
+
+    LOCAL PROCEDURE FormatLines@19039177();
+    BEGIN
+      Emphasize := "Dimension Value Type" <> "Dimension Value Type"::Standard;
+      NameIndent := Indentation;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

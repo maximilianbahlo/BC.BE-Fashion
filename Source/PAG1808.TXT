@@ -1,0 +1,745 @@
+﻿OBJECT Page 1808 Data Migration Wizard
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenmigration;
+               ENU=Data Migration];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table1800;
+    PageType=NavigatePage;
+    SourceTableTemporary=Yes;
+    ShowFilter=No;
+    OnInit=BEGIN
+             LoadTopBanners;
+           END;
+
+    OnOpenPage=BEGIN
+                 OnRegisterDataMigrator;
+                 IF FINDFIRST THEN;
+                 ResetWizardControls;
+                 ShowIntroStep;
+               END;
+
+    OnQueryClosePage=VAR
+                       AssistedSetup@1000 : Record 1803;
+                     BEGIN
+                       IF CloseAction = ACTION::OK THEN
+                         IF AssistedSetup.GetStatus(PAGE::"Data Migration Wizard") = AssistedSetup.Status::"Not Completed" THEN
+                           IF NOT CONFIRM(DataImportNotCompletedQst,FALSE) THEN
+                             ERROR('');
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 4       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 26      ;1   ;Action    ;
+                      Name=ActionOpenExtensionManagement;
+                      CaptionML=[DEU=Erweiterungsverwaltung öffnen;
+                                 ENU=Open Extension Management];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 2500;
+                      Visible=Step = Step::Intro;
+                      InFooterBar=Yes;
+                      Image=Setup }
+      { 21      ;1   ;Action    ;
+                      Name=ActionDownloadTemplate;
+                      CaptionML=[DEU=Vorlage herunterladen;
+                                 ENU=Download Template];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=DownloadTemplateVisible AND (Step = Step::Import);
+                      InFooterBar=Yes;
+                      Image=Table;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                               BEGIN
+                                 OnDownloadTemplate(Handled);
+                                 IF NOT Handled THEN
+                                   ERROR('');
+                               END;
+                                }
+      { 18      ;1   ;Action    ;
+                      Name=ActionDataMigrationSettings;
+                      CaptionML=[DEU=Einstellungen;
+                                 ENU=Settings];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=DataMigrationSettingsVisible AND (Step = Step::Import);
+                      InFooterBar=Yes;
+                      Image=Setup;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                               BEGIN
+                                 OnOpenSettings(Handled);
+                                 IF NOT Handled THEN
+                                   ERROR('');
+                               END;
+                                }
+      { 23      ;1   ;Action    ;
+                      Name=ActionOpenAdvancedApply;
+                      CaptionML=[DEU=Erweitert;
+                                 ENU=Advanced];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=OpenAdvancedApplyVisible AND (Step = Step::Apply);
+                      InFooterBar=Yes;
+                      Image=Apply;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                               BEGIN
+                                 OnOpenAdvancedApply(TempDataMigrationEntity,Handled);
+                                 CurrPage.DataMigrationEntities.PAGE.CopyToSourceTable(TempDataMigrationEntity);
+                                 IF NOT Handled THEN
+                                   ERROR('');
+                               END;
+                                }
+      { 24      ;1   ;Action    ;
+                      Name=ActionShowErrors;
+                      CaptionML=[DEU=Fehler anzeigen;
+                                 ENU=Show Errors];
+                      ApplicationArea=#Basic,#Suite;
+                      Visible=ShowErrorsVisible AND ((Step = Step::Done) OR (Step = Step::ShowPostingGroupDoneStep));
+                      InFooterBar=Yes;
+                      Image=ErrorLog;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                               BEGIN
+                                 OnShowErrors(Handled);
+                                 IF NOT Handled THEN
+                                   ERROR('');
+                               END;
+                                }
+      { 22      ;1   ;Separator  }
+      { 3       ;1   ;Action    ;
+                      Name=ActionBack;
+                      CaptionML=[DEU=Zurück;
+                                 ENU=Back];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=BackEnabled;
+                      InFooterBar=Yes;
+                      Image=PreviousRecord;
+                      OnAction=BEGIN
+                                 CASE Step OF
+                                   Step::Apply:
+                                     TempDataMigrationEntity.DELETEALL;
+                                 END;
+                                 NextStep(TRUE);
+                               END;
+                                }
+      { 2       ;1   ;Action    ;
+                      Name=ActionNext;
+                      CaptionML=[DEU=Weiter;
+                                 ENU=Next];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=NextEnabled;
+                      InFooterBar=Yes;
+                      Image=NextRecord;
+                      OnAction=VAR
+                                 Handled@1000 : Boolean;
+                                 ListOfAccounts@1001 : ARRAY [11] OF Code[20];
+                               BEGIN
+                                 CASE Step OF
+                                   Step::ChooseSource:
+                                     BEGIN
+                                       OnGetInstructions(Instructions,Handled);
+                                       IF NOT Handled THEN
+                                         ERROR('');
+                                     END;
+                                   Step::Import:
+                                     BEGIN
+                                       OnValidateSettings;
+                                       OnDataImport(Handled);
+                                       IF NOT Handled THEN
+                                         ERROR('');
+                                       OnSelectDataToApply(TempDataMigrationEntity,Handled);
+                                       CurrPage.DataMigrationEntities.PAGE.CopyToSourceTable(TempDataMigrationEntity);
+                                       TotalNoOfMigrationRecords := GetTotalNoOfMigrationRecords(TempDataMigrationEntity);
+                                       IF NOT Handled THEN
+                                         ERROR('');
+                                     END;
+                                   Step::Apply:
+                                     BEGIN
+                                       CurrPage.DataMigrationEntities.PAGE.CopyFromSourceTable(TempDataMigrationEntity);
+                                       OnApplySelectedData(TempDataMigrationEntity,Handled);
+                                       IF NOT Handled THEN
+                                         ERROR('');
+                                     END;
+                                   Step::AccountSetup1:
+                                     BEGIN
+                                       ListOfAccounts[1] := SalesAccount;
+                                       ListOfAccounts[2] := SalesCreditMemoAccount;
+                                       ListOfAccounts[3] := SalesLineDiscAccount;
+                                       ListOfAccounts[4] := SalesInvDiscAccount;
+                                       ListOfAccounts[5] := PurchAccount;
+                                       ListOfAccounts[6] := PurchCreditMemoAccount;
+                                       ListOfAccounts[7] := PurchLineDiscAccount;
+                                       ListOfAccounts[8] := PurchInvDiscAccount;
+                                       ListOfAccounts[9] := COGSAccount;
+                                       ListOfAccounts[10] := InventoryAdjmtAccount;
+                                       ListOfAccounts[11] := InventoryAccount;
+                                       OnGLPostingSetup(ListOfAccounts);
+                                     END;
+                                   Step::AccountSetup2:
+                                     BEGIN
+                                       ListOfAccounts[1] := ReceivablesAccount;
+                                       ListOfAccounts[2] := ServiceChargeAccount;
+                                       ListOfAccounts[3] := PayablesAccount;
+                                       ListOfAccounts[4] := PurchServiceChargeAccount;
+                                       OnCustomerVendorPostingSetup(ListOfAccounts);
+                                     END;
+                                 END;
+                                 NextStep(FALSE);
+                               END;
+                                }
+      { 1       ;1   ;Action    ;
+                      Name=ActionFinish;
+                      CaptionML=[DEU=Fertig stellen;
+                                 ENU=Finish];
+                      ApplicationArea=#Basic,#Suite;
+                      Enabled=FinishEnabled;
+                      InFooterBar=Yes;
+                      Image=Approve;
+                      OnAction=VAR
+                                 AssistedSetup@1001 : Record 1803;
+                               BEGIN
+                                 AssistedSetup.SetStatus(PAGE::"Data Migration Wizard",AssistedSetup.Status::Completed);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 96  ;1   ;Group     ;
+                Visible=TopBannerVisible AND NOT DoneVisible;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 97  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MediaRepositoryStandard.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 98  ;1   ;Group     ;
+                Visible=TopBannerVisible AND DoneVisible;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 99  ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=MediaRepositoryDone.Image;
+                Editable=FALSE;
+                ShowCaption=No }
+
+    { 8   ;1   ;Group     ;
+                Visible=IntroVisible;
+                GroupType=Group }
+
+    { 5   ;2   ;Group     ;
+                CaptionML=[DEU=Willkommen zur unterstützten Datenmigration;
+                           ENU=Welcome to the assisted Data Migration];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Sie können Daten aus anderen Finanzlösungen und anderen Datenquellen importieren, vorausgesetzt dass die entsprechende Erweiterung verfügbar ist, um die Konvertierung abzuwickeln. Zum Anzeigen einer Liste der verfügbaren Erweiterungen wählen Sie die Schaltfläche 'Erweiterungsverwaltung öffnen'.;
+                                     ENU=You can import data from other finance solutions and other data sources, provided that the corresponding extension is available to handle the conversion. To see a list of available extensions, choose the Open Extension Management button.] }
+
+    { 11  ;2   ;Group     ;
+                CaptionML=[DEU=Los geht's!;
+                           ENU=Let's go!];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um Ihre Datenquelle zu wählen.;
+                                     ENU=Choose Next to choose your data source.] }
+
+    { 56  ;1   ;Group     ;
+                Visible=ChooseSourceVisible;
+                GroupType=Group }
+
+    { 6   ;2   ;Group     ;
+                CaptionML=[DEU=Ihre Datenquelle wählen;
+                           ENU=Choose your data source];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Aus welcher Datenquelle möchten Sie Daten importieren?;
+                                     ENU=From which data source do you want to import data?] }
+
+    { 7   ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                TableRelation="Data Migrator Registration".Description;
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"Data Migrators",Rec) = ACTION::LookupOK THEN BEGIN
+                             Text := Description;
+                             CLEAR(DataMigrationSettingsVisible);
+                             OnHasSettings(DataMigrationSettingsVisible);
+                             EXIT;
+                           END;
+                         END;
+
+                ShowCaption=No }
+
+    { 12  ;1   ;Group     ;
+                Visible=ImportVisible;
+                GroupType=Group }
+
+    { 10  ;2   ;Group     ;
+                CaptionML=[DEU=Laden Sie Ihre Datendatei hoch.;
+                           ENU=Upload your data file.];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Befolgen Sie die folgenden Anweisungen:;
+                                     ENU=Follow these instructions:] }
+
+    { 15  ;3   ;Field     ;
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Instructions;
+                Editable=FALSE;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 20  ;2   ;Group     ;
+                CaptionML=[DEU=Einstellungen;
+                           ENU=Settings];
+                Visible=DataMigrationSettingsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Sie können die Importeinstellungen für diese Datenquelle ändern, indem Sie in den Aktionen unten 'Einstellungen' wählen.;
+                                     ENU=You can change the import settings for this data source by choosing Settings in the actions below.] }
+
+    { 17  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um die Datei auszuwählen, die Ihre Daten enthält.;
+                                     ENU=Choose Next to select the file containing your data.] }
+
+    { 14  ;1   ;Group     ;
+                Visible=ApplyVisible;
+                GroupType=Group }
+
+    { 19  ;2   ;Part      ;
+                Name=DataMigrationEntities;
+                CaptionML=[DEU=Wenden Sie Ihre importierten Daten an.;
+                           ENU=Apply your imported data.];
+                ApplicationArea=#Basic,#Suite;
+                PagePartID=Page1810;
+                PartType=Page }
+
+    { 13  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie 'Weiter', um mit der Anwendung Ihrer Daten zu beginnen.;
+                                     ENU=Choose Next to start applying your data.] }
+
+    { 49  ;1   ;Group     ;
+                CaptionML=[DEU=EINRICHTUNG DER BUCHUNGSGRUPPE;
+                           ENU=POSTING GROUP SETUP];
+                Visible=PostingGroupIntroVisible;
+                GroupType=Group }
+
+    { 48  ;2   ;Group     ;
+                CaptionML=[DEU=Willkommen bei der Einrichtung der Buchungsgruppe;
+                           ENU=Welcome to Posting Group Setup];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Sie können Ihre Buchungskonten einrichten, damit beim Buchen der Verkaufs- und Einkaufstransaktionen die richtigen Sachkonten verwendet werden.;
+                                     ENU=You can setup your posting accounts so when you post Sales and Purchase transactions they post to the correct General Ledger accounts] }
+
+    { 47  ;2   ;Group     ;
+                CaptionML=[DEU=Los geht's!;
+                           ENU=Let's go!];
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wählen Sie "Weiter", um Buchungskonten für Einkaufs- und Verkaufstransaktionen zu erstellen;
+                                     ENU=Choose Next to create Posting Accounts for Purchasing and Sales Transactions] }
+
+    { 46  ;1   ;Group     ;
+                Visible=FirstAccountSetupVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Auswählen, welche Konten beim Buchen verwendet werden sollen;
+                                     ENU=Select which accounts you want to use when posting] }
+
+    { 45  ;2   ;Field     ;
+                Name=Sales Account;
+                CaptionML=[DEU=Warenverkaufskonto;
+                           ENU=Sales Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SalesAccount;
+                TableRelation="G/L Account".No. }
+
+    { 44  ;2   ;Field     ;
+                Name=Sales Credit Memo Account;
+                CaptionML=[DEU=Verk.-Gutschriftskonto;
+                           ENU=Sales Credit Memo Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SalesCreditMemoAccount;
+                TableRelation="G/L Account".No. }
+
+    { 43  ;2   ;Field     ;
+                Name=Sales Line Disc. Account;
+                CaptionML=[DEU=Verk.-Zeilenrabattkonto;
+                           ENU=Sales Line Disc. Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SalesLineDiscAccount;
+                TableRelation="G/L Account".No. }
+
+    { 42  ;2   ;Field     ;
+                Name=Sales Inv. Disc. Account;
+                CaptionML=[DEU=Verk.-Rechnungsrabattkonto;
+                           ENU=Sales Inv. Disc. Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=SalesInvDiscAccount;
+                TableRelation="G/L Account".No. }
+
+    { 41  ;2   ;Field     ;
+                Name=.;
+                ApplicationArea=#Basic,#Suite;
+                Editable=FALSE;
+                HideValue=TRUE;
+                ShowCaption=No }
+
+    { 40  ;2   ;Field     ;
+                Name=Purch. Account;
+                CaptionML=[DEU=Wareneinkaufskonto;
+                           ENU=Purch. Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PurchAccount;
+                TableRelation="G/L Account".No. }
+
+    { 39  ;2   ;Field     ;
+                Name=Purch. Credit Memo Account;
+                CaptionML=[DEU=Eink.-Gutschriftskonto;
+                           ENU=Purch. Credit Memo Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PurchCreditMemoAccount;
+                TableRelation="G/L Account".No. }
+
+    { 38  ;2   ;Field     ;
+                Name=Purch. Line Disc. Account;
+                CaptionML=[DEU=Eink.-Zeilenrabattkonto;
+                           ENU=Purch. Line Disc. Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PurchLineDiscAccount;
+                TableRelation="G/L Account".No. }
+
+    { 37  ;2   ;Field     ;
+                Name=Purch. Inv. Disc. Account;
+                CaptionML=[DEU=Eink.-Rechnungsrabattkonto;
+                           ENU=Purch. Inv. Disc. Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PurchInvDiscAccount;
+                TableRelation="G/L Account".No. }
+
+    { 36  ;2   ;Field     ;
+                Name=..;
+                ApplicationArea=#Basic,#Suite;
+                Editable=FALSE;
+                HideValue=TRUE;
+                ShowCaption=No }
+
+    { 50  ;2   ;Group     ;
+                Visible=FirstAccountSetupVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Wenn Sie Artikel importieren, müssen die folgenden Konten eingegeben werden.;
+                                     ENU=When importing items, the following accounts need to be entered] }
+
+    { 35  ;2   ;Field     ;
+                Name=COGS Account;
+                CaptionML=[DEU=Lagerverbrauchskonto;
+                           ENU=COGS Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=COGSAccount;
+                TableRelation="G/L Account".No. }
+
+    { 34  ;2   ;Field     ;
+                Name=Inventory Adjmt. Account;
+                CaptionML=[DEU=Lagerkorrekturkonto;
+                           ENU=Inventory Adjmt. Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=InventoryAdjmtAccount;
+                TableRelation="G/L Account".No. }
+
+    { 1808;2   ;Field     ;
+                Name=Inventory Account;
+                CaptionML=[DEU=Lagerkonto;
+                           ENU=Inventory Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=InventoryAccount;
+                TableRelation="G/L Account".No. }
+
+    { 33  ;1   ;Group     ;
+                Visible=SecondAccountSetupVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Auswählen, welche Konten beim Buchen verwendet werden sollen;
+                                     ENU=Select which accounts you want to use when posting] }
+
+    { 32  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Debitoren;
+                                     ENU=Customers] }
+
+    { 31  ;2   ;Field     ;
+                Name=Receivables Account;
+                CaptionML=[DEU=Debitorensammelkonto;
+                           ENU=Receivables Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ReceivablesAccount;
+                TableRelation="G/L Account".No. }
+
+    { 30  ;2   ;Field     ;
+                Name=Service Charge Acc.;
+                CaptionML=[DEU=Servicegebührenkonto;
+                           ENU=Service Charge Acc.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ServiceChargeAccount;
+                TableRelation="G/L Account".No. }
+
+    { 29  ;2   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Kreditoren;
+                                     ENU=Vendors] }
+
+    { 28  ;2   ;Field     ;
+                Name=Payables Account;
+                CaptionML=[DEU=Kreditorensammelkonto;
+                           ENU=Payables Account];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PayablesAccount;
+                TableRelation="G/L Account".No. }
+
+    { 27  ;2   ;Field     ;
+                Name=Purch. Service Charge Acc.;
+                CaptionML=[DEU=Einkaufs-Servicegebührenkonto;
+                           ENU=Purch. Service Charge Acc.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PurchServiceChargeAccount;
+                TableRelation="G/L Account".No. }
+
+    { 9   ;1   ;Group     ;
+                Visible=DoneVisible;
+                GroupType=Group }
+
+    { 16  ;2   ;Group     ;
+                CaptionML=[DEU=Das war's schon!;
+                           ENU=That's it!];
+                Visible=NOT ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Ihre Daten wurden importiert.;
+                                     ENU=Your data has been imported.] }
+
+    { 25  ;2   ;Group     ;
+                CaptionML=[DEU=Import abgeschlossen mit Fehlern;
+                           ENU=Import completed with errors];
+                Visible=ShowErrorsVisible;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Beim Importieren Ihrer Daten sind Fehler aufgetreten. Weitere Details finden Sie in den Aktionen unten unter 'Fehler anzeigen'.;
+                                     ENU=There were errors during import of your data. For more details, choose Show Errors in the actions below.] }
+
+  }
+  CODE
+  {
+    VAR
+      TempDataMigrationEntity@1010 : TEMPORARY Record 1801;
+      MediaRepositoryStandard@1040 : Record 9400;
+      MediaRepositoryDone@1041 : Record 9400;
+      Step@1012 : 'Intro,ChooseSource,Import,Apply,Done,PostingGroupIntro,AccountSetup1,AccountSetup2,ShowPostingGroupDoneStep';
+      BackEnabled@1003 : Boolean;
+      NextEnabled@1004 : Boolean;
+      FinishEnabled@1005 : Boolean;
+      TopBannerVisible@1042 : Boolean;
+      IntroVisible@1006 : Boolean;
+      ChooseSourceVisible@1000 : Boolean;
+      ImportVisible@1007 : Boolean;
+      ApplyVisible@1008 : Boolean;
+      DoneVisible@1011 : Boolean;
+      DataImportNotCompletedQst@1001 : TextConst 'DEU=Die Datenmigration wurde nicht abgeschlossen.\\Möchten Sie den Vorgang wirklich beenden?;ENU=Data Migration has not been completed.\\Are you sure that you want to exit?';
+      DownloadTemplateVisible@1002 : Boolean;
+      DataMigrationSettingsVisible@1013 : Boolean;
+      OpenAdvancedApplyVisible@1014 : Boolean;
+      ShowErrorsVisible@1015 : Boolean;
+      PostingGroupIntroVisible@1019 : Boolean;
+      FirstAccountSetupVisible@1018 : Boolean;
+      SecondAccountSetupVisible@1017 : Boolean;
+      AccountSetupVisible@1034 : Boolean;
+      Instructions@1009 : Text;
+      TotalNoOfMigrationRecords@1016 : Integer;
+      SalesAccount@1033 : Code[20];
+      SalesCreditMemoAccount@1032 : Code[20];
+      SalesLineDiscAccount@1031 : Code[20];
+      SalesInvDiscAccount@1030 : Code[20];
+      PurchAccount@1029 : Code[20];
+      PurchCreditMemoAccount@1028 : Code[20];
+      PurchLineDiscAccount@1027 : Code[20];
+      PurchInvDiscAccount@1026 : Code[20];
+      COGSAccount@1025 : Code[20];
+      InventoryAdjmtAccount@1024 : Code[20];
+      InventoryAccount@1035 : Code[20];
+      ReceivablesAccount@1023 : Code[20];
+      ServiceChargeAccount@1022 : Code[20];
+      PayablesAccount@1021 : Code[20];
+      PurchServiceChargeAccount@1020 : Code[20];
+
+    LOCAL PROCEDURE NextStep@3(Backwards@1000 : Boolean);
+    BEGIN
+      ResetWizardControls;
+
+      IF Backwards THEN
+        Step := Step - 1
+      ELSE
+        Step := Step + 1;
+
+      CASE Step OF
+        Step::Intro:
+          ShowIntroStep;
+        Step::ChooseSource:
+          ShowChooseSourceStep;
+        Step::Import:
+          ShowImportStep;
+        Step::Apply:
+          ShowApplyStep;
+        Step::Done:
+          ShowDoneStep;
+        Step::PostingGroupIntro:
+          ShowPostingGroupIntroStep;
+        Step::AccountSetup1:
+          ShowFirstAccountStep;
+        Step::AccountSetup2:
+          ShowSecondAccountStep;
+        Step::ShowPostingGroupDoneStep:
+          ShowPostingGroupDoneStep;
+      END;
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ShowIntroStep@1();
+    BEGIN
+      IntroVisible := TRUE;
+      BackEnabled := FALSE;
+      PostingGroupIntroVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowChooseSourceStep@2();
+    BEGIN
+      ChooseSourceVisible := TRUE;
+    END;
+
+    LOCAL PROCEDURE ShowImportStep@4();
+    BEGIN
+      ImportVisible := TRUE;
+      OnHasTemplate(DownloadTemplateVisible);
+      OnHasSettings(DataMigrationSettingsVisible);
+    END;
+
+    LOCAL PROCEDURE ShowApplyStep@5();
+    BEGIN
+      ApplyVisible := TRUE;
+      NextEnabled := TotalNoOfMigrationRecords > 0;
+      OnHasAdvancedApply(OpenAdvancedApplyVisible);
+    END;
+
+    LOCAL PROCEDURE ShowDoneStep@6();
+    BEGIN
+      DoneVisible := TRUE;
+      NextEnabled := FALSE;
+      FinishEnabled := TRUE;
+      BackEnabled := FALSE;
+      OnPostingGroupSetup(AccountSetupVisible);
+      IF AccountSetupVisible THEN BEGIN
+        TempDataMigrationEntity.RESET;
+        TempDataMigrationEntity.SETRANGE("Table ID",15);
+        TempDataMigrationEntity.SETRANGE(Selected,TRUE);
+        IF TempDataMigrationEntity.FINDFIRST THEN BEGIN
+          DoneVisible := FALSE;
+          NextEnabled := TRUE;
+          FinishEnabled := FALSE;
+          NextStep(FALSE);
+        END;
+      END;
+      OnHasErrors(ShowErrorsVisible);
+    END;
+
+    LOCAL PROCEDURE ShowPostingGroupIntroStep@8();
+    BEGIN
+      DoneVisible := FALSE;
+      BackEnabled := FALSE;
+      NextEnabled := TRUE;
+      PostingGroupIntroVisible := TRUE;
+      FirstAccountSetupVisible := FALSE;
+      SecondAccountSetupVisible := FALSE;
+      FinishEnabled := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowFirstAccountStep@9();
+    BEGIN
+      DoneVisible := FALSE;
+      BackEnabled := FALSE;
+      NextEnabled := TRUE;
+      FirstAccountSetupVisible := TRUE;
+      SecondAccountSetupVisible := FALSE;
+      PostingGroupIntroVisible := FALSE;
+      FinishEnabled := FALSE;
+    END;
+
+    LOCAL PROCEDURE ShowSecondAccountStep@11();
+    BEGIN
+      DoneVisible := FALSE;
+      BackEnabled := TRUE;
+      NextEnabled := TRUE;
+      PostingGroupIntroVisible := FALSE;
+      FirstAccountSetupVisible := FALSE;
+      SecondAccountSetupVisible := TRUE;
+      FinishEnabled := FALSE;
+    END;
+
+    LOCAL PROCEDURE ResetWizardControls@10();
+    BEGIN
+      // Buttons
+      BackEnabled := TRUE;
+      NextEnabled := TRUE;
+      FinishEnabled := FALSE;
+      DownloadTemplateVisible := FALSE;
+      DataMigrationSettingsVisible := FALSE;
+      OpenAdvancedApplyVisible := FALSE;
+      ShowErrorsVisible := FALSE;
+      PostingGroupIntroVisible := FALSE;
+      FirstAccountSetupVisible := FALSE;
+      SecondAccountSetupVisible := FALSE;
+
+      // Tabs
+      IntroVisible := FALSE;
+      ChooseSourceVisible := FALSE;
+      ImportVisible := FALSE;
+      ApplyVisible := FALSE;
+      DoneVisible := FALSE;
+    END;
+
+    LOCAL PROCEDURE GetTotalNoOfMigrationRecords@7(VAR DataMigrationEntity@1000 : Record 1801) TotalCount : Integer;
+    BEGIN
+      IF DataMigrationEntity.FINDSET THEN
+        REPEAT
+          TotalCount += DataMigrationEntity."No. of Records";
+        UNTIL DataMigrationEntity.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE LoadTopBanners@40();
+    BEGIN
+      IF MediaRepositoryStandard.GET('AssistedSetup-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE)) AND
+         MediaRepositoryDone.GET('AssistedSetupDone-NoText-400px.png',FORMAT(CURRENTCLIENTTYPE))
+      THEN
+        TopBannerVisible := MediaRepositoryDone.Image.HASVALUE;
+    END;
+
+    LOCAL PROCEDURE ShowPostingGroupDoneStep@14();
+    BEGIN
+      DoneVisible := TRUE;
+      BackEnabled := FALSE;
+      NextEnabled := FALSE;
+      OnHasErrors(ShowErrorsVisible);
+      FinishEnabled := TRUE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

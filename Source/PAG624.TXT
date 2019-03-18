@@ -1,0 +1,288 @@
+﻿OBJECT Page 624 Unapply Vendor Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kred.-Postenausgleich aufheben;
+               ENU=Unapply Vendor Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table380;
+    DataCaptionExpr=Caption;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 InsertEntries;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 42      ;1   ;Action    ;
+                      Name=Unapply;
+                      CaptionML=[DEU=&Ausgleich aufheben;
+                                 ENU=&Unapply];
+                      ToolTipML=[DEU=Hebt die Auswahl eines oder mehrerer Posten auf, auf die dieser Datensatz nicht angewendet werden soll.;
+                                 ENU=Unselect one or more ledger entries that you want to unapply this record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=UnApply;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 VendEntryApplyPostedEntries@1000 : Codeunit 227;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   ERROR(Text010);
+                                 IF NOT CONFIRM(Text011,FALSE) THEN
+                                   EXIT;
+
+                                 VendEntryApplyPostedEntries.PostUnApplyVendor(DtldVendLedgEntry2,DocNo,PostingDate);
+                                 PostingDate := 0D;
+                                 DocNo := '';
+                                 DELETEALL;
+                                 MESSAGE(Text009);
+
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+      { 3       ;1   ;Action    ;
+                      Name=Preview;
+                      CaptionML=[DEU=Vorschau Ausgleich aufheben;
+                                 ENU=Preview Unapply];
+                      ToolTipML=[DEU=Zeigen Sie eine Vorschau der Darstellung nach dem Aufheben von mindestens einem Posten an.;
+                                 ENU=Preview how unapplying one or more ledger entries will look like.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=ViewPostedOrder;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 VendEntryApplyPostedEntries@1000 : Codeunit 227;
+                               BEGIN
+                                 IF ISEMPTY THEN
+                                   ERROR(Text010);
+
+                                 VendEntryApplyPostedEntries.PreviewUnapply(DtldVendLedgEntry2,DocNo,PostingDate);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 33  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 34  ;2   ;Field     ;
+                Name=DocuNo;
+                CaptionML=[DEU=Belegnr.;
+                           ENU=Document No.];
+                ToolTipML=[DEU=Gibt die Belegnummer an, die den Posten zugeordnet wird, die beim Klicken auf "Ausgleich aufheben" erstellt werden.;
+                           ENU=Specifies the document number that will be assigned to the entries that will be created when you click Unapply.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=DocNo }
+
+    { 35  ;2   ;Field     ;
+                Name=PostDate;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date];
+                ToolTipML=[DEU=Gibt das Buchungsdatum an, das den Sachposten zugeordnet wird, die beim Klicken auf Ausgleich aufheben erstellt werden.;
+                           ENU=Specifies the posting date that will be assigned to the general ledger entries that will be created when you click Unapply.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=PostingDate }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Buchungsdatum des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the posting date of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Postenart des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the entry type of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry Type" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Belegart des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the document type of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegnummer der Transaktion an, die den Posten erstellt hat.;
+                           ENU=Specifies the document number of the transaction that created the entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditorkontos an, in dem der Posten gebucht wird.;
+                           ENU=Specifies the number of the vendor account to which the entry is posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Vendor No." }
+
+    { 43  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, mit der der ursprüngliche Kreditorenposten erzeugt wurde.;
+                           ENU=Specifies the document type that the initial vendor ledger entry was created with.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Initial Document Type" }
+
+    { 40  ;2   ;Field     ;
+                CaptionML=[DEU=Ursprüngl. Belegnr.;
+                           ENU=Initial Document No.];
+                ToolTipML=[DEU=Gibt die Belegnummer an, für die der Posten aufgehoben wird.;
+                           ENU=Specifies the number of the document for which the entry is unapplied.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetDocumentNo }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den globalen Dimensionscode 1 des ursprünglichen Kreditorenpostens fest.;
+                           ENU=Specifies the Global Dimension 1 code of the initial vendor ledger entry.];
+                SourceExpr="Initial Entry Global Dim. 1";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den globalen Dimensionscode 2 des ursprünglichen Kreditorenpostens fest.;
+                           ENU=Specifies the Global Dimension 2 code of the initial vendor ledger entry.];
+                SourceExpr="Initial Entry Global Dim. 2";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code für die Währung fest, wenn es sich um einen Betrag in Fremdwährung handelt.;
+                           ENU=Specifies the code for the currency if the amount is in a foreign currency.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Betrag des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the amount of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Postens in MW an.;
+                           ENU=Specifies the amount of the entry in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Amount (LCY)" }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem der Ursprungsposten zur Zahlung fällig ist.;
+                           ENU=Specifies the date on which the initial entry is due for payment.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Initial Entry Due Date" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der den Posten erstellt hat.;
+                           ENU=Specifies the ID of the user who created the entry.];
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode an, der angibt, wo der Posten erzeugt wurde.;
+                           ENU=Specifies the source code that specifies where the entry was created.];
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ursachencode an, einen zusätzlichen Code, der Sie in die Lage versetzt, den Posten zu verfolgen.;
+                           ENU=Specifies the reason code, a supplementary source code that enables you to trace the entry.];
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postennummer des Kreditorenpostens an, zu dem dieser detaillierte Kreditorenposten erzeugt wurde.;
+                           ENU=Specifies the entry number of the vendor ledger entry that the detailed vendor ledger entry line was created for.];
+                SourceExpr="Vendor Ledger Entry No.";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Postennummer des detaillierten Kreditorenpostens fest.;
+                           ENU=Specifies the entry number of the detailed vendor ledger entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Entry No." }
+
+  }
+  CODE
+  {
+    VAR
+      DtldVendLedgEntry2@1004 : Record 380;
+      Vend@1005 : Record 23;
+      DocNo@1000 : Code[20];
+      PostingDate@1001 : Date;
+      VendLedgEntryNo@1002 : Integer;
+      Text009@1008 : TextConst 'DEU=Der Ausgleich für diese Posten wurde erfolgreich aufgehoben.;ENU=The entries were successfully unapplied.';
+      Text010@1003 : TextConst 'DEU=Es ist kein Ausgleich zum Aufheben vorhanden.;ENU=There is nothing to unapply.';
+      Text011@1006 : TextConst 'DEU=Zum Aufheben des Ausgleichs für diese Posten werden Korrekturposten gebucht.\Möchten Sie den Ausgleich der Posten aufheben?;ENU=To unapply these entries, correcting entries will be posted.\Do you want to unapply the entries?';
+
+    PROCEDURE SetDtldVendLedgEntry@4(EntryNo@1001 : Integer);
+    BEGIN
+      DtldVendLedgEntry2.GET(EntryNo);
+      VendLedgEntryNo := DtldVendLedgEntry2."Vendor Ledger Entry No.";
+      PostingDate := DtldVendLedgEntry2."Posting Date";
+      DocNo := DtldVendLedgEntry2."Document No.";
+      Vend.GET(DtldVendLedgEntry2."Vendor No.");
+    END;
+
+    LOCAL PROCEDURE InsertEntries@1();
+    VAR
+      DtldVendLedgEntry@1000 : Record 380;
+    BEGIN
+      IF DtldVendLedgEntry2."Transaction No." = 0 THEN BEGIN
+        DtldVendLedgEntry.SETCURRENTKEY("Application No.","Vendor No.","Entry Type");
+        DtldVendLedgEntry.SETRANGE("Application No.",DtldVendLedgEntry2."Application No.");
+      END ELSE BEGIN
+        DtldVendLedgEntry.SETCURRENTKEY("Transaction No.","Vendor No.","Entry Type");
+        DtldVendLedgEntry.SETRANGE("Transaction No.",DtldVendLedgEntry2."Transaction No.");
+      END;
+      DtldVendLedgEntry.SETRANGE("Vendor No.",DtldVendLedgEntry2."Vendor No.");
+      DELETEALL;
+      IF DtldVendLedgEntry.FIND('-') THEN
+        REPEAT
+          IF (DtldVendLedgEntry."Entry Type" <> DtldVendLedgEntry."Entry Type"::"Initial Entry") AND
+             NOT DtldVendLedgEntry.Unapplied
+          THEN BEGIN
+            Rec := DtldVendLedgEntry;
+            INSERT;
+          END;
+        UNTIL DtldVendLedgEntry.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetDocumentNo@7() : Code[20];
+    VAR
+      VendLedgEntry@1000 : Record 25;
+    BEGIN
+      IF VendLedgEntry.GET("Vendor Ledger Entry No.") THEN;
+      EXIT(VendLedgEntry."Document No.");
+    END;
+
+    LOCAL PROCEDURE Caption@5() : Text[100];
+    VAR
+      VendLedgEntry@1000 : Record 25;
+    BEGIN
+      EXIT(STRSUBSTNO(
+          '%1 %2 %3 %4',
+          Vend."No.",
+          Vend.Name,
+          VendLedgEntry.FIELDCAPTION("Entry No."),
+          VendLedgEntryNo));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

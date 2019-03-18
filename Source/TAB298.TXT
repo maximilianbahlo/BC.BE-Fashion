@@ -1,0 +1,184 @@
+﻿OBJECT Table 298 Issued Reminder Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Registrierte Mahnungszeile;
+               ENU=Issued Reminder Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Reminder No.        ;Code20        ;TableRelation="Issued Reminder Header";
+                                                   CaptionML=[DEU=Mahnungsnr.;
+                                                              ENU=Reminder No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Attached to Line No.;Integer       ;TableRelation="Issued Reminder Line"."Line No." WHERE (Reminder No.=FIELD(Reminder No.));
+                                                   CaptionML=[DEU=Gehört zu Zeilennr.;
+                                                              ENU=Attached to Line No.] }
+    { 4   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Sachkonto,Debitorenposten,Positionsgebühr";
+                                                                    ENU=" ,G/L Account,Customer Ledger Entry,Line Fee"];
+                                                   OptionString=[ ,G/L Account,Customer Ledger Entry,Line Fee] }
+    { 5   ;   ;Entry No.           ;Integer       ;TableRelation="Cust. Ledger Entry";
+                                                   OnLookup=BEGIN
+                                                              IF Type <> Type::"Customer Ledger Entry" THEN
+                                                                EXIT;
+                                                              IssuedReminderHeader.GET("Reminder No.");
+                                                              CustLedgEntry.SETCURRENTKEY("Customer No.");
+                                                              CustLedgEntry.SETRANGE("Customer No.",IssuedReminderHeader."Customer No.");
+                                                              IF CustLedgEntry.GET("Entry No.") THEN;
+                                                              PAGE.RUNMODAL(0,CustLedgEntry);
+                                                            END;
+
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   BlankZero=Yes }
+    { 6   ;   ;No. of Reminders    ;Integer       ;CaptionML=[DEU=Anzahl Mahnungen;
+                                                              ENU=No. of Reminders] }
+    { 7   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 8   ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 9   ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 10  ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 11  ;   ;Document No.        ;Code20        ;OnLookup=BEGIN
+                                                              IF Type <> Type::"Customer Ledger Entry" THEN
+                                                                EXIT;
+                                                              IssuedReminderHeader.GET("Reminder No.");
+                                                              CustLedgEntry.SETCURRENTKEY("Customer No.");
+                                                              CustLedgEntry.SETRANGE("Customer No.",IssuedReminderHeader."Customer No.");
+                                                              IF CustLedgEntry.GET("Entry No.") THEN;
+                                                              PAGE.RUNMODAL(0,CustLedgEntry);
+                                                            END;
+
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 12  ;   ;Description         ;Text100       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 13  ;   ;Original Amount     ;Decimal       ;CaptionML=[DEU=Ursprungsbetrag;
+                                                              ENU=Original Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCodeFromHeader }
+    { 14  ;   ;Remaining Amount    ;Decimal       ;CaptionML=[DEU=Restbetrag;
+                                                              ENU=Remaining Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCodeFromHeader }
+    { 15  ;   ;No.                 ;Code20        ;TableRelation=IF (Type=CONST(" ")) "Standard Text"
+                                                                 ELSE IF (Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Type=CONST(Line Fee)) "G/L Account";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 16  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCodeFromHeader }
+    { 17  ;   ;Interest Rate       ;Decimal       ;CaptionML=[DEU=Zinssatz;
+                                                              ENU=Interest Rate];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 18  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 19  ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MwSt. %;
+                                                              ENU=VAT %];
+                                                   DecimalPlaces=0:5 }
+    { 20  ;   ;VAT Calculation Type;Option        ;CaptionML=[DEU=MwSt.-Berechnungsart;
+                                                              ENU=VAT Calculation Type];
+                                                   OptionCaptionML=[DEU=Normale MwSt.,Erwerbsbesteuerung,Nur MwSt.,Verkaufssteuer;
+                                                                    ENU=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax];
+                                                   OptionString=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax }
+    { 21  ;   ;VAT Amount          ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag;
+                                                              ENU=VAT Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCodeFromHeader }
+    { 22  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+                                                   CaptionML=[DEU=Steuergruppencode;
+                                                              ENU=Tax Group Code] }
+    { 23  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group] }
+    { 24  ;   ;VAT Identifier      ;Code10        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+                                                              ENU=VAT Identifier];
+                                                   Editable=No }
+    { 25  ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Mahnungszeile,Nicht fällig,Vortext,Nachtext,Rundung,Abwarten,Zusätzliche Gebühr,Positionsgebühr;
+                                                                    ENU=Reminder Line,Not Due,Beginning Text,Ending Text,Rounding,On Hold,Additional Fee,Line Fee];
+                                                   OptionString=Reminder Line,Not Due,Beginning Text,Ending Text,Rounding,On Hold,Additional Fee,Line Fee }
+    { 26  ;   ;VAT Clause Code     ;Code10        ;TableRelation="VAT Clause";
+                                                   CaptionML=[DEU=MwSt.-Klauselcode;
+                                                              ENU=VAT Clause Code] }
+    { 27  ;   ;Applies-To Document Type;Option    ;CaptionML=[DEU=Ausgleich mit Belegtyp;
+                                                              ENU=Applies-To Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 28  ;   ;Applies-To Document No.;Code20     ;OnLookup=BEGIN
+                                                              IF Type <> Type::"Line Fee" THEN
+                                                                EXIT;
+                                                              IssuedReminderHeader.GET("Reminder No.");
+                                                              CustLedgEntry.SETCURRENTKEY("Customer No.");
+                                                              CustLedgEntry.SETRANGE("Customer No.",IssuedReminderHeader."Customer No.");
+                                                              CustLedgEntry.SETRANGE("Document Type","Applies-To Document Type");
+                                                              CustLedgEntry.SETRANGE("Document No.","Applies-To Document No.");
+                                                              IF CustLedgEntry.FINDLAST THEN;
+                                                              PAGE.RUNMODAL(0,CustLedgEntry);
+                                                            END;
+
+                                                   CaptionML=[DEU=Ausgleich mit Belegnr.;
+                                                              ENU=Applies-To Document No.] }
+    { 101 ;   ;System-Created Entry;Boolean       ;CaptionML=[DEU=Systembuchung;
+                                                              ENU=System-Created Entry];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Reminder No.,Line No.                   ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
+                                                   MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Reminder No.,Type,Line Type             ;SumIndexFields=Amount,VAT Amount,Remaining Amount;
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      IssuedReminderHeader@1000 : Record 297;
+      CustLedgEntry@1001 : Record 21;
+
+    PROCEDURE GetCurrencyCodeFromHeader@1() : Code[10];
+    VAR
+      IssuedReminderHeader@1000 : Record 297;
+    BEGIN
+      IF "Reminder No." = IssuedReminderHeader."No." THEN
+        EXIT(IssuedReminderHeader."Currency Code");
+
+      IF IssuedReminderHeader.GET("Reminder No.") THEN
+        EXIT(IssuedReminderHeader."Currency Code");
+
+      EXIT('');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

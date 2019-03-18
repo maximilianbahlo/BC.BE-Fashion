@@ -1,0 +1,141 @@
+﻿OBJECT Page 2108 O365 Outstanding Customer List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Debitoren;
+               ENU=Customers];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table18;
+    SourceTableView=SORTING(Name);
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5       ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Anzeigen;
+                                 ENU=View];
+                      ToolTipML=[DEU=Öffnet die Karte für den ausgewählten Datensatz.;
+                                 ENU=Open the card for the selected record.];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ViewDetails;
+                      RunPageMode=View;
+                      OnAction=VAR
+                                 O365SalesDocument@1000 : Record 2103;
+                               BEGIN
+                                 O365SalesDocument.SETRANGE(Posted,TRUE);
+                                 O365SalesDocument.SETFILTER("Outstanding Amount",'>0');
+                                 O365SalesDocument.SETFILTER("Sell-to Customer No.","No.");
+                                 O365SalesDocument.SetSortByDocDate;
+
+                                 PAGE.RUN(PAGE::"O365 Customer Sales Documents",O365SalesDocument);
+                               END;
+
+                      Gesture=None }
+      { 7       ;1   ;Action    ;
+                      Name=NewSalesInvoice;
+                      CaptionML=[DEU=Neue Rechnung;
+                                 ENU=New Invoice];
+                      ToolTipML=[DEU=Erstellt eine neue Rechnung für den Debitor.;
+                                 ENU=Create a new invoice for the customer.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewSalesInvoice;
+                      RunPageMode=Create;
+                      Scope=Repeater;
+                      OnAction=VAR
+                                 SalesHeader@1000 : Record 36;
+                               BEGIN
+                                 SalesHeader.INIT;
+                                 SalesHeader.VALIDATE("Document Type",SalesHeader."Document Type"::Invoice);
+                                 SalesHeader.VALIDATE("Sell-to Customer No.","No.");
+                                 SalesHeader.INSERT(TRUE);
+                                 COMMIT;
+
+                                 PAGE.RUN(PAGE::"O365 Sales Invoice",SalesHeader);
+                               END;
+
+                      Gesture=RightSwipe }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU="";
+                           ENU=""];
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an. Der Name wird auf allen Verkaufsbelegen für den Debitor angezeigt. Sie können bis zu 50 Zeichen, sowohl Ziffern als auch Buchstaben, eingeben.;
+                           ENU=Specifies the customer's name. This name will appear on all sales documents for the customer. You can enter a maximum of 50 characters, both numbers and letters.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer des Debitors an.;
+                           ENU=Specifies the customer's telephone number.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Phone No." }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson bei diesem Debitor an.;
+                           ENU=Specifies the name of the person you regularly contact when you do business with this customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Contact }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet. Dieser Wert wird auch als der Saldo des Debitors bezeichnet.;
+                           ENU=Specifies the payment amount that the customer owes for completed sales. This value is also known as the customer's balance.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance (LCY)";
+                OnDrillDown=BEGIN
+                              OpenCustomerLedgerEntries(FALSE);
+                            END;
+                             }
+
+    { 59  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt Zahlungen des Debitors an, die nach dem heutigen Datum überfällig sind.;
+                           ENU=Specifies payments from the customer that are overdue per today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance Due (LCY)";
+                OnDrillDown=BEGIN
+                              OpenCustomerLedgerEntries(TRUE);
+                            END;
+                             }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den gesamten Nettobetrag der Verkäufe an den Debitor in MW an.;
+                           ENU=Specifies the total net amount of sales to the customer in LCY.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales (LCY)" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

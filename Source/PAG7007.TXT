@@ -1,0 +1,130 @@
+﻿OBJECT Page 7007 Get Sales Price
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verkaufspreis holen;
+               ENU=Get Sales Price];
+    SourceTable=Table7002;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art des Verkaufspreises an, die bestimmt, ob der Preis für eine Einzelperson, eine Gruppe, alle Debitoren oder für eine Kampagne gilt.;
+                           ENU=Specifies the sales price type, which defines whether the price is for an individual, group, all customers, or a campaign.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales Type" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der zur Verkaufsart gehört.;
+                           ENU=Specifies the code that belongs to the Sales Type.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales Code" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Währung des Verkaufspreises an.;
+                           ENU=Specifies the code for the currency of the sales price.];
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikels an, für den der Verkaufspreis gilt.;
+                           ENU=Specifies the number of the item for which the sales price is valid.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Item No." }
+
+    { 29  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode für den Artikel an.;
+                           ENU=Specifies the variant code for the item.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einheitencode für den Verkaufspreis an, wenn Sie denselben Code auf der Artikelkarte angegeben haben.;
+                           ENU=Specifies the unit of measure code for the sales price, if you have specified the same code on the item card.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit of Measure Code" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erforderliche Mindestverkaufsmenge an, um den Verkaufspreis zu garantieren.;
+                           ENU=Specifies the minimum sales quantity required to warrant the sales price.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Minimum Quantity" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Verkaufspreis pro Einheit an.;
+                           ENU=Specifies the sales price per unit.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Unit Price" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem der Verkaufspreis gilt.;
+                           ENU=Specifies the date from which the sales price is valid.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Date" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Kalenderdatum an, an dem die Verkaufspreisvereinbarung endet.;
+                           ENU=Specifies the calendar date when the sales price agreement ends.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ending Date" }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der Verkaufspreis MwSt. enthält.;
+                           ENU=Specifies if the sales price includes VAT.];
+                SourceExpr="Price Includes VAT";
+                Visible=FALSE }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Rechnungsrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
+                           ENU=Specifies if an invoice discount will be calculated when the sales price is offered.];
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die MwSt.-Geschäftsbuchungsgruppe für Debitoren an, für die der Verkaufspreis (der MwSt. enthält) gelten soll.;
+                           ENU=Specifies the VAT business posting group for customers for whom you want the sales price (which includes VAT) to apply.];
+                SourceExpr="VAT Bus. Posting Gr. (Price)";
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob ein Zeilenrabatt berechnet wird, wenn der Verkaufspreis angeboten wird.;
+                           ENU=Specifies if a line discount will be calculated when the sales price is offered.];
+                SourceExpr="Allow Line Disc.";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

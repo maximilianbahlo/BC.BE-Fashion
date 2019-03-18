@@ -1,0 +1,78 @@
+﻿OBJECT Page 9824 Plans
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Pläne;
+               ENU=Plans];
+    LinksAllowed=No;
+    SourceTable=Table9004;
+    PageType=List;
+    ShowFilter=No;
+    ActionList=ACTIONS
+    {
+      { 10      ;    ;ActionContainer;
+                      Name=RelatedInformation;
+                      ActionContainerType=RelatedInformation }
+      { 8       ;1   ;Action    ;
+                      Name=PageUserGroupByPlan;
+                      CaptionML=[DEU=Benutzergruppe nach Plan;
+                                 ENU=User Group by Plan];
+                      ToolTipML=[DEU=Liste mit Benutzergruppen gefiltert nach Plan anzeigen;
+                                 ENU=View a list of user groups filtered by plan.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 9842;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Users;
+                      PromotedCategory=Process;
+                      RunPageMode=View }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Datensatzes an.;
+                           ENU=Specifies the name of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 4   ;0   ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5   ;1   ;Part      ;
+                Name=Users in Plan;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Plan ID=FIELD(Plan ID);
+                PagePartID=Page9823;
+                PartType=Page }
+
+    { 6   ;1   ;Part      ;
+                Name=User Groups in Plan;
+                ApplicationArea=#Basic,#Suite;
+                SubPageLink=Plan ID=FIELD(Plan ID);
+                PagePartID=Page9828;
+                PartType=Page }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,89 @@
+﻿OBJECT Page 5005359 Posted Phys. Invt. Order List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Geb. Inventurauftragsübersicht;
+               ENU=Posted Phys. Invt. Order List];
+    SourceTable=Table5005354;
+    PageType=List;
+    CardPageID=Posted Phys. Invt. Order;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140018 ;1   ;Action    ;
+                      Name=Navigate;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1903115606;1 ;Action    ;
+                      CaptionML=[DEU=Inventurauftragsdifferenz;
+                                 ENU=Phys. Inventory Order Diff.];
+                      RunObject=Report 5005350;
+                      Promoted=No;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Enthält die Nummer der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the No. of the table physical inventory order header.];
+                SourceExpr="No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Enthält die Beschreibung der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Description of the table physical inventory order header.];
+                SourceExpr=Description }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Enthält das Bestelldatum der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Order Date of the table physical inventory order header.];
+                SourceExpr="Order Date" }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Enthält das Buchungsdatum der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Posting Date of the table physical inventory order header.];
+                SourceExpr="Posting Date" }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Enthält die verantwortliche Person der Tabelle "Inventurauftragskopf".;
+                           ENU=Contains the Person Responsible of the table physical inventory order header.];
+                SourceExpr="Person Responsible" }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Enthält die Anzahl beendete Erfassungen.;
+                           ENU=Contains the No. Finished Recordings.];
+                SourceExpr="No. Finished Recordings" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

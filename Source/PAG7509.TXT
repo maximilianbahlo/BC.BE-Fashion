@@ -1,0 +1,57 @@
+﻿OBJECT Page 7509 Filter Items by Att. Phone
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikel nach Attribut filtern;
+               ENU=Filter Items by Attribute];
+    SourceTable=Table7506;
+    DataCaptionExpr='';
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnQueryClosePage=BEGIN
+                       SETRANGE(Value,'');
+                       DELETEALL;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Attributs an, nach dem gefiltert wird.;
+                           ENU=Specifies the name of the attribute to filter on.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Attribute;
+                TableRelation="Item Attribute".Name }
+
+    { 4   ;2   ;Field     ;
+                AssistEdit=Yes;
+                ToolTipML=[DEU="Gibt den Wert des Filters an. Sie können einzelne Werte oder Filterausdrücke verwenden, wie etwa >,<,>=,<=,|,& und 1..100.";
+                           ENU="Specifies the value of the filter. You can use single values or filter expressions, such as >,<,>=,<=,|,&, and 1..100."];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Value;
+                OnAssistEdit=BEGIN
+                               ValueAssistEdit;
+                             END;
+                              }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

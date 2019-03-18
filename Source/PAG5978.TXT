@@ -1,0 +1,478 @@
+﻿OBJECT Page 5978 Posted Service Invoice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Gebuchte Servicerechnung;
+               ENU=Posted Service Invoice];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5992;
+    PageType=Document;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 SetSecurityFilterOnRespCenter;
+               END;
+
+    OnFindRecord=BEGIN
+                   IF FIND(Which) THEN
+                     EXIT(TRUE);
+                   SETRANGE("No.");
+                   EXIT(FIND(Which));
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       DocExchStatusStyle := GetDocExchStatusStyle;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           DocExchStatusStyle := GetDocExchStatusStyle;
+                           DocExchStatusVisible := "Document Exchange Status" <> "Document Exchange Status"::"Not Sent";
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 55      ;1   ;ActionGroup;
+                      CaptionML=[DEU=R&echnung;
+                                 ENU=&Invoice];
+                      Image=Invoice }
+      { 8       ;2   ;Action    ;
+                      Name=Statistics;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 6033;
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 57      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5911;
+                      RunPageLink=Type=CONST(General),
+                                  Table Name=CONST(Service Invoice Header),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 89      ;2   ;Action    ;
+                      AccessByPermission=TableData 348=R;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                                 CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 34      ;2   ;Separator  }
+      { 35      ;2   ;Action    ;
+                      CaptionML=[DEU=Servicebele&gprotokoll;
+                                 ENU=Service Document Lo&g];
+                      Image=Log;
+                      OnAction=VAR
+                                 ServDocLog@1001 : Record 5912;
+                                 TempServDocLog@1000 : TEMPORARY Record 5912;
+                               BEGIN
+                                 TempServDocLog.RESET;
+                                 TempServDocLog.DELETEALL;
+
+                                 ServDocLog.RESET;
+                                 ServDocLog.SETRANGE("Document Type",ServDocLog."Document Type"::"Posted Invoice");
+                                 ServDocLog.SETRANGE("Document No.","No.");
+                                 IF ServDocLog.FINDSET THEN
+                                   REPEAT
+                                     TempServDocLog := ServDocLog;
+                                     TempServDocLog.INSERT;
+                                   UNTIL ServDocLog.NEXT = 0;
+
+                                 ServDocLog.RESET;
+                                 ServDocLog.SETRANGE("Document Type",ServDocLog."Document Type"::Order);
+                                 ServDocLog.SETRANGE("Document No.","Order No.");
+                                 IF ServDocLog.FINDSET THEN
+                                   REPEAT
+                                     TempServDocLog := ServDocLog;
+                                     TempServDocLog.INSERT;
+                                   UNTIL ServDocLog.NEXT = 0;
+
+                                 ServDocLog.RESET;
+                                 ServDocLog.SETRANGE("Document Type",ServDocLog."Document Type"::Invoice);
+                                 ServDocLog.SETRANGE("Document No.","Pre-Assigned No.");
+                                 IF ServDocLog.FINDSET THEN
+                                   REPEAT
+                                     TempServDocLog := ServDocLog;
+                                     TempServDocLog.INSERT;
+                                   UNTIL ServDocLog.NEXT = 0;
+
+                                 TempServDocLog.RESET;
+                                 TempServDocLog.SETCURRENTKEY("Change Date","Change Time");
+                                 TempServDocLog.ASCENDING(FALSE);
+
+                                 PAGE.RUN(0,TempServDocLog);
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=SendCustom;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Senden;
+                                 ENU=Send];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SendToMultiple;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ServiceInvHeader := Rec;
+                                 CurrPage.SETSELECTIONFILTER(ServiceInvHeader);
+                                 ServiceInvHeader.SendRecords;
+                               END;
+                                }
+      { 58      ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ServiceInvHeader);
+                                 ServiceInvHeader.PrintRecords(TRUE);
+                               END;
+                                }
+      { 59      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate;
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=ActivityLog;
+                      CaptionML=[DEU=Aktivitätsprotokoll;
+                                 ENU=Activity Log];
+                      Image=Log;
+                      OnAction=BEGIN
+                                 ShowActivityLog;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der gebuchten Rechnung an.;
+                           ENU=Specifies the number of the posted invoice.];
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf der Rechnung gehören.;
+                           ENU=Specifies the number of the customer who owns the items on the invoice.];
+                SourceExpr="Customer No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 96  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts beim Debitor an, an den Sie den Service geliefert haben.;
+                           ENU=Specifies the number of the contact at the customer to whom you shipped the service.];
+                SourceExpr="Contact No.";
+                Editable=FALSE }
+
+    { 61  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors auf der Servicerechnung an.;
+                           ENU=Specifies the name of the customer on the service invoice.];
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 63  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors auf der Rechnung an.;
+                           ENU=Specifies the address of the customer on the invoice.];
+                SourceExpr=Address;
+                Editable=FALSE }
+
+    { 65  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile in der Adresse an.;
+                           ENU=Specifies an additional line in the address.];
+                SourceExpr="Address 2";
+                Editable=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Post Code";
+                Editable=FALSE }
+
+    { 67  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr=City;
+                Editable=FALSE }
+
+    { 69  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Debitorenunternehmen an.;
+                           ENU=Specifies the name of the contact person at the customer company.];
+                SourceExpr="Contact Name";
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Rechnung gebucht wurde.;
+                           ENU=Specifies the date when the invoice was posted.];
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 11  ;2   ;Group     ;
+                Visible=DocExchStatusVisible;
+                GroupType=Group }
+
+    { 5   ;3   ;Field     ;
+                SourceExpr="Document Exchange Status";
+                Editable=FALSE;
+                StyleExpr=DocExchStatusStyle;
+                OnDrillDown=BEGIN
+                              DocExchStatusDrillDown;
+                            END;
+                             }
+
+    { 25  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem Sie den Servicebeleg erstellt haben.;
+                           ENU=Specifies the date when you created the service document.];
+                SourceExpr="Document Date";
+                Editable=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceauftrags an, aus dem die Rechnung gebucht wurde.;
+                           ENU=Specifies the number of the service order from which this invoice was posted.];
+                SourceExpr="Order No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 73  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicebelegs an, aus dem die gebuchte Rechnung erstellt wurde.;
+                           ENU=Specifies the number of the service document from which the posted invoice was created.];
+                SourceExpr="Pre-Assigned No.";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Verkäufers an, der mit der Rechnung verknüpft ist.;
+                           ENU=Specifies the code of the salesperson associated with the invoice.];
+                SourceExpr="Salesperson Code";
+                Editable=FALSE }
+
+    { 92  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt den Code der Zuständigkeitseinheit fest (z. B. ein Verteilungszentrum), die dem Debitor zugewiesen oder der Rechnung zugeordnet ist.;
+                           ENU=Specifies the code of the responsibility center (for example, a distribution center) assigned to the customer or associated with the invoice.];
+                SourceExpr="Responsibility Center";
+                Editable=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie häufig die Rechnung gedruckt wurde.;
+                           ENU=Specifies how many times the invoice has been printed.];
+                SourceExpr="No. Printed";
+                Editable=FALSE }
+
+    { 54  ;1   ;Part      ;
+                Name=ServInvLines;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5979 }
+
+    { 1905885101;1;Group  ;
+                CaptionML=[DEU=Fakturierung;
+                           ENU=Invoicing] }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, an den die Rechnung gesendet wurde.;
+                           ENU=Specifies the number of the customer to whom the invoice was sent.];
+                SourceExpr="Bill-to Customer No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 98  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kontakts an, an den Sie die Rechnung für die Lieferung senden.;
+                           ENU=Specifies the number of the contact to whom you send the invoice for the shipment.];
+                SourceExpr="Bill-to Contact No.";
+                Editable=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den Sie die Rechnung gesendet haben.;
+                           ENU=Specifies the name of the customer to whom you sent the invoice.];
+                SourceExpr="Bill-to Name";
+                Editable=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse des Debitors an.;
+                           ENU=Specifies the address of the customer.];
+                SourceExpr="Bill-to Address";
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
+                           ENU=Specifies an additional line of the address.];
+                SourceExpr="Bill-to Address 2";
+                Editable=FALSE }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Bill-to Post Code";
+                Editable=FALSE }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Debitorenadresse an.;
+                           ENU=Specifies the city of the customer address.];
+                SourceExpr="Bill-to City";
+                Editable=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson an, an die Sie die Rechnung gesendet haben.;
+                           ENU=Specifies the name of the contact person to whom you sent the invoice.];
+                SourceExpr="Bill-to Contact";
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der dieser Rechnung zugeordnet ist.;
+                           ENU=Specifies the dimension value code associated to this invoice.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Editable=FALSE }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Dimensionswertcode an, der dieser Rechnung zugeordnet ist.;
+                           ENU=Specifies the dimension value code associated to this invoice.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Editable=FALSE }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt das Datum fest, an dem die Rechnung zur Zahlung fällig ist.;
+                           ENU=Specifies the date when the invoice is due for payment.];
+                SourceExpr="Due Date";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 1906801201;1;Group  ;
+                CaptionML=[DEU=Lieferung;
+                           ENU=Shipping] }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Adresse des Debitors an.;
+                           ENU=Specifies the code of the customer' s address.];
+                SourceExpr="Ship-to Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an, an den der Service auf der Rechnung geliefert wurde.;
+                           ENU=Specifies the name of the customer to whom the service on the invoice was shipped.];
+                SourceExpr="Ship-to Name";
+                Editable=FALSE }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse an, an die der Service auf der Rechnung geliefert wurde.;
+                           ENU=Specifies the address to which the service on the invoice was shipped.];
+                SourceExpr="Ship-to Address";
+                Editable=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Zeile der Adresse an.;
+                           ENU=Specifies an additional line of the address.];
+                SourceExpr="Ship-to Address 2";
+                Editable=FALSE }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
+                           ENU=Specifies the postal code of the address.];
+                SourceExpr="Ship-to Post Code";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 44  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort der Adresse an.;
+                           ENU=Specifies the city of the address.];
+                SourceExpr="Ship-to City";
+                Editable=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Kontaktperson am Lagerort an, an den der Service ausgeliefert wurde.;
+                           ENU=Specifies the name of the contact person at the location where the service has been shipped to.];
+                SourceExpr="Ship-to Contact";
+                Editable=FALSE }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Lagerort an, wie etwa Lager oder Verteilungszentrum, von dem aus der Service geliefert wurde.;
+                           ENU=Specifies the location, such as warehouse or distribution center, from which the service was shipped.];
+                SourceExpr="Location Code";
+                Editable=FALSE }
+
+    { 1907468901;1;Group  ;
+                CaptionML=[DEU=Außenhandel;
+                           ENU=Foreign Trade] }
+
+    { 87  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge auf der Rechnung an.;
+                           ENU=Specifies the currency code for the amounts on the invoice.];
+                SourceExpr="Currency Code";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               ChangeExchangeRate.SetParameter("Currency Code","Currency Factor","Posting Date");
+                               ChangeExchangeRate.EDITABLE(FALSE);
+                               IF ChangeExchangeRate.RUNMODAL = ACTION::OK THEN BEGIN
+                                 "Currency Factor" := ChangeExchangeRate.GetParameter;
+                                 MODIFY;
+                               END;
+                               CLEAR(ChangeExchangeRate);
+                             END;
+                              }
+
+    { 52  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass die Rechnung Teil eines EU-Dreiecksgeschäfts war.;
+                           ENU=Specifies that the invoice was a part of an EU 3-party trade transaction.];
+                SourceExpr="EU 3-Party Trade";
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ServiceInvHeader@1000 : Record 5992;
+      ChangeExchangeRate@1001 : Page 511;
+      DocExchStatusStyle@1002 : Text;
+      DocExchStatusVisible@1003 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

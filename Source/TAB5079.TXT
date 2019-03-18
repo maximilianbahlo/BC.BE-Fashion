@@ -1,0 +1,250 @@
+﻿OBJECT Table 5079 Marketing Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1261=rimd;
+    CaptionML=[DEU=Marketing & Vertrieb Einr.;
+               ENU=Marketing Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Contact Nos.        ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Kontaktnummern;
+                                                              ENU=Contact Nos.] }
+    { 3   ;   ;Campaign Nos.       ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5071=R;
+                                                   CaptionML=[DEU=Kampagnennummern;
+                                                              ENU=Campaign Nos.] }
+    { 4   ;   ;Segment Nos.        ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Segmentnummern;
+                                                              ENU=Segment Nos.] }
+    { 5   ;   ;To-do Nos.          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Aufgabennummern;
+                                                              ENU=To-do Nos.] }
+    { 6   ;   ;Opportunity Nos.    ;Code10        ;TableRelation="No. Series";
+                                                   AccessByPermission=TableData 5090=R;
+                                                   CaptionML=[DEU=Verkaufschancennummern;
+                                                              ENU=Opportunity Nos.] }
+    { 7   ;   ;Bus. Rel. Code for Customers;Code10;TableRelation="Business Relation";
+                                                   CaptionML=[DEU=Geschäftsbez.-Code Debitoren;
+                                                              ENU=Bus. Rel. Code for Customers] }
+    { 8   ;   ;Bus. Rel. Code for Vendors;Code10  ;TableRelation="Business Relation";
+                                                   CaptionML=[DEU=Geschäftsbez.-Code Kreditoren;
+                                                              ENU=Bus. Rel. Code for Vendors] }
+    { 9   ;   ;Bus. Rel. Code for Bank Accs.;Code10;
+                                                   TableRelation="Business Relation";
+                                                   CaptionML=[DEU=Geschäftsbez.-Code Bankkonten;
+                                                              ENU=Bus. Rel. Code for Bank Accs.] }
+    { 22  ;   ;Inherit Salesperson Code;Boolean   ;InitValue=Yes;
+                                                   CaptionML=[DEU=Verkäufercode übernehmen;
+                                                              ENU=Inherit Salesperson Code] }
+    { 23  ;   ;Inherit Territory Code;Boolean     ;InitValue=Yes;
+                                                   CaptionML=[DEU=Gebietscode übernehmen;
+                                                              ENU=Inherit Territory Code] }
+    { 24  ;   ;Inherit Country/Region Code;Boolean;InitValue=Yes;
+                                                   CaptionML=[DEU=Länder-/Regionscode übernehmen;
+                                                              ENU=Inherit Country/Region Code] }
+    { 25  ;   ;Inherit Language Code;Boolean      ;InitValue=Yes;
+                                                   CaptionML=[DEU=Sprachcode übernehmen;
+                                                              ENU=Inherit Language Code] }
+    { 26  ;   ;Inherit Address Details;Boolean    ;InitValue=Yes;
+                                                   CaptionML=[DEU=Adressdetails übernehmen;
+                                                              ENU=Inherit Address Details] }
+    { 27  ;   ;Inherit Communication Details;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=Kommunikationsdetails übern.;
+                                                              ENU=Inherit Communication Details] }
+    { 28  ;   ;Default Salesperson Code;Code10    ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Standardverkäufercode;
+                                                              ENU=Default Salesperson Code] }
+    { 29  ;   ;Default Territory Code;Code10      ;TableRelation=Territory;
+                                                   CaptionML=[DEU=Standardgebietscode;
+                                                              ENU=Default Territory Code] }
+    { 30  ;   ;Default Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Standardländer-/-regionscode;
+                                                              ENU=Default Country/Region Code] }
+    { 31  ;   ;Default Language Code;Code10       ;TableRelation=Language;
+                                                   CaptionML=[DEU=Standardsprachcode;
+                                                              ENU=Default Language Code] }
+    { 33  ;   ;Default Sales Cycle Code;Code10    ;TableRelation="Sales Cycle";
+                                                   CaptionML=[DEU=Standardverkaufsprozesscode;
+                                                              ENU=Default Sales Cycle Code] }
+    { 35  ;   ;Attachment Storage Type;Option     ;CaptionML=[DEU=Dateianhang-Speicherungsart;
+                                                              ENU=Attachment Storage Type];
+                                                   OptionCaptionML=[DEU=Eingebettet,Extern;
+                                                                    ENU=Embedded,Disk File];
+                                                   OptionString=Embedded,Disk File }
+    { 36  ;   ;Attachment Storage Location;Text250;CaptionML=[DEU=Pfad für externe Speicherung;
+                                                              ENU=Attachment Storage Location] }
+    { 37  ;   ;Autosearch for Duplicates;Boolean  ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF "Autosearch for Duplicates" THEN
+                                                                  "Maintain Dupl. Search Strings" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Automatische Dublettenprüfung;
+                                                              ENU=Autosearch for Duplicates] }
+    { 38  ;   ;Search Hit %        ;Integer       ;InitValue=60;
+                                                   CaptionML=[DEU=Übereinstimmung %;
+                                                              ENU=Search Hit %];
+                                                   MinValue=1;
+                                                   MaxValue=100;
+                                                   NotBlank=Yes }
+    { 39  ;   ;Maintain Dupl. Search Strings;Boolean;
+                                                   InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF NOT "Maintain Dupl. Search Strings" THEN
+                                                                  "Autosearch for Duplicates" := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Index aktualisieren;
+                                                              ENU=Maintain Dupl. Search Strings];
+                                                   NotBlank=Yes }
+    { 50  ;   ;Mergefield Language ID;Integer     ;TableRelation="Windows Language";
+                                                   CaptionML=[DEU=Seriendruckfeld Sprach-ID;
+                                                              ENU=Mergefield Language ID];
+                                                   BlankZero=Yes }
+    { 51  ;   ;Def. Company Salutation Code;Code10;TableRelation=Salutation;
+                                                   CaptionML=[DEU=Vorg.-Unternehmensanredecode;
+                                                              ENU=Def. Company Salutation Code] }
+    { 52  ;   ;Default Person Salutation Code;Code10;
+                                                   TableRelation=Salutation;
+                                                   CaptionML=[DEU=Vorg.-Personenanredecode;
+                                                              ENU=Default Person Salutation Code] }
+    { 53  ;   ;Default Correspondence Type;Option ;CaptionML=[DEU=Vorg.-Korrespondenzart;
+                                                              ENU=Default Correspondence Type];
+                                                   OptionCaptionML=[DEU=" ,Brief,E-Mail,Fax";
+                                                                    ENU=" ,Hard Copy,Email,Fax"];
+                                                   OptionString=[ ,Hard Copy,Email,Fax] }
+    { 56  ;   ;Queue Folder Path   ;Text250       ;CaptionML=[DEU=Warteschlangenordnerpfad;
+                                                              ENU=Queue Folder Path];
+                                                   Editable=No }
+    { 57  ;   ;Queue Folder UID    ;BLOB          ;CaptionML=[DEU=Warteschlangenordner-UID;
+                                                              ENU=Queue Folder UID] }
+    { 59  ;   ;Storage Folder Path ;Text250       ;CaptionML=[DEU=Speicherordnerpfad;
+                                                              ENU=Storage Folder Path];
+                                                   Editable=No }
+    { 60  ;   ;Storage Folder UID  ;BLOB          ;CaptionML=[DEU=Speicherordner-UID;
+                                                              ENU=Storage Folder UID] }
+    { 67  ;   ;Default To-do Date Calculation;DateFormula;
+                                                   CaptionML=[DEU=Vorg.-Aufg.-Datumsberechnung;
+                                                              ENU=Default To-do Date Calculation] }
+    { 69  ;   ;Autodiscovery E-Mail Address;Text250;
+                                                   CaptionML=[DEU=AutoErmittlung für E-Mail-Adresse;
+                                                              ENU=Autodiscovery Email Address] }
+    { 70  ;   ;Email Batch Size    ;Integer       ;CaptionML=[DEU=E-Mail-Batchgröße;
+                                                              ENU=Email Batch Size];
+                                                   MinValue=0 }
+    { 71  ;   ;Exchange Service URL;Text250       ;CaptionML=[DEU=URL Exchange-Dienst;
+                                                              ENU=Exchange Service URL] }
+    { 72  ;   ;Exchange Account User Name;Text250 ;CaptionML=[DEU=Benutzername Exchange-Konto;
+                                                              ENU=Exchange Account User Name] }
+    { 73  ;   ;Exchange Account Password Key;GUID ;CaptionML=[DEU=Kennwortschlüssel Exchange-Konto;
+                                                              ENU=Exchange Account Password Key] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text010@1000 : TextConst 'DEU=Bei Ablage- und Speicherordner darf es sich nicht um den gleichen Ordner handeln. Wählen Sie einen anderen Ordner aus.;ENU=The queue and storage folders cannot be the same. Choose a different folder.';
+      ExchangeAccountNotConfiguredErr@1001 : TextConst 'DEU=Sie müssen ein Exchange-Konto für die E-Mail-Protokollierung einrichten.;ENU=You must set up an Exchange account for email logging.';
+
+    PROCEDURE SetQueueFolder@2(ExchangeFolder@1000 : Record 5320);
+    VAR
+      InStream@1001 : InStream;
+      OutStream@1002 : OutStream;
+    BEGIN
+      IF (ExchangeFolder.FullPath = "Storage Folder Path") AND (ExchangeFolder.FullPath <> '') THEN
+        ERROR(Text010);
+      IF (ExchangeFolder.ReadUniqueID = GetStorageFolderUID) AND ExchangeFolder."Unique ID".HASVALUE THEN
+        ERROR(Text010);
+
+      "Queue Folder Path" := ExchangeFolder.FullPath;
+
+      ExchangeFolder."Unique ID".CREATEINSTREAM(InStream);
+      "Queue Folder UID".CREATEOUTSTREAM(OutStream);
+      COPYSTREAM(OutStream,InStream);
+      MODIFY;
+    END;
+
+    PROCEDURE SetStorageFolder@3(ExchangeFolder@1000 : Record 5320);
+    VAR
+      InStream@1001 : InStream;
+      OutStream@1002 : OutStream;
+    BEGIN
+      IF (ExchangeFolder.FullPath = "Queue Folder Path") AND (ExchangeFolder.FullPath <> '') THEN
+        ERROR(Text010);
+      IF (ExchangeFolder.ReadUniqueID = GetQueueFolderUID) AND ExchangeFolder."Unique ID".HASVALUE THEN
+        ERROR(Text010);
+
+      "Storage Folder Path" := ExchangeFolder.FullPath;
+
+      ExchangeFolder."Unique ID".CREATEINSTREAM(InStream);
+      "Storage Folder UID".CREATEOUTSTREAM(OutStream);
+      COPYSTREAM(OutStream,InStream);
+      MODIFY;
+    END;
+
+    PROCEDURE GetQueueFolderUID@7() Return : Text;
+    VAR
+      Stream@1000 : InStream;
+    BEGIN
+      CALCFIELDS("Queue Folder UID");
+      "Queue Folder UID".CREATEINSTREAM(Stream);
+      Stream.READTEXT(Return);
+    END;
+
+    PROCEDURE GetStorageFolderUID@8() Return : Text;
+    VAR
+      Stream@1000 : InStream;
+    BEGIN
+      CALCFIELDS("Storage Folder UID");
+      "Storage Folder UID".CREATEINSTREAM(Stream);
+      Stream.READTEXT(Return);
+    END;
+
+    PROCEDURE SetExchangeAccountPassword@4(PasswordText@1001 : Text);
+    VAR
+      ServicePassword@1000 : Record 1261;
+    BEGIN
+      IF ISNULLGUID("Exchange Account Password Key") OR NOT ServicePassword.GET("Exchange Account Password Key") THEN BEGIN
+        ServicePassword.SavePassword(PasswordText);
+        ServicePassword.INSERT(TRUE);
+        "Exchange Account Password Key" := ServicePassword.Key;
+      END ELSE BEGIN
+        ServicePassword.SavePassword(PasswordText);
+        ServicePassword.MODIFY;
+      END;
+    END;
+
+    PROCEDURE CreateExchangeAccountCredentials@5(VAR WebCredentials@1000 : DotNet "'Microsoft.Exchange.WebServices, Version=15.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Exchange.WebServices.Data.WebCredentials");
+    VAR
+      ServicePassword@1001 : Record 1261;
+    BEGIN
+      IF "Exchange Account User Name" = '' THEN
+        ERROR(ExchangeAccountNotConfiguredErr);
+      IF ISNULLGUID("Exchange Account Password Key") OR NOT ServicePassword.GET("Exchange Account Password Key") THEN
+        ERROR(ExchangeAccountNotConfiguredErr);
+
+      WebCredentials := WebCredentials.WebCredentials("Exchange Account User Name",ServicePassword.GetPassword);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

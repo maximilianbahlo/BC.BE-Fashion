@@ -1,0 +1,257 @@
+﻿OBJECT Page 6036 Service Lines Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    LinksAllowed=No;
+    SourceTable=Table5902;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       StyleIsStrong := IsFirstDocLine;
+                       DocumentNoHideValue := NOT IsFirstDocLine;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 94  ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die mit dieser Zeile verbundene Serviceauftragsnummer an.;
+                           ENU=Specifies the service order number associated with this line.];
+                SourceExpr="Document No.";
+                HideValue=DocumentNoHideValue;
+                Style=Strong;
+                StyleExpr=StyleIsStrong }
+
+    { 86  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Rechnung erhält.;
+                           ENU=Specifies the number of the customer who receives the invoice.];
+                SourceExpr="Bill-to Customer No.";
+                Visible=FALSE }
+
+    { 92  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an, dem die Artikel auf dem Serviceauftrag gehören.;
+                           ENU=Specifies the number of the customer who owns the items to be serviced under the service order.];
+                SourceExpr="Customer No.";
+                Visible=FALSE }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Typ der Servicezeile an.;
+                           ENU=Specifies the type of the service line.];
+                SourceExpr=Type }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer eines Artikels, ein Sachkonto, einen Ressourcencode oder Standardtext an.;
+                           ENU=Specifies the number of an item, general ledger account, resource code, cost, or standard text.];
+                SourceExpr="No." }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code einer Varianteneinrichtung für den Artikel in dieser Zeile an.;
+                           ENU=Specifies a code of a variant set up for the item on this line.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 62  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Artikel ein Katalogartikel ist.;
+                           ENU=Specifies that the item is a nonstock item.];
+                SourceExpr=Nonstock;
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung eines Artikels, einer Ressource, der Kosten oder des Standardtextes in der Zeile an.;
+                           ENU=Specifies the description of an item, resource, cost, or a standard text on the line.];
+                SourceExpr=Description }
+
+    { 50  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code an, der erklärt, warum der Artikel zurückgesendet wurde.;
+                           ENU=Specifies the code explaining why the item was returned.];
+                SourceExpr="Return Reason Code";
+                Visible=FALSE }
+
+    { 100 ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge in dieser Zeile an.;
+                           ENU=Specifies the currency code for the amounts on this line.];
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die Artikel entnommen und wo sie erfasst werden sollen.;
+                           ENU=Specifies the inventory location from where the items on the line should be taken and where they should be registered.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 76  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der den Lagerplatz beschreibt.;
+                           ENU=Specifies a code that describes the bin.];
+                SourceExpr="Bin Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Shortcutdimension 1 an, die im Feld "Shortcutdimensionscode 1" im Fenster "Finanzbuchhaltung Einrichtung" definiert ist.;
+                           ENU=Specifies the code of the Shortcut Dimension 1, which is defined in the Shortcut Dimension 1 Code field in the General Ledger Setup window.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Shortcutdimension 2 an, die im Feld "Shortcutdimensionscode 2" im Fenster "Finanzbuchhaltung Einrichtung" festgelegt ist.;
+                           ENU=Specifies the code of the Shortcut Dimension 2, which is specified in the Shortcut Dimension 2 Code field in the General Ledger Setup window.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code einer Einheit des Artikels, der Ressourcenzeit oder der Kosten in dieser Zeile an.;
+                           ENU=Specifies the code of one unit of measure of the item, resource time, or cost on this line.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Anzahl der Artikeleinheiten, Arbeitsstunden, Kosten in der Servicezeile an.;
+                           ENU=Specifies the number of item units, resource hours, cost on the service line.];
+                BlankZero=Yes;
+                SourceExpr=Quantity }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Einheit für den Artikel, die Ressource oder die Kosten in der Zeile an.;
+                           ENU=Specifies the name of the unit of measure for the item, resource or cost on the line.];
+                SourceExpr="Unit of Measure";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Kosten pro Artikeleinheit, Ressource oder der Kosten in der Zeile an.;
+                           ENU=Specifies the cost per item unit, resource, or cost on the line.];
+                SourceExpr="Unit Cost (LCY)";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rabatt an, der für bestimmte Gruppen, Artikel oder eine Kombination daraus definiert ist.;
+                           ENU=Specifies the discount defined for a particular group, item, or combination of the two.];
+                BlankNumbers=DontBlank;
+                BlankZero=Yes;
+                SourceExpr="Line Discount %" }
+
+    { 40  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Betrag des Rabatts an, der für diese Zeile berechnet wurde.;
+                           ENU=Specifies the amount of discount calculated for this line.];
+                SourceExpr="Line Discount Amount";
+                Visible=FALSE }
+
+    { 42  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass der Rechnungsrabatt für die Zeile berechnet wird.;
+                           ENU=Specifies that the invoice discount will be calculated for the line.];
+                SourceExpr="Allow Invoice Disc.";
+                Visible=FALSE }
+
+    { 80  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Rechnungsrabattbetrag an, der in der Zeile berechnet wurde.;
+                           ENU=Specifies the invoice discount amount that is calculated on the line.];
+                SourceExpr="Inv. Discount Amount";
+                Visible=FALSE }
+
+    { 74  ;2   ;Field     ;
+                ToolTipML=[DEU=Dieses Feld enthält den Servicepreiskorrekturgruppencode, der für diese Zeile gültig ist.;
+                           ENU=Specifies the service price adjustment group code that applies to this line.];
+                SourceExpr="Serv. Price Adjmt. Gr. Code";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer dieses Vertrags an, wenn der Serviceauftrag von einem Servicevertrag stammt.;
+                           ENU=Specifies the number of the contract, if the service order originated from a service contract.];
+                SourceExpr="Contract No.";
+                Visible=FALSE }
+
+    { 70  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die entsprechende Lieferungsnummer aus der Übersicht der gebuchten Lieferungen an.;
+                           ENU=Specifies the number of the correspondent shipment in the posted shipment list.];
+                SourceExpr="Shipment No.";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Serviceartikels an, der mit dieser Servicezeile verknüpft ist.;
+                           ENU=Specifies the service item number linked to this service line.];
+                SourceExpr="Service Item No.";
+                Visible=FALSE }
+
+    { 78  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicepostens an, mit dem diese Zeile ausgeglichen wird.;
+                           ENU=Specifies the service ledger entry number this line is applied to.];
+                SourceExpr="Appl.-to Service Entry";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikelpostens an, mit dem diese Servicezeile ausgeglichen wird.;
+                           ENU=Specifies the item ledger entry number that the service line is applied from.];
+                SourceExpr="Appl.-from Item Entry";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Artikelposten an, auf den Sie diese Zeile anwenden möchten.;
+                           ENU=Specifies an item ledger entry to which you want to apply this line.];
+                SourceExpr="Appl.-to Item Entry";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Projekts an, zu dem der Serviceauftrag gehört.;
+                           ENU=Specifies the number of the job corresponding to the service order.];
+                SourceExpr="Job No.";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, welcher Projektaufgabe dieser Artikel, diese Ressource, dieser Einstandspreis oder dieses Sachkonto zugeordnet wird.;
+                           ENU=Specifies to which job task this item, resource, cost, or general ledger account will be assigned to.];
+                SourceExpr="Job Task No.";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Art der Buchungsblattzeile an, die in der Tabelle "Projektplanungszeile" aus dieser Zeile erstellt wird.;
+                           ENU=Specifies the type of journal line that is created in the Job Planning Line table from this line.];
+                SourceExpr="Job Line Type";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      TempServLine@1000 : TEMPORARY Record 5902;
+      StyleIsStrong@1001 : Boolean INDATASET;
+      DocumentNoHideValue@1002 : Boolean INDATASET;
+
+    LOCAL PROCEDURE IsFirstDocLine@2() : Boolean;
+    VAR
+      ServLine@1000 : Record 5902;
+    BEGIN
+      TempServLine.RESET;
+      TempServLine.COPYFILTERS(Rec);
+      TempServLine.SETRANGE("Document Type","Document Type");
+      TempServLine.SETRANGE("Document No.","Document No.");
+      IF NOT TempServLine.FINDFIRST THEN BEGIN
+        ServLine.COPYFILTERS(Rec);
+        ServLine.SETRANGE("Document Type","Document Type");
+        ServLine.SETRANGE("Document No.","Document No.");
+        IF NOT ServLine.FINDFIRST THEN
+          EXIT(FALSE);
+        TempServLine := ServLine;
+        TempServLine.INSERT;
+      END;
+      IF "Line No." = TempServLine."Line No." THEN
+        EXIT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

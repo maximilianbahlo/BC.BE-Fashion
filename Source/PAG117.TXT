@@ -1,0 +1,177 @@
+﻿OBJECT Page 117 Item Registers
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Artikeljournale;
+               ENU=Item Registers];
+    SourceTable=Table46;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 18      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Journal;
+                                 ENU=&Register];
+                      Image=Register }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Artikelposten;
+                                 ENU=Item Ledger];
+                      ToolTipML=[DEU=Zeigen Sie die Artikelposten an, die zum aktuellen Journalposten geführt haben.;
+                                 ENU=View the item ledger entries that resulted in the current register entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 245;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemLedger;
+                      PromotedCategory=Process }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=&Inventurposten;
+                                 ENU=Phys. Invent&ory Ledger];
+                      ToolTipML=[DEU=Zeigen Sie die Inventurposten an, die zum aktuellen Journalposten geführt haben.;
+                                 ENU=View the physical inventory ledger entries that resulted in the current register entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 390;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PhysicalInventoryLedger;
+                      PromotedCategory=Process }
+      { 30      ;2   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries];
+                      ToolTipML=[DEU=Zeigen Sie die Artikelwertposten an, die zum aktuellen Journalposten geführt haben.;
+                                 ENU=View the item value entries that resulted in the current register entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 5800;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ValueLedger;
+                      PromotedCategory=Process }
+      { 40      ;2   ;Action    ;
+                      CaptionML=[DEU=Kapa&zitätsposten;
+                                 ENU=&Capacity Ledger];
+                      ToolTipML=[DEU=Zeigen Sie die Kapazitätsposten an, die zum aktuellen Journalposten geführt haben.;
+                                 ENU=View the capacity ledger entries that resulted in the current register entry.];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Codeunit 5835;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CapacityLedger;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Artikeljournals an.;
+                           ENU=Specifies the number of the item register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Posten im Journal gebucht wurden.;
+                           ENU=Specifies the date when the entries in the register were posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Creation Date" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Benutzers an, der die Posten gebucht und das Artikeljournal erstellt hat.;
+                           ENU=Specifies the ID of the user who posted the entries and created the item register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="User ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Herkunftscode für die Posten im Journal an.;
+                           ENU=Specifies the source code for the entries in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Source Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Artikel Buch.-Blatts an, aus dem die Posten gebucht wurden.;
+                           ENU=Specifies the name of the item journal that the entries were posted from.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Journal Batch Name" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Artikelposten Lfd. Nr. im Journal an.;
+                           ENU=Specifies the first item entry number in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="From Entry No." }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Artikelposten Lfd. Nr. im Journal an.;
+                           ENU=Specifies the last item entry number in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="To Entry No." }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Inventurpostennummer im Journal an.;
+                           ENU=Specifies the first physical inventory ledger entry number in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="From Phys. Inventory Entry No." }
+
+    { 23  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Inventurpostennummer im Journal an.;
+                           ENU=Specifies the last physical inventory ledger entry number in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="To Phys. Inventory Entry No." }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Wertpostennummer im Journal an.;
+                           ENU=Specifies the first value entry number in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="From Value Entry No." }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Wertpostennummer in diesem Journal an.;
+                           ENU=Specifies the last value entry number in this register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="To Value Entry No." }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erste Kapazitätspostennummer im Journal an.;
+                           ENU=Specifies the first capacity entry number in the register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="From Capacity Entry No." }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die letzte Kapazitätspostennummer in diesem Journal an.;
+                           ENU=Specifies the last capacity ledger entry number in this register.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="To Capacity Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

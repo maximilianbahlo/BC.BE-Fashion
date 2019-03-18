@@ -1,0 +1,189 @@
+﻿OBJECT Page 11017 Sales VAT Adv. Notif. List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=USt.-Voranmeldungsübersicht;
+               ENU=Sales VAT Adv. Notification List];
+    SourceTable=Table11011;
+    PageType=List;
+    CardPageID=Sales VAT Adv. Notif. Card;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140018 ;1   ;ActionGroup;
+                      CaptionML=[DEU=U&msatzsteuervoranmeldung;
+                                 ENU=S&ales VAT Adv. Notification] }
+      { 1140020 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=MwSt.-Übertragungsprotokollposten;
+                                 ENU=VAT Transmission Log Entries];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 11018;
+                      RunPageView=SORTING(Sales VAT Adv. Notif. No.);
+                      RunPageLink=Sales VAT Adv. Notif. No.=FIELD(No.);
+                      Image=ElectronicRegister }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1140021 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 1140022 ;2   ;Action    ;
+                      Name=CreateXMLFile;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=XML-Datei &erstellen;
+                                 ENU=&Create XML-File];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=ElectronicDoc;
+                      OnAction=VAR
+                                 SalesVATAdvNotif@1140000 : Record 11011;
+                               BEGIN
+                                 SalesVATAdvNotif.SETRANGE("No.","No.");
+                                 REPORT.RUNMODAL(REPORT::"Create XML-File VAT Adv.Notif.",TRUE,FALSE,SalesVATAdvNotif);
+                               END;
+                                }
+      { 1140023 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&XML-Datei übertragen;
+                                 ENU=Transmit &XML-File];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=TransmitElectronicDoc;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Sales VAT Adv. Notif.-Transmit",Rec);
+                               END;
+                                }
+      { 1140024 ;2   ;Action    ;
+                      Name=DeleteXMLFile;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=XML-Datei &löschen;
+                                 ENU=&Delete XML-File];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 DeleteXMLSubDoc;
+                               END;
+                                }
+      { 1140025 ;2   ;Separator  }
+      { 1140026 ;2   ;Action    ;
+                      CaptionML=[DEU=&Vorschau;
+                                 ENU=P&review];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 474;
+                      RunPageLink=Statement Template Name=FIELD(Statement Template Name),
+                                  Name=FIELD(Statement Name);
+                      Image=Report }
+      { 1140027 ;2   ;Separator  }
+      { 1140028 ;2   ;Action    ;
+                      Name=Print;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Drucken;
+                                 ENU=Print];
+                      ApplicationArea=#Basic,#Suite;
+                      Image=Print;
+                      OnAction=BEGIN
+                                 VATStmtName.GET("Statement Template Name","Statement Name");
+                                 ReportPrint.PrintVATStmtName(VATStmtName);
+                               END;
+                                }
+      { 1140029 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=&MwSt. abrechnen und buchen;
+                                 ENU=Calc. and Post &VAT Settlement];
+                      RunObject=Report 20;
+                      Image=SettleOpenTransactions }
+      { 1140030 ;2   ;Action    ;
+                      Name=SalesVATAdvNotAccProof;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=UVA &Kontennachweis;
+                                 ENU=Sales VAT &Adv. Not. Acc. Proof];
+                      ApplicationArea=#Basic,#Suite;
+                      OnAction=BEGIN
+                                 VATStmtName.SETFILTER(Name,"Statement Name");
+                                 VATStmtName.FINDFIRST;
+                                 VATStmtName.SETRECFILTER;
+                                 REPORT.RUN(REPORT::"Sales VAT Adv. Not. Acc. Proof",TRUE,FALSE,VATStmtName);
+                               END;
+                                }
+      { 1140031 ;1   ;Action    ;
+                      Name=Show;
+                      CaptionML=[DEU=An&zeigen;
+                                 ENU=&Show];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=View;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Show;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt die Umsatzsteuer-Voranmeldungsnummer an.;
+                           ENU=Specifies the sales VAT advance notification number.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Umsatzsteuervoranmeldung an.;
+                           ENU=Specifies a description of the sales VAT advance notification.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt das Anfangsdatum der Periode an, für die Sie die Umsatzsteuervoranmeldung erstellen und übertragen möchten.;
+                           ENU=Specifies the starting date of the period for which you want to create and transmit the sales VAT advance notification.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Date" }
+
+    { 1140007;2;Field     ;
+                ToolTipML=[DEU=Gibt die Länge der Periode für erstellte und übertragene Umsatzsteuervoranmeldungen an.;
+                           ENU=Specifies the length of the period for created and transmitted sales VAT advance notifications.];
+                SourceExpr=Period;
+                Visible=FALSE }
+
+    { 1140009;2;Field     ;
+                ToolTipML=[DEU=Gibt den Pfad und den Dateinamen der Formatvorlage an, die Sie an die Steuerbehörde übermitteln und von dieser erhalten.;
+                           ENU=Specifies the path and the file name of the style sheet that you submit to, and receive from, the tax authority.];
+                SourceExpr="XSL-Filename";
+                Visible=FALSE }
+
+    { 1140011;2;Field     ;
+                ToolTipML=[DEU=Gibt das Erstellungsdatum des an die Steuerbehörde zu übertragenden XML-Dokuments an.;
+                           ENU=Specifies creation date of the XML document to be submitted to the tax authority.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="XML-File Creation Date" }
+
+    { 1140013;2;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Übertragung der Umsatzsteuervoranmeldung erfolgreich war.;
+                           ENU=Specifies if the transmission of the sales VAT advance notification was successful.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Transmission successful" }
+
+  }
+  CODE
+  {
+    VAR
+      VATStmtName@1140000 : Record 257;
+      ReportPrint@1140001 : Codeunit 228;
+
+    BEGIN
+    END.
+  }
+}
+

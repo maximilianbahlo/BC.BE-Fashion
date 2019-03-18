@@ -1,0 +1,76 @@
+﻿OBJECT Page 8620 Config. Template List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Vorlagenübersicht konfigurieren;
+               ENU=Config. Template List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table8618;
+    PageType=List;
+    CardPageID=Config. Template Header;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code der Datenvorlage an.;
+                           ENU=Specifies the code of the data template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Datenvorlage an.;
+                           ENU=Specifies a description of the data template.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, auf der die Datenvorlage basiert.;
+                           ENU=Specifies the ID of the table on which the data template is based.];
+                SourceExpr="Table ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, auf der die Datenvorlage basiert.;
+                           ENU=Specifies the name of the table on which the data template is based.];
+                SourceExpr="Table Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

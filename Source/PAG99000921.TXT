@@ -1,0 +1,74 @@
+﻿OBJECT Page 99000921 Production Forecast Names
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Absatzplanungsnamen;
+               ENU=Production Forecast Names];
+    SourceTable=Table99000851;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Absatzplanung bearbeiten;
+                                 ENU=Edit Production Forecast];
+                      Promoted=Yes;
+                      Image=EditForecast;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProductionForecast@1000 : Page 99000919;
+                               BEGIN
+                                 ProductionForecast.SetProductionForecastName(Name);
+                                 ProductionForecast.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Absatzplanung an.;
+                           ENU=Specifies the name of the production forecast.];
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine kurze Beschreibung der Absatzplanung an.;
+                           ENU=Specifies a brief description of the production forecast.];
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

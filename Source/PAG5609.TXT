@@ -1,0 +1,95 @@
+﻿OBJECT Page 5609 FA Journal Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Anlagen Buch.-Blatt Einr.;
+               ENU=FA Journal Setup];
+    SourceTable=Table5605;
+    DataCaptionFields=Depreciation Book Code;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für das AfA-Buch an, für den Sie Buch.-Blattarten einrichten möchten.;
+                           ENU=Specifies the code for the depreciation book, for which you set up journal types.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Depreciation Book Code";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die ID eines Benutzers an.;
+                           ENU=Specifies the ID of a user.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="User ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Anl. Buch.-Blattvorlage an.;
+                           ENU=Specifies an FA journal template.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Jnl. Template Name" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Anlagen Buch.-Blattnamen an.;
+                           ENU=Specifies the relevant FA journal batch name.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="FA Jnl. Batch Name" }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Fibu Buch.-Blattvorlage an.;
+                           ENU=Specifies a general journal template.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Gen. Jnl. Template Name" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Fibu Buch.-Blattnamen an.;
+                           ENU=Specifies the relevant general journal batch name.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Gen. Jnl. Batch Name" }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt eine Vers. Buch.-Blattvorlage an.;
+                           ENU=Specifies an insurance journal template.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Insurance Jnl. Template Name" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den entsprechenden Versicherungs Buch.-Blattnamen an.;
+                           ENU=Specifies the relevant insurance journal batch name.];
+                ApplicationArea=#FixedAssets;
+                SourceExpr="Insurance Jnl. Batch Name" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

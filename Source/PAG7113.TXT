@@ -1,0 +1,80 @@
+﻿OBJECT Page 7113 Analysis Column Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Analysespaltenvorlagen;
+               ENU=Analysis Column Templates];
+    SourceTable=Table7116;
+    DataCaptionFields=Analysis Area;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 9       ;1   ;Action    ;
+                      Name=Columns;
+                      CaptionML=[DEU=&Spalten;
+                                 ENU=&Columns];
+                      ToolTipML=[DEU=Gibt die Spalten an, für die die Analyseansicht Daten anzeigt.;
+                                 ENU=Species the columns on which the analysis view shows data.];
+                      Promoted=Yes;
+                      Image=Column;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 AnalysisLine@1000 : Record 7114;
+                                 AnalysisReportMgt@1002 : Codeunit 7110;
+                               BEGIN
+                                 AnalysisLine.FILTERGROUP := 2;
+                                 AnalysisLine.SETRANGE("Analysis Area",GETRANGEMAX("Analysis Area"));
+                                 AnalysisLine.FILTERGROUP := 0;
+                                 AnalysisReportMgt.OpenAnalysisColumnsForm(AnalysisLine,Name);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Analysespaltenvorlage an.;
+                           ENU=Specifies the name of the analysis column template.];
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung der Analysespaltenvorlage an.;
+                           ENU=Specifies a description of the analysis column template.];
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

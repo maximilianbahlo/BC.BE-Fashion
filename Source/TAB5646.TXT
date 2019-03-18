@@ -1,0 +1,38 @@
+﻿OBJECT Table 5646 Depreciation Table Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.11.08;
+    Time=12:00:00;
+    Version List=NAVW16.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=AfA-Tabellenpuffer;
+               ENU=Depreciation Table Buffer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;No. of Days in Period;Integer      ;CaptionML=[DEU=Anz. Tage i.d. Periode;
+                                                              ENU=No. of Days in Period] }
+    { 3   ;   ;Period Depreciation %;Decimal      ;CaptionML=[DEU=Periodische AfA i. %;
+                                                              ENU=Period Depreciation %];
+                                                   DecimalPlaces=1:1 }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

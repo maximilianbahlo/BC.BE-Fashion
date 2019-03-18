@@ -1,0 +1,194 @@
+﻿OBJECT Page 1871 Credit Limit Details
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Details;
+               ENU=Details];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table18;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 IF GETFILTER("Date Filter") = '' THEN
+                   SETFILTER("Date Filter",'..%1',WORKDATE);
+                 CALCFIELDS("Balance (LCY)","Shipped Not Invoiced (LCY)","Serv Shipped Not Invoiced(LCY)");
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Debitors an.;
+                           ENU=Specifies the number of the customer.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 10  ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Debitors an.;
+                           ENU=Specifies the customer's name.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 2   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Zahlungsbetrag an, den der Debitor für abgeschlossene Verkäufe schuldet. Dieser Wert wird auch als der Saldo des Debitors bezeichnet.;
+                           ENU=Specifies the payment amount that the customer owes for completed sales. This value is also known as the customer's balance.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance (LCY)";
+                OnDrillDown=BEGIN
+                              OpenCustomerLedgerEntries(FALSE);
+                            END;
+                             }
+
+    { 9   ;1   ;Field     ;
+                CaptionML=[DEU=Restauftragsbetrag (MW);
+                           ENU=Outstanding Amt. (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag der Verkäufe an den Debitor an, die noch ausgeliefert werden müssen. Der Betrag wird folgendermaßen berechnet: Betrag x ausstehende Menge/Menge.;
+                           ENU=Specifies the amount on sales to the customer that remains to be shipped. The amount is calculated as Amount x Outstanding Quantity / Quantity.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=OrderAmountTotalLCY;
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 8   ;1   ;Field     ;
+                CaptionML=[DEU=Lief./Rücks. nicht fakt. Betr. (MW);
+                           ENU=Shipped/Ret. Rcd. Not Invd. (LCY)];
+                ToolTipML=[DEU=Gibt den Betrag für Retouren vom Debitor an, die noch nicht zurückerstattet wurden.;
+                           ENU=Specifies the amount on sales returns from the customer that are not yet refunded];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ShippedRetRcdNotIndLCY;
+                Editable=FALSE }
+
+    { 7   ;1   ;Field     ;
+                CaptionML=[DEU=Aktueller Betrag (MW);
+                           ENU=Current Amount (LCY)];
+                ToolTipML=[DEU=Gibt den Gesamtbetrag des gesamten Verkaufsbelegs an.;
+                           ENU=Specifies the total amount the whole sales document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=OrderAmountThisOrderLCY;
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 6   ;1   ;Field     ;
+                CaptionML=[DEU=Gesamtbetrag (MW);
+                           ENU=Total Amount (LCY)];
+                ToolTipML=[DEU=Gibt die Summe der Beträge aller vorheriger Felder des Fensters an.;
+                           ENU=Specifies the sum of the amounts in all of the preceding fields in the window.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CustCreditAmountLCY;
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt den Höchstbetrag an, um den der Debitor die Zahlungsbilanz überschreiten darf, bevor Warnungen registriert werden.;
+                           ENU=Specifies the maximum amount you allow the customer to exceed the payment balance before warnings are issued.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Credit Limit (LCY)";
+                Editable=FALSE }
+
+    { 3   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt Zahlungen des Debitors an, die nach dem heutigen Datum überfällig sind.;
+                           ENU=Specifies payments from the customer that are overdue per today's date.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Balance Due (LCY)";
+                CaptionClass=FORMAT(STRSUBSTNO(OverdueAmountsTxt,FORMAT(GETRANGEMAX("Date Filter"))));
+                Editable=FALSE;
+                OnDrillDown=VAR
+                              DtldCustLedgEntry@1001 : Record 379;
+                              CustLedgEntry@1000 : Record 21;
+                            BEGIN
+                              DtldCustLedgEntry.SETFILTER("Customer No.","No.");
+                              COPYFILTER("Global Dimension 1 Filter",DtldCustLedgEntry."Initial Entry Global Dim. 1");
+                              COPYFILTER("Global Dimension 2 Filter",DtldCustLedgEntry."Initial Entry Global Dim. 2");
+                              COPYFILTER("Currency Filter",DtldCustLedgEntry."Currency Code");
+                              CustLedgEntry.DrillDownOnOverdueEntries(DtldCustLedgEntry);
+                            END;
+                             }
+
+    { 4   ;1   ;Field     ;
+                CaptionML=[DEU=Fakturierter Vorauszahlungsbetrag (MW);
+                           ENU=Invoiced Prepayment Amount (LCY)];
+                ToolTipML=[DEU=Gibt Ihre Verkaufserlöse vom Debitor auf Grundlage der fakturierten Vorauszahlungen an.;
+                           ENU=Specifies your sales income from the customer based on invoiced prepayments.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=GetInvoicedPrepmtAmountLCY;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      OrderAmountTotalLCY@1000 : Decimal;
+      ShippedRetRcdNotIndLCY@1001 : Decimal;
+      OrderAmountThisOrderLCY@1002 : Decimal;
+      CustCreditAmountLCY@1003 : Decimal;
+      OverdueAmountsTxt@1005 : TextConst '@@@="%1=Date on which the amounts arebeing calculated.";DEU=Fällige Beträge (MW) per %1;ENU=Overdue Amounts (LCY) as of %1';
+
+    PROCEDURE PopulateDataOnNotification@25(VAR CreditLimitNotification@1000 : Notification);
+    BEGIN
+      CreditLimitNotification.SETDATA(FIELDNAME("No."),FORMAT("No."));
+      CreditLimitNotification.SETDATA('OrderAmountTotalLCY',FORMAT(OrderAmountTotalLCY));
+      CreditLimitNotification.SETDATA('ShippedRetRcdNotIndLCY',FORMAT(ShippedRetRcdNotIndLCY));
+      CreditLimitNotification.SETDATA('OrderAmountThisOrderLCY',FORMAT(OrderAmountThisOrderLCY));
+      CreditLimitNotification.SETDATA('CustCreditAmountLCY',FORMAT(CustCreditAmountLCY));
+    END;
+
+    PROCEDURE InitializeFromNotificationVar@7(CreditLimitNotification@1000 : Notification);
+    VAR
+      Customer@1001 : Record 18;
+    BEGIN
+      GET(CreditLimitNotification.GETDATA(Customer.FIELDNAME("No.")));
+      SETRANGE("No.","No.");
+
+      IF GETFILTER("Date Filter") = '' THEN
+        SETFILTER("Date Filter",'..%1',WORKDATE);
+      CALCFIELDS("Balance (LCY)","Shipped Not Invoiced (LCY)","Serv Shipped Not Invoiced(LCY)");
+
+      EVALUATE(OrderAmountTotalLCY,CreditLimitNotification.GETDATA('OrderAmountTotalLCY'));
+      EVALUATE(ShippedRetRcdNotIndLCY,CreditLimitNotification.GETDATA('ShippedRetRcdNotIndLCY'));
+      EVALUATE(OrderAmountThisOrderLCY,CreditLimitNotification.GETDATA('OrderAmountThisOrderLCY'));
+      EVALUATE(CustCreditAmountLCY,CreditLimitNotification.GETDATA('CustCreditAmountLCY'));
+    END;
+
+    PROCEDURE SetCustomerNumber@16(Value@1000 : Code[20]);
+    BEGIN
+      GET(Value);
+    END;
+
+    PROCEDURE SetOrderAmountTotalLCY@1(Value@1000 : Decimal);
+    BEGIN
+      OrderAmountTotalLCY := Value;
+    END;
+
+    PROCEDURE SetShippedRetRcdNotIndLCY@2(Value@1000 : Decimal);
+    BEGIN
+      ShippedRetRcdNotIndLCY := Value;
+    END;
+
+    PROCEDURE SetOrderAmountThisOrderLCY@3(Value@1000 : Decimal);
+    BEGIN
+      OrderAmountThisOrderLCY := Value;
+    END;
+
+    PROCEDURE SetCustCreditAmountLCY@4(Value@1000 : Decimal);
+    BEGIN
+      CustCreditAmountLCY := Value;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

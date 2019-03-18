@@ -1,0 +1,159 @@
+﻿OBJECT Page 347 Report Selection - Purchase
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berichtsauswahl - Einkauf;
+               ENU=Report Selection - Purchase];
+    SaveValues=Yes;
+    SourceTable=Table77;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 SetUsageFilter(FALSE);
+               END;
+
+    OnNewRecord=BEGIN
+                  NewRecord;
+                END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Field     ;
+                CaptionML=[DEU=Verwendung;
+                           ENU=Usage];
+                ToolTipML=[DEU=Gibt an, für welche Belegart der Bericht verwendet wird.;
+                           ENU=Specifies which type of document the report is used for.];
+                OptionCaptionML=[DEU=Anfrage,Rahmenbestellung,Bestellung,Rechnung,Reklamation,Gutschrift,Lieferung,Rücklieferung,Einkaufsbeleg - Test,Vorauszahlungsbeleg - Test,Arch. E.Angebot,Arch. E.Auftrag,Arch. E.Reklamation;
+                                 ENU=Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ReportUsage2;
+                OnValidate=BEGIN
+                             SetUsageFilter(TRUE);
+                           END;
+                            }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Nummer an, die die Position des Berichts in der Druckreihenfolge anzeigt.;
+                           ENU=Specifies a number that indicates where this report is in the printing order.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Sequence }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Berichts an, der gedruckt wird.;
+                           ENU=Specifies the ID of the report that the program will print.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report ID";
+                LookupPageID=Objects }
+
+    { 4   ;2   ;Field     ;
+                DrillDown=No;
+                ToolTipML=[DEU=Gibt den Namen des Berichts an.;
+                           ENU=Specifies the name of the report.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Report Caption" }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass zusammengefasste Informationen, z. B. Rechnungsnummer, Fälligkeitsdatum und Zahlungsservicelink, in den Text der gesendeten E-Mail eingefügt werden.;
+                           ENU=Specifies that summarized information, such as invoice number, due date, and payment service link, will be inserted in the body of the email that you send.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use for Email Body" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, dass der zugehörige Beleg an die E-Mail angehängt wird.;
+                           ENU=Specifies that the related document will be attached to the email.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Use for Email Attachment" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die ID des verwendeten E-Mail-Text-Layouts fest.;
+                           ENU=Specifies the ID of the email body layout that is used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Email Body Layout Code";
+                Visible=FALSE }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des verwendeten Layouts für den E-Mail-Text an.;
+                           ENU=Specifies a description of the email body layout that is used.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Email Body Layout Description";
+                OnDrillDown=VAR
+                              CustomReportLayout@1000 : Record 9650;
+                            BEGIN
+                              IF CustomReportLayout.LookupLayoutOK("Report ID") THEN
+                                VALIDATE("Email Body Layout Code",CustomReportLayout.Code);
+                            END;
+                             }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ReportUsage2@1000 : 'Quote,Blanket Order,Order,Invoice,Return Order,Credit Memo,Receipt,Return Shipment,Purchase Document - Test,Prepayment Document - Test,P.Arch. Quote,P.Arch. Order,P. Arch. Return Order';
+
+    LOCAL PROCEDURE SetUsageFilter@1(ModifyRec@1000 : Boolean);
+    BEGIN
+      IF ModifyRec THEN
+        IF MODIFY THEN;
+      FILTERGROUP(2);
+      CASE ReportUsage2 OF
+        ReportUsage2::Quote:
+          SETRANGE(Usage,Usage::"P.Quote");
+        ReportUsage2::"Blanket Order":
+          SETRANGE(Usage,Usage::"P.Blanket");
+        ReportUsage2::Order:
+          SETRANGE(Usage,Usage::"P.Order");
+        ReportUsage2::Invoice:
+          SETRANGE(Usage,Usage::"P.Invoice");
+        ReportUsage2::"Return Order":
+          SETRANGE(Usage,Usage::"P.Return");
+        ReportUsage2::"Credit Memo":
+          SETRANGE(Usage,Usage::"P.Cr.Memo");
+        ReportUsage2::Receipt:
+          SETRANGE(Usage,Usage::"P.Receipt");
+        ReportUsage2::"Return Shipment":
+          SETRANGE(Usage,Usage::"P.Ret.Shpt.");
+        ReportUsage2::"Purchase Document - Test":
+          SETRANGE(Usage,Usage::"P.Test");
+        ReportUsage2::"Prepayment Document - Test":
+          SETRANGE(Usage,Usage::"P.Test Prepmt.");
+        ReportUsage2::"P.Arch. Quote":
+          SETRANGE(Usage,Usage::"P.Arch. Quote");
+        ReportUsage2::"P.Arch. Order":
+          SETRANGE(Usage,Usage::"P.Arch. Order");
+        ReportUsage2::"P. Arch. Return Order":
+          SETRANGE(Usage,Usage::"P. Arch. Return Order");
+      END;
+      FILTERGROUP(0);
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

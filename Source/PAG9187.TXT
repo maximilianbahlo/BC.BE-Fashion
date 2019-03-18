@@ -1,0 +1,76 @@
+﻿OBJECT Page 9187 Copy Generic Chart
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Generisches Diagramm kopieren;
+               ENU=Copy Generic Chart];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    PageType=StandardDialog;
+    ShowFilter=No;
+    OnQueryClosePage=VAR
+                       GenericChartMgt@1000 : Codeunit 9180;
+                     BEGIN
+                       IF CloseAction IN [ACTION::OK,ACTION::LookupOK] THEN BEGIN
+                         ValidateUserInput;
+                         GenericChartMgt.CopyChart(SourceChart,NewChartID,NewChartTitle);
+                         MESSAGE(Text001);
+                       END
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Field     ;
+                CaptionML=[DEU=Neue Diagramm-ID;
+                           ENU=New Chart ID];
+                ToolTipML=[DEU=Gibt die ID des neuen Diagramms an, in das Sie Informationen kopieren.;
+                           ENU=Specifies the ID of the new chart that you copy information to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NewChartID }
+
+    { 3   ;1   ;Field     ;
+                CaptionML=[DEU=Neuer Diagrammtitel;
+                           ENU=New Chart Title];
+                ToolTipML=[DEU=Gibt den Namen des neuen Diagramms an, in das Sie Informationen kopieren.;
+                           ENU=Specifies the name of the new chart that you copy information to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=NewChartTitle }
+
+  }
+  CODE
+  {
+    VAR
+      SourceChart@1004 : Record 2000000078;
+      NewChartID@1000 : Code[20];
+      NewChartTitle@1001 : Text[50];
+      Text001@1002 : TextConst 'DEU=Das Diagramm wurde kopiert.;ENU=The chart was successfully copied.';
+      Text002@1003 : TextConst 'DEU=Geben Sie eine Diagramm-ID ein.;ENU=Specify a chart ID.';
+
+    LOCAL PROCEDURE ValidateUserInput@1();
+    BEGIN
+      IF NewChartID = '' THEN
+        ERROR(Text002);
+    END;
+
+    PROCEDURE SetSourceChart@2(SourceChartInput@1000 : Record 2000000078);
+    BEGIN
+      SourceChart := SourceChartInput;
+      CurrPage.CAPTION(CurrPage.CAPTION + ' ' + SourceChart.ID);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

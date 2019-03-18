@@ -1,0 +1,178 @@
+﻿OBJECT Page 857 Cash Flow Manual Revenues
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.17;
+    Time=12:00:00;
+    Version List=NAVW110.00.00.15140;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Neutrale Cashfloweinnahmen;
+               ENU=Cash Flow Manual Revenues];
+    SourceTable=Table849;
+    SourceTableView=SORTING(Starting Date)
+                    ORDER(Ascending);
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       GetRecord;
+                     END;
+
+    OnNewRecord=BEGIN
+                  InitNewRecord;
+                END;
+
+    OnInsertRecord=BEGIN
+                     EnableControls;
+                   END;
+
+    OnDeleteRecord=BEGIN
+                     CurrPage.SAVERECORD;
+                   END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GetRecord;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1022    ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Umsätze;
+                                 ENU=&Revenues];
+                      Image=Dimensions }
+      { 1023    ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      ToolTipML=[DEU=Anzeigen oder Bearbeiten von Dimensionen, wie etwa eines Bereichs, eines Projekts oder einer Abteilung, die Sie Verkaufs- oder Einkaufsbelegen zuweisen können, um die Kosten zu verteilen und den Transaktionsverlauf zu analysieren.;
+                                 ENU=View or edit dimensions, such as area, project, or department, that you can assign to sales and purchase documents to distribute costs and analyze transaction history.];
+                      ApplicationArea=#Suite;
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(849),
+                                  No.=FIELD(Code);
+                      Image=Dimensions }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1001;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code des Datensatzes an.;
+                           ENU=Specifies the code of the record.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Code;
+                Visible=FALSE }
+
+    { 1003;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Cashflowkontos an, in dem der Posten in der Zeile mit den neutralen Einnahmen registriert ist.;
+                           ENU=Specifies the number of the cash flow account that the entry on the manual revenue line is registered to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Cash Flow Account No.";
+                Visible=FALSE }
+
+    { 1005;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Cashflow-Planungspostens an.;
+                           ENU=Specifies a description of the cash flow forecast entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1007;2   ;Field     ;
+                CaptionML=[DEU=Datum;
+                           ENU=Date];
+                ToolTipML=[DEU=Gibt das Datum des Cashflowpostens an.;
+                           ENU=Specifies the date of the cash flow entry.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Starting Date";
+                ShowMandatory=TRUE }
+
+    { 1013;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtbetrag in MW an, aus dem die neutralen Einnahmen bestehen. Der eingegebene Betrag ist der Betrag, der innerhalb des angegebenen Zeitraums pro Wiederholungshäufigkeit registriert wird.;
+                           ENU=Specifies the total amount in LCY that the manual revenue consists of. The entered amount is the amount which is registered in the given time period per recurring frequency.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
+    { 2   ;2   ;Field     ;
+                CaptionML=[DEU=Wiederholung;
+                           ENU=Recurrence];
+                ToolTipML=[DEU=Gibt eine Datumsformel für die Berechnung der Periodenlänge an. Der Inhalt des Felds bestimmt, wie oft der Posten in der Zeile der neutralen Einnahmen registriert ist. Beispiel: Falls die Zeile jeden Monat registriert werden muss, können Sie 1M eingeben.;
+                           ENU=Specifies a date formula for calculating the period length. The content of the field determines how often the entry on the manual revenue line is registered. For example, if the line must be registered every month, you can enter 1M.];
+                OptionCaptionML=[DEU=" ,Täglich,Wöchentlich,Monatlich,Vierteljährlich,Jährlich";
+                                 ENU=" ,Daily,Weekly,Monthly,Quarterly,Yearly"];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Recurrence;
+                OnValidate=VAR
+                             RecurringFrequency@1001 : Text;
+                           BEGIN
+                             RecurringFrequency := CashFlowManagement.RecurrenceToRecurringFrequency(Recurrence);
+                             EVALUATE("Recurring Frequency",RecurringFrequency);
+                             EnableControls;
+                           END;
+                            }
+
+    { 1011;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wie oft der Posten in der Zeile mit den neutralen Einnahmen registriert ist, falls für die Buch.-Blattvorlage "wiederkehrend" eingerichtet ist;
+                           ENU=Specifies how often the entry on the manual revenue line is registered, if the journal template used is set up to be recurring];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Recurring Frequency";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CashFlowManagement.RecurringFrequencyToRecurrence("Recurring Frequency",Recurrence);
+                           END;
+                            }
+
+    { 1009;2   ;Field     ;
+                CaptionML=[DEU=Beenden um;
+                           ENU=End By];
+                ToolTipML=[DEU=Gibt das letzte Datum an, ab dem die neutralen Einnahmen für die Cashflow-Planung registriert werden sollen.;
+                           ENU=Specifies the last date from which manual revenues should be registered for the cash flow forecast.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Ending Date";
+                Enabled=EndingDateEnabled }
+
+    { 1015;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
+                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE }
+
+    { 1017;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine globale Dimension an. Globale Dimensionen sind die Dimensionen, die am häufigsten analysiert werden.;
+                           ENU=Specifies a global dimension. Global dimensions are the dimensions that you analyze most frequently.];
+                ApplicationArea=#Suite;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      CashFlowManagement@1004 : Codeunit 841;
+      Recurrence@1000 : ' ,Daily,Weekly,Monthly,Quarterly,Yearly';
+      EndingDateEnabled@1001 : Boolean;
+
+    LOCAL PROCEDURE GetRecord@1();
+    BEGIN
+      EnableControls;
+      CashFlowManagement.RecurringFrequencyToRecurrence("Recurring Frequency",Recurrence);
+    END;
+
+    LOCAL PROCEDURE EnableControls@3();
+    BEGIN
+      EndingDateEnabled := (Recurrence <> Recurrence::" ");
+      IF NOT EndingDateEnabled THEN
+        "Ending Date" := 0D;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

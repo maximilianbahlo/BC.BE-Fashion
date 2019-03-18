@@ -1,0 +1,70 @@
+﻿OBJECT Page 175 Standard Purchase Code Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Standardeinkaufscodekarte;
+               ENU=Standard Purchase Code Card];
+    SourceTable=Table173;
+    PageType=ListPlus;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der diesen Standardeinkaufscode identifiziert.;
+                           ENU=Specifies a code which identifies this standard purchase code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Standardeinkaufscodes an.;
+                           ENU=Specifies a description of the standard purchase code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge in den Standardeinkaufszeilen an.;
+                           ENU=Specifies the currency code for the amounts on the standard purchase lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 9   ;1   ;Part      ;
+                Name=StdPurchaseLines;
+                ApplicationArea=#Suite;
+                SubPageLink=Standard Purchase Code=FIELD(Code);
+                PagePartID=Page176 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,91 @@
+﻿OBJECT Table 409 SMTP Mail Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 1261=rimd;
+    CaptionML=[DEU=SMTP-Mail-Einrichtung;
+               ENU=SMTP Mail Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;SMTP Server         ;Text250       ;CaptionML=[DEU=SMTP-Server;
+                                                              ENU=SMTP Server] }
+    { 3   ;   ;Authentication      ;Option        ;OnValidate=BEGIN
+                                                                IF Authentication <> Authentication::Basic THEN BEGIN
+                                                                  "User ID" := '';
+                                                                  SetPassword('');
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Authentifizierung;
+                                                              ENU=Authentication];
+                                                   OptionCaptionML=[DEU=Anonym,NTLM,Standard;
+                                                                    ENU=Anonymous,NTLM,Basic];
+                                                   OptionString=Anonymous,NTLM,Basic }
+    { 4   ;   ;User ID             ;Text250       ;OnValidate=BEGIN
+                                                                TESTFIELD(Authentication,Authentication::Basic);
+                                                              END;
+
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 6   ;   ;SMTP Server Port    ;Integer       ;InitValue=25;
+                                                   CaptionML=[DEU=SMTP-Serverport;
+                                                              ENU=SMTP Server Port] }
+    { 7   ;   ;Secure Connection   ;Boolean       ;InitValue=No;
+                                                   CaptionML=[DEU=Sichere Verbindung;
+                                                              ENU=Secure Connection] }
+    { 8   ;   ;Password Key        ;GUID          ;CaptionML=[DEU=Kennwortschlüssel;
+                                                              ENU=Password Key] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE SetPassword@1(NewPassword@1000 : Text[250]);
+    VAR
+      ServicePassword@1001 : Record 1261;
+    BEGIN
+      IF ISNULLGUID("Password Key") OR NOT ServicePassword.GET("Password Key") THEN BEGIN
+        ServicePassword.SavePassword(NewPassword);
+        ServicePassword.INSERT(TRUE);
+        "Password Key" := ServicePassword.Key;
+      END ELSE BEGIN
+        ServicePassword.SavePassword(NewPassword);
+        ServicePassword.MODIFY;
+      END;
+    END;
+
+    PROCEDURE GetPassword@3() : Text[250];
+    VAR
+      ServicePassword@1000 : Record 1261;
+    BEGIN
+      IF NOT ISNULLGUID("Password Key") THEN
+        IF ServicePassword.GET("Password Key") THEN
+          EXIT(ServicePassword.GetPassword);
+      EXIT('');
+    END;
+
+    PROCEDURE HasPassword@2() : Boolean;
+    BEGIN
+      EXIT(GetPassword <> '');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

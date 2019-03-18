@@ -1,0 +1,174 @@
+﻿OBJECT XMLport 5005351 Import Phys. Invt. Rec. Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.12;
+    Time=12:00:00;
+    Version List=NAVDACH7.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventurerfassungszeilen imp.;
+               ENU=Import Phys. Invt. Rec. Lines];
+    Direction=Import;
+    Format=Variable Text;
+  }
+  ELEMENTS
+  {
+    { [{11D499DA-DE31-42B9-9EE3-EEF88D252ACD}];  ;Root                ;Element ;Text     }
+
+    { [{11F768A0-BB38-443D-AEDA-A557D5DB6070}];1 ;PhysInvtRecordingLine;Element;Table   ;
+                                                  SourceTable=Table5005353;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3);
+                                                  Temporary=Yes;
+                                                  Import::OnBeforeInsertRecord=BEGIN
+                                                                                 "Phys. Invt. Recording Line".TESTFIELD("Order No.",PhysInvtRecHeader."Order No.");
+                                                                                 "Phys. Invt. Recording Line".TESTFIELD("Recording No.",PhysInvtRecHeader."Recording No.");
+
+                                                                                 IF PhysInvtRecLine.GET(
+                                                                                      "Phys. Invt. Recording Line"."Order No.",
+                                                                                      "Phys. Invt. Recording Line"."Recording No.",
+                                                                                      "Phys. Invt. Recording Line"."Line No.")
+                                                                                 THEN BEGIN
+                                                                                   PhysInvtRecLine.TESTFIELD("Item No.","Phys. Invt. Recording Line"."Item No.");
+                                                                                   PhysInvtRecLine.TESTFIELD("Variant Code","Phys. Invt. Recording Line"."Variant Code");
+                                                                                   PhysInvtRecLine.TESTFIELD("Location Code","Phys. Invt. Recording Line"."Location Code");
+                                                                                   PhysInvtRecLine.TESTFIELD("Bin Code","Phys. Invt. Recording Line"."Bin Code");
+                                                                                   PhysInvtRecLine.TESTFIELD(Recorded,FALSE);
+                                                                                   PhysInvtRecLine.VALIDATE("Unit of Measure Code","Phys. Invt. Recording Line"."Unit of Measure Code");
+                                                                                   PhysInvtRecLine.VALIDATE(Quantity,"Phys. Invt. Recording Line".Quantity);
+                                                                                   PhysInvtRecLine.VALIDATE("Date Recorded","Phys. Invt. Recording Line"."Date Recorded");
+                                                                                   PhysInvtRecLine.VALIDATE("Time Recorded","Phys. Invt. Recording Line"."Time Recorded");
+                                                                                   PhysInvtRecLine.VALIDATE("Person Recorded","Phys. Invt. Recording Line"."Person Recorded");
+                                                                                   PhysInvtRecLine.MODIFY;
+                                                                                 END ELSE BEGIN
+                                                                                   PhysInvtRecLine.INIT;
+                                                                                   PhysInvtRecLine."Order No." := "Phys. Invt. Recording Line"."Order No.";
+                                                                                   PhysInvtRecLine."Recording No." := "Phys. Invt. Recording Line"."Recording No.";
+                                                                                   IF "Phys. Invt. Recording Line"."Line No." <> 0 THEN BEGIN
+                                                                                     PhysInvtRecLine."Line No." := "Phys. Invt. Recording Line"."Line No.";
+                                                                                     NextLineNo := "Phys. Invt. Recording Line"."Line No." + 10000;
+                                                                                   END ELSE BEGIN
+                                                                                     PhysInvtRecLine."Line No." := NextLineNo;
+                                                                                     NextLineNo := NextLineNo + 10000;
+                                                                                   END;
+                                                                                   PhysInvtRecLine.VALIDATE("Item No.","Phys. Invt. Recording Line"."Item No.");
+                                                                                   PhysInvtRecLine.VALIDATE("Variant Code","Phys. Invt. Recording Line"."Variant Code");
+                                                                                   PhysInvtRecLine.VALIDATE("Location Code","Phys. Invt. Recording Line"."Location Code");
+                                                                                   PhysInvtRecLine.VALIDATE("Bin Code","Phys. Invt. Recording Line"."Bin Code");
+                                                                                   PhysInvtRecLine.VALIDATE("Unit of Measure Code","Phys. Invt. Recording Line"."Unit of Measure Code");
+                                                                                   PhysInvtRecLine.VALIDATE(Quantity,"Phys. Invt. Recording Line".Quantity);
+                                                                                   PhysInvtRecLine.VALIDATE("Date Recorded","Phys. Invt. Recording Line"."Date Recorded");
+                                                                                   PhysInvtRecLine.VALIDATE("Time Recorded","Phys. Invt. Recording Line"."Time Recorded");
+                                                                                   PhysInvtRecLine.VALIDATE("Person Recorded","Phys. Invt. Recording Line"."Person Recorded");
+                                                                                   PhysInvtRecLine.INSERT;
+                                                                                 END;
+                                                                               END;
+
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         PhysInvtRecHeader.TESTFIELD("Order No.");
+                                                                         PhysInvtRecHeader.TESTFIELD("Recording No.");
+
+                                                                         PhysInvtRecHeader.LOCKTABLE;
+                                                                         "Phys. Invt. Recording Line".LOCKTABLE;
+
+                                                                         "Phys. Invt. Recording Line".RESET;
+                                                                         "Phys. Invt. Recording Line".SETRANGE("Order No.",PhysInvtRecHeader."Order No.");
+                                                                         "Phys. Invt. Recording Line".SETRANGE("Recording No.",PhysInvtRecHeader."Recording No.");
+                                                                         IF "Phys. Invt. Recording Line".FIND('+') THEN
+                                                                           NextLineNo := "Phys. Invt. Recording Line"."Line No." + 10000
+                                                                         ELSE
+                                                                           NextLineNo := 10000;
+                                                                       END;
+                                                                        }
+
+    { [{68288E2B-4947-4AB4-9C71-608B8262B83C}];2 ;OrderNo             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Order No. }
+
+    { [{CFAA0BC0-2BBA-408C-80C0-BF20B9A8132B}];2 ;RecordingNo         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Phys. Invt. Recording Line::Recording No. }
+
+    { [{4C8B93A6-A27E-4055-B10F-63492F552AB8}];2 ;LineNo              ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Phys. Invt. Recording Line::Line No. }
+
+    { [{D3FB0C7A-C89C-4955-BB22-A8CF63233616}];2 ;ItemNo              ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Item No. }
+
+    { [{F3FA5D4F-568C-4850-9F2B-F5299B19BDAE}];2 ;VariantCode         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Variant Code }
+
+    { [{5F6EA661-25AD-4BE0-B45B-3CB2D0B9D183}];2 ;LocationCode        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Location Code }
+
+    { [{60E5F8BC-2175-42AD-B12C-A03214698271}];2 ;BinCode             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Bin Code }
+
+    { [{FB3F8215-9EE6-45E3-9B6F-45BC9120B692}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Phys. Invt. Recording Line::Description }
+
+    { [{02C4F1DF-2F3E-445C-BCCC-FB11B0F48FC9}];2 ;Description2        ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Phys. Invt. Recording Line::Description 2 }
+
+    { [{A2CFDC34-87D8-4792-8CC9-89D4A51009C2}];2 ;UnitOfMeasureCode   ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Unit of Measure Code }
+
+    { [{A601B57D-04D7-41EE-BDD7-6D3A6035DCB8}];2 ;ShelfBinNo          ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Shelf/Bin No. }
+
+    { [{09D627AC-5F3F-48A0-8264-38485AB467AC}];2 ;Quantity            ;Element ;Field   ;
+                                                  DataType=Decimal;
+                                                  SourceField=Phys. Invt. Recording Line::Quantity }
+
+    { [{EEE02616-B4B4-408B-A701-F6CDCDDC72C0}];2 ;PersonRecorded      ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Line::Person Recorded }
+
+    { [{F76D6927-5F65-404B-A4A5-51B647B01130}];2 ;DateRecorded        ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Phys. Invt. Recording Line::Date Recorded }
+
+    { [{5DA08963-ACC6-4EAD-BE5E-22B4AE6CCA8C}];2 ;TimeRecorded        ;Element ;Field   ;
+                                                  DataType=Time;
+                                                  SourceField=Phys. Invt. Recording Line::Time Recorded }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      PhysInvtRecHeader@1461000 : Record 5005352;
+      PhysInvtRecLine@1461002 : Record 5005353;
+      NextLineNo@1461001 : Integer;
+
+    PROCEDURE Def@1461001(NewPhysInvtRecHeader@1461000 : Record 5005352);
+    BEGIN
+      PhysInvtRecHeader := NewPhysInvtRecHeader;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

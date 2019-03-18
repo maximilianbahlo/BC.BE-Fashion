@@ -1,0 +1,87 @@
+﻿OBJECT Page 1535 Dynamic Request Page Entities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Anfrageseite - Entitäten;
+               ENU=Dynamic Request Page Entities];
+    SourceTable=Table1515;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Workflow-Ereignisbedingung an.;
+                           ENU=Specifies the name of the workflow event condition.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Workflow-Ereignisbedingung an.;
+                           ENU=Specifies the workflow event condition.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
+                           ENU=Specifies the ID of the table that the workflow event condition applies to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
+                           ENU=Specifies the name of the table that the workflow event condition applies to.];
+                SourceExpr="Table Name";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption der Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
+                           ENU=Specifies the caption of the table that the workflow event condition applies to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table Caption" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID der Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
+                           ENU=Specifies the ID of the table that the workflow event condition applies to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Related Table ID" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen der zugehörigen Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
+                           ENU=Specifies the name of the related table that the workflow event condition applies to.];
+                SourceExpr="Related Table Name";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Caption der zugehörigen Tabelle an, für die die Workflow-Ereignisbedingung gilt.;
+                           ENU=Specifies the caption of the related table that the workflow event condition applies to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Related Table Caption" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt die Reihenfolge der Genehmiger fest, wenn mehrere Genehmiger an einem Genehmigungsworkflow beteiligt sind.;
+                           ENU=Specifies the order of approvers when an approval workflow involves more than one approver.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sequence No." }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

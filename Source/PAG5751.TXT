@@ -1,0 +1,50 @@
+﻿OBJECT Page 5751 Inventory Comment List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bemerkungsübersicht;
+               ENU=Comment List];
+    LinksAllowed=No;
+    SourceTable=Table5748;
+    DataCaptionFields=Document Type,No.;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer der Bemerkung an.;
+                           ENU=Specifies the comment number.];
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Bemerkung erstellt wurde.;
+                           ENU=Specifies when the comment was created.];
+                SourceExpr=Date }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt die eigentliche Bemerkung an.;
+                           ENU=Specifies the actual comment text.];
+                SourceExpr=Comment }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

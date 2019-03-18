@@ -1,0 +1,185 @@
+﻿OBJECT Page 346 Item Picture
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelbild;
+               ENU=Item Picture];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table27;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 CameraAvailable := CameraProvider.IsAvailable;
+                 IF CameraAvailable THEN
+                   CameraProvider := CameraProvider.Create;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SetEditableOnPictureActions;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 2       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 3       ;1   ;Action    ;
+                      Name=TakePicture;
+                      CaptionML=[DEU=Aufnehmen;
+                                 ENU=Take];
+                      ToolTipML=[DEU=Aktiviert die Kamera auf dem Gerät.;
+                                 ENU=Activate the camera on the device.];
+                      ApplicationArea=#All;
+                      Promoted=Yes;
+                      Visible=CameraAvailable;
+                      PromotedIsBig=Yes;
+                      Image=Camera;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CameraOptions@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraOptions";
+                               BEGIN
+                                 IF NOT CameraAvailable THEN
+                                   EXIT;
+                                 CameraOptions := CameraOptions.CameraOptions;
+                                 CameraOptions.Quality := 100;
+                                 CameraProvider.RequestPictureAsync(CameraOptions);
+                               END;
+                                }
+      { 4       ;1   ;Action    ;
+                      Name=ImportPicture;
+                      CaptionML=[DEU=Importieren;
+                                 ENU=Import];
+                      ToolTipML=[DEU=Importiert eine Bilddatei.;
+                                 ENU=Import a picture file.];
+                      ApplicationArea=#All;
+                      Image=Import;
+                      OnAction=VAR
+                                 FileManagement@1001 : Codeunit 419;
+                                 FileName@1000 : Text;
+                                 ClientFileName@1002 : Text;
+                               BEGIN
+                                 IF Picture.COUNT > 0 THEN
+                                   IF NOT CONFIRM(OverrideImageQst) THEN
+                                     EXIT;
+
+                                 FileName := FileManagement.UploadFile(SelectPictureTxt,ClientFileName);
+                                 IF FileName = '' THEN
+                                   EXIT;
+
+                                 CLEAR(Picture);
+                                 Picture.IMPORTFILE(FileName,ClientFileName);
+                                 MODIFY(TRUE);
+                                 IF FileManagement.DeleteServerFile(FileName) THEN;
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Name=ExportFile;
+                      CaptionML=[DEU=Exportieren;
+                                 ENU=Export];
+                      ToolTipML=[DEU=Exportiert das Bild in eine Datei.;
+                                 ENU=Export the picture to a file.];
+                      ApplicationArea=#All;
+                      Enabled=DeleteExportEnabled;
+                      Image=Export;
+                      OnAction=VAR
+                                 NameValueBuffer@1002 : Record 823;
+                                 TempNameValueBuffer@1004 : TEMPORARY Record 823;
+                                 FileManagement@1001 : Codeunit 419;
+                                 ToFile@1003 : Text;
+                                 ExportPath@1005 : Text;
+                               BEGIN
+                                 NameValueBuffer.DELETEALL;
+                                 ExportPath := TEMPORARYPATH + "No." + FORMAT(Picture.MEDIAID);
+                                 Picture.EXPORTFILE(ExportPath);
+                                 FileManagement.GetServerDirectoryFilesList(TempNameValueBuffer,TEMPORARYPATH);
+                                 TempNameValueBuffer.SETFILTER(Name,STRSUBSTNO('%1*',ExportPath));
+                                 TempNameValueBuffer.FINDFIRST;
+                                 ToFile := STRSUBSTNO('%1 %2.jpg',"No.",Description);
+                                 DOWNLOAD(TempNameValueBuffer.Name,DownloadImageTxt,'','',ToFile);
+                                 IF FileManagement.DeleteServerFile(TempNameValueBuffer.Name) THEN;
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=DeletePicture;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Delete];
+                      ToolTipML=[DEU=Löscht den Datensatz.;
+                                 ENU=Delete the record.];
+                      ApplicationArea=#All;
+                      Enabled=DeleteExportEnabled;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(DeleteImageQst) THEN
+                                   EXIT;
+
+                                 CLEAR(Picture);
+                                 MODIFY(TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Field     ;
+                ToolTipML=[DEU=Gibt das Bild an, das für den Artikel eingefügt wurde.;
+                           ENU=Specifies the picture that has been inserted for the item.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Picture;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      CameraProvider@1000 : DotNet "'Microsoft.Dynamics.Nav.ClientExtensions, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.Capabilities.CameraProvider" WITHEVENTS RUNONCLIENT;
+      CameraAvailable@1002 : Boolean;
+      OverrideImageQst@1007 : TextConst 'DEU=Das vorhandene Bild wird ersetzt. Möchten Sie fortfahren?;ENU=The existing picture will be replaced. Do you want to continue?';
+      DeleteImageQst@1003 : TextConst 'DEU=Möchten Sie das Bild wirklich löschen?;ENU=Are you sure you want to delete the picture?';
+      SelectPictureTxt@1001 : TextConst 'DEU=Ein Bild zum Hochladen auswählen;ENU=Select a picture to upload';
+      DeleteExportEnabled@1005 : Boolean;
+      DownloadImageTxt@1006 : TextConst 'DEU=Bild herunterladen;ENU=Download image';
+
+    LOCAL PROCEDURE SetEditableOnPictureActions@1();
+    BEGIN
+      DeleteExportEnabled := Picture.COUNT <> 0;
+    END;
+
+    EVENT CameraProvider@1000::PictureAvailable@10(PictureName@1001 : Text;PictureFilePath@1000 : Text);
+    VAR
+      File@1003 : File;
+      Instream@1004 : InStream;
+    BEGIN
+      IF (PictureName = '') OR (PictureFilePath = '') THEN
+        EXIT;
+
+      IF Picture.COUNT > 0 THEN
+        IF NOT CONFIRM(OverrideImageQst) THEN BEGIN
+          IF ERASE(PictureFilePath) THEN;
+          EXIT;
+        END;
+
+      File.OPEN(PictureFilePath);
+      File.CREATEINSTREAM(Instream);
+
+      CLEAR(Picture);
+      Picture.IMPORTSTREAM(Instream,PictureName);
+      MODIFY(TRUE);
+
+      File.CLOSE;
+      IF ERASE(PictureFilePath) THEN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

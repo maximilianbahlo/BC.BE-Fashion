@@ -1,0 +1,112 @@
+﻿OBJECT Report 11112 Update VAT Statement Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Abrechnungsvorlage aktualisieren;
+               ENU=Update VAT Statement Template];
+    ProcessingOnly=Yes;
+    OnInitReport=BEGIN
+                   TemplateName := 'UVA-2016';
+                   TemplateDescription := 'Österreichische USt ab 2016';
+                 END;
+
+  }
+  DATASET
+  {
+    { 5444;    ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               MaxIteration=1;
+               OnAfterGetRecord=VAR
+                                  UpdateVATAT@1160000 : Codeunit 11110;
+                                BEGIN
+                                  IF TemplateName <> '' THEN
+                                    UpdateVATAT.UpdateVATStatementTemplate(TemplateName,TemplateDescription,AgricultureVATProdPostingGroups)
+                                  ELSE
+                                    ERROR(SpecifyVATStatementTemplateNameErr);
+                                END;
+                                 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1160001;2;Field     ;
+                  Name=VATStatementTemplateName;
+                  CaptionML=[DEU=Name der MwSt.-Abrechnungsvorlage;
+                             ENU=VAT Statement Template Name];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=TemplateName;
+                  TableRelation="VAT Statement Template";
+                  OnValidate=BEGIN
+                               TemplateNameOnAfterValidate;
+                             END;
+                              }
+
+      { 1160003;2;Field     ;
+                  Name=Description;
+                  CaptionML=[DEU=Beschreibung;
+                             ENU=Description];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=TemplateDescription }
+
+      { 1160005;2;Field     ;
+                  Name=Agriculture VAT Prod. Post. Gr.;
+                  CaptionML=[DEU=MwSt.-Produktbuchungsgruppen für land- und forstwirtschaftliche Unternehmen mit festem Umrechnungssatz;
+                             ENU=VAT Product Posting Groups for fixed rate agricultural and forestry businesses];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=AgricultureVATProdPostingGroups;
+                  Editable=FALSE;
+                  OnAssistEdit=VAR
+                                 VATProductPostingGroup@1160000 : Record 324;
+                               BEGIN
+                                 VATProductPostingGroup.LookupVATProductPostingGroupFilter(AgricultureVATProdPostingGroups);
+                               END;
+                                }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      SpecifyVATStatementTemplateNameErr@1160000 : TextConst 'DEU=Geben Sie einen Namen für die MwSt.-Abrechnungsvorlage an.;ENU=Please specify a VAT Statement Template Name.';
+      TemplateName@1160001 : Code[10];
+      TemplateDescription@1160002 : Text[80];
+      AgricultureVATProdPostingGroups@1160003 : Text;
+
+    LOCAL PROCEDURE TemplateNameOnAfterValidate@1160000();
+    VAR
+      VATStatementTemplate@1160000 : Record 255;
+    BEGIN
+      IF VATStatementTemplate.GET(TemplateName) THEN
+        TemplateDescription := VATStatementTemplate.Description;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

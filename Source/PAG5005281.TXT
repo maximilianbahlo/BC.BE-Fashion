@@ -1,0 +1,98 @@
+﻿OBJECT Page 5005281 Delivery Reminder Levels
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lieferanmahnungsstufen;
+               ENU=Delivery Reminder Levels];
+    SourceTable=Table5005277;
+    DataCaptionFields=Reminder Terms Code;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 DeliveryReminderTerms.SETFILTER(Code,GETFILTER("Reminder Terms Code"));
+                 ShowColumn := TRUE;
+                 IF DeliveryReminderTerms.FINDFIRST THEN BEGIN
+                   DeliveryReminderTerms.SETRECFILTER;
+                   IF DeliveryReminderTerms.GETFILTER(Code) = GETFILTER("Reminder Terms Code") THEN
+                     ShowColumn := FALSE;
+                 END;
+                 "Reminder Terms CodeVisible" := ShowColumn;
+               END;
+
+    OnNewRecord=BEGIN
+                  NewRecord;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140010 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Stufe;
+                                 ENU=&Level];
+                      Image=ReminderTerms }
+      { 1140011 ;2   ;Action    ;
+                      CaptionML=[DEU=Vortext;
+                                 ENU=Beginning Text];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5005283;
+                      RunPageLink=Reminder Terms Code=FIELD(Reminder Terms Code),
+                                  Reminder Level=FIELD(No.),
+                                  Position=CONST(Beginning);
+                      Image=BeginningText }
+      { 1140012 ;2   ;Action    ;
+                      CaptionML=[DEU=Nachtext;
+                                 ENU=Ending Text];
+                      ApplicationArea=#Basic,#Suite;
+                      RunObject=Page 5005283;
+                      RunPageLink=Reminder Terms Code=FIELD(Reminder Terms Code),
+                                  Reminder Level=FIELD(No.),
+                                  Position=CONST(Ending);
+                      Image=EndingText }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                ToolTipML=[DEU=Gibt den für diese Mahnstufe definierten Mahnmethodencode an.;
+                           ENU=Specifies the reminder terms code defined for this reminder level.];
+                ApplicationArea=#All;
+                SourceExpr="Reminder Terms Code";
+                Visible="Reminder Terms CodeVisible" }
+
+    { 1140003;2;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer dieser Lieferanmahnungsstufe an.;
+                           ENU=Specifies the number of this delivery reminder level.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 1140005;2;Field     ;
+                ToolTipML=[DEU=Gibt eine Formel an, die bestimmt, wie das Fälligkeitsdatum der Lieferanmahnung berechnet wird.;
+                           ENU=Specifies a formula that determines how the due date is calculated on the delivery reminder.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Due Date Calculation" }
+
+  }
+  CODE
+  {
+    VAR
+      DeliveryReminderTerms@1140000 : Record 5005276;
+      ShowColumn@1140001 : Boolean;
+      "Reminder Terms CodeVisible"@19022050 : Boolean INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

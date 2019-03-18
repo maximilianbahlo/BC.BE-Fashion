@@ -1,0 +1,700 @@
+﻿OBJECT Table 15 G/L Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Name;
+    OnInsert=BEGIN
+               DimMgt.UpdateDefaultDim(DATABASE::"G/L Account","No.",
+                 "Global Dimension 1 Code","Global Dimension 2 Code");
+
+               IF CostAccSetup.GET THEN
+                 CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,0);
+             END;
+
+    OnModify=BEGIN
+               "Last Date Modified" := TODAY;
+
+               IF CostAccSetup.GET THEN
+                 CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,1);
+             END;
+
+    OnDelete=VAR
+               GLBudgetEntry@1000 : Record 96;
+               CommentLine@1001 : Record 97;
+               ExtTextHeader@1002 : Record 279;
+               AnalysisViewEntry@1003 : Record 365;
+               AnalysisViewBudgetEntry@1004 : Record 366;
+               MyAccount@1006 : Record 9153;
+               MoveEntries@1005 : Codeunit 361;
+             BEGIN
+               MoveEntries.MoveGLEntries(Rec);
+
+               GLBudgetEntry.SETCURRENTKEY("Budget Name","G/L Account No.");
+               GLBudgetEntry.SETRANGE("G/L Account No.","No.");
+               GLBudgetEntry.DELETEALL(TRUE);
+
+               CommentLine.SETRANGE("Table Name",CommentLine."Table Name"::"G/L Account");
+               CommentLine.SETRANGE("No.","No.");
+               CommentLine.DELETEALL;
+
+               ExtTextHeader.SETRANGE("Table Name",ExtTextHeader."Table Name"::"G/L Account");
+               ExtTextHeader.SETRANGE("No.","No.");
+               ExtTextHeader.DELETEALL(TRUE);
+
+               AnalysisViewEntry.SETRANGE("Account No.","No.");
+               AnalysisViewEntry.DELETEALL;
+
+               AnalysisViewBudgetEntry.SETRANGE("G/L Account No.","No.");
+               AnalysisViewBudgetEntry.DELETEALL;
+
+               MyAccount.SETRANGE("Account No.","No.");
+               MyAccount.DELETEALL;
+
+               DimMgt.DeleteDefaultDim(DATABASE::"G/L Account","No.");
+             END;
+
+    OnRename=BEGIN
+               "Last Date Modified" := TODAY;
+
+               IF CostAccSetup.READPERMISSION THEN
+                 CostAccMgt.UpdateCostTypeFromGLAcc(Rec,xRec,3);
+             END;
+
+    CaptionML=[DEU=Sachkonto;
+               ENU=G/L Account];
+    LookupPageID=Page18;
+    DrillDownPageID=Page16;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;AltSearchField=Search Name;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Name                ;Text50        ;OnValidate=BEGIN
+                                                                IF ("Search Name" = UPPERCASE(xRec.Name)) OR ("Search Name" = '') THEN
+                                                                  "Search Name" := Name;
+                                                              END;
+
+                                                   CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Search Name         ;Code50        ;CaptionML=[DEU=Suchbegriff;
+                                                              ENU=Search Name] }
+    { 4   ;   ;Account Type        ;Option        ;OnValidate=VAR
+                                                                GLEntry@1000 : Record 17;
+                                                                GLBudgetEntry@1001 : Record 96;
+                                                              BEGIN
+                                                                IF ("Account Type" <> "Account Type"::Posting) AND
+                                                                   (xRec."Account Type" = xRec."Account Type"::Posting)
+                                                                THEN BEGIN
+                                                                  GLEntry.SETRANGE("G/L Account No.","No.");
+                                                                  IF NOT GLEntry.ISEMPTY THEN
+                                                                    ERROR(
+                                                                      Text000,
+                                                                      FIELDCAPTION("Account Type"));
+                                                                  GLBudgetEntry.SETRANGE("G/L Account No.","No.");
+                                                                  IF NOT GLBudgetEntry.ISEMPTY THEN
+                                                                    ERROR(
+                                                                      Text001,
+                                                                      FIELDCAPTION("Account Type"));
+                                                                END;
+                                                                Totaling := '';
+                                                                IF "Account Type" = "Account Type"::Posting THEN BEGIN
+                                                                  IF "Account Type" <> xRec."Account Type" THEN
+                                                                    "Direct Posting" := TRUE;
+                                                                END ELSE
+                                                                  "Direct Posting" := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Konto,Überschrift,Summe,Von-Summe,Bis-Summe;
+                                                                    ENU=Posting,Heading,Total,Begin-Total,End-Total];
+                                                   OptionString=Posting,Heading,Total,Begin-Total,End-Total }
+    { 6   ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(1,"Global Dimension 1 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Globaler Dimensionscode 1;
+                                                              ENU=Global Dimension 1 Code];
+                                                   CaptionClass='1,1,1' }
+    { 7   ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   OnValidate=BEGIN
+                                                                ValidateShortcutDimCode(2,"Global Dimension 2 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Globaler Dimensionscode 2;
+                                                              ENU=Global Dimension 2 Code];
+                                                   CaptionClass='1,1,2' }
+    { 8   ;   ;Account Category    ;Option        ;OnValidate=BEGIN
+                                                                IF "Account Category" IN ["Account Category"::Income,"Account Category"::"Cost of Goods Sold","Account Category"::Expense] THEN
+                                                                  "Income/Balance" := "Income/Balance"::"Income Statement"
+                                                                ELSE
+                                                                  "Income/Balance" := "Income/Balance"::"Balance Sheet";
+                                                                IF "Account Category" <> xRec."Account Category" THEN
+                                                                  "Account Subcategory Entry No." := 0;
+
+                                                                UpdateAccountCategoryOfSubAccounts;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kontokategorie;
+                                                              ENU=Account Category];
+                                                   OptionCaptionML=[DEU=" ,Anlagen,Verbindlichkeiten,Eigenkapital,Einnahmen,Wareneinsatz,Ausgaben";
+                                                                    ENU=" ,Assets,Liabilities,Equity,Income,Cost of Goods Sold,Expense"];
+                                                   OptionString=[ ,Assets,Liabilities,Equity,Income,Cost of Goods Sold,Expense];
+                                                   BlankZero=Yes }
+    { 9   ;   ;Income/Balance      ;Option        ;OnValidate=VAR
+                                                                CostType@1000 : Record 1103;
+                                                              BEGIN
+                                                                IF ("Income/Balance" = "Income/Balance"::"Balance Sheet") AND ("Cost Type No." <> '') THEN BEGIN
+                                                                  IF CostType.GET("No.") THEN BEGIN
+                                                                    CostType."G/L Account Range" := '';
+                                                                    CostType.MODIFY;
+                                                                  END;
+                                                                  "Cost Type No." := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=GuV/Bilanz;
+                                                              ENU=Income/Balance];
+                                                   OptionCaptionML=[DEU=GuV,Bilanz;
+                                                                    ENU=Income Statement,Balance Sheet];
+                                                   OptionString=Income Statement,Balance Sheet }
+    { 10  ;   ;Debit/Credit        ;Option        ;CaptionML=[DEU=Soll/Haben;
+                                                              ENU=Debit/Credit];
+                                                   OptionCaptionML=[DEU=Beides,Soll,Haben;
+                                                                    ENU=Both,Debit,Credit];
+                                                   OptionString=Both,Debit,Credit }
+    { 11  ;   ;No. 2               ;Code20        ;CaptionML=[DEU=Nummer 2;
+                                                              ENU=No. 2] }
+    { 12  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Comment Line" WHERE (Table Name=CONST(G/L Account),
+                                                                                           No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment];
+                                                   Editable=No }
+    { 13  ;   ;Blocked             ;Boolean       ;CaptionML=[DEU=Gesperrt;
+                                                              ENU=Blocked] }
+    { 14  ;   ;Direct Posting      ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Direkt;
+                                                              ENU=Direct Posting] }
+    { 16  ;   ;Reconciliation Account;Boolean     ;AccessByPermission=TableData 270=R;
+                                                   CaptionML=[DEU=Abstimmbar;
+                                                              ENU=Reconciliation Account] }
+    { 17  ;   ;New Page            ;Boolean       ;CaptionML=[DEU=Neue Seite;
+                                                              ENU=New Page] }
+    { 18  ;   ;No. of Blank Lines  ;Integer       ;CaptionML=[DEU=Leerzeilen;
+                                                              ENU=No. of Blank Lines];
+                                                   MinValue=0 }
+    { 19  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation];
+                                                   MinValue=0 }
+    { 26  ;   ;Last Date Modified  ;Date          ;CaptionML=[DEU=Korrigiert am;
+                                                              ENU=Last Date Modified];
+                                                   Editable=No }
+    { 28  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 29  ;   ;Global Dimension 1 Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Globaler Dimensionsfilter 1;
+                                                              ENU=Global Dimension 1 Filter];
+                                                   CaptionClass='1,3,1' }
+    { 30  ;   ;Global Dimension 2 Filter;Code20   ;FieldClass=FlowFilter;
+                                                   TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Globaler Dimensionsfilter 2;
+                                                              ENU=Global Dimension 2 Filter];
+                                                   CaptionClass='1,3,2' }
+    { 31  ;   ;Balance at Date     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                             G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                             Business Unit Code=FIELD(Business Unit Filter),
+                                                                                             Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                             Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                             Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                   CaptionML=[DEU=Saldo bis Datum;
+                                                              ENU=Balance at Date];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 32  ;   ;Net Change          ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                             G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                             Business Unit Code=FIELD(Business Unit Filter),
+                                                                                             Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                             Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                             Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Bewegung;
+                                                              ENU=Net Change];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 33  ;   ;Budgeted Amount     ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Budget Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                                    G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                    Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                    Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                    Date=FIELD(Date Filter),
+                                                                                                    Budget Name=FIELD(Budget Filter)));
+                                                   CaptionML=[DEU=Budgetierter Betrag;
+                                                              ENU=Budgeted Amount];
+                                                   AutoFormatType=1 }
+    { 34  ;   ;Totaling            ;Text250       ;OnValidate=BEGIN
+                                                                IF NOT ("Account Type" IN ["Account Type"::Total,"Account Type"::"End-Total"]) THEN
+                                                                  FIELDERROR("Account Type");
+                                                                CALCFIELDS(Balance);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Zusammenzählung;
+                                                              ENU=Totaling] }
+    { 35  ;   ;Budget Filter       ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="G/L Budget Name";
+                                                   CaptionML=[DEU=Budgetfilter;
+                                                              ENU=Budget Filter] }
+    { 36  ;   ;Balance             ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                             G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                             Business Unit Code=FIELD(Business Unit Filter),
+                                                                                             Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                             Global Dimension 2 Code=FIELD(Global Dimension 2 Filter)));
+                                                   CaptionML=[DEU=Saldo;
+                                                              ENU=Balance];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 37  ;   ;Budget at Date      ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Budget Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                                    G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                    Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                    Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                    Date=FIELD(UPPERLIMIT(Date Filter)),
+                                                                                                    Budget Name=FIELD(Budget Filter)));
+                                                   CaptionML=[DEU=Budgetiert bis Datum;
+                                                              ENU=Budget at Date];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 39  ;   ;Consol. Translation Method;Option  ;OnValidate=VAR
+                                                                ConflictGLAcc@1000 : Record 15;
+                                                              BEGIN
+                                                                IF TranslationMethodConflict(ConflictGLAcc) THEN
+                                                                  IF ConflictGLAcc.GETFILTER("Consol. Debit Acc.") <> '' THEN
+                                                                    MESSAGE(
+                                                                      Text002,ConflictGLAcc.TABLECAPTION,ConflictGLAcc."No.",ConflictGLAcc.FIELDCAPTION("Consol. Debit Acc."),
+                                                                      ConflictGLAcc.FIELDCAPTION("Consol. Translation Method"),ConflictGLAcc."Consol. Translation Method")
+                                                                  ELSE
+                                                                    MESSAGE(
+                                                                      Text002,ConflictGLAcc.TABLECAPTION,ConflictGLAcc."No.",ConflictGLAcc.FIELDCAPTION("Consol. Credit Acc."),
+                                                                      ConflictGLAcc.FIELDCAPTION("Consol. Translation Method"),ConflictGLAcc."Consol. Translation Method");
+                                                              END;
+
+                                                   AccessByPermission=TableData 220=R;
+                                                   CaptionML=[DEU=Konsol. Umrechnungsmethode;
+                                                              ENU=Consol. Translation Method];
+                                                   OptionCaptionML=[DEU=Durchschnittskurs (manuell),Ultimokurs,Historischer Kurs,Mischkurs,Eigenkapitalkurs;
+                                                                    ENU=Average Rate (Manual),Closing Rate,Historical Rate,Composite Rate,Equity Rate];
+                                                   OptionString=Average Rate (Manual),Closing Rate,Historical Rate,Composite Rate,Equity Rate }
+    { 40  ;   ;Consol. Debit Acc.  ;Code20        ;OnValidate=VAR
+                                                                ConflictGLAcc@1000 : Record 15;
+                                                              BEGIN
+                                                                IF TranslationMethodConflict(ConflictGLAcc) THEN
+                                                                  MESSAGE(
+                                                                    Text002,ConflictGLAcc.TABLECAPTION,ConflictGLAcc."No.",ConflictGLAcc.FIELDCAPTION("Consol. Debit Acc."),
+                                                                    ConflictGLAcc.FIELDCAPTION("Consol. Translation Method"),ConflictGLAcc."Consol. Translation Method");
+                                                              END;
+
+                                                   AccessByPermission=TableData 220=R;
+                                                   CaptionML=[DEU=Konsol. Sollkonto;
+                                                              ENU=Consol. Debit Acc.] }
+    { 41  ;   ;Consol. Credit Acc. ;Code20        ;OnValidate=VAR
+                                                                ConflictGLAcc@1000 : Record 15;
+                                                              BEGIN
+                                                                IF TranslationMethodConflict(ConflictGLAcc) THEN
+                                                                  MESSAGE(
+                                                                    Text002,ConflictGLAcc.TABLECAPTION,ConflictGLAcc."No.",ConflictGLAcc.FIELDCAPTION("Consol. Credit Acc."),
+                                                                    ConflictGLAcc.FIELDCAPTION("Consol. Translation Method"),ConflictGLAcc."Consol. Translation Method");
+                                                              END;
+
+                                                   AccessByPermission=TableData 220=R;
+                                                   CaptionML=[DEU=Konsol. Habenkonto;
+                                                              ENU=Consol. Credit Acc.] }
+    { 42  ;   ;Business Unit Filter;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Business Unit";
+                                                   CaptionML=[DEU=Konzernmandantenfilter;
+                                                              ENU=Business Unit Filter] }
+    { 43  ;   ;Gen. Posting Type   ;Option        ;CaptionML=[DEU=Buchungsart;
+                                                              ENU=Gen. Posting Type];
+                                                   OptionCaptionML=[DEU=" ,Einkauf,Verkauf";
+                                                                    ENU=" ,Purchase,Sale"];
+                                                   OptionString=[ ,Purchase,Sale] }
+    { 44  ;   ;Gen. Bus. Posting Group;Code10     ;TableRelation="Gen. Business Posting Group";
+                                                   OnValidate=VAR
+                                                                GenBusPostingGrp@1000 : Record 250;
+                                                              BEGIN
+                                                                IF xRec."Gen. Bus. Posting Group" <> "Gen. Bus. Posting Group" THEN
+                                                                  IF GenBusPostingGrp.ValidateVatBusPostingGroup(GenBusPostingGrp,"Gen. Bus. Posting Group") THEN
+                                                                    VALIDATE("VAT Bus. Posting Group",GenBusPostingGrp."Def. VAT Bus. Posting Group");
+                                                              END;
+
+                                                   CaptionML=[DEU=Geschäftsbuchungsgruppe;
+                                                              ENU=Gen. Bus. Posting Group] }
+    { 45  ;   ;Gen. Prod. Posting Group;Code10    ;TableRelation="Gen. Product Posting Group";
+                                                   OnValidate=VAR
+                                                                GenProdPostingGrp@1000 : Record 251;
+                                                              BEGIN
+                                                                IF xRec."Gen. Prod. Posting Group" <> "Gen. Prod. Posting Group" THEN
+                                                                  IF GenProdPostingGrp.ValidateVatProdPostingGroup(GenProdPostingGrp,"Gen. Prod. Posting Group") THEN
+                                                                    VALIDATE("VAT Prod. Posting Group",GenProdPostingGrp."Def. VAT Prod. Posting Group");
+                                                              END;
+
+                                                   CaptionML=[DEU=Produktbuchungsgruppe;
+                                                              ENU=Gen. Prod. Posting Group] }
+    { 46  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   SubType=Bitmap }
+    { 47  ;   ;Debit Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Debit Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                     G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                     Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                     Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                     Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                     Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Sollbetrag;
+                                                              ENU=Debit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 48  ;   ;Credit Amount       ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Credit Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                      G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                      Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                      Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                      Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Habenbetrag;
+                                                              ENU=Credit Amount];
+                                                   BlankZero=Yes;
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 49  ;   ;Automatic Ext. Texts;Boolean       ;CaptionML=[DEU=Automat. Textbaustein;
+                                                              ENU=Automatic Ext. Texts] }
+    { 52  ;   ;Budgeted Debit Amount;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Budget Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                                    G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                    Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                    Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                    Date=FIELD(Date Filter),
+                                                                                                    Budget Name=FIELD(Budget Filter)));
+                                                   CaptionML=[DEU=Budgetierter Sollbetrag;
+                                                              ENU=Budgeted Debit Amount];
+                                                   BlankNumbers=BlankNegAndZero;
+                                                   AutoFormatType=1 }
+    { 53  ;   ;Budgeted Credit Amount;Decimal     ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("G/L Budget Entry".Amount WHERE (G/L Account No.=FIELD(No.),
+                                                                                                     G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                     Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                     Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                     Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                     Date=FIELD(Date Filter),
+                                                                                                     Budget Name=FIELD(Budget Filter)));
+                                                   CaptionML=[DEU=Budgetierter Habenbetrag;
+                                                              ENU=Budgeted Credit Amount];
+                                                   BlankNumbers=BlankNegAndZero;
+                                                   AutoFormatType=1 }
+    { 54  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
+                                                   CaptionML=[DEU=Steuergebietscode;
+                                                              ENU=Tax Area Code] }
+    { 55  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+                                                              ENU=Tax Liable] }
+    { 56  ;   ;Tax Group Code      ;Code10        ;TableRelation="Tax Group";
+                                                   CaptionML=[DEU=Steuergruppencode;
+                                                              ENU=Tax Group Code] }
+    { 57  ;   ;VAT Bus. Posting Group;Code10      ;TableRelation="VAT Business Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
+                                                              ENU=VAT Bus. Posting Group] }
+    { 58  ;   ;VAT Prod. Posting Group;Code10     ;TableRelation="VAT Product Posting Group";
+                                                   CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
+                                                              ENU=VAT Prod. Posting Group] }
+    { 60  ;   ;Additional-Currency Net Change;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Additional-Currency Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                                   G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Bewegung (BW);
+                                                              ENU=Additional-Currency Net Change];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 61  ;   ;Add.-Currency Balance at Date;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Additional-Currency Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                                   G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Posting Date=FIELD(UPPERLIMIT(Date Filter))));
+                                                   CaptionML=[DEU=Saldo bis Datum (BW);
+                                                              ENU=Add.-Currency Balance at Date];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 62  ;   ;Additional-Currency Balance;Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Additional-Currency Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                                   G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter)));
+                                                   CaptionML=[DEU=Saldo (BW);
+                                                              ENU=Additional-Currency Balance];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 63  ;   ;Exchange Rate Adjustment;Option    ;AccessByPermission=TableData 4=R;
+                                                   CaptionML=[DEU=Kursregulierung;
+                                                              ENU=Exchange Rate Adjustment];
+                                                   OptionCaptionML=[DEU=Keine Regulierung,Betrag regulieren,Betrag (BW) regulieren;
+                                                                    ENU=No Adjustment,Adjust Amount,Adjust Additional-Currency Amount];
+                                                   OptionString=No Adjustment,Adjust Amount,Adjust Additional-Currency Amount }
+    { 64  ;   ;Add.-Currency Debit Amount;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Add.-Currency Debit Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                                   G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                   Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Sollbetrag (BW);
+                                                              ENU=Add.-Currency Debit Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 65  ;   ;Add.-Currency Credit Amount;Decimal;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."Add.-Currency Credit Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                                    G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                                    Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                                    Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                                    Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                                    Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Habenbetrag (BW);
+                                                              ENU=Add.-Currency Credit Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 66  ;   ;Default IC Partner G/L Acc. No;Code20;
+                                                   TableRelation="IC G/L Account".No.;
+                                                   CaptionML=[DEU=Vorg.-IC-Partner Sachkontonr.;
+                                                              ENU=Default IC Partner G/L Acc. No] }
+    { 70  ;   ;Omit Default Descr. in Jnl.;Boolean;CaptionML=[DEU=Standardbeschreibung in Buch.-Blatt auslassen;
+                                                              ENU=Omit Default Descr. in Jnl.] }
+    { 80  ;   ;Account Subcategory Entry No.;Integer;
+                                                   TableRelation="G/L Account Category";
+                                                   OnValidate=VAR
+                                                                GLAccountCategory@1000 : Record 570;
+                                                              BEGIN
+                                                                IF "Account Subcategory Entry No." = 0 THEN
+                                                                  EXIT;
+                                                                GLAccountCategory.GET("Account Subcategory Entry No.");
+                                                                TESTFIELD("Income/Balance",GLAccountCategory."Income/Balance");
+                                                                "Account Category" := GLAccountCategory."Account Category";
+                                                              END;
+
+                                                   CaptionML=[DEU=Konto-Unterkategorie Lfd. Nr.;
+                                                              ENU=Account Subcategory Entry No.] }
+    { 81  ;   ;Account Subcategory Descript.;Text80;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("G/L Account Category".Description WHERE (Entry No.=FIELD(Account Subcategory Entry No.)));
+                                                   CaptionML=[DEU=Konto-Unterkategorie Beschreibung;
+                                                              ENU=Account Subcategory Descript.];
+                                                   Editable=No }
+    { 1100;   ;Cost Type No.       ;Code20        ;TableRelation="Cost Type";
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Kostenartnr.;
+                                                              ENU=Cost Type No.];
+                                                   Editable=No }
+    { 1700;   ;Default Deferral Template Code;Code10;
+                                                   TableRelation="Deferral Template"."Deferral Code";
+                                                   CaptionML=[DEU=Standard-Abgrenzungsvorlagencode;
+                                                              ENU=Default Deferral Template Code] }
+    { 11000;  ;VAT Amount          ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("G/L Entry"."VAT Amount" WHERE (G/L Account No.=FIELD(No.),
+                                                                                                   G/L Account No.=FIELD(FILTER(Totaling)),
+                                                                                                   Business Unit Code=FIELD(Business Unit Filter),
+                                                                                                   Global Dimension 1 Code=FIELD(Global Dimension 1 Filter),
+                                                                                                   Global Dimension 2 Code=FIELD(Global Dimension 2 Filter),
+                                                                                                   Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=MwSt.-Betrag;
+                                                              ENU=VAT Amount];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Search Name                              }
+    {    ;Reconciliation Account                   }
+    {    ;Gen. Bus. Posting Group                  }
+    {    ;Gen. Prod. Posting Group                 }
+    { No ;Consol. Debit Acc.,Consol. Translation Method }
+    { No ;Consol. Credit Acc.,Consol. Translation Method }
+    {    ;Name                                     }
+    {    ;Account Type                             }
+    {    ;Account Category                         }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;No.,Name,Income/Balance,Blocked,Direct Posting }
+  }
+  CODE
+  {
+    VAR
+      Text000@1000 : TextConst 'DEU=Sie können %1 nicht ändern, da Buchungen auf diesem Konto vorhanden sind.;ENU=You cannot change %1 because there are one or more ledger entries associated with this account.';
+      Text001@1001 : TextConst 'DEU=Sie können %1 nicht ändern, da Budgets auf diesem Konto vorhanden sind.;ENU=You cannot change %1 because this account is part of one or more budgets.';
+      GLSetup@1002 : Record 98;
+      CostAccSetup@1006 : Record 1108;
+      DimMgt@1003 : Codeunit 408;
+      CostAccMgt@1007 : Codeunit 1100;
+      GLSetupRead@1004 : Boolean;
+      Text002@1005 : TextConst 'DEU="Es gibt einen weiteren %1: %2; der sich auf denselben %3 bezieht, aber einen anderen %4: %5 hat.";ENU="There is another %1: %2; which refers to the same %3, but with a different %4: %5."';
+      NoAccountCategoryMatchErr@1008 : TextConst '@@@="%1=account category value, %2=the user input.";DEU=Es gibt keine Unterkategoriebeschreibung für %1, die mit ''%2'' übereinstimmt.;ENU=There is no subcategory description for %1 that matches ''%2''.';
+
+    PROCEDURE SetupNewGLAcc@1(OldGLAcc@1000 : Record 15;BelowOldGLAcc@1001 : Boolean);
+    VAR
+      OldGLAcc2@1002 : Record 15;
+    BEGIN
+      IF NOT BelowOldGLAcc THEN BEGIN
+        OldGLAcc2 := OldGLAcc;
+        OldGLAcc.COPY(Rec);
+        OldGLAcc := OldGLAcc2;
+        IF NOT OldGLAcc.FIND('<') THEN
+          OldGLAcc.INIT;
+      END;
+      "Income/Balance" := OldGLAcc."Income/Balance";
+    END;
+
+    PROCEDURE CheckGLAcc@2();
+    BEGIN
+      TESTFIELD("Account Type","Account Type"::Posting);
+      TESTFIELD(Blocked,FALSE);
+    END;
+
+    PROCEDURE ValidateAccountSubCategory@6(NewValue@1000 : Text[80]);
+    VAR
+      GLAccountCategory@1001 : Record 570;
+    BEGIN
+      IF NewValue = "Account Subcategory Descript." THEN
+        EXIT;
+      IF NewValue = '' THEN
+        VALIDATE("Account Subcategory Entry No.",0)
+      ELSE BEGIN
+        GLAccountCategory.SETRANGE("Account Category","Account Category");
+        GLAccountCategory.SETRANGE(Description,NewValue);
+        IF NOT GLAccountCategory.FINDFIRST THEN BEGIN
+          GLAccountCategory.SETFILTER(Description,'''@*' + NewValue + '*''');
+          IF NOT GLAccountCategory.FINDFIRST THEN
+            ERROR(NoAccountCategoryMatchErr,"Account Category",NewValue);
+        END;
+        VALIDATE("Account Subcategory Entry No.",GLAccountCategory."Entry No.");
+      END;
+    END;
+
+    PROCEDURE LookupAccountSubCategory@5();
+    VAR
+      GLAccountCategory@1001 : Record 570;
+      GLAccountCategories@1000 : Page 790;
+    BEGIN
+      IF "Account Subcategory Entry No." <> 0 THEN
+        IF GLAccountCategory.GET("Account Subcategory Entry No.") THEN
+          GLAccountCategories.SETRECORD(GLAccountCategory);
+      GLAccountCategory.SETRANGE("Income/Balance","Income/Balance");
+      IF "Account Category" <> 0 THEN
+        GLAccountCategory.SETRANGE("Account Category","Account Category");
+      GLAccountCategories.SETTABLEVIEW(GLAccountCategory);
+      GLAccountCategories.LOOKUPMODE(TRUE);
+      IF GLAccountCategories.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        GLAccountCategories.GETRECORD(GLAccountCategory);
+        VALIDATE("Account Category",GLAccountCategory."Account Category");
+        "Account Subcategory Entry No." := GLAccountCategory."Entry No.";
+      END;
+      CALCFIELDS("Account Subcategory Descript.");
+    END;
+
+    LOCAL PROCEDURE UpdateAccountCategoryOfSubAccounts@7();
+    VAR
+      GLAccountSubAccount@1001 : Record 15;
+    BEGIN
+      IF "Account Type" <> "Account Type"::"Begin-Total" THEN
+        EXIT;
+
+      GLAccountSubAccount.SETFILTER("No.",'>%1',"No.");
+      GLAccountSubAccount.SETRANGE(Indentation,Indentation,Indentation + 1);
+      GLAccountSubAccount.SETFILTER("Account Category",'%1|%2',"Account Category"::" ",xRec."Account Category");
+
+      IF NOT GLAccountSubAccount.FINDSET THEN
+        EXIT;
+
+      REPEAT
+        IF (GLAccountSubAccount.Indentation = Indentation) AND
+           (GLAccountSubAccount."Account Type" <> "Account Type"::"End-Total")
+        THEN
+          EXIT;
+
+        GLAccountSubAccount.VALIDATE("Account Category","Account Category");
+        GLAccountSubAccount.MODIFY
+      UNTIL GLAccountSubAccount.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetCurrencyCode@3() : Code[10];
+    BEGIN
+      IF NOT GLSetupRead THEN BEGIN
+        GLSetup.GET;
+        GLSetupRead := TRUE;
+      END;
+      EXIT(GLSetup."Additional Reporting Currency");
+    END;
+
+    LOCAL PROCEDURE ValidateShortcutDimCode@29(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    BEGIN
+      DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
+      DimMgt.SaveDefaultDim(DATABASE::"G/L Account","No.",FieldNumber,ShortcutDimCode);
+      MODIFY;
+    END;
+
+    PROCEDURE TranslationMethodConflict@4(VAR GLAcc@1000 : Record 15) : Boolean;
+    BEGIN
+      GLAcc.RESET;
+      GLAcc.SETFILTER("No.",'<>%1',"No.");
+      GLAcc.SETFILTER("Consol. Translation Method",'<>%1',"Consol. Translation Method");
+      IF "Consol. Debit Acc." <> '' THEN BEGIN
+        IF NOT GLAcc.SETCURRENTKEY("Consol. Debit Acc.","Consol. Translation Method") THEN
+          GLAcc.SETCURRENTKEY("No.");
+        GLAcc.SETRANGE("Consol. Debit Acc.","Consol. Debit Acc.");
+        IF GLAcc.FIND('-') THEN
+          EXIT(TRUE);
+        GLAcc.SETRANGE("Consol. Debit Acc.");
+      END;
+      IF "Consol. Credit Acc." <> '' THEN BEGIN
+        IF NOT GLAcc.SETCURRENTKEY("Consol. Credit Acc.","Consol. Translation Method") THEN
+          GLAcc.SETCURRENTKEY("No.");
+        GLAcc.SETRANGE("Consol. Credit Acc.","Consol. Credit Acc.");
+        IF GLAcc.FIND('-') THEN
+          EXIT(TRUE);
+        GLAcc.SETRANGE("Consol. Credit Acc.");
+      END;
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,127 @@
+﻿OBJECT Page 320 VAT Statement Names
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00,NAVDACH10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MwSt.-Abrechnungsnamen;
+               ENU=VAT Statement Names];
+    SourceTable=Table257;
+    DataCaptionExpr=DataCaption;
+    PageType=List;
+    OnInit=BEGIN
+             SETRANGE("Statement Template Name");
+           END;
+
+    OnOpenPage=BEGIN
+                 VATStmtManagement.OpenStmtBatch(Rec);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 10      ;1   ;Action    ;
+                      CaptionML=[DEU=MwSt.-Abrechnung bearbeiten;
+                                 ENU=Edit VAT Statement];
+                      ToolTipML=[DEU=Zeigen Sie an oder bearbeiten Sie, wie Sie Ihren MwSt.-Abrechnungsbetrag für einen Zeitraum berechnen.;
+                                 ENU=View or edit how to calculate your Tax settlement amount for a period.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=SetupList;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 VATStmtManagement.TemplateSelectionFromBatch(Rec);
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      ToolTipML=[DEU=Bereitet das Drucken des Belegs vor. Ein Berichtanforderungsfenster für den Beleg wird geöffnet, in dem Sie angeben können, was auf dem Ausdruck enthalten sein soll.;
+                                 ENU=Prepare to print the document. A report request window for the document opens where you can specify what to include on the print-out.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ReportPrint.PrintVATStmtName(Rec);
+                               END;
+                                }
+      { 3       ;    ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5       ;1   ;Action    ;
+                      CaptionML=[DEU=EU-Verkaufsübersicht;
+                                 ENU=EC Sales List];
+                      ToolTipML=[DEU=Zeigen Sie eine Übersicht über Ihre Verkäufe an andere EU-Länder/-Regionen an, drucken oder speichern Sie sie. Sie können diese Informationen bei der Berichterstattung an Zoll- und Steuerbehörden nutzen.;
+                                 ENU=View, print, or save an overview of your sales to other EU countries/regions. You can use the information when you report to the customs and tax authorities.];
+                      RunObject=Report 130;
+                      Image=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Geben Sie den MwSt.-Abrechnungsnamen an.;
+                           ENU=Specifies the VAT statement name.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des MwSt.-Abrechnungsnamens an.;
+                           ENU=Specifies a description of the VAT statement name.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description }
+
+    { 1140000;2;Field     ;
+                ToolTipML=[DEU=Legt fest, dass ein MwSt.-Abrechnungsname für die Berechnung der Steuer und Bemessungsgrundlagen für die Kennzahlen verwendet wird, die von der Steuerbehörde benötigt werden.;
+                           ENU=Specifies that a VAT Statement Name is used for the calculation of the tax and base amounts for the key figures required by the tax authority.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Sales VAT Adv. Notification" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ReportPrint@1000 : Codeunit 228;
+      VATStmtManagement@1001 : Codeunit 340;
+
+    LOCAL PROCEDURE DataCaption@1() : Text[250];
+    VAR
+      VATStmtTmpl@1000 : Record 255;
+    BEGIN
+      IF NOT CurrPage.LOOKUPMODE THEN
+        IF GETFILTER("Statement Template Name") <> '' THEN
+          IF GETRANGEMIN("Statement Template Name") = GETRANGEMAX("Statement Template Name") THEN
+            IF VATStmtTmpl.GET(GETRANGEMIN("Statement Template Name")) THEN
+              EXIT(VATStmtTmpl.Name + ' ' + VATStmtTmpl.Description);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

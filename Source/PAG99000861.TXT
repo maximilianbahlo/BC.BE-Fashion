@@ -1,0 +1,198 @@
+﻿OBJECT Page 99000861 Planning Component List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Planungskomponentenübers.;
+               ENU=Planning Component List];
+    SourceTable=Table99000829;
+    DataCaptionExpr=Caption;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 2       ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 6500    ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+I;
+                      CaptionML=[DEU=Artikel&verfolgungszeilen;
+                                 ENU=Item &Tracking Lines];
+                      Image=ItemTrackingLines;
+                      OnAction=BEGIN
+                                 OpenItemTrackingLines;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Artikelnummer der Komponente an.;
+                           ENU=Specifies the item number of the component.];
+                SourceExpr="Item No.";
+                Visible=FALSE }
+
+    { 36  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Variantencode der Komponente an.;
+                           ENU=Specifies the variant code of the component.];
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem diese Planungskomponente bereitstehen muss.;
+                           ENU=Specifies the date when this planning component must be finished.];
+                SourceExpr="Due Date" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Beschreibung der Komponente an.;
+                           ENU=Specifies the description of the component.];
+                SourceExpr=Description }
+
+    { 38  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Prozentsatz des Ausschusses der Komponente an.;
+                           ENU=Specifies the scrap percentage of the component.];
+                SourceExpr="Scrap %";
+                Visible=FALSE }
+
+    { 53  ;2   ;Field     ;
+                ToolTipML=[DEU=Legt fest, wie die Menge in der Berechnungsformel bestimmt wird.;
+                           ENU=Specifies how the quantity determines the calculation formula.];
+                SourceExpr="Calculation Formula" }
+
+    { 45  ;2   ;Field     ;
+                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                SourceExpr=Length }
+
+    { 47  ;2   ;Field     ;
+                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                SourceExpr=Width }
+
+    { 49  ;2   ;Field     ;
+                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                SourceExpr=Weight }
+
+    { 51  ;2   ;Field     ;
+                ToolTipML=[DEU=Kopiert den Inhalt aus dem entsprechenden Feld der Fertigungsstückliste, wenn Sie einen Plan berechnen.;
+                           ENU=Copies the value in this field from the corresponding field in the production BOM card when you calculate a plan.];
+                SourceExpr=Depth }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge der erforderlichen Planungskomponentenzeilen zur Berechnung der Inhalte des Felds "Menge" an.;
+                           ENU=Specifies the quantity of required planning component lines to calculate the contents of Quantity field.];
+                SourceExpr="Quantity per" }
+
+    { 34  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode für die Produktionseinheit an.;
+                           ENU=Specifies the unit of measure code for the production unit.];
+                SourceExpr="Unit of Measure Code";
+                Visible=FALSE }
+
+    { 22  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die erwartete Menge dieser Komponentenzeile an.;
+                           ENU=Specifies the expected quantity of this planning component line.];
+                SourceExpr="Expected Quantity" }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Enthält den Wert des Felds "Erw. Menge" in der Basiseinheit.;
+                           ENU=Contains the contents of the Expected Quantity field on the line, in base units of measure.];
+                SourceExpr="Expected Quantity (Base)" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Dimension an, mit dem die Planungskomponentenzeile verbunden ist.;
+                           ENU=Specifies the code for the dimension that the planning component line will be linked to.];
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für die Dimension an, mit dem die Planungskomponentenzeile verbunden ist.;
+                           ENU=Specifies the code for the dimension that the planning component line will be linked to.];
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Code für den Lagerort an, an dem der Artikel in der Planungskomponentenzeile registriert wird.;
+                           ENU=Specifies the code for the inventory location, where the item on the planning component line will be registered.];
+                SourceExpr="Location Code";
+                Visible=FALSE }
+
+    { 55  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Verbindungscode ein, um eine Planungskomponente mit einem speziellen Arbeitsgang zu verbinden.;
+                           ENU=Specifies a routing link code to link a planning component with a specific operation.];
+                SourceExpr="Routing Link Code" }
+
+    { 32  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Einstandspreis für die Planungskomponentenzeile an.;
+                           ENU=Specifies the unit cost for the planning component line.];
+                SourceExpr="Unit Cost";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Gesamtpreis für diese Planungskomponentenzeile an.;
+                           ENU=Specifies the total cost for this planning component line.];
+                SourceExpr="Cost Amount";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Referenznummer für die Position der Komponente, beispielsweise die genaue Position auf einer Leiterplatte.;
+                           ENU=Specifies the reference number for the position of the component, for example the exact position of a component on a circuit board.];
+                SourceExpr=Position;
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zweite Referenznummer für die Komponentenposition an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
+                           ENU=Specifies the second reference number for the component position, such as the alternate position number of a component on a circuit board.];
+                SourceExpr="Position 2";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine dritte Referenznummer für die Komponentenposition an, beispielsweise die alternative Positionsnummer einer Komponente auf einer Leiterplatte.;
+                           ENU=Specifies the third reference number for the component position, such as the alternate position number of a component on a print card.];
+                SourceExpr="Position 3";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Vorlaufzeitverschiebung für die Planungskomponente an.;
+                           ENU=Specifies the lead-time offset for the planning component.];
+                SourceExpr="Lead-Time Offset";
+                Visible=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

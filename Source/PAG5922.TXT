@@ -1,0 +1,159 @@
+﻿OBJECT Page 5922 Loaner Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Leihgerätekarte;
+               ENU=Loaner Card];
+    SourceTable=Table5913;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 18      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Leihgerät;
+                                 ENU=L&oaner];
+                      Image=Loaners }
+      { 17      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 22      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5911;
+                      RunPageLink=Table Name=CONST(Loaner),
+                                  Table Subtype=CONST(0),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 16      ;2   ;Separator ;
+                      CaptionML=[DEU="";
+                                 ENU=""] }
+      { 23      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Leihgeräteposten;
+                                 ENU=Loaner E&ntries];
+                      RunObject=Page 5924;
+                      RunPageView=SORTING(Loaner No.)
+                                  ORDER(Ascending);
+                      RunPageLink=Loaner No.=FIELD(No.);
+                      Image=Entries }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 56      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=&Rücknahme;
+                                 ENU=&Receive];
+                      Promoted=Yes;
+                      Image=ReceiveLoaner;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ServLoanerMgt@1003 : Codeunit 5901;
+                               BEGIN
+                                 ServLoanerMgt.Receive(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Leihgeräts an.;
+                           ENU=Specifies the number of the loaner.];
+                SourceExpr="No.";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit(xRec) THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Leihgeräts an.;
+                           ENU=Specifies a description of the loaner.];
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine zusätzliche Beschreibung des Leihgeräts an.;
+                           ENU=Specifies an additional description of the loaner.];
+                SourceExpr="Description 2" }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den VK-Preis des Leihgeräts an.;
+                           ENU=Specifies the unit price of the loaner.];
+                SourceExpr="Item No." }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Seriennummer des Leihgeräts für den Serviceartikel an.;
+                           ENU=Specifies the serial number for the loaner for the service item.];
+                SourceExpr="Serial No." }
+
+    { 20  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Maßeinheitencode für das Leihgerät an.;
+                           ENU=Specifies the unit of measure code for the loaner.];
+                SourceExpr="Unit of Measure Code" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass das Leihgerät an einen Debitor verliehen wurde.;
+                           ENU=Specifies that the loaner has been lent to a customer.];
+                SourceExpr=Lent }
+
+    { 27  ;2   ;Field     ;
+                ToolTipML=[DEU=Zeigt den Belegtyp des Leihgerätepostens an.;
+                           ENU=Specifies the document type of the loaner entry.];
+                SourceExpr="Document Type" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Servicebelegs für den verliehenen Serviceartikel an.;
+                           ENU=Specifies the number of the service document for the service item that was lent.];
+                SourceExpr="Document No." }
+
+    { 24  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass das Leihgerät gesperrt ist und nicht an Debitoren verliehen werden kann.;
+                           ENU=Specifies that the loaner is blocked and cannot be lent to customers.];
+                SourceExpr=Blocked }
+
+    { 28  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, an dem die Leihgerätekarte zuletzt geändert wurde.;
+                           ENU=Specifies the date when the loaner card was last modified.];
+                SourceExpr="Last Date Modified" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,102 @@
+﻿OBJECT Table 9063 Relationship Mgmt. Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stapel Marketing & Vertrieb;
+               ENU=Relationship Mgmt. Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Contacts            ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Contact);
+                                                   CaptionML=[DEU=Kontakte;
+                                                              ENU=Contacts] }
+    { 3   ;   ;Segments            ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Segment Header");
+                                                   CaptionML=[DEU=Segmente;
+                                                              ENU=Segments] }
+    { 4   ;   ;Logged Segments     ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Logged Segment");
+                                                   CaptionML=[DEU=Protokollierte Segmente;
+                                                              ENU=Logged Segments] }
+    { 5   ;   ;Open Opportunities  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Opportunity WHERE (Closed=FILTER(No)));
+                                                   CaptionML=[DEU=Offene Verkaufschancen;
+                                                              ENU=Open Opportunities] }
+    { 6   ;   ;Closed Opportunities;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Opportunity WHERE (Closed=FILTER(Yes)));
+                                                   CaptionML=[DEU=Geschlossene Verkaufschancen;
+                                                              ENU=Closed Opportunities] }
+    { 7   ;   ;Opportunities Due in 7 Days;Integer;FieldClass=FlowField;
+                                                   CalcFormula=Count("Opportunity Entry" WHERE (Active=FILTER(Yes),
+                                                                                                Date Closed=FILTER(''),
+                                                                                                Estimated Close Date=FIELD(Due Date Filter)));
+                                                   CaptionML=[DEU=Verkaufschancen fällig in 7 Tagen;
+                                                              ENU=Opportunities Due in 7 Days] }
+    { 8   ;   ;Overdue Opportunities;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Opportunity Entry" WHERE (Active=FILTER(Yes),
+                                                                                                Date Closed=FILTER(''),
+                                                                                                Estimated Close Date=FIELD(Overdue Date Filter)));
+                                                   CaptionML=[DEU=Überfällige Verkaufschancen;
+                                                              ENU=Overdue Opportunities] }
+    { 9   ;   ;Sales Cycles        ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Cycle");
+                                                   CaptionML=[DEU=Verkaufsprozesse;
+                                                              ENU=Sales Cycles] }
+    { 10  ;   ;Sales Persons       ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Salesperson/Purchaser);
+                                                   CaptionML=[DEU=Vertriebsmitarbeiter;
+                                                              ENU=Sales Persons] }
+    { 11  ;   ;Contacts - Open Opportunities;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count(Contact WHERE (No. of Opportunities=FILTER(<>0)));
+                                                   CaptionML=[DEU=Kontakte - Offene Verkaufschancen;
+                                                              ENU=Contacts - Open Opportunities] }
+    { 12  ;   ;Contacts - Companies;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Contact WHERE (Type=CONST(Company)));
+                                                   CaptionML=[DEU=Kontakte - Unternehmen;
+                                                              ENU=Contacts - Companies] }
+    { 13  ;   ;Contacts - Persons  ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Contact WHERE (Type=CONST(Person)));
+                                                   CaptionML=[DEU=Kontakte - Personen;
+                                                              ENU=Contacts - Persons] }
+    { 18  ;   ;Due Date Filter     ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Fälligkeitsdatumsfilter;
+                                                              ENU=Due Date Filter] }
+    { 19  ;   ;Overdue Date Filter ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Überfälligkeits-Datumsfilter;
+                                                              ENU=Overdue Date Filter] }
+    { 20  ;   ;Open Sales Quotes   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Quote),
+                                                                                           Status=FILTER(Open)));
+                                                   CaptionML=[DEU=Offene Verkaufsangebote;
+                                                              ENU=Open Sales Quotes] }
+    { 21  ;   ;Open Sales Orders   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Order),
+                                                                                           Status=FILTER(Open)));
+                                                   CaptionML=[DEU=Offene Verkaufsaufträge;
+                                                              ENU=Open Sales Orders] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

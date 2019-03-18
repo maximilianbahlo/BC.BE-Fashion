@@ -1,0 +1,95 @@
+﻿OBJECT Page 1602 Office Document Selection
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Belegauswahl;
+               ENU=Document Selection];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table1620;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    ActionList=ACTIONS
+    {
+      { 8       ;    ;ActionContainer;
+                      Name=ViewAction;
+                      ActionContainerType=RelatedInformation }
+      { 9       ;1   ;Action    ;
+                      Name=View Document;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Beleg anzeigen;
+                                 ENU=View Document];
+                      ToolTipML=[DEU=Zeigen Sie den ausgewählten Beleg an.;
+                                 ENU=View the selected document.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewOrder;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TempOfficeAddinContext@1002 : TEMPORARY Record 1600;
+                                 OfficeMgt@1000 : Codeunit 1630;
+                                 OfficeDocumentHandler@1001 : Codeunit 1637;
+                               BEGIN
+                                 OfficeMgt.GetContext(TempOfficeAddinContext);
+                                 OfficeDocumentHandler.OpenIndividualDocument(TempOfficeAddinContext,Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Belegart an, zu der der Posten gehört.;
+                           ENU=Specifies the document type that the entry belongs to.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Type" }
+
+    { 3   ;2   ;Field     ;
+                Lookup=Yes;
+                ToolTipML=[DEU=Gibt die Nummer des betroffenen Belegs an.;
+                           ENU=Specifies the number of the involved document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document No." }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Serie des betroffenen Belegs an, wie "Einkauf" oder "Verkauf".;
+                           ENU=Specifies the series of the involved document, such as Purchasing or Sales.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Series }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob der betroffene Beleg gebucht wurde.;
+                           ENU=Specifies whether the involved document has been posted.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Posted }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Buchungsdatum des Belegs an.;
+                           ENU=Specifies the posting date of the document.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Document Date" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

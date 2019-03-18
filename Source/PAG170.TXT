@@ -1,0 +1,70 @@
+﻿OBJECT Page 170 Standard Sales Code Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Standardverkaufszeilen-Karte;
+               ENU=Standard Sales Lines Card];
+    SourceTable=Table170;
+    PageType=ListPlus;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Code an, der diesen Standardverkaufscode identifiziert.;
+                           ENU=Specifies a code which identifies this standard sales code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung des Standardverkaufscodes an.;
+                           ENU=Specifies a description of the standard sales code.];
+                ApplicationArea=#Suite;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Währungscode für die Beträge in den Standardverkaufszeilen an.;
+                           ENU=Specifies the currency code for the amounts on the standard sales lines.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 9   ;1   ;Part      ;
+                Name=StdSalesLines;
+                ApplicationArea=#Suite;
+                SubPageLink=Standard Sales Code=FIELD(Code);
+                PagePartID=Page171 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

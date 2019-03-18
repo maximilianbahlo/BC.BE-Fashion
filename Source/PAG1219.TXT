@@ -1,0 +1,78 @@
+﻿OBJECT Page 1219 Data Exch Mapping Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Datenaustauschzuordnung;
+               ENU=Data Exchange Mapping];
+    SourceTable=Table1224;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                CaptionML=[DEU=Tabellen-ID;
+                           ENU=Table ID];
+                ToolTipML=[DEU=Gibt die Tabelle an, die die Felder enthält, in die oder aus denen Daten der Zuordnung entsprechend ausgetauscht werden.;
+                           ENU=Specifies the table that holds the fields to or from which data is exchanged according to the mapping.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Table ID" }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen des Datenaustausch-Zuordnungssetup an.;
+                           ENU=Specifies the name of the data exchange mapping setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Name }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Microsoft Dynamics NAV und externen Daten vorbereitet.;
+                           ENU=Specifies the codeunit that prepares the mapping between fields in Microsoft Dynamics NAV and external data.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Pre-Mapping Codeunit" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die zur Zuordnung der angegebenen Spalten oder XML-Datenelementen zu Feldern in Microsoft Dynamics NAV verwendet wird.;
+                           ENU=Specifies the codeunit that is used to map the specified columns or XML data elements to fields in Microsoft Dynamics NAV.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Mapping Codeunit";
+                ShowMandatory=TRUE }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Codeunit an, die die Zuordnung zwischen Feldern in Microsoft Dynamics NAV und der externen Datendatei oder dem Datendienst abschließt.;
+                           ENU=Specifies the codeunit that completes the mapping between fields in Microsoft Dynamics NAV and the external data file or service.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Post-Mapping Codeunit" }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Felds "Nr." in der externen Datei an, das einem Feld in Dynamics NAV zugeordnet wird.;
+                           ENU=Specifies the ID of the No. field in the external file that is mapped to a field in Dynamics NAV.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Exch. No. Field ID" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die ID des Felds "Zeile" in der externen Datei an, das einem Feld in Dynamics NAV zugeordnet wird.;
+                           ENU=Specifies the ID of the Line field in the external file that is mapped to a field in Dynamics NAV.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Data Exch. Line Field ID" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

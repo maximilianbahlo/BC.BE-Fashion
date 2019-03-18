@@ -1,0 +1,50 @@
+﻿OBJECT Table 9070 Accounting Services Cue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.10.16;
+    Time=12:00:00;
+    Version List=NAVW110.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Buchhaltungsstapel;
+               ENU=Accounting Services Cue];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Requests to Approve ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Approval Entry" WHERE (Status=CONST(Open),
+                                                                                             Approver ID=CONST(USERID)));
+                                                   CaptionML=[DEU=Zu genehmigende Anforderungen;
+                                                              ENU=Requests to Approve];
+                                                   Editable=No }
+    { 4   ;   ;Ongoing Sales Invoices;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Sales Header" WHERE (Document Type=FILTER(Invoice)));
+                                                   CaptionML=[DEU=Laufende Verkaufsrechnungen;
+                                                              ENU=Ongoing Sales Invoices] }
+    { 5   ;   ;My Incoming Documents;Integer      ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Incoming Document");
+                                                   CaptionML=[DEU=Meine eingehenden Dokumente;
+                                                              ENU=My Incoming Documents] }
+    { 20  ;   ;User ID Filter      ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Benutzer-ID-Filter;
+                                                              ENU=User ID Filter] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

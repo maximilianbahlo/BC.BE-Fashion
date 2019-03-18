@@ -1,0 +1,81 @@
+﻿OBJECT Table 1232 Positive Pay Entry Detail
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.09.15;
+    Time=12:00:00;
+    Version List=NAVW19.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Positive Pay-Postendetail;
+               ENU=Positive Pay Entry Detail];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Bank Account No.    ;Code20        ;TableRelation="Bank Account".No.;
+                                                   CaptionML=[DEU=Bankkontonummer;
+                                                              ENU=Bank Account No.] }
+    { 2   ;   ;Upload Date-Time    ;DateTime      ;TableRelation="Positive Pay Entry"."Upload Date-Time" WHERE (Bank Account No.=FIELD(Bank Account No.));
+                                                   CaptionML=[DEU=Datum/Uhrzeit Upload;
+                                                              ENU=Upload Date-Time] }
+    { 3   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 5   ;   ;Check No.           ;Code20        ;CaptionML=[DEU=Schecknummer;
+                                                              ENU=Check No.] }
+    { 6   ;   ;Currency Code       ;Code10        ;TableRelation=Currency.Code;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 7   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=SCHECK,ANNULLIEREN;
+                                                                    ENU=CHECK,VOID];
+                                                   OptionString=CHECK,VOID }
+    { 8   ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 9   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 10  ;   ;Payee               ;Text50        ;CaptionML=[DEU=Zahlungsempfänger;
+                                                              ENU=Payee] }
+    { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 12  ;   ;Update Date         ;Date          ;CaptionML=[DEU=Datum aktualisieren;
+                                                              ENU=Update Date] }
+  }
+  KEYS
+  {
+    {    ;Bank Account No.,Upload Date-Time,No.   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CopyFromPosPayEntryDetail@1(PosPayDetail@1001 : Record 1241;BankAcct@1002 : Code[20]);
+    BEGIN
+      "Bank Account No." := BankAcct;
+      "No." := PosPayDetail."Entry No.";
+      "Check No." := PosPayDetail."Check Number";
+      "Currency Code" := PosPayDetail."Currency Code";
+      IF PosPayDetail."Record Type Code" = 'V' THEN
+        "Document Type" := "Document Type"::VOID
+      ELSE
+        "Document Type" := "Document Type"::CHECK;
+
+      "Document Date" := PosPayDetail."Issue Date";
+      Amount := PosPayDetail.Amount;
+      Payee := PosPayDetail.Payee;
+      "User ID" := USERID;
+      "Update Date" := TODAY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
