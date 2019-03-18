@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -88,6 +88,16 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 PmtTools@5157893 : Codeunit 5157892;
+                               BEGIN
+                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
                                END;
                                 }
       { 43      ;1   ;ActionGroup;
@@ -757,6 +767,10 @@
                            END;
                             }
 
+    { 5157804;2;Field     ;
+                SourceExpr="Invoice Entrance Date";
+                Visible=FALSE }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Das Feld wird automatisch ausgefüllt, wenn das Feld "Kontonr." ausgefüllt wird.;
                            ENU=Specifies a description of the entry. The field is automatically filled when the Account No. field is filled.];
@@ -1064,6 +1078,17 @@
                 SourceExpr="Payment Terms Code";
                 Visible=FALSE }
 
+    { 5157801;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Mandate ID";
+                Visible=FALSE }
+
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass die Fibu Buch.-Blattzeile automatisch mit einer entsprechenden Zahlung mithilfe der Funktion "Automatisch ausgleichen" ausgeglichen wurde.;
                            ENU=Specifies that the general journal line has been automatically applied with a matching payment using the Apply Automatically function.];
@@ -1340,6 +1365,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+                      - New MenuItem on Button Line (Single Payment)
+      -----------------------------------------------------
+    }
     END.
   }
 }

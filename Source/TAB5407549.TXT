@@ -1,0 +1,128 @@
+﻿OBJECT Table 5407549 Dynamic Attribute Value
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               WebshopMgt_GC.SetUpdateDynamicAttribute("Dynamic Attribute Code");
+             END;
+
+    OnModify=BEGIN
+               WebshopMgt_GC.SetUpdateDynamicAttribute("Dynamic Attribute Code");
+             END;
+
+    OnDelete=VAR
+               DynamicAttributeAssigned_LT@1117300000 : Record 5407550;
+               Text001_L@1117300001 : TextConst 'DEU=%1 gefunden.;ENU=Found %1.';
+               DynamicAttributeAssigned2_LT@5079200 : Record 5407550;
+               Delete_L@5079201 : Boolean;
+               WebshopTextMgt_LC@50000 : Codeunit 5407544;
+             BEGIN
+               DynamicAttributeAssigned_LT.RESET;
+               DynamicAttributeAssigned_LT.SETCURRENTKEY("Webshop Channel Code","Dynamic Attribute Code","Dynamic Attribute Value Code");
+               DynamicAttributeAssigned_LT.SETRANGE("Dynamic Attribute Code","Dynamic Attribute Code");
+               DynamicAttributeAssigned_LT.SETRANGE("Dynamic Attribute Value Code",Code);
+               IF NOT DynamicAttributeAssigned_LT.ISEMPTY THEN BEGIN
+
+                 IF SkipConfirm_G THEN BEGIN
+                   Delete_L := TRUE;
+                 END ELSE BEGIN
+                   Delete_L := CONFIRM(STRSUBSTNO(Text002_G,DynamicAttributeAssigned_LT.COUNT),FALSE);
+                 END;
+
+                 IF Delete_L THEN BEGIN
+                   DynamicAttributeAssigned_LT.FINDSET;
+                   REPEAT
+                     DynamicAttributeAssigned2_LT.GET(DynamicAttributeAssigned_LT."Item No.",
+                                                      DynamicAttributeAssigned_LT."Variant Code",
+                                                      DynamicAttributeAssigned_LT."Webshop Channel Code",
+                                                      DynamicAttributeAssigned_LT."Dynamic Attribute Code",
+                                                      DynamicAttributeAssigned_LT."Dynamic Attribute Value Code");
+                     DynamicAttributeAssigned2_LT.DELETE(TRUE);
+                   UNTIL DynamicAttributeAssigned_LT.NEXT = 0;
+
+                   WebshopTextMgt_LC.DeleteWebshopDescriptions(DATABASE::"Dynamic Attribute Value",
+                                                               "Dynamic Attribute Code",
+                                                               Code,
+                                                               '',
+                                                               '');
+
+                 END ELSE BEGIN
+                   ERROR(Text003_G);
+                 END;
+               END;
+               WebshopMgt_GC.SetUpdateDynamicAttribute("Dynamic Attribute Code");
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Dynamisches Attribut Wert;
+               ENU=Dynamic Attribute Value];
+    LookupPageID=Page5407566;
+    DrillDownPageID=Page5407566;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Dynamic Attribute Code;Code10      ;TableRelation="Dynamic Attribute";
+                                                   CaptionML=[DEU=Dynamisches Attribut Code;
+                                                              ENU=Dynamic Attribute Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Code                ;Code10        ;OnValidate=BEGIN
+                                                                TESTFIELD("Dynamic Attribute Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Table Translation".Text WHERE (Table ID=CONST(5407549),
+                                                                                                      Code=FIELD(Dynamic Attribute Code),
+                                                                                                      Code 2=FIELD(Code),
+                                                                                                      Language Code=FIELD(Language Filter),
+                                                                                                      Line Type=CONST(Table ID),
+                                                                                                      Field No.=CONST(3)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 4   ;   ;Language Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Language.Code;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Sprachfilter;
+                                                              ENU=Language Filter] }
+  }
+  KEYS
+  {
+    {    ;Dynamic Attribute Code,Code             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      SkipConfirm_G@5079200 : Boolean;
+      Text001_G@50000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+      Text002_G@5079201 : TextConst 'DEU=Der Attributwert ist am %1 Artikeln hinterlegt, wirklich Löschen und und alle Zuordnungen zu den Artikeln entfernen?;ENU=Delete the %1 Assigns to Items?';
+      WebshopMgt_GC@50001 : Codeunit 5407541;
+      Text003_G@50002 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
+
+    PROCEDURE SetSkipConfirm@5079204(SkipConfirm_P@5079200 : Boolean);
+    BEGIN
+      SkipConfirm_G := SkipConfirm_P;
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

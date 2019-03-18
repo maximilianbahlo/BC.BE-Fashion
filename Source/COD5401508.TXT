@@ -1,0 +1,79 @@
+﻿OBJECT Codeunit 5401508 BEM General Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=16.12.15;
+    Time=14:22:48;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            BEMSetup_GT.GET;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      BEMSetup_GT@1117300000 : Record 5401508;
+
+    PROCEDURE Authorize@1117300001(VAR BEMGeneralMgtSetupExport_PX@1117300002 : XMLport 5401508);
+    VAR
+      BEMGenericInput_LTT@1117300001 : TEMPORARY Record 5401507;
+    BEGIN
+      BEMGeneralMgtSetupExport_PX.SETTABLEVIEW(BEMSetup_GT);
+    END;
+
+    PROCEDURE Inspect@1117300000(BEMGenericInput_PX@1117300003 : XMLport 5401507) : Text[250];
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Unbekannter Barcode;ENU=Barcode unknown';
+      BEMGenericInput_LTT@1117300004 : TEMPORARY Record 5401507;
+      Bin_LT@64200 : Record 7354;
+      Text002_L@64201 : TextConst 'DEU=Unbekannter Lagerplatzbarcode;ENU=Bin barcode unknown';
+    BEGIN
+      BEMGenericInput_PX.IMPORT;
+      BEMGenericInput_PX.GetInput(BEMGenericInput_LTT);
+
+      BEMGenericInput_LTT.FINDFIRST;
+
+      IF(STRLEN(BEMGenericInput_LTT.Barcode) <= MAXSTRLEN(Bin_LT.Code)) THEN
+        IF Bin_LT.GET(BEMGenericInput_LTT.LocationCode,BEMGenericInput_LTT.Barcode) THEN
+          EXIT(Bin_LT.TABLENAME);
+
+      ERROR(Text001_L);
+    END;
+
+    PROCEDURE GetLocations@72300(VAR BEMLocationExport_PX@72300 : XMLport 5401545) : Boolean;
+    VAR
+      Location_LT@72301 : Record 14;
+      Text001_L@64200 : TextConst 'DEU=Keine Lagerorte für BE.Mobile eingerichtet, aktivieren Sie %1 in Tabelle %2;ENU=No locations enabled for BE.Mobile, activate %1 in table %2';
+    BEGIN
+      //Location_LT.SETRANGE("BE.Mobile Enabled",TRUE);
+
+      // IF Location_LT.ISEMPTY THEN
+      //  ERROR(Text001_L,Location_LT.FIELDCAPTION(Location_LT."BE.Mobile Enabled"),Location_LT.TABLECAPTION);
+
+      Location_LT.SETRANGE(Active,TRUE);
+      Location_LT.SETRANGE("Use As In-Transit",FALSE);
+      Location_LT.SETRANGE("Advice Location",FALSE);
+
+      BEMLocationExport_PX.SETTABLEVIEW(Location_LT);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetBEMGenericInput@1117300003(BEMGenericInput_PX@1117300001 : XMLport 5401507;VAR BEMGenericInput_PTT@1117300000 : TEMPORARY Record 5401507);
+    BEGIN
+      CLEAR(BEMGenericInput_PTT);
+      BEMGenericInput_PTT.DELETEALL;
+      BEMGenericInput_PX.IMPORT();
+      BEMGenericInput_PX.GetInput(BEMGenericInput_PTT);
+      BEMGenericInput_PTT.RESET;
+      BEMGenericInput_PTT.FINDSET;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -47,11 +47,24 @@
                                ReminderHeaderReq."Use Header Level" := UseHeaderLevel;
                              END;
 
-               OnAfterGetRecord=BEGIN
+               OnAfterGetRecord=VAR
+                                  CustOK@5157802 : Boolean;
+                                  Association@5157803 : Record 5157814;
+                                BEGIN
                                   RecordNo := RecordNo + 1;
                                   CLEAR(MakeReminder);
                                   MakeReminder.Set(Customer,CustLedgEntry,ReminderHeaderReq,OverdueEntriesOnly,IncludeEntriesOnHold,CustLedgEntryLineFeeOn);
+                                  // gbedv EXT -------------------------------------------------- BEGIN
+                                  MakeReminder.SetOPPValues(CVSettling,BackLog,InclAssociation);
+                                  CustOK := TRUE;
+                                  IF InclAssociation THEN
+                                    IF Association.GET(1,"Association No.") THEN
+                                      CustOK := Association."Leading Account No." = "No.";
+                                  // gbedv EXT -------------------------------------------------- END
                                   IF NoOfRecords = 1 THEN BEGIN
+                                    // gbedv EXT -------------------------------------------------- BEGIN
+                                    IF CustOK THEN
+                                    // gbedv EXT -------------------------------------------------- END
                                     MakeReminder.Code;
                                     MARK := FALSE;
                                   END ELSE BEGIN
@@ -64,6 +77,9 @@
                                       END;
                                       OldTime := TIME;
                                     END;
+                                    // gbedv EXT -------------------------------------------------- BEGIN
+                                    IF CustOK THEN
+                                    // gbedv EXT -------------------------------------------------- END
                                     MARK := NOT MakeReminder.Code;
                                   END;
                                 END;
@@ -111,6 +127,10 @@
                      ReminderHeaderReq."Document Date" := WORKDATE;
                      ReminderHeaderReq."Posting Date" := WORKDATE;
                    END;
+                   // gbedv EXT -------------------------------------------------- BEGIN
+                   IF OPPLicenseInfo.IsExtended THEN
+                     OPplusExtEnabled := TRUE;
+                   // gbedv EXT -------------------------------------------------- END;
                  END;
 
     }
@@ -150,6 +170,23 @@
                              ENU=Use Header Level];
                   SourceExpr=UseHeaderLevel }
 
+      { 5157804;2;Field     ;
+                  CaptionML=[DEU=Verbände zusammenfassen;
+                             ENU=Incl. Association];
+                  SourceExpr=InclAssociation }
+
+      { 5157802;2;Field     ;
+                  CaptionML=[DEU=Inkl. verb. Kreditoren;
+                             ENU=Incl. linked vendors];
+                  SourceExpr=CVSettling;
+                  Enabled=OPplusExtEnabled }
+
+      { 5157803;2;Field     ;
+                  CaptionML=[DEU=Inkl. Überhang;
+                             ENU=with backlog];
+                  SourceExpr=BackLog;
+                  Enabled=OPplusExtEnabled }
+
     }
   }
   LABELS
@@ -176,6 +213,12 @@
       OverdueEntriesOnly@1015 : Boolean;
       UseHeaderLevel@1016 : Boolean;
       IncludeEntriesOnHold@1102601000 : Boolean;
+      "+++OPplus+++"@5157804 : Integer;
+      OPPLicenseInfo@5157805 : Codeunit 5158000;
+      OPplusExtEnabled@5157806 : Boolean INDATASET;
+      CVSettling@5157802 : Boolean INDATASET;
+      BackLog@5157803 : Boolean INDATASET;
+      InclAssociation@5157807 : Boolean;
 
     PROCEDURE InitializeRequest@1(DocumentDate@1000 : Date;PostingDate@1001 : Date;OverdueEntries@1002 : Boolean;NewUseHeaderLevel@1003 : Boolean;IncludeEntries@1004 : Boolean);
     BEGIN
@@ -192,6 +235,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  01.11.08   Extended Application (Extension)
+                      - Allow Reminder for vendor entries
+      -----------------------------------------------------
+    }
     END.
   }
   RDLDATA

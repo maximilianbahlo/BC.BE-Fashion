@@ -1,0 +1,231 @@
+﻿OBJECT Page 5138692 Admeasurement Scale Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5138690;
+    PopulateAllFields=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=VAR
+                 AdmScaleLine_LT@1119402000 : Record 5138690;
+               BEGIN
+                 AdmScaleLine_LT.RESET;
+                 AdmScaleLine_LT.SETRANGE("Item No.",GETFILTER("Item No."));
+                 AdmScaleLine_LT.SETRANGE("Size Run",GETFILTER("Size Run"));
+                 AdmScaleLine_LT.SETRANGE("Line Type",AdmScaleLine_LT."Line Type"::Size);
+                 IF AdmScaleLine_LT.FIND('-') THEN
+                   ShowSize(AdmScaleLine_LT)
+               END;
+
+    OnAfterGetRecord=VAR
+                       AdmScaleLine_LT@1119402000 : Record 5138690;
+                     BEGIN
+                       AdmScaleLine_LT.RESET;
+                       AdmScaleLine_LT.SETRANGE("Item No.","Item No.");
+                       AdmScaleLine_LT.SETRANGE("Size Run","Size Run");
+                       AdmScaleLine_LT.SETRANGE("Line Type",AdmScaleLine_LT."Line Type"::Size);
+                       IF AdmScaleLine_LT.FIND('-') THEN
+                         ShowSize(AdmScaleLine_LT)
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater;
+                FreezeColumnID=Tolerance }
+
+    { 1119402000;2;Field  ;
+                Width=5;
+                SourceExpr="Admeasurement Code" }
+
+    { 1117300001;2;Field  ;
+                Width=20;
+                SourceExpr=Description }
+
+    { 1117300045;2;Field  ;
+                Width=5;
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=Tolerance }
+
+    { 1117300003;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                BlankZero=Yes;
+                SourceExpr="1";
+                CaptionClass=GetCaptionClassValue(1) }
+
+    { 1117300005;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="2";
+                CaptionClass=GetCaptionClassValue(2) }
+
+    { 1117300007;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="3";
+                CaptionClass=GetCaptionClassValue(3) }
+
+    { 1117300009;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="4";
+                CaptionClass=GetCaptionClassValue(4) }
+
+    { 1117300011;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="5";
+                CaptionClass=GetCaptionClassValue(5) }
+
+    { 1117300013;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="6";
+                CaptionClass=GetCaptionClassValue(6) }
+
+    { 1117300015;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="7";
+                CaptionClass=GetCaptionClassValue(7) }
+
+    { 1117300017;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="8";
+                CaptionClass=GetCaptionClassValue(8) }
+
+    { 1117300019;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="9";
+                CaptionClass=GetCaptionClassValue(9) }
+
+    { 1117300021;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="10";
+                CaptionClass=GetCaptionClassValue(10) }
+
+    { 1117300023;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="11";
+                CaptionClass=GetCaptionClassValue(11) }
+
+    { 1117300025;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="12";
+                CaptionClass=GetCaptionClassValue(13) }
+
+    { 1117300027;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="13";
+                CaptionClass=GetCaptionClassValue(13) }
+
+    { 1117300029;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="14";
+                CaptionClass=GetCaptionClassValue(14) }
+
+    { 1117300031;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="15";
+                CaptionClass=GetCaptionClassValue(15) }
+
+    { 1117300033;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="16";
+                CaptionClass=GetCaptionClassValue(16) }
+
+    { 1117300035;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="17";
+                CaptionClass=GetCaptionClassValue(17) }
+
+    { 1117300037;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="18";
+                CaptionClass=GetCaptionClassValue(18) }
+
+    { 1117300039;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="19";
+                CaptionClass=GetCaptionClassValue(19) }
+
+    { 1117300041;2;Field  ;
+                Width=5;
+                DecimalPlaces=1:2;
+                SourceExpr="20";
+                CaptionClass=GetCaptionClassValue(20) }
+
+  }
+  CODE
+  {
+    VAR
+      SizeCaption@1117300000 : ARRAY [30] OF Text;
+
+    PROCEDURE ShowSize@1117300000(SizeRunLineLoc@1117300003 : Record 5138690);
+    VAR
+      SizesAssigned@1117300002 : Record 5079208;
+      i@1117300001 : Integer;
+    BEGIN
+      CLEAR(SizeCaption);
+      SizeCaption[1] := SizeRunLineLoc."1";
+      SizeCaption[2] := SizeRunLineLoc."2";
+      SizeCaption[3] := SizeRunLineLoc."3";
+      SizeCaption[4] := SizeRunLineLoc."4";
+      SizeCaption[5] := SizeRunLineLoc."5";
+      SizeCaption[6] := SizeRunLineLoc."6";
+      SizeCaption[7] := SizeRunLineLoc."7";
+      SizeCaption[8] := SizeRunLineLoc."8";
+      SizeCaption[9] := SizeRunLineLoc."9";
+      SizeCaption[10] := SizeRunLineLoc."10";
+      SizeCaption[11] := SizeRunLineLoc."11";
+      SizeCaption[12] := SizeRunLineLoc."12";
+      SizeCaption[13] := SizeRunLineLoc."13";
+      SizeCaption[14] := SizeRunLineLoc."14";
+      SizeCaption[15] := SizeRunLineLoc."15";
+      SizeCaption[16] := SizeRunLineLoc."16";
+      SizeCaption[17] := SizeRunLineLoc."17";
+      SizeCaption[18] := SizeRunLineLoc."18";
+      SizeCaption[19] := SizeRunLineLoc."19";
+      SizeCaption[20] := SizeRunLineLoc."20";
+    END;
+
+    PROCEDURE GetCaptionClassValue@50000(FieldNo_P@50000 : Integer) : Text;
+    BEGIN
+      // BEDAV USC 13.02.13..
+      // statt: IF SizeCaption[FieldNo_P] = '' THEN
+      IF (SizeCaption[FieldNo_P] = FORMAT(FieldNo_P)) OR (SizeCaption[FieldNo_P] = '') THEN
+        EXIT(' ');
+      EXIT(SizeCaption[FieldNo_P]);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

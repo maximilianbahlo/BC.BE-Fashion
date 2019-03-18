@@ -1,0 +1,142 @@
+﻿OBJECT Table 5079483 IN DESADV Header Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               INDESADVLineArchive_LT@1117300000 : Record 5079484;
+             BEGIN
+               // BEDAV FL 09.02.17...
+               INDESADVLineArchive_LT.RESET;
+               INDESADVLineArchive_LT.SETRANGE("Document No.","No.");
+               INDESADVLineArchive_LT.SETRANGE("Version No.","Version No.");
+               IF NOT INDESADVLineArchive_LT.ISEMPTY THEN
+                 INDESADVLineArchive_LT.DELETEALL;
+               // ...BEDAV OL FL 09.02.17
+             END;
+
+    CaptionML=[DEU=IN DESADV Kopfarchiv;
+               ENU=IN DESADV Header Archive];
+    LookupPageID=Page5079433;
+    DrillDownPageID=Page5079433;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("EDI Error Codes Assigned"."Error Description" WHERE (Source Type=CONST(5079481),
+                                                                                                                            Source No.=FIELD(No.),
+                                                                                                                            Source Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Description=80 -> 250 BEDAV OL CZ 08.09.14 FlowField;
+                                                   Editable=No }
+    { 6   ;   ;Document created    ;Boolean       ;CaptionML=[DEU=Beleg errichtet;
+                                                              ENU=Document created] }
+    { 8   ;   ;Document No.        ;Code20        ;TableRelation="Warehouse Receipt Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 9   ;   ;Document Creation Date;Date        ;CaptionML=[DEU=Beleg Errichtungsdatum;
+                                                              ENU=Document Creation Date] }
+    { 10  ;   ;Import Date         ;Date          ;CaptionML=[DEU=Importdatum;
+                                                              ENU=Import Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 14  ;   ;Document Creation Time;Time        ;CaptionML=[DEU=Beleg Errichtungszeit;
+                                                              ENU=Document Creation Time] }
+    { 15  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Importzeit;
+                                                              ENU=Import Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 17  ;   ;Posted Document No. ;Code20        ;TableRelation="Posted Whse. Receipt Header".No.;
+                                                   CaptionML=[DEU=Gebuchte Belegnr.;
+                                                              ENU=Posted Document No.] }
+    { 101 ;   ;GLN Vendor (internal);Code13       ;CaptionML=[DEU=GLN Kreditor (intern);
+                                                              ENU=GLN Vendor (internal)] }
+    { 102 ;   ;Delivery Receipt No. (int.);Code35 ;CaptionML=[DEU=Lieferscheinnummer (intern);
+                                                              ENU=Delivery Receipt No. (int.)] }
+    { 103 ;   ;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Eink. von Kred.-Nr.;
+                                                              ENU=Buy-from Vendor No.] }
+    { 104 ;   ;Delivery Receipt Date (int.);Date  ;CaptionML=[DEU=Lieferscheindatum (intern);
+                                                              ENU=Delivery Receipt Date (int.)] }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#BTEDES }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name];
+                                                   Description=DESADV }
+    { 1003;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1004;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 10001;  ;Time Archived       ;Time          ;CaptionML=[DEU=Archiviert um;
+                                                              ENU=Time Archived] }
+    { 10002;  ;Date Archived       ;Date          ;CaptionML=[DEU=Archiviert am;
+                                                              ENU=Date Archived] }
+    { 10003;  ;Archived By         ;Code50        ;CaptionML=[DEU=Archiviert von;
+                                                              ENU=Archived By];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 10004;  ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 5407700;;Manual Archived     ;Boolean       ;CaptionML=[DEU=Manuell Archiviert;
+                                                              ENU=Manual Archived];
+                                                   Description=BEDAV CZ 12.02.16 }
+    { 5407701;;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   Description=BEDAV CZ 12.02.16 }
+    { 5407702;;EDI Partner Description;Text80     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("EDI Partner".Description WHERE (Code=FIELD(EDI Partner Code)));
+                                                   CaptionML=[DEU=EDI Partner Beschreibung;
+                                                              ENU=EDI Partner Description];
+                                                   Description=BEDAV CZ 12.02.16;
+                                                   Editable=No }
+    { 5407703;;Receiver Name       ;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("GLN Participants"."Source Name" WHERE (GLN=FIELD(ID Receiver)));
+                                                   CaptionML=[DEU=Empfänger Name;
+                                                              ENU=Receiver Name];
+                                                   Description=BEDAV CZ 12.02.16;
+                                                   Editable=No }
+    { 5407704;;GLN Participant Name;Text80        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("GLN Participants"."Source Name" WHERE (GLN=FIELD(ID Sender),
+                                                                                                              Source Type=CONST(Vendor)));
+                                                   CaptionML=[DEU=GLN Teilnehmer Name;
+                                                              ENU=GLN Participant Name];
+                                                   Description=BEDAV CZ 12.02.16;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.,Version No.                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV FL 09.02.17 - Delete Trigger
+    }
+    END.
+  }
+}
+

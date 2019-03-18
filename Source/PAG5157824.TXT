@@ -1,0 +1,155 @@
+﻿OBJECT Page 5157824 Ext. General Journal Batches
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Fibu Buch.-Blattnamen;
+               ENU=Ext. General Journal Batches];
+    SourceTable=Table232;
+    DataCaptionExpr=DataCaption;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 IF "Journal Template Name" <> '' THEN BEGIN
+                   GenJnlLine.SETRANGE("Journal Template Name","Journal Template Name");
+                   GenJnlManagement.OpenJnl(Name,GenJnlLine);
+                 END;
+               END;
+
+    OnNewRecord=BEGIN
+                  SetupNewBatch;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157802 ;1   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Buch.-Blatt bearbeiten;
+                                 ENU=Edit Journal];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GenJnlManagement.TemplateSelectionFromBatch(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Name }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 11  ;2   ;Field     ;
+                SourceExpr="Bal. Account Type" }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr="Bal. Account No." }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="No. Series" }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="Posting No. Series" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Reason Code" }
+
+    { 25  ;2   ;Field     ;
+                SourceExpr="Copy VAT Setup to Jnl. Lines" }
+
+    { 1140000;2;Field     ;
+                SourceExpr="Suppress Balance Posting" }
+
+    { 1140002;2;Field     ;
+                SourceExpr="Test Pmt. Discount Date" }
+
+    { 1140004;2;Field     ;
+                SourceExpr="Test Balance in Application" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Action if Balance in Appl." }
+
+    { 1140006;2;Field     ;
+                SourceExpr="Keep Pmt. Disc. Difference" }
+
+    { 1140008;2;Field     ;
+                SourceExpr="Pmt.Disc. Date vs. Doc.Date" }
+
+    { 1140010;2;Field     ;
+                SourceExpr="Show Purpose" }
+
+    { 27  ;2   ;Field     ;
+                SourceExpr="Allow VAT Difference" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Do not force Doc. Balance" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Number Of Filled Lines" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Cash Book Balance Check" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GenJnlManagement@1003 : Codeunit 230;
+      GenJnlLine@1001 : Record 81;
+
+    LOCAL PROCEDURE DataCaption@1() : Text[250];
+    VAR
+      GenJnlTemplate@1000 : Record 80;
+    BEGIN
+      IF NOT CurrPage.LOOKUPMODE THEN
+        IF GETFILTER("Journal Template Name") <> '' THEN
+          IF GETRANGEMIN("Journal Template Name") = GETRANGEMAX("Journal Template Name") THEN
+            IF GenJnlTemplate.GET(GETRANGEMIN("Journal Template Name")) THEN
+              EXIT(GenJnlTemplate.Name + ' ' + GenJnlTemplate.Description);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

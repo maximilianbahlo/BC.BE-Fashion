@@ -1,0 +1,86 @@
+﻿OBJECT Codeunit 5157863 Views and Lists Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+
+    [EventSubscriber(Table,18,OnAfterInsertEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertCustomer@5157802(VAR Rec@5157802 : Record 18;RunTrigger@5157804 : Boolean);
+    VAR
+      VALTools@5157803 : Codeunit 5157862;
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicenseInfo.IsVaL THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      Rec.SearchCity := COPYSTR(VALTools.Norm_String(Rec.City),1,MAXSTRLEN(Rec.SearchCity));
+    END;
+
+    [EventSubscriber(Table,18,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyCustomer@5157806(VAR Rec@5157802 : Record 18;VAR xRec@5157804 : Record 18;RunTrigger@5157805 : Boolean);
+    VAR
+      VALTools@5157803 : Codeunit 5157862;
+    BEGIN
+      IF NOT OPPLicenseInfo.IsVaL THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      Rec.SearchCity := COPYSTR(VALTools.Norm_String(Rec.City),1,MAXSTRLEN(Rec.SearchCity));
+    END;
+
+    [EventSubscriber(Table,23,OnAfterInsertEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertVendor@5157809(VAR Rec@5157802 : Record 23;RunTrigger@5157804 : Boolean);
+    VAR
+      VALTools@5157803 : Codeunit 5157862;
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicenseInfo.IsVaL THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      Rec.SearchCity := COPYSTR(VALTools.Norm_String(Rec.City),1,MAXSTRLEN(Rec.SearchCity));
+    END;
+
+    [EventSubscriber(Table,23,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyVendor@5157808(VAR Rec@5157802 : Record 23;VAR xRec@5157804 : Record 23;RunTrigger@5157805 : Boolean);
+    VAR
+      VALTools@5157803 : Codeunit 5157862;
+    BEGIN
+      IF NOT OPPLicenseInfo.IsVaL THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      Rec.SearchCity := COPYSTR(VALTools.Norm_String(Rec.City),1,MAXSTRLEN(Rec.SearchCity));
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.07.16   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

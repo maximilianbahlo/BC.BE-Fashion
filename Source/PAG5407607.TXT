@@ -1,0 +1,93 @@
+﻿OBJECT Page 5407607 Webshop Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Webshop Einrichtung;
+               ENU=Webshop Setup];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407541;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 IF NOT GET THEN
+                   INSERT;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079214;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079215;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Default Webshop Channel" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Location Group Webshop" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Default Webshop Language 1" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Default Webshop Language 2" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Level Item Webshop Release" }
+
+    { 5079209;1;Group     ;
+                CaptionML=[DEU=Webshopbelege;
+                           ENU=Webshop Documents];
+                GroupType=Group }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Order Type Webshop" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Webshop Document Nos." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Extended Webshop Order Check" }
+
+    { 5079205;1;Group     ;
+                CaptionML=[DEU=Webshopkontakte;
+                           ENU=Webshop Contacts];
+                GroupType=Group }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Webshop Contact Nos." }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079200;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

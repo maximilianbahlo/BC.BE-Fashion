@@ -1,0 +1,66 @@
+﻿OBJECT Table 5157916 Target Calendar
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.10.15;
+    Time=12:00:00;
+    Version List=OPP9.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=TARGET Kalender;
+               ENU=TARGET Calendar];
+    LookupPageID=Page5157984;
+    DrillDownPageID=Page5157984;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Date] }
+    { 2   ;   ;Day                 ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Date."Period Name" WHERE (Period Type=CONST(Date),
+                                                                                                Period Start=FIELD(Date)));
+                                                   CaptionML=[DEU=Tag;
+                                                              ENU=Day];
+                                                   Editable=No }
+    { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Period No.          ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Date."Period No." WHERE (Period Type=CONST(Date),
+                                                                                               Period Start=FIELD(Date)));
+                                                   CaptionML=[DEU=Periodennr.;
+                                                              ENU=Period No.];
+                                                   Editable=No }
+    { 5   ;   ;Date Type           ;Option        ;CaptionML=[DEU=Datumsart;
+                                                              ENU=Date Type];
+                                                   OptionCaptionML=[DEU=,Target Tag,Lastschrift;
+                                                                    ENU=,Target Date,DD Date];
+                                                   OptionString=,Target Date,DD Date }
+    { 6   ;   ;Direct Debit Accomplished;Boolean  ;CaptionML=[DEU=Lastschrift durchgeführt;
+                                                              ENU=Direct Debit Accomplished] }
+  }
+  KEYS
+  {
+    {    ;Date                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.13   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

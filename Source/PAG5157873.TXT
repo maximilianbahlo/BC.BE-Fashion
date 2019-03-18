@@ -1,0 +1,741 @@
+﻿OBJECT Page 5157873 Ext. Customer List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Erw. Debitorenübersicht;
+               ENU=Ext. Customer List];
+    SourceTable=Table18;
+    PageType=List;
+    CardPageID=Customer Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Posten;
+                                ENU=New,Process,Report,Entries];
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 16      ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&ebitor;
+                                 ENU=&Customer] }
+      { 22      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      RunObject=Page 5157874;
+                      RunPageView=SORTING(Customer No.);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=CustomerLedger;
+                      PromotedCategory=Process }
+      { 76      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Registrierte Belege;
+                                 ENU=Issued Documents];
+                      Image=ItemRegisters }
+      { 77      ;3   ;Action    ;
+                      CaptionML=[DEU=Registrierte &Mahnungen;
+                                 ENU=Issued &Reminders];
+                      RunObject=Page 440;
+                      RunPageView=SORTING(Customer No.,Posting Date);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=OrderReminder }
+      { 78      ;3   ;Action    ;
+                      CaptionML=[DEU=Registrierte &Zinsrechnungen;
+                                 ENU=Issued &Finance Charge Memos];
+                      RunObject=Page 452;
+                      RunPageView=SORTING(Customer No.,Posting Date);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=FinChargeMemo }
+      { 20      ;2   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 124;
+                      RunPageLink=Table Name=CONST(Customer),
+                                  No.=FIELD(No.);
+                      Image=ViewComments }
+      { 66      ;2   ;ActionGroup;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions }
+      { 84      ;3   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Zuordnung für aktuellen Datensatz;
+                                 ENU=Dimensions-Single];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(18),
+                                  No.=FIELD(No.);
+                      Image=Dimensions }
+      { 42      ;3   ;Action    ;
+                      CaptionML=[DEU=Zuordnung für &markierte Datensätze;
+                                 ENU=Dimensions-&Multiple];
+                      Image=DimensionSets;
+                      OnAction=VAR
+                                 Cust@1001 : Record 18;
+                                 DefaultDimMultiple@1002 : Page 542;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(Cust);
+                                 DefaultDimMultiple.SetMultiCust(Cust);
+                                 DefaultDimMultiple.RUNMODAL;
+                               END;
+                                }
+      { 58      ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      RunObject=Page 424;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=BankAccountLedger }
+      { 23      ;2   ;Action    ;
+                      CaptionML=[DEU=L&ief. an Adressen;
+                                 ENU=Ship-&to Addresses];
+                      RunObject=Page 301;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=ShipAddress }
+      { 60      ;2   ;Action    ;
+                      CaptionML=[DEU=Ko&ntakt;
+                                 ENU=C&ontact];
+                      Image=CustomerContact;
+                      OnAction=BEGIN
+                                 ShowContact;
+                               END;
+                                }
+      { 59      ;2   ;Separator  }
+      { 18      ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      RunObject=Page 151;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process }
+      { 19      ;2   ;Action    ;
+                      CaptionML=[DEU=Buchungsstatistik;
+                                 ENU=Entry Statistics];
+                      RunObject=Page 302;
+                      RunPageLink=No.=FIELD(No.),
+                                  Date Filter=FIELD(Date Filter),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
+                      Image=Statistics }
+      { 21      ;2   ;Action    ;
+                      CaptionML=[DEU=&Verkauf;
+                                 ENU=S&ales];
+                      RunObject=Page 155;
+                      RunPageLink=No.=FIELD(No.),
+                                  Global Dimension 1 Filter=FIELD(Global Dimension 1 Filter),
+                                  Global Dimension 2 Filter=FIELD(Global Dimension 2 Filter);
+                      Image=Sales }
+      { 44      ;2   ;Separator  }
+      { 45      ;2   ;Action    ;
+                      CaptionML=[DEU=Re&ferenzen;
+                                 ENU=Cross Re&ferences];
+                      RunObject=Page 5723;
+                      RunPageView=SORTING(Cross-Reference Type,Cross-Reference Type No.);
+                      RunPageLink=Cross-Reference Type=CONST(Customer),
+                                  Cross-Reference Type No.=FIELD(No.);
+                      Image=ContactReference }
+      { 67      ;2   ;Separator  }
+      { 68      ;2   ;Action    ;
+                      CaptionML=[DEU=S&erviceverträge;
+                                 ENU=Ser&vice Contracts];
+                      RunObject=Page 6065;
+                      RunPageView=SORTING(Customer No.,Ship-to Code);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=ServiceAgreement }
+      { 69      ;2   ;Action    ;
+                      CaptionML=[DEU=Service&artikel;
+                                 ENU=Service &Items];
+                      RunObject=Page 5988;
+                      RunPageView=SORTING(Customer No.,Ship-to Code,Item No.,Serial No.);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=ServiceItem }
+      { 70000   ;2   ;Separator  }
+      { 70001   ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+O;
+                      CaptionML=[DEU=&Offene Posten;
+                                 ENU=&Open Entries];
+                      RunObject=Page 5157862;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=GetEntries;
+                      PromotedCategory=Category4 }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Verkauf;
+                                 ENU=S&ales] }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=&Rechnungsrabatte;
+                                 ENU=Invoice &Discounts];
+                      RunObject=Page 23;
+                      RunPageLink=Code=FIELD(Invoice Disc. Code);
+                      Image=CalculateInvoiceDiscount }
+      { 26      ;2   ;Action    ;
+                      CaptionML=[DEU=Preise;
+                                 ENU=Prices];
+                      RunObject=Page 7002;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Customer),
+                                  Sales Code=FIELD(No.);
+                      Image=ResourcePrice }
+      { 71      ;2   ;Action    ;
+                      CaptionML=[DEU=Zeilenrabatte;
+                                 ENU=Line Discounts];
+                      RunObject=Page 7004;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Customer),
+                                  Sales Code=FIELD(No.);
+                      Image=LineDiscount }
+      { 82      ;2   ;Action    ;
+                      CaptionML=[DEU=&Vorauszahlungsprozentsätze;
+                                 ENU=Prepa&yment Percentages];
+                      RunObject=Page 664;
+                      RunPageView=SORTING(Sales Type,Sales Code);
+                      RunPageLink=Sales Type=CONST(Customer),
+                                  Sales Code=FIELD(No.);
+                      Image=PrepaymentPercentages }
+      { 75      ;2   ;Action    ;
+                      CaptionML=[DEU=S&td.-Debitorverkaufscodes;
+                                 ENU=S&td. Cust. Sales Codes];
+                      RunObject=Page 173;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=CustomerCode }
+      { 74      ;2   ;Separator  }
+      { 27      ;2   ;Action    ;
+                      CaptionML=[DEU=Angebote;
+                                 ENU=Quotes];
+                      RunObject=Page 9300;
+                      RunPageView=SORTING(Sell-to Customer No.);
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Image=Quote }
+      { 65      ;2   ;Action    ;
+                      CaptionML=[DEU=Rahmenaufträge;
+                                 ENU=Blanket Orders];
+                      RunObject=Page 9303;
+                      RunPageView=SORTING(Document Type,Sell-to Customer No.);
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Image=BlanketOrder }
+      { 28      ;2   ;Action    ;
+                      CaptionML=[DEU=Aufträge;
+                                 ENU=Orders];
+                      RunObject=Page 9305;
+                      RunPageView=SORTING(Sell-to Customer No.);
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Image=Document }
+      { 70      ;2   ;Action    ;
+                      CaptionML=[DEU=Reklamationen;
+                                 ENU=Return Orders];
+                      RunObject=Page 9304;
+                      Image=ReturnOrder }
+      { 81      ;2   ;Action    ;
+                      CaptionML=[DEU=Serviceaufträge;
+                                 ENU=Service Orders];
+                      RunObject=Page 9318;
+                      RunPageView=SORTING(Document Type,Customer No.);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=Document }
+      { 1900000005;0 ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 1902575205;1 ;Action    ;
+                      CaptionML=[DEU=Rahmenauftrag;
+                                 ENU=Blanket Sales Order];
+                      RunObject=Page 507;
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Image=BlanketOrder;
+                      RunPageMode=Create }
+      { 1900246505;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufsangebot;
+                                 ENU=Sales Quote];
+                      RunObject=Page 41;
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Quote;
+                      RunPageMode=Create }
+      { 1906384905;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufsrechnung;
+                                 ENU=Sales Invoice];
+                      RunObject=Page 43;
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Invoice;
+                      RunPageMode=Create }
+      { 1904747105;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufsauftrag;
+                                 ENU=Sales Order];
+                      RunObject=Page 42;
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Document;
+                      RunPageMode=Create }
+      { 1902583505;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufsgutschrift;
+                                 ENU=Sales Credit Memo];
+                      RunObject=Page 44;
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Image=CreditMemo;
+                      RunPageMode=Create }
+      { 1905163705;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufsreklamation;
+                                 ENU=Sales Return Order];
+                      RunObject=Page 6630;
+                      RunPageLink=Sell-to Customer No.=FIELD(No.);
+                      Image=ReturnOrder;
+                      RunPageMode=Create }
+      { 1905185205;1 ;Action    ;
+                      CaptionML=[DEU=Serviceangebot;
+                                 ENU=Service Quote];
+                      RunObject=Page 5964;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=Quote;
+                      RunPageMode=Create }
+      { 1902079405;1 ;Action    ;
+                      CaptionML=[DEU=Servicerechnung;
+                                 ENU=Service Invoice];
+                      RunObject=Page 5933;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=Invoice;
+                      RunPageMode=Create }
+      { 1907102005;1 ;Action    ;
+                      CaptionML=[DEU=Serviceauftrag;
+                                 ENU=Service Order];
+                      RunObject=Page 5900;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=Document;
+                      RunPageMode=Create }
+      { 1901662105;1 ;Action    ;
+                      CaptionML=[DEU=Servicegutschrift;
+                                 ENU=Service Credit Memo];
+                      RunObject=Page 5935;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=CreditMemo;
+                      RunPageMode=Create }
+      { 1903839805;1 ;Action    ;
+                      CaptionML=[DEU=Mahnung;
+                                 ENU=Reminder];
+                      RunObject=Page 434;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Reminder;
+                      RunPageMode=Create }
+      { 1901102005;1 ;Action    ;
+                      CaptionML=[DEU=Zinsrechnung;
+                                 ENU=Financial Charge Memo];
+                      RunObject=Page 446;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Image=FinChargeMemo;
+                      RunPageMode=Create }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1900839804;1 ;Action    ;
+                      CaptionML=[DEU=Zahlungseingangs Buch.-Blatt;
+                                 ENU=Cash Receipt Journal];
+                      RunObject=Page 255;
+                      Promoted=Yes;
+                      Image=CashReceiptJournal;
+                      PromotedCategory=Process }
+      { 1905171704;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufs Buch.-Blatt;
+                                 ENU=Sales Journal];
+                      RunObject=Page 253;
+                      Promoted=Yes;
+                      Image=Journals;
+                      PromotedCategory=Process }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1905562606;1 ;Action    ;
+                      CaptionML=[DEU=Debitorenübersicht;
+                                 ENU=Customer List];
+                      RunObject=Report 101;
+                      Image=CustomerList;
+                      PromotedCategory=Report }
+      { 1901007206;1 ;Action    ;
+                      CaptionML=[DEU=Debitorenjournal;
+                                 ENU=Customer Register];
+                      RunObject=Report 103;
+                      Image=CustomerLedger;
+                      PromotedCategory=Report }
+      { 1906871306;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Kontoblatt;
+                                 ENU=Customer - Detail Trial Bal.];
+                      RunObject=Report 104;
+                      Image=CustomerContact;
+                      PromotedCategory=Report }
+      { 1907944606;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Saldo nach Perioden;
+                                 ENU=Customer - Summary Aging];
+                      RunObject=Report 105;
+                      Image=Balance;
+                      PromotedCategory=Report }
+      { 1906813206;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Fällige Posten;
+                                 ENU=Customer Detailed Aging];
+                      RunObject=Report 106;
+                      Image=OverdueEntries;
+                      PromotedCategory=Report }
+      { 1905727106;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Auftragsübersicht;
+                                 ENU=Customer - Order Summary];
+                      RunObject=Report 107;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1900172506;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Aufträge;
+                                 ENU=Customer - Order Detail];
+                      RunObject=Report 108;
+                      Image=Order;
+                      PromotedCategory=Report }
+      { 1907152806;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Top 10 Liste;
+                                 ENU=Customer - Top 10 List];
+                      RunObject=Report 111;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1904190506;1 ;Action    ;
+                      CaptionML=[DEU=Verkaufsstatistik;
+                                 ENU=Sales Statistics];
+                      RunObject=Report 112;
+                      Image=Statistics;
+                      PromotedCategory=Report }
+      { 1900760706;1 ;Action    ;
+                      CaptionML=[DEU=Debitor/Artikel Statistik;
+                                 ENU=Customer/Item Sales];
+                      RunObject=Report 113;
+                      Image=Statistics;
+                      PromotedCategory=Report }
+      { 1906768606;1 ;Action    ;
+                      CaptionML=[DEU=Kontoauszug;
+                                 ENU=Statement];
+                      RunObject=Report 116;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1903839806;1 ;Action    ;
+                      CaptionML=[DEU=Mahnung;
+                                 ENU=Reminder];
+                      RunObject=Report 117;
+                      Image=Reminder;
+                      PromotedCategory=Report }
+      { 1906073506;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Verkaufsübersicht;
+                                 ENU=Customer - Sales List];
+                      RunObject=Report 119;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1900711606;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Saldenrückblick;
+                                 ENU=Aged Accounts Receivable];
+                      RunObject=Report 120;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1902299006;1 ;Action    ;
+                      CaptionML=[DEU=Debitorenposten per;
+                                 ENU=Customer - Balance to Date];
+                      RunObject=Report 121;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1906359306;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Saldenliste;
+                                 ENU=Customer - Trial Balance];
+                      RunObject=Report 129;
+                      Image=Report;
+                      PromotedCategory=Report }
+      { 1904039606;1 ;Action    ;
+                      CaptionML=[DEU=Debitor - Zahlungseingang;
+                                 ENU=Customer - Payment Receipt];
+                      RunObject=Report 211;
+                      Promoted=Yes;
+                      Image=Report;
+                      PromotedCategory=Report }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 5157802;2;Field     ;
+                Lookup=No;
+                SourceExpr="Association No.";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Linked Vendors";
+                Visible=OPplusExtEnabled;
+                Enabled=OPplusExtEnabled }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Name }
+
+    { 70014;2  ;Field     ;
+                SourceExpr="Name 2";
+                Visible=FALSE }
+
+    { 40  ;2   ;Field     ;
+                SourceExpr="Responsibility Center" }
+
+    { 43  ;2   ;Field     ;
+                SourceExpr="Location Code" }
+
+    { 54  ;2   ;Field     ;
+                SourceExpr="Post Code";
+                Visible=FALSE }
+
+    { 70020;2  ;Field     ;
+                SourceExpr=City }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Phone No." }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Fax No.";
+                Visible=FALSE }
+
+    { 79  ;2   ;Field     ;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE }
+
+    { 34  ;2   ;Field     ;
+                SourceExpr=Contact }
+
+    { 36  ;2   ;Field     ;
+                SourceExpr="Salesperson Code";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                SourceExpr="Customer Posting Group";
+                Visible=FALSE }
+
+    { 56  ;2   ;Field     ;
+                SourceExpr="Gen. Bus. Posting Group";
+                Visible=FALSE }
+
+    { 52  ;2   ;Field     ;
+                SourceExpr="VAT Bus. Posting Group";
+                Visible=FALSE }
+
+    { 46  ;2   ;Field     ;
+                SourceExpr="Customer Price Group";
+                Visible=FALSE }
+
+    { 72  ;2   ;Field     ;
+                SourceExpr="Customer Disc. Group";
+                Visible=FALSE }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
+    { 61  ;2   ;Field     ;
+                SourceExpr="Reminder Terms Code";
+                Visible=FALSE }
+
+    { 48  ;2   ;Field     ;
+                SourceExpr="Fin. Charge Terms Code";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Currency Code";
+                Visible=FALSE }
+
+    { 50  ;2   ;Field     ;
+                SourceExpr="Language Code";
+                Visible=FALSE }
+
+    { 1102601000;2;Field  ;
+                SourceExpr="Credit Limit (LCY)";
+                Visible=FALSE }
+
+    { 1102601002;2;Field  ;
+                SourceExpr=Blocked;
+                Visible=FALSE }
+
+    { 1102601004;2;Field  ;
+                SourceExpr="Last Date Modified";
+                Visible=FALSE }
+
+    { 1102601006;2;Field  ;
+                SourceExpr="Application Method";
+                Visible=FALSE }
+
+    { 1102601008;2;Field  ;
+                SourceExpr="Combine Shipments";
+                Visible=FALSE }
+
+    { 1102601010;2;Field  ;
+                SourceExpr=Reserve;
+                Visible=FALSE }
+
+    { 1102601012;2;Field  ;
+                SourceExpr="Shipping Advice";
+                Visible=FALSE }
+
+    { 1102601014;2;Field  ;
+                SourceExpr="Shipping Agent Code";
+                Visible=FALSE }
+
+    { 1102601016;2;Field  ;
+                SourceExpr="Base Calendar Code";
+                Visible=FALSE }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Last Posting at";
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1903720907;1;Part   ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9080;
+                PartType=Page }
+
+    { 1907234507;1;Part   ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9081;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1902018507;1;Part   ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9082;
+                PartType=Page }
+
+    { 1900316107;1;Part   ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9084;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1907829707;1;Part   ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9085;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1902613707;1;Part   ;
+                SubPageLink=No.=FIELD(No.);
+                PagePartID=Page9086;
+                Visible=FALSE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+      OPplusSetupRead@5157804 : Boolean;
+      OPplusExtEnabled@5157803 : Boolean INDATASET;
+
+    PROCEDURE GetSelectionFilter@2() : Code[80];
+    VAR
+      Cust@1000 : Record 18;
+      FirstCust@1001 : Code[30];
+      LastCust@1002 : Code[30];
+      SelectionFilter@1003 : Code[250];
+      CustCount@1004 : Integer;
+      More@1005 : Boolean;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Cust);
+      CustCount := Cust.COUNT;
+      IF CustCount > 0 THEN BEGIN
+        Cust.FINDSET;
+        WHILE CustCount > 0 DO BEGIN
+          CustCount := CustCount - 1;
+          Cust.MARKEDONLY(FALSE);
+          FirstCust := Cust."No.";
+          LastCust := FirstCust;
+          More := CustCount > 0;
+          WHILE More DO
+            IF Cust.NEXT = 0 THEN
+              More := FALSE
+            ELSE
+              IF NOT Cust.MARK THEN
+                More := FALSE
+              ELSE BEGIN
+                LastCust := Cust."No.";
+                CustCount := CustCount - 1;
+                IF CustCount = 0 THEN
+                  More := FALSE;
+              END;
+          IF SelectionFilter <> '' THEN
+            SelectionFilter := SelectionFilter + '|';
+          IF FirstCust = LastCust THEN
+            SelectionFilter := SelectionFilter + FirstCust
+          ELSE
+            SelectionFilter := SelectionFilter + FirstCust + '..' + LastCust;
+          IF CustCount > 0 THEN BEGIN
+            Cust.MARKEDONLY(TRUE);
+            Cust.NEXT;
+          END;
+        END;
+      END;
+      EXIT(SelectionFilter);
+    END;
+
+    PROCEDURE SetSelection@1(VAR Cust@1000 : Record 18);
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(Cust);
+    END;
+
+    PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      IF OPplusSetupRead THEN
+        EXIT;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OPplusExtEnabled := OPPLicenseInfo.IsExtended;
+      // gbedv EXT ------------------------------------------------- END
+      OPplusSetupRead := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      EXT  01.11.08   Extended Application (Extension)
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

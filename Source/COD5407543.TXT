@@ -1,0 +1,722 @@
+﻿OBJECT Codeunit 5407543 BLOB TextEdit Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,BC;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      IsEmptyBLOBText_G@1117300000 : Boolean;
+
+    PROCEDURE EditBLOB@1117300001(VAR BLOBTable_P@1117300000 : RecordRef;EditBLOBFieldNo_P@1117300001 : Integer;RunTrigger_P@1117300008 : Boolean;DontModify_P@1117300017 : Boolean;UseInternalEditor_P@1117300002 : Boolean;Caption_P@50000 : Text;ConfirmTypeConversion_P@50001 : Boolean) : Boolean;
+    VAR
+      FieldRef_L@1117300003 : FieldRef;
+      TempBLOB_LTT@1117300006 : TEMPORARY Record 99008535;
+    BEGIN
+      // BLOB Feld als Langtext editieren
+      IsEmptyBLOBText_G := FALSE;
+
+      FieldRef_L := BLOBTable_P.FIELD(EditBLOBFieldNo_P);
+
+      IF NOT DontModify_P THEN BEGIN
+        FieldRef_L.CALCFIELD; // sicher ist sicher
+      END;
+
+      TempBLOB_LTT.Blob := FieldRef_L.VALUE;
+
+      IF NOT UseInternalEditor_P THEN BEGIN
+        IF NOT ShowHTMLEditor(Caption_P,TempBLOB_LTT,ConfirmTypeConversion_P) THEN BEGIN
+          EXIT(FALSE);
+        END;
+      END ELSE BEGIN
+        IF NOT ShowInternalEditor(Caption_P,TempBLOB_LTT) THEN BEGIN
+          EXIT(FALSE);
+        END;
+      END;
+
+      FieldRef_L.VALUE := TempBLOB_LTT.Blob;
+
+      IF NOT DontModify_P THEN BEGIN
+        BLOBTable_P.MODIFY(RunTrigger_P);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE BLOBtoText@1117300002(VAR BLOBText_P@1117300007 : BigText;BLOBTable_P@1117300000 : RecordRef;BLOBFieldNo_P@1117300001 : Integer;DontModify_P@1117300004 : Boolean);
+    VAR
+      TempBLOB_LTT@1117300002 : TEMPORARY Record 99008535;
+      InStream_L@1117300003 : InStream;
+      FieldRef_L@1117300005 : FieldRef;
+    BEGIN
+      // BLOB Feld in String umwandeln
+      FieldRef_L := BLOBTable_P.FIELD(BLOBFieldNo_P);
+
+      IF NOT DontModify_P THEN BEGIN
+        FieldRef_L.CALCFIELD; // sicher ist sicher
+      END;
+
+      TempBLOB_LTT.Blob := FieldRef_L.VALUE;
+
+      CLEAR(BLOBText_P);
+      IF TempBLOB_LTT.Blob.HASVALUE THEN BEGIN
+        TempBLOB_LTT.Blob.CREATEINSTREAM(InStream_L);
+        BLOBText_P.READ(InStream_L);
+      END;
+    END;
+
+    PROCEDURE IsEmptyBLOBText@1117300003() : Boolean;
+    BEGIN
+      // liefert zurück ob beim letzten Editiervorgang ein leerer Text erzeugt wurde
+      EXIT(IsEmptyBLOBText_G);
+    END;
+
+    PROCEDURE ReplaceNewLine@1117300000(Text_P@1117300000 : Text[1024]) : Text[1024];
+    VAR
+      CR_L@1117300001 : Char;
+      pos_L@1117300002 : Integer;
+      Text01_L@1117300003 : TextConst 'DEU=\\';
+      Text02_L@1117300004 : TextConst 'DEU=\ \';
+      BigText_L@1117300005 : BigText;
+      BigText2_L@1117300006 : BigText;
+      TmpText_L@1117300007 : BigText;
+    BEGIN
+      // Newline durch Backslash ersetzen
+      CR_L := 10; // Newline
+      Text_P := CONVERTSTR(Text_P,FORMAT(CR_L),'\');
+
+      // Doppelte Backslashes durch '\ \' ersetzen da sie sonst als ein Backslash ausgegeben werden
+      // hier besser BigText, da der Text auch länger werden kann
+
+      CLEAR(BigText_L);
+      CLEAR(BigText2_L);
+      BigText_L.ADDTEXT(Text_P);
+
+      pos_L := BigText_L.TEXTPOS(Text01_L);
+      IF pos_L <> 0 THEN BEGIN
+        WHILE pos_L <> 0 DO BEGIN
+          CLEAR(TmpText_L);
+          BigText_L.GETSUBTEXT(TmpText_L,1,pos_L - 1);
+          BigText2_L.ADDTEXT(TmpText_L);
+          BigText2_L.ADDTEXT(Text02_L);
+
+          // ACHTUNG am Ende
+          IF (pos_L + STRLEN(Text01_L)) >= BigText_L.LENGTH THEN BEGIN
+            CLEAR(BigText_L);
+          END ELSE BEGIN
+            BigText_L.GETSUBTEXT(BigText_L,pos_L + STRLEN(Text01_L));
+          END;
+
+          pos_L := BigText_L.TEXTPOS(Text01_L);
+        END;
+      END ELSE BEGIN
+        BigText2_L := BigText_L;
+      END;
+
+      CLEAR(Text_P);
+      BigText2_L.GETSUBTEXT(Text_P,1,MAXSTRLEN(Text_P));
+
+      EXIT(Text_P);
+    END;
+
+    PROCEDURE ReplaceCharsInBigText@1117300022(VAR BigText_P@1117300000 : BigText;CharsOld_P@1117300001 : Text[30];CharsNew_P@1117300002 : Text[30]);
+    VAR
+      Text_L@1117300003 : Text[1024];
+      OutBigText_L@1117300004 : BigText;
+      pos_L@1117300005 : Integer;
+    BEGIN
+      // Zeichen in BigText ersetzen
+      pos_L := 1;
+
+      CLEAR(OutBigText_L);
+      WHILE pos_L <= BigText_P.LENGTH DO BEGIN
+        BigText_P.GETSUBTEXT(Text_L,pos_L,1024);
+        Text_L := CONVERTSTR(Text_L,CharsOld_P,CharsNew_P);
+        OutBigText_L.ADDTEXT(Text_L);
+        pos_L += 1024;
+      END;
+
+      CLEAR(BigText_P);
+      BigText_P := OutBigText_L;
+    END;
+
+    PROCEDURE ReplaceTextInBigText@1117300004(VAR BigText_P@1117300000 : BigText;ReplaceFrom_P@1117300001 : Text[1024];ReplaceTo_P@1117300002 : Text[1024]);
+    VAR
+      OutText_L@1117300003 : BigText;
+      pos_L@1117300004 : Integer;
+    BEGIN
+      // alle Vorkommen von ReplaceFrom_P in BigText_P durch ReplaceTo_P ersetzen
+      REPEAT
+        pos_L := BigText_P.TEXTPOS(ReplaceFrom_P);
+
+        IF pos_L <> 0 THEN BEGIN
+          BigText_P.GETSUBTEXT(OutText_L,1,pos_L - 1);
+          IF pos_L + STRLEN(ReplaceFrom_P) > BigText_P.LENGTH THEN BEGIN  // Ersetzung am Ende korrekt behandeln
+            CLEAR(BigText_P);
+          END ELSE BEGIN
+            BigText_P.GETSUBTEXT(BigText_P,pos_L + STRLEN(ReplaceFrom_P));
+          END;
+
+          OutText_L.ADDTEXT(ReplaceTo_P);
+          OutText_L.ADDTEXT(BigText_P);
+          CLEAR(BigText_P);
+          BigText_P := OutText_L;
+        END;
+      UNTIL pos_L = 0;
+    END;
+
+    PROCEDURE TextToBlob@1117300006(VAR RecordRef_PRR@1117300000 : RecordRef;BlobFieldNo_P@1117300001 : Integer;BigText_P@1117300002 : BigText;DontModify_P@1117300006 : Boolean;RunTrigger_P@1117300007 : Boolean);
+    VAR
+      OutStream_L@1117300003 : OutStream;
+      TempBlob_LTT@1117300004 : TEMPORARY Record 99008535;
+      FieldRefBlobField_LFR@1117300005 : FieldRef;
+    BEGIN
+      // BigText in Blob übernehmen
+      FieldRefBlobField_LFR := RecordRef_PRR.FIELD(BlobFieldNo_P);
+      FieldRefBlobField_LFR.CALCFIELD;
+
+      TempBlob_LTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      BigText_P.WRITE(OutStream_L);
+      FieldRefBlobField_LFR.VALUE := TempBlob_LTT.Blob;
+
+      IF NOT DontModify_P THEN BEGIN
+        RecordRef_PRR.MODIFY(RunTrigger_P);
+      END;
+    END;
+
+    PROCEDURE CompareBigText@1117300011(Text_P@1117300000 : BigText;Text2_P@1117300006 : BigText) : Boolean;
+    VAR
+      Text_L@1117300003 : Text[1024];
+      pos_L@1117300004 : Integer;
+      Text2_L@1117300001 : Text[1024];
+    BEGIN
+      // Vergleich zweier BigTexts TRUE = identisch, FALSE = verschieden
+      pos_L := 1;
+      WHILE pos_L <= Text_P.LENGTH DO BEGIN
+        Text_P.GETSUBTEXT(Text_L,pos_L,1024);
+        Text2_P.GETSUBTEXT(Text2_L,pos_L,1024);
+
+        IF Text_L <> Text2_L THEN BEGIN
+          EXIT(FALSE);
+        END;
+        pos_L += 1024;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UppercaseBigText@1117300019(VAR Text_P@1117300000 : BigText);
+    VAR
+      TempText_L@1117300001 : BigText;
+      pos_L@1117300002 : Integer;
+      Text_L@1117300003 : Text[1024];
+    BEGIN
+      // UPPERCASE für BigText
+      pos_L := 1;
+
+      CLEAR(TempText_L);
+      WHILE pos_L <= Text_P.LENGTH DO BEGIN
+        Text_P.GETSUBTEXT(Text_L,pos_L,MAXSTRLEN(Text_L));
+        TempText_L.ADDTEXT(UPPERCASE(Text_L));
+        pos_L := pos_L + MAXSTRLEN(Text_L);
+      END;
+
+      Text_P := TempText_L;
+    END;
+
+    PROCEDURE FindLastOccurenceBigText@50001(BigText_P@50000 : BigText;Text_P@50001 : Text) ReturnPos_R : Integer;
+    VAR
+      pos_L@50002 : Integer;
+      TextLength_L@50003 : Integer;
+    BEGIN
+      // letztes Vorkommen eines Texts in einem BigText finden
+      ReturnPos_R := 0;
+
+      TextLength_L := STRLEN(Text_P);
+
+      REPEAT
+        pos_L := BigText_P.TEXTPOS(Text_P);
+
+        IF pos_L <> 0 THEN BEGIN
+          ReturnPos_R := pos_L;
+
+          IF BigText_P.LENGTH <= (pos_L + TextLength_L) THEN BEGIN
+            CLEAR(BigText_P);
+          END ELSE BEGIN
+            BigText_P.GETSUBTEXT(BigText_P,pos_L + TextLength_L + 1);
+          END;
+        END;
+      UNTIL pos_L = 0;
+    END;
+
+    PROCEDURE ShowHTMLEditor@1117300007(Caption_P@50001 : Text;VAR TempBlob_PTT@1117300000 : Record 99008535;ConfirmTypeConversion_P@50002 : Boolean) : Boolean;
+    VAR
+      OutStream_L@1117300011 : OutStream;
+      InStream_L@1117300010 : InStream;
+      Text_L@1117300009 : BigText;
+      TempText_L@1117300004 : Text[1024];
+      pos_L@1117300002 : Integer;
+    BEGIN
+      // HTML-Editor anzeigen
+      EXIT(EditHTML(Caption_P,TempBlob_PTT,ConfirmTypeConversion_P));
+
+      ERROR('nicht mehr verwenden!');
+      {
+      CREATE(NAVHTMLEditor_LA,TRUE,TRUE);   // BEDAV BE.Commerce CW 18.12.14 satt CREATE ohne Parameter
+
+      // vorhandenen Text einlesen
+      IF TempBlob_PTT.Blob.HASVALUE THEN BEGIN
+        TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+
+        CLEAR(Text_L);
+        Text_L.READ(InStream_L);
+
+        WHILE Text_L.LENGTH > 0 DO BEGIN
+          Text_L.GETSUBTEXT(TempText_L,1,MAXSTRLEN(TempText_L));
+
+          IF Text_L.LENGTH = STRLEN(TempText_L) THEN BEGIN
+            CLEAR(Text_L);
+          END ELSE BEGIN
+            Text_L.GETSUBTEXT(Text_L,MAXSTRLEN(TempText_L) + 1);
+          END;
+
+          NAVHTMLEditor_LA.AppendHTMLText(TempText_L);
+        END;
+      END;
+
+      NAVHTMLEditor_LA.ShowDialog;
+
+      IF NOT NAVHTMLEditor_LA.DialogResultOK THEN BEGIN
+        CLEAR(NAVHTMLEditor_LA);
+        EXIT(FALSE);
+      END;
+
+      // Eingabe leer
+      IF NAVHTMLEditor_LA.GetTextField(1,MAXSTRLEN(TempText_L)) = '' THEN BEGIN
+        CLEAR(NAVHTMLEditor_LA);
+        IsEmptyBLOBText_G := TRUE;
+        EXIT(FALSE);
+      END;
+
+      CLEAR(Text_L);
+      pos_L := 1;
+      NAVHTMLEditor_LA.EOS := FALSE;
+      WHILE NOT NAVHTMLEditor_LA.EOS DO BEGIN
+        TempText_L := NAVHTMLEditor_LA.GetHTMLTextField(pos_L,MAXSTRLEN(TempText_L));
+        Text_L.ADDTEXT(TempText_L);
+        pos_L := pos_L + MAXSTRLEN(TempText_L);
+      END;
+
+      StripHTMLFrame(Text_L);
+
+      CLEAR(TempBlob_PTT.Blob);
+      TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      Text_L.WRITE(OutStream_L);
+
+      CLEAR(NAVHTMLEditor_LA);
+
+      EXIT(TRUE);
+      }
+    END;
+
+    PROCEDURE ShowInternalEditor@1117300009(Caption_P@50000 : Text;VAR TempBlob_PTT@1117300000 : Record 99008535) : Boolean;
+    VAR
+      OutStream_L@1117300011 : OutStream;
+      InStream_L@1117300010 : InStream;
+      Text_L@1117300009 : BigText;
+      TempText_L@1117300004 : Text[1024];
+      pos_L@1117300002 : Integer;
+      BigText_L@50001 : BigText;
+      DotNetDialogFunctions_LC@50002 : Codeunit 5232532;
+    BEGIN
+      // internen Editor anzeigen
+      CLEAR(BigText_L);
+
+      IF TempBlob_PTT.Blob.HASVALUE THEN BEGIN
+        TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+        BigText_L.READ(InStream_L);
+      END;
+
+      IF NOT DotNetDialogFunctions_LC.BigTextDialog(FALSE,80,BigText_L) THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      IF BigText_L.LENGTH = 0 THEN BEGIN
+        CLEAR(BigText_L);
+        IsEmptyBLOBText_G := TRUE;
+      END;
+
+      CLEAR(TempBlob_PTT.Blob);
+      TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+
+      EXIT(TRUE);
+
+      ERROR('zu prüfen, kann nicht funktionieren wg. falscher Zeichenkodierung!')
+      {
+      CREATE(MLEdit_L);
+
+      // vorhandenen Text einlesen
+      IF TempBlob_PTT.Blob.HASVALUE THEN BEGIN
+        TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+
+        // nach ANSI umwandeln
+        CLEAR(Text_L);
+        Text_L.READ(InStream_L);
+        Ascii2Ansi(Text_L);
+        TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        Text_L.WRITE(OutStream_L);
+
+        TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+        MLEdit_L.LoadFromStream(InStream_L);
+      END;
+
+      IF NOT MLEdit_L.Edit(999999,128) THEN BEGIN
+        EXIT(FALSE);
+      END;
+
+      CLEAR(TempBlob_PTT.Blob);
+      TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      MLEdit_L.SaveIntoStream(OutStream_L);
+
+      CLEAR(Text_L);
+      TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+      Text_L.READ(InStream_L);
+
+      // kompletten Text gelöscht
+      // Nullbyte kommt immer mit, daher ignorieren
+      IF Text_L.LENGTH < 2 THEN BEGIN
+        IsEmptyBLOBText_G := TRUE;
+        EXIT(FALSE);
+      END;
+
+      // nach ASCII umwandeln
+      Ansi2Ascii(Text_L);
+
+      CLEAR(TempBlob_PTT.Blob);
+      TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+      Text_L.WRITE(OutStream_L);
+      EXIT(TRUE);
+      }
+    END;
+
+    LOCAL PROCEDURE DeleteFile@8(FileName@1001 : Text) DeleteOk@1000 : Boolean;
+    VAR
+      I@1002 : Integer;
+      FileMgt@50000 : Codeunit 419;
+    BEGIN
+      // Wait for Word to release the files
+      IF FileName = '' THEN
+        EXIT(FALSE);
+
+      IF NOT FileMgt.ClientFileExists(FileName) THEN
+        EXIT(TRUE);
+
+      REPEAT
+        SLEEP(250);
+        I := I + 1;
+      UNTIL FileMgt.DeleteClientFile(FileName) OR (I = 25);
+      EXIT(NOT FileMgt.ClientFileExists(FileName));
+    END;
+
+    LOCAL PROCEDURE HandleHTMLWhitspace@50007(VAR BigText_P@50000 : BigText);
+    VAR
+      OutText_L@50001 : BigText;
+      Text_L@50002 : Text[1024];
+      CR_L@50003 : Char;
+      LF_L@50004 : Char;
+      TAB_L@50005 : Char;
+      IsFirst_L@50006 : Boolean;
+      IsLast_L@50007 : Boolean;
+    BEGIN
+      // BEDAV OST 03.03.15
+      // Zeilenenden löschen, Whitespace am Anfang und am Ende entfernen
+      CR_L := 13;
+      LF_L := 10;
+      TAB_L := 9;
+
+      IsFirst_L := TRUE;
+      IsLast_L := FALSE;
+      CLEAR(OutText_L);
+
+      WHILE BigText_P.LENGTH <> 0 DO BEGIN
+        BigText_P.GETSUBTEXT(Text_L,1,MAXSTRLEN(Text_L));
+
+        IF MAXSTRLEN(Text_L) >= BigText_P.LENGTH THEN BEGIN
+          CLEAR(BigText_P);
+          IsLast_L := TRUE;
+        END ELSE BEGIN
+          BigText_P.GETSUBTEXT(BigText_P,MAXSTRLEN(Text_L) + 1);
+          IsLast_L := FALSE;
+        END;
+
+        Text_L := CONVERTSTR(Text_L,FORMAT(CR_L) + FORMAT(LF_L),'  ');
+
+        IF IsFirst_L THEN BEGIN
+          Text_L := DELCHR(Text_L,'<',' ' + FORMAT(TAB_L));
+          IsFirst_L := FALSE;
+        END;
+
+        IF IsLast_L THEN BEGIN
+          Text_L := DELCHR(Text_L,'>',' ' + FORMAT(TAB_L));
+        END;
+
+        OutText_L.ADDTEXT(Text_L);
+      END;
+
+      BigText_P := OutText_L;
+    END;
+
+    PROCEDURE EditHTML@50000(Caption_P@50000 : Text;VAR TempBlob_PTT@50001 : Record 99008535;ConfirmTypeConversion_P@50037 : Boolean) Result_R : Boolean;
+    VAR
+      FileMgt_LC@50028 : Codeunit 419;
+      WordHelper_LD@50027 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHelper" RUNONCLIENT;
+      WordApplication_LD@50026 : DotNet "'Microsoft.Office.Interop.Word, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.ApplicationClass" RUNONCLIENT;
+      WordDocument_LD@50025 : DotNet "'Microsoft.Office.Interop.Word, Version=14.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'.Microsoft.Office.Interop.Word.Document" RUNONCLIENT;
+      App_Handling_LD@50040 : DotNet "'APP_HANDLING, Version=1.0.0.0, Culture=neutral, PublicKeyToken=c8d9ba08f94cabd6'.App_Handling.App_Handling_CLass" RUNONCLIENT;
+      WordHandler_LD@50022 : DotNet "'Microsoft.Dynamics.Nav.Integration.Office, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Integration.Office.Word.WordHandler" RUNONCLIENT;
+      FileName_L@50024 : Text;
+      File_L@50023 : File;
+      BigText_L@50021 : BigText;
+      InStream_L@50020 : InStream;
+      FileFormat_L@50019 : Integer;
+      LockComments_L@50018 : Boolean;
+      Password_L@50017 : Text;
+      AddToRecentFiles_L@50016 : Boolean;
+      WritePassword_L@50015 : Text;
+      ReadOnlyRecommended_L@50014 : Boolean;
+      EmbedTrueTypeFonts_L@50013 : Boolean;
+      SaveNativePictureFormat_L@50012 : Boolean;
+      SaveFormsData_L@50011 : Boolean;
+      SaveAsAOCELetter_L@50010 : Boolean;
+      Encoding_L@50009 : Integer;
+      InsertLineBreaks_L@50008 : Boolean;
+      AllowSubstitutions_L@50007 : Boolean;
+      LineEnding_L@50006 : Integer;
+      AddBiDiMarks_L@50005 : Boolean;
+      pos1_L@50004 : Integer;
+      pos2_L@50003 : Integer;
+      OutStream_L@50002 : OutStream;
+      Text01_L@50030 : TextConst 'DEU=<html><body>;ENU=<html><body>';
+      Text02_L@50031 : TextConst 'DEU=</body></html>;ENU=</body></html>';
+      Text03_L@50032 : TextConst 'DEU=<div;ENU=<div';
+      Text04_L@50033 : TextConst 'DEU=>;ENU=>';
+      Text05_L@50034 : TextConst 'DEU=</div>;ENU=</div>';
+      Text06_L@50035 : TextConst 'DEU=<p;ENU=<p';
+      Text07_L@50029 : TextConst 'DEU=htm;ENU=htm';
+      HTMLText_L@50036 : BigText;
+      Text08_L@50038 : TextConst 'DEU="<p>&nbsp;</p>";ENU="<p>&nbsp;</p>"';
+      DotNetFunctions_LC@50039 : Codeunit 5232533;
+      Text_L@50041 : Text;
+      Text09_L@50042 : TextConst 'DEU=Datei konvertieren';
+    BEGIN
+      WordApplication_LD := WordApplication_LD.ApplicationClass;
+
+      // temporäre Datei für Wordübergabe
+      FileName_L := DotNetFunctions_LC.TempFilenameServer;  // Datei auf Server erzeugen
+
+      CLEAR(BigText_L);
+
+      IF TempBlob_PTT.Blob.HASVALUE THEN BEGIN
+        CLEAR(HTMLText_L);
+
+        TempBlob_PTT.Blob.CREATEINSTREAM(InStream_L);
+        HTMLText_L.READ(InStream_L);
+
+        BigText_L.ADDTEXT(Text01_L);
+        BigText_L.ADDTEXT(HTMLText_L);
+        BigText_L.ADDTEXT(Text02_L);
+
+        CLEAR(File_L);
+        File_L.WRITEMODE := TRUE;
+        File_L.TEXTMODE := TRUE;
+        File_L.CREATE(FileName_L,TEXTENCODING::Windows);
+        File_L.CREATEOUTSTREAM(OutStream_L);    // Datei befüllen (Server)
+
+        // Schreiben als Text wg. Encodingproblemen mit BigText
+        WHILE BigText_L.LENGTH <> 0 DO BEGIN
+          BigText_L.GETSUBTEXT(Text_L,1,MAXSTRLEN(Text_L));
+
+          IF MAXSTRLEN(Text_L) >= BigText_L.LENGTH THEN BEGIN
+            CLEAR(BigText_L);
+          END ELSE BEGIN
+            BigText_L.GETSUBTEXT(BigText_L,MAXSTRLEN(Text_L) + 1);
+          END;
+
+          OutStream_L.WRITETEXT(Text_L);
+        END;
+
+        File_L.CLOSE;
+
+        FileName_L := FileMgt_LC.DownloadTempFile(FileName_L);    // auf Client schieben
+
+        // BEDAV BE.Commerce ROP 13.03.15...
+        // WordHelper_LD.CallOpen(WordApplication_LD,FileName_L,ConfirmTypeConversion_P,FALSE);
+        // Auf Grund der Konvertierung des Codes beim Speichern in das HTML-Formates
+        // ... BEDAV BE.Commerce ROP 13.03.15
+        WordHelper_LD.CallOpen(WordApplication_LD,FileName_L,FALSE,FALSE);
+
+        WordDocument_LD := WordApplication_LD.ActiveDocument;
+      END ELSE BEGIN
+        FileName_L := FileMgt_LC.DownloadTempFile(FileName_L);    // auf Client schieben
+        WordDocument_LD := WordHelper_LD.AddDocument(WordApplication_LD);
+      END;
+
+
+      // Dokument einmal in Word speichern damit automatisches Speichern beim Beenden funktioniert
+      FileFormat_L := 10; // Webseite, gefiltert
+      LockComments_L := FALSE;
+      Password_L := '';
+      AddToRecentFiles_L := FALSE;
+      WritePassword_L := '';
+      ReadOnlyRecommended_L := FALSE;
+      EmbedTrueTypeFonts_L := FALSE;
+      SaveNativePictureFormat_L := FALSE;
+      SaveFormsData_L := FALSE;
+      SaveAsAOCELetter_L := FALSE;
+      Encoding_L := 1252; // Windows-1252
+      InsertLineBreaks_L := FALSE;
+      AllowSubstitutions_L := FALSE;
+      LineEnding_L := 0;
+      AddBiDiMarks_L := FALSE;
+
+      WordDocument_LD.SaveAs(
+        FileName_L,
+        FileFormat_L,
+        LockComments_L,
+        Password_L,
+        AddToRecentFiles_L,
+        WritePassword_L,
+        ReadOnlyRecommended_L,
+        EmbedTrueTypeFonts_L,
+        SaveNativePictureFormat_L,
+        SaveFormsData_L,
+        SaveAsAOCELetter_L,
+        Encoding_L,
+        InsertLineBreaks_L,
+        AllowSubstitutions_L,
+        LineEnding_L,
+        AddBiDiMarks_L);
+
+      WordHandler_LD := WordHandler_LD.WordHandler;
+
+      WordDocument_LD.ActiveWindow.Caption := Caption_P;
+      WordDocument_LD.Application.Visible := TRUE;
+      WordDocument_LD.ActiveWindow.WindowState := 1;
+      WordDocument_LD.Application.Activate;           // BEDAV BE.Commerce ROP 06.03.15 || Aktivierung ist erst nach Sichtbar-Schaltung möglich, (ohne geöffnetes VS-Projekt->im Hintergrund)
+      WordDocument_LD.ActiveWindow.WindowState := 1;  // BEDAV BE.Commerce ROP 06.03.15 ||  (0 nicht maximiert, 1 - maximiert, 2-minimiert)
+      WordDocument_LD.Saved := FALSE;
+
+      // BEDAV ROP 12.03.15...
+      IF CanUSeAppHandling THEN BEGIN
+        IF Caption_P = '' THEN BEGIN
+          //App_Handling_LD.ShowWindowFromNAV(Caption_P + 'Word',3);  //TODO CLI
+        END ELSE BEGIN
+      //    App_Handling_LD.ShowWindowFromNAV(Caption_P + ' - Word',3);
+        END;
+      END;
+      //... BEDAV ROP 12.03.15
+
+      WordHandler_LD.WaitForDocument(WordDocument_LD);
+
+      Result_R := WordHandler_LD.IsDocumentClosed AND WordHandler_LD.HasDocumentChanged;
+
+      IF Result_R THEN BEGIN
+        // Text einlesen und HTML-Rahmen abschneiden
+        File_L.WRITEMODE := FALSE;
+        File_L.TEXTMODE := TRUE;
+
+        FileName_L := FileMgt_LC.UploadFileSilent(FileName_L);   // Wieder auf den Server schieben, sonst Probleme bei Win8
+
+        File_L.OPEN(FileName_L,TEXTENCODING::Windows);
+        File_L.CREATEINSTREAM(InStream_L);
+
+        CLEAR(BigText_L);
+
+        // Lesen als Text wg. Encodingproblemen mit Bigtext
+        WHILE NOT InStream_L.EOS DO BEGIN
+          IF InStream_L.READTEXT(Text_L) <> 0 THEN BEGIN
+            IF BigText_L.LENGTH <> 0 THEN BEGIN
+              BigText_L.ADDTEXT(' ');
+            END;
+
+            BigText_L.ADDTEXT(Text_L);
+          END;
+        END;
+
+        File_L.CLOSE;
+
+        pos1_L := BigText_L.TEXTPOS(Text03_L);
+
+        BigText_L.GETSUBTEXT(BigText_L,pos1_L);
+
+        pos1_L := BigText_L.TEXTPOS(Text04_L);
+        pos2_L := FindLastOccurenceBigText(BigText_L,Text05_L);
+
+        BigText_L.GETSUBTEXT(BigText_L,pos1_L + 1, pos2_L - pos1_L - 1);
+
+        HandleHTMLWhitspace(BigText_L);
+
+        CLEAR(HTMLText_L);
+
+        pos1_L := BigText_L.TEXTPOS(Text06_L);
+
+        IF pos1_L = 1 THEN BEGIN
+          pos2_L := BigText_L.TEXTPOS(Text04_L);
+
+          BigText_L.GETSUBTEXT(HTMLText_L,1,STRLEN(Text06_L));
+          BigText_L.GETSUBTEXT(BigText_L,pos2_L);
+
+          HTMLText_L.ADDTEXT(BigText_L);
+        END ELSE BEGIN
+          HTMLText_L := BigText_L;
+        END;
+
+        IF (HTMLText_L.LENGTH = STRLEN(Text08_L)) AND (HTMLText_L.TEXTPOS(Text08_L) = 1) THEN BEGIN
+          CLEAR(HTMLText_L);
+          IsEmptyBLOBText_G := TRUE;
+        END;
+
+        CLEAR(TempBlob_PTT.Blob);
+
+        TempBlob_PTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        HTMLText_L.WRITE(OutStream_L);
+      END;
+
+      DeleteFile(FileName_L);
+
+      CLEAR(WordDocument_LD);
+      WordHelper_LD.CallQuit(WordApplication_LD,FALSE);
+      CLEAR(WordApplication_LD);
+    END;
+
+    PROCEDURE CanUSeAppHandling@50002() : Boolean;
+    VAR
+      DotNetFunctions_LC@50000 : Codeunit 5232533;
+    BEGIN
+      CLEAR(DotNetFunctions_LC);
+      IF NOT DotNetFunctions_LC.FileExistsClient(
+        DotNetFunctions_LC.BuildPath(DotNetFunctions_LC.StartupPathClient,'Add-ins\Bedav\APP_HANDLING.dll')) THEN EXIT;
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV CLI 29.08.16 Anpassung des Subtype diverser DotNet-Variablen
+                         - Fkt. EditHTML -> WordHelper_LD, WordHandler_LD, App_Handling_LD
+    }
+    END.
+  }
+}
+

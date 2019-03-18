@@ -1,0 +1,421 @@
+﻿OBJECT Table 5138693 Admeas. Prod. Development Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Maßtabelle Produktentwicklungszeile;
+               ENU=Admeas. Prod. Development Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=BEGIN
+                                                                IF GT_Item.GET("Item No.") THEN
+                                                                  Description := GT_Item.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Modellnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Line Type           ;Option        ;InitValue=Admeasurement;
+                                                   CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line];
+                                                   OptionCaptionML=[DEU=Größe,Maß;
+                                                                    ENU=Size,Admeasurement];
+                                                   OptionString=Size,Admeasurement }
+    { 6   ;   ;Admeasurement Code  ;Code10        ;CaptionML=[DEU=Maßpunkt;
+                                                              ENU=Admeasurement Code] }
+    { 100 ;   ;Default Value       ;Decimal       ;CaptionML=[DEU=Vorgabewert;
+                                                              ENU=Default Value];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 101 ;   ;1                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(101);
+                                                                CalculateDifference(Rec,FIELDNO("1"),"1");
+                                                              END;
+
+                                                   CaptionML=[DEU=1;
+                                                              ENU=1] }
+    { 102 ;   ;2                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(102);
+                                                                CalculateDifference(Rec,FIELDNO("2"),"2");
+                                                              END;
+
+                                                   CaptionML=[DEU=2;
+                                                              ENU=2] }
+    { 103 ;   ;3                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(103);
+                                                                CalculateDifference(Rec,FIELDNO("3"),"3");
+                                                              END;
+
+                                                   CaptionML=[DEU=3;
+                                                              ENU=3] }
+    { 104 ;   ;4                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(104);
+                                                                CalculateDifference(Rec,FIELDNO("4"),"4");
+                                                              END;
+
+                                                   CaptionML=[DEU=4;
+                                                              ENU=4] }
+    { 105 ;   ;5                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(105);
+                                                                CalculateDifference(Rec,FIELDNO("5"),"5");
+                                                              END;
+
+                                                   CaptionML=[DEU=5;
+                                                              ENU=5] }
+    { 106 ;   ;6                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(106);
+                                                                CalculateDifference(Rec,FIELDNO("6"),"6");
+                                                              END;
+
+                                                   CaptionML=[DEU=6;
+                                                              ENU=6] }
+    { 107 ;   ;7                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(107);
+                                                                CalculateDifference(Rec,FIELDNO("7"),"7");
+                                                              END;
+
+                                                   CaptionML=[DEU=7;
+                                                              ENU=7] }
+    { 108 ;   ;8                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(108);
+                                                                CalculateDifference(Rec,FIELDNO("8"),"8");
+                                                              END;
+
+                                                   CaptionML=[DEU=8;
+                                                              ENU=8] }
+    { 109 ;   ;9                   ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(109);
+                                                                CalculateDifference(Rec,FIELDNO("9"),"9");
+                                                              END;
+
+                                                   CaptionML=[DEU=9;
+                                                              ENU=9] }
+    { 110 ;   ;10                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(110);
+                                                                CalculateDifference(Rec,FIELDNO("10"),"10");
+                                                              END;
+
+                                                   CaptionML=[DEU=10;
+                                                              ENU=10] }
+    { 111 ;   ;11                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(111);
+                                                                CalculateDifference(Rec,FIELDNO("11"),"11");
+                                                              END;
+
+                                                   CaptionML=[DEU=11;
+                                                              ENU=11] }
+    { 112 ;   ;12                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(112);
+                                                                CalculateDifference(Rec,FIELDNO("12"),"12");
+                                                              END;
+
+                                                   CaptionML=[DEU=12;
+                                                              ENU=12] }
+    { 113 ;   ;13                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(113);
+                                                                CalculateDifference(Rec,FIELDNO("13"),"13");
+                                                              END;
+
+                                                   CaptionML=[DEU=13;
+                                                              ENU=13] }
+    { 114 ;   ;14                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(114);
+                                                                CalculateDifference(Rec,FIELDNO("14"),"14");
+                                                              END;
+
+                                                   CaptionML=[DEU=14;
+                                                              ENU=14];
+                                                   Editable=Yes }
+    { 115 ;   ;15                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(115);
+                                                                CalculateDifference(Rec,FIELDNO("15"),"15");
+                                                              END;
+
+                                                   CaptionML=[DEU=15;
+                                                              ENU=15] }
+    { 116 ;   ;16                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(116);
+                                                                CalculateDifference(Rec,FIELDNO("16"),"16");
+                                                              END;
+
+                                                   CaptionML=[DEU=16;
+                                                              ENU=16] }
+    { 117 ;   ;17                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(117);
+                                                                CalculateDifference(Rec,FIELDNO("17"),"17");
+                                                              END;
+
+                                                   CaptionML=[DEU=17;
+                                                              ENU=17] }
+    { 118 ;   ;18                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(118);
+                                                                CalculateDifference(Rec,FIELDNO("18"),"18");
+                                                              END;
+
+                                                   CaptionML=[DEU=18;
+                                                              ENU=18] }
+    { 119 ;   ;19                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(119);
+                                                                CalculateDifference(Rec,FIELDNO("19"),"19");
+                                                              END;
+
+                                                   CaptionML=[DEU=19;
+                                                              ENU=19] }
+    { 120 ;   ;20                  ;Code20        ;OnValidate=BEGIN
+                                                                FormatField(120);
+                                                                CalculateDifference(Rec,FIELDNO("20"),"20");
+                                                              END;
+
+                                                   CaptionML=[DEU=20;
+                                                              ENU=20];
+                                                   Editable=Yes }
+    { 121 ;   ;Tolerance           ;Decimal       ;CaptionML=[DEU=Toleranz;
+                                                              ENU=Tolerance] }
+    { 201 ;   ;Difference 1        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(101);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 202 ;   ;Difference 2        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(102);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 203 ;   ;Difference 3        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(103);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 204 ;   ;Difference 4        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(104);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 205 ;   ;Difference 5        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(105);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 206 ;   ;Difference 6        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(106);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 207 ;   ;Difference 7        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(107);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 208 ;   ;Difference 8        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(108);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 209 ;   ;Difference 9        ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(109);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 210 ;   ;Difference 10       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(110);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 211 ;   ;Difference 11       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(111);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 212 ;   ;Difference 12       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(112);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 213 ;   ;Difference 13       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(113);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 214 ;   ;Difference 14       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(114);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes;
+                                                   Editable=Yes }
+    { 215 ;   ;Difference 15       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(115);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 216 ;   ;Difference 16       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(116);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=0:0;
+                                                   BlankZero=Yes }
+    { 217 ;   ;Difference 17       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(117);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 218 ;   ;Difference 18       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(118);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 219 ;   ;Difference 19       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(119);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes }
+    { 220 ;   ;Difference 20       ;Decimal       ;OnValidate=BEGIN
+                                                                FormatField(120);
+                                                              END;
+
+                                                   CaptionML=[DEU=Differenz;
+                                                              ENU=Difference];
+                                                   DecimalPlaces=2:2;
+                                                   BlankZero=Yes;
+                                                   Editable=Yes }
+    { 67500;  ;Template Name       ;Code10        ;TableRelation="Admeasurement Template";
+                                                   CaptionML=[DEU=Vorlage Name;
+                                                              ENU=Template Name] }
+    { 67501;  ;Template Line No.   ;Integer       ;CaptionML=[DEU=Vorlage Zeilennr.;
+                                                              ENU=Template Line No.] }
+    { 67502;  ;Hinweis             ;Text250       ;CaptionML=[DEU=Hinweis;
+                                                              ENU=Hint] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Size Run,Line Type,Line No.    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      GT_Item@1117300000 : Record 27;
+
+    PROCEDURE FormatField@1117300000(FieldNo@1117300003 : Integer);
+    VAR
+      AdmProdDevLine_LT@1117300002 : Record 5138693;
+      RecRef@1117300000 : RecordRef;
+      Fieldref@1117300001 : FieldRef;
+      Tmp@1117300004 : Code[10];
+      tmp1@1117300005 : Decimal;
+    BEGIN
+      CLEAR(RecRef);
+      CLEAR(Tmp);
+      AdmProdDevLine_LT := Rec;
+      AdmProdDevLine_LT.SETRECFILTER;
+      RecRef.GETTABLE(AdmProdDevLine_LT);
+      Fieldref := RecRef.FIELD(FieldNo);
+
+      Tmp := Fieldref.VALUE;
+      IF NOT EVALUATE(tmp1,Tmp) THEN
+        EXIT;
+
+      IF tmp1 MOD 1 = 0 THEN
+        Fieldref.VALUE := FORMAT(tmp1,0,'<Precision,1:1><Standard Format,0>');
+      RecRef.MODIFY;
+      GET("Item No.","Size Run","Line Type","Line No.");
+    END;
+
+    PROCEDURE CalculateDifference@1140000(VAR AdmeasureLine_P@1140002 : Record 5138693;CurrFieldNo_P@1140001 : Integer;Value_P@1140000 : Code[10]);
+    VAR
+      RecRef_L@1140003 : RecordRef;
+      FieldRef_L@1140004 : FieldRef;
+      Value_L@1140005 : Decimal;
+    BEGIN
+      CLEAR(RecRef_L);
+      RecRef_L.GETTABLE(AdmeasureLine_P);
+      FieldRef_L := RecRef_L.FIELD(CurrFieldNo_P + 100);
+      IF EVALUATE(Value_L,Value_P) THEN BEGIN
+        FieldRef_L.VALUE := ROUND(AdmeasureLine_P."Default Value" - Value_L,0.00001);
+      END ELSE BEGIN
+        //BEDAV LT 06.11.14...
+        //FieldRef_L.VALUE := '';
+        FieldRef_L.VALUE := 0;
+        //...BEDAV bg LT 06.11.14
+      END;
+      RecRef_L.SETTABLE(AdmeasureLine_P);
+    END;
+
+    BEGIN
+    {
+      BEDAV bg LT 06.11.14
+    }
+    END.
+  }
+}
+

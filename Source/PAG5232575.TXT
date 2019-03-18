@@ -1,0 +1,68 @@
+﻿OBJECT Page 5232575 Fashion Cloud Card Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:19:30;
+    Version List=FN,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Cloud Daten;
+               ENU=Fashion Cloud Data];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079448;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 5079205;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079204;1;Field     ;
+                SourceExpr="Vendor Item Description";
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 5079203;1;Field     ;
+                SourceExpr="Vendor Item Description 2";
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 5079202;1;Field     ;
+                SourceExpr="Vendor Item Description 3";
+                Visible=false;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 5079201;1;Field     ;
+                SourceExpr="Vendor Item Description 4";
+                Visible=false;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 5079200;1;Field     ;
+                SourceExpr="Vendor Item Description 5";
+                Visible=false;
+                MultiLine=Yes;
+                ShowCaption=No }
+
+    { 5079206;1;Field     ;
+                SourceExpr="Item No.";
+                Visible=false }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      BEDADV YB 23.02.17 - Objekt NEU
+    }
+    END.
+  }
+}
+

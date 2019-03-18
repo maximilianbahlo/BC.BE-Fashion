@@ -1,0 +1,96 @@
+﻿OBJECT Table 5407639 Master Data Log Field Excl.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnModify=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnDelete=BEGIN
+               MasterDataToolkit_GC.TestCompany();
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);  // BEDAV RK 21.09.2012
+             END;
+
+    CaptionML=[DEU=Stammdatenprotokoll-Feldausnahme;
+               ENU=Master Data Log Field Exclusion];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Table No.           ;Integer       ;OnValidate=VAR
+                                                                Object_LT@5407620 : Record 2000000001;
+                                                                Field_LT@5407621 : Record 2000000041;
+                                                              BEGIN
+                                                                IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                                                                  "Table Name" := Object_LT.Name;
+                                                                  IF Field_LT.GET("Table No.","Field No.") THEN
+                                                                    "Field Name" := Field_LT.FieldName;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Object_LT@5407621 : Record 2000000001;
+                                                            BEGIN
+                                                              MasterDataToolkit_GC.GetRelationTables(Object_LT);
+
+                                                              IF PAGE.RUNMODAL(PAGE::"Extended Table List",Object_LT) = ACTION::LookupOK THEN
+                                                                VALIDATE("Table No.",Object_LT.ID);
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Table Name          ;Text30        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+    { 3   ;   ;Field No.           ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table No.));
+                                                   OnValidate=VAR
+                                                                Object_LT@5407621 : Record 2000000001;
+                                                                Field_LT@5407620 : Record 2000000041;
+                                                                Text001_L@5407622 : TextConst 'DEU=Konstanten können keiner Feld No. zugeordnet werden.;ENU=Constants can not be related to a Field no.';
+                                                              BEGIN
+                                                                IF Field_LT.GET("Table No.","Field No.") THEN BEGIN
+                                                                  "Field Name" := Field_LT.FieldName;
+                                                                  IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN
+                                                                    "Table Name" := Object_LT.Name;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field No.];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 4   ;   ;Field Name          ;Text30        ;CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name] }
+  }
+  KEYS
+  {
+    {    ;Table No.,Field No.                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+
+    BEGIN
+    END.
+  }
+}
+

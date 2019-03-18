@@ -1,0 +1,134 @@
+﻿OBJECT Page 5232574 Fashion Cloud Data Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:19:25;
+    Version List=FN,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Cloud Daten;
+               ENU=Fashion Cloud Data];
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079448;
+    DelayedInsert=No;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 5079225;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079224;1;Group     ;
+                Name=Allgemein;
+                Editable=false;
+                GroupType=Group }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079219;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079218;2;Field     ;
+                SourceExpr=EAN }
+
+    { 5079217;1;Group     ;
+                Name=Lieferant;
+                Editable=false;
+                GroupType=Group }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Vendor Item No" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Vendor Material Description" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Vendor Colour Description" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Vendor Size" }
+
+    { 5079212;1;Group     ;
+                Name=Beschreibung;
+                Editable=false;
+                GroupType=Group }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Vendor Item Description";
+                MultiLine=Yes }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Vendor Item Description 2";
+                MultiLine=Yes }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Vendor Item Description 3";
+                Importance=Additional;
+                MultiLine=Yes }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Vendor Item Description 4";
+                Importance=Additional;
+                MultiLine=Yes }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Vendor Item Description 5";
+                Importance=Additional;
+                MultiLine=Yes }
+
+    { 5079206;1;Group     ;
+                Name=Bestände;
+                Visible=false;
+                Editable=false;
+                GroupType=Group }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Is Available" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Vendor Location" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Available Quantity" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                SubPageLink=No.=FIELD(Item No.),
+                            Colour Filter=FIELD(Colour);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      Mail@1000 : Codeunit 397;
+
+    BEGIN
+    {
+
+      BEDADV YB 23.02.17 - Objekt NEU
+    }
+    END.
+  }
+}
+

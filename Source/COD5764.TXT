@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.11.15;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,FN8.02;
   }
   PROPERTIES
   {
@@ -27,14 +27,33 @@
     LOCAL PROCEDURE Code@1();
     VAR
       Invoice@1001 : Boolean;
+      CreateInvoice_L@5079201 : Boolean;
+      Text002_L@5079200 : TextConst 'DEU=&Liefern,,Liefern und &Rechnung errichten;ENU=&Ship,,Ship and &Create Invoice';
+      Text003_L@5079202 : TextConst 'DEU=&Liefern,,;ENU=&Ship';
     BEGIN
       WITH WhseShipLine DO BEGIN
         IF FIND THEN BEGIN
-          Selection := STRMENU(Text000,1);
+
+          // Fashion...
+          CASE TRUE OF
+            IfCombineShipment_FN(WhseShipLine) :  Selection := STRMENU(Text003_L,1);
+            IfTransferCustomer_FN(WhseShipLine) : Selection := STRMENU(Text003_L,1);
+            WhseShipLine."Source Type" = DATABASE::"Transfer Line" : Selection := STRMENU(Text003_L,1); //BEDAV TK 09.07.2015
+            ELSE                                  Selection := STRMENU(Text002_L,3);
+          END;
+
           IF Selection = 0 THEN
             EXIT;
+          CreateInvoice_L := Selection IN [3];
+          // statt:
+          // Selection := STRMENU(Text000,1);
+          // IF Selection = 0 THEN
+            // EXIT;
+          // ...Fashion
           Invoice := (Selection = 2);
         END;
+
+        WhsePostShipment.SetCreateInvoice_FN(CreateInvoice_L);   // Fashion
 
         WhsePostShipment.SetPostingSettings(Invoice);
         WhsePostShipment.SetPrint(FALSE);
@@ -44,7 +63,36 @@
       END;
     END;
 
+    PROCEDURE "###Fashion###"@5079200();
     BEGIN
+    END;
+
+    PROCEDURE IfCombineShipment_FN@5079201(WarehouseShipmentLine_PT@5079200 : Record 7321) : Boolean;
+    VAR
+      SalesHeader_LT@5079201 : Record 36;
+    BEGIN
+      // Fashion...
+      IF WarehouseShipmentLine_PT."Source Type" = DATABASE::"Sales Line" THEN
+        SalesHeader_LT.GET(WarehouseShipmentLine_PT."Source Subtype",WarehouseShipmentLine_PT."Source No.");
+      EXIT(SalesHeader_LT."Combine Shipments");
+      // ...Fashion
+    END;
+
+    PROCEDURE IfTransferCustomer_FN@5079202(WarehouseShipmentLine_PT@5079200 : Record 7321) : Boolean;
+    VAR
+      SalesHeader_LT@5079201 : Record 36;
+    BEGIN
+      // Fashion...
+      IF WarehouseShipmentLine_PT."Source Type" = DATABASE::"Sales Line" THEN
+        SalesHeader_LT.GET(WarehouseShipmentLine_PT."Source Subtype",WarehouseShipmentLine_PT."Source No.");
+      EXIT(SalesHeader_LT."Transfer Customer");
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      BEDAV TK 09.07.2015 Warenausgang aus Umlagerungsauftrag bucht keine Rechnung
+    }
     END.
   }
 }

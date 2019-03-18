@@ -1,0 +1,93 @@
+﻿OBJECT Page 5407702 User Info MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Paket Information MDE;
+               ENU=Package Info MDE];
+    DataCaptionExpr=PageCaption_G;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 PageCaption_G := Text001_G;
+
+                 GeneralMDE_GC.GetBeWarehouseSetupExternal(BEWarehouseSetup_GT);
+
+                 CalculateValues;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Group }
+
+    { 5079214;2;Field     ;
+                Name=BeMobileControl;
+                ControlAddIn=[BE.Mobile.NAV.Addin;PublicKeyToken=5bb4cbbbaf6ce6a2] }
+
+    { 5079201;2;Field     ;
+                SourceExpr=UserInfoText_G;
+                Editable=false;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 5079202;2;Field     ;
+                SourceExpr=STRSUBSTNO('%1: %2',UserSetup_GT.FIELDCAPTION("Whse. Pos. & Neg. Adj. allowed"),UserSetup_GT."Whse. Pos. & Neg. Adj. allowed");
+                Editable=false;
+                ShowCaption=No }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079205;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      PageCaption_G@5079215 : Text;
+      Text001_G@5079233 : TextConst 'DEU="Benutzer angemeldet: ";ENU="User Login: "';
+      UserInfoText_G@5079200 : Text;
+      GeneralMDE_GC@5079201 : Codeunit 5407672;
+      BEWarehouseSetup_GT@5079202 : Record 5232650;
+      UserSetup_GT@5079203 : Record 91;
+
+    LOCAL PROCEDURE CalculateValues@5079200();
+    BEGIN
+      UserInfoText_G := Text001_G + USERID;
+      UserSetup_GT.GET(USERID);
+    END;
+
+    EVENT BeMobileControl@-5079214::OnAddInReady@3();
+    BEGIN
+      CurrPage.BeMobileControl.SetControllContainerHeight(BEWarehouseSetup_GT."Phone Client Control Size");
+    END;
+
+    EVENT BeMobileControl@-5079214::OnScan@4(barcode@5079200 : Text);
+    BEGIN
+    END;
+
+    EVENT BeMobileControl@-5079214::OnError@5(message@5079200 : Text);
+    BEGIN
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

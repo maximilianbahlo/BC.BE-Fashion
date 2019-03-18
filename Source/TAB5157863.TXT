@@ -1,0 +1,95 @@
+﻿OBJECT Table 5157863 Views and Lists Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnModify=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    OnDelete=BEGIN
+               OPPLicInfo.SetLicenseRead;
+             END;
+
+    CaptionML=[DEU=Postenanzeige und Druck Einrichtung;
+               ENU=Views and Lists Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Use Section Lining  ;Boolean       ;CaptionML=[DEU=Schraffuren nutzen;
+                                                              ENU=Use Section Lining] }
+    { 3   ;   ;Show Bal. Account   ;Boolean       ;CaptionML=[DEU=Gegenkonto zeigen;
+                                                              ENU=Show Bal. Account] }
+    { 4   ;   ;Search Bal. Account ;Option        ;CaptionML=[DEU=Gegenkonto suchen;
+                                                              ENU=Search Bal. Account];
+                                                   OptionCaptionML=[DEU=Via Transaktionsnr.,Via Belegnr.;
+                                                                    ENU=Via Transaction No.,Via Document No.];
+                                                   OptionString=via Transaction,via Document }
+    { 5   ;   ;Show with FA Postings;Option       ;CaptionML=[DEU=Anzeige bei Anlagebuchungen;
+                                                              ENU=Show with FA Postings];
+                                                   OptionCaptionML=[DEU=Anlagenname,Gegenkonto;
+                                                                    ENU=FA Name,Bal. Account];
+                                                   OptionString=FA Name,Bal. Account }
+    { 6   ;   ;Cust. Ext. Doc. No. Changeable;Boolean;
+                                                   CaptionML=[DEU=Deb. Ext. Belegnr. änderbar;
+                                                              ENU=Cust. Ext. Doc. No. Changeable] }
+    { 7   ;   ;Vend. Ext. Doc. No. Changeable;Boolean;
+                                                   CaptionML=[DEU=Kred. Ext. Belegnr. änderbar;
+                                                              ENU=Vend. Ext. Doc. No. Changeable] }
+    { 8   ;   ;G/L Ext. Doc. No. Changeable;Boolean;
+                                                   CaptionML=[DEU=Sachp. Ext. Belegnr. änderbar;
+                                                              ENU=G/L Ext. Doc. No. Changeable] }
+    { 9   ;   ;Cust. Description Changeable;Boolean;
+                                                   CaptionML=[DEU=Deb. Beschreibung änderbar;
+                                                              ENU=Cust. Description Changeable] }
+    { 10  ;   ;Vend. Description Changeable;Boolean;
+                                                   CaptionML=[DEU=Kred. Beschreibung änderbar;
+                                                              ENU=Vend. Description Changeable] }
+    { 11  ;   ;G/L Description Changeable;Boolean ;CaptionML=[DEU=Sachp. Beschreibung änderbar;
+                                                              ENU=G/L Description Changeable] }
+    { 12  ;   ;Hyperlink Color     ;Boolean       ;CaptionML=[DEU=Hyperlink farbig;
+                                                              ENU=Hyperlink colored] }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+
+    PROCEDURE GetVersion@5157802();
+    BEGIN
+      OPPLicInfo.GetVersion;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,369 @@
+﻿OBJECT Page 5157806 Descriptions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.04.16;
+    Time=12:00:00;
+    Version List=OPP9.10;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Verwendungszwecke;
+               ENU=Reasons for Transfer];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157809;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 Purp05Visible := TRUE;
+                 Purp06Visible := TRUE;
+                 Purp07Visible := TRUE;
+                 Purp08Visible := TRUE;
+                 Purp09Visible := TRUE;
+                 Purp10Visible := TRUE;
+                 Purp11Visible := TRUE;
+                 Purp12Visible := TRUE;
+                 Purp13Visible := TRUE;
+                 Purp14Visible := TRUE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF Reference = Text012 THEN
+                         Reference := '';
+                       IF "Bank Reference" = Text012 THEN
+                         "Bank Reference" := '';
+                       IF Infotext = Text012 THEN
+                         Infotext := '';
+
+                       EnableControls;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=01;
+                           ENU=01];
+                SourceExpr="Reason Row 1";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157804;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=02;
+                           ENU=02];
+                SourceExpr="Reason Row 2";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157805;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=03;
+                           ENU=03];
+                SourceExpr="Reason Row 3";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157806;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=04;
+                           ENU=04];
+                SourceExpr="Reason Row 4";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157807;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=05;
+                           ENU=05];
+                SourceExpr="Reason Row 5";
+                Visible=Purp05Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157808;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=06;
+                           ENU=06];
+                SourceExpr="Reason Row 6";
+                Visible=Purp06Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157809;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=07;
+                           ENU=07];
+                SourceExpr="Reason Row 7";
+                Visible=Purp07Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157810;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=08;
+                           ENU=08];
+                SourceExpr="Reason Row 8";
+                Visible=Purp08Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157811;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=09;
+                           ENU=09];
+                SourceExpr="Reason Row 9";
+                Visible=Purp09Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157812;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=10;
+                           ENU=10];
+                SourceExpr="Reason Row 10";
+                Visible=Purp10Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157813;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=11;
+                           ENU=11];
+                SourceExpr="Reason Row 11";
+                Visible=Purp11Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157814;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=12;
+                           ENU=12];
+                SourceExpr="Reason Row 12";
+                Visible=Purp12Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157815;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=13;
+                           ENU=13];
+                SourceExpr="Reason Row 13";
+                Visible=Purp13Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157816;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=14;
+                           ENU=14];
+                SourceExpr="Reason Row 14";
+                Visible=Purp14Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157824;1;Field     ;
+                Name=<Reason Row 15>;
+                AssistEdit=Yes;
+                CaptionML=[DEU=15;
+                           ENU=15];
+                SourceExpr="Reason Row 15";
+                Visible=Purp15Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157823;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=16;
+                           ENU=16];
+                SourceExpr="Reason Row 16";
+                Visible=Purp16Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157822;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=17;
+                           ENU=17];
+                SourceExpr="Reason Row 17";
+                Visible=Purp17Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157821;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=18;
+                           ENU=18];
+                SourceExpr="Reason Row 18";
+                Visible=Purp18Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157820;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=19;
+                           ENU=19];
+                SourceExpr="Reason Row 19";
+                Visible=Purp19Visible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157825;1;Field     ;
+                AssistEdit=Yes;
+                CaptionML=[DEU=20;
+                           ENU=20];
+                SourceExpr="Reason Row 20";
+                Visible=Purp20Visible }
+
+    { 5157819;1;Field     ;
+                CaptionML=[DEU=21;
+                           ENU=21];
+                SourceExpr=Reference;
+                Visible=ReferenceVisible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157818;1;Field     ;
+                CaptionML=[DEU=22;
+                           ENU=22];
+                SourceExpr="Bank Reference";
+                Visible=BankRefVisible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157817;1;Field     ;
+                CaptionML=[DEU=23;
+                           ENU=23];
+                SourceExpr=Infotext;
+                Visible=InfotextVisible;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+  }
+  CODE
+  {
+    VAR
+      Purp05Visible@5157806 : Boolean INDATASET;
+      Purp06Visible@5157807 : Boolean INDATASET;
+      Purp07Visible@5157808 : Boolean INDATASET;
+      Purp08Visible@5157809 : Boolean INDATASET;
+      Purp09Visible@5157810 : Boolean INDATASET;
+      Purp10Visible@5157811 : Boolean INDATASET;
+      Purp11Visible@5157812 : Boolean INDATASET;
+      Purp12Visible@5157813 : Boolean INDATASET;
+      Purp13Visible@5157814 : Boolean INDATASET;
+      Purp14Visible@5157815 : Boolean INDATASET;
+      Text012@5157803 : TextConst 'DEU=NONREF;ENU=NONREF';
+      Purp15Visible@5157819 : Boolean INDATASET;
+      Purp16Visible@5157805 : Boolean INDATASET;
+      Purp17Visible@5157804 : Boolean INDATASET;
+      Purp18Visible@5157802 : Boolean INDATASET;
+      Purp19Visible@5157821 : Boolean INDATASET;
+      Purp20Visible@5157820 : Boolean INDATASET;
+      ReferenceVisible@5157816 : Boolean INDATASET;
+      BankRefVisible@5157817 : Boolean INDATASET;
+      InfoTextVisible@5157818 : Boolean INDATASET;
+
+    PROCEDURE EnableControls@5157802();
+    BEGIN
+      Purp05Visible := "Reason Row 5" <> '';
+      Purp06Visible := "Reason Row 6" <> '';
+      Purp07Visible := "Reason Row 7" <> '';
+      Purp08Visible := "Reason Row 8" <> '';
+      Purp09Visible := "Reason Row 9" <> '';
+      Purp10Visible := "Reason Row 10" <> '';
+      Purp11Visible := "Reason Row 11" <> '';
+      Purp12Visible := "Reason Row 12" <> '';
+      Purp13Visible := "Reason Row 13" <> '';
+      Purp14Visible := "Reason Row 14" <> '';
+      Purp15Visible := "Reason Row 15" <> '';
+      Purp16Visible := "Reason Row 16" <> '';
+      Purp17Visible := "Reason Row 17" <> '';
+      Purp18Visible := "Reason Row 18" <> '';
+      Purp19Visible := "Reason Row 19" <> '';
+      Purp20Visible := "Reason Row 20" <> '';
+      ReferenceVisible := Reference <> '';
+      BankRefVisible := "Bank Reference" <> '';
+      InfoTextVisible := Infotext <> '';
+    END;
+
+    PROCEDURE ShowRule@5157803();
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

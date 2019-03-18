@@ -1,0 +1,173 @@
+﻿OBJECT Page 5079295 Distribution Shipment Date
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verteilung Lieferdatum;
+               ENU=Distribution Shipment Date];
+    SourceTable=Table5079291;
+    PopulateAllFields=Yes;
+    PageType=Worksheet;
+    OnAfterGetRecord=BEGIN
+                       IF "Item No." <> '' THEN
+                         CALCFIELDS("Sell-to Customer Name","Item Description","Colour Description");
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402004;1 ;Action    ;
+                      CaptionML=[DEU=&Mengenerfassung;
+                                 ENU=&Input Quantities];
+                      Promoted=Yes;
+                      Image=EditLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DistribHead_LT@1119402003 : Record 5079291;
+                                 SalesLine_LT@1119402001 : Record 37;
+                                 DistributionLine_LT@1119402000 : Record 5079292;
+                                 Text001_L@5079200 : TextConst 'DEU="Bitte erfassen Sie zuerst ein %1 in der Zeile. "';
+                               BEGIN
+                                 // BEDAV DAN #790 12.12.16..
+                                 IF "Shipment Date" = 0D THEN
+                                   ERROR(Text001_L,FIELDCAPTION("Shipment Date"));
+                                 //TESTFIELD("Shipment Date");
+                                 // ..BEDAV DAN #790 12.12.16
+                                 CASE "Item Allocation Type" OF
+                                   "Item Allocation Type"::Size,"Item Allocation Type"::Lot: BEGIN
+                                     // Initialisieren des Verteilers, wenn keine Zeilen vorhanden sind
+                                     DistributionLine_LT.RESET;
+                                     DistributionLine_LT.SETRANGE("Distribution No.","No.");
+                                     IF DistributionLine_LT.ISEMPTY THEN BEGIN
+                                       CASE "Item Allocation Type" OF
+                                         "Item Allocation Type"::Size:
+                                           CreateDistributionTypeSize(Rec);
+                                         "Item Allocation Type"::Lot:
+                                           CreateDistributionTypeLot(Rec);
+                                       END;
+                                       COMMIT;
+                                     END;
+                                     // Anzeige des Verteilers
+                                     DistribHead_LT.RESET;
+                                     FILTERGROUP(2);
+                                     DistribHead_LT.SETRANGE(DistribHead_LT."No.","No.");
+                                     FILTERGROUP(0);
+                                     PAGE.RUNMODAL(PAGE::"Distribution Order",DistribHead_LT);
+                                   END;
+                                 "Item Allocation Type"::Branch:
+                                   BEGIN
+                                     {
+                                     CLEAR(DistributionBranch_LP);
+                                     SalesLine_LT.RESET;
+                                     SalesLine_LT.SETRANGE("Document Type","Document Type");
+                                     SalesLine_LT.SETRANGE("Document No.","Document No.");
+                                     SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+                                     SalesLine_LT.SETRANGE(Colour,Colour);
+                                     SalesLine_LT.SETRANGE("Size Run","Size Run");
+                                     DistributionBranch_LP.GetDistributionHeader(Rec);
+                                     DistributionBranch_LP.SETTABLEVIEW(SalesLine_LT);
+
+                                     DistributionLine_LT.RESET;
+                                     DistributionLine_LT.SETRANGE("Distribution No.","No.");
+                                     IF DistributionLine_LT.ISEMPTY THEN
+                                       CreateDistributionTypeSize(Rec);
+
+                                     DistributionBranch_LP.RUN;
+                                     }
+                                   END;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1119402017;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Editable=false }
+
+    { 1119402018;2;Field  ;
+                SourceExpr="Sell-to Customer No." }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Sell-to Customer Name" }
+
+    { 1119402030;2;Field  ;
+                SourceExpr="Document Type" }
+
+    { 1119402032;2;Field  ;
+                SourceExpr="Document No." }
+
+    { 1119402020;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1119402022;2;Field  ;
+                SourceExpr="Item Description" }
+
+    { 1119402024;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1119402026;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1119402028;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Orders created" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Shipment Date";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1119402012;2;Field  ;
+                SourceExpr="Item Allocation Type";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN #790 12.12.2016 Optimierung Modul
+    }
+    END.
+  }
+}
+

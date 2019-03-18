@@ -2,8 +2,8 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
-    Time=12:00:00;
+    Date=21.02.17;
+    Time=14:43:24;
     Version List=NAVW110.00;
   }
   PROPERTIES
@@ -89,6 +89,22 @@
                       PromotedCategory=Process;
                       OnAction=BEGIN
                                  Restart;
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      Name=Job Queue Entries Cockpit;
+                      CaptionML=[DEU=Aufgabenwarteschlangen Cockpit;
+                                 ENU=Job Queue Entries Cockpit];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CollapseDepositLines;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 JobQueueEntryCockpit_LP@72300 : Page 5079442;
+                               BEGIN
+                                 CLEAR(JobQueueEntryCockpit_LP);
+                                 JobQueueEntryCockpit_LP.SetGUIDFilter(ID);
+                                 JobQueueEntryCockpit_LP.RUN;
                                END;
                                 }
       { 17      ;    ;ActionContainer;
@@ -298,6 +314,9 @@
       UserDoesNotExist@1000 : Boolean;
 
     BEGIN
+    {
+      BEDAV YB 21.02.2017 Neue Aktion für Aufgabenwarteschlangen Cockpit (Ticket 808)
+    }
     END.
   }
 }

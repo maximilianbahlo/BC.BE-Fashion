@@ -1,0 +1,152 @@
+﻿OBJECT Page 5079221 EAN List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:44:08;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EAN Liste;
+               ENU=EAN List];
+    SourceTable=Table5079220;
+    PageType=List;
+    CardPageID=EAN Card;
+    OnAfterGetRecord=BEGIN
+                       IF NOT Item_GT.GET("Item No.") THEN
+                         CLEAR(Item_GT);
+
+
+                       // BEDADV YB 23.02.17
+                       ShowFashionCloudInformations_G := FashionCloudMgt_GC.ShowFashionCloudInfosOnGTIN("Item No.");
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300026;1 ;ActionGroup;
+                      CaptionML=[DEU=&EAN Karte;
+                                 ENU=E&AN Card] }
+      { 1117300032;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Offene Posten;
+                                 ENU=Ledger Entries];
+                      RunObject=Page 5079224;
+                      RunPageView=SORTING(Item No.,Open,Variant Code,Positive,Location Code,Posting Date);
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Variant Code=FIELD(Variant Code),
+                                  Open=CONST(Yes),
+                                  Ident Numbers Type=CONST(EAN);
+                      Image=ItemLedger }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300020;2;Field  ;
+                Name=Beschreibung;
+                CaptionML=[DEU=Beschreibung;
+                           ENU=Description];
+                SourceExpr=Item_GT.Description }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="EAN Type" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Lot Code";
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Variant Code" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Vendor Colour" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Vendor Colour Desription" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Statistic Colour Code";
+                Visible=false }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300016;2;Field  ;
+                CaptionML=[DEU=Saison;
+                           ENU=Season];
+                SourceExpr=Item_GT.Season;
+                Editable=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1902175407;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 5079202;1;Part      ;
+                SubPageView=SORTING(Item No.,Colour);
+                SubPageLink=EAN=FIELD(Code);
+                PagePartID=Page5232575;
+                Visible=ShowFashionCloudInformations_G;
+                PartType=Page }
+
+    { 1903326807;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page9090;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Item_GT@1117300000 : Record 27;
+      FashionCloudMgt_GC@5079201 : Codeunit 5407716;
+      ShowFashionCloudInformations_G@5079200 : Boolean;
+
+    BEGIN
+    {
+      BEDAV USC 14.10.15 diverse Felder ein- und ausgeblendet
+      BEDADV YB 23.02.17 - Fashion Cloud
+    }
+    END.
+  }
+}
+

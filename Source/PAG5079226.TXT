@@ -1,0 +1,130 @@
+﻿OBJECT Page 5079226 Brands List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:19:00;
+    Version List=FN7.04,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Marken Übersicht;
+               ENU=Brands List];
+    SourceTable=Table5079226;
+    DataCaptionFields=Code;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+    OnAfterGetRecord=VAR
+                       Brand_LT@1140000 : Record 5079226;
+                     BEGIN
+                       IF Brand_LT.GET(Code) THEN
+                         CALCFIELDS(Picture);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300007;1 ;ActionGroup;
+                      CaptionML=[DEU=&Marke;
+                                 ENU=&Brands] }
+      { 1117300008;2 ;Action    ;
+                      CaptionML=[DEU=&Lieferanten;
+                                 ENU=&Vendors];
+                      RunObject=Page 5079227;
+                      RunPageView=SORTING(Brand Code);
+                      RunPageLink=Brand Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Vendor;
+                      PromotedCategory=Process }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=[DEU=Bi&ld;
+                                 ENU=&Picture];
+                      RunObject=Page 5232614;
+                      RunPageLink=Code=FIELD(Code);
+                      Promoted=Yes;
+                      Visible=TRUE;
+                      Image=Picture;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Own Brand" }
+
+    { 1140001;2;Field     ;
+                SourceExpr=Picture;
+                Editable=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Fashion-Cloud Import" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Fashion Cloud Import by" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1906398807;1;Part   ;
+                SubPageLink=Code=FIELD(Code);
+                PagePartID=Page5232614;
+                Visible=TRUE;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@5079201() : Text;
+    VAR
+      Brand_LT@5079201 : Record 5079226;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
+    BEGIN
+      // BEDAV USC 22.07.14..
+      CurrPage.SETSELECTIONFILTER(Brand_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForBrand_FN(Brand_LT));
+      // ..BEDAV USC 22.07.14
+    END;
+
+    PROCEDURE SetSelection@5079200(VAR Brand_PT@5079200 : Record 5079226);
+    BEGIN
+      // BEDAV USC 22.07.14
+      CurrPage.SETSELECTIONFILTER(Brand_PT);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 22.07.14 - Fktn. GetSelectionFilter, SetSelection
+      BEDADV YB 23.02.17 - Fashion Cloud Felder
+    }
+    END.
+  }
+}
+

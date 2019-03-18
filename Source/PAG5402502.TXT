@@ -1,0 +1,286 @@
+﻿OBJECT Page 5402502 BEM User Rights Create
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.03.16;
+    Time=09:48:13;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=BE.Mobile Rechte verwalten;
+               ENU=BE.Mobile configure rights];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5402502;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 CreateTable();
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ShowFunctions();
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300023;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300024;1 ;ActionGroup;
+                      CaptionML=[DEU=Recht;
+                                 ENU=Right] }
+      { 1117300025;2 ;Action    ;
+                      CaptionML=[DEU=Rechte aktualisieren;
+                                 ENU=Update rights];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateFunctions();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="User ID";
+                Editable=FALSE }
+
+    { 64600;2  ;Field     ;
+                SourceExpr="Full Name" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Assign Function 1";
+                CaptionClass=GetCaptionClassValue(1) }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Assign Function 2";
+                CaptionClass=GetCaptionClassValue(2) }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Assign Function 3";
+                CaptionClass=GetCaptionClassValue(3) }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Assign Function 4";
+                CaptionClass=GetCaptionClassValue(4) }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Assign Function 5";
+                CaptionClass=GetCaptionClassValue(5) }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Assign Function 6";
+                CaptionClass=GetCaptionClassValue(6) }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Assign Function 7";
+                CaptionClass=GetCaptionClassValue(7) }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Assign Function 8";
+                CaptionClass=GetCaptionClassValue(8) }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Assign Function 9";
+                CaptionClass=GetCaptionClassValue(9) }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Assign Function 10";
+                CaptionClass=GetCaptionClassValue(10) }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Assign Function 11";
+                CaptionClass=GetCaptionClassValue(11) }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Assign Function 12";
+                CaptionClass=GetCaptionClassValue(12) }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Assign Function 13";
+                CaptionClass=GetCaptionClassValue(13) }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Assign Function 14";
+                CaptionClass=GetCaptionClassValue(14) }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Assign Function 15";
+                CaptionClass=GetCaptionClassValue(15) }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Assign Function 16";
+                CaptionClass=GetCaptionClassValue(16) }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Assign Function 17";
+                CaptionClass=GetCaptionClassValue(17) }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Assign Function 18";
+                CaptionClass=GetCaptionClassValue(18) }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Assign Function 19";
+                CaptionClass=GetCaptionClassValue(19) }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Assign Function 20";
+                CaptionClass=GetCaptionClassValue(20) }
+
+  }
+  CODE
+  {
+    VAR
+      FunctionDescr_G@1117300000 : ARRAY [30] OF Text[30];
+
+    PROCEDURE CreateTable@1117300002();
+    VAR
+      MDEFunctions_LT@1117300000 : Record 5402500;
+      MDEUser_LT@1117300009 : Record 2000000120;
+      RecRef_LTR@1117300001 : RecordRef;
+      FieldRef_L@1117300002 : FieldRef;
+      FunctionArray_L@1117300010 : ARRAY [20] OF Code[20];
+      Index_L@1117300004 : Integer;
+      FieldNo_L@1117300007 : Integer;
+    BEGIN
+      RESET;
+      DELETEALL;
+
+      FILTERGROUP(2);
+      MDEUser_LT.RESET;
+      IF MDEUser_LT.FIND('-') THEN BEGIN
+        REPEAT
+          INIT;
+          "User ID" := MDEUser_LT."User Name";
+          INSERT;
+
+          MDEFunctions_LT.RESET;
+          MDEFunctions_LT.SETRANGE("Permission Mandatory",TRUE);
+          IF MDEFunctions_LT.FIND('-') THEN BEGIN
+            Index_L := 1;
+            REPEAT
+              FunctionArray_L[Index_L] := MDEFunctions_LT.Code;
+              Index_L := Index_L + 1;
+            UNTIL (MDEFunctions_LT.NEXT = 0) OR (Index_L > 20);
+          END;
+
+          RecRef_LTR.GETTABLE(Rec);
+          Index_L := 1;
+          FOR FieldNo_L := FIELDNO("Function 1") TO FIELDNO("Function 20") DO BEGIN
+            FieldRef_L := RecRef_LTR.FIELD(FieldNo_L);
+            FieldRef_L.VALUE(FunctionArray_L[Index_L]);
+            FieldRef_L := RecRef_LTR.FIELD(FieldNo_L + (FIELDNO("Assign Function 1") - FIELDNO("Function 1")));
+            FieldRef_L.VALUE(CheckIfFunctionExists("User ID",FunctionArray_L[Index_L]));
+
+            Index_L := Index_L + 1;
+          END;
+          RecRef_LTR.SETTABLE(Rec);
+          MODIFY;
+
+        UNTIL MDEUser_LT.NEXT = 0;
+      END;
+
+      RESET;
+      IF FINDFIRST THEN;
+    END;
+
+    PROCEDURE CheckIfFunctionExists@1117300000(UserID_P@1117300000 : Code[50];Function_P@1117300001 : Code[20]) : Boolean;
+    VAR
+      MDEFunctionAssigned_LT@1117300002 : Record 5402501;
+    BEGIN
+      EXIT(MDEFunctionAssigned_LT.GET(UserID_P,Function_P));
+    END;
+
+    PROCEDURE ShowFunctions@1117300007();
+    VAR
+      MDEFunction_LT@1117300000 : Record 5402500;
+      RecRef_LRR@1117300004 : RecordRef;
+      FieldRef_LFR@1117300005 : FieldRef;
+      FunctionDescription_L@1117300003 : Text[30];
+      FieldNo_L@1117300001 : Integer;
+      Index_L@1117300002 : Integer;
+    BEGIN
+      CLEAR(FunctionDescr_G);
+      CLEAR(Index_L);
+      RecRef_LRR.GETTABLE(Rec);
+
+      FOR FieldNo_L := FIELDNO("Function 1") TO FIELDNO("Function 20") DO BEGIN
+        Index_L += 1;
+        CLEAR(FunctionDescription_L);
+        FieldRef_LFR := RecRef_LRR.FIELD(FieldNo_L);
+        IF MDEFunction_LT.GET(FORMAT(FieldRef_LFR.VALUE)) THEN
+          FunctionDescription_L := MDEFunction_LT.Description;
+
+        FunctionDescr_G[Index_L] := '11,' + '' + ',' + FORMAT(Index_L) + ','  + FunctionDescription_L;
+      END;
+    END;
+
+    PROCEDURE GetCaptionClassValue@1117300006(FieldNo_P@1117300000 : Integer) : Text[30];
+    BEGIN
+      IF FunctionDescr_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(FunctionDescr_G[FieldNo_P]);
+    END;
+
+    PROCEDURE UpdateFunctions@1117300001();
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=Sollen die Rechte wirklich aktualisiert werden?';
+      MDEFunctionsAssigned_LT@1117300003 : Record 5402501;
+      RecRef_LRR@1117300001 : RecordRef;
+      Function_L@1117300004 : Code[20];
+      AssignFunction_L@1117300005 : Boolean;
+      CreatedFunctions_L@1117300006 : Integer;
+      DeletedFunctions_L@1117300002 : Integer;
+      FieldNo_L@1117300007 : Integer;
+      Text002_L@1117300008 : TextConst 'DEU=%1 Recht(e) angelegt, %2 Recht(e) gelöscht.;ENU=%1 right(s) created, %2 right(s) deleted.';
+    BEGIN
+      IF NOT CONFIRM(Text001_L,FALSE) THEN
+        EXIT;
+
+      IF FIND('-') THEN BEGIN
+        REPEAT
+          RecRef_LRR.GETTABLE(Rec);
+          FOR FieldNo_L := FIELDNO("Assign Function 1") TO FIELDNO("Assign Function 20") DO BEGIN
+            EVALUATE(AssignFunction_L,FORMAT(RecRef_LRR.FIELD(FieldNo_L)));
+            Function_L := FORMAT(RecRef_LRR.FIELD(FieldNo_L - (FIELDNO("Assign Function 1") - FIELDNO("Function 1"))));
+            IF AssignFunction_L THEN BEGIN
+              IF NOT CheckIfFunctionExists("User ID",Function_L) THEN BEGIN
+                MDEFunctionsAssigned_LT.INIT;
+                MDEFunctionsAssigned_LT.User := "User ID";
+                MDEFunctionsAssigned_LT."BE.Mobile Right" := Function_L;
+                MDEFunctionsAssigned_LT.INSERT;
+
+                CreatedFunctions_L += 1;
+              END;
+            END ELSE BEGIN
+              IF MDEFunctionsAssigned_LT.GET("User ID",Function_L) THEN BEGIN
+                MDEFunctionsAssigned_LT.DELETE;
+                DeletedFunctions_L += 1;
+              END;
+            END;
+          END;
+        UNTIL NEXT = 0;
+      END;
+
+      IF GUIALLOWED THEN
+        MESSAGE(Text002_L,CreatedFunctions_L,DeletedFunctions_L);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

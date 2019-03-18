@@ -1,0 +1,36 @@
+﻿OBJECT Table 5407597 Quality Check Rating
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Qualitätskontrollbewertung;
+               ENU=Quality Check Rating];
+    LookupPageID=Page5232679;
+    DrillDownPageID=Page5232679;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10         }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,589 @@
+﻿OBJECT Page 5157907 Payment Proposal Lines
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlagszeilen;
+               ENU=Payment Proposal Lines];
+    InsertAllowed=No;
+    DeleteAllowed=Yes;
+    SourceTable=Table5157897;
+    SourceTableView=SORTING(Journal Template Name,Journal Batch Name,Journal Line No.,Line No.);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 OPplusPmtSetup.GET;
+                 IF NOT PaymentProposal.GET("Journal Template Name","Journal Batch Name") THEN
+                   PaymentProposal.INIT;
+                 IF PaymentProposal.Status <> PaymentProposal.Status::Open THEN
+                   CurrPage.EDITABLE(FALSE);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowFavorable := Color = OPplusPmtSetup."Color Local Application";
+                       ShowUnfavorable := Color = OPplusPmtSetup."Color Applied Entry";
+                       ShowAttention := "Original Amount" <> "Original Remaining Amount";
+
+                       CASE "Account Type" OF
+                         "Account Type"::"G/L Account":
+                           BEGIN
+                             GLAcc.GET("Account No.");
+                             AccountName := GLAcc.Name;
+                           END;
+                         "Account Type"::Customer:
+                           BEGIN
+                             Cust.GET("Account No.");
+                             AccountName := Cust.Name;
+                           END;
+                         "Account Type"::Vendor:
+                           BEGIN
+                             Vend.GET("Account No.");
+                             AccountName := Vend.Name;
+                           END;
+                       END;
+
+                       CALCFIELDS("Payment Amount Sum","Pmt. Amount (LCY) Sum");
+                     END;
+
+    OnModifyRecord=VAR
+                     PmtHead@5157803 : Record 5157896;
+                   BEGIN
+                     IF PmtHead.GET("Journal Template Name","Journal Batch Name","Journal Line No.") THEN
+                       PmtHead.CreatePurpose;
+                     CurrPage.UPDATE(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5157840 ;    ;ActionContainer;
+                      Name=<Action5157803>;
+                      ActionContainerType=ActionItems }
+      { 5157839 ;1   ;ActionGroup;
+                      Name=<Action1140022>;
+                      CaptionML=[DEU=Ausgl&eich;
+                                 ENU=Application] }
+      { 5157838 ;1   ;Action    ;
+                      Name=<Action5157835>;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Ausgleich übernehmen/löschen;
+                                 ENU=Set/Delete Application];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SelectLineToApply;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetApplication;
+                               END;
+                                }
+      { 5157837 ;1   ;Action    ;
+                      Name=<Action5157841>;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Postenbemerkungen;
+                                 ENU=Ledger Entry Comment];
+                      Promoted=Yes;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LedgerComments;
+                               END;
+                                }
+      { 5157836 ;1   ;Action    ;
+                      ShortCutKey=F4;
+                      CaptionML=[DEU=Zeile löschen;
+                                 ENU=Delete Line];
+                      Image=RemoveLine;
+                      OnAction=VAR
+                                 PmtLine@5157802 : Record 5157897;
+                                 Text001@5157803 : TextConst 'DEU=Markierte Zeilen löschen?;ENU=Delete selected lines?';
+                                 PmtHead@5157805 : Record 5157896;
+                                 CheckLine@5157807 : Record 5157897;
+                               BEGIN
+                                 IF NOT CONFIRM(Text001,FALSE) THEN
+                                   EXIT;
+
+                                 PmtLine.COPY(Rec);
+                                 CurrPage.SETSELECTIONFILTER(PmtLine);
+
+                                 IF "Allow Application" THEN BEGIN
+                                   PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                   IF PaymentProposal."Summarize Per Pmt. Head" THEN BEGIN
+                                     CheckLine.RESET;
+                                     CheckLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                     CheckLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                     CheckLine.SETRANGE("Journal Line No.","Journal Line No.");
+                                     CheckLine.SETRANGE("Allow Application",FALSE);
+                                     CheckLine.SETFILTER("Posting Payment Discount",'<>0');
+                                     IF CheckLine.FINDSET THEN BEGIN
+                                       REPEAT
+                                         IF PaymentProposal."Posting Date" < "Orig. Posting Date" THEN
+                                           ERROR(Text002,"Applies-to Doc. Type","Applies-to Doc. No.",
+                                             PaymentProposal.FIELDCAPTION("Summarize Per Pmt. Head"));
+                                       UNTIL CheckLine.NEXT = 0;
+                                     END;
+                                     CheckLine.RESET;
+                                     CheckLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                     CheckLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                     CheckLine.SETRANGE("Journal Line No.","Journal Line No.");
+                                     CheckLine.SETRANGE("Allow Application",FALSE);
+                                     CheckLine.SETFILTER("Payment Discount %",'<>0');
+                                     IF CheckLine.FINDSET THEN BEGIN
+                                       REPEAT
+                                         IF PaymentProposal."Posting Date" < "Orig. Posting Date" THEN
+                                           ERROR(Text002,"Applies-to Doc. Type","Applies-to Doc. No.",
+                                             PaymentProposal.FIELDCAPTION("Summarize Per Pmt. Head"));
+                                       UNTIL CheckLine.NEXT = 0;
+                                     END;
+
+                                   END;
+                                   IF ("Payment Discount Possible" <> 0) AND ("Allow Application" <> FALSE) THEN BEGIN
+                                     CheckLine.RESET;
+                                     IF PaymentProposal."Summarize Per Pmt. Head" THEN BEGIN
+                                       CheckLine.SETRANGE("Journal Template Name","Journal Template Name");
+                                       CheckLine.SETRANGE("Journal Batch Name","Journal Batch Name");
+                                       CheckLine.SETRANGE("Journal Line No.","Journal Line No.");
+                                       CheckLine.SETRANGE("Allow Application",FALSE);
+                                       CheckLine.SETFILTER("Orig. Posting Date",'>%1',PaymentProposal."Posting Date");
+                                       IF CheckLine.FINDFIRST THEN
+                                         ERROR(Text002,"Applies-to Doc. Type","Applies-to Doc. No.",
+                                           PaymentProposal.FIELDCAPTION("Summarize Per Pmt. Head"));
+                                     END;
+                                   END;
+                                 END;
+
+                                 IF PmtLine.FINDSET(FALSE,FALSE) THEN
+                                   REPEAT
+                                     GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.",PmtLine."Line No.");
+                                     DeleteLine;
+                                     IF PmtHead.GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.") THEN BEGIN
+                                       PmtHead.CheckPaymentType;
+                                       PmtHead.CreatePurpose;
+                                       PmtHead.CALCFIELDS("Position Counter");
+                                       IF PmtHead."Position Counter" = 0 THEN
+                                         PmtHead.DELETE(TRUE);
+                                     END;
+                                   UNTIL PmtLine.NEXT(1) = 0;
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157835 ;1   ;Action    ;
+                      Name=<Action5157828>;
+                      CaptionML=[DEU=Na&vigate;
+                                 ENU=Na&vigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RunNavigate;
+                               END;
+                                }
+      { 5157833 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      ActionContainerType=ActionItems }
+      { 5157831 ;2   ;Action    ;
+                      Name=<Action5157805>;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Image=EditLines;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 PmtProposalHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Line","Journal Line No.");
+                                 IF NOT PmtProposalHead.FINDFIRST THEN
+                                   ERROR(NoHeadErr);
+                                 IF PmtProposalHead."Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+      { 5157829 ;2   ;Action    ;
+                      Name=<Action5157807>;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      Image=GLRegisters;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 PmtProposalHead.SETRANGE("Gen. Journal Template","Journal Template Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Batch","Journal Batch Name");
+                                 PmtProposalHead.SETRANGE("Gen. Journal Line","Journal Line No.");
+                                 IF NOT PmtProposalHead.FINDFIRST THEN
+                                   ERROR(NoHeadErr);
+                                 IF PmtProposalHead."Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Entries",GenJnlLIne);
+                               END;
+                                }
+      { 5157842 ;2   ;Action    ;
+                      CaptionML=[DEU=Bankk&onten;
+                                 ENU=Bank Accounts];
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 PmtHead@5157803 : Record 5157896;
+                                 PmtTools@5157802 : Codeunit 5157892;
+                               BEGIN
+                                 PmtHead.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
+                                 PmtTools.OpenBankAccFromProposal(PmtHead);
+                               END;
+                                }
+      { 5157827 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Funktion;
+                                 ENU=&Function] }
+      { 5157811 ;2   ;Action    ;
+                      Name=<Action5157809>;
+                      CaptionML=[DEU=Debitorenvorschlag ergänzen;
+                                 ENU=Complete Customer Proposal];
+                      Image=SuggestCustomerPayments;
+                      OnAction=BEGIN
+                                 PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                 PaymentProposal.TESTFIELD(Status,PaymentProposal.Status::Open);
+                                 CustPaymentProposal.SetPmtHeader(PaymentProposal,FALSE);
+                                 CustPaymentProposal.RUNMODAL;
+                                 CLEAR(CustPaymentProposal);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157809 ;2   ;Action    ;
+                      Name=<Action5157810>;
+                      CaptionML=[DEU=Kreditorenvorschlag ergänzen;
+                                 ENU=Complete Vendor Proposal];
+                      Image=SuggestVendorPayments;
+                      OnAction=BEGIN
+                                 PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                 PaymentProposal.TESTFIELD(Status,PaymentProposal.Status::Open);
+                                 VendPaymentProposal.SetPmtHeader(PaymentProposal,FALSE);
+                                 VendPaymentProposal.RUNMODAL;
+                                 CLEAR(VendPaymentProposal);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157807 ;2   ;Action    ;
+                      Name=<Action1140031>;
+                      ShortCutKey=Ctrl+L;
+                      CaptionML=[DEU=Alle nicht zu bezahlenden Posten löschen;
+                                 ENU=De&lete all not payable entries];
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 PaymentProposal.GET("Journal Template Name","Journal Batch Name");
+                                 PaymentProposal.DeleteNotPaid;
+                               END;
+                                }
+      { 5157805 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungskopf;
+                                 ENU=Pmt. Head];
+                      Image=GetLines;
+                      OnAction=VAR
+                                 PmtHead@5157802 : Record 5157896;
+                               BEGIN
+                                 PmtHead.GET("Journal Template Name","Journal Batch Name","Journal Line No.");
+                                 PmtHead.SETRECFILTER;
+                                 PAGE.RUNMODAL(PAGE::"Pmt. Proposal Card",PmtHead);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Document Date }
+
+    { 1140001;2;Field     ;
+                SourceExpr="Account Type";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140003;2;Field     ;
+                SourceExpr="Account No.";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157813;2;Field     ;
+                CaptionML=[DEU=Kontoname;
+                           ENU=Accountname];
+                SourceExpr=AccountName;
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Association Sort Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Sell-to/Buy-from No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Applies-to Doc. Type";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Applies-to Doc. No.";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157804;2;Field     ;
+                SourceExpr="External Document No.";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140005;2;Field     ;
+                SourceExpr="Orig. Posting Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Document Date";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Due Date";
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Shortcut Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Shortcut Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Discount Date";
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140013;2;Field     ;
+                SourceExpr="Original Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=ShowAttention }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Orig. Currency Code";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=ShowAttention }
+
+    { 1140015;2;Field     ;
+                SourceExpr="Original Remaining Amount";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=ShowAttention }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Payment Description";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1140011;2;Field     ;
+                SourceExpr="Payment Text";
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Pmt. Disc. Given (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Payment Discount Possible";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Appln. Remaining Amount";
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140023;2;Field     ;
+                Name=PmtDiscAmt;
+                CaptionML=[DEU=Skonto;
+                           ENU=Pmt. Discount];
+                SourceExpr="Posting Payment Discount";
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140019;2;Field     ;
+                SourceExpr="Payment Discount %";
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 1140021;2;Field     ;
+                Name=PmtAmt;
+                CaptionML=[DEU=Zahlung;
+                           ENU=Payment];
+                SourceExpr="Posting Applied Amount";
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157834;2;Field     ;
+                SourceExpr="Pmt. Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=Favorable;
+                StyleExpr=ShowFavorable }
+
+    { 5157830;2;Field     ;
+                SourceExpr="On Hold";
+                Visible=FALSE }
+
+    { 5157832;2;Field     ;
+                Name=OpenAmt;
+                CaptionML=[DEU=Offen;
+                           ENU=Open];
+                SourceExpr=CalculatedRemAmount;
+                Editable=FALSE }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Entry Comment";
+                OnValidate=BEGIN
+                             EntryCommentOnPush;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5157823;1;Group      }
+
+    { 5157825;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5157819;3;Group     ;
+                CaptionML=[DEU=Zahlungsbetrag Gesamtsumme;
+                           ENU=Payment Amount] }
+
+    { 5157821;4;Field     ;
+                SourceExpr=FORMAT("Payment Amount Sum",0,'<Sign><Integer Thousand><Decimals,3>');
+                Editable=FALSE }
+
+    { 5157817;3;Group     ;
+                CaptionML=[DEU=Zahlungsbetrag Gesamtsumme (MW);
+                           ENU=Payment Amount (LCY)] }
+
+    { 5157815;4;Field     ;
+                SourceExpr=FORMAT("Pmt. Amount (LCY) Sum",0,'<Sign><Integer Thousand><Decimals,3>');
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentProposal@5157804 : Record 5157895;
+      OPplusPmtSetup@5157803 : Record 5157892;
+      ShowFavorable@5157810 : Boolean INDATASET;
+      ShowUnfavorable@5157809 : Boolean INDATASET;
+      ShowAttention@5157808 : Boolean INDATASET;
+      AccountName@5157807 : Text[50];
+      GLAcc@5157806 : Record 15;
+      Cust@5157805 : Record 18;
+      Vend@5157802 : Record 23;
+      CustPaymentProposal@5157812 : Report 5157895;
+      VendPaymentProposal@5157811 : Report 5157892;
+      Text002@5157813 : TextConst 'DEU=Sie dürfen den Posten %1 %2 nicht ausgleichen, wenn %3 "Ja" ist und eine Zahlungszeile des Zahlungsvorschlagskopfes Skonto enthält.;ENU=You can''t select entry %1 %2 if %3 is "Yes" and a payment line of the payment head includes discount.';
+      NoHeadErr@5157817 : TextConst 'DEU=Es ist kein Zahlungsvorschlagskopf vorhanden.;ENU=There is no Payment Head available.';
+      NoAccError@5157814 : TextConst 'DEU=Es ist kein Konto angegeben.;ENU=There''s no Account in this Payment Head.';
+      PmtProposalHead@5157815 : Record 5157896;
+
+    PROCEDURE SetApplication@5157804();
+    VAR
+      PmtLine@5157802 : Record 5157897;
+      PmtHead@5157803 : Record 5157896;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(PmtLine);
+      IF PmtLine.FINDSET THEN
+        REPEAT
+          GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.",PmtLine."Line No.");
+          ApplicationSet;
+          IF PmtHead.GET(PmtLine."Journal Template Name",PmtLine."Journal Batch Name",PmtLine."Journal Line No.") THEN BEGIN
+            PmtHead.CheckPaymentType;
+            PmtHead.CreatePurpose;
+          END;
+        UNTIL PmtLine.NEXT = 0;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE RunNavigate@5157802();
+    BEGIN
+      Navi;
+    END;
+
+    PROCEDURE LedgerComments@5157803();
+    BEGIN
+      LedgerComment;
+    END;
+
+    LOCAL PROCEDURE EntryCommentOnPush@19072006();
+    BEGIN
+      LedgerComments;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

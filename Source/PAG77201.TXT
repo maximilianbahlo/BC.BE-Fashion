@@ -1,0 +1,40 @@
+﻿OBJECT Page 77201 Recent Help File Paths
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.04.16;
+    Time=14:16:41;
+    Version List=BEDAV HTMLHLP;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verwendete Verzeichnisse;
+               ENU=Recent Help File Paths];
+    SourceTable=Table77201;
+    SourceTableView=SORTING(Sequence);
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="File Path" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Sequence }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN6.02;
   }
   PROPERTIES
   {
@@ -104,7 +104,7 @@
 
                                                    CaptionML=[DEU=Kreditorennr.;
                                                               ENU=Vendor No.] }
-    { 4   ;   ;Vendor Item No.     ;Code20        ;OnValidate=BEGIN
+    { 4   ;   ;Vendor Item No.     ;Code35        ;OnValidate=BEGIN
                                                                 IF ("Vendor Item No." <> xRec."Vendor Item No.") AND
                                                                    ("Item No." <> '')
                                                                 THEN
@@ -116,7 +116,8 @@
                                                               END;
 
                                                    CaptionML=[DEU=Kred.-Artikelnr.;
-                                                              ENU=Vendor Item No.] }
+                                                              ENU=Vendor Item No.];
+                                                   Description=Fashion Code20 -> Code35 }
     { 5   ;   ;Description         ;Text50        ;OnValidate=BEGIN
                                                                 IF (Description <> xRec.Description) AND
                                                                    ("Item No." <> '')

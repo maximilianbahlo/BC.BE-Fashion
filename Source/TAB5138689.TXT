@@ -1,0 +1,256 @@
+﻿OBJECT Table 5138689 Admeasurement Scale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,FDOC;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               RecRef_LRR@5079201 : RecordRef;
+               FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+             BEGIN
+               AdmScaleLine_GT.RESET;
+               AdmScaleLine_GT.SETRANGE("Item No.","Item No.");
+               AdmScaleLine_GT.SETRANGE("Size Run","Size Run");
+               IF AdmScaleLine_GT.FIND('-') THEN
+                 AdmScaleLine_GT.DELETEALL;
+
+               AdmScaleText_GT.RESET;
+               AdmScaleText_GT.SETRANGE(AdmScaleText_GT."Item No.","Item No.");
+               AdmScaleText_GT.SETRANGE(AdmScaleText_GT."Size Run","Size Run");
+               IF AdmScaleText_GT.FIND('-') THEN
+                 AdmScaleText_GT.DELETEALL;
+
+               // Fashion FDOC ...
+               RecRef_LRR.GETTABLE(Rec);
+               FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR,FALSE);
+               // ...Fashion FDOC
+             END;
+
+    OnRename=VAR
+               Text001_L@1119402000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Maßtabelle;
+               ENU=Admeasurement Scale];
+    LookupPageID=Page5138700;
+    DrillDownPageID=Page5138700;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=BEGIN
+                                                                IF Item_GT.GET("Item No.") THEN
+                                                                  Description := Item_GT.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Modellnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Template Name       ;Code10        ;TableRelation="Admeasurement Template"."Template Name" WHERE (Gradin Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                TransferTemplate(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorlage Name;
+                                                              ENU=Template Name] }
+    { 5   ;   ;Template Description;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template".Description WHERE (Template Name=FIELD(Template Name)));
+                                                   CaptionML=[DEU=Vorlage Beschreibung;
+                                                              ENU=Template Description];
+                                                   Editable=No }
+    { 6   ;   ;Gradin Size Run     ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template"."Gradin Size Run" WHERE (Template Name=FIELD(Template Name)));
+                                                   TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Graduierung Größengang;
+                                                              ENU=Gradin Size Run];
+                                                   Editable=No }
+    { 7   ;   ;Gradin Reference Size;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template"."Gradin Reference Size" WHERE (Template Name=FIELD(Template Name)));
+                                                   TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Gradin Size Run));
+                                                   CaptionML=[DEU=Graduierung Referenz Größe;
+                                                              ENU=Gradin Reference Size];
+                                                   Editable=No }
+    { 8   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 50000;  ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   Description=BEDAV USC 30.08.13;
+                                                   SubType=Bitmap }
+  }
+  KEYS
+  {
+    {    ;Item No.,Size Run                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      AdmScaleLine_GT@5079202 : Record 5138690;
+      AdmScaleText_GT@5079201 : Record 5138691;
+      Item_GT@5079200 : Record 27;
+      Text001_G@5079203 : TextConst 'DEU=Es gibt schon Maßtabellenzeilen. Wollen Sie die bestehenden löschen und durch die Vorlage ersetzen?;ENU=Admeasurement Scale Lines already exist. Do you want to delete and replace them by the template?';
+
+    PROCEDURE CreateAdmeasurement@5079202(Item_PT@5079200 : Record 27);
+    VAR
+      AdmeasurementHeader_LT@5079207 : Record 5138689;
+      AdmeasurementLine_LT@5079206 : Record 5138690;
+      SizeRunsAss_LT@5079205 : Record 5079206;
+      SizesAss_LT@5079204 : Record 5079208;
+      RecRef_L@5079203 : RecordRef;
+      FieldRef_L@5079202 : FieldRef;
+      i_L@5079201 : Integer;
+    BEGIN
+      Item_PT.TESTFIELD("No.");
+      SizeRunsAss_LT.RESET;
+      SizeRunsAss_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF SizeRunsAss_LT.FIND('-') THEN REPEAT
+        IF NOT AdmeasurementHeader_LT.GET(SizeRunsAss_LT."Item No.",SizeRunsAss_LT."Size Run") THEN BEGIN
+          AdmeasurementHeader_LT.RESET;
+          AdmeasurementHeader_LT.VALIDATE("Item No.",SizeRunsAss_LT."Item No.");
+          AdmeasurementHeader_LT.VALIDATE("Size Run",SizeRunsAss_LT."Size Run");
+          AdmeasurementHeader_LT.INSERT(TRUE);
+        END;
+
+        IF NOT AdmeasurementLine_LT.GET(SizeRunsAss_LT."Item No.",SizeRunsAss_LT."Size Run",
+                                        AdmeasurementLine_LT."Line Type"::Size,10000)
+        THEN BEGIN
+          AdmeasurementLine_LT.RESET;
+          AdmeasurementLine_LT.VALIDATE("Item No.",AdmeasurementHeader_LT."Item No.");
+          AdmeasurementLine_LT.VALIDATE("Size Run",AdmeasurementHeader_LT."Size Run");
+          AdmeasurementLine_LT."Line Type" := AdmeasurementLine_LT."Line Type"::Size;
+          AdmeasurementLine_LT."Line No." := 10000;
+          AdmeasurementLine_LT.INSERT(TRUE);
+
+          CLEAR(RecRef_L);
+          AdmeasurementLine_LT.SETRECFILTER;
+          RecRef_L.GETTABLE(AdmeasurementLine_LT);
+          i_L := 100;
+
+          SizesAss_LT.RESET;
+          SizesAss_LT.SETCURRENTKEY("Size Run",Sequence);
+          SizesAss_LT.SETRANGE("Size Run",SizeRunsAss_LT."Size Run");
+          IF SizesAss_LT.FIND('-') THEN REPEAT
+            i_L := i_L + 1;
+            FieldRef_L := RecRef_L.FIELD(i_L);
+            IF SizesAss_LT.Size <> '' THEN
+              FieldRef_L.VALUE := SizesAss_LT.Size;
+          UNTIL (SizesAss_LT.NEXT = 0) OR (i_L > 221);
+
+          RecRef_L.MODIFY;
+        END;
+      UNTIL SizeRunsAss_LT.NEXT = 0;
+    END;
+
+    PROCEDURE TransferTemplate@5079201(VAR AdmeasureHeader_PT@5079200 : Record 5138689);
+    VAR
+      AdmeasureLine_LT@5079203 : Record 5138690;
+      AdmeasureTemplateLine_LT@5079202 : Record 5138698;
+      NextCounter_L@5079201 : Integer;
+    BEGIN
+      IF AdmeasureHeader_PT."Template Name" = '' THEN
+        EXIT;
+
+      AdmeasureTemplateLine_LT.RESET;
+      AdmeasureTemplateLine_LT.SETRANGE("Template Name",AdmeasureHeader_PT."Template Name");
+      IF NOT AdmeasureTemplateLine_LT.FIND('-') THEN
+        EXIT;
+
+      AdmeasureLine_LT.RESET;
+      AdmeasureLine_LT.SETRANGE("Item No.",AdmeasureHeader_PT."Item No.");
+      AdmeasureLine_LT.SETRANGE("Size Run",AdmeasureHeader_PT."Size Run");
+      AdmeasureLine_LT.SETRANGE("Line Type",AdmeasureLine_LT."Line Type"::Admeasurement);
+      IF NOT AdmeasureLine_LT.ISEMPTY THEN
+        IF CONFIRM(Text001_G) THEN
+          AdmeasureLine_LT.DELETEALL
+        ELSE
+          EXIT;
+
+      NextCounter_L := 10000;
+
+      REPEAT
+        CLEAR(AdmeasureLine_LT);
+        AdmeasureLine_LT.RESET;
+        AdmeasureLine_LT.VALIDATE("Item No.",AdmeasureHeader_PT."Item No.");
+        AdmeasureLine_LT.VALIDATE("Size Run",AdmeasureHeader_PT."Size Run");
+        AdmeasureLine_LT.VALIDATE("Line Type",AdmeasureLine_LT."Line Type"::Admeasurement);
+        AdmeasureLine_LT."Line No." := NextCounter_L;
+        NextCounter_L := NextCounter_L + 10000;
+        AdmeasureLine_LT."Admeasurement Code" := AdmeasureTemplateLine_LT."Admeasurement Code";
+        AdmeasureLine_LT.Description := AdmeasureTemplateLine_LT."Admeasurement Description";
+        AdmeasureLine_LT."Template Name" := AdmeasureTemplateLine_LT."Template Name";
+        AdmeasureLine_LT."Template Line No." := AdmeasureTemplateLine_LT."Line No.";
+        AdmeasureLine_LT.INSERT;
+
+        IF AdmeasureTemplateLine_LT."Gradin Size 1" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("1",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 1"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 2" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("2",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 2"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 3" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("3",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 3"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 4" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("4",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 4"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 5" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("5",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 5"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 6" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("6",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 6"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 7" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("7",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 7"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 8" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("8",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 8"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 9" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("9",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 9"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 10" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("10",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 10"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 11" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("11",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 11"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 12" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("12",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 12"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 13" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("13",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 13"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 14" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("14",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 14"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 15" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("15",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 15"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 16" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("16",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 16"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 17" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("17",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 17"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 18" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("18",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 18"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 19" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("19",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 19"));
+        IF AdmeasureTemplateLine_LT."Gradin Size 20" <> 0 THEN
+          AdmeasureLine_LT.VALIDATE("20",FORMAT(AdmeasureTemplateLine_LT."Gradin Size 20"));
+        AdmeasureLine_LT.MODIFY;
+      UNTIL AdmeasureTemplateLine_LT.NEXT = 0;
+    END;
+
+    PROCEDURE SetStastus@5079200(VAR AdmeasurementScale_PT@5079201 : Record 5138689;Status_P@5079200 : 'Open,Released');
+    BEGIN
+      AdmeasurementScale_PT.VALIDATE(Status,Status_P);
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+    }
+    END.
+  }
+}
+

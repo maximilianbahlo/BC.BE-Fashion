@@ -1,0 +1,80 @@
+﻿OBJECT Page 5232697 WHS Scanpage
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,WHS ---PROTOTYP ALT---;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Lagerplatz Scanpage;
+               ENU=Bin Scanpage];
+    SourceTable=Table79;
+    PageType=Worksheet;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Scannen;
+                                ENU=New,Process,Report,Scan];
+    ActionList=ACTIONS
+    {
+      { 5079222 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079221 ;1   ;Action    ;
+                      Name=CreateConcontent_G;
+                      CaptionML=[DEU=&Artikel Stellplatz Zuordnung;
+                                 ENU=&Create Package];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewItem;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 CLEAR(CreateBinContent_GP);
+                                 CreateBinContent_GP.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079214;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079213;1;Group     ;
+                GroupType=Group }
+
+    { 5079212;2;Group     ;
+                GroupType=Group }
+
+    { 5079211;3;Field     ;
+                CaptionML=DEU=Folgende Scanfunktionen stehen zur Verfügung:;
+                Enabled=FALSE;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079210;3;Field     ;
+                CaptionML=DEU=- Artikel Stellplatz Zuordnung;
+                Enabled=FALSE;
+                StyleExpr=TRUE }
+
+    { 5079202;2;Group     ;
+                GroupType=Group }
+
+    { 5079201;3;Field     ;
+                SourceExpr=Picture;
+                Editable=false }
+
+  }
+  CODE
+  {
+    VAR
+      CreateBinContent_GP@5079208 : Page 5232699;
+
+    BEGIN
+    {
+      !!!! PROTOTYP!!!! --> aktuell NUR Verwendung um über BE.Mobile Stellplätze zuzuordnen!!!!!!!!!
+    }
+    END.
+  }
+}
+

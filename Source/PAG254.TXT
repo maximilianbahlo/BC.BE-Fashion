@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -75,6 +75,17 @@
                       OnAction=BEGIN
                                  ShowDimensions;
                                  CurrPage.SAVERECORD;
+                               END;
+                                }
+      { 5157807 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 PmtTools@5157893 : Codeunit 5157892;
+                               BEGIN
+                                 PmtTools.GetSinglePmtFromJnlLine(Rec);
                                END;
                                 }
       { 41      ;1   ;ActionGroup;
@@ -381,6 +392,12 @@
                            END;
                             }
 
+    { 5157808;2;Field     ;
+                CaptionML=[DEU=Belegeingangsdatum;
+                           ENU=Document Entrance Date];
+                SourceExpr="Invoice Entrance Date";
+                Visible=FALSE }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Postens an. Das Feld wird automatisch ausgefüllt, wenn das Feld "Kontonr." ausgefüllt wird.;
                            ENU=Specifies a description of the entry. The field is automatically filled when the Account No. field is filled.];
@@ -658,11 +675,22 @@
                 SourceExpr="Inv. Discount (LCY)";
                 Visible=FALSE }
 
+    { 5157801;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
     { 20  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Code für die Zahlungsbedingungen für den Posten in der Buch.-Blattzeile an.;
                            ENU=Specifies the code that represents the payments terms that apply to the entry on the journal line.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Terms Code";
+                Visible=FALSE }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Mandate ID";
                 Visible=FALSE }
 
     { 22  ;2   ;Field     ;
@@ -848,6 +876,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - New Fields added
+                      - New MenuItem on Button Line (Single Payment)
+      CH   20.05.10   OPplus Payment CH
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

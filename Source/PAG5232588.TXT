@@ -1,0 +1,100 @@
+﻿OBJECT Page 5232588 Attachment Preview Part
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.02.17;
+    Time=10:18:57;
+    Version List=FN10.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Vorschau;
+               ENU=Preview];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    LinksAllowed=No;
+    SourceTable=Table5232722;
+    PageType=CardPart;
+    OnOpenPage=VAR
+                 UserSetup_LT@5079200 : Record 91;
+               BEGIN
+                 IF UserSetup_LT.GET(USERID) AND UserSetup_LT."Hide Fashion Documents" THEN
+                   UserHideAttachment_G := TRUE;
+               END;
+
+    OnAfterGetRecord=VAR
+                       FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                     BEGIN
+                       IF NOT UserHideAttachment_G THEN BEGIN
+                         IF FromFile_G THEN BEGIN
+                           "Preview Picture" := TempBlob_GTT.Blob;
+                         END ELSE BEGIN
+                           IF HideAttachment_G THEN BEGIN
+                             CLEAR("Preview Picture");
+                           END ELSE BEGIN
+                             FashionDocumentMgt_LC.GetPictureFromFDocInBlob(Rec,TempBlob_GTT);  //BEDAV DAN 10.11.16 lokale Funktion gelöscht
+                             "Preview Picture" := TempBlob_GTT.Blob;
+                           END;
+                         END;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Field     ;
+                Name=Picture;
+                SourceExpr="Preview Picture";
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      TempBlob_GTT@1117300001 : TEMPORARY Record 99008535;
+      HideAttachment_G@5079200 : Boolean;
+      FromFile_G@5079201 : Boolean;
+      UserHideAttachment_G@5079202 : Boolean;
+
+    PROCEDURE ShowAttachment@5079202(ShowAttachment_P@5079200 : Boolean);
+    BEGIN
+      //Externer Aufruf, um die Anzeige zu unterdrücken
+      HideAttachment_G := NOT ShowAttachment_P;
+    END;
+
+    PROCEDURE SetPreviewFromFile@5079201(VAR File_PT@5079200 : Record 2000000022);
+    VAR
+      FileMgt_LC@5079201 : Codeunit 419;
+      DotNetFunctions_LC@5079203 : Codeunit 5232533;
+      OutStream_L@5079202 : OutStream;
+    BEGIN
+      CLEAR(TempBlob_GTT);
+      FromFile_G := TRUE;
+      File_PT.CALCFIELDS(Data);
+      IF NOT File_PT.Data.HASVALUE THEN
+        EXIT;
+
+      IF UPPERCASE(FileMgt_LC.GetExtension(File_PT.Name)) IN ['JPG','JPEG','PNG','GIF','BMP'] THEN BEGIN  //BEDAV DAN 08.10.16 UPPERCASE
+        TempBlob_GTT.Blob := File_PT.Data;
+      END ELSE BEGIN
+        TempBlob_GTT.Blob.CREATEOUTSTREAM(OutStream_L);
+        DotNetFunctions_LC.ExtractAssociatedIconClient(File_PT.Path + File_PT.Name,OutStream_L);
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 28.01.2013
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+      BEDAV DAN 08.10.16 Anpassung MediaSet und Vereinheitlichung Funktionen, Uppercase in Photo Import
+    }
+    END.
+  }
+}
+

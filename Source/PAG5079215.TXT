@@ -1,0 +1,117 @@
+﻿OBJECT Page 5079215 Colours
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Farben;
+               ENU=Colours];
+    SourceTable=Table5079215;
+    DataCaptionFields=Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 21      ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fa&rben;
+                                 ENU=Co&lours] }
+      { 8       ;2   ;Action    ;
+                      CaptionML=[DEU=Kred.-Farben;
+                                 ENU=Vendor Colours];
+                      RunObject=Page 5079214;
+                      RunPageView=SORTING(Colour Code);
+                      RunPageLink=Colour Code=FIELD(Code);
+                      Promoted=Yes;
+                      Visible=TRUE;
+                      Image=Category;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Statistic Colour Code";
+                Visible=FALSE }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Picture }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="RGB Value";
+                OnAssistEdit=BEGIN
+                               CLEAR(Picture);
+                               CurrPage.SAVERECORD;
+                               GetColour;
+                               CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="RGB Value (Red)" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="RGB Value (Green)" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="RGB Value (Blue)" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetSelectionFilter@5079201() : Text;
+    VAR
+      Colour_LT@5079201 : Record 5079215;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
+    BEGIN
+      // BEDAV USC 23.07.14..
+      CurrPage.SETSELECTIONFILTER(Colour_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForColour_FN(Colour_LT));
+      // ..BEDAV USC 23.07.14
+    END;
+
+    PROCEDURE SetSelection@5079200(VAR Colour_PT@5079200 : Record 5079215);
+    BEGIN
+      // BEDAV USC 23.07.14
+      CurrPage.SETSELECTIONFILTER(Colour_PT);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 23.07.14 - Fktn. GetSelectionFilter, SetSelection
+      BEDAV USC 14.10.15 - BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

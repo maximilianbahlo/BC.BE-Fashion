@@ -1,0 +1,182 @@
+﻿OBJECT Page 5407665 Sanction Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,SM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mängelliste;
+               ENU=Sanction Card];
+    SourceTable=Table5407665;
+    PageType=Document;
+    OnAfterGetRecord=BEGIN
+                       CurrPage.EDITABLE(Status <> Status::Finished);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079224 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079223 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=Functions] }
+      { 5079222 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F9;
+                      CaptionML=[DEU=Freigeben;
+                                 ENU=Release];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SanctionMgt_GC.ReleaseSanction(Rec);
+                               END;
+                                }
+      { 5079221 ;2   ;Action    ;
+                      CaptionML=[DEU=Status zurücksetzen;
+                                 ENU=Reopen];
+                      Promoted=Yes;
+                      Image=ChangeStatus;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SanctionMgt_GC.ResetStatus(Rec);
+                               END;
+                                }
+      { 5079219 ;2   ;Action    ;
+                      CaptionML=[DEU=&Abschließen;
+                                 ENU=Close];
+                      Promoted=Yes;
+                      Image=Close;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SanctionMgt_GC.CloseSanction(Rec);
+                               END;
+                                }
+      { 5079220 ;2   ;Action    ;
+                      CaptionML=[DEU=&Gutschrift errichten;
+                                 ENU=Create Credit Memo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateCreditMemo;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SanctionMgt_GC.CreateCreditMemo(Rec);
+                               END;
+                                }
+      { 5079225 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079226 ;1   ;Action    ;
+                      CaptionML=[DEU=Gutschriften;
+                                 ENU=Credit Memos];
+                      RunObject=Page 9309;
+                      RunPageLink=Document Type=CONST(Credit Memo),
+                                  Source Type=CONST(5407665),
+                                  Source No.=FIELD(No.);
+                      Image=CreditMemo }
+      { 5079227 ;1   ;Action    ;
+                      CaptionML=[DEU=Geb. Gutschriften;
+                                 ENU=Posted Purch. Credit Memos];
+                      RunObject=Page 147;
+                      RunPageLink=Source Type=CONST(5407665),
+                                  Source No.=FIELD(No.);
+                      Image=PostedMemo }
+    }
+  }
+  CONTROLS
+  {
+    { 5079218;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079217;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079216;2;Field     ;
+                SourceExpr="No.";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit() THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079215;2;Field     ;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 5079214;2;Field     ;
+                CaptionML=DEU=Vorlagennr.;
+                SourceExpr="Sanction Template No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr=Comment }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Credit Memo created" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Credit Memo posted" }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Status;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Total Amount" }
+
+    { 5079208;1;Part      ;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5407666 }
+
+    { 5079207;1;Group     ;
+                CaptionML=[DEU=Information;
+                           ENU=Information] }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Vendor No.";
+                Importance=Promoted }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Vendor Name";
+                Importance=Promoted }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Order No.";
+                Importance=Promoted }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Purchaser Code";
+                Importance=Promoted }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SanctionMgt_GC@5079200 : Codeunit 5407665;
+
+    BEGIN
+    END.
+  }
+}
+

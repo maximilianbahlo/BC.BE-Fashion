@@ -1,0 +1,1216 @@
+﻿OBJECT Codeunit 5079310 Fashion Check Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    TableNo=83;
+    OnRun=VAR
+            ItemVariant_LT@1119402000 : Record 5401;
+          BEGIN
+            IF "Item Charge No." <> '' THEN
+              EXIT;
+
+            CheckCompanyLocation(Rec); // ... BEDAV FN BSF 09.07.2015 ...
+
+            FashSetup_GT.GET;
+            IF FashSetup_GT."Division used" THEN
+              Rec.TESTFIELD(Division);
+            IF FashSetup_GT."Main Waregroups used" THEN
+              Rec.TESTFIELD("Main Waregroup");
+            IF FashSetup_GT."Brands used" THEN
+              Rec.TESTFIELD(Brand);
+
+            ItemCat_GT.GET("Item Category Code");
+
+            IF FashSetup_GT."Division used" THEN
+              TESTFIELD(Division,ItemCat_GT.Division);
+            IF FashSetup_GT."Main Waregroups used" THEN
+              TESTFIELD("Main Waregroup",ItemCat_GT."Main Waregroup");
+
+            IF NOT Adjustment AND
+               NOT ("Value Entry Type" = "Value Entry Type"::Rounding) THEN
+                 TESTFIELD("VAT Bus. Posting Gr. (Price)");
+
+            IF "Entry Type" = "Entry Type"::Purchase THEN BEGIN
+              Item_GT.GET("Item No.");
+              Item_GT.TESTFIELD("Purchase Type","Purchase Type");
+            END;
+
+            //BEDAV SF 18.03.16...
+            IF NOT FashSetup_GT."PostWithemptGen.Bus.PosGr.allo" THEN BEGIN
+              TESTFIELD("Gen. Bus. Posting Group");
+            END;
+            //...BEDAV SF 18.03.16
+
+            IF "Ident Numbers Type" <> "Ident Numbers Type"::Default THEN BEGIN
+              TESTFIELD("Variant Code");
+              TESTFIELD(Colour);
+              TESTFIELD("Size Run");
+              TESTFIELD(Size);
+              ItemVar_GT.GET("Item No.","Variant Code");
+              TESTFIELD(Colour,ItemVar_GT.Colour);
+              TESTFIELD("Size Run",ItemVar_GT."Size Run");
+              TESTFIELD(Size,ItemVar_GT.Size);
+              TESTFIELD("Item Category Code");
+              ItemCat_GT.GET("Item Category Code");
+            END ELSE BEGIN
+              ItemVariant_LT.RESET;
+              ItemVariant_LT.SETCURRENTKEY("Item No.");
+              ItemVariant_LT.SETRANGE("Item No.","Item No.");
+              IF NOT ItemVariant_LT.ISEMPTY THEN
+                TESTFIELD("Variant Code");
+            END;
+
+            CASE "Ident Numbers Type" OF
+              "Ident Numbers Type"::Default :
+                BEGIN
+                  TESTFIELD(Colour,'');
+                  TESTFIELD("Size Run",'');
+                  TESTFIELD(Size,'');
+                END;
+              "Ident Numbers Type"::"Single Ident":
+                BEGIN
+                  Item_GT.GET("Item No.");
+                  Item_GT.TESTFIELD("Item Tracking Code");
+                  ItemTrackCode_GT.GET(Item_GT."Item Tracking Code");
+                  ItemTrackCode_GT.TESTFIELD("SN Specific Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Info. Inbound Must Exist");
+                  ItemTrackCode_GT.TESTFIELD("SN Info. Outbound Must Exist");
+                  ItemTrackCode_GT.TESTFIELD("SN Warehouse Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Purchase Inbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Purchase Outbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Inb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Outb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Inb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Outb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Transfer Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Manuf. Inbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("SN Manuf. Outbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Specific Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Info. Inbound Must Exist",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Info. Outbound Must Exist",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Warehouse Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Purchase Inbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Purchase Outbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Sales Inbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Sales Outbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Inb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Outb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Inb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Outb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Transfer Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Manuf. Inbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Manuf. Outbound Tracking",FALSE);
+                END;
+              "Ident Numbers Type"::"Group Ident":
+                BEGIN
+                  Item_GT.GET("Item No.");
+                  Item_GT.TESTFIELD("Item Tracking Code");
+                  ItemTrackCode_GT.GET(Item_GT."Item Tracking Code");
+                  ItemTrackCode_GT.TESTFIELD("SN Specific Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Info. Inbound Must Exist",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Info. Outbound Must Exist",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Warehouse Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Purchase Inbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Purchase Outbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Inb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Pos. Adjmt. Outb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Inb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Neg. Adjmt. Outb. Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Transfer Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Manuf. Inbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("SN Manuf. Outbound Tracking",FALSE);
+                  ItemTrackCode_GT.TESTFIELD("Lot Specific Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Info. Inbound Must Exist");
+                  ItemTrackCode_GT.TESTFIELD("Lot Info. Outbound Must Exist");
+                  ItemTrackCode_GT.TESTFIELD("Lot Warehouse Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Purchase Inbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Purchase Outbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Sales Inbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Sales Outbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Inb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Pos. Adjmt. Outb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Inb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Neg. Adjmt. Outb. Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Transfer Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Manuf. Inbound Tracking");
+                  ItemTrackCode_GT.TESTFIELD("Lot Manuf. Outbound Tracking");
+                END;
+              "Ident Numbers Type"::EAN :
+                BEGIN
+
+                END;
+            END
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      ItemCat_GT@1117300000 : Record 5722;
+      ItemVar_GT@1000 : Record 5401;
+      Item_GT@1117300001 : Record 27;
+      ItemTrackCode_GT@1117300002 : Record 6502;
+      FashSetup_GT@1117300003 : Record 5079200;
+
+    PROCEDURE CheckDelete@1117300000(RecRefToDelete_PTR@1117300000 : RecordRef);
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Sie können %1 [%2] nicht löschen. \Es wurde mindestens ein abhängiger Eintrag in der Tabelle %3 gefunden.;ENU=You cannot delete %1 [%2]. \At least one dependent entry in table %3 has been found.';
+      ColoursAssigned_LT@1117300002 : Record 5079216;
+      SizeRunsAssigned_LT@1117300005 : Record 5079206;
+      SizesAssigned_LT@1117300004 : Record 5079208;
+      ItemVariant_LT@1117300003 : Record 5401;
+      EAN_LT@1117300006 : Record 5079220;
+      LotLine_LT@1117300007 : Record 5079212;
+      SalesPrice_LT@1117300008 : Record 7002;
+      ItemCrossRef_LT@1117300009 : Record 5717;
+      ItemOversize_LT@1117300011 : Record 5079223;
+      ItemSubstitution_LT@1117300012 : Record 5715;
+      ErrorMessageTableCaption_L@1117300013 : Text[250];
+      Division_LT@1119402000 : Record 5079224;
+      MainWaregroup_LT@1119402001 : Record 5079281;
+      ItemCategory_LT@1119402002 : Record 5722;
+      Vendor_LT@1119402003 : Record 23;
+      Brand_LT@1119402004 : Record 5079226;
+      Season_LT@1119402005 : Record 5079230;
+      BrandsAssigned_LT@5079200 : Record 5079227;
+      Item_LT@5079201 : Record 27;
+      PaymentTerms_LT@5079202 : Record 3;
+      CustomerPriceGroup_LT@5079203 : Record 6;
+      ShipmentMethod_LT@5079204 : Record 10;
+      PaymentMethod_LT@5079205 : Record 289;
+      ShippingAgent_LT@5079206 : Record 291;
+      ShippingAgentServices_LT@5079207 : Record 5790;
+      SupplierCondition_LT@5079208 : Record 5079255;
+      ShiptoAddress_LT@5079209 : Record 222;
+      LotDetailLine_LT@5079210 : Record 5079210;
+    BEGIN
+      CASE TRUE OF
+        RecRefToDelete_PTR.NAME = ColoursAssigned_LT.TABLENAME : BEGIN
+          IF FindItemVariant(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemVariant_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = SizeRunsAssigned_LT.TABLENAME : BEGIN
+          IF FindItemVariant(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemVariant_LT.TABLECAPTION);
+          IF FindItemOversize(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemOversize_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = SizesAssigned_LT.TABLENAME : BEGIN
+          IF FindItemVariant(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemVariant_LT.TABLECAPTION);
+          IF FindItemOversize(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemOversize_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = ItemVariant_LT.TABLENAME : BEGIN
+          CASE TRUE OF
+            FindEAN(RecRefToDelete_PTR) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,EAN_LT.TABLECAPTION);
+            FindLot(RecRefToDelete_PTR) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,LotLine_LT.TABLECAPTION);
+            FindSalesPrice(RecRefToDelete_PTR) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,SalesPrice_LT.TABLECAPTION);
+            FindItemCrossRef(RecRefToDelete_PTR) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemCrossRef_LT.TABLECAPTION);
+            FindItemOversize(RecRefToDelete_PTR) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemOversize_LT.TABLECAPTION);
+            FindItemSubstitution(RecRefToDelete_PTR) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemSubstitution_LT.TABLECAPTION);
+            FindTransactions(FORMAT(RecRefToDelete_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))),
+              FORMAT(RecRefToDelete_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))),'','','','',ErrorMessageTableCaption_L) :
+              ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+          END;
+        END;
+        // BEDAV THK 14.04.16...
+        RecRefToDelete_PTR.NAME = LotDetailLine_LT.TABLENAME : BEGIN
+          IF FindTransactions(FORMAT(RecRefToDelete_PTR.FIELD(LotDetailLine_LT.FIELDNO("Item No."))),'',
+             FORMAT(RecRefToDelete_PTR.FIELD(LotDetailLine_LT.FIELDNO("Lot Code"))),'','','',
+             ErrorMessageTableCaption_L)
+          THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        {
+        RecRefToDelete_PTR.NAME = LotLine_LT.TABLENAME : BEGIN
+          IF FindTransactions(FORMAT(RecRefToDelete_PTR.FIELD(LotLine_LT.FIELDNO("Item No."))),'',
+             FORMAT(RecRefToDelete_PTR.FIELD(LotLine_LT.FIELDNO("Lot Code"))),'','','',
+             ErrorMessageTableCaption_L)
+          THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        }
+        // ...BEDAV THK 14.04.16
+        RecRefToDelete_PTR.NAME = Division_LT.TABLENAME : BEGIN
+          IF FindItem(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,Item_LT.TABLECAPTION);
+          IF FindMainWaregroup(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,MainWaregroup_LT.TABLECAPTION);
+          IF FindItemCategory(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemCategory_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = MainWaregroup_LT.TABLENAME : BEGIN
+          IF FindItem(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,Item_LT.TABLECAPTION);
+          IF FindItemCategory(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ItemCategory_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = ItemCategory_LT.TABLENAME : BEGIN
+          IF FindItem(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,Item_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = Vendor_LT.TABLENAME : BEGIN
+          IF FindItem(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,Item_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = Brand_LT.TABLENAME : BEGIN
+          IF FindItem(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,Item_LT.TABLECAPTION);
+          IF FindBrandsAssigned(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,BrandsAssigned_LT.TABLECAPTION);
+        END;
+        RecRefToDelete_PTR.NAME = Season_LT.TABLENAME : BEGIN
+          IF FindItem(RecRefToDelete_PTR) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,Item_LT.TABLECAPTION);
+        END;
+        // BEDAV THK 29.01.16...
+        RecRefToDelete_PTR.NAME = EAN_LT.TABLENAME : BEGIN
+          IF FindTransactions('','','','','',
+                              FORMAT(RecRefToDelete_PTR.FIELD(EAN_LT.FIELDNO(Code))),ErrorMessageTableCaption_L)
+          THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        // ...BEDAV THK 29.01.16
+
+        // BEDAV THK 11.02.16...
+        RecRefToDelete_PTR.NAME IN [PaymentTerms_LT.TABLENAME,
+                                    CustomerPriceGroup_LT.TABLENAME,
+                                    ShipmentMethod_LT.TABLENAME,
+                                    PaymentMethod_LT.TABLENAME,
+                                    ShippingAgent_LT.TABLENAME,
+                                    ShippingAgentServices_LT.TABLENAME,
+                                    SupplierCondition_LT.TABLENAME,
+                                    ShiptoAddress_LT.TABLENAME //BEDAV SF 16.02.16
+                                    ] :
+        BEGIN
+          IF FindDocument(RecRefToDelete_PTR,ErrorMessageTableCaption_L) THEN
+            ERROR(Text001_L,RecRefToDelete_PTR.CAPTION,RecRefToDelete_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        // ...BEDAV THK 11.02.16
+      END;
+    END;
+
+    PROCEDURE FindItemVariant@1117300006(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      ColoursAssigned_LT@1117300001 : Record 5079216;
+      SizeRunsAssigned_LT@1117300003 : Record 5079206;
+      SizesAssigned_LT@1117300004 : Record 5079208;
+      ItemVariant_LT@1117300002 : Record 5401;
+    BEGIN
+      ItemVariant_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        ColoursAssigned_LT.TABLENAME : BEGIN
+          ItemVariant_LT.SETCURRENTKEY("Item No.",Colour,"Size Run","Sequence Size");
+          ItemVariant_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(ColoursAssigned_LT.FIELDNO("Item No."))));
+          ItemVariant_LT.SETRANGE(Colour,FORMAT(RecRefToFindWith_PTR.FIELD(ColoursAssigned_LT.FIELDNO("Colour Code"))));
+        END;
+        SizeRunsAssigned_LT.TABLENAME : BEGIN
+          ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+          ItemVariant_LT.SETRANGE("Size Run",FORMAT(RecRefToFindWith_PTR.FIELD(SizeRunsAssigned_LT.FIELDNO("Size Run"))));
+          ItemVariant_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(SizeRunsAssigned_LT.FIELDNO("Item No."))));
+        END;
+        SizesAssigned_LT.TABLENAME : BEGIN
+          ItemVariant_LT.SETCURRENTKEY("Item No.","Size Run",Size,Colour);
+          ItemVariant_LT.SETRANGE("Size Run",FORMAT(RecRefToFindWith_PTR.FIELD(SizesAssigned_LT.FIELDNO("Size Run"))));
+          ItemVariant_LT.SETRANGE(Size,FORMAT(RecRefToFindWith_PTR.FIELD(SizesAssigned_LT.FIELDNO(Size))));
+        END;
+      END;
+      EXIT(ItemVariant_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindEAN@1117300001(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      ItemVariant_LT@1117300002 : Record 5401;
+      EAN_LT@1117300001 : Record 5079220;
+    BEGIN
+      EAN_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        ItemVariant_LT.TABLENAME : BEGIN
+          EAN_LT.SETCURRENTKEY("Item No.","Variant Code","Unit of Measure Code");
+          EAN_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+          EAN_LT.SETRANGE("Variant Code",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(EAN_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindLot@1117300003(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      LotDetailLine_LT@5079200 : Record 5079210;
+      ItemVariant_LT@5079201 : Record 5401;
+    BEGIN
+      // BEDAV USC 19.01.17 Anpassung an neues Lot-Datenmodell (#824)
+      LotDetailLine_LT.RESET;
+      LotDetailLine_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+      LotDetailLine_LT.SETRANGE("Variant Code",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))));
+      EXIT(NOT LotDetailLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE FindSalesPrice@1117300002(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      ItemVariant_LT@1117300002 : Record 5401;
+      SalesPrice_LT@1117300001 : Record 7002;
+    BEGIN
+      SalesPrice_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        ItemVariant_LT.TABLENAME : BEGIN
+          SalesPrice_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+          SalesPrice_LT.SETRANGE("Variant Code",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(SalesPrice_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindItemCrossRef@1117300004(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      ItemVariant_LT@1117300002 : Record 5401;
+      ItemCrossRef_LT@1117300001 : Record 5717;
+    BEGIN
+      ItemCrossRef_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        ItemVariant_LT.TABLENAME : BEGIN
+          ItemCrossRef_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+          ItemCrossRef_LT.SETRANGE("Variant Code",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(ItemCrossRef_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindItemOversize@1117300005(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      ItemVariant_LT@1117300002 : Record 5401;
+      SizeRunsAssigned_LT@1117300004 : Record 5079206;
+      SizesAssigned_LT@1117300003 : Record 5079208;
+      ItemOversize_LT@1117300001 : Record 5079223;
+    BEGIN
+      ItemOversize_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        ItemVariant_LT.TABLENAME : BEGIN
+          ItemOversize_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+          ItemOversize_LT.SETRANGE("Size Run",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Size Run"))));
+          ItemOversize_LT.SETRANGE(Size,FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Size))));
+        END;
+        SizeRunsAssigned_LT.TABLENAME : BEGIN
+          ItemOversize_LT.SETRANGE("Item No.",FORMAT(RecRefToFindWith_PTR.FIELD(SizeRunsAssigned_LT.FIELDNO("Item No."))));
+          ItemOversize_LT.SETRANGE("Size Run",FORMAT(RecRefToFindWith_PTR.FIELD(SizeRunsAssigned_LT.FIELDNO("Size Run"))));
+        END;
+        SizesAssigned_LT.TABLENAME : BEGIN
+          ItemOversize_LT.SETRANGE("Size Run",
+                                   FORMAT(RecRefToFindWith_PTR.FIELD(SizesAssigned_LT.FIELDNO(SizesAssigned_LT."Size Run"))));
+          ItemOversize_LT.SETRANGE(Size,FORMAT(RecRefToFindWith_PTR.FIELD(SizesAssigned_LT.FIELDNO(Size))));
+        END;
+      END;
+      EXIT(ItemOversize_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindItemSubstitution@1117300007(RecRefToFindWith_PTR@1117300000 : RecordRef) : Boolean;
+    VAR
+      ItemVariant_LT@1117300002 : Record 5401;
+      ItemSubstitution_LT@1117300001 : Record 5715;
+    BEGIN
+      ItemSubstitution_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        ItemVariant_LT.TABLENAME : BEGIN
+          ItemSubstitution_LT.SETRANGE(Type,ItemSubstitution_LT.Type::Item);
+          ItemSubstitution_LT.SETRANGE("No.",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+          ItemSubstitution_LT.SETRANGE("Variant Code",FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))));
+          IF ItemSubstitution_LT.FINDFIRST THEN
+            EXIT(TRUE);
+          ItemSubstitution_LT.RESET;
+          ItemSubstitution_LT.SETRANGE("Substitute Type",ItemSubstitution_LT."Substitute Type"::Item);
+          ItemSubstitution_LT.SETRANGE(ItemSubstitution_LT."Substitute No.",
+            FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))));
+          ItemSubstitution_LT.SETRANGE(ItemSubstitution_LT."Substitute Variant Code",
+            FORMAT(RecRefToFindWith_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))));
+          IF ItemSubstitution_LT.FINDFIRST THEN
+            EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE FindDependenciesPerName@1117300008(FieldRefToFindWith_P@1117300000 : FieldRef);
+    VAR
+      TempObject_LT@1117300002 : TEMPORARY Record 2000000001;
+      RecRefToFindWith_L@1117300003 : RecordRef;
+      FieldToFindWith_LT@1117300004 : Record 2000000041;
+      FieldSearch_LT@1117300001 : Record 2000000041;
+      RecRefSearch_L@1117300008 : RecordRef;
+      ViewText_L@1117300009 : Text[250];
+    BEGIN
+      // not use
+
+      RecRefToFindWith_L := FieldRefToFindWith_P.RECORD;
+      FieldToFindWith_LT.GET(RecRefToFindWith_L.NUMBER,FieldRefToFindWith_P.NUMBER);
+
+      FieldSearch_LT.RESET;
+      FieldSearch_LT.SETRANGE(FieldName,FieldToFindWith_LT.FieldName);
+      IF FieldSearch_LT.FINDFIRST THEN BEGIN
+        REPEAT
+          RecRefSearch_L.OPEN(FieldSearch_LT.TableNo);
+          ViewText_L := STRSUBSTNO('SORTING(%1) WHERE(%2=%3)',RecRefSearch_L.CURRENTKEY,FieldRefToFindWith_P.CAPTION,
+            FieldRefToFindWith_P.VALUE);
+          IF RecRefSearch_L.FINDFIRST THEN BEGIN
+            TempObject_LT.INIT;
+            TempObject_LT.Type := TempObject_LT.Type::Table;
+            TempObject_LT.ID := RecRefSearch_L.NUMBER;
+            TempObject_LT.INSERT;
+          END;
+        UNTIL FieldSearch_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE FindTransactions@1117300009(ItemNo_P@1117300000 : Code[20];VariantCode_P@1117300007 : Code[10];LotCode_P@1117300012 : Code[10];SerialNo_P@1117300008 : Code[20];LotNo_P@1117300009 : Code[20];EANCode_P@1117300010 : Code[20];VAR TableCaption_P@1117300004 : Text[250]) : Boolean;
+    VAR
+      ItemLedgerEntry_LT@1117300003 : Record 32;
+      SalesLine_LT@1117300001 : Record 37;
+      PurchLine_LT@1117300002 : Record 39;
+      ItemJnlLine_LT@1117300005 : Record 83;
+      TransferLine_LT@1117300006 : Record 5741;
+      PhysInvRecLine_LT@1117300011 : Record 5005353;
+      ReservEntry_LT@1117300013 : Record 337;
+      CheckReservation_L@1117300014 : Boolean;
+    BEGIN
+      ItemLedgerEntry_LT.RESET;
+      SalesLine_LT.RESET;
+      PurchLine_LT.RESET;
+      ItemJnlLine_LT.RESET;
+      TransferLine_LT.RESET;
+      PhysInvRecLine_LT.RESET;
+      ReservEntry_LT.RESET;
+      CASE TRUE OF
+        ItemNo_P <> '' : BEGIN
+          ItemLedgerEntry_LT.SETCURRENTKEY("Item No.");
+          ItemLedgerEntry_LT.SETRANGE("Item No.",ItemNo_P);
+
+          SalesLine_LT.SETCURRENTKEY(Type,"No.");
+          SalesLine_LT.SETRANGE(Type,SalesLine_LT.Type::Item);
+          SalesLine_LT.SETRANGE("No.",ItemNo_P);
+
+          PurchLine_LT.SETCURRENTKEY(Type,"No.");
+          PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+          PurchLine_LT.SETRANGE("No.",ItemNo_P);
+
+          ItemJnlLine_LT.SETCURRENTKEY("Item No.");
+          ItemJnlLine_LT.SETRANGE("Item No.",ItemNo_P);
+
+          TransferLine_LT.SETCURRENTKEY("Item No.");
+          TransferLine_LT.SETRANGE("Item No.",ItemNo_P);
+
+          PhysInvRecLine_LT.SETRANGE("Item No.",ItemNo_P);
+
+          IF VariantCode_P <> '' THEN BEGIN
+            ItemLedgerEntry_LT.SETRANGE("Variant Code",VariantCode_P);
+            SalesLine_LT.SETRANGE("Variant Code",VariantCode_P);
+            PurchLine_LT.SETRANGE("Variant Code",VariantCode_P);
+            ItemJnlLine_LT.SETRANGE("Variant Code",VariantCode_P);
+            TransferLine_LT.SETRANGE("Variant Code",VariantCode_P);
+            PhysInvRecLine_LT.SETRANGE("Variant Code",VariantCode_P);
+          END ELSE BEGIN
+            IF LotCode_P <> '' THEN BEGIN
+              SalesLine_LT.SETRANGE("Lot Code",LotCode_P);
+              PurchLine_LT.SETRANGE("Lot Code",LotCode_P);
+            END;
+          END;
+        END;
+        (SerialNo_P <> '') AND (LotNo_P <> '') : BEGIN
+          ItemLedgerEntry_LT.SETCURRENTKEY("Lot No.","Serial No.");
+          ItemLedgerEntry_LT.SETRANGE("Lot No.",LotNo_P);
+          ItemLedgerEntry_LT.SETRANGE("Serial No.",SerialNo_P);
+
+          ItemJnlLine_LT.SETCURRENTKEY("Lot No.","Serial No.");
+          ItemJnlLine_LT.SETRANGE("Lot No.",LotNo_P);
+          ItemJnlLine_LT.SETRANGE("Serial No.",SerialNo_P);
+
+          PhysInvRecLine_LT.SETCURRENTKEY("Serial No.");
+          PhysInvRecLine_LT.SETRANGE("Lot No.",LotNo_P);
+          PhysInvRecLine_LT.SETRANGE("Serial No.",SerialNo_P);
+
+          CheckReservation_L := TRUE;
+          ReservEntry_LT.SETCURRENTKEY("Lot No.","Serial No.");
+          ReservEntry_LT.SETRANGE("Lot No.",LotNo_P);
+          ReservEntry_LT.SETRANGE("Serial No.",SerialNo_P);
+        END;
+        (SerialNo_P = '') AND (LotNo_P <> '') : BEGIN
+          ItemLedgerEntry_LT.SETCURRENTKEY("Lot No.");
+          ItemLedgerEntry_LT.SETRANGE("Lot No.",LotNo_P);
+
+          ItemJnlLine_LT.SETCURRENTKEY("Lot No.");
+          ItemJnlLine_LT.SETRANGE("Lot No.",LotNo_P);
+
+          PhysInvRecLine_LT.SETCURRENTKEY("Lot No.");
+          PhysInvRecLine_LT.SETRANGE("Lot No.",LotNo_P);
+
+          CheckReservation_L := TRUE;
+          ReservEntry_LT.SETCURRENTKEY("Lot No.");
+          ReservEntry_LT.SETRANGE("Lot No.",LotNo_P);
+        END;
+        EANCode_P <> '' : BEGIN
+          ItemLedgerEntry_LT.SETRANGE("EAN-Code",EANCode_P);
+          SalesLine_LT.SETRANGE("EAN-Code",EANCode_P);
+          PurchLine_LT.SETRANGE("EAN-Code",EANCode_P);
+          ItemJnlLine_LT.SETRANGE("EAN-Code",EANCode_P);
+          // BEDAV THK 29.01.16...
+          TransferLine_LT.SETRANGE("EAN-Code",EANCode_P);
+          PhysInvRecLine_LT.SETRANGE("EAN-Code",EANCode_P);
+          // ...BEDAV THK 29.01.16
+        END;
+      END;
+
+      CASE TRUE OF
+        LotCode_P <> '' : BEGIN  // Check T37 and T39 only
+          CASE TRUE OF
+            SalesLine_LT.FINDFIRST : BEGIN
+              TableCaption_P := SalesLine_LT.TABLECAPTION;
+              EXIT(TRUE);
+            END;
+            PurchLine_LT.FINDFIRST : BEGIN
+              TableCaption_P := PurchLine_LT.TABLECAPTION;
+              EXIT(TRUE);
+            END;
+          END;
+        END;
+        ItemLedgerEntry_LT.FINDFIRST : BEGIN
+          TableCaption_P := ItemLedgerEntry_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+        SalesLine_LT.FINDFIRST : BEGIN
+          TableCaption_P := SalesLine_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+        PurchLine_LT.FINDFIRST : BEGIN
+          TableCaption_P := PurchLine_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+        ItemJnlLine_LT.FINDFIRST : BEGIN
+          TableCaption_P := ItemJnlLine_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+        TransferLine_LT.FINDFIRST : BEGIN
+          TableCaption_P := TransferLine_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+        PhysInvRecLine_LT.FINDFIRST : BEGIN
+          TableCaption_P := PhysInvRecLine_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+        CheckReservation_L AND ReservEntry_LT.FINDFIRST : BEGIN
+          TableCaption_P := ReservEntry_LT.TABLECAPTION;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckModify@1117300011(RecRefToModify_PTR@1117300000 : RecordRef);
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Sie können %1 [%2] nicht ändern.\Es wurde mindestens ein abhängiger Eintrag in der Tabelle %3 gefunden.;ENU=You cannot modify %1 [%2].\At least one dependent entry in table %3 has been found.';
+      ItemVariant_LT@1117300003 : Record 5401;
+      EAN_LT@1117300006 : Record 5079220;
+      LotLine_LT@1117300007 : Record 5079212;
+      LotDetailLine_LT@5079200 : Record 5079210;
+      ErrorMessageTableCaption_L@1117300013 : Text[250];
+    BEGIN
+      CASE TRUE OF
+        RecRefToModify_PTR.NAME = ItemVariant_LT.TABLENAME : BEGIN
+          CASE TRUE OF
+            FindEAN(RecRefToModify_PTR) :
+              ERROR(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GETPOSITION,EAN_LT.TABLECAPTION);
+            FindTransactions(FORMAT(RecRefToModify_PTR.FIELD(ItemVariant_LT.FIELDNO("Item No."))),
+              FORMAT(RecRefToModify_PTR.FIELD(ItemVariant_LT.FIELDNO(Code))),'','','','',ErrorMessageTableCaption_L) :
+              ERROR(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+          END;
+        END;
+        RecRefToModify_PTR.NAME = EAN_LT.TABLENAME : BEGIN
+          IF FindTransactions('','','','','',FORMAT(RecRefToModify_PTR.FIELD(EAN_LT.FIELDNO(Code))),
+             ErrorMessageTableCaption_L)
+          THEN
+            ERROR(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        // BEDAV THK 14.04.16...
+        RecRefToModify_PTR.NAME = LotDetailLine_LT.TABLENAME : BEGIN
+        IF FindTransactions(FORMAT(RecRefToModify_PTR.FIELD(LotDetailLine_LT.FIELDNO("Item No."))),'',
+            FORMAT(RecRefToModify_PTR.FIELD(LotDetailLine_LT.FIELDNO("Lot Code"))),'','','',
+            ErrorMessageTableCaption_L)
+        THEN
+          ERROR(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        {
+        RecRefToModify_PTR.NAME = LotLine_LT.TABLENAME : BEGIN
+          IF FindTransactions(FORMAT(RecRefToModify_PTR.FIELD(LotLine_LT.FIELDNO("Item No."))),'',
+             FORMAT(RecRefToModify_PTR.FIELD(LotLine_LT.FIELDNO("Lot Code"))),'','','',
+             ErrorMessageTableCaption_L)
+          THEN
+            ERROR(Text001_L,RecRefToModify_PTR.CAPTION,RecRefToModify_PTR.GETPOSITION,ErrorMessageTableCaption_L);
+        END;
+        }
+        // ...BEDAV THK 14.04.16
+      END;
+    END;
+
+    PROCEDURE CheckEANCode@1117300012(EANCode_P@1117300000 : Code[20];ThrowError_P@1117300001 : Boolean) : Boolean;
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Die EAN muss 13 Stellen haben.;ENU=The EAN must be 13-digit.';
+      Text002_L@1117300002 : TextConst 'DEU=EAN Prüfziffernfehler.;ENU=EAN check digit error.';
+    BEGIN
+      CASE TRUE OF
+        STRLEN(EANCode_P) <> 13 : BEGIN
+          IF ThrowError_P THEN
+            ERROR(Text001_L);
+          EXIT(FALSE);
+        END;
+        COPYSTR(EANCode_P,13,1) <> FORMAT(STRCHECKSUM(COPYSTR(EANCode_P,1,12),'131313131313')) : BEGIN
+          IF ThrowError_P THEN
+            ERROR(Text002_L);
+          EXIT(FALSE);
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE TestItemVariantDelete@1140003(ItemVariant_PT@1140000 : Record 5401) : Boolean;
+    VAR
+      RecRefToDelete_LTR@1140001 : RecordRef;
+      ErrorMessageTableCaption_L@1140002 : Text[250];
+    BEGIN
+      RecRefToDelete_LTR.GETTABLE(ItemVariant_PT);
+
+      CASE TRUE OF
+        FindEAN(RecRefToDelete_LTR) : EXIT(FALSE);
+        FindLot(RecRefToDelete_LTR) : EXIT(FALSE);
+        FindSalesPrice(RecRefToDelete_LTR) : EXIT(FALSE);
+        FindItemCrossRef(RecRefToDelete_LTR) : EXIT(FALSE);
+        FindItemOversize(RecRefToDelete_LTR) : EXIT(FALSE);
+        FindItemSubstitution(RecRefToDelete_LTR) : EXIT(FALSE);
+        FindTransactions(FORMAT(RecRefToDelete_LTR.FIELD(ItemVariant_PT.FIELDNO("Item No."))),
+          FORMAT(RecRefToDelete_LTR.FIELD(ItemVariant_PT.FIELDNO(Code))),'','','','',ErrorMessageTableCaption_L) : EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE FindItem@1119402000(RecRefToFindWith_PTR@1119402002 : RecordRef) : Boolean;
+    VAR
+      Item_LT@1119402000 : Record 27;
+      Division_LT@1119402001 : Record 5079224;
+      MainWaregroup_LT@1119402003 : Record 5079281;
+      ItemCategory_LT@1119402004 : Record 5722;
+      Vendor_LT@1119402005 : Record 23;
+      Brand_LT@1119402006 : Record 5079226;
+      Season_LT@1119402007 : Record 5079230;
+    BEGIN
+      Item_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        Division_LT.TABLENAME : BEGIN
+          Item_LT.SETRANGE(Division,FORMAT(RecRefToFindWith_PTR.FIELD(Division_LT.FIELDNO(Code))));
+        END;
+        MainWaregroup_LT.TABLENAME : BEGIN
+          Item_LT.SETRANGE("Main Waregroup",FORMAT(RecRefToFindWith_PTR.FIELD(MainWaregroup_LT.FIELDNO(Code))));
+        END;
+        ItemCategory_LT.TABLENAME : BEGIN
+          Item_LT.SETCURRENTKEY("Item Category Code");
+          Item_LT.SETRANGE("Item Category Code",FORMAT(RecRefToFindWith_PTR.FIELD(ItemCategory_LT.FIELDNO(Code))));
+        END;
+        Vendor_LT.TABLENAME : BEGIN
+          Item_LT.SETCURRENTKEY("Vendor No.");
+          Item_LT.SETRANGE("Vendor No.",FORMAT(RecRefToFindWith_PTR.FIELD(Vendor_LT.FIELDNO("No."))));
+        END;
+        Brand_LT.TABLENAME : BEGIN
+          Item_LT.SETRANGE(Brand,FORMAT(RecRefToFindWith_PTR.FIELD(Brand_LT.FIELDNO(Code))));
+        END;
+        Season_LT.TABLENAME : BEGIN
+          Item_LT.SETRANGE(Season,FORMAT(RecRefToFindWith_PTR.FIELD(Season_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(Item_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindMainWaregroup@1119402008(RecRefToFindWith_PTR@1119402002 : RecordRef) : Boolean;
+    VAR
+      MainWaregroup_LT@1119402003 : Record 5079281;
+      Division_LT@1119402000 : Record 5079224;
+    BEGIN
+      MainWaregroup_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        Division_LT.TABLENAME : BEGIN
+          MainWaregroup_LT.SETRANGE(Division,FORMAT(RecRefToFindWith_PTR.FIELD(Division_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(MainWaregroup_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindItemCategory@1119402009(RecRefToFindWith_PTR@1119402002 : RecordRef) : Boolean;
+    VAR
+      ItemCategory_LT@1119402003 : Record 5722;
+      MainWaregroup_LT@1119402001 : Record 5079281;
+      Division_LT@1119402000 : Record 5079224;
+    BEGIN
+      ItemCategory_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        MainWaregroup_LT.TABLENAME : BEGIN
+          ItemCategory_LT.SETRANGE("Main Waregroup",FORMAT(RecRefToFindWith_PTR.FIELD(MainWaregroup_LT.FIELDNO(Code))));
+        END;
+        Division_LT.TABLENAME : BEGIN
+          ItemCategory_LT.SETRANGE(Division,FORMAT(RecRefToFindWith_PTR.FIELD(Division_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(ItemCategory_LT.FINDFIRST);
+    END;
+
+    PROCEDURE FindBrandsAssigned@1119402001(RecRefToFindWith_PTR@1119402002 : RecordRef) : Boolean;
+    VAR
+      BrandsAssigned_LT@1119402003 : Record 5079227;
+      Brand_LT@1119402000 : Record 5079226;
+    BEGIN
+      BrandsAssigned_LT.RESET;
+      CASE RecRefToFindWith_PTR.NAME OF
+        Brand_LT.TABLENAME : BEGIN
+          BrandsAssigned_LT.SETCURRENTKEY("Brand Code");
+          BrandsAssigned_LT.SETRANGE("Brand Code",FORMAT(RecRefToFindWith_PTR.FIELD(Brand_LT.FIELDNO(Code))));
+        END;
+      END;
+      EXIT(BrandsAssigned_LT.FINDFIRST);
+    END;
+
+    PROCEDURE CheckCompanyLocation@1119402003(ItemJournalLine_PT@5079200 : Record 83);
+    VAR
+      Location_LT@1119402001 : Record 14;
+      Text001_L@5079201 : TextConst 'DEU=Für Lagerort %1 sind im Mandanten %2 keine Buchungen erlaubt.;ENU=For location %1 posting is not allowed in company %2.';
+    BEGIN
+      // BEDAV FN BSF 09.07.2015 ...
+      IF ItemJournalLine_PT."Location Code" = '' THEN
+        EXIT;
+      Location_LT.GET(ItemJournalLine_PT."Location Code");
+      IF Location_LT."Attached to Company" = '' THEN
+        EXIT;
+      IF Location_LT."Attached to Company" <> COMPANYNAME THEN
+        ERROR(Text001_L,ItemJournalLine_PT."Location Code",COMPANYNAME);
+      // ... BEDAV FN BSF 09.07.2015
+    END;
+
+    LOCAL PROCEDURE FindDocument@5079200(RecRefToFindWith_PTR@5079200 : RecordRef;VAR TableCaption_P@5079240 : Text) : Boolean;
+    VAR
+      Customer_LT@5079201 : Record 18;
+      CustLedgerEntry_LT@5079239 : Record 21;
+      Vendor_LT@5079203 : Record 23;
+      VendorLedgerEntry_LT@5079204 : Record 25;
+      SalesHeader_LT@5079205 : Record 36;
+      SalesLine_LT@5079206 : Record 37;
+      PurchaseHeader_LT@5079207 : Record 38;
+      SalesShipmentHeader_LT@5079208 : Record 110;
+      SalesShipmentLine_LT@5079209 : Record 111;
+      SalesInvoiceHeader_LT@5079210 : Record 112;
+      SalesInvoiceLine_LT@5079211 : Record 113;
+      SalesCrMemoHeader_LT@5079212 : Record 114;
+      SalesCrMemoLine_LT@5079213 : Record 115;
+      PurchRcptHeader_LT@5079214 : Record 120;
+      PurchInvHeader_LT@5079215 : Record 122;
+      PurchCrMemoHdr_LT@5079216 : Record 124;
+      ShiptoAddress_LT@5079217 : Record 222;
+      PaymentMethod_LT@5079218 : Record 289;
+      SalesHeaderArchive_LT@5079220 : Record 5107;
+      SalesLineArchive_LT@5079221 : Record 5108;
+      PurchaseHeaderArchive_LT@5079222 : Record 5109;
+      TransferHeader_LT@5079223 : Record 5740;
+      TransferLine_LT@5079224 : Record 5741;
+      TransferShipmentHeader_LT@5079225 : Record 5744;
+      TransferShipmentLine_LT@5079226 : Record 5745;
+      TransferReceiptHeader_LT@5079227 : Record 5746;
+      TransferReceiptLine_LT@5079228 : Record 5747;
+      ShippingAgentServices_LT@5079229 : Record 5790;
+      ReturnShipmentHeader_LT@5079230 : Record 6650;
+      ReturnReceiptHeader_LT@5079231 : Record 6660;
+      ReturnReceiptLine_LT@5079232 : Record 6661;
+      SalesPrice_LT@5079233 : Record 7002;
+      WarehouseReceiptHeader_LT@5079234 : Record 7316;
+      WarehouseShipmentHeader_LT@5079235 : Record 7320;
+      PostedWhseShipmentHeader_LT@5079236 : Record 7322;
+      FashionSetup_LT@5079237 : Record 5079200;
+      SupplierCondition_LT@5079238 : Record 5079255;
+      PaymentTerms_LT@5079247 : Record 3;
+      CustomerPriceGroup_LT@5079246 : Record 6;
+      ShipmentMethod_LT@5079245 : Record 10;
+      ShippingAgent_LT@5079243 : Record 291;
+      Code_L@5079202 : Code[20];
+      ShippingAgentCode_L@5079219 : Code[10];
+      TypeString_L@5079241 : Text;
+      CustomerNo_L@5079242 : Code[20];
+    BEGIN
+      // BEDAV THK 11.02.16
+      CLEAR(TableCaption_P);
+      CLEAR(Code_L);
+      CASE RecRefToFindWith_PTR.NAME OF
+        PaymentTerms_LT.TABLENAME: BEGIN
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(PaymentTerms_LT.FIELDNO(Code)));
+          Customer_LT.SETRANGE("Payment Terms Code",Code_L);
+          Vendor_LT.SETRANGE("Payment Terms Code",Code_L);
+          SalesHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          PurchaseHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          SalesShipmentHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          SalesInvoiceHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          SalesCrMemoHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          PurchRcptHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          PurchInvHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          PurchCrMemoHdr_LT.SETRANGE("Payment Terms Code",Code_L);
+          PaymentMethod_LT.SETRANGE("Direct Debit Pmt. Terms Code",Code_L);
+          SalesHeaderArchive_LT.SETRANGE("Payment Terms Code",Code_L);
+          PurchaseHeaderArchive_LT.SETRANGE("Payment Terms Code",Code_L);
+          ReturnReceiptHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          ReturnShipmentHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          WarehouseShipmentHeader_LT.SETRANGE("Payment Terms Code",Code_L);
+          SupplierCondition_LT.SETRANGE("Payment Terms Code",Code_L);
+
+          CASE TRUE OF
+            (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+            (NOT Vendor_LT.ISEMPTY): TableCaption_P := Vendor_LT.TABLECAPTION;
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT PurchaseHeader_LT.ISEMPTY): TableCaption_P := PurchaseHeader_LT.TABLECAPTION;
+            (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+            (NOT SalesInvoiceHeader_LT.ISEMPTY): TableCaption_P := SalesInvoiceHeader_LT.TABLECAPTION;
+            (NOT SalesCrMemoHeader_LT.ISEMPTY): TableCaption_P := SalesCrMemoHeader_LT.TABLECAPTION;
+            (NOT PurchRcptHeader_LT.ISEMPTY): TableCaption_P := PurchRcptHeader_LT.TABLECAPTION;
+            (NOT PurchInvHeader_LT.ISEMPTY): TableCaption_P := PurchInvHeader_LT.TABLECAPTION;
+            (NOT PurchCrMemoHdr_LT.ISEMPTY): TableCaption_P := PurchCrMemoHdr_LT.TABLECAPTION;
+            (NOT PaymentMethod_LT.ISEMPTY): TableCaption_P := PaymentMethod_LT.TABLECAPTION;
+            (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+            (NOT PurchaseHeaderArchive_LT.ISEMPTY): TableCaption_P := PurchaseHeaderArchive_LT.TABLECAPTION;
+            (NOT ReturnReceiptHeader_LT.ISEMPTY): TableCaption_P := ReturnReceiptHeader_LT.TABLECAPTION;
+            (NOT ReturnShipmentHeader_LT.ISEMPTY): TableCaption_P := ReturnShipmentHeader_LT.TABLECAPTION;
+            (NOT WarehouseShipmentHeader_LT.ISEMPTY): TableCaption_P := WarehouseShipmentHeader_LT.TABLECAPTION;
+            (NOT SupplierCondition_LT.ISEMPTY): TableCaption_P := SupplierCondition_LT.TABLECAPTION;
+          END;
+        END;
+
+        CustomerPriceGroup_LT.TABLENAME: BEGIN
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(CustomerPriceGroup_LT.FIELDNO(Code)));
+          Customer_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesHeader_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesLine_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesShipmentHeader_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesShipmentLine_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesInvoiceHeader_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesInvoiceLine_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesCrMemoHeader_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesCrMemoLine_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesHeaderArchive_LT.SETRANGE("Price Group Code",Code_L);
+          SalesLineArchive_LT.SETRANGE("Price Group Code",Code_L);
+          ReturnReceiptHeader_LT.SETRANGE("Customer Price Group",Code_L);
+          ReturnReceiptLine_LT.SETRANGE("Customer Price Group",Code_L);
+          SalesPrice_LT.SETRANGE("Sales Type",SalesPrice_LT."Sales Type"::"Customer Price Group");
+          SalesPrice_LT.SETRANGE("Sales Code",Code_L);
+          FashionSetup_LT.SETRANGE("Retail Price Group",Code_L);
+
+          CASE TRUE OF
+            (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT SalesLine_LT.ISEMPTY): TableCaption_P := SalesLine_LT.TABLECAPTION;
+            (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+            (NOT SalesShipmentLine_LT.ISEMPTY): TableCaption_P := SalesShipmentLine_LT.TABLECAPTION;
+            (NOT SalesInvoiceHeader_LT.ISEMPTY): TableCaption_P := SalesInvoiceHeader_LT.TABLECAPTION;
+            (NOT SalesInvoiceLine_LT.ISEMPTY): TableCaption_P := SalesInvoiceLine_LT.TABLECAPTION;
+            (NOT SalesCrMemoHeader_LT.ISEMPTY): TableCaption_P := SalesCrMemoHeader_LT.TABLECAPTION;
+            (NOT SalesCrMemoLine_LT.ISEMPTY): TableCaption_P := SalesCrMemoLine_LT.TABLECAPTION;
+            (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+            (NOT SalesLineArchive_LT.ISEMPTY): TableCaption_P := SalesLineArchive_LT.TABLECAPTION;
+            (NOT ReturnReceiptHeader_LT.ISEMPTY): TableCaption_P := ReturnReceiptHeader_LT.TABLECAPTION;
+            (NOT ReturnReceiptLine_LT.ISEMPTY): TableCaption_P := ReturnReceiptLine_LT.TABLECAPTION;
+            (NOT SalesPrice_LT.ISEMPTY): TableCaption_P := SalesPrice_LT.TABLECAPTION;
+            (NOT FashionSetup_LT.ISEMPTY): TableCaption_P := FashionSetup_LT.TABLECAPTION;
+          END;
+        END;
+
+        ShipmentMethod_LT.TABLENAME: BEGIN
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(ShipmentMethod_LT.FIELDNO(Code)));
+          Customer_LT.SETRANGE("Shipment Method Code",Code_L);
+          Vendor_LT.SETRANGE("Shipment Method Code",Code_L);
+          SalesHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          PurchaseHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          SalesShipmentHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          SalesInvoiceHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          SalesCrMemoHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          PurchRcptHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          PurchInvHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          PurchCrMemoHdr_LT.SETRANGE("Shipment Method Code",Code_L);
+          ShiptoAddress_LT.SETRANGE("Shipment Method Code",Code_L);
+          SalesHeaderArchive_LT.SETRANGE("Shipment Method Code",Code_L);
+          PurchaseHeaderArchive_LT.SETRANGE("Shipment Method Code",Code_L);
+          TransferHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          TransferReceiptHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          TransferShipmentHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          ReturnShipmentHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          ReturnReceiptHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          WarehouseShipmentHeader_LT.SETRANGE("Shipment Method Code",Code_L);
+          SupplierCondition_LT.SETRANGE("Shipment Method Code",Code_L);
+
+          CASE TRUE OF
+            (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+            (NOT Vendor_LT.ISEMPTY): TableCaption_P := Vendor_LT.TABLECAPTION;
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT PurchaseHeader_LT.ISEMPTY): TableCaption_P := PurchaseHeader_LT.TABLECAPTION;
+            (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+            (NOT SalesInvoiceHeader_LT.ISEMPTY): TableCaption_P := SalesInvoiceHeader_LT.TABLECAPTION;
+            (NOT SalesCrMemoHeader_LT.ISEMPTY): TableCaption_P := SalesCrMemoHeader_LT.TABLECAPTION;
+            (NOT PurchRcptHeader_LT.ISEMPTY): TableCaption_P := PurchRcptHeader_LT.TABLECAPTION;
+            (NOT PurchInvHeader_LT.ISEMPTY): TableCaption_P := PurchInvHeader_LT.TABLECAPTION;
+            (NOT PurchCrMemoHdr_LT.ISEMPTY): TableCaption_P := PurchCrMemoHdr_LT.TABLECAPTION;
+            (NOT ShiptoAddress_LT.ISEMPTY): TableCaption_P := ShiptoAddress_LT.TABLECAPTION;
+            (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+            (NOT PurchaseHeaderArchive_LT.ISEMPTY): TableCaption_P := PurchaseHeaderArchive_LT.TABLECAPTION;
+            (NOT TransferHeader_LT.ISEMPTY): TableCaption_P := TransferHeader_LT.TABLECAPTION;
+            (NOT TransferReceiptHeader_LT.ISEMPTY): TableCaption_P := TransferReceiptHeader_LT.TABLECAPTION;
+            (NOT TransferShipmentHeader_LT.ISEMPTY): TableCaption_P := TransferShipmentHeader_LT.TABLECAPTION;
+            (NOT ReturnShipmentHeader_LT.ISEMPTY): TableCaption_P := ReturnShipmentHeader_LT.TABLECAPTION;
+            (NOT ReturnReceiptHeader_LT.ISEMPTY): TableCaption_P := ReturnReceiptHeader_LT.TABLECAPTION;
+            (NOT WarehouseShipmentHeader_LT.ISEMPTY): TableCaption_P := WarehouseShipmentHeader_LT.TABLECAPTION;
+            (NOT SupplierCondition_LT.ISEMPTY): TableCaption_P := SupplierCondition_LT.TABLECAPTION;
+          END;
+        END;
+
+        PaymentMethod_LT.TABLENAME: BEGIN
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(PaymentMethod_LT.FIELDNO(Code)));
+          Customer_LT.SETRANGE("Payment Method Code",Code_L);
+          CustLedgerEntry_LT.SETRANGE("Payment Method Code",Code_L);
+          Vendor_LT.SETRANGE("Payment Method Code",Code_L);
+          VendorLedgerEntry_LT.SETRANGE("Payment Method Code",Code_L);
+          SalesHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          PurchaseHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          SalesShipmentHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          SalesInvoiceHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          SalesCrMemoHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          PurchRcptHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          PurchInvHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          PurchCrMemoHdr_LT.SETRANGE("Payment Method Code",Code_L);
+          SalesHeaderArchive_LT.SETRANGE("Payment Method Code",Code_L);
+          PurchaseHeaderArchive_LT.SETRANGE("Payment Method Code",Code_L);
+          ReturnShipmentHeader_LT.SETRANGE("Payment Method Code",Code_L);
+          ReturnReceiptHeader_LT.SETRANGE("Payment Method Code",Code_L);
+
+          CASE TRUE OF
+            (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+            (NOT CustLedgerEntry_LT.ISEMPTY): TableCaption_P := CustLedgerEntry_LT.TABLECAPTION;
+            (NOT Vendor_LT.ISEMPTY): TableCaption_P := Vendor_LT.TABLECAPTION;
+            (NOT VendorLedgerEntry_LT.ISEMPTY): TableCaption_P := VendorLedgerEntry_LT.TABLECAPTION;
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT PurchaseHeader_LT.ISEMPTY): TableCaption_P := PurchaseHeader_LT.TABLECAPTION;
+            (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+            (NOT SalesInvoiceHeader_LT.ISEMPTY): TableCaption_P := SalesInvoiceHeader_LT.TABLECAPTION;
+            (NOT SalesCrMemoHeader_LT.ISEMPTY): TableCaption_P := SalesCrMemoHeader_LT.TABLECAPTION;
+            (NOT PurchRcptHeader_LT.ISEMPTY): TableCaption_P := PurchRcptHeader_LT.TABLECAPTION;
+            (NOT PurchInvHeader_LT.ISEMPTY): TableCaption_P := PurchInvHeader_LT.TABLECAPTION;
+            (NOT PurchCrMemoHdr_LT.ISEMPTY): TableCaption_P := PurchCrMemoHdr_LT.TABLECAPTION;
+            (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+            (NOT PurchaseHeaderArchive_LT.ISEMPTY): TableCaption_P := PurchaseHeaderArchive_LT.TABLECAPTION;
+            (NOT ReturnShipmentHeader_LT.ISEMPTY): TableCaption_P := ReturnShipmentHeader_LT.TABLECAPTION;
+            (NOT ReturnReceiptHeader_LT.ISEMPTY): TableCaption_P := ReturnReceiptHeader_LT.TABLECAPTION;
+          END;
+        END;
+
+        ShippingAgent_LT.TABLENAME: BEGIN
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(ShippingAgent_LT.FIELDNO(Code)));
+          Customer_LT.SETRANGE("Shipping Agent Code",Code_L);
+          Vendor_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesLine_LT.SETRANGE("Shipping Agent Code",Code_L);
+          PurchaseHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesShipmentHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesInvoiceHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          PurchRcptHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          ShiptoAddress_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesHeaderArchive_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesLineArchive_LT.SETRANGE("Shipping Agent Code",Code_L);
+          PurchaseHeaderArchive_LT.SETRANGE("Shipping Agent Code",Code_L);
+          TransferHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          TransferLine_LT.SETRANGE("Shipping Agent Code",Code_L);
+          TransferReceiptHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          TransferReceiptLine_LT.SETRANGE("Shipping Agent Code",Code_L);
+          TransferShipmentHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          TransferShipmentLine_LT.SETRANGE("Shipping Agent Code",Code_L);
+          ShippingAgentServices_LT.SETRANGE("Shipping Agent Code",Code_L);
+          WarehouseReceiptHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          WarehouseShipmentHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+          PostedWhseShipmentHeader_LT.SETRANGE("Shipping Agent Code",Code_L);
+
+          CASE TRUE OF
+            (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+            (NOT Vendor_LT.ISEMPTY): TableCaption_P := Vendor_LT.TABLECAPTION;
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT SalesLine_LT.ISEMPTY): TableCaption_P := SalesLine_LT.TABLECAPTION;
+            (NOT PurchaseHeader_LT.ISEMPTY): TableCaption_P := PurchaseHeader_LT.TABLECAPTION;
+            (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+            (NOT SalesInvoiceHeader_LT.ISEMPTY): TableCaption_P := SalesInvoiceHeader_LT.TABLECAPTION;
+            (NOT PurchRcptHeader_LT.ISEMPTY): TableCaption_P := PurchRcptHeader_LT.TABLECAPTION;
+            (NOT ShiptoAddress_LT.ISEMPTY): TableCaption_P := ShiptoAddress_LT.TABLECAPTION;
+            (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+            (NOT SalesLineArchive_LT.ISEMPTY): TableCaption_P := SalesLineArchive_LT.TABLECAPTION;
+            (NOT PurchaseHeaderArchive_LT.ISEMPTY): TableCaption_P := PurchaseHeaderArchive_LT.TABLECAPTION;
+            (NOT TransferHeader_LT.ISEMPTY): TableCaption_P := TransferHeader_LT.TABLECAPTION;
+            (NOT TransferLine_LT.ISEMPTY): TableCaption_P := TransferLine_LT.TABLECAPTION;
+            (NOT TransferReceiptHeader_LT.ISEMPTY): TableCaption_P := TransferReceiptHeader_LT.TABLECAPTION;
+            (NOT TransferReceiptLine_LT.ISEMPTY): TableCaption_P := TransferReceiptLine_LT.TABLECAPTION;
+            (NOT TransferShipmentHeader_LT.ISEMPTY): TableCaption_P := TransferShipmentHeader_LT.TABLECAPTION;
+            (NOT TransferShipmentLine_LT.ISEMPTY): TableCaption_P := TransferShipmentLine_LT.TABLECAPTION;
+            (NOT ShippingAgentServices_LT.ISEMPTY): TableCaption_P := ShippingAgentServices_LT.TABLECAPTION;
+            (NOT WarehouseReceiptHeader_LT.ISEMPTY): TableCaption_P := WarehouseReceiptHeader_LT.TABLECAPTION;
+            (NOT WarehouseShipmentHeader_LT.ISEMPTY): TableCaption_P := WarehouseShipmentHeader_LT.TABLECAPTION;
+            (NOT PostedWhseShipmentHeader_LT.ISEMPTY): TableCaption_P := PostedWhseShipmentHeader_LT.TABLECAPTION;
+          END;
+        END;
+
+        ShippingAgentServices_LT.TABLENAME: BEGIN
+          ShippingAgentCode_L := FORMAT(RecRefToFindWith_PTR.FIELD(ShippingAgentServices_LT.FIELDNO("Shipping Agent Code")));
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(ShippingAgentServices_LT.FIELDNO(Code)));
+          Customer_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          Customer_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          SalesHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          SalesHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          SalesLine_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          SalesLine_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          PurchaseHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          PurchaseHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          SalesShipmentHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          SalesShipmentHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          PurchRcptHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          PurchRcptHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          ShiptoAddress_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          ShiptoAddress_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          SalesHeaderArchive_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          SalesHeaderArchive_LT.SETRANGE("Shipping Agent Code",Code_L);
+          SalesLineArchive_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          SalesLineArchive_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          PurchaseHeaderArchive_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          PurchaseHeaderArchive_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          TransferHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          TransferHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          TransferLine_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          TransferLine_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          TransferReceiptHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          TransferReceiptHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          TransferReceiptLine_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          TransferReceiptLine_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          TransferShipmentHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          TransferShipmentHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          TransferShipmentLine_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          TransferShipmentLine_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          WarehouseShipmentHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          WarehouseShipmentHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+          PostedWhseShipmentHeader_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_L);
+          PostedWhseShipmentHeader_LT.SETRANGE("Shipping Agent Service Code",Code_L);
+
+          CASE TRUE OF
+            (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+            //(NOT Vendor_LT.ISEMPTY): TableCaption_P := Vendor_LT.TABLECAPTION;
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT SalesLine_LT.ISEMPTY): TableCaption_P := SalesLine_LT.TABLECAPTION;
+            (NOT PurchaseHeader_LT.ISEMPTY): TableCaption_P := PurchaseHeader_LT.TABLECAPTION;
+            (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+            (NOT PurchRcptHeader_LT.ISEMPTY): TableCaption_P := PurchRcptHeader_LT.TABLECAPTION;
+            (NOT ShiptoAddress_LT.ISEMPTY): TableCaption_P := ShiptoAddress_LT.TABLECAPTION;
+            (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+            (NOT SalesLineArchive_LT.ISEMPTY): TableCaption_P := SalesLineArchive_LT.TABLECAPTION;
+            (NOT PurchaseHeaderArchive_LT.ISEMPTY): TableCaption_P := PurchaseHeaderArchive_LT.TABLECAPTION;
+            (NOT TransferHeader_LT.ISEMPTY): TableCaption_P := TransferHeader_LT.TABLECAPTION;
+            (NOT TransferLine_LT.ISEMPTY): TableCaption_P := TransferLine_LT.TABLECAPTION;
+            (NOT TransferReceiptHeader_LT.ISEMPTY): TableCaption_P := TransferReceiptHeader_LT.TABLECAPTION;
+            (NOT TransferReceiptLine_LT.ISEMPTY): TableCaption_P := TransferReceiptLine_LT.TABLECAPTION;
+            (NOT TransferShipmentHeader_LT.ISEMPTY): TableCaption_P := TransferShipmentHeader_LT.TABLECAPTION;
+            (NOT TransferShipmentLine_LT.ISEMPTY): TableCaption_P := TransferShipmentLine_LT.TABLECAPTION;
+            (NOT WarehouseShipmentHeader_LT.ISEMPTY): TableCaption_P := WarehouseShipmentHeader_LT.TABLECAPTION;
+            (NOT PostedWhseShipmentHeader_LT.ISEMPTY): TableCaption_P := PostedWhseShipmentHeader_LT.TABLECAPTION;
+          END;
+        END;
+
+        SupplierCondition_LT.TABLENAME: BEGIN
+          TypeString_L := FORMAT(RecRefToFindWith_PTR.FIELD(SupplierCondition_LT.FIELDNO(Type)),1,'<Number>');
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(SupplierCondition_LT.FIELDNO(Code)));
+
+          CASE TypeString_L OF
+            '0': BEGIN //Vendor
+              Vendor_LT.SETRANGE("Def. Condition",Code_L);
+              PurchaseHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              PurchRcptHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              PurchInvHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              PurchCrMemoHdr_LT.SETRANGE("Supplier Condition",Code_L);
+              PurchaseHeaderArchive_LT.SETRANGE("Supplier Condition",Code_L);
+              ReturnShipmentHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              CASE TRUE OF
+                (NOT Vendor_LT.ISEMPTY): TableCaption_P := Vendor_LT.TABLECAPTION;
+                (NOT PurchaseHeader_LT.ISEMPTY): TableCaption_P := PurchaseHeader_LT.TABLECAPTION;
+                (NOT PurchRcptHeader_LT.ISEMPTY): TableCaption_P := PurchRcptHeader_LT.TABLECAPTION;
+                (NOT PurchInvHeader_LT.ISEMPTY): TableCaption_P := PurchInvHeader_LT.TABLECAPTION;
+                (NOT PurchCrMemoHdr_LT.ISEMPTY): TableCaption_P := PurchCrMemoHdr_LT.TABLECAPTION;
+                (NOT PurchaseHeaderArchive_LT.ISEMPTY): TableCaption_P := PurchaseHeaderArchive_LT.TABLECAPTION;
+                (NOT ReturnShipmentHeader_LT.ISEMPTY): TableCaption_P := ReturnShipmentHeader_LT.TABLECAPTION;
+              END;
+            END;
+            '1': BEGIN //Customer
+              Customer_LT.SETRANGE("Def. Condition",Code_L);
+              SalesHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              SalesShipmentHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              SalesInvoiceHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              SalesCrMemoHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              SalesHeaderArchive_LT.SETRANGE("Supplier Condition",Code_L);
+              ReturnReceiptHeader_LT.SETRANGE("Supplier Condition",Code_L);
+              CASE TRUE OF
+                (NOT Customer_LT.ISEMPTY): TableCaption_P := Customer_LT.TABLECAPTION;
+                (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+                (NOT SalesShipmentHeader_LT.ISEMPTY): TableCaption_P := SalesShipmentHeader_LT.TABLECAPTION;
+                (NOT SalesInvoiceHeader_LT.ISEMPTY): TableCaption_P := SalesInvoiceHeader_LT.TABLECAPTION;
+                (NOT SalesCrMemoHeader_LT.ISEMPTY): TableCaption_P := SalesCrMemoHeader_LT.TABLECAPTION;
+                (NOT SalesHeaderArchive_LT.ISEMPTY): TableCaption_P := SalesHeaderArchive_LT.TABLECAPTION;
+                (NOT ReturnReceiptHeader_LT.ISEMPTY): TableCaption_P := ReturnReceiptHeader_LT.TABLECAPTION;
+              END;
+            END;
+          END;
+        END;
+
+        //BEDAV SF 16.02.16...
+        ShiptoAddress_LT.TABLENAME: BEGIN
+          CustomerNo_L :=FORMAT(RecRefToFindWith_PTR.FIELD(ShiptoAddress_LT.FIELDNO("Customer No.")));
+          Code_L := FORMAT(RecRefToFindWith_PTR.FIELD(ShiptoAddress_LT.FIELDNO(Code)));
+
+          SalesHeader_LT.SETRANGE("Sell-to Customer No.",CustomerNo_L);
+          SalesHeader_LT.SETRANGE("Ship-to Code",Code_L);
+
+          WarehouseShipmentHeader_LT.SETRANGE("Destination Type",WarehouseShipmentHeader_LT."Destination Type" :: Customer);
+          WarehouseShipmentHeader_LT.SETRANGE("Destination No.",CustomerNo_L);
+          WarehouseShipmentHeader_LT.SETRANGE("Ship-to Code",Code_L);
+
+          CASE TRUE OF
+            (NOT SalesHeader_LT.ISEMPTY): TableCaption_P := SalesHeader_LT.TABLECAPTION;
+            (NOT WarehouseShipmentHeader_LT.ISEMPTY): TableCaption_P := WarehouseShipmentHeader_LT.TABLECAPTION;
+          END;
+        END;
+        //...BEDAV SF 16.02.16
+      END;
+
+      EXIT(TableCaption_P <> '');
+    END;
+
+    BEGIN
+    {
+      BEDAV MTH 25.04.13 - Anp. Fkt. FindLot - auch "0"-Werte erlauben
+      BEDAV USC 25.06.14 - in Fkt. CkeckDelete Tabellen-Captions für Fehlermeldung korrigiert
+      BEDAV FN BSF 09.07.2015 - keine Artikelbuchung zugelassen wenn Lagerort nicht zu aktuellem Mandanten gehört
+      BEDAV THK 29.01.16 - Ticket 600: Löschung von EANs überprüfen
+      BEDAV THK 11.02.16 - Ticket 582: Erweiterung Stammdatentabellen vor dem Löschen auf Verwendung überprüfen
+      BEDAV SF 16.02.16 -  Ticket 576: In fkt. FindDocument Ship-to Address hinzugefügt
+      BEDAV SF 18.03.16 - Prüfung Geschäftsbuchungsgruppe
+      BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
+      BEDAV USC 19.01.17 - Fkt. FindLot an neues Lot-Datenmodell angepasst (#824)
+    }
+    END.
+  }
+}
+

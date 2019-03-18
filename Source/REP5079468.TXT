@@ -1,0 +1,152 @@
+﻿OBJECT Report 5079468 Item Proposal PRICAT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelvorschlag PRICAT;
+               ENU=Item Proposal PRICAT];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 7209;    ;DataItem;                    ;
+               DataItemTable=Table32;
+               DataItemTableView=SORTING(Item No.,Posting Date);
+               OnPreDataItem=BEGIN
+                               Dialog_G.OPEN(STRSUBSTNO(Text01_G,TABLECAPTION));
+
+                               Actual_G := 0;
+                               Customer_GT.GET(SalesHeader_GT."Sell-to Customer No.");
+                               IF Customer_GT."Transfer Customer" THEN BEGIN
+                                 IF SETCURRENTKEY ("Location Code","Entry Type","Posting Date") THEN;
+                                 SETRANGE("Location Code",Customer_GT."Transfer Cust. Location Code");
+                                 SETRANGE("Entry Type","Entry Type"::Transfer);
+                               END ELSE BEGIN
+                                 IF SETCURRENTKEY ("Source No.","Source Type","Entry Type","Posting Date") THEN;
+                                 SETRANGE("Source No.",SalesHeader_GT."Sell-to Customer No.");
+                                 SETRANGE("Source Type","Source Type"::Customer);
+                                 SETRANGE("Entry Type","Entry Type"::Sale);
+                               END;
+                               ItemVariant_GTT.RESET;
+                               ItemVariant_GTT.DELETEALL;
+                               Total_G := COUNT;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Actual_G := Actual_G + 1;
+                                  IF (Actual_G MOD 50) = 0 THEN
+                                    Dialog_G.UPDATE(2,ROUND(Actual_G / Total_G * 9999,1));
+                                  IF NOT ItemVariant_GTT.GET("Item No.","Variant Code") THEN BEGIN
+                                    ItemVariant_GTT."Item No." := "Item No.";
+                                    ItemVariant_GTT.Code := "Variant Code";
+                                    ItemVariant_GTT.INSERT;
+                                  END;
+                                END;
+
+               OnPostDataItem=VAR
+                                SalesLine_LT@1119402001 : Record 37;
+                                Item_LT@1119402000 : Record 27;
+                              BEGIN
+                                Dialog_G.CLOSE;
+
+                                // Create Lines
+                                ItemVariant_GTT.RESET;
+                                IF ItemVariant_GTT.FIND('-') THEN BEGIN
+                                  Actual_G := 0;
+                                  Total_G := ItemVariant_GTT.COUNT;
+                                  Dialog_G.OPEN(STRSUBSTNO(Text02_G,TABLECAPTION));
+                                  SalesLine_LT.SETRANGE("Document Type",SalesHeader_GT."Document Type");
+                                  SalesLine_LT.SETRANGE("Document No.",SalesHeader_GT."No.");
+                                  IF SalesLine_LT.FINDLAST THEN
+                                    NextLinoNo_G := SalesLine_LT."Line No." + 10000
+                                  ELSE
+                                    NextLinoNo_G := 10000;
+                                  REPEAT
+                                    Actual_G := Actual_G + 1;
+                                    Dialog_G.UPDATE(2,ROUND(Actual_G / Total_G * 9999,1));
+                                    IF NOT Customer_GT."Transfer Customer" THEN
+                                      CreateSalesLine(ItemVariant_GTT)
+                                    ELSE BEGIN
+                                      CLEAR(Item_LT);
+                                      Item_LT.GET(ItemVariant_GTT."Item No.");
+                                      Item_LT.SETRANGE("Location Filter",Customer_GT."Transfer Cust. Location Code");
+                                      Item_LT.SETRANGE("Variant Filter",ItemVariant_GTT.Code);
+                                      Item_LT.CALCFIELDS(Inventory);
+                                      IF Item_LT.Inventory > 0 THEN
+                                        CreateSalesLine(ItemVariant_GTT);
+                                    END;
+                                  UNTIL ItemVariant_GTT.NEXT = 0;
+                                  Dialog_G.CLOSE;
+                                END;
+                              END;
+
+               ReqFilterFields=Posting Date }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      SalesHeader_GT@1117300000 : Record 36;
+      SalesLine_GT@1119402002 : Record 37;
+      Customer_GT@1117300004 : Record 18;
+      ItemVariant_GTT@1119402000 : TEMPORARY Record 5401;
+      Dialog_G@1117300001 : Dialog;
+      Text01_G@1117300002 : TextConst 'DEU=%1 werden gelesen\@2@@@@@@@@@@@@@;ENU=%1 are read\@2@@@@@@@@@@@@@';
+      Text02_G@1117300003 : TextConst 'DEU=Angebotszeilen werden erstellt\@2@@@@@@@@@@@@@;ENU=Proposal Lines will be created\@2@@@@@@@@@@@@@';
+      Total_G@1117300005 : Integer;
+      Actual_G@1117300006 : Integer;
+      NextLinoNo_G@1119402001 : Integer;
+
+    PROCEDURE SetOfferForItemProposalPRICAT@1117300027(SalesHeader_PT@1117300000 : Record 36);
+    BEGIN
+      SalesHeader_GT := SalesHeader_PT;
+    END;
+
+    PROCEDURE CreateSalesLine@1119402001(ItemVariant_PT@1119402000 : Record 5401);
+    BEGIN
+      SalesLine_GT.INIT;
+      SalesLine_GT."Document Type" := SalesHeader_GT."Document Type";
+      SalesLine_GT."Document No." := SalesHeader_GT."No.";
+      SalesLine_GT."Line No." := NextLinoNo_G;
+      SalesLine_GT.INSERT(TRUE);
+      NextLinoNo_G := NextLinoNo_G + 10000;
+      SalesLine_GT.Type := SalesLine_GT.Type::Item;
+      SalesLine_GT.VALIDATE("No.",ItemVariant_PT."Item No.");
+      SalesLine_GT.VALIDATE("Variant Code",ItemVariant_PT.Code);
+      SalesLine_GT.VALIDATE(Quantity,1);
+      // EVP einfügen
+
+      SalesLine_GT.MODIFY;
+    END;
+
+    BEGIN
+    {
+      Artikel die dem Kunden in einem Zeitraum geliefert wurden vorschlagen,
+      nur mit Bestand wenn Umlagerungsdebitor
+      Hintergrund: Artikel im Depot des Kunden sollen neue Preise idR. Reduzierung erhalten
+      hier werden die Angebotszeilen erstellt - die Preise zu definieren ist individuell anzupassen
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

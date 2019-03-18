@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=02.12.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,OPP10.00,FN10.00;
   }
   PROPERTIES
   {
@@ -526,7 +526,9 @@
       TempRecordBuffer@1060 : TEMPORARY Record 6529;
       CostEntry@1098 : Record 1104 SECURITYFILTERING(Filtered);
       IncomingDocument@1101 : Record 130 SECURITYFILTERING(Filtered);
-      ApplicationManagement@1066 : Codeunit 1;
+      StockValueEntry_GT@5079202 : Record 5232589;
+      PostedLogCorrectionHeader_GT@5079201 : Record 5407655;
+      ApplicationManagement@5079200 : Codeunit 1;
       ItemTrackingNavigateMgt@1159 : Codeunit 6529;
       Window@1067 : Dialog;
       DocNoFilter@1068 : Text;
@@ -561,6 +563,14 @@
       ItemReferenceVisible@1105 : Boolean INDATASET;
       FilterSelectionChangedTxtVisible@1107 : Boolean INDATASET;
       PageCaptionTxt@1108 : TextConst 'DEU=Ausgewählt: %1;ENU=Selected - %1';
+      "+++OPplus+++"@5157806 : Integer;
+      PmtImportLine@5157805 : Record 5157809;
+      PmtImportLineArchive@5157809 : Record 5157824;
+      DtldGLEntries@5157804 : Record 5157852;
+      PmtProposalHead@5157803 : Record 5157896;
+      PiPEntry@5157807 : Record 5157914;
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+      OPPTriggerMgt@5157808 : Codeunit 5158001;
 
     PROCEDURE SetDoc@1(PostingDate@1000 : Date;DocNo@1001 : Code[20]);
     BEGIN
@@ -1020,6 +1030,59 @@
         InsertIntoDocEntry(
           DATABASE::"Cost Entry",0,CostEntry.TABLECAPTION,CostEntry.COUNT);
       END;
+
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.IsBasics THEN BEGIN
+        IF PmtImportLine.READPERMISSION THEN BEGIN
+          PmtImportLine.RESET;
+          PmtImportLine.SETCURRENTKEY("Posted Document No.","Posting Date");
+          PmtImportLine.SETFILTER("Posted Document No.",DocNoFilter);
+          PmtImportLine.SETFILTER("Posting Date",PostingDateFilter);
+          InsertIntoDocEntry(
+            DATABASE::"Pmt. Import Line",0,PmtImportLine.TABLECAPTION,PmtImportLine.COUNT);
+        END;
+        IF PmtImportLineArchive.READPERMISSION THEN BEGIN
+          PmtImportLineArchive.RESET;
+          PmtImportLineArchive.SETCURRENTKEY("Posted Document No.","Posting Date");
+          PmtImportLineArchive.SETFILTER("Posted Document No.",DocNoFilter);
+          PmtImportLineArchive.SETFILTER("Posting Date",PostingDateFilter);
+          InsertIntoDocEntry(
+            DATABASE::"Pmt. Import Line Archive",0,PmtImportLineArchive.TABLECAPTION,PmtImportLineArchive.COUNT);
+        END;
+      END;
+      // gbedv EA -------------------------------------------------- END
+      // gbedv GLOE ------------------------------------------------ BEGIN
+      IF OPPLicenseInfo.IsGLOE THEN
+        IF DtldGLEntries.READPERMISSION THEN BEGIN
+          DtldGLEntries.RESET;
+          DtldGLEntries.SETCURRENTKEY("Document No.");
+          DtldGLEntries.SETFILTER("Document No.",DocNoFilter);
+          DtldGLEntries.SETFILTER("Posting Date",PostingDateFilter);
+          InsertIntoDocEntry(
+            DATABASE::"Detailed Gen. Ledg. Entry",0,DtldGLEntries.TABLECAPTION,DtldGLEntries.COUNT);
+        END;
+      // gbedv GLOE ------------------------------------------------ END
+      // gbedv PMT ------------------------------------------------- BEGIN
+
+      IF OPPLicenseInfo.IsPmt THEN BEGIN
+        IF PmtProposalHead.READPERMISSION THEN BEGIN
+          PmtProposalHead.RESET;
+          PmtProposalHead.SETCURRENTKEY("Document No.","Posting Date");
+          PmtProposalHead.SETFILTER("Document No.",DocNoFilter);
+          PmtProposalHead.SETFILTER("Posting Date",PostingDateFilter);
+          InsertIntoDocEntry(
+            DATABASE::"Payment Proposal Head",0,PmtProposalHead.TABLECAPTION,PmtProposalHead.COUNT);
+        END;
+        IF PiPEntry.READPERMISSION THEN BEGIN
+          PiPEntry.RESET;
+          PiPEntry.SETCURRENTKEY("Document No.","Posting Date");
+          PiPEntry.SETFILTER("Document No.",DocNoFilter);
+          PiPEntry.SETFILTER("Posting Date",PostingDateFilter);
+          InsertIntoDocEntry(
+            DATABASE::"PIP Entry",0,PiPEntry.TABLECAPTION,PiPEntry.COUNT);
+        END;
+      END;
+      // gbedv PMT ------------------------------------------------- END
       OnAfterNavigateFindRecords(Rec,DocNoFilter,PostingDateFilter);
       DocExists := FINDFIRST;
 
@@ -1460,6 +1523,22 @@
             PAGE.RUN(0,DelivReminLedgerEntries);
           DATABASE::"Post. Phys. Invt. Order Header":
             PAGE.RUN(0,PostedPhysInvtOrderHeader);
+          // gbedv EA -------------------------------------------------- BEGIN
+          DATABASE::"Pmt. Import Line":
+            PAGE.RUN(0,PmtImportLine);
+          DATABASE::"Pmt. Import Line Archive":
+            PAGE.RUN(0,PmtImportLineArchive);
+          // gbedv EA -------------------------------------------------- END
+          // gbedv GLOE ------------------------------------------------ BEGIN
+          DATABASE::"Detailed Gen. Ledg. Entry":
+            PAGE.RUN(0,DtldGLEntries);
+          // gbedv GLOE ------------------------------------------------ END
+          // gbedv PMT ------------------------------------------------- BEGIN
+          DATABASE::"Payment Proposal Head":
+            PAGE.RUN(0,PmtProposalHead);
+          DATABASE::"PIP Entry":
+            PAGE.RUN(0,PiPEntry);
+          // gbedv PMT ------------------------------------------------- END
         END;
 
       OnAfterNavigateShowRecords("Table ID",DocNoFilter,PostingDateFilter,ItemTrackingSearch);
@@ -1799,6 +1878,20 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+      GLOE 01.11.08   G/L Open Entries
+      PMT  01.11.08   OPplus Payment
+      -----------------------------------------------------
+      Fashion
+
+      BEDAV AxS 29.10.15 : Lagerkorrekturbeleg
+    }
     END.
   }
 }

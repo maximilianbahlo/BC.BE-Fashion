@@ -1,0 +1,159 @@
+﻿OBJECT Page 5138654 Scenario
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Szenario;
+               ENU=Scenario];
+    SourceTable=Table5138656;
+    PageType=Card;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300013;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300014;2 ;Action    ;
+                      Name=CreateStatistic;
+                      CaptionML=[DEU=Statistikposten erstellen;
+                                 ENU=Create Statistic Entries];
+                      OnAction=BEGIN
+                                 CreateStatisticEntries();
+                               END;
+                                }
+      { 1119402000;2 ;Action    ;
+                      Name=CreatePurchStatistic;
+                      CaptionML=[DEU=Orderposten erstellen;
+                                 ENU=Create Purchase Entries];
+                      OnAction=BEGIN
+                                 CreateOrderEntries();
+                               END;
+                                }
+      { 1117300015;2 ;Separator  }
+      { 1117300016;2 ;Action    ;
+                      Name=CopyScenario;
+                      CaptionML=[DEU=Szenario kopieren;
+                                 ENU=Copy scenario];
+                      Image=CopyDocument;
+                      OnAction=BEGIN
+                                 CopyScenario();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Start Date" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="End Date" }
+
+    { 1117300023;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Opening Stock" }
+
+    { 1117300019;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Real. Sal. Am. per Year" }
+
+    { 1117300025;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr=Deduction }
+
+    { 5079201;2;Field     ;
+                DecimalPlaces=0:0;
+                SourceExpr=Discount }
+
+    { 1117300027;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Purchase Value Gross";
+                Editable=FALSE }
+
+    { 1117300031;2;Field  ;
+                DecimalPlaces=0:0;
+                SourceExpr="Closing Stock" }
+
+    { 1119402003;2;Field  ;
+                SourceExpr=Active;
+                Editable=FALSE }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Closing Stock Rate" }
+
+    { 1117300029;2;Field  ;
+                CaptionML=DEU=Kalkulation (WE);
+                SourceExpr="Calculation (act.)" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr=Fluctuation }
+
+    { 1119402001;2;Field  ;
+                SourceExpr="Purch. Val. in Purch. Order %" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="VAT %" }
+
+    { 1900309501;1;Group  ;
+                CaptionML=[DEU=Dimensionen;
+                           ENU=Dimensions] }
+
+    { 1117300001;2;Part   ;
+                Name=Subform1;
+                SubPageLink=Scenario Code=FIELD(Code);
+                PagePartID=Page5138655 }
+
+  }
+  CODE
+  {
+
+    PROCEDURE CreateStatisticEntries@1117300001();
+    VAR
+      ScenarioMgmt_LC@1117300000 : Codeunit 5138641;
+    BEGIN
+      ScenarioMgmt_LC.CreateFashionStatisticEntries(Code);
+    END;
+
+    PROCEDURE CreateOrderEntries@1119402000();
+    VAR
+      ScenarioMgmt_LC@1119402000 : Codeunit 5138641;
+    BEGIN
+      ScenarioMgmt_LC.CreatePurchaseStatisticEntries(Code);
+    END;
+
+    PROCEDURE CopyScenario@1117300000();
+    VAR
+      ScenarioMgmt_LC@1117300000 : Codeunit 5138641;
+    BEGIN
+      ScenarioMgmt_LC.CopyScenario(Code);
+    END;
+
+    LOCAL PROCEDURE Subform1OnActivate@19067801();
+    BEGIN
+      CurrPage.Subform1.PAGE.UpdateSubform1();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

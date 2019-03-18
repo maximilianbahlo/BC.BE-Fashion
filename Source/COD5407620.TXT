@@ -1,0 +1,3734 @@
+﻿OBJECT Codeunit 5407620 Master Data Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.17;
+    Time=12:58:53;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    SingleInstance=No;
+    OnRun=VAR
+            Text001_L@5407622 : TextConst 'DEU=Diese Codeunit kann nicht ausgeführt werden.;ENU=This Unit is not runable.';
+          BEGIN
+            TestCompany();
+            MESSAGE(Text001_L);
+            //RebuildAllTriggerAndSynchronize;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SQLConnection_G@5407620 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection";
+
+    PROCEDURE TestCompany@5407624();
+    VAR
+      UserSetup_LT@5407621 : Record 91;
+      Text001_L@5407620 : TextConst 'DEU=Der MDM kann nur im Mandant %1 konfiguriert werden.;ENU=You can configure the MDM only in company %1.';
+      MasterDataSetup_LT@5407622 : Record 5407633;
+    BEGIN
+      // RK 26.05.2015...
+      MasterDataSetup_LT.GET;
+      IF MasterDataSetup_LT."Installed On Company" <> COMPANYNAME THEN
+        ERROR(Text001_L,MasterDataSetup_LT."Installed On Company");
+      // ...RK 26.05.2015
+
+      // BEDAV TK 04.05.08
+      UserSetup_LT.GET(USERID);
+      UserSetup_LT.TESTFIELD("Use Master Data Setup");
+      // Ende
+    END;
+
+    PROCEDURE SwitchSQLTriggerOff@5407626();
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('CREATETRIGGER');
+      SQLTriggerControl_LT.OnOff := FALSE;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE SwitchSQLTriggerOn@5407627();
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('CREATETRIGGER');
+      SQLTriggerControl_LT.OnOff := TRUE;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE InsertRecordsToCompany@5407620(VAR MasterDataRelation_PT@5407621 : Record 5407623;DatabaseName_P@5407622 : Text[50];CompanyName_P@5407620 : Text[30];LinkedServerName_P@5407623 : Text[50];ProgressDialog_P@5407630 : Boolean) NeedRebuild_R : Boolean;
+    VAR
+      MasterDataRelation_LT@5407626 : Record 5407623;
+      MasterDataFilter_LT@5407640 : Record 5407621;
+      MasterDataSubstitution_LT@5407642 : Record 5407624;
+      DelMasterDataRelation_LT@5407628 : Record 5407623;
+      InsMasterDataRelation_LT@5407627 : Record 5407623;
+      InsMasterDataSubstitution_LT@5407631 : Record 5407624;
+      InsMasterDataFilter_LT@5407629 : Record 5407621;
+      Index_L@5407645 : Integer;
+      Count_L@5407644 : Integer;
+      Window_L@5407643 : Dialog;
+      LastTableNo_L@5407641 : Integer;
+    BEGIN
+      SwitchSQLTriggerOff();
+      // fügt die übergebenen Records in den Mandanten ein, incl. der NebenTabelle
+
+      IF (MasterDataRelation_PT.Company <> CompanyName_P) THEN BEGIN
+        MasterDataRelation_PT.SETCURRENTKEY("Table No.");
+        // loop over Relation-Tbl
+        IF MasterDataRelation_PT.FINDSET(TRUE,FALSE) THEN BEGIN
+          Count_L := MasterDataRelation_PT.COUNT;
+          Index_L := 0;
+          IF ProgressDialog_P THEN
+            Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          REPEAT
+            // insert or update new entry in relation table
+            // (del + insert, da somit evtl. verbundene Subst.Rel. einträge via Trigger gelöscht werden!!!)
+            // RK 16.07.2012...
+
+            IF NOT DelMasterDataRelation_LT.GET(CompanyName_P,MasterDataRelation_PT."Table No.",
+                                         MasterDataRelation_PT."Field No.",DatabaseName_P) THEN BEGIN
+            // ...RK 16.07.2012
+              NeedRebuild_R := TRUE;
+
+              InsMasterDataRelation_LT.RESET;
+              InsMasterDataRelation_LT.INIT;
+              InsMasterDataRelation_LT := MasterDataRelation_PT;
+              InsMasterDataRelation_LT.Company := CompanyName_P;
+              InsMasterDataRelation_LT.Database := DatabaseName_P;
+              InsMasterDataRelation_LT."Linked Server" := LinkedServerName_P;
+              InsMasterDataRelation_LT.INSERT(TRUE);
+
+              // insert new entry in Subst.Rel table
+              MasterDataSubstitution_LT.SETRANGE(Database,MasterDataRelation_PT.Database);
+              MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+              MasterDataSubstitution_LT.SETRANGE("Destination Company",MasterDataRelation_PT.Company);
+              MasterDataSubstitution_LT.SETRANGE("Source Field No.",MasterDataRelation_PT."Field No.");
+
+              IF MasterDataSubstitution_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+                REPEAT
+                  InsMasterDataSubstitution_LT :=  MasterDataSubstitution_LT;
+                  InsMasterDataSubstitution_LT."No." := 0;
+                  InsMasterDataSubstitution_LT."Destination Company" := CompanyName_P;
+                  InsMasterDataSubstitution_LT."Created from" := USERID;
+                  InsMasterDataSubstitution_LT."Created at (Date)" := TODAY;
+                  InsMasterDataSubstitution_LT."Created at (Time)" := TIME;
+                  InsMasterDataSubstitution_LT."Modified from" := USERID;
+                  InsMasterDataSubstitution_LT."Modified at (Date)" := TODAY;
+                  InsMasterDataSubstitution_LT."Modified at (Time)" := TIME;
+                  InsMasterDataSubstitution_LT.Status := MasterDataSubstitution_LT.Status::Ignore;
+                  InsMasterDataSubstitution_LT.INSERT;
+                UNTIL MasterDataSubstitution_LT.NEXT = 0;
+              END;
+
+              // insert new entry in Filter table
+              MasterDataFilter_LT.SETRANGE(Database,MasterDataRelation_PT.Database);
+              MasterDataFilter_LT.SETRANGE(Company,MasterDataRelation_PT.Company);
+              MasterDataFilter_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+              MasterDataFilter_LT.SETRANGE("Filter Field No.",MasterDataRelation_PT."Field No.");
+              IF MasterDataFilter_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+                REPEAT
+                  InsMasterDataFilter_LT := MasterDataFilter_LT;
+                  InsMasterDataFilter_LT.Database := DatabaseName_P;
+                  InsMasterDataFilter_LT.Company := CompanyName_P;
+                  InsMasterDataFilter_LT.INSERT(TRUE);
+                 UNTIL MasterDataFilter_LT.NEXT = 0;
+              END;
+            END;
+
+            Index_L := Index_L + 1;
+            IF ProgressDialog_P THEN
+              Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+
+          UNTIL MasterDataRelation_PT.NEXT = 0;
+
+          IF ProgressDialog_P THEN
+            Window_L.CLOSE;
+        END;
+      END;
+
+      // Trigger einschalten--------
+      SwitchSQLTriggerOn();
+    END;
+
+    PROCEDURE InsertSubstitutionsToCompany@5407621(VAR MasterDataSubstitution_PT@5407621 : Record 5407624;DatabaseName_P@5407620 : Text[50];CompanyName_P@5407622 : Text[30];ProgressDialog@5407630 : Boolean);
+    VAR
+      MasterDataSubstitution_LT@5407629 : Record 5407624;
+      Index_L@5407627 : Integer;
+      Count_L@5407626 : Integer;
+      Window_L@5407625 : Dialog;
+      Text001_L@5407640 : TextConst 'DEU=Ersetzung für "%1" in Tabelle "%2", "%3" existiert bereits.;ENU=Substitution for "%1" in table "%2", "%3" already exists.';
+    BEGIN
+      // SSC 5.3.2009//fügt die übergebenen Records in den Mandanten ein
+      // loop over SubstitutionOverview-Tbl
+      IF MasterDataSubstitution_PT.FINDSET(TRUE) THEN BEGIN
+        Count_L := MasterDataSubstitution_PT.COUNT;
+        Index_L := 0;
+        IF ProgressDialog THEN
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          REPEAT
+            MasterDataSubstitution_LT.RESET;
+            MasterDataSubstitution_LT.SETRANGE(Database, DatabaseName_P);
+            MasterDataSubstitution_LT.SETRANGE("Destination Company", CompanyName_P);
+            MasterDataSubstitution_LT.SETRANGE("Table No.", MasterDataSubstitution_PT."Table No.");
+            MasterDataSubstitution_LT.SETRANGE("Source Field No.", MasterDataSubstitution_PT."Source Field No.");
+            MasterDataSubstitution_LT.SETRANGE("Destination Field No.", MasterDataSubstitution_PT."Destination Field No.");  // BEDAV RK 10.12.2012
+            MasterDataSubstitution_LT.SETRANGE(Source, MasterDataSubstitution_PT.Source);
+
+            IF MasterDataSubstitution_LT.ISEMPTY THEN BEGIN
+              MasterDataSubstitution_LT.RESET;
+              MasterDataSubstitution_LT.TRANSFERFIELDS(MasterDataSubstitution_PT);
+              MasterDataSubstitution_LT."No." := 0;
+              MasterDataSubstitution_LT.VALIDATE(Database, DatabaseName_P);
+              MasterDataSubstitution_LT.VALIDATE("Destination Company", CompanyName_P);
+              MasterDataSubstitution_LT.Status := MasterDataSubstitution_LT.Status::New;
+              MasterDataSubstitution_LT.INSERT(TRUE);
+            END ELSE
+              ERROR(Text001_L, MasterDataSubstitution_PT.Source, MasterDataSubstitution_PT."Table Name",CompanyName_P);
+            Index_L := Index_L + 1;
+            IF ProgressDialog THEN
+              Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+
+          UNTIL MasterDataSubstitution_PT.NEXT = 0;
+
+        IF ProgressDialog THEN
+          Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CopyCompanySettings@5407630(Database_P@5407620 : Text[50];Company_P@5407622 : Text[50];VAR MasterDataCompany_PT@5407621 : Record 5407632);
+    VAR
+      MasterDataRelationHead_LT@5407628 : Record 5407625;
+      MasterDataRelation_LT@5407623 : Record 5407623;
+      Index_L@5407626 : Integer;
+      Count_L@5407625 : Integer;
+      Window_L@5407624 : Dialog;
+      Text001_L@5407627 : TextConst 'DEU=Datenbank #1##################\Mandant #2##################\Tabelle #3##################\@4@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Database #1##################\Company  #2##################\Table #3##################\@4@@@@@@@@@@@@@@@@@@@@@@@@@@#';
+      Text002_L@5407630 : TextConst 'DEU=Alle Einstellungen von Mandant %1 für gewählte Mandanten kopieren?;ENU=Copy all settings from company %1 to selected companies?';
+      InsMasterDataRelationHead_LT@5407631 : Record 5407625;
+      NeedRebuild_L@5407629 : Boolean;
+    BEGIN
+      //BEDAV-GH 05.08.2015..
+      IF (Database_P = '') OR (Company_P = '') OR (MasterDataCompany_PT.ISEMPTY) THEN
+        EXIT;
+      //..BEDAV-GH 05.08.2015
+
+      // Copy Settings from Database/Company to all Companies in MasterDataCompany_PT
+      IF CONFIRM(Text002_L,TRUE,Company_P) THEN BEGIN  // RK 15.10.2013
+        IF (Company_P <> '') AND (Database_P <> '') THEN BEGIN
+          MasterDataRelationHead_LT.SETCURRENTKEY("Table No.");
+          MasterDataRelationHead_LT.SETRANGE(Database,Database_P);
+          MasterDataRelationHead_LT.SETRANGE(Company,Company_P);
+
+          MasterDataRelation_LT.SETCURRENTKEY("Table No.");
+          MasterDataRelation_LT.SETRANGE(Database,Database_P);
+          MasterDataRelation_LT.SETRANGE(Company,Company_P);
+          Count_L := MasterDataRelationHead_LT.COUNT * MasterDataCompany_PT.COUNT;
+
+          Window_L.OPEN(Text001_L);
+          IF MasterDataCompany_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+            SwitchSQLTriggerOff;
+            REPEAT
+              Window_L.UPDATE(1,MasterDataCompany_PT.Database);
+              Window_L.UPDATE(2,MasterDataCompany_PT.Name);
+
+              IF MasterDataRelationHead_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+                REPEAT
+                  // BEDAV RK 15.10.2013...
+                  IF NOT InsMasterDataRelationHead_LT.GET(MasterDataCompany_PT.Name,MasterDataRelationHead_LT."Table No.",MasterDataCompany_PT.Database) THEN BEGIN
+                    InsMasterDataRelationHead_LT := MasterDataRelationHead_LT;
+                    InsMasterDataRelationHead_LT.Database := MasterDataCompany_PT.Database;
+                    InsMasterDataRelationHead_LT.Company := MasterDataCompany_PT.Name;
+                    InsMasterDataRelationHead_LT.INSERT(TRUE);
+                  END;
+                  // ...BEDAV RK 15.10.2013
+                  MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelationHead_LT."Table No.");
+                  Index_L := Index_L + 1;
+                  Window_L.UPDATE(3,MasterDataRelationHead_LT."Table Name");
+                  Window_L.UPDATE(4,ROUND(Index_L / Count_L * 10000,1));
+                  IF MasterDataRelation_LT.FIND('-') THEN BEGIN
+                    IF Database_P <> MasterDataCompany_PT.Database THEN BEGIN
+                      NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,MasterDataCompany_PT.Database,
+                                                              MasterDataCompany_PT.Name,MasterDataCompany_PT."Linked Server",FALSE);
+                    END ELSE BEGIN
+                      CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                      NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,MasterDataCompany_PT.Database,
+                                                              MasterDataCompany_PT.Name,MasterDataCompany_PT."Linked Server",FALSE);
+                      CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                    END;
+
+                    IF NeedRebuild_L THEN  // RK 28.11.2013
+                      ReBuildTriggerAndSend(MasterDataCompany_PT.Database,MasterDataRelationHead_LT."Table No.",
+                                            MasterDataCompany_PT.Name,MasterDataRelationHead_LT."Source Company",FALSE);
+                  END;
+                UNTIL MasterDataRelationHead_LT.NEXT = 0;
+              END;
+            UNTIL MasterDataCompany_PT.NEXT = 0;
+            SwitchSQLTriggerOn;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+    END;
+
+    PROCEDURE SwitchSQLTrigger1TimeOff@5407622();
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      // Trigger auf OFF stellen
+      // nach 1x ausführung AutoSwitchOn-
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('CREATETRIGGER');
+      SQLTriggerControl_LT.OnOff := FALSE;
+      SQLTriggerControl_LT.AutoSwitchOn := TRUE;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE CheckAndRepair_MDR_Entrys@5407623(TableNo_P@5407627 : Integer) : Boolean;
+    VAR
+      MasterDataRelation_LT@5407626 : Record 5407623;
+      MasterDataRelationHead_LT@5407625 : Record 5407625;
+      MasterDataRelationExclude_LT@5407624 : Record 5407628;
+      MasterDataDependency_LT@5407623 : Record 5407626;
+      MasterDataDependencyHead_LT@5407622 : Record 5407627;
+      Object_LT@5407621 : Record 2000000001;
+      Field_LT@5407620 : Record 2000000041;
+    BEGIN
+      // Master Data Relation Head
+      MasterDataRelationHead_LT.RESET;
+      IF TableNo_P <> 0 THEN
+        MasterDataRelationHead_LT.SETRANGE("Table No.",TableNo_P);
+      IF MasterDataRelationHead_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+        REPEAT
+          IF MasterDataRelationHead_LT."Table No." <> 0 THEN BEGIN
+            Object_LT.GET(1,'',MasterDataRelationHead_LT."Table No.");
+
+            IF MasterDataRelationHead_LT."Table Name" <> Object_LT.Name THEN BEGIN
+              MasterDataRelationHead_LT."Table Name" := Object_LT.Name;
+              MasterDataRelationHead_LT.MODIFY(TRUE);
+
+              //Master Data Relation
+              MasterDataRelation_LT.RESET;
+              MasterDataRelation_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+              MasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_LT.Company);
+              MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelationHead_LT."Table No.");
+
+              IF MasterDataRelation_LT.FINDSET(TRUE,TRUE) THEN BEGIN
+                CheckCreateTrigger(FALSE,FALSE);
+                SwitchSQLTriggerOff;
+                IF MasterDataRelation_LT."Field No." <> 0 THEN BEGIN
+                  REPEAT
+                    Field_LT.GET(MasterDataRelation_LT."Table No.",MasterDataRelation_LT."Field No.");
+                    IF ((MasterDataRelation_LT."Table Name" <> Field_LT.TableName) OR
+                        (MasterDataRelation_LT."Field Name" <> Field_LT.FieldName)) THEN BEGIN
+                      MasterDataRelation_LT."Table Name" := Field_LT.TableName;
+                      MasterDataRelation_LT."Field Name" := Field_LT.FieldName;
+                      MasterDataRelation_LT.MODIFY(TRUE);
+                    END;
+                  UNTIL MasterDataRelation_LT.NEXT = 0;
+                END ELSE
+                  MasterDataRelation_LT.DELETE(TRUE);
+
+                SwitchSQLTriggerOn;
+                CheckCreateTrigger(TRUE,FALSE);
+                ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                      MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",FALSE);
+              END;
+            END;
+          END ELSE
+            MasterDataRelationHead_LT.DELETE(TRUE);
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+      END;
+
+      // Master Data Relation Exclude
+      MasterDataRelationExclude_LT.RESET;
+      IF TableNo_P <> 0 THEN
+        MasterDataRelationExclude_LT.SETRANGE("Table No.",TableNo_P);
+      IF MasterDataRelationExclude_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF MasterDataRelationExclude_LT."Table No." <> 0 THEN BEGIN
+            Object_LT.GET(1,'',MasterDataRelationExclude_LT."Table No.");
+
+            IF MasterDataRelationExclude_LT."Table Name" <> Object_LT.Name THEN BEGIN
+              MasterDataRelationExclude_LT."Table Name" := Object_LT.Name;
+              MasterDataRelationExclude_LT.MODIFY(TRUE);
+            END;
+          END ELSE
+            MasterDataRelationExclude_LT.DELETE(TRUE);
+        UNTIL MasterDataRelationExclude_LT.NEXT = 0;
+      END;
+
+      // Master Data Dependency Head
+      MasterDataDependencyHead_LT.RESET;
+      IF TableNo_P <> 0 THEN
+        MasterDataDependencyHead_LT.SETRANGE("Table No.",TableNo_P);
+      IF MasterDataDependencyHead_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          IF MasterDataDependencyHead_LT."Table No." <> 0 THEN BEGIN
+            Object_LT.GET(1,'',MasterDataDependencyHead_LT."Table No.");
+
+            IF MasterDataDependencyHead_LT."Table Name" <> Object_LT.Name THEN BEGIN
+              MasterDataDependencyHead_LT."Table Name" := Object_LT.Name;
+              MasterDataDependencyHead_LT.MODIFY(TRUE);
+
+              // Master Data Dependency
+              MasterDataDependency_LT.RESET;
+              MasterDataDependency_LT.SETRANGE("Table No.",MasterDataDependencyHead_LT."Table No.");
+              IF MasterDataDependency_LT.FINDSET(TRUE,FALSE) THEN
+                REPEAT
+                  IF MasterDataDependency_LT."Table No." <> 0 THEN BEGIN
+                    Field_LT.GET(MasterDataDependency_LT."Table No.",MasterDataDependency_LT."Field No.");
+                    IF  (MasterDataDependency_LT."Field No." <> 0) THEN BEGIN
+                      IF ((MasterDataDependency_LT."Table Name" <> Field_LT.TableName) AND
+                          (MasterDataDependency_LT."Field Name" <> Field_LT.FieldName)) THEN BEGIN
+                        MasterDataDependency_LT."Table Name" := Field_LT.TableName;
+                        MasterDataDependency_LT."Field Name" := Field_LT.FieldName;
+                        MasterDataDependency_LT.MODIFY(TRUE);
+                      END;
+                    END ELSE BEGIN
+                      IF (MasterDataDependency_LT."Table Name" <> Field_LT.TableName) THEN BEGIN
+                        MasterDataDependency_LT."Table Name" := Object_LT.Name;
+                        MasterDataDependency_LT.MODIFY(TRUE);
+                      END;
+                    END;
+
+                    IF ((MasterDataDependency_LT."Dependent Table No." <> 0) AND
+                        (MasterDataDependency_LT."Dependent Field No." <> 0)) THEN BEGIN
+                      Field_LT.GET(MasterDataDependency_LT."Dependent Table No.",MasterDataDependency_LT."Dependent Field No.");
+
+                      IF ((MasterDataDependency_LT."Dependent Table Name" <> Field_LT.TableName) OR
+                          (MasterDataDependency_LT."Dependent Field Name" <> Field_LT.FieldName)) THEN BEGIN
+                        MasterDataDependency_LT."Dependent Table Name" := Field_LT.TableName;
+                        MasterDataDependency_LT."Dependent Field Name" := Field_LT.FieldName;
+                        MasterDataDependency_LT.MODIFY(TRUE);
+                      END;
+                    END ELSE
+                      MasterDataDependency_LT.DELETE(TRUE);
+                  END ELSE
+                    MasterDataDependency_LT.DELETE(TRUE);
+                UNTIL MasterDataDependency_LT.NEXT = 0;
+            END;
+          END ELSE
+            MasterDataDependencyHead_LT.DELETE(TRUE);
+        UNTIL MasterDataDependencyHead_LT.NEXT = 0;
+      END;
+
+      EXIT(TRUE);
+      //todo: Substitution
+    END;
+
+    PROCEDURE Rebuilt_MDRs_4SelectedTable@5407628(TableNo_P@5407620 : Integer);
+    VAR
+      Text001_L@5407630 : TextConst 'ENU=Recreating triggers\@1@@@@@@@@@@@@@@@@@@@;DES=Erstelle notwendige Trigger neu.\@1@@@@@@@@@@@@@@@@@@@';
+      MasterDataRelationHead_LT@5407627 : Record 5407625;
+      Count_L@5407625 : Integer;
+      Index_L@5407624 : Integer;
+      Window_L@5407623 : Dialog;
+    BEGIN
+      MasterDataRelationHead_LT.RESET;
+      MasterDataRelationHead_LT.SETRANGE("Table No.",TableNo_P);
+
+      Count_L := MasterDataRelationHead_LT.COUNT;
+      Index_L := 0;
+      Window_L.OPEN(Text001_L);
+
+      IF MasterDataRelationHead_LT.FINDSET THEN BEGIN
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+          ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",FALSE);
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+      END;
+
+      Window_L.CLOSE;
+    END;
+
+    PROCEDURE SwitchSQL_UpdateTriggerOnly@5407629();
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      // Automatic 1Time Off
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('UPDATETRIGGERONLY (AUTOSWITCHOFF)');
+      SQLTriggerControl_LT.OnOff := TRUE;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE SwitchSQLRelationTriggerOff@5407631();
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('SWITCHRELATIONTRIGGERONOFF');
+      SQLTriggerControl_LT.OnOff := FALSE;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE SwitchSQLRelationTriggerOn@5407632();
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('SWITCHRELATIONTRIGGERONOFF');
+      SQLTriggerControl_LT.OnOff := TRUE;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE ReBuildTriggerAndSend@5407640(Database_P@5407620 : Text[250];TableNo_P@5407621 : Integer;Company_P@5407622 : Text[250];SourceCompany_P@5407624 : Text[250];RebuildOnly_P@5407625 : Boolean);
+    VAR
+      SQLTriggerControl_LT@5407630 : Record 5407620;
+      MasterDataRelationHead_LT@5407629 : Record 5407625;
+      MasterDataCompany_LT@5407628 : Record 5407632;
+      Text001_L@5407631 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+    BEGIN
+      MasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P);
+      //BEDAV-GH 08.07.2015..
+      //MasterDataCompany_LT.GET(COMPANYNAME);
+      MasterDataCompany_LT.GET(GetCurrDatabaseName,COMPANYNAME);
+      //BEDAV-GH 08.07.2015..
+      IF (MasterDataRelationHead_LT."Linked Server" = '') OR (MasterDataRelationHead_LT."Linked Server" = MasterDataCompany_LT."Linked Server") THEN BEGIN
+        SQLTriggerControl_LT.LOCKTABLE;
+        SQLTriggerControl_LT.GET('REBUILDTRIGGER');
+        SQLTriggerControl_LT.OnOff := RebuildOnly_P;
+        SQLTriggerControl_LT.Param_Text := Database_P;
+        SQLTriggerControl_LT.Param_Text2 := Company_P;
+        SQLTriggerControl_LT.Param_Text3 := SourceCompany_P;
+        SQLTriggerControl_LT.Param_Int := TableNo_P;
+        SQLTriggerControl_LT.MODIFY(TRUE);
+      END ELSE BEGIN
+        ReBuildTriggerAndSendWithADO(Database_P,TableNo_P,Company_P,SourceCompany_P,RebuildOnly_P,TRUE);  // BEDAV RK 27.12.2012
+      END;
+    END;
+
+    PROCEDURE ReBuildTriggerAndSendWithADO@5407662(Database_P@5407620 : Text[250];TableNo_P@5407621 : Integer;Company_P@5407622 : Text[250];SourceCompany_P@5407634 : Text[250];RebuildOnly_P@5407625 : Boolean;ReadUncommitted_P@5407624 : Boolean);
+    VAR
+      MasterDataRelationHead_LT@5407629 : Record 5407625;
+      SQLString_L@5407623 : Text[1024];
+      Text001_L@5407631 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+    BEGIN
+      // BEDAV RK 27.12.2012...
+      MasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P);
+
+      IF ReadUncommitted_P THEN
+        SQLString_L := 'set transaction isolation level read uncommitted;';  // NAV sperrt wichtige Tabellen
+
+      SQLString_L := SQLString_L + 'EXEC [dbo].[CreateTrigger] ' +
+                     '@LinkedServer = ''' + MasterDataRelationHead_LT."Linked Server" + ''',' +
+                     '@SourceCompany = ''' + SourceCompany_P + ''',' +
+                     '@Database = ''' + Database_P + ''',' +
+                     '@DestCompany = ''' + Company_P + ''',' +
+                     '@TableName = ''' + MasterDataRelationHead_LT."Table Name" + ''',' +
+                     '@TableNo = ' + FORMAT(TableNo_P) + ',' +
+                     '@UpdateTriggerOnly = ' + FORMAT(RebuildOnly_P,1,2);
+
+      SQLCommand_ADO(SQLString_L,FALSE);
+    END;
+
+    PROCEDURE ReBuildOwnSubstitution@5407636(Database_P@5407620 : Text[250];TableName_P@5407621 : Text;TableNo_P@5407624 : Integer;Company_P@5407622 : Text[250];RebuildOnly_P@5407625 : Boolean);
+    VAR
+      SQLTriggerControl_LT@5407623 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('REBUILDOWNSUBSTITUTION');
+      SQLTriggerControl_LT.OnOff := RebuildOnly_P;
+      SQLTriggerControl_LT.Param_Text := Database_P;
+      SQLTriggerControl_LT.Param_Text2 := Company_P;
+      SQLTriggerControl_LT.Param_Text3 := TableName_P;
+      SQLTriggerControl_LT.Param_Int := TableNo_P;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE CheckCreateTrigger@5407633(OnOff_P@5407620 : Boolean;AutoSwitchOn_P@5407621 : Boolean);
+    VAR
+      SQLTriggerControl_LT@5407622 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('CHECKCREATETRIGGER');
+      SQLTriggerControl_LT.OnOff := OnOff_P;
+      SQLTriggerControl_LT.AutoSwitchOn := AutoSwitchOn_P;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE CreateTriggerInfo@5407634(GetStatusOnly_P@5407621 : Boolean);
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('CREATETRIGGERINFO');
+      SQLTriggerControl_LT.OnOff := GetStatusOnly_P;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+      COMMIT;
+    END;
+
+    PROCEDURE SwitchTrigger@5407635(No_P@5407620 : Integer);
+    VAR
+      SQLTriggerControl_LT@5407623 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('SWITCHTRIGGER');
+      SQLTriggerControl_LT.Param_Int := No_P;
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE SwitchAndRebuild@5407647(OnOff_P@5407620 : Boolean;Rebuild_P@5407622 : Boolean);
+    VAR
+      SQLTriggerControl_LT@5407621 : Record 5407620;
+    BEGIN
+      //BEDAV-GH 17.08.2015..
+      SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+      SQLTriggerControl_LT.GET('ALL (NO AUTOSWITCHON)');
+      SQLTriggerControl_LT.OnOff := OnOff_P;
+
+      IF Rebuild_P THEN
+        SQLTriggerControl_LT.Param_Int := 1
+      ELSE
+        SQLTriggerControl_LT.Param_Int := 0;
+
+      SQLTriggerControl_LT.MODIFY(TRUE);
+    END;
+
+    PROCEDURE InitValues@5407637(VAR RecRef_P@5407622 : RecordRef);
+    VAR
+      RecRef_L@5407628 : RecordRef;
+      FieldRef_L@5407627 : FieldRef;
+      MasterDataRelation_LT@5407626 : Record 5407623;
+      Database_LT@5407625 : Record 2000000048;
+      MasterDataRelationHead_LT@5407632 : Record 5407625;
+      ExtRecRef_L@5407621 : RecordRef;
+      ExtFieldRef_L@5407620 : FieldRef;
+      RecID_L@5407631 : RecordID;
+    BEGIN
+      // befüllt Felder Mandantentabellen welche in Tabelle "Master Data Relation" Felder "Init Value" true sind
+      RecID_L := RecRef_P.RECORDID;
+
+      Database_LT.RESET;
+      Database_LT.SETRANGE("My Database",TRUE);
+      Database_LT.FINDFIRST;
+
+      MasterDataRelationHead_LT.RESET;
+      MasterDataRelationHead_LT.SETRANGE(Database,Database_LT."Database Name");
+      MasterDataRelationHead_LT.SETRANGE("Table No.",RecID_L.TABLENO);
+      MasterDataRelationHead_LT.SETRANGE("Source Company",COMPANYNAME);
+
+      IF NOT MasterDataRelationHead_LT.ISEMPTY THEN BEGIN
+        MasterDataRelation_LT.RESET;
+        MasterDataRelation_LT.SETRANGE(Database,Database_LT."Database Name");
+        MasterDataRelation_LT.SETRANGE("Table No.",RecID_L.TABLENO);
+        MasterDataRelation_LT.SETRANGE("Initial Field",TRUE);
+        MasterDataRelation_LT.SETFILTER("Field No.",'<>0');
+
+        IF NOT MasterDataRelation_LT.ISEMPTY THEN BEGIN
+          MasterDataRelationHead_LT.FINDSET(TRUE,FALSE);
+          REPEAT
+            MasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_LT.Company);
+            IF NOT MasterDataRelation_LT.ISEMPTY THEN BEGIN
+              MasterDataRelation_LT.FINDSET(TRUE,FALSE);
+
+              ExtRecRef_L.OPEN(RecID_L.TABLENO,FALSE,MasterDataRelationHead_LT.Company);
+
+              IF ExtRecRef_L.GET(RecID_L) AND RecRef_L.GET(RecID_L) THEN BEGIN
+
+                REPEAT
+                  // hole aus Ursprungstabelle den zu schreibenden Wert
+                  FieldRef_L := RecRef_L.FIELD(MasterDataRelation_LT."Field No.");
+
+                  // hole Feld aus Zielmandanten
+                  ExtFieldRef_L := ExtRecRef_L.FIELD(MasterDataRelation_LT."Field No.");
+
+                  // schreibe Wert aus Ursprung auf Zielmandanten
+                  ExtFieldRef_L.VALUE(FieldRef_L.VALUE);
+                UNTIL MasterDataRelation_LT.NEXT = 0;
+                ExtRecRef_L.MODIFY;
+
+              END;
+            END;
+          UNTIL MasterDataRelationHead_LT.NEXT = 0;
+        END;
+      END
+    END;
+
+    PROCEDURE NonInitValuesChanged@5407638(VAR xRecRef_P@5407621 : RecordRef;VAR RecRef_P@5407622 : RecordRef;DestCompany_P@5407628 : Text[30]) : Boolean;
+    VAR
+      MasterDataRelation_LT@5407627 : Record 5407623;
+      Database_LT@5407626 : Record 2000000048;
+      MasterDataRelationHead_LT@5407625 : Record 5407625;
+      xRecFieldRef_L@5407624 : FieldRef;
+      RecFieldRef_L@5407623 : FieldRef;
+      RecID_L@5407620 : RecordID;
+    BEGIN
+      // true wenn sich Felder mit "Init Value" = false geändert haben
+      RecID_L := RecRef_P.RECORDID;
+
+      Database_LT.SETRANGE("My Database",TRUE);
+      Database_LT.FINDFIRST;
+
+      MasterDataRelation_LT.RESET;
+      MasterDataRelation_LT.SETRANGE(Database,Database_LT."Database Name");
+      MasterDataRelation_LT.SETRANGE("Table No.",RecID_L.TABLENO);
+      MasterDataRelation_LT.SETRANGE("Initial Field",FALSE);
+      MasterDataRelation_LT.SETFILTER("Field No.",'<>0');
+
+      IF NOT MasterDataRelation_LT.ISEMPTY THEN BEGIN
+        MasterDataRelationHead_LT.FINDSET(TRUE,FALSE);
+
+        MasterDataRelation_LT.SETRANGE(Company,DestCompany_P);
+        IF NOT MasterDataRelation_LT.ISEMPTY THEN BEGIN
+          MasterDataRelation_LT.FINDSET(TRUE,FALSE);
+
+           REPEAT
+             RecFieldRef_L := RecRef_P.FIELD(MasterDataRelation_LT."Field No.");
+             xRecFieldRef_L := xRecRef_P.FIELD(MasterDataRelation_LT."Field No.");
+
+             IF xRecFieldRef_L.VALUE <> RecFieldRef_L.VALUE THEN
+                EXIT(TRUE);
+           UNTIL MasterDataRelation_LT.NEXT = 0;
+         END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CopyFieldsToExistingCompanies@5407641(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataRelationHead_LT@5407625 : Record 5407625;
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      Window_L@5407622 : Dialog;
+      LastDatabase_L@5407626 : Text[50];
+      Text001_L@5407627 : TextConst 'DEU=Ausgewählte Felder in alle Mandanten mit einer Relation zu Tabelle %1 kopieren?;ENU=Copy selected fields to each company related to table %1?';
+      NeedRebuild_L@5407621 : Boolean;
+    BEGIN
+      // RK 13.07.2012...
+      IF MasterDataRelation_PT.FINDFIRST THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_PT."Table Name") THEN BEGIN
+          MasterDataRelationHead_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+          MasterDataRelationHead_LT.SETCURRENTKEY(Database,Company);
+
+          Count_L := MasterDataRelationHead_LT.COUNT;
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          // loop über alle Mandanten, die die gleiche tabelle haben
+          IF MasterDataRelationHead_LT.FINDSET THEN BEGIN
+            REPEAT
+              // keine Duplikate im Company Name
+              IF  ((MasterDataRelationHead_LT.Database <> MasterDataRelation_PT.Database) OR
+                  (MasterDataRelationHead_LT.Company <> MasterDataRelation_PT.Company)) THEN BEGIN
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+
+                SwitchSQLTriggerOff;
+                IF (MasterDataRelationHead_LT.Database <> LastDatabase_L) AND
+                   (MasterDataRelationHead_LT.Database <> MasterDataRelation_PT.Database) THEN BEGIN
+                  LastDatabase_L := MasterDataRelationHead_LT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,MasterDataRelationHead_LT.Database,
+                                                          MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT, MasterDataRelationHead_LT.Database,
+                                                          MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Linked Server",FALSE);
+                  CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                END;
+                SwitchSQLTriggerOn;
+                IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                  MasterDataRelation_PT.CALCFIELDS("Source Company");
+                  ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                        MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",FALSE);
+                END;
+                Index_L := Index_L + 1;
+              END;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataRelationHead_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CopyFieldsToAllCompanies@5407643(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      Window_L@5407622 : Dialog;
+      MasterDataCompany_LT@5407621 : Record 5407632;
+      LastDatabase_L@5407626 : Text[50];
+      Text001_L@5407627 : TextConst 'DEU=Ausgewählte Felder in alle Mandanten kopieren?;ENU=Copy selected fields to each company?';
+      NeedRebuild_L@5407625 : Boolean;
+    BEGIN
+      // RK 22.02.2012 alle Mandanten, nicht nur welche eine Relation besitzen
+      // RK 13.07.2012...
+      IF MasterDataRelation_PT.FINDFIRST THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_PT."Table Name") THEN BEGIN
+
+          Count_L := MasterDataCompany_LT.COUNT - 2;
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          // loop über alle Mandanten
+          IF MasterDataCompany_LT.FINDSET THEN BEGIN
+            REPEAT
+              // keine Duplikate im Company Name und nicht der Stammdatenmandant
+              IF ((MasterDataCompany_LT.Database <> MasterDataRelation_PT.Database) OR
+                  (MasterDataCompany_LT.Name <> MasterDataRelation_PT.Company)) AND
+                  (MasterDataCompany_LT.Name <> COMPANYNAME) THEN BEGIN
+
+                SwitchSQLTriggerOff;
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                IF (MasterDataCompany_LT.Database <> LastDatabase_L) AND
+                   (MasterDataCompany_LT.Database <> MasterDataRelation_PT.Database) THEN BEGIN
+                  LastDatabase_L := MasterDataCompany_LT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,MasterDataCompany_LT.Database,MasterDataCompany_LT.Name,
+                                                          MasterDataCompany_LT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,MasterDataCompany_LT.Database,MasterDataCompany_LT.Name,
+                                                          MasterDataCompany_LT."Linked Server",FALSE);
+                  CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                END;
+
+                SwitchSQLTriggerOn;
+                IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                  MasterDataRelation_PT.CALCFIELDS("Source Company");
+                  ReBuildTriggerAndSend(MasterDataCompany_LT.Database,MasterDataRelation_PT."Table No.",
+                                        MasterDataCompany_LT.Name,MasterDataRelation_PT."Source Company",FALSE);
+                END;
+                Index_L := Index_L + 1;
+              END;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataCompany_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE DeleteFieldsInAllCompanies@5407642(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataRelation_LT@5407626 : Record 5407623;
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      Window_L@5407622 : Dialog;
+      MasterDataRelationHead_LT@5407621 : Record 5407625;
+      Text001_L@5407625 : TextConst 'DEU=Ausgewählte Felder in %1 in allen Mandanten löschen?;ENU=Delete selected fields in %1 in all companies?';
+      Text002_L@5407627 : TextConst 'DEU=Die vorhandenen Substitutionen werden gelöscht. Möchten sie Fortfahren?;ENU=Existing substitutions will be deleted. Do you want to continue?';
+    BEGIN
+      // RK 13.07.2012
+      IF MasterDataRelation_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_PT."Table Name") THEN BEGIN
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          // Filterung für Fields erstellen
+
+          REPEAT
+            IF MasterDataRelation_LT.GETFILTER("Field No.") = '' THEN BEGIN
+              MasterDataRelation_LT.SETFILTER("Field No.",FORMAT(MasterDataRelation_PT."Field No."))
+            END ELSE BEGIN
+              MasterDataRelation_LT.SETFILTER("Field No.",MasterDataRelation_LT.GETFILTER("Field No.") +
+                                                           '|' +
+                                                          FORMAT(MasterDataRelation_PT."Field No."));
+            END;
+          UNTIL MasterDataRelation_PT.NEXT = 0;
+
+          // RK 22.01.2014...
+          IF CheckForSubstitution(MasterDataRelation_PT) THEN
+            IF NOT CONFIRM(Text002_L,TRUE) THEN
+              EXIT;
+          // ...RK 22.01.2014
+
+          MasterDataRelation_PT.CALCFIELDS("Source Company");
+          MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+          MasterDataRelationHead_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+          MasterDataRelationHead_LT.SETRANGE("Source Company",MasterDataRelation_PT."Source Company");
+
+          // In Companies löschen
+          IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            Count_L := MasterDataRelationHead_LT.COUNT;
+            REPEAT
+              MasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_LT.Company);
+              MasterDataRelation_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+              IF NOT MasterDataRelation_LT.ISEMPTY THEN BEGIN
+                MasterDataRelation_LT.DeleteNoRebuild();
+                ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                      MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",TRUE);
+              END;
+              Index_L := Index_L + 1;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataRelationHead_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+          // ...RK 13.07.2012
+        END;
+      END;
+    END;
+
+    PROCEDURE CloneFieldsToExistingCompanies@5407745(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataRelation_LT@1117300005 : Record 5407623;
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      Window_L@5407622 : Dialog;
+      LastDatabase_L@5407621 : Text[50];
+      MasterDataRelationHead_LT@5407626 : Record 5407625;
+      Text001_L@5407627 : TextConst 'DEU=Ausgewählte Felder in alle Mandanten mit einer Relation zu Tabelle %1 klonen?;ENU=Clone selected fields to each company related to table %1?';
+      NeedRebuild_L@5407628 : Boolean;
+      Text002_L@5407629 : TextConst 'DEU=Die vorhandenen Substitutionen werden überschrieben. Möchten sie Fortfahren?;ENU=Existing substitutions will be overwritten. Do you want to continue?';
+    BEGIN
+      // RK 13.07.2012...
+      IF MasterDataRelation_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_PT."Table Name") THEN BEGIN
+          // RK 22.01.2014...
+          IF CheckForSubstitution(MasterDataRelation_PT) THEN
+            IF NOT CONFIRM(Text002_L,TRUE) THEN
+              EXIT;
+          // ...RK 22.01.2014
+
+          // auf table filtern u Company sortieren
+          MasterDataRelationHead_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+          MasterDataRelationHead_LT.SETCURRENTKEY(Database,Company);
+
+          Count_L := MasterDataRelationHead_LT.COUNT - 1;
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            REPEAT
+              // keine Duplikate im Company Name
+              IF  ((MasterDataRelationHead_LT.Database <> MasterDataRelation_PT.Database) OR
+                  (MasterDataRelationHead_LT.Company <> MasterDataRelation_PT.Company)) THEN BEGIN
+                // löschen vorhandener Einträge (= Unterschied zu Copy)
+                MasterDataRelation_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+                MasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_LT.Company);
+                MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+                MasterDataRelation_LT.DeleteNoRebuild();
+
+                SwitchSQLTriggerOff;
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                IF (MasterDataRelationHead_LT.Database <> LastDatabase_L) AND
+                   (MasterDataRelationHead_LT.Database <> MasterDataRelation_PT.Database) THEN BEGIN
+                  LastDatabase_L := MasterDataRelationHead_LT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,MasterDataRelationHead_LT.Database,
+                                                          MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT, MasterDataRelationHead_LT.Database,
+                                                          MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Linked Server",FALSE);
+                  CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                END;
+
+                SwitchSQLTriggerOn;
+                IF NeedRebuild_L THEN  // RK 28.11.2013
+                  ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                        MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",FALSE);
+
+                Index_L := Index_L + 1;
+              END;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataRelationHead_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CloneFieldsToAllCompanies@5407686(VAR MasterDataRelation_PT@5407627 : Record 5407623);
+    VAR
+      Index_L@5407626 : Integer;
+      Count_L@5407625 : Integer;
+      Window_L@5407624 : Dialog;
+      MasterDataRelation_LT@5407623 : Record 5407623;
+      MasterDataCompany_LT@5407621 : Record 5407632;
+      MasterDataRelationHead_LT@5407620 : Record 5407625;
+      Text001_L@5407622 : TextConst 'DEU=Ausgewählte Felder in alle Mandanten klonen?;ENU=Clone selected fields to each company?';
+      LastDatabase_L@5407628 : Text[50];
+      NeedRebuild_L@5407629 : Boolean;
+      Text002_L@5407630 : TextConst 'DEU=Die vorhandenen Substitutionen werden überschrieben. Möchten sie Fortfahren?;ENU=Existing substitutions will be overwritten. Do you want to continue?';
+    BEGIN
+      // RK 22.02.2012 alle Mandanten, nicht nur welche eine Relation besitzen
+      // RK 13.07.2012...
+      IF MasterDataRelation_PT.FINDFIRST THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_PT."Table Name") THEN BEGIN
+          // RK 22.01.2014...
+          IF CheckForSubstitution(MasterDataRelation_PT) THEN
+            IF NOT CONFIRM(Text002_L,TRUE) THEN
+              EXIT;
+          // ...RK 22.01.2014
+
+          MasterDataRelation_PT.CALCFIELDS("Source Company");
+          Count_L := MasterDataCompany_LT.COUNT - 2;
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          // loop über alle Mandanten
+          IF MasterDataCompany_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              // keine Duplikate im Company Name
+              IF  ((MasterDataCompany_LT.Database <> MasterDataRelation_PT.Database) OR
+                  (MasterDataCompany_LT.Name <> MasterDataRelation_PT.Company)) AND
+                  (MasterDataCompany_LT.Name <> COMPANYNAME) THEN BEGIN
+                // löschen vorhandener Einträge (= Unterschied zu Copy)
+                MasterDataRelation_LT.SETRANGE(Database,MasterDataCompany_LT.Database);
+                MasterDataRelation_LT.SETRANGE(Company,MasterDataCompany_LT.Name);
+                MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+                MasterDataRelation_LT.DeleteNoRebuild();
+
+                SwitchSQLTriggerOff;
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                IF (MasterDataCompany_LT.Database <> LastDatabase_L) AND
+                   (MasterDataCompany_LT.Database <> MasterDataRelation_PT.Database) THEN BEGIN
+                  LastDatabase_L := MasterDataCompany_LT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,MasterDataCompany_LT.Database,MasterDataCompany_LT.Name,
+                                                          MasterDataCompany_LT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,MasterDataCompany_LT.Database,MasterDataCompany_LT.Name,
+                                                          MasterDataCompany_LT."Linked Server",FALSE);
+                  CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                END;
+                SwitchSQLTriggerOn;
+
+                IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                  MasterDataRelation_PT.CALCFIELDS("Source Company");
+                  ReBuildTriggerAndSend(MasterDataCompany_LT.Database,MasterDataRelation_PT."Table No.",
+                                        MasterDataCompany_LT.Name,MasterDataRelation_PT."Source Company",FALSE);
+                END;
+                Index_L := Index_L + 1;
+              END;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataCompany_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CopyTableToCompanies@5407644(Database_P@5407620 : Text[50];Company_P@5407621 : Text[50];TableNo_P@5407622 : Integer);
+    VAR
+      MasterDataRelation_LT@5407625 : Record 5407623;
+      TmpMasterDataCompany_LTT@5407624 : TEMPORARY Record 5407632;
+      MasterDataCompany_LT@5407633 : Record 5407632;
+      InsMasterDataRelationHead_LT@5407631 : Record 5407625;
+      MasterDataRelationHead_LT@5407630 : Record 5407625;
+      MasterDataCompany_LP@5407623 : Page 5407637;
+      Index_L@5407628 : Integer;
+      Count_L@5407627 : Integer;
+      Window_L@5407626 : Dialog;
+      LastDatabase_L@5407629 : Text[50];
+      Text001_L@5407632 : TextConst 'DEU=Einstellungen in gewählte Mandanten kopieren?;ENU=Copy settings to selected companies?';
+      NeedRebuild_L@5407641 : Boolean;
+    BEGIN
+      // RK 13.07.2012...
+      MasterDataRelation_LT.SETRANGE(Database,Database_P);
+      MasterDataRelation_LT.SETRANGE(Company,Company_P);
+      MasterDataRelation_LT.SETRANGE("Table No.",TableNo_P);
+      MasterDataCompany_LT.SETRANGE("Master Data Company",FALSE);
+      MasterDataCompany_LP.SETTABLEVIEW(MasterDataCompany_LT);
+      InsMasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P);  // BEDAV RK 15.10.2013
+
+      IF MasterDataRelation_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+
+      // BEDAV-GH 04.06.2015..
+      //  IF MasterDataCompany_LP.RUNMODAL = ACTION::OK THEN BEGIN
+        MasterDataCompany_LP.LOOKUPMODE(TRUE);
+        IF MasterDataCompany_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+      // ..BEDAV-GH 04.06.2015
+          MasterDataCompany_LP.GetMarkedCompanies(TmpMasterDataCompany_LTT);
+          IF TmpMasterDataCompany_LTT.FINDSET(FALSE,FALSE) THEN BEGIN
+            IF CONFIRM(Text001_L,TRUE) THEN BEGIN
+              Count_L := TmpMasterDataCompany_LTT.COUNT;
+              Index_L := 0;
+              Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+              // loop über gewählte Mandanten
+              REPEAT
+                IF (TmpMasterDataCompany_LTT.Name <> COMPANYNAME) OR (TmpMasterDataCompany_LTT.Database <> Database_P) THEN BEGIN
+                  // BEDAV RK 15.10.2013...
+                  IF NOT MasterDataRelationHead_LT.GET(TmpMasterDataCompany_LTT.Name,TableNo_P,TmpMasterDataCompany_LTT.Database) THEN BEGIN
+                    InsMasterDataRelationHead_LT.Database := TmpMasterDataCompany_LTT.Database;
+                    InsMasterDataRelationHead_LT.Company := TmpMasterDataCompany_LTT.Name;
+                    InsMasterDataRelationHead_LT.INSERT(TRUE);
+                  END;
+                  // ...BEDAV RK 15.10.2013
+
+                  SwitchSQLTriggerOff;
+                  // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                  IF (TmpMasterDataCompany_LTT.Database <> LastDatabase_L) AND (TmpMasterDataCompany_LTT.Database <> Database_P) THEN BEGIN
+                    LastDatabase_L := TmpMasterDataCompany_LTT.Database;
+                    NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,TmpMasterDataCompany_LTT.Database,
+                                                            TmpMasterDataCompany_LTT.Name,TmpMasterDataCompany_LTT."Linked Server",FALSE);
+                  END ELSE BEGIN
+                    CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                    NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,TmpMasterDataCompany_LTT.Database,
+                                                            TmpMasterDataCompany_LTT.Name,TmpMasterDataCompany_LTT."Linked Server",FALSE);
+                    CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                  END;
+
+                  SwitchSQLTriggerOn;
+                  IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                    MasterDataRelation_LT.CALCFIELDS("Source Company");
+                    ReBuildTriggerAndSend(TmpMasterDataCompany_LTT.Database,TableNo_P,
+                                          TmpMasterDataCompany_LTT.Name,MasterDataRelation_LT."Source Company",FALSE);
+                  END;
+                END;
+
+                Index_L := Index_L + 1;
+                IF Count_L <> 0 THEN
+                  Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+              UNTIL TmpMasterDataCompany_LTT.NEXT = 0;
+              Window_L.CLOSE;
+            END;
+          END;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CopyFieldsToCompanies@5407649(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      Index_L@5407626 : Integer;
+      Count_L@5407625 : Integer;
+      Window_L@5407624 : Dialog;
+      TmpMasterDataCompany_LTT@5407622 : TEMPORARY Record 5407632;
+      Text001_L@5407627 : TextConst 'DEU=Ausgewählte Felder in %1 auf alle Mandanten kopieren?;ENU=Copy selected fields to each company?';
+      LastDatabase_L@5407628 : Text[50];
+      MasterDataCompany_LP@5407621 : Page 5407637;
+      MasterDataCompany_LT@5407630 : Record 5407632;
+      NeedRebuild_L@5407623 : Boolean;
+    BEGIN
+      // RK 13.07.2012...
+      MasterDataCompany_LT.SETRANGE("Master Data Company",FALSE);
+      MasterDataCompany_LP.SETTABLEVIEW(MasterDataCompany_LT);
+
+      IF MasterDataRelation_PT.FINDFIRST THEN BEGIN
+      // BEDAV-GH 04.06.2015..
+      // IF MasterDataCompany_LP.RUNMODAL = ACTION::OK THEN BEGIN
+        MasterDataCompany_LP.LOOKUPMODE(TRUE);
+        IF MasterDataCompany_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+      // ..BEDAV-GH 04.06.2015
+          MasterDataCompany_LP.GetMarkedCompanies(TmpMasterDataCompany_LTT);
+          IF TmpMasterDataCompany_LTT.FINDSET THEN BEGIN
+            Count_L := TmpMasterDataCompany_LTT.COUNT;
+            Index_L := 0;
+            Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+             // loop über gewählte Mandanten
+            REPEAT
+              IF (TmpMasterDataCompany_LTT.Name <> COMPANYNAME) OR
+                 (TmpMasterDataCompany_LTT.Database <> MasterDataRelation_PT.Database) THEN BEGIN
+
+                SwitchSQLTriggerOff;
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                IF (TmpMasterDataCompany_LTT.Database <> LastDatabase_L) AND
+                   (TmpMasterDataCompany_LTT.Database <> MasterDataRelation_PT.Database) THEN BEGIN
+                  LastDatabase_L := TmpMasterDataCompany_LTT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,TmpMasterDataCompany_LTT.Database,
+                                                          TmpMasterDataCompany_LTT.Name,TmpMasterDataCompany_LTT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_PT,TmpMasterDataCompany_LTT.Database,
+                                                          TmpMasterDataCompany_LTT.Name,TmpMasterDataCompany_LTT."Linked Server",FALSE);
+                  CheckCreateTrigger(TRUE,FALSE); //RK 28.11.2013
+                END;
+                SwitchSQLTriggerOn;
+                IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                  MasterDataRelation_PT.CALCFIELDS("Source Company");
+                  ReBuildTriggerAndSend(TmpMasterDataCompany_LTT.Database,MasterDataRelation_PT."Table No.",
+                                        TmpMasterDataCompany_LTT.Name,MasterDataRelation_PT."Source Company",FALSE);
+                END;
+              END;
+
+              Index_L := Index_L + 1;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL TmpMasterDataCompany_LTT.NEXT = 0;
+
+            Window_L.CLOSE;
+          END;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CloneTableToExistingCompanies@5407703(Database_P@5407622 : Text[50];Company_P@5407621 : Text[50];TableNo_P@5407620 : Integer);
+    VAR
+      MasterDataRelation_LT@5407628 : Record 5407623;
+      Index_L@5407627 : Integer;
+      Count_L@5407626 : Integer;
+      Window_L@5407625 : Dialog;
+      DelMasterDataRelation_LT@5407624 : Record 5407623;
+      MasterDataRelationHead_LT@5407623 : Record 5407625;
+      LastDatabase_L@5407629 : Text[50];
+      Text001_L@5407630 : TextConst 'DEU=Einstellungen in alle Mandanten mit einer Relation zu Tabelle %1 klonen?;ENU=Clone settings to each company related to table %1 ?';
+      InsMasterDataRelationHead_LT@5407640 : Record 5407625;
+      NeedRebuild_L@5407631 : Boolean;
+      Text002_L@5407632 : TextConst 'DEU=Die vorhandenen Substitutionen werden überschrieben. Möchten sie fortfahren?;ENU=Existing substitutions will be overwritten. Do you want to continue?';
+    BEGIN
+      // RK 13.07.2012...
+      MasterDataRelation_LT.SETRANGE(Database,Database_P);
+      MasterDataRelation_LT.SETRANGE(Company,Company_P);
+      MasterDataRelation_LT.SETRANGE("Table No.",TableNo_P);
+      InsMasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P);  // BEDAV RK 15.10.2013
+
+      IF MasterDataRelation_LT.FIND('-') THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_LT."Table Name") THEN BEGIN
+          // RK 22.01.2014...
+          IF CheckForSubstitution(MasterDataRelation_LT) THEN
+            IF NOT CONFIRM(Text002_L,TRUE) THEN
+              EXIT;
+          // ...RK 22.01.2014
+
+          // auf table filtern u Company sortieren
+          MasterDataRelationHead_LT.SETRANGE("Table No.",TableNo_P);
+          MasterDataRelationHead_LT.SETCURRENTKEY(Database,Company);
+
+          Count_L := MasterDataRelationHead_LT.COUNT -1;
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          IF MasterDataRelationHead_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+            REPEAT
+              // keine Duplikate im Company Name
+              IF  ((MasterDataRelationHead_LT.Database <> Database_P) OR
+                  (MasterDataRelationHead_LT.Company <> Company_P)) THEN BEGIN
+                // löschen vorhandener Einträge (= Unterschied zu Copy)
+                DelMasterDataRelation_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+                DelMasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_LT.Company);
+                DelMasterDataRelation_LT.SETRANGE("Table No.",TableNo_P);
+                DelMasterDataRelation_LT.DeleteNoRebuild();
+
+                // BEDAV RK 15.10.2013...
+                InsMasterDataRelationHead_LT.Database := MasterDataRelationHead_LT.Database;
+                InsMasterDataRelationHead_LT.Company := MasterDataRelationHead_LT.Company;
+                MasterDataRelationHead_LT.DELETE;
+                InsMasterDataRelationHead_LT.INSERT(TRUE);
+                // ...BEDAV RK 15.10.2013
+
+                SwitchSQLTriggerOff;
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                IF (MasterDataRelationHead_LT.Database <> LastDatabase_L) AND
+                   (MasterDataRelationHead_LT.Database <> Database_P) THEN BEGIN
+                  LastDatabase_L := MasterDataRelationHead_LT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,InsMasterDataRelationHead_LT.Database,
+                                                          InsMasterDataRelationHead_LT.Company,InsMasterDataRelationHead_LT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT, InsMasterDataRelationHead_LT.Database,
+                                                          InsMasterDataRelationHead_LT.Company,InsMasterDataRelationHead_LT."Linked Server", FALSE);
+                  CheckCreateTrigger(TRUE,FALSE);  // RK 28.11.2013
+                END;
+                SwitchSQLTriggerOn;
+                IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                  MasterDataRelation_LT.CALCFIELDS("Source Company");
+                  ReBuildTriggerAndSend(InsMasterDataRelationHead_LT.Database,InsMasterDataRelationHead_LT."Table No.",
+                                        InsMasterDataRelationHead_LT.Company,InsMasterDataRelationHead_LT."Source Company",FALSE);
+                END;
+                Index_L := Index_L + 1;
+              END;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataRelationHead_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CloneTableToAllCompanies@5407646(Database_P@5407622 : Text[50];Company_P@5407621 : Text[50];TableNo_P@5407620 : Integer);
+    VAR
+      Index_L@5407629 : Integer;
+      Count_L@5407628 : Integer;
+      Window_L@5407627 : Dialog;
+      MasterDataRelation_LT@5407626 : Record 5407623;
+      DelMasterDataRelation_LT@5407625 : Record 5407623;
+      MasterDataCompany_LT@5407624 : Record 5407632;
+      LastDatabase_L@5407630 : Text[50];
+      Text001_L@5407631 : TextConst 'DEU=Einstellungen in alle Mandanten klonen?;ENU=Clone settings to each company?';
+      InsMasterDataRelationHead_LT@5407634 : Record 5407625;
+      DelMasterDataRelationHead_LT@5407635 : Record 5407625;
+      NeedRebuild_L@5407633 : Boolean;
+      Text002_L@5407632 : TextConst 'DEU=Die vorhandenen Substitutionen werden überschrieben. Möchten sie Fortfahren?;ENU=Existing substitutions will be overwritten. Do you want to continue?';
+    BEGIN
+      // RK 22.02.2012 alle Mandanten, nicht nur welche eine Relation besitzen
+      // RK 13.07.2012...
+      MasterDataRelation_LT.SETRANGE(Database,Database_P);
+      MasterDataRelation_LT.SETRANGE(Company,Company_P);
+      MasterDataRelation_LT.SETRANGE("Table No.",TableNo_P);
+      InsMasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P);  // BEDAV RK 15.10.2013
+
+      IF MasterDataRelation_LT.FIND('-') THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_LT."Table Name") THEN BEGIN
+          // RK 22.01.2014...
+          IF CheckForSubstitution(MasterDataRelation_LT) THEN
+            IF NOT CONFIRM(Text002_L,TRUE) THEN
+              EXIT;
+          // ...RK 22.01.2014
+
+          // Auswahl zum Filter
+          Count_L := MasterDataCompany_LT.COUNT - 2;
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          // loop über alle Mandanten
+          IF MasterDataCompany_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            REPEAT
+              // keine Duplikate im Company Name
+              IF  ((MasterDataCompany_LT.Database <> Database_P) OR
+                  (MasterDataCompany_LT.Name <> Company_P)) AND
+                  (MasterDataCompany_LT.Name <> COMPANYNAME) THEN BEGIN
+                // löschen vorhandener Einträge (= Unterschied zu Copy)
+
+
+                DelMasterDataRelation_LT.SETRANGE(Database,MasterDataCompany_LT.Database);
+                DelMasterDataRelation_LT.SETRANGE(Company,MasterDataCompany_LT.Name);
+                DelMasterDataRelation_LT.SETRANGE("Table No.",TableNo_P);
+                DelMasterDataRelation_LT.DeleteNoRebuild();
+
+                // BEDAV RK 15.10.2013...
+                IF DelMasterDataRelationHead_LT.GET(MasterDataCompany_LT.Name,TableNo_P,MasterDataCompany_LT.Database) THEN
+                  DelMasterDataRelationHead_LT.DELETE;
+                InsMasterDataRelationHead_LT.Database := MasterDataCompany_LT.Database;
+                InsMasterDataRelationHead_LT.Company := MasterDataCompany_LT.Name;
+                InsMasterDataRelationHead_LT.INSERT(TRUE);
+                // ...BEDAV RK 15.10.2013
+
+                SwitchSQLTriggerOff;
+                // wenn andere Datenbank 1x Checkroutine vom Relationtrigger nötig
+                IF (MasterDataCompany_LT.Database <> LastDatabase_L) AND (MasterDataCompany_LT.Database <> Database_P) THEN BEGIN
+                  LastDatabase_L := MasterDataCompany_LT.Database;
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,MasterDataCompany_LT.Database,MasterDataCompany_LT.Name,
+                                                          MasterDataCompany_LT."Linked Server",FALSE);
+                END ELSE BEGIN
+                  CheckCreateTrigger(FALSE,FALSE);  // RK 28.11.2013
+                  NeedRebuild_L := InsertRecordsToCompany(MasterDataRelation_LT,MasterDataCompany_LT.Database,MasterDataCompany_LT.Name,
+                                                          MasterDataCompany_LT."Linked Server",FALSE);
+                  CheckCreateTrigger(TRUE,FALSE); // RK 28.11.2013
+                END;
+                SwitchSQLTriggerOn;
+
+                IF NeedRebuild_L THEN BEGIN  // RK 28.11.2013
+                  MasterDataRelation_LT.CALCFIELDS("Source Company");
+                  ReBuildTriggerAndSend(MasterDataCompany_LT.Database,TableNo_P,MasterDataCompany_LT.Name,MasterDataRelation_LT."Source Company",FALSE);
+                END;
+                Index_L := Index_L + 1;
+              END;
+
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+
+            UNTIL MasterDataCompany_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+        END;
+      END;
+      // ...RK 13.07.2012
+    END;
+
+    PROCEDURE CreateAllFields@5407706(VAR MasterDataRelationHead_PT@5407620 : Record 5407625);
+    VAR
+      Fields_LT@5407636 : Record 2000000041;
+      MasterDataRelation_LT@5407625 : Record 5407623;
+      Window_L@5407623 : Dialog;
+      Index_L@5407622 : Integer;
+      Count_L@5407621 : Integer;
+      Text001_L@5407624 : TextConst 'DEU=Alle Felder für Mandant %1 in Tabelle %2 eintragen?;ENU=Create all fields for company %1 into table %2?';
+      Text002_L@5407637 : TextConst 'DEU=Kein übereinstimmendes Feld (%1) in der Zieltabelle gefunden.;ENU=No matching field (%1) found in destination table.';
+      TypeMatch_L@5407638 : Boolean;
+      DoInsert_L@5407639 : Boolean;
+    BEGIN
+      IF ((MasterDataRelationHead_PT.Company <> '') AND (MasterDataRelationHead_PT."Table Name" <> '')) THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelationHead_PT.Company,MasterDataRelationHead_PT."Table Name") THEN BEGIN
+          Fields_LT.SETRANGE(TableNo,MasterDataRelationHead_PT."Table No.");
+          Fields_LT.SETRANGE(Class,Fields_LT.Class::Normal);
+          Fields_LT.SETRANGE(Enabled,TRUE);  // RK 19.09.2014
+
+          MasterDataRelation_LT.SETRANGE(Database,MasterDataRelationHead_PT.Database);
+          MasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_PT.Company);
+          MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelationHead_PT."Table No.");
+
+          IF NOT MasterDataRelationHead_PT."BLOB transmit" THEN
+            Fields_LT.SETFILTER(Fields_LT.Type,'<> %1',Fields_LT.Type::BLOB);
+
+          SwitchSQLTriggerOff;
+          IF Fields_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            Count_L := Fields_LT.COUNT;
+            Index_L := 0;
+            Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+            REPEAT
+              MasterDataRelation_LT.SETRANGE("Field No.",Fields_LT."No.");
+
+      //BEDAV-GH 01.09.15..
+      //        IF MasterDataRelation_LT.ISEMPTY THEN BEGIN
+              DoInsert_L := MasterDataRelation_LT.ISEMPTY;
+      //Prüfung ob Zielfeld ebenfalls existiert (=abweichende DB)
+              IF DoInsert_L AND MasterDataRelationHead_PT."Check Field Existence" THEN
+                IF NOT FieldExists(MasterDataRelationHead_PT."Linked Server",MasterDataRelationHead_PT.Database,MasterDataRelationHead_PT."Table No.",Fields_LT."No.",TypeMatch_L) THEN BEGIN
+                  MESSAGE(Text002_L,Fields_LT."Field Caption");
+                  DoInsert_L := FALSE;
+                END;
+              IF DoInsert_L THEN BEGIN
+      //..BEDAV-GH 01.09.15
+                MasterDataRelation_LT.INIT;
+                MasterDataRelation_LT."Linked Server" := MasterDataRelationHead_PT."Linked Server";
+                MasterDataRelation_LT.Database := MasterDataRelationHead_PT.Database;
+                MasterDataRelation_LT.Company := MasterDataRelationHead_PT.Company;
+                MasterDataRelation_LT."Table No." := MasterDataRelationHead_PT."Table No.";
+                MasterDataRelation_LT."Table Name" := MasterDataRelationHead_PT."Table Name";
+                MasterDataRelation_LT."Field No." := Fields_LT."No.";
+                MasterDataRelation_LT."Field Name" := Fields_LT.FieldName;
+                MasterDataRelation_LT."Field Data Type" := FORMAT(Fields_LT.Type);
+                MasterDataRelation_LT.INSERT(TRUE);
+                MasterDataRelation_LT.MODIFY;
+              END;
+              Index_L := Index_L + 1;
+              Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL Fields_LT.NEXT = 0;
+            Window_L.CLOSE;
+          END;
+          SwitchSQLTriggerOn;
+          // AND
+          IF MasterDataRelationHead_PT."Execute Changes" THEN BEGIN
+            ReBuildTriggerAndSend(MasterDataRelationHead_PT.Database,MasterDataRelationHead_PT."Table No.",
+                                  MasterDataRelationHead_PT.Company,MasterDataRelationHead_PT."Source Company",FALSE);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeleteCompanySettings@5407645(Database_P@5407620 : Text[50];Company_P@5407621 : Text[50]);
+    VAR
+      Window_L@5407625 : Dialog;
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      MasterDataRelationHead_LT@5407622 : Record 5407625;
+      Text001_L@5407626 : TextConst 'DEU=Alle Relationen für "%1" löschen?;ENU=Delete all relations for company "%1"?';
+    BEGIN
+      IF (Database_P <> '') AND (Company_P <> '') THEN
+        IF CONFIRM(Text001_L,TRUE,Company_P) THEN BEGIN
+          /// Sortieren der einträge, nach tabellennummer ------------
+          MasterDataRelationHead_LT.SETCURRENTKEY("Table No.");
+          MasterDataRelationHead_LT.SETRANGE(Database,Database_P);
+          MasterDataRelationHead_LT.SETRANGE(Company,Company_P);
+
+          IF MasterDataRelationHead_LT.FINDSET THEN BEGIN
+            Count_L := MasterDataRelationHead_LT.COUNT;
+            Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+            REPEAT
+              Index_L := Index_L + 1;
+              Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+              MasterDataRelationHead_LT.DeleteMatchingRelations();
+            UNTIL MasterDataRelationHead_LT.NEXT = 0;
+            Window_L.CLOSE;
+          END;
+        END;
+    END;
+
+    PROCEDURE DeleteTableSetting@5407749(VAR MasterDataRelationHead_PT@5407620 : Record 5407625);
+    VAR
+      Window_L@5407625 : Dialog;
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      MasterDataRelation_LT@5407622 : Record 5407623;
+      Text001_L@5407621 : TextConst 'DEU=Alle Relationen für "%1" Tabelle "%2" löschen?;ENU=Delete all relations for "%1" table "%2"?';
+    BEGIN
+      IF ((MasterDataRelationHead_PT.Company <> '') AND (MasterDataRelationHead_PT."Table Name" <> '')) THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelationHead_PT.Company,MasterDataRelationHead_PT."Table Name") THEN BEGIN
+          MasterDataRelationHead_PT.DeleteMatchingRelations();
+        END;
+      END;
+    END;
+
+    PROCEDURE CopySubstitutionToCompanies@5407650(VAR MasterDataSubstitution_PT@5407626 : Record 5407624);
+    VAR
+      Index_L@5407623 : Integer;
+      Count_L@5407622 : Integer;
+      Window_L@5407621 : Dialog;
+      TmpMasterDataCompany_LTT@5407625 : TEMPORARY Record 5407632;
+      MasterDataCompany_LP@5407624 : Page 5407637;
+      Text001_L@5407620 : TextConst 'DEU=Kopiere Ersetzungen zu gewählten Mandanten?;ENU=Copy substitutions to selected companies?';
+    BEGIN
+      // RK 25.04.2012...
+      // BEDAV-GH 04.06.2015..
+      //IF MasterDataCompany_LP.RUNMODAL = ACTION::OK THEN BEGIN
+      MasterDataCompany_LP.LOOKUPMODE(TRUE);
+      IF MasterDataCompany_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+      // ..BEDAV-GH 04.06.2015
+        MasterDataCompany_LP.GetMarkedCompanies(TmpMasterDataCompany_LTT);
+
+        Count_L := TmpMasterDataCompany_LTT.COUNT;
+        Index_L := 0;
+        Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+        IF TmpMasterDataCompany_LTT.FINDSET(FALSE,FALSE) THEN BEGIN
+          IF CONFIRM(Text001_L,TRUE) THEN BEGIN
+            REPEAT
+              InsertSubstitutionsToCompany(MasterDataSubstitution_PT,TmpMasterDataCompany_LTT.Database,
+                                           TmpMasterDataCompany_LTT.Name,FALSE);
+              Index_L := Index_L + 1;
+              Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL TmpMasterDataCompany_LTT.NEXT = 0;
+          END;
+        END;
+      END;
+      // ...RK 25.04.2012
+    END;
+
+    PROCEDURE SubmitSubstitutionChanges@5407658(WithDialog_P@5407622 : Boolean);
+    VAR
+      Text001_L@5407620 : TextConst 'DEU=Änderungen speichern, betroffene Trigger neu erstellen und Daten senden ?;ENU=Save changes, create trigger and send data?';
+      MasterDataSubstitution_LT@5407626 : Record 5407624;
+      Window_L@5407623 : Dialog;
+      Text002_L@5407627 : TextConst 'DEU=Schritt 1/5: Ändere Ersetzungen.;ENU=Step 1/5: Change substitutions.';
+      Text003_L@5407628 : TextConst 'DEU=Schritt 2/5: Lösche Ersetzungen.;ENU=Step 2/5: Delete substitutions.';
+      Text004_L@5407629 : TextConst 'DEU=Schritt 3/5: Erstelle Ersetzungen.;ENU=Step 3/5: Create substitutions.';
+      Text005_L@5407630 : TextConst 'DEU=Schritt 4/5: Pflege StammDaten-Relationen.;ENU=Step 4/5: Set  Master Data Relations.';
+      Text006_L@5407631 : TextConst 'DEU=Schritt 5/5: Erstelle Trigger und Sende Daten.\@1@@@@@@@@@@@@@@@@@@;ENU=Step 5/5: Create trigger and send data.\@1@@@@@@@@@@@@@@@@@@';
+      MasterDataRelation_LTT@5407624 : TEMPORARY Record 5407623;
+      MasterDataRelationHead_LT@5407621 : Record 5407625;
+    BEGIN
+      IF WithDialog_P THEN
+        IF NOT CONFIRM(Text001_L,TRUE) THEN BEGIN //'Änderungen speichern, betroffene Trigger neu erstellen und Daten senden ?',TRUE) THEN BEGIN
+          EXIT;
+      END;
+      MasterDataSubstitution_LT.RESET;
+      MasterDataSubstitution_LT.SETFILTER(Status,'%1|%2',MasterDataSubstitution_LT.Status::Change,MasterDataSubstitution_LT.Status::New);  // =Change and New
+
+      IF MasterDataSubstitution_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        Window_L.OPEN(Text002_L);
+        REPEAT
+          MasterDataSubstitution_LT.CheckSourceValue;
+
+          IF NOT MasterDataRelation_LTT.GET(MasterDataSubstitution_LT."Destination Company",
+                                            MasterDataSubstitution_LT."Table No.",0,
+                                            MasterDataSubstitution_LT.Database) THEN BEGIN
+            MasterDataRelation_LTT.INIT;
+            MasterDataRelation_LTT.Company := MasterDataSubstitution_LT."Destination Company";
+            MasterDataRelation_LTT."Table No." := MasterDataSubstitution_LT."Table No.";
+            MasterDataRelation_LTT."Table Name" := MasterDataSubstitution_LT."Table Name";
+            MasterDataRelation_LTT.Database := MasterDataSubstitution_LT.Database;
+            MasterDataRelation_LTT.INSERT;
+          END;  // SSC 4.3.2009
+
+          MasterDataSubstitution_LT."Created from" := USERID;
+          MasterDataSubstitution_LT."Created at (Date)" := TODAY;
+          MasterDataSubstitution_LT."Created at (Time)" := TIME;
+          MasterDataSubstitution_LT."Modified from" := USERID;
+          MasterDataSubstitution_LT."Modified at (Date)" := TODAY;
+          MasterDataSubstitution_LT."Modified at (Time)" := TIME;
+          MasterDataSubstitution_LT.Status := MasterDataSubstitution_LT.Status::Ignore;
+          MasterDataSubstitution_LT.MODIFY;
+        UNTIL MasterDataSubstitution_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+
+
+      // orginal Substitution anpassen(DELETE)
+      MasterDataSubstitution_LT.RESET;
+      MasterDataSubstitution_LT.SETRANGE(Status,MasterDataSubstitution_LT.Status::Delete);  // =Delete
+      IF MasterDataSubstitution_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        Window_L.OPEN(Text003_L);
+        REPEAT
+          IF NOT MasterDataRelation_LTT.GET(MasterDataSubstitution_LT."Destination Company",
+                                            MasterDataSubstitution_LT."Table No.",0,
+                                            MasterDataSubstitution_LT.Database) THEN BEGIN
+            MasterDataRelation_LTT.INIT;
+            MasterDataRelation_LTT.Company := MasterDataSubstitution_LT."Destination Company";
+            MasterDataRelation_LTT."Table No." := MasterDataSubstitution_LT."Table No.";
+            MasterDataRelation_LTT."Table Name" := MasterDataSubstitution_LT."Table Name";
+            MasterDataRelation_LTT.Database := MasterDataSubstitution_LT.Database;
+            MasterDataRelation_LTT.INSERT;
+          END;
+        UNTIL MasterDataSubstitution_LT.NEXT = 0;
+        MasterDataSubstitution_LT.DELETEALL;
+        Window_L.CLOSE;
+      END;
+
+      IF MasterDataRelation_LTT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          MasterDataRelation_LTT.CALCFIELDS("Source Company");
+          MasterDataRelationHead_LT.SETRANGE("Source Company",MasterDataRelation_LTT."Source Company");
+          MasterDataRelationHead_LT.SETRANGE(Company,MasterDataRelation_LTT.Company);
+
+          IF NOT MasterDataRelationHead_LT.ISEMPTY THEN BEGIN
+            ReBuildTriggerAndSend(MasterDataRelation_LTT.Database,MasterDataRelation_LTT."Table No.",
+                                  MasterDataRelation_LTT.Company,MasterDataRelation_LTT."Source Company",FALSE);
+            IF HasLinkedServer(MasterDataRelation_LTT.Database) THEN BEGIN //BEDAV RK 18.07.2013
+              COMMIT;
+            END;
+          END ELSE BEGIN
+            ReBuildOwnSubstitution(MasterDataRelation_LTT.Database,MasterDataRelation_LTT."Table Name",MasterDataRelation_LTT."Table No.",MasterDataRelation_LTT.Company,FALSE);
+          END;
+        UNTIL MasterDataRelation_LTT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DisableAllTrigger@5407651();
+    VAR
+      Text001_L@5407620 : TextConst 'DEU=Bitte warten.;ENU=Please wait.';
+      Window_L@5407621 : Dialog;
+      Text002_L@5407623 : TextConst 'DEU=Alle Trigger deaktivieren?;ENU=Disable all trigger?';
+    BEGIN
+      IF CONFIRM(Text002_L) THEN BEGIN  // BEDAV RK 15.10.2013
+        Window_L.OPEN(Text001_L);
+        SwitchAndRebuild(FALSE,FALSE);
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE EnableAllTrigger@5407653();
+    VAR
+      Window_L@5407620 : Dialog;
+      Text001_L@5407621 : TextConst 'DEU=Bitte warten.;ENU=Please wait.';
+      Text002_L@5407622 : TextConst 'DEU=Alle Trigger aktivieren?;ENU=Enable all trigger?';
+    BEGIN
+      IF CONFIRM(Text002_L) THEN BEGIN  // BEDAV RK 15.10.2013
+        Window_L.OPEN(Text001_L);
+        SwitchAndRebuild(TRUE,FALSE);
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE RebuildAllTriggerAndSend@5407654(RebuildOnly_P@5407628 : Boolean);
+    VAR
+      Text001_L@5407622 : TextConst 'DEU=Schritt 1/3: Prüfe Stamdateneinstellungen, bitte warten!;ENU=Step 1/3: Proof Master Data Relation-Settings, please wait!';
+      Text002_L@5407621 : TextConst 'DEU=Schritt 2/3: Aktivieren der Trigger, bitte warten!;ENU=Step 2/3: Activating triggers, please wait!';
+      Text003_L@5407620 : TextConst 'DEU=Schritt 3/3: Sende Daten, bitte warten!\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Step 3/3: Send data, please wait!\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Window_L@5407623 : Dialog;
+      MasterDataRelationHead_LT@5407624 : Record 5407625;
+      Count_L@5407626 : Integer;
+      Index_L@5407625 : Integer;
+      Text004_L@5407627 : TextConst 'DEU=Schritt 3/3: Erneuere Trigger, bitte warten!\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Step 3/3: Rebuild trigger, please wait!\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      MasterDataSubstitution_LT@5407629 : Record 5407624;
+      Text005_L@5407630 : TextConst 'DEU=Alle Trigger neuaufbauen?;ENU=Rebuild all trigger?';
+      Text006_L@5407631 : TextConst 'DEU=Alle Trigger neuaufbauen und Daten senden?;ENU=Rebuild all trigger and send Data?';
+    BEGIN
+      // Check & Repair Namensänderungen
+      IF RebuildOnly_P THEN BEGIN
+        IF NOT CONFIRM(Text005_L) THEN
+          EXIT;
+      END ELSE BEGIN
+        IF NOT CONFIRM(Text006_L) THEN
+          EXIT;
+      END;
+
+      Window_L.OPEN(Text001_L);
+      CheckAndRepair_MDR_Entrys(0);
+      Window_L.CLOSE;
+
+      // Trigger aktivieren
+      Window_L.OPEN(Text002_L);
+      SwitchAndRebuild(TRUE,FALSE);
+      Window_L.CLOSE;
+
+      // Rebuild (and Send Data)
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF RebuildOnly_P THEN
+          Window_L.OPEN(Text004_L)
+        ELSE
+          Window_L.OPEN(Text003_L);
+
+        Count_L := MasterDataRelationHead_LT.COUNT;
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_L.UPDATE(1,MasterDataRelationHead_LT."Table No.");
+          Window_L.UPDATE(2,MasterDataRelationHead_LT.Company);
+          Window_L.UPDATE(3,ROUND(Index_L / Count_L *10000,1));
+          IF HasLinkedServer(MasterDataRelationHead_LT.Database) THEN BEGIN //BEDAV RK 18.07.2013
+            ReBuildTriggerAndSendWithADO(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                         MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",RebuildOnly_P,TRUE);
+            COMMIT;
+          END ELSE BEGIN
+            ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                  MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",RebuildOnly_P);
+          END;
+          MasterDataSubstitution_LT.SETRANGE("Destination Company",MasterDataRelationHead_LT."Source Company");
+          MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataRelationHead_LT."Table No.");
+          MasterDataSubstitution_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+      //BEDAV-GH 07.09.15..
+          IF MasterDataRelationHead_LT.Database = GetCurrDatabaseName THEN
+      //..BEDAV-GH 07.09.15
+          IF NOT MasterDataSubstitution_LT.ISEMPTY THEN BEGIN
+            ReBuildOwnSubstitution(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table Name",
+                                   MasterDataRelationHead_LT."Table No.",MasterDataRelationHead_LT."Source Company",RebuildOnly_P);
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CheckConsistency@5407719();
+    VAR
+      SQLTriggerControl_LT@5407621 : Record 5407620;
+      Window_L@5407620 : Dialog;
+      Text001_L@5407623 : TextConst 'DEU="Neue Prüfung der StammDaten auf Konsistenz ausführen?\\Tabellen mit Skip DatenkonsistenzPrüfung,\Felder mit Ersetzungen,\Felder mit Filter,\Initialfelder,\Datensätze mit Bearbeitungserkennungsfeld = TRUE\\sind NICHT einbezogen.";ENU="Start new proof of consistency of MasterData?\\table with skip consistency-check,\fields with substitutions,\fields with filter,\initialfields,\lines with edit-ident-fields = TRUE\\will NOT taken in check. "';
+      Text002_L@5407622 : TextConst 'DEU=Bitte warten, prüfe Daten.;ENU=Please wait, check data.';
+    BEGIN
+      IF CONFIRM(Text001_L,TRUE) THEN BEGIN
+        Window_L.OPEN(Text002_L);
+      //BEDAV-GH 17.08.2015..
+        SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+        SQLTriggerControl_LT.GET('FILLCHECKCONSISTENCYCHECK (AUTOSWITCHOFF)');
+        SQLTriggerControl_LT.OnOff := TRUE;
+        SQLTriggerControl_LT.MODIFY(TRUE);
+        Window_L.CLOSE;
+
+        PAGE.RUN(5407638);
+      END;
+    END;
+
+    PROCEDURE CheckConsistencyForTable@5407664();
+    VAR
+      Text001_L@5407622 : TextConst 'DEU=Bitte warten, prüfe Daten.;ENU=Please wait, check data.';
+      SQLTriggerControl_LT@5407625 : Record 5407620;
+      Window_L@5407624 : Dialog;
+      MasterDataRelationHead_LT@5407623 : Record 5407625;
+      Object_LT@5407621 : Record 2000000001;
+      LastTableNo_L@5407620 : Integer;
+      Text002_L@5407630 : TextConst 'DEU=Konsistenz für Tabelle %1 überprüfen?;ENU=Check consistency for table %1?';
+    BEGIN
+      MasterDataRelationHead_LT.RESET;
+      Object_LT.FILTERGROUP(2);  // BEDAV RK 15.10.2013
+
+      // BEDAV RK 07.06.2012...
+      MasterDataRelationHead_LT.SETCURRENTKEY("Table No.");
+
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+        Object_LT.SETFILTER(ID, FORMAT(LastTableNo_L));
+
+        REPEAT
+          IF LastTableNo_L <> MasterDataRelationHead_LT."Table No." THEN BEGIN
+            LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+            Object_LT.SETFILTER(ID, Object_LT.GETFILTER(ID) + '|' + FORMAT(LastTableNo_L));
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+
+      END;
+      //...BEDAV RK 07.06.2012
+
+      IF Object_LT.GETFILTER(ID) <> '' THEN BEGIN
+        Object_LT.SETRANGE(Type,1);
+        Object_LT.SETRANGE("Company Name",'');
+      //BEDAV-GH 10.08.2015..
+        Object_LT.FILTERGROUP(0);
+      //..BEDAV-GH 10.08.2015
+
+        IF PAGE.RUNMODAL(358, Object_LT) = ACTION::LookupOK THEN BEGIN
+          IF CONFIRM(Text002_L,TRUE,Object_LT.Name) THEN BEGIN
+            Window_L.OPEN(Text001_L);
+      //BEDAV-GH 17.08.2015..
+            SQLTriggerControl_LT.LOCKTABLE;
+      //..BEDAV-GH 17.08.2015
+            SQLTriggerControl_LT.GET('FILLCHECKCONSISTENCYCHECK (AUTOSWITCHOFF)');
+            SQLTriggerControl_LT.OnOff := TRUE;
+            SQLTriggerControl_LT.Param_Int := Object_LT.ID;
+            SQLTriggerControl_LT.MODIFY(TRUE);
+            Window_L.CLOSE;
+
+            PAGE.RUN(5407638);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE RebuildTriggerForTable@5407661(RebuildOnly_L@5407630 : Boolean);
+    VAR
+      Text001_L@5407621 : TextConst 'DEU=Neu Senden aller Datensätze für Tabelle %1?;ENU=Send data for table %1?';
+      Text002_L@5407620 : TextConst 'DEU=Erneuere Trigger und Daten senden, bitte warten!\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Rebuilt and send data, please wait!\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Window_L@5407627 : Dialog;
+      Count_L@5407626 : Integer;
+      Index_L@5407625 : Integer;
+      MasterDataRelationHead_LT@5407624 : Record 5407625;
+      Object_LT@5407623 : Record 2000000001;
+      LastTableNo_L@5407622 : Integer;
+      Window2_L@5407629 : Dialog;
+      Text003_L@5407628 : TextConst 'DEU=Erneuere Trigger, bitte warten!\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Rebuild, please wait!\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Text004_L@5407631 : TextConst 'DEU=Trigger für Tabelle %1 neu aufbauen?;ENU=Rebuild trigger for table %1?';
+      ConfirmText_L@5407632 : Text[1024];
+      Text005_L@5407633 : TextConst 'DEU=Prüfe Stammdateneinstellungen, bitte warten.;ENU=Check Master Data Relation-Settings, please wait.';
+    BEGIN
+      MasterDataRelationHead_LT.RESET;
+      Object_LT.FILTERGROUP(2);  // BEDAV RK 15.10.2013
+      // 07.06.2012...
+      MasterDataRelationHead_LT.SETCURRENTKEY("Table No.");
+
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+        Object_LT.SETFILTER(ID, FORMAT(LastTableNo_L));
+
+        REPEAT
+          IF LastTableNo_L <> MasterDataRelationHead_LT."Table No." THEN BEGIN
+            LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+            Object_LT.SETFILTER(ID, Object_LT.GETFILTER(ID) + '|' + FORMAT(LastTableNo_L));
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+      END;
+      // ...07.06.2012
+
+      MasterDataRelationHead_LT.RESET;
+      IF Object_LT.GETFILTER(ID) <> '' THEN BEGIN
+        Object_LT.SETRANGE(Type,1);
+        Object_LT.SETRANGE("Company Name",'');
+      //BEDAV-GH 10.08.2015..
+        Object_LT.FILTERGROUP(0);
+      //..BEDAV-GH 10.08.2015
+
+        IF PAGE.RUNMODAL(358, Object_LT) = ACTION::LookupOK THEN BEGIN
+          // Check & Repair Namensänderungen
+          Window_L.OPEN(Text005_L);
+          CheckAndRepair_MDR_Entrys(Object_LT.ID);
+          Window_L.CLOSE;
+
+          MasterDataRelationHead_LT.SETRANGE("Table No.",Object_LT.ID);
+
+          IF RebuildOnly_L THEN
+            ConfirmText_L := Text004_L
+          ELSE
+            ConfirmText_L := Text001_L;
+
+          IF CONFIRM(ConfirmText_L,TRUE,Object_LT.Name) THEN BEGIN
+            // tabelle in mdr suchen und datensatz updaten, damit wird TG neu erstellt
+            // und alle daten neu gesendet
+            IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+              IF RebuildOnly_L THEN
+                Window_L.OPEN(Text003_L)
+              ELSE
+                Window_L.OPEN(Text002_L);
+
+              Count_L := MasterDataRelationHead_LT.COUNT;
+
+              REPEAT
+                Index_L := Index_L + 1;
+                Window_L.UPDATE(1,MasterDataRelationHead_LT."Table No.");
+                Window_L.UPDATE(2,MasterDataRelationHead_LT.Company);
+                Window_L.UPDATE(3,ROUND(Index_L / Count_L * 10000,1));
+                ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                      MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",RebuildOnly_L);
+              UNTIL MasterDataRelationHead_LT.NEXT = 0;
+
+              Window_L.CLOSE;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SwitchSelectedTriggers@5407665(VAR MasterDataSQLTrigger_PT@5407620 : Record 5407636);
+    VAR
+      Text001_L@5407621 : TextConst 'DEU=Ausgewählte Trigger umschalten?;ENU=Switch selected trigger?';
+    BEGIN
+      IF MasterDataSQLTrigger_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF CONFIRM(Text001_L) THEN
+          REPEAT
+            IF (MasterDataSQLTrigger_PT.Status <> MasterDataSQLTrigger_PT.Status::Missing) AND (MasterDataSQLTrigger_PT.Name <> 'SQL_MasterControl_TG') THEN
+              SwitchTrigger(MasterDataSQLTrigger_PT."No.");
+          UNTIL MasterDataSQLTrigger_PT.NEXT = 0;
+
+      END;
+    END;
+
+    PROCEDURE OpenVisibilityMatrix@5407669(TableNo_P@5407625 : Integer;Database_P@5407626 : Text[50];TableName_P@5407627 : Text[50]);
+    VAR
+      MasterDataVisibilityMatrix_LP@5407624 : Page 5407632;
+      MasterDataVisibilityMatrix_LT@5407623 : Record 5407629;
+      MasterDataVisibilitySetup_LT@5407622 : Record 5407634;
+      MasterDataVisibilitySetup_LP@5407621 : Page 5407620;
+      Field_LT@5407620 : Record 2000000041;
+      Text001_L@5407629 : TextConst 'DEU=Einstellung fehlt für Tabelle %1. Möchten Sie diese konfigurieren?;ENU=Setup is missing for table %1. Do you want to configure?';
+      Text002_L@5407628 : TextConst 'DEU=Diese Table besitzt kein Showfeld.;ENU=This table has no show field.';
+    BEGIN
+      // RK 09.11.2012...
+      Field_LT.SETRANGE(TableNo,TableNo_P);
+      Field_LT.SETRANGE(FieldName,'MDM Show');
+      IF Field_LT.ISEMPTY THEN
+        ERROR(Text002_L);
+      // ...RK 09.11.2012
+
+      // RK 21.02.2012...
+      MasterDataVisibilitySetup_LT.SETRANGE("Table No.",TableNo_P);
+      MasterDataVisibilitySetup_LT."Table Name" := TableName_P;
+
+      IF MasterDataVisibilitySetup_LT.ISEMPTY THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,TableName_P) THEN BEGIN
+          MasterDataVisibilitySetup_LT.VALIDATE("Table No.",TableNo_P);
+          MasterDataVisibilitySetup_LT.INSERT(TRUE);
+          COMMIT;
+          MasterDataVisibilitySetup_LP.SETRECORD(MasterDataVisibilitySetup_LT);
+      // BEDAV-GH 04.06.2015..
+      // IF MasterDataVisibilitySetup_LP.RUNMODAL = ACTION::OK THEN BEGIN
+          MasterDataVisibilitySetup_LP.LOOKUPMODE(TRUE);
+          IF MasterDataVisibilitySetup_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+      // ..BEDAV-GH 04.06.2015
+            MasterDataVisibilityMatrix_LT.SETRANGE("Table No.",TableNo_P);
+            MasterDataVisibilityMatrix_LT.SETRANGE(Database,Database_P);
+            MasterDataVisibilityMatrix_LP.SETTABLEVIEW(MasterDataVisibilityMatrix_LT);
+            MasterDataVisibilityMatrix_LP.RUNMODAL;
+          END;
+        END;
+      END ELSE BEGIN
+        // Filter für MasterDataVisibilityMatrix setzen
+        MasterDataVisibilityMatrix_LT.RESET;
+        MasterDataVisibilityMatrix_LT.SETRANGE("Table No.",TableNo_P);
+        MasterDataVisibilityMatrix_LT.SETRANGE(Database,Database_P);
+        MasterDataVisibilityMatrix_LP.SETTABLEVIEW(MasterDataVisibilityMatrix_LT);
+        MasterDataVisibilityMatrix_LP.RUNMODAL;
+      END;
+      // ...RK 21.02.2012
+    END;
+
+    PROCEDURE InitializeRelationFieldDatatype@5407675();
+    VAR
+      MasterDataRelation_LT@5407621 : Record 5407623;
+      Field_LT@5407620 : Record 2000000041;
+    BEGIN
+      SwitchSQLTriggerOff();
+      IF MasterDataRelation_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          Field_LT.GET(MasterDataRelation_LT."Table No.",MasterDataRelation_LT."Field No.");
+          MasterDataRelation_LT."Field Data Type" := FORMAT(Field_LT.Type);
+          MasterDataRelation_LT.MODIFY;
+        UNTIL MasterDataRelation_LT.NEXT = 0;
+      END;
+      SwitchSQLTriggerOn();
+    END;
+
+    PROCEDURE GetPrimaryKeyFields@5407674(VAR Field_PTT@5407620 : TEMPORARY Record 2000000041;TableNo_P@5407621 : Integer);
+    VAR
+      Key_L@5407626 : Record 2000000063;
+      Field_LT@5407623 : Record 2000000041;
+      FieldName_L@5407622 : Text[50];
+    BEGIN
+      IF Key_L.GET(TableNo_P,1) THEN BEGIN
+        Field_LT.SETRANGE(TableNo,TableNo_P);
+
+        REPEAT
+          // Fall 1: Feldname eingeschlossen von Anführungszeichen
+          IF STRPOS(Key_L.Key,'"') = 1 THEN BEGIN
+            Key_L.Key := DELSTR(Key_L.Key,1,1);
+            FieldName_L := COPYSTR(Key_L.Key,1,STRPOS(Key_L.Key,'"')-1);
+            Key_L.Key := DELSTR(Key_L.Key,1,STRPOS(Key_L.Key,'"')+1);
+          END ELSE BEGIN
+            // Fall 2: Feldname einzeln oder am Ende des Strings
+            IF STRPOS(Key_L.Key,',') = 0 THEN BEGIN
+              FieldName_L := COPYSTR(Key_L.Key,1,STRLEN(Key_L.Key));
+              Key_L.Key := '';
+            END ELSE BEGIN
+              // Fall 3: Feldname getrennt durch Komma
+              FieldName_L := COPYSTR(Key_L.Key,1,STRPOS(Key_L.Key,',')-1);
+              Key_L.Key := DELSTR(Key_L.Key,1,STRPOS(Key_L.Key,','));
+            END;
+          END;
+          Field_LT.SETRANGE(FieldName,FieldName_L);
+          Field_LT.FINDSET(FALSE,FALSE);
+          Field_PTT.TRANSFERFIELDS(Field_LT);
+          Field_PTT.INSERT;
+        UNTIL STRLEN(Key_L.Key) = 0;
+      END;
+    END;
+
+    PROCEDURE UpdateVisibilityMatrix@5407678(VAR MasterDataVisibilityMatrix_PT@5407622 : Record 5407629;TableNo_P@5407625 : Integer;Database_P@5407626 : Text[50];Activate_P@5407627 : Boolean;MarkedOnly_P@5407628 : Boolean) : Boolean;
+    VAR
+      MasterDataVisibilityMatrix_LT@1117300010 : Record 5407629;
+      MasterDataCompany_LT@5407624 : Record 5407632;
+      MasterDataRelationHead_LT@5407623 : Record 5407625;
+      MasterDataCompanies_LP@5407621 : Page 5407637;
+      MasterDataCompany_LTT@5407620 : TEMPORARY Record 5407632;
+      Text001_L@5407630 : TextConst 'DEU=Möchten Sie wirklich die Sichtbarkeit aktivieren?;ENU=Enable visibility?';
+      Text002_L@5407631 : TextConst 'DEU=Möchten Sie wirklich die Sichtbarkeit deaktivieren?;ENU=Disable visibility?';
+      FilterString_L@1117300000 : Text;
+    BEGIN
+      //BEDAV-GH 19.08.15..
+      {
+      MasterDataRelationHead_LT.SETRANGE(Database,Database_P);
+      MasterDataRelationHead_LT.SETRANGE("Table No.",TableNo_P);
+
+      MasterDataCompany_LT.SETFILTER(Database,Database_P);
+
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+        IF MasterDataCompany_LT.GETFILTER(Name) = '' THEN
+          MasterDataCompany_LT.SETFILTER(Name,'''' + MasterDataRelationHead_LT.Company + '''')
+        ELSE
+          MasterDataCompany_LT.SETFILTER(Name,MasterDataCompany_LT.GETFILTER(Name) + '|' + '''' + MasterDataRelationHead_LT.Company + '''');
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+      END;
+
+      MasterDataCompanies_LP.SETTABLEVIEW(MasterDataCompany_LT);
+      IF MasterDataCompanies_LP.RUNMODAL = ACTION::OK THEN BEGIN
+      }
+
+      IF (Database_P = '') OR (TableNo_P = 0) THEN
+        EXIT;
+
+      FilterString_L := '';
+
+      MasterDataVisibilityMatrix_LT.COPY(MasterDataVisibilityMatrix_PT);
+
+      MasterDataVisibilityMatrix_LT.SETRANGE(Database,Database_P);
+      MasterDataVisibilityMatrix_LT.SETRANGE("Table No.",TableNo_P);
+      IF MasterDataVisibilityMatrix_LT.ISEMPTY THEN
+        EXIT;
+
+      MasterDataCompany_LT.SETRANGE(Database,Database_P);
+
+      MasterDataRelationHead_LT.SETRANGE(Database,Database_P);
+      MasterDataRelationHead_LT.SETRANGE("Table No.",TableNo_P);
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          MasterDataCompany_LT.SETRANGE(Name,MasterDataRelationHead_LT.Company);
+          IF NOT MasterDataCompany_LT.ISEMPTY THEN BEGIN
+            IF FilterString_L <> '' THEN
+              FilterString_L += '|';
+            FilterString_L += MasterDataCompany_LT.GETFILTER(Name);
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+        MasterDataCompany_LT.SETFILTER(Name,FilterString_L);
+      END;
+
+      IF MasterDataCompany_LT.COUNT = 1 THEN BEGIN
+        MasterDataCompany_LT.FINDFIRST;
+        MasterDataCompany_LTT.INIT;
+        MasterDataCompany_LTT := MasterDataCompany_LT;
+        MasterDataCompany_LTT.INSERT;
+      END ELSE BEGIN
+        MasterDataCompanies_LP.SETTABLEVIEW(MasterDataCompany_LT);
+        MasterDataCompanies_LP.LOOKUPMODE(TRUE);
+        IF MasterDataCompanies_LP.RUNMODAL = ACTION::LookupOK THEN
+          MasterDataCompanies_LP.GetMarkedCompanies(MasterDataCompany_LTT)
+        ELSE
+          EXIT;
+      END;
+
+      IF NOT MasterDataCompany_LTT.ISEMPTY THEN BEGIN
+      //..BEDAV-GH 19.08.15
+        IF Activate_P THEN BEGIN
+          IF NOT CONFIRM(Text001_L) THEN
+            EXIT;
+        END ELSE BEGIN
+          IF NOT CONFIRM(Text002_L) THEN
+            EXIT;
+        END;
+
+      //BEDAV-GH 19.08.15..
+      {
+        MasterDataCompanies_LP.GetMarkedCompanies(MasterDataCompany_LTT);
+        MasterDataVisibilityMatrix_PT.SETRANGE(Database,Database_P);
+        MasterDataVisibilityMatrix_PT.SETRANGE("Table No.",TableNo_P);
+        MasterDataVisibilityMatrix_PT.SwitchValues(Activate_P,MasterDataCompany_LTT,MarkedOnly_P);
+        MasterDataVisibilityMatrix_PT.SETRANGE(Database);
+        MasterDataVisibilityMatrix_PT.SETRANGE("Table No.");
+      }
+        MasterDataVisibilityMatrix_LT.SwitchValues(Activate_P,MasterDataCompany_LTT,MarkedOnly_P);
+        EXIT(TRUE);
+      //..BEDAV-GH 19.08.15
+      END;
+    END;
+
+    PROCEDURE SQLCommand_ADO@5407671(Command_P@5407620 : Text[1024];RunOnClient_P@5407628 : Boolean);
+    VAR
+      MasterDataSetup_LT@5407621 : Record 5407633;
+      ConnectionString_L@5407627 : Text[250];
+      Text001_L@5407622 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+      SQLCommand_L@5407623 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      SQLConnectionClient_L@5407626 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection" RUNONCLIENT;
+      SQLCommandClient_L@5407625 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand" RUNONCLIENT;
+      SQLConnectionState_L@5407629 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.ConnectionState";
+    BEGIN
+      MasterDataSetup_LT.GET;
+
+      // if confirm(Command_P,true) then
+      IF RunOnClient_P THEN BEGIN
+        SQLConnectionClient_L := SQLConnectionClient_L.SqlConnection('Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=' + MasterDataSetup_LT."Current Database" + ';server=' + MasterDataSetup_LT."Current Server");
+        SQLConnectionClient_L.Open();
+        SQLCommandClient_L := SQLCommandClient_L.SqlCommand(Command_P, SQLConnectionClient_L);
+        SQLCommandClient_L.CommandTimeout := 0;
+        SQLCommandClient_L.ExecuteNonQuery();
+        // SQLConnectionClient_L.Close();
+      END ELSE BEGIN
+        SQLConnection_G := SQLConnection_G.SqlConnection('Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=' + MasterDataSetup_LT."Current Database" + ';server=' + MasterDataSetup_LT."Current Server"); //BEDAV RK 16.01.2014
+        IF NOT SQLConnection_G.State.Equals(SQLConnectionState_L.Open) THEN  // BEDAV RK 16.01.2014
+          SQLConnection_G.Open();
+        SQLCommand_L := SQLCommand_L.SqlCommand(Command_P, SQLConnection_G);
+        SQLCommand_L.CommandTimeout := 0;
+        SQLCommand_L.ExecuteNonQuery();
+        // SQLConnection_G.Close();
+      END;
+    END;
+
+    PROCEDURE CheckMasterDataSetup@1117300027();
+    VAR
+      MasterDataSetup_LT@5407620 : Record 5407633;
+      NeedRepairMDM_L@5407621 : Boolean;
+      MissingPermission_L@5407622 : Boolean;
+      Text001_L@5407623 : TextConst 'DEU=Es sind möglicherweise Probleme im MDM vorhanden. Soll versucht werden diese zu beheben?;ENU=Unresolved problems might have been found in MDM. Do you want to try solving these issues?';
+      Text002_L@5407624 : TextConst 'DEU=Es sind Probleme im MDM aufgetaucht, welche behoben werden können. Sollen diese behoben werden?;ENU=Unresolved Problem in MDM have been found. Solve these issues?';
+    BEGIN
+      MasterDataSetup_LT.GET;
+
+      NeedRepairMDM_L := MasterDataSetup_LT."Installed On Server" <> MasterDataSetup_LT."Current Server";
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."Installed On Database" <> MasterDataSetup_LT."Current Database");
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."MDM User SID Match" = MasterDataSetup_LT."MDM User SID Match"::No);
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."MDM User Permissions" = 0);
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."Trustworthy On" = MasterDataSetup_LT."Trustworthy On"::No);
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."Disallow Results From Triggers" = 0);
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."DB Owner SID Match" = MasterDataSetup_LT."DB Owner SID Match"::No);
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."Assembly Status" = MasterDataSetup_LT."Assembly Status"::Required);
+      NeedRepairMDM_L := NeedRepairMDM_L OR (MasterDataSetup_LT."CLR Enabled" = MasterDataSetup_LT."CLR Enabled"::"Not Required");
+
+      IF MasterDataSetup_LT."MDM User SID Match" = 2 THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE) THEN BEGIN
+          IF MasterDataSetup_LT."Trustworthy On" <> MasterDataSetup_LT."Trustworthy On"::Yes THEN
+            SQLCommand_ADO('USE [master]; ALTER DATABASE [' + MasterDataSetup_LT."Current Database" + '] SET TRUSTWORTHY ON',TRUE);
+
+          SQLCommand_ADO('EXEC dbo.RepairMDM',TRUE);
+        END;
+      END ELSE BEGIN
+        IF NeedRepairMDM_L THEN BEGIN
+          IF CONFIRM(Text002_L,TRUE) THEN BEGIN
+            IF MasterDataSetup_LT."Trustworthy On" = MasterDataSetup_LT."Trustworthy On"::No THEN  // RK 17.03.2014
+              SQLCommand_ADO('USE [master]; ALTER DATABASE [' + MasterDataSetup_LT."Current Database" + '] SET TRUSTWORTHY ON',FALSE);
+
+            SQLCommand_ADO('EXEC dbo.RepairMDM',FALSE);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SwitchDevTrigger@5407677(Activate_L@5407621 : Boolean);
+    VAR
+      SQLString_L@5407620 : Text[1024];
+      MasterDataSetup_LT@5407622 : Record 5407633;
+      Text001_L@5407630 : TextConst 'DEU=Alle Entwicklungstrigger aktivieren?;ENU=Enable all development trigger?';
+      Text002_L@5407631 : TextConst 'DEU=Alle Entwicklungstrigger deaktivieren?;ENU=Disable all development trigger?';
+    BEGIN
+      MasterDataSetup_LT.GET;
+
+      IF Activate_L THEN BEGIN
+        IF NOT CONFIRM(Text001_L) THEN //BEDAV RK 15.10.2013
+          EXIT;
+        SQLString_L := ';ENABLE TRIGGER Object_TG ON Object;ENABLE TRIGGER Company_TG ON Company;ENABLE TRIGGER CheckMDMRelations_TG ON DATABASE;ENABLE TRIGGER ObjectMetadata_TG ON [Object Metadata] '
+      END ELSE BEGIN
+        IF NOT CONFIRM(Text002_L) THEN //BEDAV RK 15.10.2013
+          EXIT;
+        SQLString_L := ';DISABLE TRIGGER Object_TG ON Object;DISABLE TRIGGER Company_TG ON Company;DISABLE TRIGGER CheckMDMRelations_TG ON DATABASE;DISABLE TRIGGER ObjectMetadata_TG ON [Object Metadata];';
+      END;
+
+      SQLCommand_ADO(SQLString_L,MasterDataSetup_LT."MDM User SID Match" = 2);
+    END;
+
+    PROCEDURE RebuildAllTrigger_ADO@5407728(RebuildOnly_P@5407621 : Boolean);
+    VAR
+      SQLTriggerControl_LT@5407620 : Record 5407620;
+    BEGIN
+      IF RebuildOnly_P THEN
+        SQLCommand_ADO('[dbo].[ReBuiltAllTriggers] 1',FALSE)
+      ELSE
+        SQLCommand_ADO('[dbo].[ReBuiltAllTriggers] 0',FALSE);
+    END;
+
+    PROCEDURE HasLinkedServer@5407680(Database_P@5407620 : Text) : Boolean;
+    VAR
+      MasterDataDatabase_LT@5407621 : Record 5407631;
+      MasterDataSetup_LT@5407622 : Record 5407633;
+    BEGIN
+      MasterDataSetup_LT.GET;
+      MasterDataDatabase_LT.GET(Database_P);
+
+      IF(MasterDataSetup_LT."Installed On Server" = MasterDataDatabase_LT."Linked Server") OR (MasterDataDatabase_LT."Linked Server" = '') THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetMasterDataCompany@5407681() : Text[50];
+    VAR
+      MasterDataSetup_LT@5407620 : Record 5407633;
+    BEGIN
+      MasterDataSetup_LT.GET;
+      EXIT(MasterDataSetup_LT."Installed On Company");
+    END;
+
+    PROCEDURE IsMasterDataCompany@5407683(Company_L@5407621 : Text[50]) : Boolean;
+    VAR
+      MasterDataSetup_LT@5407620 : Record 5407633;
+    BEGIN
+      MasterDataSetup_LT.GET;
+      EXIT(MasterDataSetup_LT."Installed On Company" = Company_L);
+    END;
+
+    PROCEDURE ReBuildTriggerAndTruncateAndSendWithADO@54076282(Database_P@5407620 : Text[250];TableNo_P@5407621 : Integer;Company_P@5407622 : Text[250];SourceCompany_P@5407624 : Text[250];ReadUncommitted_P@5407623 : Boolean);
+    VAR
+      MasterDataRelationHead_LT@5407629 : Record 5407625;
+      SQLString_L@5407633 : Text[1024];
+      Text001_L@5407631 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+    BEGIN
+      // BEDAV RK 27.12.2012...
+      MasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P);
+
+      IF ReadUncommitted_P THEN
+        SQLString_L := 'set transaction isolation level read uncommitted;'; //NAV sperrt wichtige Tabellen
+
+      SQLString_L := SQLString_L + 'EXEC [dbo].[CreateTrigger] ' +
+                     '@LinkedServer = ''' + MasterDataRelationHead_LT."Linked Server" + ''',' +
+                     '@SourceCompany = ''' + SourceCompany_P + ''',' +
+                     '@Database = ''' + Database_P + ''',' +
+                     '@DestCompany = ''' + Company_P + ''',' +
+                     '@TableName = ''' + MasterDataRelationHead_LT."Table Name" + ''',' +
+                     '@TableNo = ' + FORMAT(TableNo_P) + ',' +
+                     '@UpdateTriggerOnly = 0,' +
+                     '@TruncateDestTable = 1';
+
+      SQLCommand_ADO(SQLString_L,FALSE);
+    END;
+
+    PROCEDURE RebuildAllTriggerAndTruncateAndSend@5407687();
+    VAR
+      Text001_L@5407622 : TextConst 'DEU=Schritt 1/3: Prüfe Stamdateneinstellungen, bitte warten.;ENU=Step 1/3: Check Master Data Relation-Settings, please wait.';
+      Text002_L@5407621 : TextConst 'DEU=Schritt 2/3: Aktivieren der Trigger, bitte warten.;ENU=Step 2/3: Activating triggers, please wait.';
+      Text003_L@5407620 : TextConst 'DEU=Schritt 3/3: Sende Daten, bitte warten.\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Step 3/3: Send data, please wait.\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Window_L@5407623 : Dialog;
+      MasterDataRelationHead_LT@5407624 : Record 5407625;
+      Count_L@5407626 : Integer;
+      Index_L@5407625 : Integer;
+      Text004_L@5407627 : TextConst 'DEU=Schritt 3/3: Erneuere Trigger, bitte warten.\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Step 3/3: Rebuild trigger, please wait.\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      MasterDataSubstitution_LT@5407629 : Record 5407624;
+      Text005_L@5407630 : TextConst 'DEU=Alle Daten der Zieltabellen löschen, Trigger neuaufbauen und Daten senden?;ENU=Delete all data of destination table, rebuild trigger and send data?';
+    BEGIN
+      // Check & Repair Namensänderungen
+      IF NOT CONFIRM(Text005_L) THEN
+        EXIT;
+
+      Window_L.OPEN(Text001_L);
+      CheckAndRepair_MDR_Entrys(0);
+      Window_L.CLOSE;
+
+      // Trigger aktivieren
+      Window_L.OPEN(Text002_L);
+      SwitchAndRebuild(TRUE,FALSE);
+      Window_L.CLOSE;
+
+      // Rebuild (and Send Data)
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        Window_L.OPEN(Text004_L);
+
+        Count_L := MasterDataRelationHead_LT.COUNT;
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_L.UPDATE(1,MasterDataRelationHead_LT."Table No.");
+          Window_L.UPDATE(2,MasterDataRelationHead_LT.Company);
+          Window_L.UPDATE(3,ROUND(Index_L / Count_L *10000,1));
+          ReBuildTriggerAndTruncateAndSendWithADO(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                                  MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",TRUE);
+
+          MasterDataSubstitution_LT.SETRANGE("Destination Company",MasterDataRelationHead_LT."Source Company");
+          MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataRelationHead_LT."Table No.");
+          MasterDataSubstitution_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+      //BEDAV-GH 07.09.15..
+          IF MasterDataRelationHead_LT.Database = GetCurrDatabaseName THEN
+      //..BEDAV-GH 07.09.15
+          IF NOT MasterDataSubstitution_LT.ISEMPTY THEN BEGIN
+            ReBuildOwnSubstitution(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table Name",
+                                   MasterDataRelationHead_LT."Table No.",MasterDataRelationHead_LT."Source Company",FALSE);
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE RebuildTriggerAndTruncateForTable@5407685();
+    VAR
+      Text001_L@5407621 : TextConst 'DEU=Alle Daten der Zieltabellen löschen, Trigger neuaufbauen und Daten senden für Tabelle %1?;ENU=Delete all data of destination table, rebuild trigger and send data for table %1?';
+      Text002_L@5407620 : TextConst 'DEU=Daten löschen, Trigger erneueren und Daten senden, bitte warten.\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Delete data, rebuilt and send data, please wait.\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Window_L@5407627 : Dialog;
+      Count_L@5407626 : Integer;
+      Index_L@5407625 : Integer;
+      MasterDataRelationHead_LT@5407624 : Record 5407625;
+      Object_LT@5407623 : Record 2000000001;
+      LastTableNo_L@5407622 : Integer;
+      Window2_L@5407629 : Dialog;
+      ConfirmText_L@5407632 : Text[1024];
+      Text003_L@5407633 : TextConst 'DEU=Prüfe Stammdateneinstellungen, bitte warten.;ENU=Check Master Data Relation-Settings, please wait.';
+    BEGIN
+      MasterDataRelationHead_LT.RESET;
+      Object_LT.FILTERGROUP(2);  // BEDAV RK 15.10.2013
+      // 07.06.2012...
+      MasterDataRelationHead_LT.SETCURRENTKEY("Table No.");
+
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+        Object_LT.SETFILTER(ID, FORMAT(LastTableNo_L));
+
+        REPEAT
+          IF LastTableNo_L <> MasterDataRelationHead_LT."Table No." THEN BEGIN
+            LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+            Object_LT.SETFILTER(ID, Object_LT.GETFILTER(ID) + '|' + FORMAT(LastTableNo_L));
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+      END;
+      // ...07.06.2012
+
+      MasterDataRelationHead_LT.RESET;
+      IF Object_LT.GETFILTER(ID) <> '' THEN BEGIN
+        Object_LT.SETRANGE(Type,1);
+        Object_LT.SETRANGE("Company Name",'');
+      //BEDAV-GH 10.08.2015..
+        Object_LT.FILTERGROUP(0);
+      //..BEDAV-GH 10.08.2015
+
+        IF PAGE.RUNMODAL(358, Object_LT) = ACTION::LookupOK THEN BEGIN
+          // Check & Repair Namensänderungen
+          Window_L.OPEN(Text003_L);
+          CheckAndRepair_MDR_Entrys(Object_LT.ID);
+          Window_L.CLOSE;
+
+          MasterDataRelationHead_LT.SETRANGE("Table No.",Object_LT.ID);
+
+          IF CONFIRM(Text001_L,TRUE,Object_LT.Name) THEN BEGIN
+            // tabelle in mdr suchen und datensatz updaten, damit wird TG neu erstellt
+            // und alle daten neu gesendet
+            IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+              Window_L.OPEN(Text002_L);
+
+              Count_L := MasterDataRelationHead_LT.COUNT;
+
+              REPEAT
+                Index_L := Index_L + 1;
+                Window_L.UPDATE(1,MasterDataRelationHead_LT."Table No.");
+                Window_L.UPDATE(2,MasterDataRelationHead_LT.Company);
+                Window_L.UPDATE(3,ROUND(Index_L / Count_L * 10000,1));
+                ReBuildTriggerAndTruncateAndSendWithADO(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                                        MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",TRUE);
+              UNTIL MasterDataRelationHead_LT.NEXT = 0;
+
+              Window_L.CLOSE;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE DeleteFieldsAndResetValuesInAllCompanies@5407690(VAR MasterDataRelation_PT@5407620 : Record 5407623);
+    VAR
+      MasterDataRelation_LT@5407626 : Record 5407623;
+      Index_L@5407624 : Integer;
+      Count_L@5407623 : Integer;
+      Window_L@5407622 : Dialog;
+      MasterDataRelationHead_LT@5407621 : Record 5407625;
+      Text001_L@5407625 : TextConst 'DEU=Ausgewählte Felder in %1 in allen Mandanten löschen und deren Inhalt zurücksetzen?;ENU=Delete selected fields in %1 in all companies and reset values?';
+      MasterDataRelation_LTT@5407627 : TEMPORARY Record 5407623;
+      SQLString_L@5407628 : Text[1024];
+      Text002_L@5407629 : TextConst 'DEU=Die vorhandenen Substitutionen werden gelöscht. Möchten sie Fortfahren?;ENU=Existing substitutions will be overwritten. Do you want to continue?';
+    BEGIN
+      // RK 13.07.2012
+      IF MasterDataRelation_PT.FINDFIRST THEN BEGIN
+        IF CONFIRM(Text001_L,TRUE,MasterDataRelation_PT."Table Name") THEN BEGIN
+
+          Index_L := 0;
+          Window_L.OPEN('@1@@@@@@@@@@@@@@@');
+
+          // Filterung für Fields erstellen
+          REPEAT
+            IF MasterDataRelation_LT.GETFILTER("Field No.") = '' THEN
+              MasterDataRelation_LT.SETFILTER("Field No.",FORMAT(MasterDataRelation_PT."Field No."))
+            ELSE
+              MasterDataRelation_LT.SETFILTER("Field No.",MasterDataRelation_LT.GETFILTER("Field No.") +
+                                                           '|' +
+                                                           FORMAT(MasterDataRelation_PT."Field No."));
+          UNTIL MasterDataRelation_PT.NEXT = 0;
+
+          // RK 22.01.2014...
+          IF CheckForSubstitution(MasterDataRelation_PT) THEN
+            IF NOT CONFIRM(Text002_L,TRUE) THEN
+              EXIT;
+          // ...RK 22.01.2014
+
+          MasterDataRelation_PT.CALCFIELDS("Source Company");
+          MasterDataRelation_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+          MasterDataRelationHead_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+          MasterDataRelationHead_LT.SETRANGE("Source Company",MasterDataRelation_PT."Source Company");
+
+          // In Companies löschen
+          IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            Count_L := MasterDataRelationHead_LT.COUNT;
+            REPEAT
+              MasterDataRelation_LT.SETRANGE(Company,MasterDataRelationHead_LT.Company);
+              MasterDataRelation_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+              IF MasterDataRelation_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+                REPEAT
+                  MasterDataRelation_LTT.TRANSFERFIELDS(MasterDataRelation_LT);
+                  MasterDataRelation_LTT.INSERT;
+                UNTIL MasterDataRelation_LT.NEXT = 0;
+
+                MasterDataRelation_LT.DeleteNoRebuild();
+                ReBuildTriggerAndSend(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table No.",
+                                      MasterDataRelationHead_LT.Company,MasterDataRelationHead_LT."Source Company",TRUE);
+                COMMIT;  // TODO Konzept anpassen
+                IF MasterDataRelation_LTT.FINDSET(FALSE,FALSE) THEN BEGIN
+                  REPEAT
+                    SQLString_L := 'EXEC [dbo].[ResetFieldValues] ' +
+                                        '@Database = ''' + MasterDataRelationHead_LT.Database + ''',' +
+                                        '@Company_RAW = ''' + MasterDataRelationHead_LT.Company + ''',' +
+                                        '@TableName_RAW = ''' + MasterDataRelationHead_LT."Table Name" + ''',' +
+                                        '@FieldName_RAW = ''' + MasterDataRelation_LTT."Field Name" + '''';
+
+                    // message(SQLString_L);
+                    SQLCommand_ADO(SQLString_L,FALSE);
+                  UNTIL MasterDataRelation_LTT.NEXT = 0;
+                  MasterDataRelation_LTT.DELETEALL;
+                END;
+              END;
+              Index_L := Index_L + 1;
+              IF Count_L <> 0 THEN
+                Window_L.UPDATE(1,ROUND(Index_L / Count_L * 10000,1));
+            UNTIL MasterDataRelationHead_LT.NEXT = 0;
+          END;
+          Window_L.CLOSE;
+          // ...RK 13.07.2012
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckForSubstitution@5407689(VAR MasterDataRelation_PT@5407620 : Record 5407623) : Boolean;
+    VAR
+      MasterDataSubstitution_LT@5407621 : Record 5407624;
+    BEGIN
+      IF MasterDataRelation_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        MasterDataSubstitution_LT.SETRANGE(Database,MasterDataRelation_PT.Database);
+        MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataRelation_PT."Table No.");
+        MasterDataSubstitution_LT.SETFILTER("Destination Company",'<>%1',MasterDataRelation_PT.Company);
+
+        REPEAT
+          MasterDataSubstitution_LT.SETRANGE("Source Field No.",MasterDataRelation_PT."Field No.");
+
+          IF NOT MasterDataSubstitution_LT.ISEMPTY THEN
+            EXIT(TRUE);
+
+        UNTIL MasterDataRelation_PT.NEXT = 0;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE RebuildAllTriggerAndSynchronize@5407691();
+    VAR
+      Text001_L@5407622 : TextConst 'DEU=Schritt 1/3: Prüfe Stammdateneinstellungen, bitte warten.;ENU=Step 1/3: Check Master Data Relation-Settings, please wait.';
+      Text002_L@5407621 : TextConst 'DEU=Schritt 2/3: Aktivieren der Trigger, bitte warten.;ENU=Step 2/3: Activating triggers, please wait.';
+      Window_L@5407623 : Dialog;
+      MasterDataRelationHead_LT@5407624 : Record 5407625;
+      Count_L@5407626 : Integer;
+      Index_L@5407625 : Integer;
+      Text004_L@5407627 : TextConst 'DEU=Schritt 3/3: Erneuere Trigger, bitte warten.\Tabelle #1##############   Mandant #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Step 3/3: Rebuild trigger, please wait.\Table #1##############   Company #2##################\@3@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      MasterDataSubstitution_LT@5407629 : Record 5407624;
+      Text005_L@5407620 : TextConst 'DEU=Alle nicht-relationale Daten der Zieltabellen löschen, Trigger neuaufbauen und Daten senden?;ENU=Delete non-relational of destination table, rebuild trigger and send data?';
+      SQLString_L@5407630 : Text[1024];
+    BEGIN
+      // Check & Repair Namensänderungen
+      IF NOT CONFIRM(Text005_L) THEN
+        EXIT;
+
+      Window_L.OPEN(Text001_L);
+      CheckAndRepair_MDR_Entrys(0);
+      Window_L.CLOSE;
+
+      // Trigger aktivieren
+      Window_L.OPEN(Text002_L);
+      SwitchAndRebuild(TRUE,FALSE);
+      Window_L.CLOSE;
+
+      // Rebuild (and Send Data)
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        Window_L.OPEN(Text004_L);
+
+        Count_L := MasterDataRelationHead_LT.COUNT;
+        REPEAT
+          Index_L := Index_L + 1;
+          Window_L.UPDATE(1,MasterDataRelationHead_LT."Table No.");
+          Window_L.UPDATE(2,MasterDataRelationHead_LT.Company);
+          Window_L.UPDATE(3,ROUND(Index_L / Count_L *10000,1));
+
+          SQLString_L := 'EXEC [dbo].[CreateTrigger] ' +
+                         '@LinkedServer = ''' + MasterDataRelationHead_LT."Linked Server" + ''',' +
+                         '@SourceCompany = ''' + MasterDataRelationHead_LT."Source Company" + ''',' +
+                         '@Database = ''' + MasterDataRelationHead_LT.Database + ''',' +
+                         '@DestCompany = ''' + MasterDataRelationHead_LT.Company + ''',' +
+                         '@TableName = ''' + MasterDataRelationHead_LT."Table Name" + ''',' +
+                         '@TableNo = ' + FORMAT(MasterDataRelationHead_LT."Table No.") + ',' +
+                         '@UpdateTriggerOnly = 0,' +
+                         '@TruncateDestTable = 0,' +
+                         '@RemoveNonRelationRows = 1';
+          COMMIT;
+          SQLCommand_ADO(SQLString_L,FALSE);
+
+          MasterDataSubstitution_LT.SETRANGE("Destination Company",MasterDataRelationHead_LT."Source Company");
+          MasterDataSubstitution_LT.SETRANGE("Table No.",MasterDataRelationHead_LT."Table No.");
+          MasterDataSubstitution_LT.SETRANGE(Database,MasterDataRelationHead_LT.Database);
+      //BEDAV-GH 07.09.15..
+          IF MasterDataRelationHead_LT.Database = GetCurrDatabaseName THEN
+      //..BEDAV-GH 07.09.15
+          IF NOT MasterDataSubstitution_LT.ISEMPTY THEN BEGIN
+            ReBuildOwnSubstitution(MasterDataRelationHead_LT.Database,MasterDataRelationHead_LT."Table Name",
+                                   MasterDataRelationHead_LT."Table No.",MasterDataRelationHead_LT."Source Company",FALSE);
+          END;
+
+
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE GetRelationTables@5407694(VAR Object_PT@5407620 : Record 2000000001);
+    VAR
+      MasterDataRelationHead_LT@5407621 : Record 5407625;
+      LastTableNo_L@5407622 : Integer;
+    BEGIN
+      Object_PT.RESET;
+      MasterDataRelationHead_LT.SETCURRENTKEY("Table No.");
+      Object_PT.SETRANGE(Type,Object_PT.Type::Table);
+      Object_PT.SETRANGE(Object_PT."Company Name",'');
+
+      IF MasterDataRelationHead_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF LastTableNo_L <> MasterDataRelationHead_LT."Table No." THEN BEGIN
+            LastTableNo_L := MasterDataRelationHead_LT."Table No.";
+            IF Object_PT.GETFILTER(ID) = '' THEN
+              Object_PT.SETFILTER(ID,Object_PT.GETFILTER(ID) + FORMAT(MasterDataRelationHead_LT."Table No."))
+            ELSE
+              Object_PT.SETFILTER(ID,Object_PT.GETFILTER(ID) + '|' + FORMAT(MasterDataRelationHead_LT."Table No."));
+          END;
+        UNTIL MasterDataRelationHead_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetVisibilityTables@5407698(VAR Object_PT@5407622 : Record 2000000001);
+    VAR
+      MasterDataVisibilitySetup_LT@5407620 : Record 5407634;
+    BEGIN
+      Object_PT.RESET;
+      Object_PT.SETRANGE(Type,Object_PT.Type::Table);
+      Object_PT.SETRANGE(Object_PT."Company Name",'');
+
+      IF MasterDataVisibilitySetup_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          IF Object_PT.GETFILTER(ID) = '' THEN
+            Object_PT.SETFILTER(ID,Object_PT.GETFILTER(ID) + FORMAT(MasterDataVisibilitySetup_LT."Table No."))
+          ELSE
+            Object_PT.SETFILTER(ID,Object_PT.GETFILTER(ID) + '|' + FORMAT(MasterDataVisibilitySetup_LT."Table No."));
+        UNTIL MasterDataVisibilitySetup_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE RemoveMDMSqlObjects@1117300001();
+    VAR
+      MasterDataSetup_LT@1117300004 : Record 5407633;
+      MasterDataRelationHead_LT@1117300005 : Record 5407625;
+      MDMObjects_LT@1117300001 : Record 5407640;
+      MasterDataSQLTrigger_LT@1117300000 : Record 5407636;
+      Text001_L@1117300002 : TextConst 'DEU=Wollen Sie wirklich die MDM SQL-Objekte löschen\und damit die MDM-Funktionalität unbrauchbar machen?;ENU=Do You really want to delete the existing MDM SQL Objects and thus make the MDM functionality unusable?';
+      Text002_L@1117300003 : TextConst 'DEU="Diese Funktion kann genutzt werden, wenn die Version der SQL-Objekt-Installation >= 4.0.0 ist.";ENU=This function can only be used with versions from 4.0.0 and above.';
+      Text003_L@1117300006 : TextConst 'DEU=Bitte (sichern und) löschen Sie erst die vorhandenen Relationen.;ENU=Existing relations must be deleted (and backed up) first.';
+    BEGIN
+      //BEDAV-GH 21.07.2015..
+      TestCompany;
+      MasterDataSetup_LT.GET;
+      IF (MasterDataSetup_LT.Version = '') OR (COPYSTR(MasterDataSetup_LT.Version,1,1) <> '4') THEN
+        ERROR(Text002_L);
+
+      MDMObjects_LT.RESET;
+      IF MDMObjects_LT.ISEMPTY THEN
+        EXIT;
+
+      MasterDataRelationHead_LT.RESET;
+      IF NOT MasterDataRelationHead_LT.ISEMPTY THEN
+        ERROR(Text003_L);
+
+      IF NOT CONFIRM(Text001_L,FALSE) THEN
+        EXIT;
+
+      //MDM Trigger deaktivieren
+      SwitchAndRebuild(FALSE,FALSE);
+
+      MasterDataSQLTrigger_LT.RESET;
+      MasterDataSQLTrigger_LT.FINDLAST;
+      MasterDataSQLTrigger_LT.INIT;
+      MasterDataSQLTrigger_LT."No." +=1;
+      MasterDataSQLTrigger_LT.Status := MasterDataSQLTrigger_LT.Status::Disabled;
+      MasterDataSQLTrigger_LT."Linked Server" := '';
+      MasterDataSQLTrigger_LT."On Linked Server" := MasterDataSQLTrigger_LT."Linked Server";
+      MasterDataSQLTrigger_LT.Database := GetCurrDatabaseName;
+      MasterDataSQLTrigger_LT."On Database" := MasterDataSQLTrigger_LT.Database;
+      MasterDataSQLTrigger_LT.Company := '';
+      MasterDataSQLTrigger_LT."On Company" := MasterDataSQLTrigger_LT.Company;
+      MasterDataSQLTrigger_LT.Name := 'MDM_Objects_TG';
+      MasterDataSQLTrigger_LT."Table Name" := 'MDM Objects';
+      MasterDataSQLTrigger_LT."SQL Table Name" := MasterDataSQLTrigger_LT."Table Name";
+      MasterDataSQLTrigger_LT."Object Type" := 'TR';
+      MasterDataSQLTrigger_LT."Create Type" := 'STATIC';
+      MasterDataSQLTrigger_LT.INSERT;
+      MasterDataSQLTrigger_LT.FIND; //Bulk-Insert verhindern und sicherstellen, dass INSERT durchgeführt wurde
+      SwitchTrigger(MasterDataSQLTrigger_LT."No."); //MDM_Object_TG aktivieren
+
+      MDMObjects_LT.RESET;
+      MDMObjects_LT.SETRANGE("Object Type",'TR');
+      MDMObjects_LT.DELETEALL;
+      MDMObjects_LT.SETRANGE("Object Type",'V');
+      MDMObjects_LT.SETRANGE(Name,'MDMCompanyTables'); //<>Master Data Setup&<>Master Data Visibility Matrix
+      MDMObjects_LT.DELETEALL;
+      MDMObjects_LT.SETRANGE(Name);
+      MDMObjects_LT.SETRANGE("Object Type",'P');
+      MDMObjects_LT.DELETEALL;
+      MDMObjects_LT.SETRANGE("Object Type",'FN');
+      MDMObjects_LT.DELETEALL;
+      MDMObjects_LT.SETRANGE("Object Type",'TF');
+      MDMObjects_LT.DELETEALL;
+      MDMObjects_LT.SETRANGE("Object Type",'FS');
+      MDMObjects_LT.DELETEALL;
+      MDMObjects_LT.SETRANGE("Object Type",'IF');
+      MDMObjects_LT.DELETEALL;
+
+      MasterDataSQLTrigger_LT.RESET;
+      MasterDataSQLTrigger_LT.DELETEALL;
+
+      COMMIT;
+
+      SQLCommand_ADO(STRSUBSTNO('IF EXISTS(SELECT NULL FROM sys.assemblies where name = ''BEDAV'') EXEC(''DROP ASSEMBLY [BEDAV]'') AS LOGIN = ''%1''',MasterDataSetup_LT."MDM User"),TRUE);
+      SQLCommand_ADO(
+        STRSUBSTNO('IF EXISTS(SELECT NULL FROM sys.triggers where name = ''CheckMDMRelations_TG'') EXEC(''DROP TRIGGER [CheckMDMRelations_TG] ON DATABASE'') AS LOGIN = ''%1''',
+        MasterDataSetup_LT."MDM User"),TRUE);
+
+      SELECTLATESTVERSION;
+      //..BEDAV-GH 21.07.2015
+    END;
+
+    PROCEDURE GetServiceServerName@1117300003() : Text;
+    VAR
+      ActiveSession_LT@1117300000 : Record 2000000110;
+    BEGIN
+      //BEDAV-GH 30.07.2015..
+      IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) THEN
+        EXIT(ActiveSession_LT."Server Computer Name");
+      //..BEDAV-GH 30.07.2015
+    END;
+
+    PROCEDURE GetCurrDatabaseName@1117300000() : Text;
+    VAR
+      ActiveSession_LT@1117300002 : Record 2000000110;
+    BEGIN
+      //BEDAV-GH 30.07.2015..
+      IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) THEN
+        EXIT(ActiveSession_LT."Database Name");
+      //..BEDAV-GH 30.07.2015
+    END;
+
+    LOCAL PROCEDURE GetSrvConfigPath@1117300085() : Text;
+    VAR
+      ActiveSession_LT@1117300002 : Record 2000000110;
+      ServiceApplication_L@1117300003 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.Application";
+      ServerDirectory_L@1117300004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory";
+      ServerPath_L@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path";
+      ConfigFileName_L@1117300000 : Text[30];
+      SrvConfigPath_L@1117300001 : Text;
+    BEGIN
+      //BEDAV-GH 29.07.2015..
+      SrvConfigPath_L := ServiceApplication_L.StartupPath;
+      ConfigFileName_L := 'CustomSettings.config';
+
+      IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) AND
+        (ServerDirectory_L.Exists(SrvConfigPath_L + '\Instances\' + ActiveSession_LT."Server Instance Name"))
+      THEN
+        SrvConfigPath_L := SrvConfigPath_L + '\Instances\' + ActiveSession_LT."Server Instance Name";
+
+      IF FILE.EXISTS(ServerPath_L.Combine(SrvConfigPath_L,ConfigFileName_L)) THEN
+        SrvConfigPath_L := ServerPath_L.Combine(SrvConfigPath_L,ConfigFileName_L)
+      ELSE
+        SrvConfigPath_L := '';
+      EXIT(SrvConfigPath_L);
+      //..BEDAV-GH 29.07.2015
+    END;
+
+    PROCEDURE GetSqlServerNameFromConfig@1117300002() : Text;
+    VAR
+      ActiveSession_LT@1117300000 : Record 2000000110;
+      XmlDocument_L@1117300003 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      XmlNode_L@1117300004 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      FileName_L@1117300001 : Text;
+      DatabaseServer_L@1117300005 : Text;
+      DatabaseServerInstance_L@1117300006 : Text;
+    BEGIN
+      //BEDAV-GH 29.07.2015..
+      DatabaseServer_L := '';
+      DatabaseServerInstance_L := '';
+
+      IF ActiveSession_LT.GET(SERVICEINSTANCEID,SESSIONID) THEN BEGIN
+        FileName_L := GetSrvConfigPath;
+        IF (FileName_L <> '') AND FILE.EXISTS(FileName_L) THEN BEGIN
+          XmlDocument_L := XmlDocument_L.XmlDocument;
+          XmlDocument_L.Load(FileName_L);
+
+          XmlNode_L := XmlDocument_L.SelectSingleNode('//appSettings/add[@key=''DatabaseServer'']');
+          IF NOT ISNULL(XmlNode_L) THEN
+            IF XmlNode_L.Attributes.Count > 0 THEN
+              DatabaseServer_L := XmlNode_L.Attributes.Item(1).InnerText;
+
+          XmlNode_L := XmlDocument_L.SelectSingleNode('//appSettings/add[@key=''DatabaseInstance'']');
+          IF NOT ISNULL(XmlNode_L) THEN
+            IF XmlNode_L.Attributes.Count > 0 THEN
+              DatabaseServerInstance_L := XmlNode_L.Attributes.Item(1).InnerText;
+        END;
+      END;
+
+      IF DatabaseServer_L <> '' THEN BEGIN
+        IF DatabaseServerInstance_L <> '' THEN
+          DatabaseServer_L := DatabaseServer_L + '\' + DatabaseServerInstance_L;
+        EXIT(DatabaseServer_L);
+      END;
+      //..BEDAV-GH 29.07.2015
+    END;
+
+    PROCEDURE GetDatabasesFromLinkedServer@1117300046(LinkedServerName_P@1117300008 : Text[50];VAR MasterDataDatabase_PTT@1117300012 : TEMPORARY Record 5407631) : Boolean;
+    VAR
+      MasterDataSetup_LT@1117300001 : Record 5407633;
+      Text001_L@1117300002 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+      SQLCommand_L@1117300003 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      SQLConnectionClient_L@1117300006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection" RUNONCLIENT;
+      SQLCommandClient_L@1117300005 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand" RUNONCLIENT;
+      SQLConnectionState_L@1117300009 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.ConnectionState";
+      SQLDataReaderClient_L@1117300010 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlDataReader" RUNONCLIENT;
+      SQLDataReader_L@1117300011 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlDataReader";
+      ConnectionString_L@1117300007 : Text;
+      RunOnClient_L@1117300004 : Boolean;
+      Command_L@1117300000 : Text;
+    BEGIN
+      //BEDAV-GH 13.08.2015..
+      IF LinkedServerName_P = '' THEN
+        EXIT;
+
+      MasterDataSetup_LT.GET;
+      RunOnClient_L := MasterDataSetup_LT."MDM User SID Match" = MasterDataSetup_LT."MDM User SID Match"::"Missing Permission";
+      Command_L := 'SELECT name FROM [' + LinkedServerName_P + '].master.sys.databases WHERE name NOT IN (''master'', ''tempdb'', ''model'', ''msdb'', ''ReportServer'', ''ReportServerTempDB'');';
+
+      IF RunOnClient_L THEN BEGIN
+        SQLConnectionClient_L := SQLConnectionClient_L.SqlConnection('Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=' + MasterDataSetup_LT."Current Database" + ';server=' + MasterDataSetup_LT."Current Server");
+        SQLConnectionClient_L.Open();
+        SQLCommandClient_L := SQLCommandClient_L.SqlCommand(Command_L, SQLConnectionClient_L);
+        SQLCommandClient_L.CommandTimeout := 0;
+        SQLDataReaderClient_L := SQLCommandClient_L.ExecuteReader;
+        IF NOT ISNULL(SQLDataReaderClient_L) THEN BEGIN
+          WHILE SQLDataReaderClient_L.Read DO BEGIN
+            MasterDataDatabase_PTT.INIT;
+            MasterDataDatabase_PTT."Linked Server" := LinkedServerName_P;
+            MasterDataDatabase_PTT.Name := SQLDataReaderClient_L.Item(0);
+            MasterDataDatabase_PTT.INSERT;
+          END;
+          SQLDataReaderClient_L.Close;
+          SQLDataReaderClient_L.Dispose;
+        END;
+        SQLCommandClient_L.Dispose;
+        SQLConnectionClient_L.Close;
+        SQLConnectionClient_L.Dispose;
+      END ELSE BEGIN
+        SQLConnection_G := SQLConnection_G.SqlConnection('Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=' + MasterDataSetup_LT."Current Database" + ';server=' + MasterDataSetup_LT."Current Server");
+        IF NOT SQLConnection_G.State.Equals(SQLConnectionState_L.Open) THEN
+          SQLConnection_G.Open();
+        SQLCommand_L := SQLCommand_L.SqlCommand(Command_L, SQLConnection_G);
+        SQLCommand_L.CommandTimeout := 0;
+        SQLDataReader_L := SQLCommand_L.ExecuteReader;
+        IF NOT ISNULL(SQLDataReader_L) THEN BEGIN
+          WHILE SQLDataReader_L.Read DO BEGIN
+            MasterDataDatabase_PTT.INIT;
+            MasterDataDatabase_PTT."Linked Server" := LinkedServerName_P;
+            MasterDataDatabase_PTT.Name := SQLDataReader_L.Item(0);
+            MasterDataDatabase_PTT.INSERT;
+          END;
+          SQLDataReader_L.Close;
+          SQLDataReader_L.Dispose;
+        END;
+        SQLCommand_L.Dispose;
+        SQLConnection_G.Close;
+      END;
+      EXIT(MasterDataDatabase_PTT.COUNT > 0);
+      //..BEDAV-GH 13.08.2015
+    END;
+
+    PROCEDURE LookUpDatabase@1117300052(LinkedServerName_P@1117300000 : Text[50];CurrDatabaseName_P@1117300001 : Text[50]) : Text[50];
+    VAR
+      MasterDataDatabase_LTT@1117300002 : TEMPORARY Record 5407631;
+      Database_LT@1117300003 : Record 2000000048;
+    BEGIN
+      //BEDAV-GH 13.08.2015..
+      MasterDataDatabase_LTT.RESET;
+      MasterDataDatabase_LTT.DELETEALL;
+      IF LinkedServerName_P <> '' THEN
+        GetDatabasesFromLinkedServer(LinkedServerName_P,MasterDataDatabase_LTT)
+      ELSE BEGIN
+        Database_LT.RESET;
+        IF Database_LT.FINDSET THEN
+          REPEAT
+            MasterDataDatabase_LTT.INIT;
+            MasterDataDatabase_LTT.Name := Database_LT."Database Name";
+            MasterDataDatabase_LTT."Linked Server" := LinkedServerName_P;
+            MasterDataDatabase_LTT.INSERT;
+          UNTIL Database_LT.NEXT = 0;
+      END;
+
+      MasterDataDatabase_LTT.RESET;
+      MasterDataDatabase_LTT.Name := CurrDatabaseName_P;
+      IF PAGE.RUNMODAL(0,MasterDataDatabase_LTT) = ACTION::LookupOK THEN
+        EXIT(MasterDataDatabase_LTT.Name);
+      //..BEDAV-GH 13.08.2015
+    END;
+
+    PROCEDURE RemoteDBCheckTrustworthy@1117300054(LinkedServerName_P@1117300001 : Text;DatabaseName_P@1117300000 : Text) : Boolean;
+    VAR
+      MasterDataSetup_LT@1117300003 : Record 5407633;
+      CurrDatabase_L@1117300004 : Text;
+      SQLCommand_L@1117300002 : Text;
+      SqlCmdConst@1117300005 : TextConst 'ENU="EXEC(''USE [master]; IF ((SELECT is_trustworthy_on FROM sys.databases WHERE name = ''''%1'''') = 0) ALTER DATABASE [%1] SET TRUSTWORTHY ON'')"';
+      SqlCmdChkConst@1117300006 : TextConst 'ENU="EXEC(''SELECT cast(isnull(is_trustworthy_on,0) as int) FROM master.sys.databases WHERE name = ''''%1'''' '')"';
+      Result_L@1117300007 : Text;
+    BEGIN
+      //BEDAV-GH 19.08.15..
+      IF DatabaseName_P = '' THEN
+        EXIT;
+      CurrDatabase_L := GetCurrDatabaseName;
+      IF LinkedServerName_P <> '' THEN
+        IF LinkedServerName_P = GetSqlServerNameFromConfig THEN
+          LinkedServerName_P := '';
+
+      IF (LinkedServerName_P = '') AND (DatabaseName_P = CurrDatabase_L) THEN BEGIN
+        MasterDataSetup_LT.GET;
+        EXIT(MasterDataSetup_LT."Trustworthy On" = MasterDataSetup_LT."Trustworthy On"::Yes);
+      END;
+
+      SQLCommand_L := STRSUBSTNO(SqlCmdConst,DatabaseName_P);
+      IF LinkedServerName_P <> '' THEN
+        SQLCommand_L += ' AT [' + LinkedServerName_P + ']';
+      MasterDataSetup_LT.GET;
+      SQLCommand_ADO(SQLCommand_L,(MasterDataSetup_LT."MDM User SID Match" = 2));
+
+      SQLCommand_L := STRSUBSTNO(SqlCmdChkConst,DatabaseName_P);
+      IF LinkedServerName_P <> '' THEN
+        SQLCommand_L += ' AT [' + LinkedServerName_P + ']';
+      Result_L := ExecSQLSingleResult('',SQLCommand_L);
+      EXIT(Result_L = '1');
+      //..BEDAV-GH 19.08.15
+    END;
+
+    PROCEDURE RemoteDBCheckCollation@1117300062(LinkedServerName_P@1117300001 : Text;DatabaseName_P@1117300000 : Text) : Boolean;
+    VAR
+      CurrDatabase_L@1117300004 : Text;
+      SqlCommand_L@1117300003 : Text;
+      Result_L@1117300002 : Text;
+      SqlCmdConst@1117300005 : TextConst 'ENU="SELECT d.name FROM %1master.sys.databases d inner join master.sys.databases o on d.collation_name = o.collation_name WHERE d.name = ''%2'' and o.name = ''%3''"';
+    BEGIN
+      //BEDAV-GH 28.08.2015..
+      IF DatabaseName_P = '' THEN
+        EXIT;
+      CurrDatabase_L := GetCurrDatabaseName;
+      IF LinkedServerName_P <> '' THEN
+        IF LinkedServerName_P = GetSqlServerNameFromConfig THEN
+          LinkedServerName_P := '';
+      IF (LinkedServerName_P = '') AND (DatabaseName_P = CurrDatabase_L) THEN
+        EXIT(TRUE);
+
+      IF LinkedServerName_P <> '' THEN
+        LinkedServerName_P := '[' + LinkedServerName_P + '].';
+
+      SqlCommand_L := STRSUBSTNO(SqlCmdConst,LinkedServerName_P,DatabaseName_P,CurrDatabase_L);
+      Result_L := ExecSQLSingleResult('',SqlCommand_L);
+      EXIT(Result_L = DatabaseName_P);
+      //..BEDAV-GH 28.08.2015
+    END;
+
+    PROCEDURE RemoteDBCheckAuthorization@1117300063(LinkedServerName_P@1117300001 : Text;DatabaseName_P@1117300000 : Text) : Boolean;
+    VAR
+      MasterDataSetup_LT@1117300006 : Record 5407633;
+      CurrDatabase_L@1117300004 : Text;
+      SqlCommand_L@1117300003 : Text;
+      Text001_L@1117300007 : TextConst 'DEU=DB-Eigentümer für "%1" von "%2" zu "%3" ändern?;ENU=Change db owner of "%1" from "%2" to "%3"?';
+      Text002_L@1117300010 : TextConst 'DEU=Bitte die nötigen Berechtigungen für [%1].[%2] sicherstellen.;ENU=Please provide the necessary permissions for [%1].[%2].';
+      SqlCmdConst@1117300005 : TextConst 'ENU="SELECT suser_sname(owner_sid) FROM master.sys.databases WHERE name = ''%1''"';
+      MasterDBOwner_L@1117300008 : Text;
+      DBOwner_L@1117300009 : Text;
+      DBUser_L@1117300012 : Text;
+      Result_L@1117300002 : Text;
+      SqlCmdAlterAuthCmdConst@1117300011 : TextConst 'ENU=ALTER AUTHORIZATION on DATABASE::[%1] to %2';
+      SqlCmdChkDbUsr@1117300013 : TextConst 'ENU="SELECT name FROM [%1].sys.database_principals where sid = SUSER_SID(''%2'')"';
+    BEGIN
+      //BEDAV-GH 28.08.2015..
+      IF DatabaseName_P = '' THEN
+        EXIT;
+      CurrDatabase_L := GetCurrDatabaseName;
+      IF LinkedServerName_P <> '' THEN
+        IF LinkedServerName_P = GetSqlServerNameFromConfig THEN
+          LinkedServerName_P := '';
+
+      IF (LinkedServerName_P = '') AND (DatabaseName_P = CurrDatabase_L) THEN BEGIN
+        MasterDataSetup_LT.GET;
+        EXIT(MasterDataSetup_LT."DB Owner SID Match" = MasterDataSetup_LT."DB Owner SID Match"::Yes);
+      END;
+
+      IF LinkedServerName_P <> '' THEN BEGIN
+        MESSAGE(Text002_L,LinkedServerName_P,DatabaseName_P);
+        EXIT(TRUE);
+      END ELSE BEGIN
+        SqlCommand_L := STRSUBSTNO(SqlCmdConst,'master');
+        MasterDBOwner_L := ExecSQLSingleResult('',SqlCommand_L);
+        SqlCommand_L := STRSUBSTNO(SqlCmdConst,DatabaseName_P);
+        DBOwner_L := ExecSQLSingleResult('',SqlCommand_L);
+
+        IF (MasterDBOwner_L <> DBOwner_L) AND (MasterDBOwner_L <> '') THEN BEGIN
+          IF CONFIRM(Text001_L,FALSE,DatabaseName_P,DBOwner_L,MasterDBOwner_L) THEN BEGIN
+            Result_L := ExecSQLSingleResult('',STRSUBSTNO(SqlCmdAlterAuthCmdConst,DatabaseName_P,MasterDBOwner_L));
+          END;
+          DBOwner_L := ExecSQLSingleResult('',SqlCommand_L);
+        END;
+
+        MasterDataSetup_LT.GET;
+        DBUser_L := ExecSQLSingleResult('',STRSUBSTNO(SqlCmdChkDbUsr,DatabaseName_P,MasterDataSetup_LT."MDM User"));
+        IF DBUser_L = MasterDataSetup_LT."MDM User" THEN BEGIN
+
+        END;
+
+        EXIT((DBOwner_L <> '') AND (MasterDBOwner_L = DBOwner_L) AND (DBUser_L = MasterDataSetup_LT."MDM User"));
+      END;
+      //..BEDAV-GH 28.08.2015
+    END;
+
+    PROCEDURE CheckRemoteDBSettings@1117300064(LinkedServerName_P@1117300001 : Text;DatabaseName_P@1117300000 : Text) : Boolean;
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Datenbank "%1" kann wegen abweichender Sortierung nicht verwendet werden.;ENU=Database "%1" can''t be used due to differing collation settings.';
+      Text002_L@1117300004 : TextConst 'DEU=Für Datenbank "%1" konnte die Trustworthy-Eigenschaft nicht gesetzt werden.;ENU=Trusworthy setting could not be set for database "%1".';
+      Text003_L@1117300002 : TextConst 'DEU=Datenbank "%1" kann wegen unzureichender Berechtigungen nicht verwendet werden.;ENU=Database "%1" can''t be used due to missing permissions.';
+    BEGIN
+      //BEDAV-GH 28.8.15..
+      IF (LinkedServerName_P <> '') OR (DatabaseName_P <> GetCurrDatabaseName) THEN BEGIN
+        IF NOT RemoteDBCheckCollation(LinkedServerName_P,DatabaseName_P) THEN
+          ERROR(Text001_L,DatabaseName_P);
+
+        IF NOT RemoteDBCheckTrustworthy(LinkedServerName_P,DatabaseName_P) THEN
+          ERROR(Text002_L,DatabaseName_P);
+
+        IF NOT RemoteDBCheckAuthorization(LinkedServerName_P,DatabaseName_P) THEN
+          ERROR(Text003_L,DatabaseName_P);
+
+        SELECTLATESTVERSION;
+        EXIT(TRUE);
+      END;
+      //..BEDAV-GH 28.8.15
+    END;
+
+    PROCEDURE GetCompaniesFromRemoteDB@1117300053(LinkedServerName_P@1117300008 : Text[50];RemoteDatabaseName_P@1117300013 : Text[50];VAR MasterDataCompany_PTT@1117300012 : TEMPORARY Record 5407632) : Boolean;
+    VAR
+      MasterDataSetup_LT@1117300001 : Record 5407633;
+      Text001_L@1117300002 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+      SQLCommand_L@1117300003 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      SQLConnectionClient_L@1117300006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection" RUNONCLIENT;
+      SQLCommandClient_L@1117300005 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand" RUNONCLIENT;
+      SQLConnectionState_L@1117300009 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.ConnectionState";
+      SQLDataReaderClient_L@1117300010 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlDataReader" RUNONCLIENT;
+      SQLDataReader_L@1117300011 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlDataReader";
+      ConnectionString_L@1117300007 : Text[250];
+      RunOnClient_L@1117300004 : Boolean;
+      Command_L@1117300000 : Text;
+    BEGIN
+      //BEDAV-GH 14.08.2015..
+      IF RemoteDatabaseName_P = '' THEN
+        EXIT;
+
+      MasterDataSetup_LT.GET;
+      RunOnClient_L := MasterDataSetup_LT."MDM User SID Match" = MasterDataSetup_LT."MDM User SID Match"::"Missing Permission";
+      IF LinkedServerName_P <> '' THEN
+        Command_L := 'SELECT Name FROM [' + LinkedServerName_P + '].[' + RemoteDatabaseName_P + '].dbo.Company'
+      ELSE
+        Command_L := 'SELECT Name FROM [' + RemoteDatabaseName_P + '].dbo.Company';
+
+      IF RunOnClient_L THEN BEGIN
+        SQLConnectionClient_L := SQLConnectionClient_L.SqlConnection('Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=' + MasterDataSetup_LT."Current Database" + ';server=' + MasterDataSetup_LT."Current Server");
+        SQLConnectionClient_L.Open();
+        SQLCommandClient_L := SQLCommandClient_L.SqlCommand(Command_L, SQLConnectionClient_L);
+        SQLCommandClient_L.CommandTimeout := 0;
+        SQLDataReaderClient_L := SQLCommandClient_L.ExecuteReader;
+        IF NOT ISNULL(SQLDataReaderClient_L) THEN BEGIN
+          WHILE SQLDataReaderClient_L.Read DO BEGIN
+            MasterDataCompany_PTT.INIT;
+            MasterDataCompany_PTT."Linked Server" := LinkedServerName_P;
+            MasterDataCompany_PTT.Database := RemoteDatabaseName_P;
+            MasterDataCompany_PTT.Name := SQLDataReaderClient_L.Item(0);
+            MasterDataCompany_PTT.INSERT;
+          END;
+          SQLDataReaderClient_L.Close;
+          SQLDataReaderClient_L.Dispose;
+        END;
+        SQLCommandClient_L.Dispose;
+        SQLConnectionClient_L.Close;
+        SQLConnectionClient_L.Dispose;
+      END ELSE BEGIN
+        SQLConnection_G := SQLConnection_G.SqlConnection('Persist Security Info=False;Integrated Security=SSPI;Initial Catalog=' + MasterDataSetup_LT."Current Database" + ';server=' + MasterDataSetup_LT."Current Server");
+        IF NOT SQLConnection_G.State.Equals(SQLConnectionState_L.Open) THEN
+          SQLConnection_G.Open();
+        SQLCommand_L := SQLCommand_L.SqlCommand(Command_L, SQLConnection_G);
+        SQLCommand_L.CommandTimeout := 0;
+        SQLDataReader_L := SQLCommand_L.ExecuteReader;
+        IF NOT ISNULL(SQLDataReader_L) THEN BEGIN
+          WHILE SQLDataReader_L.Read DO BEGIN
+            MasterDataCompany_PTT.INIT;
+            MasterDataCompany_PTT."Linked Server" := LinkedServerName_P;
+            MasterDataCompany_PTT.Database := RemoteDatabaseName_P;
+            MasterDataCompany_PTT.Name := SQLDataReader_L.Item(0);
+            MasterDataCompany_PTT.INSERT;
+          END;
+          SQLDataReader_L.Close;
+          SQLDataReader_L.Dispose;
+        END;
+        SQLCommand_L.Dispose;
+        SQLConnection_G.Close;
+      END;
+      EXIT(MasterDataCompany_PTT.COUNT > 0);
+      //..BEDAV-GH 14.08.2015
+    END;
+
+    PROCEDURE LookUpCompany@1117300056(LinkedServerName_P@1117300000 : Text[50];RemoteDatabaseName_P@1117300004 : Text[50];CurrCompanyName_P@1117300001 : Text[50]) : Text[50];
+    VAR
+      MasterDataCompany_LTT@1117300002 : TEMPORARY Record 5407632;
+      Company_LT@1117300003 : Record 2000000006;
+    BEGIN
+      //BEDAV-GH 14.08.2015..
+      IF RemoteDatabaseName_P = '' THEN
+        EXIT;
+      MasterDataCompany_LTT.RESET;
+      MasterDataCompany_LTT.DELETEALL;
+      //BEDAV-GH 27.08.15..
+      //IF (LinkedServerName_P <> '') and (RemoteDatabaseName_P <> '') THEN
+      IF (LinkedServerName_P <> '') OR (RemoteDatabaseName_P <> GetCurrDatabaseName) THEN
+      //..BEDAV-GH 27.08.15
+        GetCompaniesFromRemoteDB(LinkedServerName_P,RemoteDatabaseName_P,MasterDataCompany_LTT)
+      ELSE BEGIN
+        Company_LT.RESET;
+        IF Company_LT.FINDSET THEN
+          REPEAT
+            MasterDataCompany_LTT.INIT;
+            MasterDataCompany_LTT."Linked Server" := LinkedServerName_P;
+            MasterDataCompany_LTT.Database := RemoteDatabaseName_P;
+            MasterDataCompany_LTT.Name := Company_LT.Name;
+            MasterDataCompany_LTT.INSERT;
+          UNTIL Company_LT.NEXT = 0;
+      END;
+
+      MasterDataCompany_LTT.RESET;
+      MasterDataCompany_LTT.Name := CurrCompanyName_P;
+      IF PAGE.RUNMODAL(0,MasterDataCompany_LTT) = ACTION::LookupOK THEN
+        EXIT(MasterDataCompany_LTT.Name);
+      //..BEDAV-GH 14.08.2015
+    END;
+
+    PROCEDURE CheckDevTriggerActive@1117300055(OwnServerName_P@1117300001 : Text;OwnDatabaseName_P@1117300002 : Text) : Boolean;
+    VAR
+      MasterDataSQLTrigger_LT@1117300000 : Record 5407636;
+    BEGIN
+      //BEDAV-GH 19.08.15..
+      MasterDataSQLTrigger_LT.SETRANGE("On Linked Server",OwnServerName_P);
+      MasterDataSQLTrigger_LT.SETRANGE("On Database",OwnDatabaseName_P);
+      MasterDataSQLTrigger_LT.SETRANGE("On Company",COMPANYNAME);
+      MasterDataSQLTrigger_LT.SETRANGE("SQL Table Name",'Object Metadata');
+      MasterDataSQLTrigger_LT.SETRANGE(Name,'ObjectMetadata_TG');
+      MasterDataSQLTrigger_LT.SETRANGE(Status,MasterDataSQLTrigger_LT.Status::Enabled);
+      EXIT(NOT MasterDataSQLTrigger_LT.ISEMPTY);
+      //..BEDAV-GH 19.08.15
+    END;
+
+    PROCEDURE HostNameDNSLookup@1117300059(VAR HostName_P@1117300002 : Text;LookupType_P@1117300003 : ' ,ReturnDNSName,ReturnFirstIPAddress') : Boolean;
+    VAR
+      Dns_L@1117300000 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.Dns";
+      IPHostEntry_L@1117300001 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.IPHostEntry";
+      AddressArray_L@1117300004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array";
+    BEGIN
+      //BEDAV-GH 25.08.15..
+      IF HostName_P = '' THEN
+        EXIT;
+      IPHostEntry_L := Dns_L.GetHostEntry(HostName_P);
+      IF NOT ISNULL(IPHostEntry_L) THEN BEGIN
+        CASE LookupType_P OF
+          LookupType_P::ReturnDNSName :
+            HostName_P := IPHostEntry_L.HostName;
+          LookupType_P::ReturnFirstIPAddress :
+            IF NOT ISNULL(IPHostEntry_L.AddressList) THEN BEGIN
+              AddressArray_L := IPHostEntry_L.AddressList;
+              HostName_P := FORMAT(AddressArray_L.GetValue(0));
+            END;
+        END;
+        EXIT(TRUE);
+      END;
+      //..BEDAV-GH 25.08.15
+    END;
+
+    PROCEDURE IsRemoteServerReachable@1117300057(HostNameOrAddress_P@1117300000 : Text) : Boolean;
+    VAR
+      WmiSelectQuery_LA@1117300001 : DotNet "'System.Management, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Management.SelectQuery";
+      ManagementObjectSearcher_LA@1117300002 : DotNet "'System.Management, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Management.ManagementObjectSearcher";
+      ManagementObjectCollection_LA@1117300003 : DotNet "'System.Management, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Management.ManagementObjectCollection";
+      ManagementObjectEnumerator_LA@1117300004 : DotNet "'System.Management, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Management.ManagementObjectCollection+ManagementObjectEnumerator";
+      ManagementObject_LA@1117300005 : DotNet "'System.Management, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Management.ManagementObject";
+    BEGIN
+      //BEDAV-GH 25.08.15..
+      IF HostNameOrAddress_P = '' THEN
+        EXIT;
+
+      ManagementObjectSearcher_LA := ManagementObjectSearcher_LA.ManagementObjectSearcher(WmiSelectQuery_LA.SelectQuery('Win32_PingStatus','Address=''' + HostNameOrAddress_P + ''''));
+      IF ISNULL(ManagementObjectSearcher_LA) THEN
+        EXIT;
+      ManagementObjectCollection_LA := ManagementObjectSearcher_LA.Get;
+      IF ISNULL(ManagementObjectCollection_LA) THEN
+        EXIT;
+      IF ManagementObjectCollection_LA.Count < 1 THEN
+        EXIT;
+      ManagementObjectEnumerator_LA := ManagementObjectCollection_LA.GetEnumerator;
+      IF ISNULL(ManagementObjectEnumerator_LA) THEN
+        EXIT;
+      IF ManagementObjectEnumerator_LA.MoveNext THEN BEGIN
+        ManagementObject_LA := ManagementObjectEnumerator_LA.Current;
+        IF NOT ISNULL(ManagementObject_LA) THEN
+          EXIT(FORMAT(ManagementObject_LA.GetPropertyValue('StatusCode')) = '0');
+      END;
+      //..BEDAV-GH 25.08.15
+    END;
+
+    PROCEDURE ExecSQLSingleResult@1117300058(ServerName_P@1117300000 : Text;SqlCommand_P@1117300008 : Text) : Text;
+    VAR
+      MasterDataSetup_LT@1117300001 : Record 5407633;
+      Text001_L@1117300002 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+      MasterDataServer_LT@1117300011 : Record 5407642;
+      SQLConnectionClient_L@1117300006 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection" RUNONCLIENT;
+      SQLConnectionState_L@1117300009 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.ConnectionState";
+      SQLCommandServer_L@1117300007 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand";
+      SQLCommandClient_L@1117300005 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand" RUNONCLIENT;
+      ConnectionString_L@1117300003 : Text;
+      ResponseString_L@1117300004 : Text;
+      UseLinkedServer_L@1117300010 : Boolean;
+    BEGIN
+      //BEDAV-GH 27.08.15..
+      IF SqlCommand_P = '' THEN
+        EXIT;
+      MasterDataSetup_LT.GET;
+
+      UseLinkedServer_L := FALSE;
+      IF (ServerName_P <> '') AND (ServerName_P <> MasterDataSetup_LT."Current Server") THEN BEGIN
+        MasterDataServer_LT.RESET;
+        MasterDataServer_LT.SETRANGE(name,ServerName_P);
+        IF MasterDataServer_LT.ISEMPTY THEN BEGIN
+          MasterDataServer_LT.RESET;
+          MasterDataServer_LT.SETRANGE(data_source,ServerName_P);
+        END;
+        IF NOT MasterDataServer_LT.ISEMPTY THEN
+          IF MasterDataServer_LT.FINDFIRST AND NOT MasterDataServer_LT.is_localserver AND
+            MasterDataServer_LT.is_linked AND MasterDataServer_LT."DTC with RPC enabled"
+          THEN
+            UseLinkedServer_L := TRUE;
+      END ELSE BEGIN
+        ServerName_P := MasterDataSetup_LT."Current Server";
+        UseLinkedServer_L := FALSE;
+      END;
+
+      IF UseLinkedServer_L THEN BEGIN
+        ConnectionString_L := 'Persist Security Info=False;Integrated Security=SSPI;server=' + MasterDataSetup_LT."Current Server";
+        IF STRPOS(UPPERCASE(SqlCommand_P),' AT [' + UPPERCASE(ServerName_P) + ']') = 0 THEN
+          SqlCommand_P := 'EXEC(''' + SqlCommand_P + ''') AT [' + ServerName_P + ']';
+      END ELSE BEGIN
+        ConnectionString_L := 'Persist Security Info=False;Integrated Security=SSPI;server=' + ServerName_P;
+      END;
+      IF MasterDataSetup_LT."MDM User SID Match" = MasterDataSetup_LT."MDM User SID Match"::"Missing Permission" THEN BEGIN
+        SQLConnectionClient_L := SQLConnectionClient_L.SqlConnection(ConnectionString_L);
+        SQLConnectionClient_L.Open;
+
+        SQLCommandClient_L := SQLCommandClient_L.SqlCommand(SqlCommand_P,SQLConnectionClient_L);
+        SQLCommandClient_L.CommandTimeout := 0;
+        ResponseString_L := FORMAT(SQLCommandClient_L.ExecuteScalar);
+
+        SQLConnectionClient_L.Close;
+        SQLConnectionClient_L.Dispose;
+      END ELSE BEGIN
+        SQLConnection_G := SQLConnection_G.SqlConnection(ConnectionString_L);
+        IF SQLConnection_G.State.Equals(SQLConnectionState_L.Open) THEN
+          SQLConnection_G.Close;
+        SQLConnection_G.Open;
+
+        SQLCommandServer_L := SQLCommandServer_L.SqlCommand(SqlCommand_P,SQLConnection_G);
+        SQLCommandServer_L.CommandTimeout := 0;
+        ResponseString_L := FORMAT(SQLCommandServer_L.ExecuteScalar);
+
+        SQLConnection_G.Close;
+      END;
+      IF UPPERCASE(ResponseString_L) = 'NULL' THEN
+        ResponseString_L := '';
+      EXIT(ResponseString_L);
+      //..BEDAV-GH 27.08.15
+    END;
+
+    PROCEDURE GetSQLServerVersion@1117300060(ServerName_P@1117300000 : Text) : Text;
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+      SqlCommand_L@1117300008 : Text;
+    BEGIN
+      //BEDAV-GH 27.08.15..
+      SqlCommand_L := 'SELECT @@VERSION';
+      EXIT(ExecSQLSingleResult(ServerName_P,SqlCommand_L));
+      //..BEDAV-GH 27.08.15
+    END;
+
+    PROCEDURE CheckCurrUsrIsAdmin@1117300066(ServerName_P@1117300003 : Text) : Boolean;
+    VAR
+      SQLConnectionClient_L@1117300005 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlConnection" RUNONCLIENT;
+      SQLCommandClient_L@1117300002 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlCommand" RUNONCLIENT;
+      ConnectionString_L@1117300001 : Text;
+      ResponseString_L@1117300000 : Text;
+    BEGIN
+      //BEDAV-GH 15.10.15..
+      IF ServerName_P = '' THEN
+        EXIT;
+      ConnectionString_L := 'Persist Security Info=False;Integrated Security=SSPI;server=' + ServerName_P;
+      SQLConnectionClient_L := SQLConnectionClient_L.SqlConnection(ConnectionString_L);
+      SQLConnectionClient_L.Open;
+      SQLCommandClient_L := SQLCommandClient_L.SqlCommand('SELECT ISNULL(IS_SRVROLEMEMBER(''sysadmin''),0)',SQLConnectionClient_L);
+      SQLCommandClient_L.CommandTimeout := 0;
+      ResponseString_L := FORMAT(SQLCommandClient_L.ExecuteScalar);
+      SQLConnectionClient_L.Close;
+      SQLConnectionClient_L.Dispose;
+      EXIT(ResponseString_L = '1');
+      //..BEDAV-GH 15.10.15
+    END;
+
+    PROCEDURE FieldExists@1117300061(ServerName_P@1117300003 : Text;Database_P@1117300002 : Text;TableNo_P@1117300004 : Integer;FieldNo_P@1117300001 : Integer;VAR DataTypeMatch_P@1117300014 : Boolean) : Boolean;
+    VAR
+      Field_LT@1117300005 : Record 2000000041;
+      SqlCommand_L@1117300006 : Text;
+      GetLocalSqlDataTypeCmdCnst@1117300007 : TextConst 'ENU="exec(''select [SQL Company Table Name]+'''',''''+c.name+'''',''''+t.name + ''''('''' + cast(c.max_length as varchar) + '''')'''' from [%1]..MDMCompanyTables inner join [%1].sys.objects o on [SQL Company Table Name] = name and [Table No_] = %3 and Company = [%1].dbo.makeSQLName(''''%2'''') inner join [%1].sys.columns c on c.[object_id] = o.[object_id] and c.name = [%1].dbo.makeSQLName(''''%4'''') inner join [%1].sys.types t on t.user_type_id = c.user_type_id'')"';
+      Result_L@1117300009 : Text;
+      SQLTableName_L@1117300010 : Text;
+      SQLFieldName_L@1117300011 : Text;
+      SQLFieldDatatype_L@1117300012 : Text;
+      GetRemoteSqlDataTypeCmdCnst@1117300013 : TextConst 'ENU="exec(''select t.name + ''''('''' + cast(c.max_length as varchar) + '''')'''' from [%1].sys.objects o inner join [%1].sys.columns c on c.[object_id] = o.[object_id] and o.name = ''''%2'''' and c.name = ''''%3'''' inner join [%1].sys.types t on t.user_type_id = c.user_type_id'')"';
+    BEGIN
+      //BEDAV-GH 27.08.15..
+      IF (Database_P = '') OR (TableNo_P = 0) OR (FieldNo_P = 0) THEN
+        EXIT;
+      IF NOT Field_LT.GET(TableNo_P,FieldNo_P) THEN
+        EXIT;
+      IF ((ServerName_P = '') OR (ServerName_P = GetSqlServerNameFromConfig)) AND (Database_P = GetCurrDatabaseName) THEN
+        EXIT(TRUE);
+
+      //Zunächst SQL -Namen und -Datentyp für lokale Tabelle bestimmen
+      SqlCommand_L := STRSUBSTNO(GetLocalSqlDataTypeCmdCnst,GetCurrDatabaseName,COMPANYNAME,TableNo_P,Field_LT.FieldName);
+      Result_L := ExecSQLSingleResult('',SqlCommand_L);
+      IF Result_L = '' THEN
+        EXIT;
+
+      SQLTableName_L := SELECTSTR(1,Result_L);
+      SQLFieldName_L := SELECTSTR(2,Result_L);
+      SQLFieldDatatype_L := SELECTSTR(3,Result_L);
+      IF (SQLTableName_L = '') OR (SQLFieldName_L = '') OR (SQLFieldDatatype_L = '') THEN
+        EXIT;
+
+      SqlCommand_L := STRSUBSTNO(GetRemoteSqlDataTypeCmdCnst,Database_P,SQLTableName_L,SQLFieldName_L);
+      IF ((ServerName_P <> '') AND (ServerName_P <> GetSqlServerNameFromConfig)) THEN
+        SqlCommand_L := SqlCommand_L + ' AT [' + ServerName_P + ']';
+
+      Result_L := ExecSQLSingleResult(ServerName_P,SqlCommand_L);
+
+      DataTypeMatch_P := Result_L = SQLFieldDatatype_L;
+      EXIT(Result_L <> '');
+      //..BEDAV-GH 27.08.15
+    END;
+
+    PROCEDURE MergeTable@1117300065(Server_P@1117300007 : Text;Database_P@1117300008 : Text;Company_P@1117300006 : Text;TableNo_P@1117300004 : Integer) : Integer;
+    VAR
+      MasterDataSetup_LT@1117300010 : Record 5407633;
+      MasterDataCompany_LT@1117300005 : Record 5407632;
+      MasterDataSQLTrigger_LT@1117300009 : Record 5407636;
+      MasterDataRelationHead_LT@1117300020 : Record 5407625;
+      MasterDataSubstitution_LT@1117300021 : Record 5407624;
+      Object_LT@1117300000 : Record 2000000001;
+      MasterDataMgt_LC@1117300011 : Codeunit 5407620;
+      Dialog_L@1117300017 : Dialog;
+      Version_L@1117300001 : Text;
+      MajorVersionNo_L@1117300002 : Integer;
+      Text001_L@1117300003 : TextConst 'DEU=Diese Funktion kann mit der MS SQL-Server Version:\\%1\nicht genutzt werden.;ENU=This function can''t be executed using MS SQL Server version:\\%1.';
+      Text002_L@1117300012 : TextConst 'DEU=Die Tabelle "%1" kann nicht mit sich selbst synchronisiert werden.;ENU=It is not possible to self-synchronize table "%1".';
+      SqlCommand_L@1117300013 : Text;
+      SqlCommandDiff_L@1117300028 : Text;
+      Result_L@1117300014 : Text;
+      Text003_L@1117300015 : TextConst 'DEU=Soll Trigger "%1" deaktiviert werden?;ENU=Deactivate trigger "%1"?';
+      RowCount_L@1117300019 : Integer;
+      TriggerSwitched_L@1117300016 : Boolean;
+      Text004_L@1117300018 : TextConst 'DEU=Bitte warten.;ENU=Please wait.';
+      Text005_L@1117300022 : TextConst 'DEU=Es sind aktive Ersetzungen vorhanden. Deaktivieren?;ENU=Active Substitutions exist. Deactivate?';
+      Text006_L@1117300023 : TextConst 'DEU=Es ist ein Fehler aufgetreten.;ENU=There has been an error.';
+      Text007_L@1117300024 : TextConst 'DEU=Keine Unterschiede gefunden.;ENU=No differences found.';
+      DiffCntBefore_L@1117300025 : Integer;
+      DiffCntAfter_L@1117300026 : Integer;
+      DiffCntAfterSubst_L@1117300027 : Integer;
+      Text008_L@1117300029 : TextConst 'DEU=Anzahl Unterschiede\  vorher : %1\  nachher : %2\  nach Ersetzung : %3.;ENU=Differences\  before : %1\  after : %2\  after Subst. : %3.';
+    BEGIN
+      //BEDAV-GH 01.10.15..
+
+      //Merge-Befehl ab MS-SQL 2008
+      MajorVersionNo_L := 0;
+      Version_L := ExecSQLSingleResult(Server_P,'SELECT SERVERPROPERTY(''ProductVersion'')');
+      IF Version_L <> '' THEN BEGIN
+        Version_L := DELCHR(COPYSTR(Version_L,1,STRPOS(Version_L,'.')),'>','.');
+        IF NOT EVALUATE(MajorVersionNo_L,Version_L) THEN
+          MajorVersionNo_L := 0;
+      END;
+      IF MajorVersionNo_L < 9 THEN
+        ERROR(Text001_L,GetSQLServerVersion(Server_P));
+
+      MasterDataSetup_LT.GET;
+
+      MasterDataCompany_LT.RESET;
+      MasterDataCompany_LT.SETRANGE("Master Data Company",TRUE);
+      MasterDataCompany_LT.FINDFIRST;
+      MasterDataCompany_LT.TESTFIELD("Linked Server",'');
+      MasterDataCompany_LT.TESTFIELD(Database);
+      MasterDataCompany_LT.TESTFIELD(Name);
+
+      Object_LT.GET(Object_LT.Type::Table,'',TableNo_P);
+
+      IF Company_P = '' THEN
+        Company_P := COMPANYNAME;
+      IF Database_P = '' THEN
+        Database_P := GetCurrDatabaseName;
+
+      IF (Database_P = MasterDataCompany_LT.Database) AND (Company_P = MasterDataCompany_LT.Name) THEN
+        ERROR(Text002_L,Object_LT.Name);
+
+      DiffCntBefore_L := 0;
+      SqlCommandDiff_L := STRSUBSTNO(
+        'DECLARE @result int;EXECUTE @result = [%1].[dbo].[usp_MDMCompareTableData] @LinkedServer = ''%2'', @Database = ''%3'', @SrcCompany =''%4'', @DestCompany = ''%5'', @TableName = ''%6'';' +
+        'SELECT ISNULL(@result,0)',MasterDataCompany_LT.Database,Server_P,Database_P,MasterDataCompany_LT.Name,Company_P,Object_LT.Name);
+      Result_L := ExecSQLSingleResult('',SqlCommandDiff_L);
+      CASE Result_L OF
+        '-1' :
+          ERROR(Text006_L);
+        '0', '', 'null', 'NULL' :
+          DiffCntBefore_L := 0;
+        ELSE
+          IF NOT EVALUATE(DiffCntBefore_L,Result_L) THEN
+            DiffCntBefore_L := 0;
+      END;
+      IF DiffCntBefore_L = 0 THEN BEGIN
+        MESSAGE(Text007_L);
+        EXIT;
+      END;
+
+      MasterDataSQLTrigger_LT.RESET;
+      IF Server_P = '' THEN
+        MasterDataSQLTrigger_LT.SETRANGE("On Linked Server",MasterDataSetup_LT."Current Server")
+      ELSE
+        MasterDataSQLTrigger_LT.SETRANGE("On Linked Server",Server_P);
+      MasterDataSQLTrigger_LT.SETRANGE("On Database",Database_P);
+      MasterDataSQLTrigger_LT.SETRANGE("On Company",Company_P);
+      MasterDataSQLTrigger_LT.SETRANGE("Table Name",Object_LT.Name);
+      MasterDataSQLTrigger_LT.SETRANGE("Object Type",'TR');
+      MasterDataSQLTrigger_LT.SETFILTER(Name,'ValidateUpdate_*');
+      MasterDataSQLTrigger_LT.SETRANGE(Status,MasterDataSQLTrigger_LT.Status::Enabled);
+      IF MasterDataSQLTrigger_LT.FINDFIRST THEN BEGIN
+      //  IF CONFIRM(Text003_L,FALSE,MasterDataSQLTrigger_LT.Name) THEN BEGIN
+          MasterDataMgt_LC.SwitchTrigger(MasterDataSQLTrigger_LT."No.");
+          SELECTLATESTVERSION;
+          MasterDataMgt_LC.CreateTriggerInfo(TRUE);
+          TriggerSwitched_L := TRUE;
+          COMMIT;
+      //  END;
+      END;
+
+      Dialog_L.OPEN(Text004_L);
+
+      SqlCommand_L := STRSUBSTNO(
+        'DECLARE @result int;EXECUTE @result = [%1].[dbo].[usp_MDMSynchTableData] @LinkedServer = ''%2'', @Database = ''%3'', @SrcCompany =''%4'', @DestCompany = ''%5'', @TableName = ''%6'';' +
+        'SELECT @result',MasterDataCompany_LT.Database,Server_P,Database_P,MasterDataCompany_LT.Name,Company_P,Object_LT.Name);
+      Result_L := ExecSQLSingleResult('',SqlCommand_L);
+
+      Dialog_L.CLOSE;
+
+      IF TriggerSwitched_L THEN BEGIN
+        MasterDataSQLTrigger_LT.TESTFIELD("No.");
+        MasterDataSQLTrigger_LT.SETRANGE(Status);
+        MasterDataSQLTrigger_LT.FIND;
+        IF MasterDataSQLTrigger_LT.Status = MasterDataSQLTrigger_LT.Status::Disabled THEN BEGIN
+          MasterDataMgt_LC.SwitchTrigger(MasterDataSQLTrigger_LT."No.");
+          SELECTLATESTVERSION;
+          MasterDataMgt_LC.CreateTriggerInfo(TRUE);
+        END;
+      END;
+
+      COMMIT;
+
+      IF NOT EVALUATE(RowCount_L,Result_L) THEN
+        RowCount_L := 0;
+
+      DiffCntAfter_L := 0;
+      DiffCntAfterSubst_L := 0;
+      Result_L := ExecSQLSingleResult('',SqlCommandDiff_L);
+      CASE Result_L OF
+        '0', '', 'null', 'NULL' :
+          DiffCntAfter_L := 0;
+        ELSE
+          IF NOT EVALUATE(DiffCntAfter_L,Result_L) THEN
+            DiffCntAfter_L := 0;
+      END;
+
+      IF RowCount_L > 0 THEN BEGIN
+        IF MasterDataRelationHead_LT.GET(Company_P,TableNo_P,Database_P) AND MasterDataRelationHead_LT."Execute Changes" THEN BEGIN
+          MasterDataSubstitution_LT.RESET;
+          MasterDataSubstitution_LT.SETRANGE(Database,Database_P);
+          MasterDataSubstitution_LT.SETRANGE("Destination Company",Company_P);
+          MasterDataSubstitution_LT.SETRANGE("Table No.",TableNo_P);
+          MasterDataSubstitution_LT.SETRANGE(Status,MasterDataSubstitution_LT.Status::Ignore);
+          IF NOT MasterDataSubstitution_LT.ISEMPTY THEN
+            IF CONFIRM(Text005_L,TRUE) THEN
+              MasterDataSubstitution_LT.MODIFYALL(Status,MasterDataSubstitution_LT.Status::Change);
+
+          MasterDataRelationHead_LT.VALIDATE("Execute Changes");
+          COMMIT;
+        END;
+      END;
+
+      IF (DiffCntBefore_L <> DiffCntAfter_L) OR (RowCount_L > 0) THEN BEGIN
+        Result_L := ExecSQLSingleResult('',SqlCommandDiff_L);
+        CASE Result_L OF
+          '0', '', 'null', 'NULL' :
+            DiffCntAfterSubst_L := 0;
+          ELSE
+            IF NOT EVALUATE(DiffCntAfterSubst_L,Result_L) THEN
+              DiffCntAfterSubst_L := 0;
+        END;
+      END;
+
+      IF (DiffCntAfter_L <> DiffCntAfterSubst_L) THEN
+        MESSAGE(Text008_L,DiffCntBefore_L,DiffCntAfter_L,DiffCntAfterSubst_L);
+
+      EXIT(RowCount_L);
+      //..BEDAV-GH 01.10.15
+
+
+      // BEDAV YB 22.02.2017 ...
+    END;
+
+    PROCEDURE "---Neue Page in anderer Session öffnen---"@72320();
+    BEGIN
+    END;
+
+    PROCEDURE CreateURL@72321(ClientType_P@72301 : 'Current,Default,Windows,Web,SOAP,ODATA';Company_P@72302 : Text;ObjectType_P@72303 : 'Table,Page,Report,Codeunit,Query,XMLport';ObjectID_P@72304 : Integer;RecordID_P@72305 : Integer;VAR RecRef_PTR@72310 : RecordRef);
+    VAR
+      INPRICATHeader_LT@72311 : Record 5079450;
+      INORDRSPHeader_LT@72312 : Record 5079469;
+      INDESADVHeader_LT@72313 : Record 5079481;
+      ININVOICHeader_LT@72314 : Record 5079475;
+      JobQueueEntry_LT@72315 : Record 472;
+      ICInboxTransaction_LT@72316 : Record 418;
+      HandledICInboxTrans_LT@72317 : Record 420;
+      PurchRcptHeader_LT@72321 : Record 120;
+      INSLSRPTHeader_LT@5079200 : Record 5079460;
+      ININVRPTHeader_LT@5079201 : Record 5079465;
+      EDIExportHandler_LT@5079202 : Record 5407710;
+      SalesShipmentHeader_LT@5079203 : Record 110;
+      URL_L@72300 : Text;
+    BEGIN
+      IF ObjectType_P <> ObjectType_P::Page THEN
+        ERROR('');
+
+      IF ClientType_P <> ClientType_P::Windows THEN
+        ERROR('');
+
+      CASE RecordID_P OF
+
+          DATABASE::"Job Queue Entry":
+          BEGIN
+            JobQueueEntry_LT.RESET;
+            RecRef_PTR.SETTABLE(JobQueueEntry_LT);
+            IF Company_P <> COMPANYNAME THEN BEGIN
+              JobQueueEntry_LT.CHANGECOMPANY(Company_P);
+              IF JobQueueEntry_LT.FINDFIRST THEN
+                URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,JobQueueEntry_LT)
+              ELSE
+                URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+              RunURL(URL_L);
+              END
+            ELSE
+                PAGE.RUN(ObjectID_P,JobQueueEntry_LT);
+            END;
+
+        DATABASE::"IN PRICAT Header":
+          BEGIN
+            INPRICATHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(INPRICATHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              INPRICATHeader_LT.CHANGECOMPANY(Company_P);
+            IF INPRICATHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,INPRICATHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,INPRICATHeader_LT);
+          END;
+
+        DATABASE::"IN ORDRSP Header":
+          BEGIN
+            INORDRSPHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(INORDRSPHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              INORDRSPHeader_LT.CHANGECOMPANY(Company_P);
+            IF INORDRSPHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,INORDRSPHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,INORDRSPHeader_LT);
+          END;
+
+        DATABASE::"IN DESADV Header":
+          BEGIN
+            INDESADVHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(INDESADVHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              INDESADVHeader_LT.CHANGECOMPANY(Company_P);
+            IF INDESADVHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,INDESADVHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,INDESADVHeader_LT);
+          END;
+
+         DATABASE::"IN INVOIC Header":
+          BEGIN
+            ININVOICHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(ININVOICHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              ININVOICHeader_LT.CHANGECOMPANY(Company_P);
+            IF ININVOICHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,ININVOICHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,ININVOICHeader_LT);
+          END;
+
+         DATABASE::"IN SLSRPT Header":
+          BEGIN
+            INSLSRPTHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(INSLSRPTHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              INSLSRPTHeader_LT.CHANGECOMPANY(Company_P);
+            IF INSLSRPTHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,INSLSRPTHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,INSLSRPTHeader_LT);
+          END;
+
+         DATABASE::"IN INVRPT Header":
+          BEGIN
+            ININVRPTHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(ININVRPTHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              ININVRPTHeader_LT.CHANGECOMPANY(Company_P);
+            IF ININVRPTHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,ININVRPTHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,ININVRPTHeader_LT);
+          END;
+
+         DATABASE::"EDI Export Handler":
+          BEGIN
+            EDIExportHandler_LT.RESET;
+            RecRef_PTR.SETTABLE(EDIExportHandler_LT);
+            IF Company_P <> COMPANYNAME THEN
+              EDIExportHandler_LT.CHANGECOMPANY(Company_P);
+            IF EDIExportHandler_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,EDIExportHandler_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,EDIExportHandler_LT);
+          END;
+
+
+         DATABASE::"IC Inbox Transaction":
+          BEGIN
+            ICInboxTransaction_LT.RESET;
+            RecRef_PTR.SETTABLE(ICInboxTransaction_LT);
+            IF Company_P <> COMPANYNAME THEN
+              ICInboxTransaction_LT.CHANGECOMPANY(Company_P);
+            IF ICInboxTransaction_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,ICInboxTransaction_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,ICInboxTransaction_LT);
+          END;
+
+         DATABASE::"Handled IC Inbox Trans.":
+          BEGIN
+            HandledICInboxTrans_LT.RESET;
+            RecRef_PTR.SETTABLE(HandledICInboxTrans_LT);
+            IF Company_P <> COMPANYNAME THEN
+              HandledICInboxTrans_LT.CHANGECOMPANY(Company_P);
+            IF HandledICInboxTrans_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,HandledICInboxTrans_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,HandledICInboxTrans_LT);
+          END;
+
+         DATABASE::"Sales Shipment Header":
+          BEGIN
+            SalesShipmentHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(SalesShipmentHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              SalesShipmentHeader_LT.CHANGECOMPANY(Company_P);
+            IF SalesShipmentHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,SalesShipmentHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,SalesShipmentHeader_LT);
+          END;
+
+         DATABASE::"Purch. Rcpt. Header":
+          BEGIN
+            PurchRcptHeader_LT.RESET;
+            RecRef_PTR.SETTABLE(PurchRcptHeader_LT);
+            IF Company_P <> COMPANYNAME THEN
+              PurchRcptHeader_LT.CHANGECOMPANY(Company_P);
+            IF PurchRcptHeader_LT.FINDFIRST THEN
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P,PurchRcptHeader_LT)
+            ELSE
+              URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P,PurchRcptHeader_LT);
+          END;
+        ELSE
+          BEGIN
+            URL_L := GETURL(CLIENTTYPE::Windows,Company_P,OBJECTTYPE::Page,ObjectID_P);
+            IF Company_P <> COMPANYNAME THEN
+              RunURL(URL_L)
+            ELSE
+              PAGE.RUN(ObjectID_P);
+          END;
+      END;
+    END;
+
+    PROCEDURE RunURL@72328(URL_P@72300 : Text);
+    BEGIN
+      IF URL_P <> '' THEN
+        HYPERLINK(URL_P);
+
+
+      // ... BEDAV YB 22.02.2017
+    END;
+
+    EVENT SQLConnection_G@5407620::InfoMessage@5407698(sender@5407621 : Variant;e@5407620 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.SqlClient.SqlInfoMessageEventArgs");
+    BEGIN
+    END;
+
+    EVENT SQLConnection_G@5407620::StateChange@5407699(sender@5407621 : Variant;e@5407620 : DotNet "'System.Data, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Data.StateChangeEventArgs");
+    BEGIN
+    END;
+
+    EVENT SQLConnection_G@5407620::Disposed@5407697(sender@5407621 : Variant;e@5407620 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      BEDAV FL 16.04.2008
+      BEDAV RK 20.02.2012 add function SwitchSQLRelationTriggerOff, SwitchSQLRelationTriggerOff,ReBuildTrigger
+      BEDAV RK 05.05.2012 add function SwitchAndRebuild
+      BEDAV RK 31.05.2012 add function CreateTriggerView,SwitchTrigger
+      BEDAV RK 07.06.2012 Beschränkung auf Tabellen in Master Data Relation Head
+      BEDAV RK 13.06.2012 add function InitValues
+      BEDAV RK 06.07.2012 add function NonInitValuesChanged
+      BEDAV RK 14.07.2012 add function ReBuildTriggerAndSend
+      BEDAV RK 16.07.2012 SETRANGE durch GET ersetzt
+      BEDAV RK 27.09.2012 Funktionen aus Master Data Relation Subform
+      BEDAV RK 10.12.2012 Zielfeld bei Substitution hinzugekommen
+      BEDAV RK 27.12.2012 FIX für Problem bei SQL-Funktion OPENROWSET mit Linked Servern (NAV 2013)
+      BEDAV RK 08.01.2013 GetPrimaryKeyFields hinzugefüg
+      BEDAV RK 09.01.2013 UpdateVisibilityMatrix hinzugefügt
+      BEDAV RK 10.01.2013 ReBuildTriggerAndSendWithADO hinzugefügt
+      BEDAV RK 18.07.2013 COMMIT nur bei Linked Servern
+      BEDAV RK 19.08.2013 Funktionen GetMasterDataCompany und IsMasterDataCompany hinzugefügt
+      BEDAV RK 11.10.2013 Fehlerbehebung in Funktion InsertRecordsToCompany
+      BEDAV RK 15.10.2013 Confirming, Header kopieren/klonen
+      BEDAV RK 28.11.2013 Performanceoptimierung
+      BEDAV RK 16.01.2014 Funktionen ReBuildTriggerAndTruncateAndSendWithADO,ReBuildTriggerAndTruncateAndSendWithADO,RebuildTriggerAndTruncateForTable hinzuigefügt, SqlConnection für ADO global
+      BEDAV RK 26.05.2015 Änderung der Fehlerausgabe
+      BEDAV-GH 04.06.2015 <PageVariable>.RUNMODAL -> LookupMode fehlte
+      BEDAV-GH 30.07.2015 neue Funktionen: RemoveMDMSqlObjects, GetServiceServerName, GetCurrDatabaseName, GetSrvConfigPath, GetSqlServerNameFromConfig ...
+
+      BEDAV YB 22.02.2017 Ticket 874 - Funktionen "Neue Page in anderer Session öffnen"
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.15052,FN6.02;
   }
   PROPERTIES
   {
@@ -690,6 +690,61 @@
     { 5105;   ;E-Mail 2            ;Text80        ;ExtendedDatatype=E-Mail;
                                                    CaptionML=[DEU=E-Mail 2;
                                                               ENU=Email 2] }
+    { 5079200;;Turnover            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Contact),
+                                                                                                                       Source No.=FIELD(No.),
+                                                                                                                       Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Umsatz;
+                                                              ENU=Turnover];
+                                                   Description=FN CRM;
+                                                   Editable=No }
+    { 5079203;;Salesperson         ;Boolean       ;CaptionML=[DEU=Angestellter;
+                                                              ENU=Salesperson];
+                                                   Description=FN CRM }
+    { 5079204;;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.];
+                                                   Description=FN CRM }
+    { 5079205;;Turnover as Customer;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Value Entry"."Realized Gross Sales Amount" WHERE (Source Type=CONST(Customer),
+                                                                                                                      Source No.=FIELD(Customer No.),
+                                                                                                                      Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Umsatz als Debitor;
+                                                              ENU=Turnover as Customer];
+                                                   Description=FN CRM;
+                                                   Editable=No }
+    { 5079207;;Regular Branch      ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Stammfiliale;
+                                                              ENU=Regular Branch];
+                                                   Description=FN CRM }
+    { 5079208;;Buys                ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
+                                                                                                        Positive=CONST(No),
+                                                                                                        Source Type=CONST(Contact),
+                                                                                                        Source No.=FIELD(No.),
+                                                                                                        Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Käufe;
+                                                              ENU=Buys];
+                                                   DecimalPlaces=0:3;
+                                                   Description=FN CRM;
+                                                   Editable=No }
+    { 5079209;;Returns             ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("Item Ledger Entry".Quantity WHERE (Entry Type=CONST(Sale),
+                                                                                                        Positive=CONST(Yes),
+                                                                                                        Source Type=CONST(Contact),
+                                                                                                        Source No.=FIELD(No.),
+                                                                                                        Posting Date=FIELD(Date Filter)));
+                                                   CaptionML=[DEU=Retouren;
+                                                              ENU=Returns];
+                                                   DecimalPlaces=0:3;
+                                                   Description=FN CRM;
+                                                   Editable=No }
+    { 5079210;;Retail Actions      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Segment Line" WHERE (Contact No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Aktionen;
+                                                              ENU=Retail Actions];
+                                                   Description=FN CRM;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -705,6 +760,10 @@
     {    ;City                                     }
     {    ;Post Code                                }
     {    ;Phone No.                                }
+    {    ;Name,First Name,City,Post Code,Address  ;MaintainSIFTIndex=No }
+    {    ;Country/Region Code                     ;MaintainSIFTIndex=No }
+    {    ;First Name                              ;MaintainSIFTIndex=No }
+    {    ;Customer No.                            ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -741,6 +800,7 @@
       Text029@1045 : TextConst 'DEU=Die Gesamtlänge von Vorname, zweitem Vornamen und Nachnamen ist %1 Zeichen länger als die zulässige Maximallänge für das Namensfeld.;ENU=The total length of first name, middle name and surname is %1 character(s)longer than the maximum length allowed for the Name field.';
       Text032@1048 : TextConst 'DEU=Die Länge von %1 ist um %2 Zeichen länger als die maximal zulässige Länge des %1-Felds.;ENU=The length of %1 is %2 character(s)longer than the maximum length allowed for the %1 field.';
       Text033@1008 : TextConst 'DEU=Bevor Sie Online Map verwenden können, müssen Sie die Felder des Fensters ''Online Map-Einrichtung'' ausfüllen.\Informationen hierzu finden Sie in der Hilfe zum Einrichten von Online Map.;ENU=Before you can use Online Map, you must fill in the Online Map Setup window.\See Setting Up Online Map in Help.';
+      FashionNoMessage_G@5079200 : Boolean;
       SelectContactErr@1004 : TextConst 'DEU=Sie müssen einen vorhandenen Kontakt auswählen.;ENU=You must select an existing contact.';
       Text034Err@1024 : TextConst '@@@="%1=Contact table caption;%2=Contact number;%3=Contact Business Relation table caption;%4=Contact Business Relation Link to Table value;%5=Contact Business Relation number";DEU=%1 %2 hat bereits eine %3 mit %4 %5.;ENU=%1 %2 already has a %3 with %4 %5.';
       HideValidationDialog@1025 : Boolean;
@@ -992,6 +1052,7 @@
       CustTemplate@1003 : Record 5105;
       DefaultDim@1005 : Record 352;
       DefaultDim2@1004 : Record 352;
+      Contact2_LT@5079200 : Record 5050;
       OfficeMgt@1002 : Codeunit 1630;
     BEGIN
       CheckForExistingRelationships(ContBusRel."Link to Table"::Customer);
@@ -1029,7 +1090,8 @@
       UpdateCustVendBank.UpdateCustomer(ContComp,ContBusRel);
 
       Cust.GET(ContBusRel."No.");
-      Cust.VALIDATE(Name,"Company Name");
+      IF (Type=Type::Company) AND (Cust.Name = '') THEN  // Fashion
+        Cust.VALIDATE(Name,"Company Name");
       Cust.MODIFY;
 
       IF CustTemplate.Code <> '' THEN BEGIN
@@ -1069,8 +1131,16 @@
       IF OfficeMgt.IsAvailable THEN
         PAGE.RUN(PAGE::"Customer Card",Cust)
       ELSE
+      // Fashion...
+      BEGIN
+        Contact2_LT.GET("No.");
+        Contact2_LT."Customer No." := Cust."No.";
+        Contact2_LT.MODIFY;
+        // ...Fashion
+        IF NOT FashionNoMessage_G  THEN  // Fashion
         IF NOT HideValidationDialog THEN
           MESSAGE(Text009,Cust.TABLECAPTION,Cust."No.");
+      END; //Fashion
     END;
 
     PROCEDURE CreateVendor@7();
@@ -1671,6 +1741,15 @@
       END;
     END;
 
+    PROCEDURE "###FASHION###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE SetNoMessage_FN@5079200(NoMessage_P@1117300000 : Boolean);
+    BEGIN
+      FashionNoMessage_G := NoMessage_P; // Fashion
+    END;
+
     LOCAL PROCEDURE GetCompNo@19(ContactText@1000 : Text) : Text;
     VAR
       Contact@1001 : Record 5050;
@@ -1814,6 +1893,12 @@
     END;
 
     BEGIN
+    {
+      Fashion Keys:  Name,First Name,City,Post Code,Address  => Contact Selection
+                     Country/Region Code  => Contact Selection
+                     First Name  => Contact Selection
+                     Customer No.  => Contact Selection
+    }
     END.
   }
 }

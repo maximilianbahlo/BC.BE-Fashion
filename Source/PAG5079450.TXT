@@ -1,0 +1,279 @@
+﻿OBJECT Page 5079450 IN PRICAT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=IN PRICAT;
+               ENU=IN PRICAT];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079450;
+    PageType=Document;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Mapping;
+                                ENU=New,Process,Report,Mapping];
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300007;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300008;2 ;Action    ;
+                      ShortCutKey=Ctrl+1;
+                      CaptionML=[DEU=1 - Prüfe PRICAT;
+                                 ENU=Check &PRICAT];
+                      Promoted=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INPRICATMgt_LC@1117300000 : Codeunit 5079464;
+                                 Text001_L@1117300001 : TextConst 'DEU=Wollen Sie %1 %2 prüfen und eventuelle Konvertierungen errichten?;ENU=Check %1 %2 and create possible conversions?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,TABLECAPTION,"No.") THEN
+                                   INPRICATMgt_LC.CheckINPRICAT(Rec);
+                               END;
+                                }
+      { 1119402001;2 ;Action    ;
+                      ShortCutKey=Ctrl+2;
+                      CaptionML=[DEU=2 - Verarbeite IN PRICAT;
+                                 ENU=&Verarbeite IN PRICAT];
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INPRICATLine_LT@1119402002 : Record 5079451;
+                                 EDIJournalLineTemp_LT@1119402001 : TEMPORARY Record 5079448;
+                                 INPRICATMgt_LC@1119402000 : Codeunit 5079464;
+                                 Count_L@1119402003 : Integer;
+                                 Index_L@1119402004 : Integer;
+                                 Window_L@1119402005 : Dialog;
+                               BEGIN
+                                 INPRICATMgt_LC.ProcessInPricat(Rec,FALSE,FALSE);
+                               END;
+                                }
+      { 71505   ;2   ;Action    ;
+                      CaptionML=[DEU=&Verarbeite nur fehlerfreie IN PRICAT;
+                                 ENU=&Process without Errors];
+                      Promoted=Yes;
+                      Image=New;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INPRICATLine_LT@1119402002 : Record 5079451;
+                                 EDIJournalLineTemp_LT@1119402001 : TEMPORARY Record 5079448;
+                                 INPRICATMgt_LC@1119402000 : Codeunit 5079464;
+                                 Count_L@1119402003 : Integer;
+                                 Index_L@1119402004 : Integer;
+                                 Window_L@1119402005 : Dialog;
+                               BEGIN
+                                 INPRICATMgt_LC.ProcessInPricat(Rec,TRUE,FALSE);
+                               END;
+                                }
+      { 71506   ;2   ;Action    ;
+                      CaptionML=DEU=&Beleg manuell archivieren;
+                      Image=DeleteAllBreakpoints;
+                      OnAction=VAR
+                                 INPRICATHeader_LT@71502 : Record 5079450;
+                                 RecRef_LTR@71500 : RecordRef;
+                                 EDIMgt_LC@71501 : Codeunit 5079459;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INPRICATHeader_LT);
+                                 RecRef_LTR.GETTABLE(INPRICATHeader_LT);
+                                 EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                               END;
+                                }
+      { 72307   ;1   ;ActionGroup;
+                      CaptionML=DEU=Mapping }
+      { 72303   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+3;
+                      CaptionML=[DEU=3 - Artikelkategorien Mapping;
+                                 ENU=&Item Categories];
+                      RunObject=Page 5079443;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Item Category Code,BTE Item Category Code,MODA Item Category Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemGroup;
+                      PromotedCategory=Category4 }
+      { 72304   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+4;
+                      CaptionML=[DEU=4 - Größen Mapping;
+                                 ENU=&Sizes];
+                      RunObject=Page 5079444;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Size Run,Vendor Size);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Segment;
+                      PromotedCategory=Category4 }
+      { 72302   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+5;
+                      CaptionML=[DEU=5 - Marken Mapping;
+                                 ENU=&Brands];
+                      RunObject=Page 5079449;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Brand);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Relationship;
+                      PromotedCategory=Category4 }
+      { 72300   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+6;
+                      CaptionML=[DEU=6 - Saison Mapping;
+                                 ENU=Seas&ons];
+                      RunObject=Page 5079446;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Season);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Calendar;
+                      PromotedCategory=Category4 }
+      { 72301   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+7;
+                      CaptionML=[DEU=7 - Farben Mapping;
+                                 ENU=&Colours];
+                      RunObject=Page 5079445;
+                      RunPageView=SORTING(Vendor No. internal,Vendor Colour,Vendor Colour Text);
+                      RunPageLink=Vendor No. internal=FIELD(Vendor No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Category;
+                      PromotedCategory=Category4 }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300020;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Import Date";
+                Editable=False }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Import Time";
+                Editable=False }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="File Name";
+                Editable=False }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Event No.";
+                Editable=False }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Has Error";
+                Editable=False }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Error Text";
+                Editable=False }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Record Key";
+                Editable=False }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Message Name";
+                Editable=False }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="GLN Participant Name" }
+
+    { 72306;2  ;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 7   ;1   ;Part      ;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079451 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 71500;1  ;Part      ;
+                CaptionML=[DEU=EDI Absender Informationen;
+                           ENU=EDI Sender Information];
+                SubPageLink=GLN=FIELD(GLN Vendor),
+                            Source Type=CONST(Vendor),
+                            Source No.=FIELD(Vendor No.);
+                PagePartID=Page5407760;
+                ProviderID=7;
+                PartType=Page }
+
+    { 71508;1  ;Part      ;
+                CaptionML=DEU=EDI ungemappte Informationen;
+                SubPageLink=GLN=FIELD(GLN Vendor),
+                            Source Type=CONST(Vendor);
+                PagePartID=Page5407763;
+                ProviderID=7;
+                PartType=Page }
+
+    { 71501;1  ;Part      ;
+                CaptionML=[DEU=EDI Pricat Informationen;
+                           ENU=EDI Pricat FactBox];
+                SubPageLink=Document No.=FIELD(Document No.),
+                            Line No.=FIELD(Line No.);
+                PagePartID=Page5407761;
+                ProviderID=7;
+                PartType=Page }
+
+    { 71503;1  ;Part      ;
+                CaptionML=[DEU=EDI Fehlercode Informationen;
+                           ENU=EDI Error Code FactBox];
+                SubPageLink=Source Type=CONST(5079451),
+                            Source No.=FIELD(Document No.),
+                            Source Line No.=FIELD(Line No.);
+                PagePartID=Page5407756;
+                ProviderID=7;
+                PartType=Page }
+
+    { 71502;1  ;Part      ;
+                CaptionML=[DEU=Bisherige EDI Artikel Informationen;
+                           ENU=EDI Item Information];
+                SubPageLink=Code=FIELD("EAN (internal)");
+                PagePartID=Page5407762;
+                ProviderID=7;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

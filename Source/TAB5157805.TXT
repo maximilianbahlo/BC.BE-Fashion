@@ -1,0 +1,327 @@
+﻿OBJECT Table 5157805 CSV Port
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               Mappings@5157802 : Record 5157818;
+             BEGIN
+               Lines.SETRANGE(Code,Rec.Code);
+               IF Lines.FINDSET THEN
+                 IF CONFIRM(Text004) THEN BEGIN
+                   Mappings.SETRANGE("CSV Port Code",Rec.Code);
+                   IF Mappings.FINDFIRST THEN
+                     IF CONFIRM(Text007) THEN BEGIN
+                       Mappings.DELETEALL;
+                       Lines.DELETEALL;
+                     END ELSE
+                       ERROR(Text008)
+                   ELSE
+                     Lines.DELETEALL;
+                 END ELSE
+                   ERROR(Text008);
+             END;
+
+    CaptionML=[DEU=CSV Port;
+               ENU=CSV Port];
+    LookupPageID=Page5157816;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;OnValidate=BEGIN
+                                                                IF Code <> xRec.Code THEN BEGIN
+                                                                  Lines.SETRANGE(Code,xRec.Code);
+                                                                  IF Lines.FINDFIRST THEN
+                                                                    Lines.RENAME(Rec.Code,Lines."Line No.");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Direction           ;Option        ;CaptionML=[DEU=Richtung;
+                                                              ENU=Direction];
+                                                   OptionCaptionML=[DEU=Import,Export;
+                                                                    ENU=Import,Export];
+                                                   OptionString=Import,Export }
+    { 4   ;   ;Encoding            ;Option        ;CaptionML=[DEU=Zeichensatz ext. Datei;
+                                                              ENU=Text Format external File];
+                                                   OptionCaptionML=[DEU=NAV,Windows;
+                                                                    ENU=Navision,Windows];
+                                                   OptionString=ASCII,ANSI }
+    { 5   ;   ;Format Date         ;Text40        ;OnValidate=VAR
+                                                                TempVar@1140000 : Text[80];
+                                                              BEGIN
+                                                                TempVar := FORMAT(TODAY,0,"Format Date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Datumsformat;
+                                                              ENU=Date Format] }
+    { 6   ;   ;Format Decimals     ;Text40        ;OnValidate=VAR
+                                                                TempVar@1140000 : Decimal;
+                                                              BEGIN
+                                                                IF EVALUATE(TempVar,FORMAT(-12.34,0,"Format Decimals")) THEN;
+                                                              END;
+
+                                                   CaptionML=[DEU=Dezimalformat;
+                                                              ENU=Decimals Format] }
+    { 7   ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=Filename] }
+    { 9   ;   ;Separator           ;Code10        ;InitValue=[;];
+                                                   OnValidate=BEGIN
+                                                                IF Separator = '' THEN
+                                                                  Separator[1] := 9;
+                                                              END;
+
+                                                   CaptionML=[DEU=Feldtrenner;
+                                                              ENU=Separator] }
+    { 10  ;   ;Table No.           ;Integer       ;OnValidate=BEGIN
+                                                                IF "Table No." <> xRec."Table No." THEN BEGIN
+                                                                  Lines.SETRANGE(Code,Code);
+                                                                  Lines.SETFILTER("Table No.",'<>%1',"Table No.");
+                                                                  IF Lines.FINDFIRST THEN
+                                                                    ERROR(Text002);
+                                                                  IF "Table No." <> 0 THEN
+                                                                    ValidateTableNo(FALSE)
+                                                                  ELSE
+                                                                    "Table Caption" := '';
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=BEGIN
+                                                              ValidateTableNo(TRUE);
+                                                            END;
+
+                                                   CaptionML=[DEU=Tabelle;
+                                                              ENU=Table] }
+    { 11  ;   ;Table Caption       ;Text50        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Caption];
+                                                   Editable=No }
+    { 12  ;   ;BoolFormat          ;Option        ;CaptionML=[DEU=Format Wahrheitsfelder;
+                                                              ENU=Format Bool. Fields];
+                                                   OptionCaptionML=[DEU=Ja/Nein,Yes/No,Wahr/Falsch,True/False,0/1;
+                                                                    ENU=Ja/Nein,Yes/No,Wahr/Falsch,True/False,0/1];
+                                                   OptionString=Ja/Nein,Yes/No,Wahr/Falsch,True/False,0/1 }
+    { 13  ;   ;Amounts             ;Option        ;CaptionML=[DEU=Beträge;
+                                                              ENU=Amounts];
+                                                   OptionCaptionML=[DEU=Wie gespeichert,Absolut,Umkehren;
+                                                                    ENU=As Saved,Absolute,Change Sign];
+                                                   OptionString=AsSaved,Absolute,Invert }
+    { 14  ;   ;OnFoundSkip         ;Boolean       ;CaptionML=[DEU=Bestehende überspringen;
+                                                              ENU=Skip Existing Records];
+                                                   Description=csv2.0 }
+    { 15  ;   ;LineLen             ;Integer       ;CaptionML=[DEU=Zeilenlänge;
+                                                              ENU=Length of Line];
+                                                   MinValue=0;
+                                                   MaxValue=1024;
+                                                   Description=csv2.0 }
+    { 18  ;   ;Delimiter           ;Option        ;CaptionML=[DEU=Feldbegrenzer;
+                                                              ENU=Delimiter];
+                                                   OptionCaptionML=[DEU=<keine>," (doppelt),' (einfach);
+                                                                    ENU=<none>," (double),' (single)];
+                                                   OptionString=none,double,single }
+    { 19  ;   ;ExportFieldNames    ;Boolean       ;CaptionML=[DEU=Feldnamen ausgeben;
+                                                              ENU=Export Field Names] }
+    { 20  ;   ;Zero2Text           ;Boolean       ;CaptionML=[DEU=Null als Leerstring;
+                                                              ENU=Zero as Empty String] }
+    { 21  ;   ;Trigger             ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=OnModify/OnInsert-Trigger ausführen;
+                                                              ENU=Execute OnModify/OnInsertTriggers] }
+    { 24  ;   ;SkipLines           ;Integer       ;CaptionML=[DEU=Zeilen überspringen;
+                                                              ENU=Skip Lines] }
+    { 25  ;   ;BoolCase            ;Option        ;CaptionML=[DEU=Bool. Groß/Kleinschreibung;
+                                                              ENU=Bool. Fields Case];
+                                                   OptionCaptionML=[DEU=klein,alles groß,gemischt;
+                                                                    ENU=lower,upper,mixed];
+                                                   OptionString=Lower,Upper,Mixed }
+    { 26  ;   ;TextCase            ;Option        ;CaptionML=[DEU=Groß-/Kleinschreibung Textfelder;
+                                                              ENU=Case of Text Fields];
+                                                   OptionCaptionML=[DEU=wie gespeichert,klein,groß;
+                                                                    ENU=as saved,lowercase,uppercase];
+                                                   OptionString=as saved,lower,upper }
+    { 49  ;   ;KeyString           ;Text250       ;CaptionML=[DEU=Sortieren n. Schlüssel;
+                                                              ENU=Sort By Key];
+                                                   Editable=No }
+    { 50  ;   ;KeyIndex            ;Integer       ;CaptionML=[DEU=Schlüsselindex;
+                                                              ENU=KeyIndex] }
+    { 51  ;   ;Asc./Desc.          ;Option        ;CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Asc./Desc.];
+                                                   OptionCaptionML=[DEU=aufsteigend,absteigend;
+                                                                    ENU=ascending,descending];
+                                                   OptionString=asc,desc }
+    { 54  ;   ;Logfile             ;Boolean       ;CaptionML=[DEU=Imp./Exp. protokollieren;
+                                                              ENU=Update Logfile] }
+    { 60  ;   ;DropLines           ;Integer       ;CaptionML=[DEU=Zeilen abschneiden;
+                                                              ENU=Drop Lines] }
+    { 61  ;   ;Delete LF without CR in File;Boolean;
+                                                   CaptionML=[DEU=Lösche <LF> ohne <CR>aus Datei;
+                                                              ENU=Delete <LF> without <CR> in File] }
+    { 62  ;   ;Delete CRLF within Delimiter;Boolean;
+                                                   CaptionML=[DEU=Lösche <CR><LF> innerhalb Delimiter aus Datei;
+                                                              ENU=Delete <CR><LF> within Delimiter in File] }
+    { 138 ;   ;BankImport          ;Boolean       ;OnValidate=BEGIN
+                                                                IF BankImport THEN BEGIN
+                                                                  VALIDATE("Table No.",DATABASE::"Pmt. Import Line");
+                                                                  Direction := Direction::Import;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bankimport;
+                                                              ENU=BankImport] }
+    { 139 ;   ;Avis                ;Boolean       ;OnValidate=BEGIN
+                                                                IF Avis THEN BEGIN
+                                                                  Lines.SETRANGE(Code,Rec.Code);
+                                                                  Lines.SETRANGE("Field No.", PmtImportEntry.FIELDNO("Bank Account-ID"));
+                                                                  IF Lines.FINDFIRST AND (STRLEN(Lines.Formatstring) = 0) THEN BEGIN
+                                                                    Lines.Formatstring := COPYSTR('Avis: ' + Rec.Code,1,MAXSTRLEN(Lines.Formatstring));
+                                                                    Lines.MODIFY;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Avis;
+                                                              ENU=Remittance Advice] }
+    { 140 ;   ;Delete Import File  ;Option        ;OnValidate=BEGIN
+                                                                IF "Delete Import File" = "Delete Import File"::Backup THEN
+                                                                  IF NOT BankImport THEN
+                                                                    ERROR(Text001);
+                                                              END;
+
+                                                   CaptionML=[DEU=Import File löschen;
+                                                              ENU=Delete Import File];
+                                                   OptionCaptionML=[DEU=Fragen,Ja,Nein,Backup;
+                                                                    ENU=Ask,Yes,No,Backup];
+                                                   OptionString=Ask,Yes,No,Backup }
+    { 141 ;   ;DecimalSep          ;Text1         ;InitValue=,;
+                                                   OnValidate=BEGIN
+                                                                IF DecimalSep <> '' THEN
+                                                                  IF DecimalSep = ThousandSep THEN
+                                                                    ERROR(Text005, FIELDCAPTION(DecimalSep),FIELDCAPTION(ThousandSep));
+                                                              END;
+
+                                                   CaptionML=[DEU=Dezimaltrenner;
+                                                              ENU=Decimal Separator] }
+    { 142 ;   ;ThousandSep         ;Text1         ;InitValue=.;
+                                                   OnValidate=BEGIN
+                                                                IF ThousandSep <> '' THEN BEGIN
+                                                                  IF DecimalSep = ThousandSep THEN
+                                                                    ERROR(Text005, FIELDCAPTION(DecimalSep),FIELDCAPTION(ThousandSep));
+                                                                  IF ThousandSep = '@' THEN
+                                                                    ERROR(Text006, '@',FIELDCAPTION(ThousandSep));
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Tausendertrennzeichen;
+                                                              ENU=Thousands Separator] }
+    { 143 ;   ;FixCol              ;Boolean       ;CaptionML=[DEU=Feste Spaltenbreiten;
+                                                              ENU=Fixed Col. Pos.];
+                                                   Description=FixCol }
+    { 144 ;   ;XML                 ;Boolean       ;CaptionML=[DEU=XML;
+                                                              ENU=XML];
+                                                   Description=csv2.0 }
+    { 145 ;   ;LogLastOnly         ;Boolean       ;CaptionML=[DEU=Nur letzten Vorgang protokollieren;
+                                                              ENU=Log the last import/export only.];
+                                                   Description=csv2.0 }
+    { 146 ;   ;FilterStr           ;Text30        ;CaptionML=[DEU=Filtertext;
+                                                              ENU=Filterstring] }
+    { 147 ;   ;Filter As Exclude   ;Boolean       ;CaptionML=[DEU=Filtertext als "auslassen";
+                                                              ENU=Use Filter to exclude] }
+    { 148 ;   ;OnValidate-Trigger  ;Boolean       ;OnValidate=VAR
+                                                                PmtImportLine@5157873 : Record 5157806;
+                                                              BEGIN
+                                                                PmtImportLine.SETRANGE(Code,Code);
+                                                                PmtImportLine.MODIFYALL(SkipTrigger, NOT "OnValidate-Trigger");
+                                                              END;
+
+                                                   CaptionML=[DEU=OnValidate-Trigger ausführen;
+                                                              ENU=Execute OnValidate-Triggers] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Lines@1140000 : Record 5157806;
+      Text001@5157807 : TextConst 'DEU=Backup z.Z. nur beim Bankimport möglich.;ENU=Backup available with Bank Import only.';
+      Text002@1140002 : TextConst 'DEU=Sie können keine neue Tabelle zuweisen, solange Felder ausgewählt sind.;ENU="You cannot assign a new table. Fields have already been selected. "';
+      Text003@1140003 : TextConst 'DEU=%1 existiert nicht.;ENU=%1: No such Table.';
+      Text004@5157802 : TextConst 'DEU=Es sind Datenspalten definiert. Trotzdem fortfahren?;ENU=Data columns are defined. Continue anyway?';
+      Objects@5157803 : Record 2000000001;
+      PmtImportEntry@5157804 : Record 5157809;
+      Text005@5157805 : TextConst 'DEU=%1 und %2 dürfen nicht gleich sein.;ENU=%1 and %2 must not be equal.';
+      Text006@5157806 : TextConst 'DEU=%1 kann nicht als %2 eingesetzt werden.;ENU=%1 may not be used as %2.';
+      Text007@5157808 : TextConst 'DEU=Es sind Mappings eingerichtet. Trotzdem fortfahren?;ENU=There are Mappings configured, Continue anyway?';
+      Text008@5157809 : TextConst 'DEU=Löschvorgang abgebrochen;ENU=Deleting aborted';
+
+    PROCEDURE ValidateTableNo@1140000(LookUp@1140000 : Boolean);
+    VAR
+      RecRef@5157806 : RecordRef;
+      myKeyRef@5157805 : KeyRef;
+      myFieldref@5157804 : FieldRef;
+      i@5157803 : Integer;
+      TempStr@5157802 : Text[255];
+    BEGIN
+      IF LookUp THEN BEGIN
+        Objects.SETRANGE(Type,Objects.Type::Table);
+        Objects.SETFILTER(ID,'<%1',DATABASE::"Permission Set");
+        IF PAGE.RUNMODAL(PAGE::"CSV Port Table Selection",Objects) <> ACTION::LookupOK THEN
+          EXIT;
+      END ELSE BEGIN
+        Objects.RESET;
+        Objects.SETRANGE(Type,Objects.Type::Table);
+        Objects.SETRANGE(ID,"Table No.");
+        IF NOT Objects.FINDFIRST THEN
+          ERROR(Text003,FORMAT("Table No."));
+      END;
+
+      "Table No." := Objects.ID;
+      Objects.CALCFIELDS(Caption);
+      "Table Caption" := COPYSTR(Objects.Caption,1,MAXSTRLEN("Table Caption"));
+
+      Objects.SETRANGE(ID);
+      Objects.SETRANGE(Name,PmtImportEntry.TABLENAME);
+      Objects.FINDFIRST;
+      BankImport := "Table No." = Objects.ID;
+
+      CLEAR(RecRef);
+      RecRef.OPEN("Table No.");
+      myKeyRef := RecRef.KEYINDEX(1);
+      FOR i := 1 TO myKeyRef.FIELDCOUNT DO BEGIN
+        myFieldref := myKeyRef.FIELDINDEX(i);
+        TempStr := TempStr + myFieldref.CAPTION;
+        IF i < myKeyRef.FIELDCOUNT THEN
+          TempStr += ',';
+      END;
+      RecRef.CLOSE;
+
+      KeyIndex := 1;
+      KeyString := COPYSTR(TempStr,1,MAXSTRLEN(KeyString));
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

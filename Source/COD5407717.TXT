@@ -1,0 +1,181 @@
+﻿OBJECT Codeunit 5407717 Fashion Cloud Import NAS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:50:29;
+    Version List=FN9.02,NAS,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+
+            GetDataFromFashionCloud(FALSE,FALSE);
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetDataFromFashionCloud@1117300004(AskQuestion_P@72313 : Boolean;TotalImport_P@72307 : Boolean);
+    VAR
+      FashionSetup_LT@72300 : Record 5079200;
+      Brand_LT@72317 : Record 5079226;
+      Item_LT@72318 : Record 27;
+      EAN_LT@72315 : Record 5079220;
+      ColoursAssigned_LT@72314 : Record 5079216;
+      TempBlob_LTT@1117300009 : TEMPORARY Record 99008535;
+      RecordBuffer_LTT@1117300011 : TEMPORARY Record 6529;
+      FashionDocument_LT@72305 : Record 5232722;
+      FashionDocumentMgt_LT@72302 : Codeunit 5232724;
+      FileManagement_LC@1117300010 : Codeunit 419;
+      FashionCloudMgt_LC@1117300012 : Codeunit 5407716;
+      DialogMgt_LC@72303 : Codeunit 5232540;
+      EANSelectionForFaClImp_LQ@72304 : Query 5407555;
+      Directory_LD@5079201 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory";
+      FileName_L@1117300000 : Text;
+      DateiSystemFileName_L@5079200 : Text;
+      LastImportDate_L@72306 : Date;
+      xRecItemNo_L@72308 : Code[20];
+      xRecColour_L@72309 : Code[35];
+      Further_L@72310 : Boolean;
+      Created_L@72301 : Boolean;
+      Text001_L@72316 : TextConst 'DEU=Fashion Cloud Import starten. Fortfahren?;ENU=Start Fashion Cloud Import. Continue?';
+      Text002_L@72319 : TextConst 'DEU=Berechnung für Marke %1...;ENU=Calculation for Brand %1...';
+      Text006@5079202 : TextConst 'DEU=Ungültiges Verzeichnis "%1".;ENU=Invalid path "%1".';
+    BEGIN
+      IF AskQuestion_P THEN
+        IF NOT CONFIRM(Text001_L,FALSE) THEN
+          EXIT;
+
+      FashionSetup_LT.GET;
+
+      IF (FORMAT(FashionSetup_LT."Interval Picture Import") = '') OR
+         (FashionSetup_LT."Fashion-Cloud URL" = '') OR
+         (NOT FashionSetup_LT.IsTestImportFashionCloud) OR
+         (FashionSetup_LT."apiKey Fashion-Cloud" = '') OR
+         (FashionSetup_LT."Fashion Cloud Attach. Type Pic" = '')
+      THEN
+        EXIT;
+
+      LastImportDate_L := CALCDATE(STRSUBSTNO('-%1',FashionSetup_LT."Interval Picture Import"),WORKDATE);
+      CLEAR(xRecColour_L);
+      CLEAR(xRecItemNo_L);
+
+      Brand_LT.RESET;
+      Brand_LT.SETRANGE("Fashion-Cloud Import",TRUE);
+      IF Brand_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          DialogMgt_LC.OpenQueryDialog(STRSUBSTNO(Text002_L,Brand_LT.Description));
+          EANSelectionForFaClImp_LQ.SETRANGE(Brand_Filter,Brand_LT.Code);
+          IF NOT TotalImport_P THEN BEGIN
+            CASE Brand_LT."Fashion Cloud Import by" OF
+              Brand_LT."Fashion Cloud Import by"::"Item Colour": EANSelectionForFaClImp_LQ.SETFILTER(Colour_Imported_Date_Filter,'%1|<%2',0D,LastImportDate_L);
+              Brand_LT."Fashion Cloud Import by"::GTIN: EANSelectionForFaClImp_LQ.SETFILTER(EAN_Imported_Date_Filter,'%1|<%2',0D,LastImportDate_L);
+            END;
+          END;
+
+          EANSelectionForFaClImp_LQ.OPEN;
+          WHILE EANSelectionForFaClImp_LQ.READ DO BEGIN
+            DialogMgt_LC.UpdateQueryDialogAsDonut(1);
+
+            Further_L := ((xRecItemNo_L <> EANSelectionForFaClImp_LQ.Item_No) OR (xRecColour_L <> EANSelectionForFaClImp_LQ.Colour_Code)) OR
+                         ((xRecItemNo_L = EANSelectionForFaClImp_LQ.Item_No) AND (xRecColour_L = EANSelectionForFaClImp_LQ.Colour_Code) AND (Brand_LT."Fashion Cloud Import by" = Brand_LT."Fashion Cloud Import by"::GTIN));
+            IF Further_L THEN BEGIN
+              // Fashion Cloud Texte importieren.....
+              RecordBuffer_LTT.INIT;
+              RecordBuffer_LTT."Table No." := DATABASE::"Fashion Cloud Data";
+              RecordBuffer_LTT."Primary Key Field 1 Value" := EANSelectionForFaClImp_LQ.EAN_Code;
+              FashionCloudMgt_LC.RUN(RecordBuffer_LTT);
+
+              // Fashion Cloud Bilder importieren....
+              RecordBuffer_LTT.INIT;
+              RecordBuffer_LTT."Table No." := DATABASE::Attachment;
+              RecordBuffer_LTT."Primary Key Field 1 Value" := EANSelectionForFaClImp_LQ.EAN_Code;
+              FashionCloudMgt_LC.RUN(RecordBuffer_LTT);
+
+              // Fashion Dokument Eintrag erstellen....
+              FileName_L := RecordBuffer_LTT."Primary Key";
+              IF FileName_L <> '' THEN BEGIN
+                SLEEP(100);
+
+                // Das TempFile wird kopiert in der Dateisystem
+                IF FashionSetup_LT."Import to File System" THEN BEGIN
+
+                  DateiSystemFileName_L := FashionSetup_LT."Fashion Cloud Import Path Pic.";
+                  IF NOT Directory_LD.Exists(DateiSystemFileName_L) THEN
+                    ERROR(Text006,DateiSystemFileName_L);
+
+                  IF COPYSTR(DateiSystemFileName_L,STRLEN(DateiSystemFileName_L),1) <> '\' THEN
+                    DateiSystemFileName_L := DateiSystemFileName_L + '\' + FileManagement_LC.GetFileName(FileName_L)
+                  ELSE
+                    DateiSystemFileName_L := DateiSystemFileName_L + FileManagement_LC.GetFileName(FileName_L);
+
+                  FileManagement_LC.CopyClientFile(FileName_L,DateiSystemFileName_L,TRUE);
+                END;
+
+                IF FashionSetup_LT."Import in Fashion Document" THEN BEGIN
+                  CLEAR(FashionDocument_LT);
+                  FashionDocument_LT.INIT;
+                  FashionDocument_LT."Entry No." := 0;
+
+                  CASE Brand_LT."Fashion Cloud Import by" OF
+                    Brand_LT."Fashion Cloud Import by"::"Item Colour":
+                      BEGIN
+                        FashionDocument_LT."Source Table" := DATABASE::"Colours Assigned";
+                        FashionDocument_LT."Source Field 1" := EANSelectionForFaClImp_LQ.Item_No;
+                        FashionDocument_LT."Source Field 2" := EANSelectionForFaClImp_LQ.Colour_Code;
+
+                      END;
+                    Brand_LT."Fashion Cloud Import by"::GTIN:
+                      BEGIN
+                        FashionDocument_LT."Source Table" := DATABASE::EAN;
+                        FashionDocument_LT."Source Field 1" := EANSelectionForFaClImp_LQ.EAN_Code;
+                      END;
+                  END;
+                  FashionDocument_LT.INSERT(TRUE);
+                  FashionDocumentMgt_LT.ImportNewFile(FashionDocument_LT,FileName_L,TRUE,FileManagement_LC.GetFileName(FileName_L),FileName_L,FALSE);
+                END ELSE
+                  ERASE(FileName_L);
+                xRecItemNo_L := EANSelectionForFaClImp_LQ.Item_No;
+                xRecColour_L := EANSelectionForFaClImp_LQ.Colour_Code;
+
+                CASE Brand_LT."Fashion Cloud Import by" OF
+                  Brand_LT."Fashion Cloud Import by"::"Item Colour":
+                    BEGIN
+                      ColoursAssigned_LT.RESET;
+                      ColoursAssigned_LT.GET(EANSelectionForFaClImp_LQ.Item_No,EANSelectionForFaClImp_LQ.Colour_Code);
+                      ColoursAssigned_LT."Fashion Cloud Imported" := TRUE;
+                      ColoursAssigned_LT."Fashion Cloud Imported Date" := WORKDATE;
+                      ColoursAssigned_LT."Fashion Document Entry No." := FashionDocument_LT."Entry No.";
+                      ColoursAssigned_LT.MODIFY;
+                    END;
+                  Brand_LT."Fashion Cloud Import by"::GTIN:
+                    BEGIN
+                      EAN_LT.RESET;
+                      EAN_LT.GET(EANSelectionForFaClImp_LQ.EAN_Code);
+                      EAN_LT."Fashion Cloud Imported" := TRUE;
+                      EAN_LT."Fashion Cloud Imported Date" := WORKDATE;
+                      EAN_LT."Fashion Document Entry No." := FashionDocument_LT."Entry No.";
+                      EAN_LT.MODIFY;
+                    END;
+                END;
+
+                COMMIT;
+              END;
+            END;
+          END;
+          EANSelectionForFaClImp_LQ.CLOSE;
+          DialogMgt_LC.CloseDialog;
+
+        UNTIL Brand_LT.NEXT = 0;
+    END;
+
+    BEGIN
+    {
+      BEDADV YB 23.02.17 - Objekt NEU
+    }
+    END.
+  }
+}
+

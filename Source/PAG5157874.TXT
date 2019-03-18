@@ -1,0 +1,702 @@
+﻿OBJECT Page 5157874 Ext. Customer Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erw. Debitorenposten;
+               ENU=Ext. Customer Ledger Entries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table21;
+    DataCaptionExpr=GetCaption;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 OPplusVALSetup.GET;
+                 SetupOPplus;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       OnAfterGetCurrRecord;
+                       IF OPPLicenseInfo.IsPmt THEN BEGIN
+                         SinglePmt := PaymentTools.IsSinglePmtInCustEntry(Rec);
+                       END;
+                     END;
+
+    OnNewRecord=BEGIN
+                  OnAfterGetCurrRecord;
+                END;
+
+    OnModifyRecord=BEGIN
+                     CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",Rec);
+                     EXIT(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 24      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ent&ry] }
+      { 25      ;2   ;Action    ;
+                      CaptionML=[DEU=Mahnungs-/Zinsrechnungsposten;
+                                 ENU=Reminder/Fin. Charge Entries];
+                      RunObject=Page 444;
+                      RunPageView=SORTING(Customer Entry No.);
+                      RunPageLink=Customer Entry No.=FIELD(Entry No.);
+                      Image=Reminder }
+      { 69      ;2   ;Action    ;
+                      CaptionML=[DEU=&Ausgeglichene Posten;
+                                 ENU=Applied E&ntries];
+                      RunObject=Page 61;
+                      RunPageOnRec=Yes;
+                      Image=EntriesList }
+      { 51      ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      Image=Dimensions;
+                      OnAction=BEGIN
+                                 ShowDimensions;
+                               END;
+                                }
+      { 52      ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Det&aillierte Posten;
+                                 ENU=Detailed &Ledger Entries];
+                      RunObject=Page 573;
+                      RunPageView=SORTING(Cust. Ledger Entry No.,Posting Date);
+                      RunPageLink=Cust. Ledger Entry No.=FIELD(Entry No.),
+                                  Customer No.=FIELD(Customer No.);
+                      Image=ViewDetails }
+      { 5157802 ;2   ;Separator  }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Bankbeleg &zeigen;
+                                 ENU=Bank Statement];
+                      Image=BankAccountStatement;
+                      OnAction=VAR
+                                 FinanceTools@5157802 : Codeunit 5157802;
+                               BEGIN
+                                 FinanceTools.ShowPmtImportLine("Pmt. Import Entry No.");
+                               END;
+                                }
+      { 70004   ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F11;
+                      CaptionML=[DEU=Postenbemerkungen;
+                                 ENU=Ledger Entry Comments];
+                      Promoted=Yes;
+                      Image=Note;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 CustLedgEntry@5157802 : Record 21;
+                               BEGIN
+                                 CLEAR(CustEntryCard);
+                                 CustLedgEntry.SETRANGE("Entry No.","Entry No.");
+                                 CustEntryCard.SETTABLEVIEW(CustLedgEntry);
+                                 CustEntryCard.RUNMODAL;
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
+      { 70005   ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+O;
+                      CaptionML=[DEU=&Offene Posten;
+                                 ENU=&Open Entries];
+                      RunObject=Page 5157862;
+                      RunPageView=SORTING(No.);
+                      RunPageLink=No.=FIELD(Customer No.);
+                      Image=GetEntries }
+      { 5157820 ;2   ;Action    ;
+                      CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                                 ENU=Single Pmt. Bank Account];
+                      Image=BankAccount;
+                      OnAction=VAR
+                                 PmtTools@5157893 : Codeunit 5157892;
+                               BEGIN
+                                 PmtTools.GetSinglePmtFromCustEntry(Rec);
+                               END;
+                                }
+      { 5157815 ;2   ;Action    ;
+                      CaptionML=[DEU=Rücküberweisung erfassen;
+                                 ENU=Create Payback];
+                      Image=Payment;
+                      OnAction=VAR
+                                 PmtTools@5157802 : Codeunit 5157892;
+                               BEGIN
+                                 PmtTools.GetSinglePmtForPBFromCE(Rec);
+                               END;
+                                }
+      { 70320   ;2   ;Separator  }
+      { 70322   ;2   ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Gebuchten Beleg anzeigen;
+                                 ENU=Show Posted Document];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Document;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ShowDoc
+                               END;
+                                }
+      { 5157816 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+P;
+                      CaptionML=[DEU=Kontoblatt drucken;
+                                 ENU=Print Detail Trial Balance];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Customer2.RESET;
+                                 Customer2.SETRANGE("No.","Customer No.");
+                                 Customer2.SETFILTER("Date Filter",GETFILTER("Date Filter"));
+                                 REPORT.RUNMODAL(REPORT::"Ext. Cust. Detail Trial Bal.",TRUE,TRUE,Customer2);
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=Summe berechnen;
+                                 ENU=Calculate Sum];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Calculate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CalcSum;
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 34      ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 36      ;2   ;Action    ;
+                      ShortCutKey=Shift+F11;
+                      CaptionML=[DEU=Posten ausgleichen;
+                                 ENU=Apply Entries];
+                      Image=ApplyEntries;
+                      OnAction=VAR
+                                 CustEntryApplyPostEntries@1001 : Codeunit 226;
+                               BEGIN
+                                 CustEntryApplyPostEntries.ApplyCustEntryFormEntry(Rec);
+                               END;
+                                }
+      { 63      ;2   ;Separator  }
+      { 64      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Ausgleich aufheben;
+                                 ENU=Unapply Entries];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 CustEntryApplyPostedEntries@1000 : Codeunit 226;
+                               BEGIN
+                                 CustEntryApplyPostedEntries.UnApplyCustLedgEntry("Entry No.");
+                               END;
+                                }
+      { 5157830 ;2   ;Action    ;
+                      Name=<Action5157809>;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Einzelnen Ausgleich für &Zahlung aufheben;
+                                 ENU=Unapply &Dedicated Payment Entries];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 GLTools@5157802 : Codeunit 5157802;
+                               BEGIN
+                                 GLTools.UnApplyCustLedgEntry("Entry No.");
+                               END;
+                                }
+      { 70006   ;2   ;Action    ;
+                      CaptionML=[DEU=Zahlungsausgleichsposten;
+                                 ENU=Applied Entries Pmt.];
+                      RunObject=Page 5157877;
+                      RunPageOnRec=Yes;
+                      Image=EntriesList }
+      { 65      ;2   ;Separator  }
+      { 66      ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Transaktion stornieren;
+                                 ENU=Reverse Transaction];
+                      Image=ReverseRegister;
+                      OnAction=VAR
+                                 ReversalEntry@1000 : Record 179;
+                               BEGIN
+                                 CLEAR(ReversalEntry);
+                                 IF Reversed THEN
+                                   ReversalEntry.AlreadyReversedEntry(TABLECAPTION,"Entry No.");
+                                 IF "Journal Batch Name" = '' THEN
+                                   ReversalEntry.TestFieldError;
+                                 TESTFIELD("Transaction No.");
+                                 ReversalEntry.ReverseTransaction("Transaction No.");
+                               END;
+                                }
+      { 37      ;1   ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 70010;2  ;Field     ;
+                SourceExpr="Association No.";
+                Visible=OPplusExtEnabled;
+                Editable=FALSE }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Customer No.";
+                Editable=FALSE }
+
+    { 70012;2  ;Field     ;
+                SourceExpr="Document Date";
+                Editable=FALSE }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Posting Date";
+                Editable=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Document Type";
+                Editable=FALSE;
+                StyleExpr=StyleTxt }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Document No.";
+                Editable=FALSE;
+                StyleExpr=StyleTxt }
+
+    { 5157821;2;Field     ;
+                SourceExpr="External Document No.";
+                Editable=FALSE }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 39  ;2   ;Field     ;
+                SourceExpr="Global Dimension 1 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 41  ;2   ;Field     ;
+                SourceExpr="Global Dimension 2 Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 67  ;2   ;Field     ;
+                SourceExpr="IC Partner Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 43  ;2   ;Field     ;
+                SourceExpr="Salesperson Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 45  ;2   ;Field     ;
+                SourceExpr="Currency Code";
+                Editable=FALSE }
+
+    { 55  ;2   ;Field     ;
+                SourceExpr="Original Amount";
+                Editable=FALSE }
+
+    { 53  ;2   ;Field     ;
+                SourceExpr="Original Amt. (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 70014;2  ;Field     ;
+                SourceExpr="Search Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=Amount;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=AmountFormat }
+
+    { 47  ;2   ;Field     ;
+                SourceExpr="Amount (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=AmountFormat }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Remaining Amount";
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=AmountFormat }
+
+    { 49  ;2   ;Field     ;
+                SourceExpr="Remaining Amt. (LCY)";
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=AmountFormat }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Bal. Account Type";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 73  ;2   ;Field     ;
+                SourceExpr="Bal. Account No.";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 16  ;2   ;Field     ;
+                SourceExpr="Due Date";
+                StyleExpr=StyleTxt }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Pmt. Discount Date" }
+
+    { 59  ;2   ;Field     ;
+                SourceExpr="Pmt. Disc. Tolerance Date" }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="Original Pmt. Disc. Possible" }
+
+    { 57  ;2   ;Field     ;
+                SourceExpr="Remaining Pmt. Disc. Possible" }
+
+    { 61  ;2   ;Field     ;
+                SourceExpr="Max. Payment Tolerance" }
+
+    { 70030;2  ;Field     ;
+                SourceExpr="Pmt. Disc. Given (LCY)";
+                Editable=FALSE }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr=Open;
+                Editable=FALSE }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr="On Hold" }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Payment Method Code";
+                Visible=OPplusPmtEnabled }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Recipient Bank Account";
+                Visible=FALSE }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Mandate ID";
+                Visible=FALSE }
+
+    { 5157806;2;Field     ;
+                SourceExpr=Payback;
+                Editable=FALSE }
+
+    { 83  ;2   ;Field     ;
+                SourceExpr="User ID";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 85  ;2   ;Field     ;
+                SourceExpr="Source Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 87  ;2   ;Field     ;
+                SourceExpr="Reason Code";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 35  ;2   ;Field     ;
+                SourceExpr=Reversed;
+                Visible=FALSE }
+
+    { 71  ;2   ;Field     ;
+                SourceExpr="Reversed by Entry No.";
+                Visible=FALSE }
+
+    { 75  ;2   ;Field     ;
+                SourceExpr="Reversed Entry No.";
+                Visible=FALSE }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Entry Comment";
+                Editable=False;
+                OnDrillDown=BEGIN
+                              LedgerComment;
+                            END;
+                             }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Transaction No.";
+                Visible=false }
+
+    { 5157828;2;Field     ;
+                CaptionML=[DEU=Einzelzahlung Bankverbindung;
+                           ENU=Single Pmt. Bank Account];
+                SourceExpr=SinglePmt;
+                Visible=SinglePmtVisible;
+                Enabled=SinglePmtVisible;
+                Editable=FALSE }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Entry No.";
+                Editable=FALSE }
+
+    { 5157818;1;Group     ;
+                CaptionML=[DEU=Info;
+                           ENU=Info];
+                GroupType=Group }
+
+    { 5157807;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157809;3;Group     ;
+                GroupType=Group;
+                Layout=Rows }
+
+    { 5157814;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Customer2.Name;
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157812;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Saldo (MW);
+                           ENU=Balance (LCY)];
+                SourceExpr=FORMAT(Customer2."Balance (LCY)",0,'<Precision,2:2><Sign><Integer><1000Character,.><Decimals>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157832;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Gegenkonto;
+                           ENU=Bal. Account No.];
+                SourceExpr=BalAccountInfo[1];
+                AutoFormatType=1;
+                Editable=FALSE;
+                DrillDownPageID=Standard Text Codes }
+
+    { 5157808;4;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                CaptionML=[DEU=Gegenkonto Name;
+                           ENU=Bal. Account Name];
+                SourceExpr=BalAccountInfo[2];
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157826;4;Field     ;
+                Name=TotalRem;
+                CaptionML=[DEU=Summe Restbetrag;
+                           ENU=Total Rem. Amount];
+                SourceExpr=FORMAT(TotalRem,0,'<Precision,2:2><Sign><Integer><1000Character,.><Decimals>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157825;4;Field     ;
+                Name=TotalRemLCY;
+                CaptionML=[DEU=Summe Restbetrag(MW);
+                           ENU=Total Rem. Amount (LCY)];
+                SourceExpr=FORMAT(TotalRemLCY,0,'<Precision,2:2><Sign><Integer><1000Character,.><Decimals>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157804;4;Field     ;
+                Name=Total;
+                CaptionML=[DEU=Summe;
+                           ENU=Total];
+                SourceExpr=FORMAT(Total,0,'<Precision,2:2><Sign><Integer><1000Character,.><Decimals>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 5157833;4;Field     ;
+                Name=TotalLCY;
+                CaptionML=[DEU=Summe (MW);
+                           ENU=Total (LCY)];
+                SourceExpr=FORMAT(TotalLCY,0,'<Precision,2:2><Sign><Integer><1000Character,.><Decimals>');
+                AutoFormatType=1;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1903096107;1;Part   ;
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page9106;
+                PartType=Page }
+
+    { 5157813;1;Part      ;
+                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.)
+                            WHERE(Table Name=CONST(Customer));
+                SubPageLink=No.=FIELD(Customer No.),
+                            Entry No.=FIELD(Entry No.);
+                PagePartID=Page5157881;
+                PartType=Page }
+
+    { 5157827;1;Part      ;
+                SubPageView=SORTING(Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.);
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5157985;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Customer@70007 : Record 18;
+      Customer2@5157803 : Record 18;
+      CustEntry2@5157807 : Record 21;
+      OPplusVALSetup@5157817 : Record 5157863;
+      OPPLicenseInfo@5157818 : Codeunit 5158000;
+      EntriesTools@5157806 : Codeunit 5157862;
+      PaymentTools@5157811 : Codeunit 5157892;
+      Navigate@5157805 : Page 344;
+      Total@5157802 : Decimal;
+      TotalLCY@5157809 : Decimal;
+      BalAccountInfo@5157808 : ARRAY [2] OF Text[100];
+      AmountFormat@5157812 : Boolean INDATASET;
+      OPplusSetupRead@5157821 : Boolean;
+      OPplusExtEnabled@5157820 : Boolean INDATASET;
+      OPplusPmtEnabled@5157819 : Boolean INDATASET;
+      CustEntryCard@5157804 : Page 5157865;
+      StyleTxt@5157810 : Text;
+      SinglePmt@5157813 : Boolean;
+      SinglePmtVisible@5157814 : Boolean INDATASET;
+      TotalRem@5157816 : Decimal;
+      TotalRemLCY@5157815 : Decimal;
+
+    PROCEDURE GetCaption@70001() : Text[250];
+    BEGIN
+      IF Customer."No." <> "Customer No." THEN
+        IF NOT Customer.GET("Customer No.") THEN
+          IF GETFILTER("Customer No.") <> '' THEN
+            IF Customer.GET(GETRANGEMIN("Customer No.")) THEN
+              Customer.CALCFIELDS(Balance);
+      EXIT(STRSUBSTNO('%1 %2',Customer."No.",Customer.Name));
+    END;
+
+    PROCEDURE CalcSum@5157802();
+    BEGIN
+      // gbedv IEV -------------------------------------------------- BEGIN
+      CustEntry2.RESET;
+      Total := 0;
+      TotalLCY := 0;
+      TotalRem := 0;
+      TotalRemLCY := 0;
+      CustEntry2.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(CustEntry2);
+      WITH CustEntry2 DO BEGIN
+        IF FINDSET THEN
+          REPEAT
+            CALCFIELDS(Amount,"Amount (LCY)","Remaining Amount","Remaining Amt. (LCY)");
+            Total := Total + Amount;
+            TotalLCY := TotalLCY + "Amount (LCY)";
+            TotalRem := TotalRem + "Remaining Amount";
+            TotalRemLCY := TotalRemLCY + "Remaining Amt. (LCY)";
+          UNTIL NEXT = 0;
+      END;
+      // gbedv IEV -------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE FormatAmount@5157803() : Boolean;
+    BEGIN
+      IF ("Amount (LCY)" <> "Remaining Amt. (LCY)") AND ("Remaining Amt. (LCY)" <> 0) THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE OnAfterGetCurrRecord@5157804();
+    BEGIN
+      xRec := Rec;
+      CLEAR(BalAccountInfo);
+      IF Customer2."No." <> "Customer No." THEN BEGIN
+        IF Customer2.GET("Customer No.") THEN
+          Customer2.CALCFIELDS("Balance (LCY)")
+        ELSE
+          CLEAR(Customer2);
+      END;
+      IF OPplusVALSetup."Show Bal. Account" THEN
+        EntriesTools.Cust_Show_BalAcc(Rec,BalAccountInfo);
+      AmountFormat := FormatAmount;
+
+      StyleTxt := SetStyle;
+    END;
+
+    PROCEDURE LedgerComment@5157805();
+    BEGIN
+      PAGE.RUNMODAL(PAGE::"Customer Entry Card",Rec);
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE SetupOPplus@5157813();
+    BEGIN
+      IF NOT OPPLicenseInfo.IsPmt THEN
+        SinglePmtVisible := FALSE
+      ELSE
+        SinglePmtVisible := TRUE;
+      IF OPplusSetupRead THEN
+        EXIT;
+      // gbedv EXT ------------------------------------------------- BEGIN
+      OPplusExtEnabled := OPPLicenseInfo.IsExtended;
+      // gbedv EXT ------------------------------------------------- END
+      // gbedv PMT ------------------------------------------------- BEGIN
+      OPplusPmtEnabled := OPPLicenseInfo.IsPmt;
+      // gbedv PMT ------------------------------------------------- END
+
+      OPplusSetupRead := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      EXT  01.11.08   Extended Application (Extension)
+      PMT  01.11.08   OPplus Payment
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

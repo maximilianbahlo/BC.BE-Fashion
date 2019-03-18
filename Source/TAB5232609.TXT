@@ -1,0 +1,1066 @@
+﻿OBJECT Table 5232609 Control Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.17;
+    Time=13:02:12;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontrollzeilen;
+               ENU=Control Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Company             ;Text50        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 11  ;   ;IC Error            ;Integer       ;OnLookup=VAR
+                                                              ICInboxTransaction_LT@71501 : Record 418;
+                                                              ICInboxTransactions_LP@71500 : Page 615;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ICInboxTransaction_GT.RESET;
+                                                              ICInboxTransaction_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ICInboxTransaction_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IC Inbox Transactions",DATABASE::"IC Inbox Transaction",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IC Fehler;
+                                                              ENU=IC Errors];
+                                                   BlankZero=Yes;
+                                                   Description=IC }
+    { 12  ;   ;IC Queue            ;Integer       ;OnLookup=VAR
+                                                              ICInboxTransaction_LT@71500 : Record 418;
+                                                              ICInboxTransactions_LP@71501 : Page 615;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ICInboxTransaction_GT.RESET;
+                                                              ICInboxTransaction_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ICInboxTransaction_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IC Inbox Transactions",DATABASE::"IC Inbox Transaction",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IC Warteschlange;
+                                                              ENU=IC Queue];
+                                                   BlankZero=Yes;
+                                                   Description=IC }
+    { 13  ;   ;IC Handled Transactions;Integer    ;OnLookup=VAR
+                                                              HandledICInboxTransactions_LP@71500 : Page 617;
+                                                              HandledICInboxTrans_LT@5079200 : Record 420;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              HandledICInboxTrans_LT.RESET;
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(HandledICInboxTrans_LT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Handled IC Inbox Transactions",DATABASE::"Handled IC Inbox Trans.",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IC Bearb. Transaktionen;
+                                                              ENU=IC Handled Transactions];
+                                                   BlankZero=Yes;
+                                                   Description=IC }
+    { 14  ;   ;IC Canceled Transactions;Integer   ;OnLookup=VAR
+                                                              ICInboxTransaction_LT@71501 : Record 418;
+                                                              ICInboxTransactions_LP@71500 : Page 615;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ICInboxTransaction_GT.RESET;
+                                                              ICInboxTransaction_GT.SETRANGE("Line Action",ICInboxTransaction_GT."Line Action"::Cancel);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ICInboxTransaction_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IC Inbox Transactions",DATABASE::"IC Inbox Transaction",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IC Stornierte Transaktionen;
+                                                              ENU=IC Canceled Transactions];
+                                                   BlankZero=Yes;
+                                                   Description=IC }
+    { 20  ;   ;IN PRICAT Without Error;Integer    ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INPRICATHeader_GT.RESET;
+                                                              INPRICATHeader_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INPRICATHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN PRICAT List",DATABASE::"IN PRICAT Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN PRICAT Ohne Fehler;
+                                                              ENU=IN PRICAT Without Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 21  ;   ;IN PRICAT Error     ;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INPRICATHeader_GT.RESET;
+                                                              INPRICATHeader_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INPRICATHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN PRICAT List",DATABASE::"IN PRICAT Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN PRICAT Fehlerhaft;
+                                                              ENU=IN PRICAT Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 30  ;   ;IN ORDRSP Without Error;Integer    ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INORDRSPHeader_GT.RESET;
+                                                              INORDRSPHeader_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INORDRSPHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN ORDRSP List",DATABASE::"IN ORDRSP Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN ORDRSP Ohne Fehler;
+                                                              ENU=IN ORDRSP Without Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 31  ;   ;IN ORDRSP Error     ;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INORDRSPHeader_GT.RESET;
+                                                              INORDRSPHeader_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INORDRSPHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN ORDRSP List",DATABASE::"IN ORDRSP Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN ORDRSP Fehlerhaft;
+                                                              ENU=IN ORDRSP Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 40  ;   ;IN DESADV Without Error;Integer    ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INDESADVHeader_GT.RESET;
+                                                              INDESADVHeader_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INDESADVHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN DESADV List",DATABASE::"IN DESADV Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN DESADV (WE nicht erstellt) Ohne Fehler;
+                                                              ENU=IN DESADV Without Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 41  ;   ;IN DESADV Error     ;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INDESADVHeader_GT.RESET;
+                                                              INDESADVHeader_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INDESADVHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN DESADV List",DATABASE::"IN DESADV Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN DESADV Fehlerhaft;
+                                                              ENU=IN DESADV Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 50  ;   ;IN SLSRPT Without Error;Integer    ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INSLSRPTHeader_GT.RESET;
+                                                              INSLSRPTHeader_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INSLSRPTHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN SLSRPT List",DATABASE::"IN SLSRPT Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN SLSRPT Ohne Fehler;
+                                                              ENU=IN SLSRPT Without Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 51  ;   ;IN SLSRPT Error     ;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              INSLSRPTHeader_GT.RESET;
+                                                              INSLSRPTHeader_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(INSLSRPTHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN SLSRPT List",DATABASE::"IN SLSRPT Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN SLSRPT Fehlerhaft;
+                                                              ENU=IN SLSRPT Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 60  ;   ;IN INVRPT Without Error;Integer    ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ININVRPTHeader_GT.RESET;
+                                                              ININVRPTHeader_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ININVRPTHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN INVRPT List",DATABASE::"IN INVRPT Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN INVRPT Ohne Fehler;
+                                                              ENU=IN INVRPT Without Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 61  ;   ;IN INVRPT Error     ;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ININVRPTHeader_GT.RESET;
+                                                              ININVRPTHeader_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ININVRPTHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN INVRPT List",DATABASE::"IN INVRPT Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN INVRPT Fehlerhaft;
+                                                              ENU=IN INVRPT Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 70  ;   ;IN INVOIC Without Error;Integer    ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ININVOICHeader_GT.RESET;
+                                                              ININVOICHeader_GT.SETRANGE("Has Error",FALSE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ININVOICHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN INVOIC List",DATABASE::"IN INVOIC Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN INVOIC Ohne Fehler;
+                                                              ENU=IN INVOIC Without Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 71  ;   ;IN INVOIC Error     ;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              ININVOICHeader_GT.RESET;
+                                                              ININVOICHeader_GT.SETRANGE("Has Error",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(ININVOICHeader_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"IN INVOIC List",DATABASE::"IN INVOIC Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=IN INVOIC Fehlerhaft;
+                                                              ENU=IN INVOIC Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 80  ;   ;OUT ORDERS To Create;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              EDIExportHandler_GT.RESET;
+                                                              EDIExportHandler_GT.SETRANGE("Has Error",FALSE);
+                                                              EDIExportHandler_GT.SETRANGE(Status,EDIExportHandler_GT.Status::Create);
+                                                              EDIExportHandler_GT.SETRANGE("EDI Document Type",EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(EDIExportHandler_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"EDI Export Handler List",DATABASE::"EDI Export Handler",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=OUT ORDERS zu erstellen;
+                                                              ENU=OUT ORDERS To Create];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 81  ;   ;OUT ORDERS To Export;Integer       ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              EDIExportHandler_GT.RESET;
+                                                              EDIExportHandler_GT.SETRANGE("Has Error",FALSE);
+                                                              EDIExportHandler_GT.SETRANGE(Status,EDIExportHandler_GT.Status::Export);
+                                                              EDIExportHandler_GT.SETRANGE("EDI Document Type",EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(EDIExportHandler_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"EDI Export Handler List",DATABASE::"EDI Export Handler",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=OUT ORDERS zu exportieren;
+                                                              ENU=OUT ORDERS To Export];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 82  ;   ;OUT ORDERS To Create Error;Integer ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              EDIExportHandler_GT.RESET;
+                                                              EDIExportHandler_GT.SETRANGE("Has Error",TRUE);
+                                                              EDIExportHandler_GT.SETRANGE(Status,EDIExportHandler_GT.Status::Create);
+                                                              EDIExportHandler_GT.SETRANGE("EDI Document Type",EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(EDIExportHandler_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"EDI Export Handler List",DATABASE::"EDI Export Handler",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=OUT ORDERS zu erstellen mit Fehlern;
+                                                              ENU=OUT ORDERS To Create Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 83  ;   ;OUT ORDERS To Export Error;Integer ;OnLookup=BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              EDIExportHandler_GT.RESET;
+                                                              EDIExportHandler_GT.SETRANGE("Has Error",TRUE);
+                                                              EDIExportHandler_GT.SETRANGE(Status,EDIExportHandler_GT.Status::Export);
+                                                              EDIExportHandler_GT.SETRANGE("EDI Document Type",EDIExportHandler_GT."EDI Document Type"::"OUT ORDERS");
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(EDIExportHandler_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"EDI Export Handler List",DATABASE::"EDI Export Handler",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=OUT ORDERS zu exportieren mit Fehlern;
+                                                              ENU=OUT ORDERS To Export Error];
+                                                   BlankZero=Yes;
+                                                   Description=EDI }
+    { 100 ;   ;JobQueue Ready      ;Integer       ;OnLookup=VAR
+                                                              JobQueueEntry_LT@71500 : Record 472;
+                                                              JobQueueEntries_LP@71501 : Page 672;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              JobQueueEntry_GT.RESET;
+                                                              JobQueueEntry_GT.SETRANGE(Status,JobQueueEntry_GT.Status::Ready);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(JobQueueEntry_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Job Queue Entries",DATABASE::"Job Queue Entry",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange Bereit;
+                                                              ENU=JobQueue Ready];
+                                                   BlankZero=Yes;
+                                                   Description=JobQueue }
+    { 101 ;   ;JobQueue In Process ;Integer       ;OnLookup=VAR
+                                                              JobQueueEntry_LT@71501 : Record 472;
+                                                              JobQueueEntries_LP@71500 : Page 672;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              JobQueueEntry_GT.RESET;
+                                                              JobQueueEntry_GT.SETRANGE(Status,JobQueueEntry_GT.Status::"In Process");
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(JobQueueEntry_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Job Queue Entries",DATABASE::"Job Queue Entry",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange In Bearbeitung;
+                                                              ENU=JobQueue In Process];
+                                                   BlankZero=Yes;
+                                                   Description=JobQueue }
+    { 102 ;   ;JobQueue Error      ;Integer       ;OnLookup=VAR
+                                                              JobQueueEntry_LT@71501 : Record 472;
+                                                              JobQueueEntries_LP@71500 : Page 672;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              JobQueueEntry_GT.RESET;
+                                                              JobQueueEntry_GT.SETRANGE(Status,JobQueueEntry_GT.Status::Error);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(JobQueueEntry_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Job Queue Entries",DATABASE::"Job Queue Entry",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange Fehler;
+                                                              ENU=JobQueue Error];
+                                                   BlankZero=Yes;
+                                                   Description=JobQueue }
+    { 103 ;   ;JobQueue On Hold    ;Integer       ;OnLookup=VAR
+                                                              JobQueueEntry_LT@71501 : Record 472;
+                                                              JobQueueEntries_LP@71500 : Page 672;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              JobQueueEntry_GT.RESET;
+                                                              JobQueueEntry_GT.SETRANGE(Status,JobQueueEntry_GT.Status::"On Hold");
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(JobQueueEntry_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Job Queue Entries",DATABASE::"Job Queue Entry",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange Warten;
+                                                              ENU=JobQueue On Hold];
+                                                   BlankZero=Yes;
+                                                   Description=JobQueue }
+    { 104 ;   ;JobQueue Finished   ;Integer       ;OnLookup=VAR
+                                                              JobQueueEntry_LT@71501 : Record 472;
+                                                              JobQueueEntries_LP@71500 : Page 672;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              JobQueueEntry_GT.RESET;
+                                                              JobQueueEntry_GT.SETRANGE(Status,JobQueueEntry_GT.Status::Finished);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(JobQueueEntry_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Job Queue Entries",DATABASE::"Job Queue Entry",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange Beendet;
+                                                              ENU=JobQueue Finished];
+                                                   BlankZero=Yes;
+                                                   Description=JobQueue }
+    { 105 ;   ;JobQueue Total      ;Integer       ;OnLookup=VAR
+                                                              JobQueueEntry_LT@71501 : Record 472;
+                                                              JobQueueEntries_LP@71500 : Page 672;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              JobQueueEntry_GT.RESET;
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(JobQueueEntry_GT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Job Queue Entries",DATABASE::"Job Queue Entry",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=Aufgabenwarteschlange Gesamt;
+                                                              ENU=JobQueue Total];
+                                                   BlankZero=Yes;
+                                                   Description=JobQueue }
+    { 202 ;   ;S. Shpt. Shipped Not Invoiced;Integer;
+                                                   OnLookup=VAR
+                                                              SalesShipmentHeader_LT@71500 : Record 110;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              SalesShipmentHeader_LT.RESET;
+                                                              SalesShipmentHeader_LT.SETCURRENTKEY("Shipped Not Invoiced");
+                                                              SalesShipmentHeader_LT.SETRANGE("Shipped Not Invoiced",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(SalesShipmentHeader_LT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Posted Sales Shipments",DATABASE::"Sales Shipment Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=VK-Lieferungen - Lief. nicht fakt.;
+                                                              ENU=Sales Shipment - Shipped Not Invoiced];
+                                                   BlankZero=Yes;
+                                                   Description=WWS }
+    { 203 ;   ;P. Rcpt. Received Not Invoiced;Integer;
+                                                   OnLookup=VAR
+                                                              PurchRcptHeader_LT@71500 : Record 120;
+                                                            BEGIN
+                                                              // BEDAV YB 22.02.2017 ...
+                                                              PurchRcptHeader_LT.RESET;
+                                                              PurchRcptHeader_LT.SETCURRENTKEY("Received Not Invoiced");
+                                                              PurchRcptHeader_LT.SETRANGE("Received Not Invoiced",TRUE);
+
+                                                              CLEAR(RecordRef_GTR);
+                                                              RecordRef_GTR.GETTABLE(PurchRcptHeader_LT);
+                                                              CLEAR(MasterDataMgt_GC);
+                                                              MasterDataMgt_GC.CreateURL(2,Company,1,PAGE::"Posted Purchase Receipts",DATABASE::"Purch. Rcpt. Header",RecordRef_GTR);
+                                                              // ... BEDAV YB 22.02.2017
+                                                            END;
+
+                                                   CaptionML=[DEU=EK-Lieferungen - Lief. nicht fakt.;
+                                                              ENU=Purchase Receipt - Received Not Invoiced];
+                                                   BlankZero=Yes;
+                                                   Description=WWS }
+    { 300 ;   ;POS Item Journal Batch Error;Integer;
+                                                   OnLookup=VAR
+                                                              CashRegisterSetup_LT@71504 : Record 5053250;
+                                                              ItemJournalLine_LT@71503 : Record 83;
+                                                              ItemJournalBatch_LT@71502 : Record 233;
+                                                              ItemJournalBatch_LTT@71505 : TEMPORARY Record 233;
+                                                            BEGIN
+                                                              TESTFIELD(Company,COMPANYNAME);
+
+                                                              CashRegisterSetup_LT.RESET;
+                                                              CashRegisterSetup_LT.CHANGECOMPANY(Company);
+                                                              IF CashRegisterSetup_LT.FINDSET(FALSE,FALSE) THEN
+                                                                REPEAT
+                                                                  // Kassenfehler - Artikelbuchblatt finden...
+                                                                  ItemJournalBatch_LT.RESET;
+                                                                  ItemJournalBatch_LT.CHANGECOMPANY(Company);
+                                                                  IF ItemJournalBatch_LT.GET(CashRegisterSetup_LT."Item Journal Template",CashRegisterSetup_LT."Item Journal Batch") THEN BEGIN
+                                                                    ItemJournalLine_LT.RESET;
+                                                                    ItemJournalLine_LT.CHANGECOMPANY(Company);
+                                                                    ItemJournalLine_LT.SETRANGE("Journal Template Name",ItemJournalBatch_LT."Journal Template Name");
+                                                                    ItemJournalLine_LT.SETRANGE("Journal Batch Name",ItemJournalBatch_LT.Name);
+                                                                    IF NOT ItemJournalLine_LT.ISEMPTY THEN BEGIN
+                                                                      ItemJournalBatch_LTT := ItemJournalBatch_LT;
+                                                                      IF ItemJournalBatch_LTT.INSERT THEN;
+                                                                    END;
+                                                                  END;
+                                                                UNTIL CashRegisterSetup_LT.NEXT = 0;
+
+                                                              PAGE.RUN(0,ItemJournalBatch_LTT);
+                                                            END;
+
+                                                   CaptionML=[DEU=POS - Artikel Buchblattname (Kassenfehler);
+                                                              ENU=POS Item Journal Batch Error];
+                                                   BlankZero=Yes;
+                                                   Description=POS }
+    { 301 ;   ;POS Transfer Journal Batch E.;Integer;
+                                                   OnLookup=VAR
+                                                              CashRegisterSetup_LT@71507 : Record 5053250;
+                                                              ItemJournalLine_LT@71506 : Record 83;
+                                                              ItemJournalBatch_LT@71505 : Record 233;
+                                                              ItemJournalBatch_LTT@71500 : TEMPORARY Record 233;
+                                                            BEGIN
+                                                              TESTFIELD(Company,COMPANYNAME);
+
+                                                              CashRegisterSetup_LT.RESET;
+                                                              CashRegisterSetup_LT.CHANGECOMPANY(Company);
+                                                              IF CashRegisterSetup_LT.FINDSET(FALSE,FALSE) THEN
+                                                                REPEAT
+                                                                  // Kassenfehler - Umlagerungsbuchblatt finden...
+                                                                  ItemJournalBatch_LT.RESET;
+                                                                  ItemJournalBatch_LT.CHANGECOMPANY(Company);
+                                                                  IF ItemJournalBatch_LT.GET(CashRegisterSetup_LT."Transfer Journal Template",CashRegisterSetup_LT."Transfer Journal Batch") THEN BEGIN
+                                                                    ItemJournalLine_LT.RESET;
+                                                                    ItemJournalLine_LT.CHANGECOMPANY(Company);
+                                                                    ItemJournalLine_LT.SETRANGE("Journal Template Name",ItemJournalBatch_LT."Journal Template Name");
+                                                                    ItemJournalLine_LT.SETRANGE("Journal Batch Name",ItemJournalBatch_LT.Name);
+                                                                    IF NOT ItemJournalLine_LT.ISEMPTY THEN BEGIN
+                                                                      ItemJournalBatch_LTT := ItemJournalBatch_LT;
+                                                                      IF ItemJournalBatch_LTT.INSERT THEN;
+                                                                    END;
+                                                                  END;
+                                                                UNTIL CashRegisterSetup_LT.NEXT = 0;
+
+                                                              PAGE.RUN(0,ItemJournalBatch_LTT);
+                                                            END;
+
+                                                   CaptionML=[DEU=POS - Umlagerung Buchblattname (Kassenfehler);
+                                                              ENU=POS Transfer Journal Batch E.];
+                                                   BlankZero=Yes;
+                                                   Description=POS }
+    { 302 ;   ;POS Res. Journal Batch Error;Integer;
+                                                   OnLookup=VAR
+                                                              CashRegisterSetup_LT@71507 : Record 5053250;
+                                                              ResJournalBatch_LT@71503 : Record 236;
+                                                              ResJournalBatch_LTT@71502 : TEMPORARY Record 236;
+                                                              ResJournalLine_LT@71501 : Record 207;
+                                                            BEGIN
+                                                              TESTFIELD(Company,COMPANYNAME);
+
+                                                              CashRegisterSetup_LT.RESET;
+                                                              CashRegisterSetup_LT.CHANGECOMPANY(Company);
+                                                              IF CashRegisterSetup_LT.FINDSET(FALSE,FALSE) THEN
+                                                                REPEAT
+                                                                  // Kassenfehler - Ressourcenbuchblatt finden...
+                                                                  ResJournalBatch_LT.RESET;
+                                                                  ResJournalBatch_LT.CHANGECOMPANY(Company);
+                                                                  IF ResJournalBatch_LT.GET(CashRegisterSetup_LT."Res. Journal Template",CashRegisterSetup_LT."Res. Journal Batch") THEN BEGIN
+                                                                    ResJournalLine_LT.RESET;
+                                                                    ResJournalLine_LT.CHANGECOMPANY(Company);
+                                                                    ResJournalLine_LT.SETRANGE("Journal Template Name",ResJournalBatch_LT."Journal Template Name");
+                                                                    ResJournalLine_LT.SETRANGE("Journal Batch Name",ResJournalBatch_LT.Name);
+                                                                    IF NOT ResJournalLine_LT.ISEMPTY THEN BEGIN
+                                                                      ResJournalBatch_LTT := ResJournalBatch_LT;
+                                                                      IF ResJournalBatch_LTT.INSERT THEN;
+                                                                    END;
+                                                                  END;
+                                                                UNTIL CashRegisterSetup_LT.NEXT = 0;
+
+                                                              PAGE.RUN(0,ResJournalBatch_LTT);
+                                                            END;
+
+                                                   CaptionML=[DEU=POS - Ressourcen Buchblattname (Kassenfehler);
+                                                              ENU=POS Res. Journal Batch Error];
+                                                   BlankZero=Yes;
+                                                   Description=POS }
+  }
+  KEYS
+  {
+    {    ;Company                                 ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      INPRICATHeader_GT@5079207 : Record 5079450;
+      INORDRSPHeader_GT@5079206 : Record 5079469;
+      INDESADVHeader_GT@5079205 : Record 5079481;
+      INSLSRPTHeader_GT@5079204 : Record 5079460;
+      ININVRPTHeader_GT@5079203 : Record 5079465;
+      ININVOICHeader_GT@5079202 : Record 5079475;
+      OUTORDERSHeader_GT@5079201 : Record 5079458;
+      EDIExportHandler_GT@5079200 : Record 5407710;
+      ICInboxTransaction_GT@5079208 : Record 418;
+      JobQueueEntry_GT@5079211 : Record 472;
+      RecordRef_GTR@5079210 : RecordRef;
+      MasterDataMgt_GC@5079209 : Codeunit 5407620;
+
+    PROCEDURE CreateICControlLines@5079201(VAR ControlLine_PT@5079200 : Record 5232609;InitLines_P@5079205 : Boolean);
+    VAR
+      ControlLineCompanySetup_LT@5079204 : Record 5232608;
+      ICSetup_LT@5079203 : Record 5232605;
+      ICInboxTransaction_LT@5079202 : Record 418;
+      HandledICInboxTrans_LT@5079201 : Record 420;
+    BEGIN
+      WITH ControlLine_PT DO BEGIN
+        DeleteLinesBefore(ControlLine_PT,InitLines_P);
+
+        ControlLineCompanySetup_LT.RESET;
+        ControlLineCompanySetup_LT.SETRANGE("Show in IC Control Center",TRUE);
+        IF ControlLineCompanySetup_LT.FIND('-') THEN BEGIN
+          REPEAT
+            ICSetup_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            IF ICSetup_LT.GET THEN BEGIN
+              InitLine(ControlLine_PT,ControlLineCompanySetup_LT."Company Name");
+
+              ICInboxTransaction_LT.RESET;
+              ICInboxTransaction_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+              ICInboxTransaction_LT.SETRANGE("Has Error",TRUE);
+              ICInboxTransaction_LT.SETFILTER("Line Action",'<>%1',ICInboxTransaction_LT."Line Action"::Cancel);
+              "IC Error" := ICInboxTransaction_LT.COUNT;
+
+              ICInboxTransaction_LT.RESET;
+              ICInboxTransaction_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+              ICInboxTransaction_LT.SETRANGE("Has Error",FALSE);
+              "IC Queue" := ICInboxTransaction_LT.COUNT;
+
+              HandledICInboxTrans_LT.RESET;
+              HandledICInboxTrans_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+              "IC Handled Transactions" := HandledICInboxTrans_LT.COUNT;
+
+              ICInboxTransaction_LT.RESET;
+              ICInboxTransaction_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+              ICInboxTransaction_LT.SETRANGE("Line Action",ICInboxTransaction_LT."Line Action"::Cancel);
+              "IC Canceled Transactions" := ICInboxTransaction_LT.COUNT;
+
+              MODIFY;
+            END;
+          UNTIL ControlLineCompanySetup_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateJobQueueControlLines@71500(VAR ControlLine_PT@5079201 : Record 5232609;InitLines_P@5079200 : Boolean);
+    VAR
+      ControlLineCompanySetup_LT@5079202 : Record 5232608;
+      JobQueueEntry@71000 : Record 472;
+    BEGIN
+      WITH ControlLine_PT DO BEGIN
+        DeleteLinesBefore(ControlLine_PT,InitLines_P);
+
+        ControlLineCompanySetup_LT.RESET;
+        ControlLineCompanySetup_LT.SETRANGE("Show in Job Que Contol Center",TRUE);
+        IF ControlLineCompanySetup_LT.FIND('-') THEN BEGIN
+          REPEAT
+            InitLine(ControlLine_PT,ControlLineCompanySetup_LT."Company Name");
+
+            //Ready
+            JobQueueEntry.RESET;
+            JobQueueEntry.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Ready);
+            "JobQueue Ready" := JobQueueEntry.COUNT;
+
+            //In Process
+            JobQueueEntry.RESET;
+            JobQueueEntry.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::"In Process");
+            "JobQueue In Process" := JobQueueEntry.COUNT;
+
+            //Error
+            JobQueueEntry.RESET;
+            JobQueueEntry.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Error);
+            "JobQueue Error" := JobQueueEntry.COUNT;
+
+            //On Hold
+            JobQueueEntry.RESET;
+            JobQueueEntry.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::"On Hold");
+            "JobQueue On Hold" := JobQueueEntry.COUNT;
+
+            //Finished
+            JobQueueEntry.RESET;
+            JobQueueEntry.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            JobQueueEntry.SETRANGE(Status,JobQueueEntry.Status::Finished);
+            "JobQueue Finished" := JobQueueEntry.COUNT;
+
+            //Total
+            JobQueueEntry.RESET;
+            JobQueueEntry.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            "JobQueue Total" := JobQueueEntry.COUNT;
+
+            MODIFY;
+          UNTIL ControlLineCompanySetup_LT.NEXT = 0;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateEDIControlLines@71001(VAR ControlLine_PT@5079201 : Record 5232609;InitLines_P@5079200 : Boolean);
+    VAR
+      ControlLineCompanySetup_LT@5079202 : Record 5232608;
+      INPRICATHeader_LT@71500 : Record 5079450;
+      INORDRSPHeader_LT@71501 : Record 5079469;
+      INDESADVHeader_LT@71502 : Record 5079481;
+      INSLSRPTHeader_LT@71503 : Record 5079460;
+      ININVRPTHeader_LT@71504 : Record 5079465;
+      ININVOICHeader_LT@71505 : Record 5079475;
+      OUTORDERSHeader_LT@71506 : Record 5079458;
+      EDIExportHandler_LT@71507 : Record 5407710;
+      DialogMgt_LC@71508 : Codeunit 5232540;
+      Text001_L@71509 : TextConst 'DEU="Aktualisiere Ansicht: ";ENU="Update List: "';
+    BEGIN
+      WITH ControlLine_PT DO BEGIN
+        DeleteLinesBefore(ControlLine_PT,InitLines_P);
+
+        ControlLineCompanySetup_LT.RESET;
+        ControlLineCompanySetup_LT.SETRANGE(ControlLineCompanySetup_LT."Show in EDI Control Center",TRUE);
+        IF ControlLineCompanySetup_LT.FIND('-') THEN BEGIN
+          REPEAT
+              InitLine(ControlLine_PT,ControlLineCompanySetup_LT."Company Name");
+            // IN PRICAT
+            // Ohne Fehler
+            INPRICATHeader_LT.RESET;
+            INPRICATHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INPRICATHeader_LT.SETRANGE("Has Error",FALSE);
+            "IN PRICAT Without Error" := INPRICATHeader_LT.COUNT;
+            // mit Fehler
+            INPRICATHeader_LT.RESET;
+            INPRICATHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INPRICATHeader_LT.SETRANGE("Has Error",TRUE);
+            "IN PRICAT Error" := INPRICATHeader_LT.COUNT;
+
+            // IN ORDRSP
+            // Ohne Fehler
+            INORDRSPHeader_LT.RESET;
+            INORDRSPHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INORDRSPHeader_LT.SETRANGE("Has Error",FALSE);
+            "IN ORDRSP Without Error" := INORDRSPHeader_LT.COUNT;
+            // mit Fehler
+            INORDRSPHeader_LT.RESET;
+            INORDRSPHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INORDRSPHeader_LT.SETRANGE("Has Error",TRUE);
+            "IN ORDRSP Error" := INORDRSPHeader_LT.COUNT;
+
+            // IN DESDAV
+            // Ohne Fehler
+            INDESADVHeader_LT.RESET;
+            INDESADVHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INDESADVHeader_LT.SETRANGE("Has Error",FALSE);
+            INDESADVHeader_LT.SETRANGE("Document created",FALSE);
+            "IN DESADV Without Error" := INDESADVHeader_LT.COUNT;
+            // mit Fehler
+            INDESADVHeader_LT.RESET;
+            INDESADVHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INDESADVHeader_LT.SETRANGE("Has Error",TRUE);
+            "IN DESADV Error" := INDESADVHeader_LT.COUNT;
+
+            // IN SLSRPT
+            // Ohne Fehler
+            INSLSRPTHeader_LT.RESET;
+            INSLSRPTHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INSLSRPTHeader_LT.SETRANGE("Has Error",FALSE);
+            "IN SLSRPT Without Error" := INSLSRPTHeader_LT.COUNT;
+            // mit Fehler
+            INSLSRPTHeader_LT.RESET;
+            INSLSRPTHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            INSLSRPTHeader_LT.SETRANGE("Has Error",TRUE);
+            "IN SLSRPT Error" := INSLSRPTHeader_LT.COUNT;
+
+            // IN INVRPT
+            // Ohne Fehler
+            ININVRPTHeader_LT.RESET;
+            ININVRPTHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            ININVRPTHeader_LT.SETRANGE("Has Error",FALSE);
+            "IN INVRPT Without Error" := ININVRPTHeader_LT.COUNT;
+            // mit Fehler
+            ININVRPTHeader_LT.RESET;
+            ININVRPTHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            ININVRPTHeader_LT.SETRANGE("Has Error",TRUE);
+            "IN INVRPT Error" := ININVRPTHeader_LT.COUNT;
+
+            // IN INVOIC
+            // Ohne Fehler
+            ININVOICHeader_LT.RESET;
+            ININVOICHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            ININVOICHeader_LT.SETRANGE("Has Error",FALSE);
+            "IN INVOIC Without Error" := ININVOICHeader_LT.COUNT;
+            // mit Fehler
+            ININVOICHeader_LT.RESET;
+            ININVOICHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            ININVOICHeader_LT.SETRANGE("Has Error",TRUE);
+            "IN INVOIC Error" := ININVOICHeader_LT.COUNT;
+
+            // OUT ORDERS
+            // zu erstellen
+            // ohne Fehler
+            EDIExportHandler_LT.RESET;
+            EDIExportHandler_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            EDIExportHandler_LT.SETRANGE("Has Error",FALSE);
+            EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Create);
+            EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+            "OUT ORDERS To Create" := EDIExportHandler_LT.COUNT;
+            // mit Fehler
+            EDIExportHandler_LT.RESET;
+            EDIExportHandler_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            EDIExportHandler_LT.SETRANGE("Has Error",TRUE);
+            EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Create);
+            EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+            "OUT ORDERS To Create Error" := EDIExportHandler_LT.COUNT;
+
+            // zu exportieren
+            // ohne Fehler
+            EDIExportHandler_LT.RESET;
+            EDIExportHandler_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            EDIExportHandler_LT.SETRANGE("Has Error",FALSE);
+            EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+            EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+            "OUT ORDERS To Export" := EDIExportHandler_LT.COUNT;
+            // mit Fehler
+            EDIExportHandler_LT.RESET;
+            EDIExportHandler_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            EDIExportHandler_LT.SETRANGE("Has Error",TRUE);
+            EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+            EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+            "OUT ORDERS To Export Error" := EDIExportHandler_LT.COUNT;
+
+            MODIFY;
+          UNTIL ControlLineCompanySetup_LT.NEXT = 0;
+        END;
+      END
+    END;
+
+    PROCEDURE CreateWWSControlLines@71501(VAR ControlLine_PT@5079201 : Record 5232609;InitLines_P@5079200 : Boolean);
+    VAR
+      ControlLineCompanySetup_LT@5079202 : Record 5232608;
+      WarehouseReceiptHeader_LT@71500 : Record 7316;
+      SalesShipmentHeader_LT@71502 : Record 110;
+      PurchRcptHeader_LT@71503 : Record 120;
+      DialogMgt_LC@71508 : Codeunit 5232540;
+      Text001_L@71509 : TextConst 'DEU="Aktualisiere Ansicht: ";ENU="Update List: "';
+      LocationFilter_L@71501 : Text;
+    BEGIN
+      WITH ControlLine_PT DO BEGIN
+        LocationFilter_L := '';
+        LocationFilter_L := CalcTransitLocationFilter;
+
+        DeleteLinesBefore(ControlLine_PT,InitLines_P);
+
+        ControlLineCompanySetup_LT.RESET;
+        ControlLineCompanySetup_LT.SETRANGE(ControlLineCompanySetup_LT."Show in WWS Control Center",TRUE);
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.COUNT,Text001_L);
+        IF ControlLineCompanySetup_LT.FIND('-') THEN BEGIN
+          REPEAT
+            DialogMgt_LC.UpdateDialog(0);
+
+            InitLine(ControlLine_PT,ControlLineCompanySetup_LT."Company Name");
+
+            // VK-Lieferungen nicht fakturiert....
+            SalesShipmentHeader_LT.RESET;
+            SalesShipmentHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            SalesShipmentHeader_LT.SETCURRENTKEY("Shipped Not Invoiced");
+            SalesShipmentHeader_LT.SETRANGE("Shipped Not Invoiced",TRUE);
+            "S. Shpt. Shipped Not Invoiced" := SalesShipmentHeader_LT.COUNT;
+
+            // EK-Lieferungen nicht fakturiert....
+            PurchRcptHeader_LT.RESET;
+            PurchRcptHeader_LT.CHANGECOMPANY(ControlLineCompanySetup_LT."Company Name");
+            PurchRcptHeader_LT.SETCURRENTKEY("Received Not Invoiced");
+            PurchRcptHeader_LT.SETRANGE("Received Not Invoiced",TRUE);
+            "P. Rcpt. Received Not Invoiced" := PurchRcptHeader_LT.COUNT;
+
+            MODIFY;
+          UNTIL ControlLineCompanySetup_LT.NEXT = 0;
+          DialogMgt_LC.CloseDialog;
+        END;
+      END
+    END;
+
+    PROCEDURE CreatePOSControlLines@71502(VAR ControlLine_PT@5079201 : Record 5232609;InitLines_P@5079200 : Boolean);
+    VAR
+      ControlLineCompanySetup_LT@5079202 : Record 5232608;
+      CashRegisterSetup_LT@71502 : Record 5053250;
+      ItemJournalLine_LT@71505 : Record 83;
+      ItemJournalBatch_LT@71506 : Record 233;
+      ItemJournalBatch_LTT@71509 : TEMPORARY Record 233;
+      ResJournalBatch_LT@71507 : Record 236;
+      ResJournalBatch_LTT@71510 : TEMPORARY Record 236;
+      ResJournalLine_LT@71508 : Record 207;
+      DialogMgt_LC@71501 : Codeunit 5232540;
+      Text001_L@71504 : TextConst 'DEU="Aktualisiere Ansicht: ";ENU="Update List: "';
+    BEGIN
+      WITH ControlLine_PT DO BEGIN
+        DeleteLinesBefore(ControlLine_PT,InitLines_P);
+
+        ControlLineCompanySetup_LT.RESET;
+        ControlLineCompanySetup_LT.SETRANGE(ControlLineCompanySetup_LT."Show in POS Control Center",TRUE);
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(ControlLineCompanySetup_LT.COUNT,Text001_L);
+        IF ControlLineCompanySetup_LT.FIND('-') THEN BEGIN
+          REPEAT
+            DialogMgt_LC.UpdateDialog(0);
+
+            InitLine(ControlLine_PT,ControlLineCompanySetup_LT."Company Name");
+
+            "POS Item Journal Batch Error" := 0;
+            "POS Transfer Journal Batch E." := 0;
+            "POS Res. Journal Batch Error" := 0;
+
+            CashRegisterSetup_LT.RESET;
+            CashRegisterSetup_LT.CHANGECOMPANY(Company);
+            IF CashRegisterSetup_LT.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                // Kassenfehler - Artikelbuchblatt finden...
+                ItemJournalBatch_LT.RESET;
+                ItemJournalBatch_LT.CHANGECOMPANY(Company);
+                IF ItemJournalBatch_LT.GET(CashRegisterSetup_LT."Item Journal Template",CashRegisterSetup_LT."Item Journal Batch") THEN BEGIN
+                  ItemJournalLine_LT.RESET;
+                  ItemJournalLine_LT.CHANGECOMPANY(Company);
+                  ItemJournalLine_LT.SETRANGE("Journal Template Name",ItemJournalBatch_LT."Journal Template Name");
+                  ItemJournalLine_LT.SETRANGE("Journal Batch Name",ItemJournalBatch_LT.Name);
+                  IF NOT ItemJournalLine_LT.ISEMPTY THEN BEGIN
+                    IF NOT ItemJournalBatch_LTT.GET(ItemJournalBatch_LT."Journal Template Name",ItemJournalBatch_LT.Name) THEN BEGIN
+                      ItemJournalBatch_LTT := ItemJournalBatch_LT;
+                      ItemJournalBatch_LTT.INSERT;
+
+                      "POS Item Journal Batch Error" += 1;
+                    END;
+                  END;
+                END;
+
+                // Kassenfehler - Umlagerungsbuchblatt finden...
+                ItemJournalBatch_LT.RESET;
+                ItemJournalBatch_LT.CHANGECOMPANY(Company);
+                IF ItemJournalBatch_LT.GET(CashRegisterSetup_LT."Transfer Journal Template",CashRegisterSetup_LT."Transfer Journal Batch") THEN BEGIN
+                  ItemJournalLine_LT.RESET;
+                  ItemJournalLine_LT.CHANGECOMPANY(Company);
+                  ItemJournalLine_LT.SETRANGE("Journal Template Name",ItemJournalBatch_LT."Journal Template Name");
+                  ItemJournalLine_LT.SETRANGE("Journal Batch Name",ItemJournalBatch_LT.Name);
+                  IF NOT ItemJournalLine_LT.ISEMPTY THEN
+                    IF NOT ItemJournalBatch_LTT.GET(ItemJournalBatch_LT."Journal Template Name",ItemJournalBatch_LT.Name) THEN BEGIN
+                      ItemJournalBatch_LTT := ItemJournalBatch_LT;
+                      ItemJournalBatch_LTT.INSERT;
+
+                      "POS Transfer Journal Batch E." += 1;
+                    END;
+                END;
+
+                // Kassenfehler - Ressourcenbuchblatt finden...
+                ResJournalBatch_LT.RESET;
+                ResJournalBatch_LT.CHANGECOMPANY(Company);
+                IF ResJournalBatch_LT.GET(CashRegisterSetup_LT."Res. Journal Template",CashRegisterSetup_LT."Res. Journal Batch") THEN BEGIN
+                  ResJournalLine_LT.RESET;
+                  ResJournalLine_LT.CHANGECOMPANY(Company);
+                  ResJournalLine_LT.SETRANGE("Journal Template Name",ResJournalBatch_LT."Journal Template Name");
+                  ResJournalLine_LT.SETRANGE("Journal Batch Name",ResJournalBatch_LT.Name);
+                  IF NOT ResJournalLine_LT.ISEMPTY THEN
+                    IF NOT ResJournalBatch_LTT.GET(ResJournalBatch_LT."Journal Template Name",ResJournalBatch_LT.Name) THEN BEGIN
+                      ResJournalBatch_LTT := ResJournalBatch_LT;
+                      ResJournalBatch_LTT.INSERT;
+
+                      "POS Res. Journal Batch Error" += 1;
+                    END;
+
+                END;
+              UNTIL CashRegisterSetup_LT.NEXT = 0;
+
+
+
+            MODIFY;
+          UNTIL ControlLineCompanySetup_LT.NEXT = 0;
+          DialogMgt_LC.CloseDialog;
+        END;
+      END
+    END;
+
+    LOCAL PROCEDURE "----"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE InitLine@5079202(VAR ControlLine_PT@5079200 : Record 5232609;CompanyName_P@5079201 : Text[50]);
+    BEGIN
+      WITH ControlLine_PT DO BEGIN
+        INIT;
+        Company := CompanyName_P;
+        INSERT;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteLinesBefore@5079205(VAR ControlLine_PT@5079201 : Record 5232609;InitLines_P@5079200 : Boolean);
+    BEGIN
+      IF InitLines_P AND ISTEMPORARY THEN BEGIN
+        ControlLine_PT.RESET;
+        ControlLine_PT.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE CalcTransitLocationFilter@71515() Return_RP : Text;
+    VAR
+      Location_LT@71500 : Record 14;
+    BEGIN
+      Return_RP := '';
+
+      Location_LT.RESET;
+      Location_LT.SETRANGE("Use As In-Transit",TRUE);
+      IF Location_LT.FINDSET THEN
+        REPEAT
+          IF Return_RP <> '' THEN
+            Return_RP := Return_RP + '|' + Location_LT.Code
+          ELSE
+            Return_RP := Location_LT.Code;
+        UNTIL Location_LT.NEXT = 0;
+
+      EXIT(Return_RP);
+    END;
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Objekt NEU
+                               Ein Öffnen der Belege hinter den Kennzahlen für andere als den aktuellen Mandant wurde aktuell nicht realisiert, da StartSession nicht mit einem gefilterten Record funktioniert!
+      BEDAV YB 22.02.2017 Ticket 874 - Mehrmandantenfähigkeit für alle Kontrollzeilen
+    }
+    END.
+  }
+}
+

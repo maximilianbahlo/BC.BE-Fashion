@@ -1,0 +1,106 @@
+﻿OBJECT Table 5138714 Washing Labels assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.17;
+    Time=16:48:34;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               Item_LT@1117300000 : Record 27;
+             BEGIN
+               Item_LT.GET("Item No.");
+               TESTFIELD("Washing Label Code");
+             END;
+
+    OnRename=VAR
+               Text001_L@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Zugeordnete Pflegesymbole;
+               ENU=Assigned Washing Labels];
+    LookupPageID=Page5079345;
+    DrillDownPageID=Page5079345;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Washing Label Code  ;Code10        ;TableRelation="Washing Labels";
+                                                   OnValidate=VAR
+                                                                WashingLabels_LT@5079200 : Record 5138713;
+                                                              BEGIN
+                                                                //beterna FD 09.03.17...
+                                                                IF WashingLabels_LT.GET("Washing Label Code") THEN
+                                                                  Sequence := WashingLabels_LT.Sequence;
+                                                                //...beterna FD 09.03.17
+                                                              END;
+
+                                                   CaptionML=[DEU=Pflegesymbol Code;
+                                                              ENU=Washing Label Code];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Washing Label Type  ;Option        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Washing Labels"."Washing Type" WHERE (Code=FIELD(Washing Label Code)));
+                                                   CaptionML=[DEU=Art;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=Waschen,Trocknen,Bügeln,Reinigen,Bleichen,Sonstiges;
+                                                                    ENU=Washing,Drying,Ironing,Dry Cleaning,Bleaching,Misc];
+                                                   OptionString=Washing,Drying,Ironing,Dry Cleaning,Bleaching,Misc;
+                                                   Editable=No }
+    { 6   ;   ;Washing Label Description;Text30   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Washing Labels".Description WHERE (Code=FIELD(Washing Label Code)));
+                                                   CaptionML=[DEU=Pflegesymbol Beschreibung;
+                                                              ENU=Washing Label Description];
+                                                   Editable=No }
+    { 10  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   SubType=Bitmap }
+    { 11  ;   ;Sequence            ;Integer       ;CaptionML=[DEU=Reihenfolge;
+                                                              ENU=Sequence];
+                                                   Description=beterna FD 09.03.17 }
+  }
+  KEYS
+  {
+    {    ;Item No.,Washing Label Code             ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Sequence                                ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE GetPicture@1117300000();
+    VAR
+      WashingLabels_LT@1117300000 : Record 5138713;
+      InStream_L@1117300001 : InStream;
+      OutStream_L@1117300002 : OutStream;
+    BEGIN
+      WashingLabels_LT.RESET;
+      IF WashingLabels_LT.GET("Washing Label Code") THEN BEGIN
+        WashingLabels_LT.CALCFIELDS(Picture);
+        IF WashingLabels_LT.Picture.HASVALUE THEN BEGIN
+          WashingLabels_LT.Picture.CREATEINSTREAM(InStream_L);
+          Picture.CREATEOUTSTREAM(OutStream_L);
+          COPYSTREAM(OutStream_L,InStream_L);
+          CALCFIELDS(Picture);
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 07.06.13 ValidateTableRelation und TestTableRelation auf wieder auf Default-Wert gesetzt
+      beterna FD 09.03.17  - #864 Reihenfolgefeld für korrekte Sortierung lt. Textilkennzeichnungsgesetz
+    }
+    END.
+  }
+}
+

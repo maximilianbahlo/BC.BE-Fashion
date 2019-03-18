@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.05;
   }
   PROPERTIES
   {
@@ -90,7 +90,7 @@
             TESTFIELD("Posting No. Series");
             "Posting No." := NoSeriesMgt.GetNextNo("Posting No. Series","Posting Date",TRUE);
             MODIFY;
-            COMMIT;
+            // Fashion COMMIT;
           END;
 
         IF Status = Status::Open THEN BEGIN
@@ -98,7 +98,7 @@
           TESTFIELD(Status,Status::Released);
           Status := Status::Open;
           MODIFY;
-          COMMIT;
+          // Fashion COMMIT;
           Status := Status::Released;
         END;
 
@@ -485,7 +485,10 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        ItemJnlLine."Item No." := "No.";
+        // Fashion...
+        ItemJnlLine.VALIDATE("Item No.","No.");
+        //STATT:ItemJnlLine."Item No." := "No.";
+        // ...Fashion
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -493,7 +496,10 @@
         ItemJnlLine."Qty. per Unit of Measure" := "Qty. per Unit of Measure";
         ItemJnlLine.Quantity := QtyToConsume;
         ItemJnlLine."Quantity (Base)" := QtyToConsumeBase;
-        ItemJnlLine."Variant Code" := "Variant Code";
+        // Fashion...
+        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
+        //STATT: ItemJnlLine."Variant Code" := "Variant Code";
+        // ...Fashion
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -539,7 +545,10 @@
         ItemJnlLine."Posting Date" := PostingDate;
         ItemJnlLine."Posting No. Series" := PostingNoSeries;
         ItemJnlLine.Type := ItemJnlLine.Type::" ";
-        ItemJnlLine."Item No." := "Item No.";
+        // Fashion...
+        ItemJnlLine.VALIDATE("Item No.","Item No.");
+        //STATT: ItemJnlLine."Item No." := "Item No.";
+        // ...Fashion
         ItemJnlLine."Gen. Prod. Posting Group" := "Gen. Prod. Posting Group";
         ItemJnlLine."Inventory Posting Group" := "Inventory Posting Group";
 
@@ -549,7 +558,10 @@
         ItemJnlLine."Invoiced Quantity" := QtyToOutput;
         ItemJnlLine."Quantity (Base)" := QtyToOutputBase;
         ItemJnlLine."Invoiced Qty. (Base)" := QtyToOutputBase;
-        ItemJnlLine."Variant Code" := "Variant Code";
+        // Fashion...
+        ItemJnlLine.VALIDATE("Variant Code" ,"Variant Code");
+        //STATT:ItemJnlLine."Variant Code" := "Variant Code";
+        // ...Fashion
         ItemJnlLine.Description := Description;
         ItemJnlLine.VALIDATE("Location Code","Location Code");
         ItemJnlLine."Bin Code" := "Bin Code";
@@ -1362,6 +1374,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV SF 20.03.15 Validate ItemNo, VariantCode
+      BEDAV SF 26.03.15 Commit raus , Rollback!
+    }
     END.
   }
 }

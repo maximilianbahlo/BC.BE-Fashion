@@ -1,0 +1,218 @@
+﻿OBJECT Table 5407718 IN SLSRPT Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=IN SLSRPT Zeile Archiv;
+               ENU=IN SLSRPT Line Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="IN SLSRPT Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 4   ;   ;Error Text          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("EDI Error Codes Assigned"."Error Description" WHERE (Source Type=CONST(5079461),
+                                                                                                                            Source No.=FIELD(Document No.),
+                                                                                                                            Source Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Description=80 -> 250 BEDAV OL CZ 08.09.14 FlowField;
+                                                   Editable=No }
+    { 101 ;   ;Sales Period Beginning (int.);Date ;CaptionML=[DEU=Anfang Verkaufsperiode (intern);
+                                                              ENU=Sales Period Beginning (int.)] }
+    { 102 ;   ;Sales Period End (internal);Date   ;CaptionML=[DEU=Ende Verkaufsperiode (intern);
+                                                              ENU=Sales Period End (internal)] }
+    { 103 ;   ;Sales Quantity (internal);Decimal  ;CaptionML=[DEU=Verkaufsmenge (intern);
+                                                              ENU=Sales Quantity (internal)];
+                                                   DecimalPlaces=0:5 }
+    { 104 ;   ;Realized Sales Price (int.);Decimal;CaptionML=[DEU=VK-Preis, erzielter (intern);
+                                                              ENU=Realized Sales Price (int.)] }
+    { 105 ;   ;Original Sales Price (int.);Decimal;CaptionML=[DEU=VK-Preis, ursprünglich (intern);
+                                                              ENU=Original Sales Price (int.)] }
+    { 106 ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.] }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#ORTSLS }
+    { 1002;   ;GLN Point of Sale   ;Text13        ;CaptionML=[DEU=GLN Verkaufsort;
+                                                              ENU=GLN Point of Sale] }
+    { 1003;   ;Sales Period Beginning;Text8       ;CaptionML=[DEU=Anfang Verkaufsperiode;
+                                                              ENU=Sales Period Beginning] }
+    { 1004;   ;Sales Period End    ;Text8         ;CaptionML=[DEU=Ende Verkaufsperiode;
+                                                              ENU=Sales Period End] }
+    { 1005;   ;Position No.        ;Text6         ;CaptionML=[DEU=Positionsnummer;
+                                                              ENU=Position No.] }
+    { 1006;   ;EAN                 ;Text13        ;CaptionML=[DEU=EAN;
+                                                              ENU=EAN] }
+    { 1007;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 1008;   ;Customer Item No.   ;Text35        ;CaptionML=[DEU=Käufer-Artikelnummer;
+                                                              ENU=Customer Item No.] }
+    { 1009;   ;Size                ;Text35        ;CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 1010;   ;Colour              ;Text35        ;CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code] }
+    { 1011;   ;Colour Description  ;Text35        ;CaptionML=[DEU=Farbbezeichnung;
+                                                              ENU=Colour Description] }
+    { 1012;   ;Sales Quantity      ;Text15        ;CaptionML=[DEU=Verkaufsmenge;
+                                                              ENU=Sales Quantity] }
+    { 1013;   ;Unit of Measure     ;Text3         ;CaptionML=[DEU=Masseinheit;
+                                                              ENU=Unit of Measure] }
+    { 1014;   ;Realized Sales Price;Text17        ;CaptionML=[DEU=VK-Preis, erzielter;
+                                                              ENU=Realized Sales Price] }
+    { 1015;   ;Original Sales Price;Text17        ;CaptionML=[DEU=VK-Preis, ursprünglich;
+                                                              ENU=Original Sales Price] }
+    { 1016;   ;Sales Slip No.      ;Text35        ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Sales Slip No.] }
+    { 1017;   ;Time (Sales Slip)   ;Text4         ;CaptionML=[DEU=Uhrzeit (Bon);
+                                                              ENU=Time (Sales Slip)] }
+    { 1018;   ;Customer No.        ;Text35        ;CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.] }
+    { 1019;   ;Reduction Type      ;Text2         ;CaptionML=[DEU=Kennzeichen Reduzierungsart;
+                                                              ENU=Reduction Type] }
+    { 10001;  ;Time Archived       ;Time          ;CaptionML=[DEU=Archiviert um;
+                                                              ENU=Time Archived] }
+    { 10002;  ;Date Archived       ;Date          ;CaptionML=[DEU=Archiviert am;
+                                                              ENU=Date Archived] }
+    { 10003;  ;Archived By         ;Code50        ;CaptionML=[DEU=Archiviert von;
+                                                              ENU=Archived By];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 10004;  ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 10005;  ;Manual Archived     ;Boolean       ;CaptionML=[DEU=Manuell Archiviert;
+                                                              ENU=Manual Archived] }
+    { 5407701;;Ignore Line         ;Boolean       ;CaptionML=[DEU=Zeile Ignorieren;
+                                                              ENU=Ignore Line];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407702;;Item No. (internal) ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr. (Intern);
+                                                              ENU=Item No. (internal)];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407703;;Variant Code (internal);Code10     ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD("Item No. (internal)"));
+                                                   CaptionML=[DEU=Variantencode (Intern);
+                                                              ENU=Variant Code (internal)];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407704;;SLSRPT Price Type   ;Option        ;CaptionML=[DEU=Preisfindung am Abverkaufsbericht;
+                                                              ENU=SLSRPT Price Type];
+                                                   OptionCaptionML=[DEU=" ,Debitorenpreisgruppe,Kalkulation";
+                                                                    ENU=" ,Customer Price Group,Calculation,Invoice Discount"];
+                                                   OptionString=[ ,Customer Price Group,Calculation];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407705;;SLSRPT Price Calculation %;Decimal ;CaptionML=[DEU=Preiskalkualtion am Abverkaufsbericht %;
+                                                              ENU=SLSRPT Price Calculation %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407706;;Realized Sales Price incl. VAT;Boolean;
+                                                   CaptionML=[DEU=Realisierter VK-Preis inkl. MwSt.;
+                                                              ENU=Realized Sales Price incl. VAT];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407707;;Unit Price          ;Decimal       ;CaptionML=[DEU=VK Preis (intern);
+                                                              ENU=Unit Price (internal)];
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV BL 01.02.2017;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 5407708;;Line Amount         ;Decimal       ;CaptionML=[DEU=Zeilenbetrag (intern);
+                                                              ENU=Line Amount (internal)];
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV BL 01.02.2017;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 5407709;;Document created    ;Boolean       ;CaptionML=[DEU=Beleg errichtet;
+                                                              ENU=Document created];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407710;;Destination Document Type;Option   ;CaptionML=[DEU=Zielbelegart;
+                                                              ENU=Destination Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order;
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407711;;Destination Document No.;Code20    ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Destination Document Type));
+                                                   CaptionML=[DEU=Zielbelegnr.;
+                                                              ENU=Destination Document No.];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407712;;Document Creation Date;Date        ;CaptionML=[DEU=Beleg Errichtungsdatum;
+                                                              ENU=Document Creation Date];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407713;;Destination Document Line No.;Integer;
+                                                   TableRelation="Sales Line"."Line No." WHERE (Document Type=FIELD(Destination Document Type),
+                                                                                                Document No.=FIELD(Destination Document No.));
+                                                   CaptionML=[DEU=Zielbelegzeilennr.;
+                                                              ENU=Destination Document Line No.];
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407714;;Real. Gross Sales Price (int.);Decimal;
+                                                   CaptionML=[DEU=Erzielter Brutto VK-Preis (intern);
+                                                              ENU=Realized Gross Sales Price (int.)];
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV BL 01.02.2017;
+                                                   AutoFormatType=2;
+                                                   AutoFormatExpr=GetCurrencyCode }
+    { 5407715;;Real. Gross Sales Price VAT %;Decimal;
+                                                   CaptionML=[DEU=Erzielter Brutto VK-Preis Mwst. %;
+                                                              ENU=Real. Gross Sales Price VAT %];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   BlankZero=Yes;
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407716;;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407717;;Bill-to Address Code;Code10        ;CaptionML=[DEU=Rech. an Adresscode;
+                                                              ENU=Bill-to Address Code];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407718;;Invoice Disc. Code  ;Code20        ;CaptionML=[DEU=Rechnungsrabattcode;
+                                                              ENU=Invoice Disc. Code];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 5407719;;No Unit Price       ;Boolean       ;CaptionML=[DEU=Kein VK-Preis;
+                                                              ENU=No Unit Price];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 54077020;;Origin EAN         ;Text13        ;CaptionML=[DEU=Ursprüngliche EAN;
+                                                              ENU=Origin EAN];
+                                                   Description=BEDAV BL 01.02.2017 }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.,Version No.       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      INSLSRPTHeader_GT@5079200 : Record 5079460;
+
+    PROCEDURE GetCurrencyCode@1() : Code[10];
+    BEGIN
+      IF "Document No." = INSLSRPTHeader_GT."No." THEN
+        EXIT(INSLSRPTHeader_GT."Currency Code (internal)");
+      IF INSLSRPTHeader_GT.GET("Document No.") THEN
+        EXIT(INSLSRPTHeader_GT."Currency Code (internal)");
+      EXIT('');
+    END;
+
+    BEGIN
+    {
+      BEDAV BL 01.02.2017 : div. Felder archivieren
+    }
+    END.
+  }
+}
+

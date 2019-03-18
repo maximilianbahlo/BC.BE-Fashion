@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -391,6 +391,50 @@
     { 1200;   ;Direct Debit Mandate ID;Code35     ;TableRelation="SEPA Direct Debit Mandate" WHERE (Customer No.=FIELD(Customer No.));
                                                    CaptionML=[DEU=Lastschrift-Mandat-ID;
                                                               ENU=Direct Debit Mandate ID] }
+    { 5157802;;Pmt. Import Entry No.;Integer      ;CaptionML=[DEU=Imp. Zahlungsbeleg;
+                                                              ENU=Pmt. Import Entry No.];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157803;;Original Pmt. Discount %;Decimal   ;CaptionML=[DEU=Urspr. Skonto %;
+                                                              ENU=Original Pmt. Discount %];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157804;;Orig. Pmt. Disc.Possible (LCY);Decimal;
+                                                   CaptionML=[DEU=Urspr. Skonto möglich (MW);
+                                                              ENU=Original Pmt. Disc. Possible (LCY)];
+                                                   Description=EA;
+                                                   Editable=No;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5157805;;Reopen-to ID        ;Code20        ;CaptionML=[DEU=Öffnen-ID;
+                                                              ENU=Reopen-to ID];
+                                                   Description=EA }
+    { 5157806;;Payback             ;Boolean       ;CaptionML=[DEU=Rücklastschrift;
+                                                              ENU=Payback];
+                                                   Description=EA;
+                                                   Editable=No }
+    { 5157807;;Posted on           ;Date          ;CaptionML=[DEU=Gebucht am;
+                                                              ENU=Posted on];
+                                                   Description=EA }
+    { 5157842;;Association No.     ;Code20        ;CaptionML=[DEU=Verbandsnr.;
+                                                              ENU=Association No.];
+                                                   Description=EXT }
+    { 5157862;;Entry Comment       ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Ledger Entry Comment Line" WHERE (Table Name=CONST(Customer),
+                                                                                                        No.=FIELD(Customer No.),
+                                                                                                        Entry No.=FIELD(Entry No.)));
+                                                   CaptionML=[DEU=Postenbemerkung;
+                                                              ENU=Entry Comment];
+                                                   Description=VAL;
+                                                   Editable=No }
+    { 5157863;;Search Amount (LCY) ;Decimal       ;CaptionML=[DEU=Suchbetrag (MW);
+                                                              ENU=Search Amount (LCY)];
+                                                   Description=VAL }
+    { 5157895;;Mandate ID          ;Code35        ;TableRelation="Bank Account Mandate"."Mandate ID" WHERE (Account Type=CONST(Customer),
+                                                                                                            Account No.=FIELD(Customer No.));
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate ID];
+                                                   Description=PMT }
   }
   KEYS
   {
@@ -416,6 +460,20 @@
     { No ;Document Type,Customer No.,Global Dimension 1 Code,Global Dimension 2 Code,Posting Date,Currency Code }
     {    ;Customer No.,Applies-to ID,Open,Positive,Due Date }
     {    ;Document Type,Posting Date              ;SumIndexFields=Sales (LCY) }
+    {    ;Customer No.,Document No.               ;KeyGroups=EA }
+    {    ;Customer No.,Open,Document Date         ;KeyGroups=EA }
+    {    ;Open,Customer No.,Document Date         ;KeyGroups=EA }
+    {    ;Open,Document No.,Customer No.          ;KeyGroups=EA }
+    {    ;Customer No.,Reopen-to ID,Open          ;KeyGroups=EA }
+    {    ;Customer No.,Posting Date               ;KeyGroups=EA }
+    {    ;Document No.,Document Type,Customer No. ;KeyGroups=EA }
+    {    ;Association No.,Open,Document Date      ;KeyGroups=EXT }
+    {    ;Association No.,Open,Document No.       ;KeyGroups=EXT }
+    {    ;Document Date,Document No.              ;KeyGroups=VAL }
+    {    ;Document No.,Customer No.               ;KeyGroups=VAL }
+    {    ;Search Amount (LCY)                     ;KeyGroups=VAL }
+    {    ;Association No.,Customer No.,Open,Positive,Due Date,Currency Code;
+                                                   KeyGroups=EXT }
   }
   FIELDGROUPS
   {
@@ -594,6 +652,17 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.08   OPplus Granules
+                      - New Fields added
+                      - New Keys added
+      -----------------------------------------------------
+    }
     END.
   }
 }

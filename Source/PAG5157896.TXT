@@ -1,0 +1,1072 @@
+﻿OBJECT Page 5157896 Pmt. Proposal Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.01.17;
+    Time=12:00:00;
+    Version List=OPP10.00.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlagskarte;
+               ENU=Pmt. Proposal Card];
+    InsertAllowed=No;
+    SourceTable=Table5157896;
+    DataCaptionExpr=PmtInfo;
+    SourceTableView=SORTING(Gen. Journal Template,Gen. Journal Batch,Gen. Journal Line);
+    PageType=Document;
+    AutoSplitKey=Yes;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             "Account TypeEditable" := TRUE;
+             "Reason Row 1Editable" := TRUE;
+             "Mandate DateEditable" := TRUE;
+             "Mandate IDEditable" := TRUE;
+             "Bank Account OwnerEditable" := TRUE;
+             BankCountryRegionCodeEditable := TRUE;
+             "Bank IBAN CodeEditable" := TRUE;
+             "Bank BIC CodeEditable" := TRUE;
+             "Bank Account No.Editable" := TRUE;
+             "Bank Branch No.Editable" := TRUE;
+             "Bank NameEditable" := TRUE;
+             CityEditable := TRUE;
+             "Country/Region CodeEditable" := TRUE;
+             "Post CodeEditable" := TRUE;
+             "Address 2Editable" := TRUE;
+             AddressEditable := TRUE;
+             "Name 2Editable" := TRUE;
+             NameEditable := TRUE;
+             "Reason Row 14Visible" := TRUE;
+             "Reason Row 13Visible" := TRUE;
+             "Reason Row 12Visible" := TRUE;
+             "Reason Row 11Visible" := TRUE;
+             "Reason Row 10Visible" := TRUE;
+             "Reason Row 9Visible" := TRUE;
+             "Reason Row 8Visible" := TRUE;
+             "Reason Row 7Visible" := TRUE;
+             "Reason Row 6Visible" := TRUE;
+             "Reason Row 5Visible" := TRUE;
+             ChargesEnabled := TRUE;
+             MandateStatusEditable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF PaymentProposal.GET("Gen. Journal Template","Gen. Journal Batch") THEN;
+                 Closed := PaymentProposal.Status >= PaymentProposal.Status::"Payment Done";
+                 CurrPage.EDITABLE(NOT Closed);
+                 SetupOPplus;
+                 SetEditable;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       OnAfterGetCurrRecord;
+                     END;
+
+    OnNewRecord=BEGIN
+                  "Account Type" := xRec."Account Type";
+                  OnAfterGetCurrRecord;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1140018 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zahlungen;
+                                 ENU=&Payments] }
+      { 5157893 ;2   ;Action    ;
+                      Name=NewPayment;
+                      ShortCutKey=Ctrl+N;
+                      CaptionML=[DEU=Neue Zahlung;
+                                 ENU=New Payment];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewDocument;
+                      OnAction=BEGIN
+                                 IF Closed THEN
+                                   ERROR(Text001,PaymentProposal.FIELDCAPTION(Status),PaymentProposal.Status);
+
+                                 PaymentHead2.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 PaymentHead2.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 IF PaymentHead2.FINDLAST THEN BEGIN
+                                   PaymentHead.INIT;
+                                   PaymentHead."Gen. Journal Template" := PaymentHead2."Gen. Journal Template";
+                                   PaymentHead."Gen. Journal Batch" := PaymentHead2."Gen. Journal Batch";
+                                   PaymentHead."Gen. Journal Line" := PaymentHead2."Gen. Journal Line" + 10000;
+                                   PaymentHead."Bal. Account Type" := xRec."Bal. Account Type";
+                                   PaymentHead."Account Type" := xRec."Account Type";
+                                   PaymentHead."Posting Date" := PaymentProposal."Posting Date";
+                                   PaymentHead.INSERT;
+                                   Rec := PaymentHead;
+
+                                 END;
+
+                                 SETRANGE("Payment Type Code");
+                               END;
+                                }
+      { 1140028 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      CaptionML=[DEU=Übersicht;
+                                 ENU=List];
+                      Promoted=Yes;
+                      Image=ReviewWorksheet;
+                      OnAction=VAR
+                                 LookUp@1140002 : Page 5157895;
+                               BEGIN
+                                 PaymentHead := Rec;
+                                 PaymentHead.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 PaymentHead.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 LookUp.SETTABLEVIEW(PaymentHead);
+                                 LookUp.SETRECORD(PaymentHead);
+                                 LookUp.LOOKUPMODE(TRUE);
+                                 IF LookUp.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                   LookUp.GETRECORD(PaymentHead);
+                                   Rec := PaymentHead;
+                                 END;
+                                 CLEAR(LookUp);
+                               END;
+                                }
+      { 5157844 ;2   ;Action    ;
+                      CaptionML=[DEU=ZV-Köpfe zusammenfassen;
+                                 ENU=Merge Pmt. Proposal Heads];
+                      Promoted=Yes;
+                      Image=BlanketOrder;
+                      OnAction=BEGIN
+                                 PmtTools.MergePmtPropHead(Rec);
+                               END;
+                                }
+      { 5157818 ;2   ;Separator  }
+      { 5157820 ;2   ;Action    ;
+                      CaptionML=[DEU=&Avis drucken;
+                                 ENU=Print &Advice];
+                      Promoted=Yes;
+                      Image=PrepaymentPostPrint;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 PaymentProposal2@5157802 : Record 5157895;
+                                 PaymentHead3@5157803 : Record 5157896;
+                                 PaymentAvis@5157804 : Report 5157893;
+                                 OPplusPaymSetup@5157806 : Record 5157892;
+                               BEGIN
+                                 OPplusPaymSetup.GET;
+                                 IF OPplusPaymSetup."Payment Avis Report ID" <> 0 THEN BEGIN
+                                   PaymentHead3.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                   PaymentHead3.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                   PaymentHead3.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                   PaymentHead3.SETRANGE("Account No.","Account No.");
+                                   REPORT.RUNMODAL(OPplusPaymSetup."Payment Avis Report ID",TRUE,FALSE,PaymentHead3);
+                                 END ELSE BEGIN
+                                   PaymentProposal2.SETRANGE("Journal Template Name","Gen. Journal Template");
+                                   PaymentProposal2.SETRANGE("Journal Batch Name","Gen. Journal Batch");
+                                   PaymentHead3.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                   PaymentHead3.SETRANGE("Account No.","Account No.");
+                                   PaymentAvis.SETTABLEVIEW(PaymentProposal2);
+                                   PaymentAvis.SETTABLEVIEW(PaymentHead3);
+                                   PaymentAvis.RUNMODAL;
+                                   CLEAR(PaymentAvis);
+                                 END;
+                               END;
+                                }
+      { 5157938 ;2   ;Separator  }
+      { 5157939 ;2   ;Action    ;
+                      CaptionML=[DEU=AZV Details;
+                                 ENU=AZV Details];
+                      Image=PreviewChecks;
+                      OnAction=BEGIN
+                                 // gbedv AZV -------------------------------------------------- BEGIN
+                                 IF NOT ("Payment Type Code" IN [AZVClearing.GetAZV,AZVClearing.GetAZVEUR]) THEN
+                                   EXIT
+                                 ELSE
+                                   EditAZVAddInfo;
+                                 // gbedv AZV -------------------------------------------------- END
+                               END;
+                                }
+      { 5157943 ;2   ;Separator  }
+      { 5157944 ;2   ;Action    ;
+                      CaptionML=[DEU=Meldesatz anzeigen;
+                                 ENU=Show Bundesbank Report];
+                      Visible=FALSE;
+                      Image=Documents;
+                      OnAction=VAR
+                                 OPPLicenseInfo@5157803 : Codeunit 5158000;
+                               BEGIN
+                                 // gbedv AZV -------------------------------------------------- BEGIN
+                                 IF NOT OPPLicenseInfo.IsDTAZV THEN
+                                   EXIT;
+                                 BundesbankReport.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 BundesbankReport.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 BundesbankReport.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                 IF BundesbankReport.ISEMPTY THEN
+                                   MESSAGE(Text004)
+                                 ELSE BEGIN
+                                   PAGE.RUNMODAL(0,BundesbankReport);
+                                   BundesbankReport.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                   BundesbankReport.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                   BundesbankReport.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                   IF BundesbankReport.FINDSET THEN;
+                                   BundesbankReport.CheckReport(Rec);
+                                 END;
+                                 // gbedv AZV -------------------------------------------------- END
+                               END;
+                                }
+      { 5157945 ;2   ;Action    ;
+                      CaptionML=[DEU=Meldesatz &erzeugen;
+                                 ENU=Create Bundesbank Report];
+                      Visible=FALSE;
+                      Image=DocumentEdit;
+                      OnAction=VAR
+                                 OPPLicenseInfo@5157803 : Codeunit 5158000;
+                               BEGIN
+                                 // gbedv AZV -------------------------------------------------- BEGIN
+                                 IF NOT OPPLicenseInfo.IsDTAZV THEN
+                                   EXIT;
+                                 BundesbankReport.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 BundesbankReport.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 BundesbankReport.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                 IF BundesbankReport.ISEMPTY THEN
+                                   AZVClearing.AZV_CreateStatistics(PaymentProposal,"Gen. Journal Line")
+                                 ELSE
+                                   MESSAGE(Text002);
+                                 // gbedv AZV -------------------------------------------------- END
+                               END;
+                                }
+      { 5157946 ;2   ;Action    ;
+                      CaptionML=[DEU=Meldesatz &löschen;
+                                 ENU=Delete Bundesbank Report];
+                      Visible=FALSE;
+                      Image=DeleteXML;
+                      OnAction=VAR
+                                 "Payment Proposal Error"@5157803 : Record 5157898;
+                                 OPPLicenseInfo@5157804 : Codeunit 5158000;
+                               BEGIN
+                                 // gbedv AZV -------------------------------------------------- BEGIN
+                                 IF NOT OPPLicenseInfo.IsDTAZV THEN
+                                   EXIT;
+                                 BundesbankReport.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                                 BundesbankReport.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                                 BundesbankReport.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+                                 IF BundesbankReport.ISEMPTY THEN
+                                   MESSAGE(Text004)
+                                 ELSE IF CONFIRM(Text003) THEN BEGIN
+                                   BundesbankReport.DELETEALL;
+                                   "Payment Proposal Error".SETRANGE("Journal Template Name","Gen. Journal Template");
+                                   "Payment Proposal Error".SETRANGE("Journal Batch Name","Gen. Journal Batch");
+                                   "Payment Proposal Error".SETRANGE("Journal Line No.","Gen. Journal Line");
+                                   "Payment Proposal Error".DELETEALL;
+                                 END;
+                                 // gbedv AZV -------------------------------------------------- END
+                               END;
+                                }
+      { 5157886 ;1   ;ActionGroup;
+                      Name=<Action5157803>;
+                      CaptionML=[DEU=&Konto;
+                                 ENU=A&ccount];
+                      ActionContainerType=ActionItems }
+      { 5157880 ;2   ;Action    ;
+                      Name=<Action5157805>;
+                      ShortCutKey=Shift+F7;
+                      CaptionML=[DEU=Karte;
+                                 ENU=Card];
+                      Promoted=Yes;
+                      Image=Customer;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 IF "Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Card",GenJnlLIne);
+                               END;
+                                }
+      { 5157860 ;2   ;Action    ;
+                      Name=<Action5157807>;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Ledger E&ntries];
+                      Promoted=Yes;
+                      Image=CustomerLedger;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GenJnlLIne@5157802 : Record 81;
+                               BEGIN
+                                 CLEAR(GenJnlLIne);
+                                 IF "Account No." = '' THEN
+                                   ERROR(NoAccError);
+                                 GenJnlLIne."Account Type" := "Account Type";
+                                 GenJnlLIne."Account No." := "Account No.";
+                                 CODEUNIT.RUN(CODEUNIT::"Gen. Jnl.-Show Entries",GenJnlLIne);
+                               END;
+                                }
+      { 5157822 ;2   ;Action    ;
+                      CaptionML=[DEU=Bankk&onten;
+                                 ENU=Bank Accounts];
+                      Promoted=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 PmtTools.OpenBankAccFromProposal(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1140016;2;Field     ;
+                CaptionML=[DEU=Konto;
+                           ENU=Account];
+                SourceExpr="Account Type";
+                Importance=Promoted;
+                Editable="Account TypeEditable" }
+
+    { 1140000;2;Field     ;
+                Lookup=Yes;
+                NotBlank=Yes;
+                SourceExpr="Account No.";
+                Importance=Promoted;
+                OnValidate=VAR
+                             PmtHead@5157802 : Record 5157896;
+                             PmtLine@5157803 : Record 5157897;
+                             LastLineNo@5157804 : Integer;
+                           BEGIN
+                             PmtHead.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+                             PmtHead.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+                             IF PmtHead.FINDLAST THEN
+                               LastLineNo := PmtHead."Gen. Journal Line";
+                             IF OPPTriggerMgt.AutomaticEntrySuggestionPmt(Rec,xRec,1) THEN BEGIN
+                               IF PmtHead.FINDLAST THEN;
+                               IF PmtHead."Gen. Journal Line" >= LastLineNo THEN BEGIN
+                                 PmtLine.RESET;
+                                 PmtLine.SETRANGE("Journal Template Name","Gen. Journal Template");
+                                 PmtLine.SETRANGE("Journal Batch Name","Gen. Journal Batch");
+                                 PmtLine.SETRANGE("Journal Line No.","Gen. Journal Line");
+                                 IF NOT PmtLine.ISEMPTY THEN
+                                   PmtLine.DELETEALL;
+                               END;
+                               IF PmtHead."Gen. Journal Line" > LastLineNo THEN BEGIN
+                                 GET("Gen. Journal Template","Gen. Journal Batch","Gen. Journal Line");
+                                 DELETE;
+                                 FINDLAST;
+                               END;
+                             END;
+                             AccountNoOnAfterValidate;
+                           END;
+                            }
+
+    { 5157806;2;Field     ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                Importance=Promoted;
+                Editable=NameEditable }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Name 2";
+                Importance=Additional;
+                Editable="Name 2Editable" }
+
+    { 5157858;2;Field     ;
+                CaptionML=[DEU=Adresse;
+                           ENU=Address];
+                SourceExpr=Address;
+                Importance=Additional;
+                Editable=AddressEditable }
+
+    { 5157859;2;Field     ;
+                SourceExpr="Address 2";
+                Importance=Additional;
+                Editable="Address 2Editable" }
+
+    { 5157856;2;Field     ;
+                SourceExpr="Post Code";
+                Importance=Additional;
+                Editable="Post CodeEditable" }
+
+    { 5157812;2;Field     ;
+                SourceExpr=City;
+                Importance=Additional;
+                Editable=CityEditable }
+
+    { 5157891;2;Field     ;
+                SourceExpr="Country/Region Code";
+                Importance=Additional;
+                Editable="Country/Region CodeEditable" }
+
+    { 5157896;2;Field     ;
+                SourceExpr="Our Account No.";
+                Importance=Additional }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Payment Terms Code";
+                Importance=Additional }
+
+    { 5157819;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Payment Amount";
+                Importance=Promoted }
+
+    { 5157942;2;Field     ;
+                SourceExpr="Pmt. Currency Code" }
+
+    { 5157941;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Pmt. Amount (LCY)" }
+
+    { 5157905;2;Field     ;
+                SourceExpr="Trading Type" }
+
+    { 5157906;2;Field     ;
+                SourceExpr="Service No." }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Orig. Payment Method";
+                Importance=Additional }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Payment Type Code";
+                Importance=Promoted;
+                OnValidate=BEGIN
+                             PaymentTypeCodeC5157823OnAfter;
+                           END;
+                            }
+
+    { 5157884;2;Field     ;
+                SourceExpr=Charges;
+                Importance=Promoted;
+                Enabled=ChargesEnabled }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Print Payment Advice";
+                OnValidate=BEGIN
+                             PaymentStatementOnAfterValidat;
+                           END;
+                            }
+
+    { 5157816;2;Field     ;
+                SourceExpr=Errortext;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157842;2;Field     ;
+                SourceExpr=WarningText;
+                Editable=False }
+
+    { 1140001;1;Part      ;
+                Name=LineDetails;
+                SubPageLink=Journal Template Name=FIELD(Gen. Journal Template),
+                            Journal Batch Name=FIELD(Gen. Journal Batch),
+                            Journal Line No.=FIELD(Gen. Journal Line);
+                PagePartID=Page5157897 }
+
+    { 5157926;1;Group     ;
+                CaptionML=[DEU=Bank;
+                           ENU=Bank Account] }
+
+    { 5157925;2;Group     ;
+                CaptionML=[DEU=Bankinformationen;
+                           ENU=Bank Information];
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157924;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157923;3;Group     ;
+                GroupType=Group }
+
+    { 5157922;4;Field     ;
+                SourceExpr="Bank Code";
+                ColumnSpan=1;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 5157921;4;Field     ;
+                SourceExpr="Bank Name";
+                Importance=Promoted;
+                Editable="Bank NameEditable";
+                ColumnSpan=3 }
+
+    { 5157920;3;Group     ;
+                GroupType=Group }
+
+    { 5157919;4;Field     ;
+                SourceExpr="Bank BIC Code";
+                Importance=Promoted;
+                Editable="Bank BIC CodeEditable" }
+
+    { 5157918;4;Field     ;
+                SourceExpr="Bank IBAN Code";
+                Importance=Promoted;
+                Editable="Bank IBAN CodeEditable" }
+
+    { 5157917;4;Field     ;
+                SourceExpr="Bank Branch No.";
+                Importance=Promoted;
+                Editable="Bank Branch No.Editable" }
+
+    { 5157916;4;Field     ;
+                SourceExpr="Bank Account No.";
+                Importance=Promoted;
+                Editable="Bank Account No.Editable" }
+
+    { 5157915;3;Group     ;
+                GroupType=Group }
+
+    { 5157914;4;Field     ;
+                SourceExpr="Bank Country/Region Code";
+                Importance=Additional;
+                Editable=BankCountryRegionCodeEditable }
+
+    { 5157913;4;Field     ;
+                SourceExpr="Bank Account Owner";
+                Importance=Additional;
+                Editable="Bank Account OwnerEditable";
+                ColumnSpan=3 }
+
+    { 5157912;2;Group     ;
+                CaptionML=[DEU=Allgemeine Informationen;
+                           ENU=General Information];
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157911;2;Field     ;
+                SourceExpr="Routing No.";
+                Importance=Additional }
+
+    { 5157910;2;Field     ;
+                Name=PaymentTypeCode;
+                SourceExpr="Payment Type Code";
+                Importance=Additional;
+                OnValidate=BEGIN
+                             PaymentTypeCodeC5157849OnAfter;
+                           END;
+                            }
+
+    { 5157909;2;Field     ;
+                SourceExpr="Single Payment";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157908;2;Field     ;
+                SourceExpr="Transit No.";
+                Importance=Additional }
+
+    { 5157907;2;Field     ;
+                SourceExpr="ISO Pmt. Transaction SvcLvl";
+                Importance=Additional }
+
+    { 5157904;2;Group     ;
+                CaptionML=[DEU=SEPA;
+                           ENU=SEPA];
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157903;2;Field     ;
+                SourceExpr="Mandate ID";
+                Importance=Additional;
+                Editable="Mandate IDEditable" }
+
+    { 5157902;2;Field     ;
+                SourceExpr="Mandate Date";
+                Importance=Additional;
+                Editable="Mandate DateEditable" }
+
+    { 5157901;2;Field     ;
+                SourceExpr="Mandate Status";
+                Importance=Additional;
+                Editable=MandateStatusEditable;
+                OnValidate=BEGIN
+                             SetEditable;
+                           END;
+                            }
+
+    { 5157900;2;Field     ;
+                SourceExpr="SEPA Due Days";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5157899;2;Field     ;
+                Name=Errortext1;
+                SourceExpr=Errortext;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157898;1;Group     ;
+                CaptionML=[DEU=Verwendungszwecke;
+                           ENU=References] }
+
+    { 5157897;2;Field     ;
+                SourceExpr="Reason Row 1";
+                Importance=Promoted;
+                Editable="Reason Row 1Editable" }
+
+    { 5157895;2;Field     ;
+                SourceExpr="Reason Row 2";
+                Importance=Promoted }
+
+    { 5157894;2;Field     ;
+                SourceExpr="Reason Row 3";
+                Importance=Promoted }
+
+    { 5157892;2;Field     ;
+                SourceExpr="Reason Row 4";
+                Importance=Promoted }
+
+    { 5157890;2;Field     ;
+                SourceExpr="Reason Row 5";
+                Importance=Additional;
+                Visible="Reason Row 5Visible" }
+
+    { 5157889;2;Field     ;
+                SourceExpr="Reason Row 6";
+                Importance=Additional;
+                Visible="Reason Row 6Visible" }
+
+    { 5157888;2;Field     ;
+                SourceExpr="Reason Row 7";
+                Importance=Additional;
+                Visible="Reason Row 7Visible" }
+
+    { 5157887;2;Field     ;
+                SourceExpr="Reason Row 8";
+                Importance=Additional;
+                Visible="Reason Row 8Visible" }
+
+    { 5157885;2;Field     ;
+                SourceExpr="Reason Row 9";
+                Importance=Additional;
+                Visible="Reason Row 9Visible" }
+
+    { 5157883;2;Field     ;
+                SourceExpr="Reason Row 10";
+                Importance=Additional;
+                Visible="Reason Row 10Visible" }
+
+    { 5157882;2;Field     ;
+                SourceExpr="Reason Row 11";
+                Importance=Additional;
+                Visible="Reason Row 11Visible" }
+
+    { 5157881;2;Field     ;
+                SourceExpr="Reason Row 12";
+                Importance=Additional;
+                Visible="Reason Row 12Visible" }
+
+    { 5157879;2;Field     ;
+                SourceExpr="Reason Row 13";
+                Importance=Additional;
+                Visible="Reason Row 13Visible" }
+
+    { 5157878;2;Field     ;
+                SourceExpr="Reason Row 14";
+                Importance=Additional;
+                Visible="Reason Row 14Visible" }
+
+    { 5157877;1;Group     ;
+                CaptionML=[DEU=Kommunikation;
+                           ENU=Communication] }
+
+    { 5157876;2;Field     ;
+                ExtendedDatatype=Phone No.;
+                SourceExpr="Phone No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157875;2;Field     ;
+                SourceExpr="Fax No.";
+                Editable=FALSE }
+
+    { 5157874;2;Field     ;
+                ExtendedDatatype=E-Mail;
+                SourceExpr="E-Mail";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157873;2;Field     ;
+                ExtendedDatatype=URL;
+                SourceExpr="Home Page";
+                Editable=FALSE }
+
+    { 5157872;1;Group     ;
+                CaptionML=[DEU=Auftraggeber;
+                           ENU=Orderer] }
+
+    { 5157871;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5157870;3;Group     ;
+                GroupType=Group }
+
+    { 5157869;4;Field     ;
+                SourceExpr="Bal. Account No.";
+                Editable=FALSE;
+                ColumnSpan=2 }
+
+    { 5157868;4;Field     ;
+                SourceExpr="Orderer Bank Name";
+                Importance=Promoted;
+                ColumnSpan=2 }
+
+    { 5157867;3;Group     ;
+                GroupType=Group }
+
+    { 5157866;4;Field     ;
+                SourceExpr="Orderer Bank BIC Code";
+                Importance=Promoted }
+
+    { 5157865;4;Field     ;
+                SourceExpr="Orderer Bank IBAN Code";
+                Importance=Promoted }
+
+    { 5157864;4;Field     ;
+                SourceExpr="Orderer Bank Branch No.";
+                Importance=Promoted }
+
+    { 5157863;4;Field     ;
+                SourceExpr="Orderer Bank Account No.";
+                Importance=Promoted }
+
+    { 5157862;2;Field     ;
+                SourceExpr="Orderer Country/Region Code" }
+
+    { 5157861;2;Field     ;
+                SourceExpr="Orderer Bank Currency Code" }
+
+    { 5157843;1;Group     ;
+                Name=Instructions;
+                CaptionML=[DEU=Zahlungsanweisungen;
+                           ENU=Instructions];
+                Visible=InstructionsVisible;
+                Enabled=InstructionsVisible;
+                Editable=InstructionsVisible }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Instruction 1";
+                Importance=Promoted;
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Instruction 2";
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157839;2;Field     ;
+                SourceExpr="Instruction 3";
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Instruction 4";
+                Visible=InstructionsEnabled;
+                Enabled=InstructionsEnabled }
+
+    { 5157837;2;Field     ;
+                Name=Errortext2;
+                SourceExpr=Errortext;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Foreign Payment Type";
+                Importance=Promoted;
+                Visible=AZVVisible;
+                Enabled=AZVVisible;
+                OnValidate=BEGIN
+                             ForeignPaymentTypeOnAfterValid;
+                           END;
+                            }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Instruction Info";
+                Visible=AZVVisible;
+                Enabled=AZVVisible }
+
+    { 5157834;2;Field     ;
+                Name=AddInfoTextbox;
+                CaptionML=[DEU=Referenz;
+                           ENU=Reference];
+                SourceExpr=OPPTriggerMgt.CalcAZVAddInfo(Rec);
+                Visible=AZVVisible;
+                Enabled=AZVVisible;
+                Editable=FALSE }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Pay in Currency";
+                Visible=AZVVisible;
+                Enabled=AZVVisible }
+
+    { 5157828;2;Field     ;
+                Name=PaymentAmount;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Payment Amount" }
+
+    { 5157827;2;Field     ;
+                Name=PmtCurrencyCode;
+                SourceExpr="Pmt. Currency Code" }
+
+    { 5157824;2;Field     ;
+                Name=PmtAmountLCY;
+                Lookup=No;
+                DrillDown=No;
+                SourceExpr="Pmt. Amount (LCY)" }
+
+    { 5157807;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157803;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157804;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PaymentProposal@5157803 : Record 5157895;
+      PaymentHead@1140004 : Record 5157896;
+      PaymentHead2@5157807 : Record 5157896;
+      PaymentMethod@5157802 : Record 289;
+      PaymentType@5157810 : Record 5157893;
+      BundesbankReport@5157819 : Record 5157903;
+      PmtTools@5157806 : Codeunit 5157892;
+      Closed@5157804 : Boolean;
+      Text001@5157809 : TextConst 'DEU=%1 darf nicht %2 sein.;ENU=%1 must not be %2.';
+      AZVClearing@5157818 : Codeunit 5157894;
+      OPplusAZVEnabled@5157817 : Boolean INDATASET;
+      Text002@5157816 : TextConst 'DEU=Es sind bereits Meldesätze vorhanden.;ENU=Bundesbank Reports already created.';
+      Text003@5157815 : TextConst 'DEU=Meldesätze wirklich löschen?;ENU=Do you really want to delete the Bundesbank reports?';
+      Text004@5157814 : TextConst 'DEU=Es sind keine Meldesätze vorhanden.;ENU=No Bundesbank Reports for this payment found.';
+      AZVVisible@5157827 : Boolean INDATASET;
+      "Reason Row 2Visible"@5157813 : Boolean INDATASET;
+      "Reason Row 3Visible"@5157812 : Boolean INDATASET;
+      "Reason Row 4Visible"@5157811 : Boolean INDATASET;
+      "Reason Row 5Visible"@19060973 : Boolean INDATASET;
+      "Reason Row 6Visible"@19057502 : Boolean INDATASET;
+      "Reason Row 7Visible"@19058459 : Boolean INDATASET;
+      "Reason Row 8Visible"@19073084 : Boolean INDATASET;
+      "Reason Row 9Visible"@19074041 : Boolean INDATASET;
+      "Reason Row 10Visible"@19017597 : Boolean INDATASET;
+      "Reason Row 11Visible"@19018557 : Boolean INDATASET;
+      "Reason Row 12Visible"@19040381 : Boolean INDATASET;
+      "Reason Row 13Visible"@19078333 : Boolean INDATASET;
+      "Reason Row 14Visible"@19073086 : Boolean INDATASET;
+      NameEditable@19020936 : Boolean INDATASET;
+      "Name 2Editable"@19033819 : Boolean INDATASET;
+      AddressEditable@19025954 : Boolean INDATASET;
+      "Address 2Editable"@19054460 : Boolean INDATASET;
+      "Post CodeEditable"@19041336 : Boolean INDATASET;
+      "Country/Region CodeEditable"@19033023 : Boolean INDATASET;
+      CityEditable@19066647 : Boolean INDATASET;
+      "Bank NameEditable"@19002075 : Boolean INDATASET;
+      "Bank Branch No.Editable"@19004774 : Boolean INDATASET;
+      "Bank Account No.Editable"@19042755 : Boolean INDATASET;
+      "Bank BIC CodeEditable"@19025210 : Boolean INDATASET;
+      "Bank IBAN CodeEditable"@19074427 : Boolean INDATASET;
+      BankCountryRegionCodeEditable@19049093 : Boolean INDATASET;
+      "Bank Account OwnerEditable"@19017353 : Boolean INDATASET;
+      "Mandate IDEditable"@19008446 : Boolean INDATASET;
+      "Mandate DateEditable"@19028606 : Boolean INDATASET;
+      "Reason Row 1Editable"@19019558 : Boolean INDATASET;
+      "Account TypeEditable"@19025853 : Boolean INDATASET;
+      ChargesEnabled@5157825 : Boolean INDATASET;
+      MandateStatusEditable@5157823 : Boolean INDATASET;
+      OPPTriggerMgt@5157824 : Codeunit 5158001;
+      InstructionsVisible@5157826 : Boolean INDATASET;
+      NoAccError@5157828 : TextConst 'DEU=Es ist kein Konto angegeben.;ENU=There''s no Account in this Payment Head.';
+      InstructionsEnabled@5157821 : Boolean;
+      ReferenceEnabled@5157829 : Boolean;
+
+    PROCEDURE SetEditable@5157802();
+    VAR
+      Editable@5157802 : Boolean;
+    BEGIN
+      IF PaymentMethod.Code <> "Orig. Payment Method" THEN
+        IF NOT PaymentMethod.GET("Orig. Payment Method") THEN
+          PaymentMethod.INIT;
+      Editable := PaymentMethod."Single Payment" OR "Single Payment";
+      IF "Payment Done" THEN
+        Editable := FALSE;
+
+      IF "Payment Type Code" <> '' THEN BEGIN
+        IF PaymentType.Code <> "Payment Type Code" THEN
+          PaymentType.GET("Payment Type Code");
+      END ELSE
+        PaymentType.INIT;
+
+      NameEditable := Editable;
+      "Name 2Editable" := Editable;
+      AddressEditable := Editable;
+      "Address 2Editable" := Editable;
+      "Post CodeEditable" := Editable;
+      "Country/Region CodeEditable" := Editable;
+      CityEditable := Editable;
+      "Bank NameEditable" := Editable;
+      "Bank Branch No.Editable" := Editable;
+      "Bank Account No.Editable" := Editable;
+      "Bank BIC CodeEditable" := Editable;
+      "Bank IBAN CodeEditable" := Editable;
+      BankCountryRegionCodeEditable := Editable;
+      "Bank Account OwnerEditable" := Editable;
+      IF "Payment Type Code" IN [PmtTools.GetSepaDD,PmtTools.GetSepaCor1,PmtTools.GetSepaB2B] THEN BEGIN
+        "Mandate IDEditable" := TRUE;
+        "Mandate DateEditable" := TRUE;
+        MandateStatusEditable := TRUE
+      END ELSE BEGIN
+        "Mandate IDEditable" := FALSE;
+        "Mandate DateEditable" := FALSE;
+        MandateStatusEditable := FALSE;
+      END;
+      CALCFIELDS("Position Counter");
+      "Account TypeEditable" := "Position Counter" = 0;
+
+      IF ("Payment Type Code" IN [PmtTools.GetCheck,PmtTools.GetEURCheck]) OR (PaymentType."Purposes Lines" < 2) THEN
+        "Reason Row 1Editable" := FALSE
+      ELSE
+        "Reason Row 1Editable" := TRUE;
+
+      "Reason Row 2Visible" := PaymentType."Purposes Lines" > 1;
+      "Reason Row 3Visible" := PaymentType."Purposes Lines" > 2;
+      "Reason Row 4Visible" := PaymentType."Purposes Lines" > 3;
+      "Reason Row 5Visible" := PaymentType."Purposes Lines" > 4;
+      "Reason Row 6Visible" := PaymentType."Purposes Lines" > 5;
+      "Reason Row 7Visible" := PaymentType."Purposes Lines" > 6;
+      "Reason Row 8Visible" := PaymentType."Purposes Lines" > 7;
+      "Reason Row 9Visible" := PaymentType."Purposes Lines" > 8;
+      "Reason Row 10Visible" := PaymentType."Purposes Lines" > 9;
+      "Reason Row 11Visible" := PaymentType."Purposes Lines" > 10;
+      "Reason Row 12Visible" := PaymentType."Purposes Lines" > 11;
+      "Reason Row 13Visible" := PaymentType."Purposes Lines" > 12;
+      "Reason Row 14Visible" := PaymentType."Purposes Lines" > 13;
+
+      ChargesEnabled := PaymentType."Fees allowed" AND ("Payment Done" = FALSE);
+      // gbedv DTAZV ----------------------------------------------- BEGIN
+      AZVVisible := FALSE;
+      IF OPplusAZVEnabled THEN
+        IF "Payment Type Code" IN [AZVClearing.GetAZV,AZVClearing.GetAZVEUR] THEN
+          AZVVisible := TRUE;
+      // gbedv DTAZV ----------------------------------------------- END
+
+      InstructionsEnabled := PaymentType."Instruction Codes Evaluated";
+      InstructionsVisible := AZVVisible OR InstructionsEnabled;
+      MandateStatusEditable := FALSE;
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+    BEGIN
+      // gbedv AZV ------------------------------------------------- BEGIN
+      OPplusAZVEnabled := OPPLicenseInfo.IsDTAZV;
+      // gbedv AZV ------------------------------------------------- END
+    END;
+
+    PROCEDURE EditAZVAddInfo@5157804();
+    VAR
+      AZVDetail@5157804 : Record 5157907;
+      DetailCard@5157803 : Page 5157921;
+      Show@5157802 : Boolean;
+    BEGIN
+      // gbedv AZV ------------------------------------------------- BEGIN
+      AZVDetail.SETRANGE("Gen. Journal Template","Gen. Journal Template");
+      AZVDetail.SETRANGE("Gen. Journal Batch","Gen. Journal Batch");
+      AZVDetail.SETRANGE("Gen. Journal Line","Gen. Journal Line");
+      Show := AZVDetail.FINDFIRST;
+      IF Show = FALSE THEN BEGIN
+        AZVDetail.INIT;
+        AZVDetail."Gen. Journal Template" := "Gen. Journal Template";
+        AZVDetail."Gen. Journal Batch" := "Gen. Journal Batch";
+        AZVDetail."Gen. Journal Line" := "Gen. Journal Line";
+        Show := AZVDetail.INSERT;
+      END;
+      IF Show THEN BEGIN
+        DetailCard.SETTABLEVIEW(AZVDetail);
+        DetailCard.RUN;
+        CLEAR(DetailCard);
+        CurrPage.UPDATE(FALSE);
+      END;
+      // gbedv AZV ------------------------------------------------- END
+    END;
+
+    LOCAL PROCEDURE AccountNoOnAfterValidate@19049580();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE PaymentTypeCodeC5157823OnAfter@19012643();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE PaymentStatementOnAfterValidat@19067643();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE PaymentTypeCodeC5157849OnAfter@19073531();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ForeignPaymentTypeOnAfterValid@19018753();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE PaymentTypeCodeC5157927OnAfter@19002142();
+    BEGIN
+      SetEditable;
+    END;
+
+    LOCAL PROCEDURE OnAfterGetCurrRecord@19077479();
+    BEGIN
+      xRec := Rec;
+      IF NOT Closed THEN
+        SetEditable;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+
+      AZV  13.01.10   OPplus DTAZV
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001435  20.12.2106  gbedv.ast   correction of missing license check for field reference (AZV)
+    }
+    END.
+  }
+}
+

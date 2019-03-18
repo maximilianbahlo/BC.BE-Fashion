@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.01;
   }
   PROPERTIES
   {
@@ -37,6 +37,7 @@
       DateCaption@1010 : Text[30];
       Text000@1024 : TextConst 'DEU=%1 ist geringer als %2 in der Tabelle %3.;ENU=%1 is less than %2 in the %3.';
       Text001@1006 : TextConst 'DEU=Der %1 in der Tabelle %2 muss dem aus der Tabelle %3 entsprechen.;ENU=The %1 in the %2 must be same as in the %3.';
+      PurchHeader_GT@5079200 : Record 38;
 
     PROCEDURE FindPurchLinePrice@2(PurchHeader@1001 : Record 38;VAR PurchLine@1000 : Record 39;CalledByFieldNo@1002 : Integer);
     BEGIN
@@ -73,6 +74,9 @@
     END;
 
     PROCEDURE FindItemJnlLinePrice@3(VAR ItemJnlLine@1000 : Record 83;CalledByFieldNo@1001 : Integer);
+    VAR
+      Vendor_LT@5079201 : Record 23;
+      Currency_L@5079200 : Code[10];
     BEGIN
       WITH ItemJnlLine DO BEGIN
         TESTFIELD("Qty. per Unit of Measure");
@@ -83,9 +87,17 @@
         Item.GET("Item No.");
         PriceInSKU := SKU.GET("Location Code","Item No.","Variant Code");
 
+        //BEDAV SF 27.07.16...
+        Currency_L := '';
+        IF Vendor_LT.GET(Item."Vendor No.") THEN
+          Currency_L := Vendor_LT."Currency Code";
+        //...BEDAV SF 27.07.16
+
+        // Fashion Item."Vendor No." statt ''
+        // BEDAV SF 27.07.16 Currency_L statt ''
         FindPurchPrice(
-          TempPurchPrice,'',"Item No.","Variant Code",
-          "Unit of Measure Code",'',"Posting Date",FALSE);
+          TempPurchPrice,Item."Vendor No.","Item No.","Variant Code",
+          "Unit of Measure Code",Currency_L,"Posting Date",FALSE);
         CalcBestDirectUnitCost(TempPurchPrice);
 
         IF FoundPurchPrice OR
@@ -265,7 +277,7 @@
       PurchLineDisc := BestPurchLineDisc;
     END;
 
-    LOCAL PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean);
+    PROCEDURE FindPurchPrice@16(VAR ToPurchPrice@1000 : Record 7012;VendorNo@1008 : Code[20];ItemNo@1007 : Code[20];VariantCode@1006 : Code[10];UOM@1005 : Code[10];CurrencyCode@1004 : Code[10];StartingDate@1003 : Date;ShowAll@1002 : Boolean);
     VAR
       FromPurchPrice@1001 : Record 7012;
     BEGIN
@@ -640,7 +652,90 @@
         END;
     END;
 
+    PROCEDURE "####Fashion####"@5079203();
     BEGIN
+    END;
+
+    PROCEDURE GetAverageUnitCost_FN@5079201(ItemNo_P@5079203 : Code[20];VariantCode_P@5079202 : Code[10];Location_P@5079201 : Code[10];DateFilter_P@5079200 : Text[50]) : Decimal;
+    VAR
+      Item_LT@5079207 : Record 27;
+      ItemCostMgt_LC@5079204 : Codeunit 5804;
+      AverageCostLCY_L@5079206 : Decimal;
+      AverageCostACY_L@5079205 : Decimal;
+    BEGIN
+      // Fashion...
+      CLEAR(Item_LT);
+      Item_LT.GET(ItemNo_P);
+      Item_LT.SETFILTER("Variant Filter",VariantCode_P);
+      Item_LT.SETFILTER("Location Filter",Location_P);
+
+      IF DateFilter_P <> '' THEN
+        Item_LT.SETFILTER("Date Filter",DateFilter_P);
+
+      CLEAR(ItemCostMgt_LC);
+      ItemCostMgt_LC.CalculateAverageCost(Item_LT,AverageCostLCY_L,AverageCostACY_L);
+      EXIT(AverageCostLCY_L);
+      // ...Fashion
+    END;
+
+    PROCEDURE SetPurchHeader_FN@5079202(PurchHeader_PT@5079200 : Record 38);
+    BEGIN
+      // Fashion
+      PurchHeader_GT := PurchHeader_PT;
+    END;
+
+    PROCEDURE GetPurchPrice_FN@5079200(VAR PurchaseLine_PT@5079207 : Record 39;VendorCode_P@5079206 : Code[20];ItemNo_P@5079205 : Code[20];ItemVariant_PT@5079204 : Record 5401;CurrencyCode_P@5079203 : Code[10];Date_P@5079202 : Date;UOMCode_P@5079201 : Code[10];SeasonCode_P@5079200 : Code[10]);
+    VAR
+      PurchaseHeader_LTT@5079210 : TEMPORARY Record 38;
+      FashionSetup_LT@5079209 : Record 5079200;
+      Item_LT@5079208 : Record 27;
+    BEGIN
+      // Fashion
+      CLEAR(PurchaseLine_PT);
+      PurchaseLine_PT.RESET;
+
+      PurchaseLine_PT.RESET;
+      PurchaseLine_PT.INIT;
+      PurchaseLine_PT."Buy-from Vendor No." := VendorCode_P;
+      PurchaseLine_PT."Pay-to Vendor No." := VendorCode_P;
+      PurchaseLine_PT.Type := PurchaseLine_PT.Type::Item;
+      PurchaseLine_PT."No." := ItemNo_P;
+      PurchaseLine_PT."Variant Code" := ItemVariant_PT.Code;
+      PurchaseLine_PT."Size Run" := ItemVariant_PT."Size Run";
+      PurchaseLine_PT.Size := ItemVariant_PT.Size;
+      PurchaseLine_PT.Colour := ItemVariant_PT.Colour;
+      PurchaseLine_PT."Statistic Colour Code" := ItemVariant_PT."Statistic Colour Code";  // BEDAV USC 16.10.15
+      PurchaseLine_PT."Unit of Measure Code" := UOMCode_P;
+      PurchaseLine_PT."Order Season" := SeasonCode_P;
+
+      PurchaseHeader_LTT.RESET;
+      PurchaseHeader_LTT.INIT;
+      PurchaseHeader_LTT.SetIsCalledFromPurchasePrice_FN(TRUE);  // Fashion BEDAV USC 24.07.2015
+      PurchaseHeader_LTT."Document Type" := PurchaseHeader_LTT."Document Type"::Order;
+      PurchaseHeader_LTT."Posting Date" := Date_P;
+      PurchaseHeader_LTT."Order Date" := Date_P;
+
+      IF VendorCode_P <> '' THEN BEGIN
+        PurchaseHeader_LTT.VALIDATE("Buy-from Vendor No.",VendorCode_P);
+      END;
+
+      PurchaseHeader_LTT.VALIDATE("Currency Code",CurrencyCode_P);
+      PurchaseHeader_LTT."Expected Receipt Date" := Date_P;
+
+      PurchaseHeader_LTT."Order Type (variable)" := PurchHeader_GT."Order Type (variable)";
+
+      FindPurchLinePrice(PurchaseHeader_LTT,PurchaseLine_PT,0);
+    END;
+
+    BEGIN
+    {
+      Fashion
+      BEDAV SF 20.03.15 FindItemJnlLinePrice Kreditor übergeben
+      BEDAV USC 24.07.2015 in Fkt. GetPurchPrice_FN Ergänzung vorgenommen (Fehler ID 447)
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV CLI 23.11.15 Fkt. FindPurchPrice -> Property Local auf "No" gesetzt
+      BEDAV SF 27.07.16 #732 Preis Buchblattzeile Fremdwährung beachten
+    }
     END.
   }
 }

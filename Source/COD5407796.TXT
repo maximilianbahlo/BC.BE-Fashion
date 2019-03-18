@@ -1,0 +1,134 @@
+﻿OBJECT Codeunit 5407796 C_90_PurchPost_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,90,OnBeforePostPurchaseDoc)]
+    LOCAL PROCEDURE OnBeforePostPurchaseDoc_FN@5079200(VAR PurchaseHeader@5079200 : Record 38);
+    BEGIN
+      OvershipQtyCorrection_FN(PurchaseHeader);
+      CheckReturnReason_FN(PurchaseHeader);
+      PurchaseHeader.CheckPurchaseInvoiceOrCRMemoItemWithoutShipment_FN(PurchaseHeader);  // BEDAV FL 23.02.16
+    END;
+
+    [EventSubscriber(Codeunit,90,OnAfterPostPurchaseDoc)]
+    LOCAL PROCEDURE OnAfterPostPurchaseDoc_FN@5079208(VAR PurchaseHeader@5079200 : Record 38;VAR GenJnlPostLine@5079201 : Codeunit 12;PurchRcpHdrNo@5079202 : Code[20];RetShptHdrNo@5079203 : Code[20];PurchInvHdrNo@5079204 : Code[20];PurchCrMemoHdrNo@5079205 : Code[20]);
+    BEGIN
+      EDIExportReturnShipment_FN(PurchaseHeader,RetShptHdrNo);
+      CommissionAfterPurchPost_FN(PurchaseHeader,PurchInvHdrNo);
+    END;
+
+    PROCEDURE OvershipQtyCorrection_FN@5079204(VAR PurchaseHeader_PT@5079200 : Record 38);
+    VAR
+      PurchaseLine_LT@5079205 : Record 39;
+      ReleasePurchaseDocument_LC@5079206 : Codeunit 415;
+      QtyToCorrect_L@5079204 : Decimal;
+      QtyToReceive_L@5079203 : Decimal;
+      SourceQty_L@5079202 : Decimal;
+      AtLeastOneLineCorrected_L@5079201 : Boolean;
+    BEGIN
+      // Fashion...
+      IF (PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Order) THEN BEGIN
+        PurchaseLine_LT.RESET;
+        PurchaseLine_LT.SETRANGE("Document Type",PurchaseHeader_PT."Document Type");
+        PurchaseLine_LT.SETRANGE("Document No.",PurchaseHeader_PT."No.");
+        PurchaseLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+        PurchaseLine_LT.SETFILTER("Qty. to overship",'<>%1',0);
+        PurchaseLine_LT.SETFILTER("Qty. to Receive",'<>%1',0);
+
+        IF PurchaseLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+          REPEAT
+            QtyToCorrect_L := PurchaseLine_LT."Outstanding Quantity" - PurchaseLine_LT."Qty. to Receive";
+            IF QtyToCorrect_L <> 0 THEN BEGIN
+              IF PurchaseHeader_PT.Status = PurchaseHeader_PT.Status::Released THEN
+                ReleasePurchaseDocument_LC.Reopen(PurchaseHeader_PT);
+
+              SourceQty_L := PurchaseLine_LT.Quantity - PurchaseLine_LT."Qty. to overship";
+              QtyToReceive_L := PurchaseLine_LT."Qty. to Receive";
+
+              PurchaseLine_LT.WareHouseAllowChangeQty_FN(TRUE);
+              IF ABS(PurchaseLine_LT.Quantity) - ABS(QtyToCorrect_L) <= ABS(SourceQty_L) THEN
+                PurchaseLine_LT.VALIDATE(Quantity,SourceQty_L)
+              ELSE
+                PurchaseLine_LT.VALIDATE(Quantity,PurchaseLine_LT.Quantity - QtyToCorrect_L);
+
+              PurchaseLine_LT.VALIDATE("Qty. to Receive",QtyToReceive_L);
+              PurchaseLine_LT."Qty. to overship" := PurchaseLine_LT.Quantity - SourceQty_L;
+              PurchaseLine_LT.MODIFY;
+
+              AtLeastOneLineCorrected_L := TRUE;
+            END;
+          UNTIL PurchaseLine_LT.NEXT = 0;
+          IF AtLeastOneLineCorrected_L THEN;
+        END;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckReturnReason_FN@5079205(PurchHeader_PT@5079200 : Record 38);
+    VAR
+      PurchLine_LT@5079201 : Record 39;
+      Text001_L@5079202 : TextConst 'DEU=Es existieren noch Artikelzeilen ohne Reklamationsgrund.;ENU=Lines are existing without return reason code.';
+    BEGIN
+      // Fashion...
+      IF NOT (PurchHeader_PT."Document Type" IN [PurchHeader_PT."Document Type"::"Return Order",
+                                                 PurchHeader_PT."Document Type"::"Credit Memo"])
+      THEN
+        EXIT;
+
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      PurchLine_LT.SETRANGE("Document Type",PurchHeader_PT."Document Type");
+      PurchLine_LT.SETRANGE("Document No.",PurchHeader_PT."No.");
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETFILTER("No.",'<>%1','');
+      PurchLine_LT.SETFILTER("Return Reason Code",'=%1','');
+      IF NOT PurchLine_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE EDIExportReturnShipment_FN@5079201(PurchaseHeader_PT@5079201 : Record 38;RetShptHdrNo_P@5079200 : Code[20]);
+    VAR
+      EDIExportHandler_LT@5079203 : Record 5407710;
+      EDIExportMgt_LC@5079202 : Codeunit 5407707;
+    BEGIN
+      // BEDAV CZ 21.04.16 ...
+      IF (RetShptHdrNo_P <> '') AND
+         NOT PurchaseHeader_PT.Invoice
+      THEN BEGIN
+        EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Return Shipment Header",0,RetShptHdrNo_P,EDIExportHandler_LT."EDI Document Type"::"OUT DESADV",EDIExportHandler_LT,EDIExportHandler_LT.Status::Create,FALSE,0);
+      END;
+      // ...BEDAV CZ 21.04.16
+    END;
+
+    LOCAL PROCEDURE CommissionAfterPurchPost_FN@5079202(PurchaseHeader_PT@5079203 : Record 38;PurchInvHdrNo_P@5079202 : Code[20]);
+    VAR
+      PurchInvHeader_LT@5079201 : Record 122;
+      CommissionMgt_LC@5079200 : Codeunit 5079326;
+    BEGIN
+      // PROV ...
+      IF PurchaseHeader_PT."Document Type" = PurchaseHeader_PT."Document Type"::Invoice THEN BEGIN
+        PurchInvHeader_LT.GET(PurchInvHdrNo_P);
+        CommissionMgt_LC.SetPurchaseCommissionHeaderPosted(PurchaseHeader_PT,PurchInvHeader_LT);
+      END;
+      // ...PROV
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

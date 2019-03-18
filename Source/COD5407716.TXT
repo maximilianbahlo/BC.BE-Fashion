@@ -1,0 +1,446 @@
+﻿OBJECT Codeunit 5407716 Fashion Cloud Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:49:25;
+    Version List=FN9.02,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    TableNo=6529;
+    OnRun=VAR
+            EAN_LT@5079200 : Record 5079220;
+            Text001_L@5079201 : TextConst 'DEU=Nichte definierter Aufruf für Tabelle %1!;ENU=Not defined call from table %1!';
+          BEGIN
+
+            FashionSetup_GT.GET;
+            CASE "Table No." OF
+              DATABASE::Attachment:
+                BEGIN
+                  IF "Primary Key Field 1 Value" = '' THEN
+                    EXIT
+                  ELSE
+                    IF NOT EAN_LT.GET("Primary Key Field 1 Value") THEN
+                      EXIT
+                    ELSE BEGIN
+                      IF IsEANAvailableAtFashionCloud(EAN_LT) THEN
+                        "Primary Key" := COPYSTR(GetImage(EAN_LT.Code),1,MAXSTRLEN("Primary Key"))
+                      ELSE
+                        EXIT;
+                    END;
+                END;
+              DATABASE::"Fashion Cloud Data":
+                BEGIN
+                  IF "Primary Key Field 1 Value" = '' THEN
+                    EXIT
+                  ELSE
+                    IF NOT EAN_LT.GET("Primary Key Field 1 Value") THEN
+                      EXIT
+                    ELSE BEGIN
+                      IF IsEANAvailableAtFashionCloud(EAN_LT) THEN
+                        "Primary Key" := FORMAT(GetFashionCloudData(EAN_LT.Code))
+                      ELSE
+                        EXIT;
+                    END;
+                END;
+              ELSE ERROR(STRSUBSTNO(Text001_L,"Table No."));
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@5079200 : Record 5079200;
+      apiKeyConst_G@5079201 : TextConst 'DEU="?apiKey=";ENU="?apiKey=e9c83f8118f5809aa7067e73f424c2aa"';
+      Text002_G@5079202 : TextConst 'DEU=Fehler:';
+
+    PROCEDURE IsEANAvailableAtFashionCloud@1117300001(EAN_PT@1117300000 : Record 5079220) : Boolean;
+    VAR
+      WebRequest_LD@1117300021 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      WebResponse_LD@1117300020 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpStatusCode_LD@1117300019 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
+      StreamReader_LD@1117300014 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      JavaScriptSerializer_LD@1117300013 : DotNet "'System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Web.Script.Serialization.JavaScriptSerializer";
+      Convert_LD@1117300012 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      Path_LD@1117300009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path";
+      IDictionary_LD@1117300008 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IDictionary";
+      URL_L@1117300006 : Text[512];
+      ResponseText_L@1117300003 : Text;
+      LastHttpStatus_L@1117300004 : Integer;
+      VariantResponse_L@1117300002 : Variant;
+      IsAvailable_L@1117300001 : Boolean;
+    BEGIN
+      IF (FashionSetup_GT."Fashion-Cloud URL" = '') OR
+         (FashionSetup_GT."apiKey Fashion-Cloud" = '')
+      THEN
+        EXIT(FALSE);
+
+      IF EAN_PT.Code = '' THEN
+        EXIT(FALSE);
+
+      URL_L  := FashionSetup_GT."Fashion-Cloud URL";
+      URL_L := Path_LD.Combine(URL_L,EAN_PT.Code);
+      URL_L := Path_LD.Combine(URL_L,'availability') + apiKeyConst_G + FashionSetup_GT."apiKey Fashion-Cloud";
+
+      WebRequest_LD := WebRequest_LD.Create(URL_L);
+      WebRequest_LD.Method := 'GET';
+      WebResponse_LD := WebRequest_LD.GetResponse;
+      IF ISNULL(WebResponse_LD) THEN
+        EXIT(FALSE);
+
+      HttpStatusCode_LD := WebResponse_LD.StatusCode;
+      LastHttpStatus_L := Convert_LD.ToInt32(HttpStatusCode_LD);
+      IF UPPERCASE(HttpStatusCode_LD.ToString) <> 'OK' THEN BEGIN
+        MESSAGE(Text002_G + ' ' + FORMAT(LastHttpStatus_L) + ' ' + COPYSTR(WebResponse_LD.StatusDescription,1,250) + '\');
+        WebResponse_LD.Close;
+        WebResponse_LD.Dispose;
+        EXIT(FALSE);
+      END;
+
+      IsAvailable_L := FALSE;
+      ResponseText_L := '';
+      IF WebResponse_LD.ContentLength > 0 THEN BEGIN
+        StreamReader_LD := StreamReader_LD.StreamReader(WebResponse_LD.GetResponseStream);
+        IF NOT ISNULL(StreamReader_LD) THEN BEGIN
+          ResponseText_L := StreamReader_LD.ReadToEnd;
+          StreamReader_LD.Close;
+          StreamReader_LD.Dispose;
+        END;
+
+        IF ResponseText_L <> '' THEN
+          CASE TRUE OF
+            STRPOS(WebResponse_LD.ContentType,'application/json') > 0 : //ContentType = "application/json; charset=utf-8"
+              BEGIN
+                JavaScriptSerializer_LD := JavaScriptSerializer_LD.JavaScriptSerializer;
+                IDictionary_LD := JavaScriptSerializer_LD.DeserializeObject(ResponseText_L);
+                IF NOT ISNULL(IDictionary_LD) THEN
+                  IF IDictionary_LD.Count > 0 THEN
+                    IF IDictionary_LD.Contains('available') THEN BEGIN
+                      VariantResponse_L := IDictionary_LD.Item('available');
+                      IF VariantResponse_L.ISBOOLEAN THEN
+                        IsAvailable_L := VariantResponse_L;
+                    END;
+              END;
+            ELSE
+              IsAvailable_L := STRPOS(ResponseText_L,'true') > 0;
+          END;
+      END;
+
+      WebResponse_LD.Close;
+
+      IF NOT IsAvailable_L THEN BEGIN
+        WebResponse_LD.Dispose;
+        EXIT(FALSE);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GetImage@1117300006(GTIN_P@1117300010 : Text[14]) : Text;
+    VAR
+      WebRequest_LD@1117300002 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      WebResponse_LD@1117300001 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpStatusCode_LD@1117300011 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
+      ResponseStream_LD@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      GZipStream_LD@1117300022 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.GZipStream";
+      DeflateStream_LD@1117300023 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.DeflateStream";
+      CompressionMode_LD@1117300024 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Compression.CompressionMode";
+      Convert_LD@1117300014 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      NewImage_LD@1117300007 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Image";
+      sizeConst@1117300005 : TextConst 'DEU="&size=small"';
+      ImageFormat_LD@1117300003 : DotNet "'System.Drawing, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Imaging.ImageFormat";
+      Path_LD@1117300004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path";
+      Directory_LD@1117300026 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory";
+      FileManagement_LC@5079201 : Codeunit 419;
+      URL_L@1117300012 : Text[512];
+      FileName_L@1117300025 : Text;
+      Text005@1117300008 : TextConst 'DEU=Es konnten keine gültigen Bilddaten empfangen werden.;ENU=Could not get valid image data.';
+      TempFileName_L@5079202 : Text;
+      LastHttpStatus_L@1117300006 : Integer;
+      Text006@1117300027 : TextConst 'DEU=Ungültiges Verzeichnis "%1".;ENU=Invalid path "%1".';
+    BEGIN
+      IF (FashionSetup_GT."Fashion-Cloud URL" = '') OR
+         (FashionSetup_GT."apiKey Fashion-Cloud" = '')
+      THEN
+        EXIT('');
+
+      IF GTIN_P = '' THEN
+        EXIT('');
+
+      URL_L := FashionSetup_GT."Fashion-Cloud URL";
+      URL_L := Path_LD.Combine(URL_L,GTIN_P);
+      URL_L := Path_LD.Combine(URL_L,'image') + apiKeyConst_G + FashionSetup_GT."apiKey Fashion-Cloud" + GetPictureSize();
+      WebRequest_LD := WebRequest_LD.Create(URL_L);
+      WebRequest_LD.Method := 'GET';
+      WebResponse_LD := WebRequest_LD.GetResponse;
+      IF ISNULL(WebResponse_LD) THEN
+        EXIT('');
+      HttpStatusCode_LD := WebResponse_LD.StatusCode;
+      LastHttpStatus_L := Convert_LD.ToInt32(HttpStatusCode_LD);
+      IF UPPERCASE(HttpStatusCode_LD.ToString) <> 'OK' THEN BEGIN
+        MESSAGE(Text002_G + ' ' + FORMAT(LastHttpStatus_L) + ' ' + COPYSTR(WebResponse_LD.StatusDescription,1,250) + '\');
+        WebResponse_LD.Close;
+        WebResponse_LD.Dispose;
+        EXIT('');
+      END;
+
+      IF STRPOS(WebResponse_LD.ContentType,'image') > 0 THEN BEGIN
+        ResponseStream_LD := WebResponse_LD.GetResponseStream;
+
+        CompressionMode_LD := 0; //0=CompressionMode.Decompress, 1=CompressionMode.Compress
+        IF (STRPOS(LOWERCASE(WebResponse_LD.ContentEncoding),'gzip') > 0) THEN
+          ResponseStream_LD := GZipStream_LD.GZipStream(ResponseStream_LD,CompressionMode_LD)
+        ELSE IF (STRPOS(LOWERCASE(WebResponse_LD.ContentEncoding),'deflate') > 0) THEN
+          ResponseStream_LD := DeflateStream_LD.DeflateStream(ResponseStream_LD,CompressionMode_LD);
+
+        NewImage_LD := NewImage_LD.FromStream(ResponseStream_LD);
+        ResponseStream_LD.Dispose;
+        IF ISNULL(NewImage_LD) THEN BEGIN
+          WebResponse_LD.Close;
+          WebResponse_LD.Dispose;
+
+          MESSAGE(Text005);
+          EXIT('');
+        END;
+
+      TempFileName_L :='';
+      TempFileName_L := Path_LD.Combine(TEMPORARYPATH,GTIN_P);
+
+        CASE WebResponse_LD.ContentType OF
+          'image/png' :
+            BEGIN
+              TempFileName_L += '.png';
+              NewImage_LD.Save(TempFileName_L,ImageFormat_LD.Png);
+            END;
+          'image/jpg','image/jpeg' :
+            BEGIN
+              TempFileName_L += '.jpg';
+              NewImage_LD.Save(TempFileName_L,ImageFormat_LD.Jpeg);
+            END;
+          'image/gif' :
+            BEGIN
+              TempFileName_L += '.gif';
+              NewImage_LD.Save(TempFileName_L,ImageFormat_LD.Gif);
+            END;
+          'image/bmp' :
+            BEGIN
+              TempFileName_L += '.bmp';
+              NewImage_LD.Save(TempFileName_L,ImageFormat_LD.Bmp);
+            END;
+          'image/tif','image/tiff' :
+            BEGIN
+              TempFileName_L += '.tif';
+              NewImage_LD.Save(TempFileName_L,ImageFormat_LD.Tiff);
+            END;
+          ELSE
+            NewImage_LD.Save(TempFileName_L);
+        END;
+        NewImage_LD.Dispose;
+        IF NOT EXISTS(TempFileName_L) THEN
+          EXIT('');
+
+        EXIT(TempFileName_L);
+      END;
+
+      WebResponse_LD.Close;
+      WebResponse_LD.Dispose;
+    END;
+
+    PROCEDURE GetFashionCloudData@1117300016(GTIN_P@1117300000 : Code[20]) : Boolean;
+    VAR
+      WebRequest_LD@1117300021 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebRequest";
+      WebResponse_LD@1117300020 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpWebResponse";
+      HttpStatusCode_LD@1117300019 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Net.HttpStatusCode";
+      ResponseStream_LD@1117300018 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      StreamReader_LD@1117300014 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.StreamReader";
+      JavaScriptSerializer_LD@1117300013 : DotNet "'System.Web.Extensions, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.System.Web.Script.Serialization.JavaScriptSerializer";
+      Convert_LD@1117300012 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert";
+      Path_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path";
+      IDictionary_LD@1117300007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IDictionary";
+      SrcEncoding_LD@1117300023 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding";
+      FashionCloudData_LT@1117300029 : Record 5079448;
+      URL_L@1117300006 : Text[512];
+      ResponseText_L@1117300003 : Text;
+      FCName_L@1117300030 : Text;
+      FCDescription_L@1117300031 : Text;
+      FCColor_L@1117300022 : Text;
+      FCSize_L@1117300032 : Text;
+      FCMaterial_L@1117300033 : Text;
+      LastHttpStatus_L@1117300004 : Integer;
+      FCAvailable_L@1117300001 : Decimal;
+    BEGIN
+      IF (FashionSetup_GT."Fashion-Cloud URL" = '') OR
+         (FashionSetup_GT."apiKey Fashion-Cloud" = '')
+      THEN
+        EXIT(FALSE);
+
+      IF GTIN_P = '' THEN
+        EXIT(FALSE);
+
+      URL_L := FashionSetup_GT."Fashion-Cloud URL";
+      URL_L := Path_LD.Combine(URL_L,GTIN_P);
+      URL_L := URL_L + apiKeyConst_G + FashionSetup_GT."apiKey Fashion-Cloud"+'&fields=name,description,color,size,material,availableStock';
+      WebRequest_LD := WebRequest_LD.Create(URL_L);
+      WebRequest_LD.Method := 'GET';
+      WebResponse_LD := WebRequest_LD.GetResponse;
+      IF ISNULL(WebResponse_LD) THEN
+        EXIT(FALSE);
+
+      HttpStatusCode_LD := WebResponse_LD.StatusCode;
+      LastHttpStatus_L := Convert_LD.ToInt32(HttpStatusCode_LD);
+      IF UPPERCASE(HttpStatusCode_LD.ToString) <> 'OK' THEN BEGIN
+        MESSAGE(Text002_G + ' ' + FORMAT(LastHttpStatus_L) + ' ' + COPYSTR(WebResponse_LD.StatusDescription,1,250) + '\');
+        WebResponse_LD.Close;
+        WebResponse_LD.Dispose;
+        EXIT(FALSE);
+      END;
+
+      IF WebResponse_LD.ContentLength > 0 THEN BEGIN
+        ResponseText_L := '';
+        ResponseStream_LD := WebResponse_LD.GetResponseStream;
+        IF NOT ISNULL(ResponseStream_LD) THEN BEGIN
+          IF UPPERCASE(WebResponse_LD.CharacterSet) = 'UTF-8' THEN BEGIN
+            SrcEncoding_LD := SrcEncoding_LD.UTF8;
+            StreamReader_LD := StreamReader_LD.StreamReader(ResponseStream_LD,SrcEncoding_LD);
+          END ELSE
+            StreamReader_LD := StreamReader_LD.StreamReader(ResponseStream_LD);
+          IF NOT ISNULL(StreamReader_LD) THEN BEGIN
+            ResponseText_L := StreamReader_LD.ReadToEnd;
+
+            StreamReader_LD.Close;
+            StreamReader_LD.Dispose;
+          END;
+        END;
+
+        IF ResponseText_L <> '' THEN BEGIN
+          FCAvailable_L := 0;
+          FCName_L := '';
+          FCDescription_L := '';
+          FCColor_L := '';
+          FCSize_L := '';
+          FCMaterial_L := '';
+          CASE TRUE OF
+            STRPOS(WebResponse_LD.ContentType,'application/json') > 0 : //ContentType = "application/json; charset=utf-8"
+              BEGIN
+                JavaScriptSerializer_LD := JavaScriptSerializer_LD.JavaScriptSerializer;
+                IDictionary_LD := JavaScriptSerializer_LD.DeserializeObject(ResponseText_L);
+                IF NOT ISNULL(IDictionary_LD) THEN BEGIN
+                  IF IDictionary_LD.Count > 0 THEN BEGIN
+                    IF IDictionary_LD.Contains('availableStock') THEN
+                      IF EVALUATE(FCAvailable_L,FORMAT(IDictionary_LD.Item('availableStock'))) THEN;
+                    IF IDictionary_LD.Contains('name') THEN
+                      FCName_L := IDictionary_LD.Item('name');
+                    IF IDictionary_LD.Contains('description') THEN
+                      FCDescription_L := IDictionary_LD.Item('description');
+                    IF IDictionary_LD.Contains('color') THEN
+                      FCColor_L := IDictionary_LD.Item('color');
+                    IF IDictionary_LD.Contains('size') THEN
+                      FCSize_L := IDictionary_LD.Item('size');
+                    IF IDictionary_LD.Contains('material') THEN
+                      FCMaterial_L := IDictionary_LD.Item('material');
+                  END;
+                END;
+              END;
+          END;
+
+         CLEAR(FashionCloudData_LT);
+          IF NOT FashionCloudData_LT.GET(GTIN_P,'') THEN BEGIN
+            FashionCloudData_LT.INIT;
+            FashionCloudData_LT.VALIDATE(EAN,GTIN_P);
+            FashionCloudData_LT."Vendor Location" := '';
+            FashionCloudData_LT.INSERT(TRUE);
+          END;
+          FashionCloudData_LT."Is Available" := (FCAvailable_L <> 0);
+          FashionCloudData_LT."Available Quantity" := FCAvailable_L;
+          FashionCloudData_LT."Vendor Item No" := COPYSTR(FCName_L,1,MAXSTRLEN(FashionCloudData_LT."Vendor Item No"));
+          FashionCloudData_LT."Vendor Material Description" := COPYSTR(FCMaterial_L,1,MAXSTRLEN(FashionCloudData_LT."Vendor Material Description"));
+          FashionCloudData_LT."Vendor Colour Description" := COPYSTR(FCColor_L,1,MAXSTRLEN(FashionCloudData_LT."Vendor Colour Description"));
+          FashionCloudData_LT."Vendor Size" := COPYSTR(FCSize_L,1,MAXSTRLEN(FashionCloudData_LT."Vendor Size"));
+
+          FashionCloudData_LT."Vendor Item Description" := COPYSTR(FCDescription_L,1,250);
+          IF STRLEN(FCDescription_L) > 250 THEN
+            FashionCloudData_LT."Vendor Item Description 2" := COPYSTR(FCDescription_L,251,250);
+          IF STRLEN(FCDescription_L) > 500 THEN
+            FashionCloudData_LT."Vendor Item Description 3" := COPYSTR(FCDescription_L,501,250);
+          IF STRLEN(FCDescription_L) > 750 THEN
+            FashionCloudData_LT."Vendor Item Description 4" := COPYSTR(FCDescription_L,751,250);
+          IF STRLEN(FCDescription_L) > 1000 THEN
+            FashionCloudData_LT."Vendor Item Description 5" := COPYSTR(FCDescription_L,1001,250);
+
+          FashionCloudData_LT.MODIFY(TRUE);
+        END;
+      END;
+
+      WebResponse_LD.Close;
+      WebResponse_LD.Dispose;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SaveTextAsFile@1117300020(FileName_P@1117300000 : Text;Text_P@1117300001 : Text;OverWrite_P@1117300004 : Boolean);
+    VAR
+      FileManagement_LC@1117300002 : Codeunit 419;
+      ClientFileHelper_L@1117300003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      Text001_L@1117300005 : TextConst 'DEU=Datei %1 existiert bereits.;ENU=File %1 already exist.';
+      Encoding_L@1117300006 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.Encoding" RUNONCLIENT;
+    BEGIN
+      IF (FileName_P = '') OR (Text_P = '') THEN
+        EXIT;
+      IF FileManagement_LC.ClientFileExists(FileName_P) THEN
+        IF OverWrite_P THEN
+          FileManagement_LC.DeleteClientFile(FileName_P)
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,FileName_P));
+
+      ClientFileHelper_L.WriteAllText(FileName_P,Text_P,Encoding_L.Default);
+    END;
+
+    LOCAL PROCEDURE GetPictureSize@72300() : Text;
+    VAR
+      Text001_L@72300 : TextConst 'DEU="&size="';
+    BEGIN
+      // Bsp.: &size=small
+      CASE FashionSetup_GT."Downloaded Picture Size" OF
+        FashionSetup_GT."Downloaded Picture Size"::Small : EXIT(Text001_L + 'small');
+        FashionSetup_GT."Downloaded Picture Size"::Medium : EXIT(Text001_L + 'medium');
+        FashionSetup_GT."Downloaded Picture Size"::Large : EXIT(Text001_L + 'large');
+        FashionSetup_GT."Downloaded Picture Size"::Original : EXIT(Text001_L + 'original');
+      END;
+    END;
+
+    PROCEDURE ShowFashionCloudInfosOnItemColour@5079200(ItemNo_P@5079200 : Code[20]) : Boolean;
+    VAR
+      Item_LT@5079201 : Record 27;
+      Brand_LT@5079202 : Record 5079226;
+    BEGIN
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(FALSE);
+      IF NOT Brand_LT.GET(Item_LT.Brand) THEN
+        EXIT(FALSE);
+
+      EXIT(Brand_LT."Fashion Cloud Import by" = Brand_LT."Fashion Cloud Import by"::"Item Colour");
+    END;
+
+    PROCEDURE ShowFashionCloudInfosOnGTIN@5079201(ItemNo_P@5079200 : Code[20]) : Boolean;
+    VAR
+      Item_LT@5079202 : Record 27;
+      Brand_LT@5079201 : Record 5079226;
+    BEGIN
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT(FALSE);
+      IF NOT Brand_LT.GET(Item_LT.Brand) THEN
+        EXIT(FALSE);
+
+      EXIT(Brand_LT."Fashion Cloud Import by" = Brand_LT."Fashion Cloud Import by"::GTIN);
+    END;
+
+    BEGIN
+    {
+      BEDADV YB 23.02.17 - Objekt NEU
+    }
+    END.
+  }
+}
+

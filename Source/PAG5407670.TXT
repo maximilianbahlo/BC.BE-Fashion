@@ -1,0 +1,60 @@
+﻿OBJECT Page 5407670 Sanction Task
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,SM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mängellistenaufgabe;
+               ENU=Sanction Task];
+    SourceTable=Table5407669;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Description 2" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Base Quantity" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Price (LCY)" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

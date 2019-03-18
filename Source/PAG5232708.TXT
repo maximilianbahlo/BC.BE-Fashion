@@ -1,0 +1,101 @@
+﻿OBJECT Page 5232708 Control Lines POS
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.17;
+    Time=10:55:20;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kontrollzeilen POS;
+               ENU=Control Lines POS];
+    SourceTable=Table5232609;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 CreatePOSControlLines(Rec,TRUE);
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079208 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 71503   ;1   ;Action    ;
+                      CaptionML=[DEU=Aktualisiere Ansicht;
+                                 ENU=Update View];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Recalculate;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreatePOSControlLines(Rec,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 71504   ;1   ;Action    ;
+                      CaptionML=DEU=Verkäufe nach Lagerorte und Periode;
+                      RunObject=Page 5232730;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PeriodEntries;
+                      PromotedCategory=Process }
+      { 5079204 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079203 ;1   ;Action    ;
+                      Name=Controll Line Company Setup;
+                      CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+                                 ENU=Controll Line Company Setup];
+                      RunObject=Page 5232704;
+                      PromotedIsBig=Yes;
+                      Image=SetupLines }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Company }
+
+    { 71500;2  ;Field     ;
+                SourceExpr="POS Item Journal Batch Error" }
+
+    { 71501;2  ;Field     ;
+                SourceExpr="POS Transfer Journal Batch E.";
+                Visible=false }
+
+    { 71502;2  ;Field     ;
+                SourceExpr="POS Res. Journal Batch Error" }
+
+    { 5079209;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079206;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079207;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Objekt NEU --> nur in Kundenprojekten verwendbar in denen die POS Integration vorhanden ist --> Tabelle 5053250 "Cash Register Setup" muss kompilierbar sein
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,421 @@
+﻿OBJECT Table 5079252 Price Management Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,PREV;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               Text001_L@1117300001 : TextConst 'DEU=Der Artikel %1 ist bereits in diesen Beleg vorhanden.;ENU=The Item %1 does already exist in this document.';
+               FashionSetup_LT@5079203 : Record 5079200;
+               PriceManagement_LT@5079202 : Record 5079251;
+               PriceManagementLine_LT@5079201 : Record 5079252;
+               PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+             BEGIN
+               FashionSetup_LT.GET; //BEDAV FD 18.12.15
+               Prepared := TRUE;
+               "Preparing Date" := WORKDATE;
+
+               PriceManagement_LT.RESET;
+               IF PriceManagement_LT.GET("Document No.") THEN BEGIN
+                 "Reduction Date" := PriceManagement_LT."Reduction Date";
+                 "Use Rounded Prices Table" := PriceManagement_LT."Use Rounded Prices";
+               END;
+
+               PriceManagement_LT.GET("Document No.");
+               "Default Customer Price Group" := PriceManagement_LT."Default Customer Price Group";
+
+               PriceManagementLine_LT.RESET;
+               PriceManagementLine_LT.SETRANGE("Document No.","Document No.");
+               PriceManagementLine_LT.SETRANGE("Item No.","Item No.");
+               IF FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" THEN //BEDAV FD 18.12.15
+                 PriceManagementLine_LT.SETRANGE("Colour Code","Colour Code");                                              //BEDAV FD 18.12.15
+               IF NOT PriceManagementLine_LT.ISEMPTY THEN
+                 ERROR(STRSUBSTNO(Text001_L,"Item No."));
+
+               CLEAR(PriceManagementMgt_LC);
+               "Variant Prices Exist" := PriceManagementMgt_LC.CheckVariantPrices(Rec);
+             END;
+
+    OnModify=VAR
+               PriceManagement_LT@5079200 : Record 5079251;
+             BEGIN
+               IF PriceManagement_LT.GET("Document No.") THEN
+                 PriceManagement_LT.TESTFIELD(Status,PriceManagement_LT.Status::Open);
+
+               Modified := FALSE;
+               Prepared := TRUE;
+               "Preparing Date" := WORKDATE;
+             END;
+
+    OnDelete=VAR
+               PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+             BEGIN
+               CLEAR(PriceManagementMgt_LC);
+               PriceManagementMgt_LC.DeleteDetailLines(Rec);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Preisverwaltungszeile;
+               ENU=Price Management Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Price Management";
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Prepared            ;Boolean       ;CaptionML=[DEU=Vorbereitet;
+                                                              ENU=Prepared] }
+    { 4   ;   ;Preparing Date      ;Date          ;CaptionML=[DEU=Vorbereitungsdatum;
+                                                              ENU=Preparing Date] }
+    { 7   ;   ;Modified            ;Boolean       ;CaptionML=[DEU=Geändert;
+                                                              ENU=Modified] }
+    { 11  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@5079201 : Record 27;
+                                                                PriceManagementMgt_LT@5079200 : Codeunit 5079252;
+                                                              BEGIN
+                                                                IF "Item No." <> xRec."Item No." THEN
+                                                                  Modified := TRUE;
+
+                                                                IF Item_LT.GET("Item No.") THEN BEGIN
+                                                                  "Item No. 2" := Item_LT."No. 2"; // BEDAV FD 31.01.17
+                                                                  Brand := Item_LT.Brand;
+                                                                  "Item Category Code" := Item_LT."Item Category Code";
+                                                                  Description := Item_LT.Description;
+                                                                END;
+
+                                                                CLEAR(PriceManagementMgt_LT);
+                                                                "Variant Prices Exist" := PriceManagementMgt_LT.CheckVariantPrices(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 12  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 14  ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   OnValidate=BEGIN
+                                                                IF "Item Category Code" <> xRec."Item Category Code" THEN
+                                                                  Modified := TRUE;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 30  ;   ;Reduction Method    ;Option        ;OnValidate=VAR
+                                                                PriceMgtDetailLine_LT@5079200 : Record 5079253;
+                                                              BEGIN
+                                                                IF "Reduction Method" = "Reduction Method"::"Reduction %" THEN
+                                                                  "Use Rounded Prices Table" := TRUE
+                                                                ELSE  // USC 07.11.13
+                                                                  "Use Rounded Prices Table" := FALSE;  // USC 07.11.13
+
+                                                                PriceMgtDetailLine_LT.RESET;
+                                                                PriceMgtDetailLine_LT.SETRANGE("Document No.","Document No.");
+                                                                PriceMgtDetailLine_LT.SETRANGE("Line No.","Line No.");
+                                                                IF NOT PriceMgtDetailLine_LT.ISEMPTY THEN BEGIN
+                                                                  PriceMgtDetailLine_LT.MODIFYALL("Reduction Method","Reduction Method");
+                                                                  IF "Reduction Method" = "Reduction Method"::"Reduction %" THEN
+                                                                    PriceMgtDetailLine_LT.MODIFYALL("Use Rounded Prices Table",TRUE)
+                                                                  ELSE
+                                                                    PriceMgtDetailLine_LT.MODIFYALL("Use Rounded Prices Table",FALSE);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Abschriftsmethode;
+                                                              ENU=Reduction Method];
+                                                   OptionCaptionML=[DEU=Neuer Brutto-VK,Reduzierung %;
+                                                                    ENU=New Gross Sales Price,Reduction %];
+                                                   OptionString=New Gross Sales Price,Reduction %;
+                                                   Description=BEDAV CZ 31.05.13 Optionswert Reduction Amount entfernt }
+    { 31  ;   ;Value               ;Decimal       ;OnValidate=VAR
+                                                                PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+                                                              BEGIN
+                                                                CLEAR(PriceManagementMgt_LC);
+
+                                                                IF (Value <> 0) AND
+                                                                   NOT "Perform Reduction"
+                                                                THEN BEGIN
+                                                                  IF ("Reduction Method" = "Reduction Method"::"New Gross Sales Price")
+                                                                    OR ("Reduction Method" = "Reduction Method"::"Reduction %")  // USC 13.11.13
+                                                                  THEN
+                                                                    VALIDATE("Perform Reduction",TRUE);
+                                                                END;
+
+                                                                IF (Value = 0) AND
+                                                                   "Perform Reduction"
+                                                                THEN
+                                                                  VALIDATE("Perform Reduction",FALSE);
+
+                                                                PriceManagementMgt_LC.UpdateDetailLines(Rec,FIELDNO(Value));
+                                                              END;
+
+                                                   CaptionML=[DEU=Wert;
+                                                              ENU=Value] }
+    { 32  ;   ;Change Gross Sales Prices;Boolean  ;InitValue=Yes;
+                                                   CaptionML=[DEU=Ändere Brutto-VK Preise;
+                                                              ENU=Change Gross Sales Prices] }
+    { 33  ;   ;Change Sales Price Table;Boolean   ;InitValue=Yes;
+                                                   CaptionML=[DEU=Ändere Preistabelle;
+                                                              ENU=Change Sales Price Table] }
+    { 34  ;   ;Change Item Cards   ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=VAR
+                                                                PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+                                                              BEGIN
+                                                                CLEAR(PriceManagementMgt_LC);
+                                                                PriceManagementMgt_LC.UpdateDetailLines(Rec,FIELDNO("Change Item Cards"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Ändere Artikelkarten;
+                                                              ENU=Change Item Cards] }
+    { 35  ;   ;Change Label Prices ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Ändere Etikettenpreise;
+                                                              ENU=Change Label Prices] }
+    { 36  ;   ;New Label Price (LCY);Decimal      ;OnValidate=VAR
+                                                                PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+                                                              BEGIN
+                                                                CLEAR(PriceManagementMgt_LC);
+                                                                PriceManagementMgt_LC.UpdateDetailLines(Rec,FIELDNO("New Label Price (LCY)"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Neuer Etikettenpreis;
+                                                              ENU=New Label Price (LCY)] }
+    { 37  ;   ;Use Rounded Prices Table;Boolean   ;OnValidate=VAR
+                                                                PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+                                                              BEGIN
+                                                                CLEAR(PriceManagementMgt_LC);
+                                                                IF "Use Rounded Prices Table" <> xRec."Use Rounded Prices Table" THEN BEGIN
+                                                                  PriceManagementMgt_LC.UpdateDetailLines(Rec,FIELDNO("Use Rounded Prices Table"));
+                                                                  VALIDATE(Value);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eckpreistabelle nutzen;
+                                                              ENU=Use Rounded Prices Table] }
+    { 42  ;   ;Colour Code         ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                IF "Colour Code" <> xRec."Colour Code" THEN
+                                                                  Modified := TRUE;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              ColoursAssigned_LT@5079200 : Record 5079216;
+                                                            BEGIN
+                                                              // BEDAV USC 15.10.15
+                                                              ColoursAssigned_LT.RESET;
+                                                              ColoursAssigned_LT.SETFILTER("Item No.","Item No.");
+                                                              IF PAGE.RUNMODAL(0,ColoursAssigned_LT) = ACTION::LookupOK THEN
+                                                                VALIDATE("Colour Code",DELCHR("Colour Code" +  '|' + ColoursAssigned_LT."Colour Code",'<','|'));
+                                                            END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour (Filter)];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 50  ;   ;Expected Quantity   ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."Expected Quantity" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                             Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Erwartete Menge;
+                                                              ENU=Expected Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 51  ;   ;Exp. Inventory Sales Value;Decimal ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."Exp. Inventory Sales Value" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                                      Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Erwarteter Lagerwert;
+                                                              ENU=Exp. Inventory Sales Value];
+                                                   Editable=No }
+    { 52  ;   ;Exp. New Inventory Sales Value;Decimal;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."Exp. New Inventory Sales Value" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                                          Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Erwarteter neuer Lagerwert;
+                                                              ENU=Exp. New Inventory Sales Value];
+                                                   Editable=No }
+    { 53  ;   ;Exp. Reduction Amount;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."Exp. Reduction Amount" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                                 Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Erwarteter Abschriftsbetrag;
+                                                              ENU=Exp. Reduction Amount];
+                                                   Editable=No }
+    { 60  ;   ;Inventory Sales Value;Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."Inventory Sales Value" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                                 Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Lagerwert vor Abschrift;
+                                                              ENU=Inventory Sales Value];
+                                                   Editable=No }
+    { 61  ;   ;Quantity            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line".Quantity WHERE (Document No.=FIELD(Document No.),
+                                                                                                                  Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 62  ;   ;New Inventory Sales Value;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."New Inventory Sales Value" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                                     Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Neuer Lagerwert;
+                                                              ENU=New Inventory Sales Value];
+                                                   Editable=No }
+    { 63  ;   ;Reduction Amount    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Price Management Detail Line"."Reduction Amount" WHERE (Document No.=FIELD(Document No.),
+                                                                                                                            Line No.=FIELD(Line No.)));
+                                                   CaptionML=[DEU=Abschriftsbetrag;
+                                                              ENU=Reduction Amount];
+                                                   Editable=No }
+    { 64  ;   ;Brand               ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 65  ;   ;Perform Reduction   ;Boolean       ;OnValidate=VAR
+                                                                FashionSetup_LT@5079200 : Record 5079200;
+                                                                Item_LT@5079201 : Record 27;
+                                                                PriceMgtDetailLine_LT@50000 : Record 5079253;
+                                                                PriceManagementMgt_LC@5079202 : Codeunit 5079252;
+                                                              BEGIN
+                                                                //BEDAV FD 18.12.15...
+                                                                FashionSetup_LT.GET;
+                                                                IF FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" THEN
+                                                                  TESTFIELD("Colour Code");
+                                                                //...BEDAV FD 18.12.15
+
+                                                                // GW USC 13.11.13...
+                                                                IF "Perform Reduction" THEN BEGIN
+                                                                  PriceMgtDetailLine_LT.RESET;
+                                                                  PriceMgtDetailLine_LT.SETCURRENTKEY("Item No.","Variant Code");
+                                                                  PriceMgtDetailLine_LT.SETRANGE("Item No.","Item No.");
+                                                                  IF FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" THEN //BEDAV FD 18.12.15
+                                                                    PriceMgtDetailLine_LT.SETRANGE("Colour Code","Colour Code");                                               //BEDAV FD 18.12.15
+                                                                  IF NOT PriceMgtDetailLine_LT.ISEMPTY THEN BEGIN
+                                                                    MESSAGE('Artikel %1 ist bereits in einer anderen Abschrift enthalten.',"Item No.");
+                                                                    "Perform Reduction" := FALSE;
+                                                                    EXIT;
+                                                                  END;
+                                                                END;
+                                                                // ...GW USC 13.11.13
+
+                                                                CLEAR(PriceManagementMgt_LC);
+                                                                IF "Perform Reduction" THEN BEGIN
+                                                                  IF "Perform Reduction" <> xRec."Perform Reduction" THEN BEGIN
+                                                                    Item_LT.GET("Item No.");
+                                                                    IF FashionSetup_LT."Default Reduction Level" = FashionSetup_LT."Default Reduction Level"::"Item Colour" THEN //BEDAV FD 18.12.15
+                                                                      Item_LT.SETRANGE("Colour Filter","Colour Code");                                                            //BEDAV FD 18.12.15
+                                                                    PriceManagementMgt_LC.InsertDetailLines(Rec,Item_LT);
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  PriceManagementMgt_LC.DeleteDetailLines(Rec);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Zu reduzieren;
+                                                              ENU=Perform Reduction] }
+    { 66  ;   ;Last Reduction Date ;Date          ;CaptionML=[DEU=Letztes Reduzierungsdatum;
+                                                              ENU=Last Reduction Date];
+                                                   Editable=No }
+    { 67  ;   ;Reduction Date      ;Date          ;OnValidate=VAR
+                                                                PriceManagementMgt_LC@5079200 : Codeunit 5079252;
+                                                              BEGIN
+                                                                CLEAR(PriceManagementMgt_LC);
+                                                                PriceManagementMgt_LC.UpdateDetailLines(Rec,FIELDNO("Reduction Date"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Abschriftendatum;
+                                                              ENU=Reduction Date];
+                                                   Editable=No }
+    { 68  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour Code)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 15.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 69  ;   ;Vendor Item No.     ;Text35        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."Vendor Item No." WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Editable=No }
+    { 70  ;   ;Default Customer Price Group;Code10;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Vorgabe Debitorenpreisgruppe;
+                                                              ENU=Default Customer Price Group] }
+    { 71  ;   ;Variant Prices Exist;Boolean       ;CaptionML=[DEU=Variantenpreise existieren;
+                                                              ENU=Variant Prices Exist] }
+    { 72  ;   ;All Variants Included;Boolean      ;CaptionML=[DEU=Alle Varianten enthalten;
+                                                              ENU=All Variants Included] }
+    { 73  ;   ;Curr. Gross Sales Price (LCY);Decimal;
+                                                   CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Curr. Gross Sales Price (LCY)];
+                                                   AutoFormatType=2 }
+    { 80  ;   ;Item No. 2          ;Code20        ;OnValidate=VAR
+                                                                Text001_L@5079200 : TextConst 'DEU=Die Nr.2 ist nicht eindeutig.;ENU=No. 2 is not unique.';
+                                                                Item_LT@5079201 : Record 27;
+                                                              BEGIN
+                                                                // BEDAV FD 31.01.17...
+                                                                IF "Item No. 2" <> '' THEN BEGIN
+                                                                  Item_LT.RESET;
+                                                                  Item_LT.SETCURRENTKEY("No. 2");
+                                                                  Item_LT.SETRANGE("No. 2","Item No. 2");
+                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN BEGIN
+                                                                    VALIDATE("Item No.",Item_LT."No.");
+                                                                  END ELSE
+                                                                    ERROR(Text001_L);
+                                                                END;
+                                                                // ...BEDAV FD 31.01.17
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              Item_LT@5079200 : Record 27;
+                                                            BEGIN
+                                                              // BEDAV FD 31.01.17...
+                                                              Item_LT.RESET;
+                                                              IF "Item No." <> '' THEN
+                                                                Item_LT.GET("Item No.");
+                                                              IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN
+                                                                VALIDATE("Item No.",Item_LT."No.");
+                                                              // ...BEDAV FD 31.01.17
+                                                            END;
+
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2];
+                                                   Description=BEDAV FD 31.01.17 }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;Clustered=Yes }
+    {    ;Item Category Code,Brand,Item No.,Colour Code;
+                                                   KeyGroups=ML FD 24.08.12;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item No.,Colour Code                    ;KeyGroups=ML FD 24.08.12;
+                                                   MaintainSIFTIndex=No }
+    {    ;Item Category Code                      ;KeyGroups=ML CZ 11.02.13;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@5079205 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV FD 18.12.15 Erfassung auf Farbebene
+      BEDAV FD 31.01.17 Ticket #788 "Item No. 2"
+    }
+    END.
+  }
+}
+

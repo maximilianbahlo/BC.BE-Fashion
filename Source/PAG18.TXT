@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -91,6 +91,38 @@
                                  CalcGLAccWhereUsed@1000 : Codeunit 100;
                                BEGIN
                                  CalcGLAccWhereUsed.CheckGLAcc("No.");
+                               END;
+                                }
+      { 5157802 ;2   ;Action    ;
+                      CaptionML=[DEU=Posten inkl. &Restbetrag;
+                                 ENU=Entries incl. &Rem. Amount];
+                      RunObject=Page 5157858;
+                      RunPageView=SORTING(G/L Account No.,Posting Date);
+                      RunPageLink=G/L Account No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=OverdueEntries;
+                      PromotedCategory=Process }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Offene Sachposten;
+                                 ENU=Open G/L Accounts];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=LedgerEntries;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OpenGLAccounts@5157802 : Page 5157860;
+                                 GLAcc@5157803 : Record 15;
+                               BEGIN
+                                 // gbedv GLOE ------------------------------------------------ BEGIN
+                                 CLEAR(OpenGLAccounts);
+                                 GLAcc.SETRANGE("No.","No.");
+                                 GLAcc.SETRANGE("Build Open Entries",TRUE);
+                                 IF GLAcc.FINDFIRST THEN;
+                                 GLAcc.RESET;
+
+                                 OpenGLAccounts.SETRECORD(GLAcc);
+                                 OpenGLAccounts.RUN;
+                                 // gbedv GLOE ------------------------------------------------ END
                                END;
                                 }
       { 118     ;1   ;ActionGroup;
@@ -308,6 +340,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  25.09.14   - New Action added
+      -----------------------------------------------------
+    }
     END.
   }
 }

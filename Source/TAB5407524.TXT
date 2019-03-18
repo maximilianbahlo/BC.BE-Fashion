@@ -1,0 +1,124 @@
+﻿OBJECT Table 5407524 Document Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,Search;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Belegsuche;
+               ENU=Document Search];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Auftrag,Warenausgang,Geb. Warenausgang,Geb. Lieferung,Rechnung,Geb. Rechnung,Gutschrift,Geb. Gutschrift,Arch. Auftrag,Bestellung,Wareneingang,Geb. Wareneingang,EK-Lieferungt,EK-Rechnung,Geb. EK-Rechnung,EK-Gutschrift,Geb. EK-Gutschrift,Arch. Bestellung,Avis,Geb. Avis,Lageravis,Mängelliste,Pakete,Archivierte Pakete,VK-Reklamation,Geb. VK-Reklamation,EK Reklamation,Geb. EK Reklamation";
+                                                                    ENU=" ,Sales Order,Whse. Shipment,Posted Whse. Shipment,Sales Shipment,Sales Invoice,Posted Sales Invoice,Cr. Memo,Posted Cr. Memo,Arch. Sales Order,Purch. Order,Whse. Receipt,Posted Whse. Receipt,Purch. Receipt,Purch. Invoice,Posted Purch. Invoice,Purch. Cr. Memo,Posted Purch. Cr. Memo,Arch. Purch. Order,Advice,Posted Advice,Sanction,Package,Package Archive,Sales Return Order,Posted Sales Return Order,Purchase Return Order,Posted Purchase Return Order"];
+                                                   OptionString=[ ,Sales Order,Whse. Shipment,Posted Whse. Shipment,Sales Shipment,Invoice,Posted Invoice,Cr. Memo,Posted Cr. Memo,Arch. Sales Order,Purch. Order,Whse. Receipt,Posted Whse. Receipt,Purch. Receipt,Purch. Invoice,Posted Purch. Invoice,Purch. Cr. Memo,Posted Purch. Cr. Memo,Arch. Purch. Order,Advice,Posted Advice,Adviced Order,Sanction,Package,Package Archive,Sales Return Order,Posted Sales Return Order,Purchase Return Order,Posted Purchase Return Order] }
+    { 4   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+    { 5   ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type] }
+    { 6   ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10 }
+    { 7   ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 8   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Auftragsnr./Bestellnr.;
+                                                              ENU=Order No.] }
+    { 11  ;   ;Destination Type    ;Option        ;CaptionML=[DEU=Für Art;
+                                                              ENU=Destination Type];
+                                                   OptionString=[ ,Customer,Vendor] }
+    { 12  ;   ;Destination No.     ;Code20        ;TableRelation=IF (Destination Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Destination Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Für Nr.;
+                                                              ENU=Destination No.] }
+    { 13  ;   ;Destination Name    ;Text50        ;CaptionML=[DEU=Für Name;
+                                                              ENU=Destination Name] }
+    { 14  ;   ;Attached To Entry No.;Integer      ;CaptionML=[DEU=Zugeordnet zu Lfd. Nr.;
+                                                              ENU=Attached To Entry No.] }
+    { 15  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 16  ;   ;Originally Searched ;Boolean       ;CaptionML=[DEU=Ursprgl. gesucht;
+                                                              ENU=Originally Searched] }
+    { 100 ;   ;Origin Qty.         ;Decimal       ;CaptionML=[DEU=Ursprungsmenge;
+                                                              ENU=Origin Qty.];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 101 ;   ;Outstanding Qty.    ;Decimal       ;CaptionML=[DEU=Restmenge;
+                                                              ENU=Outstanding Qty.];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 102 ;   ;Qty. Shipped        ;Decimal       ;CaptionML=[DEU=Menge geliefert;
+                                                              ENU=Qty. Shipped];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 103 ;   ;Qty. Invoiced       ;Decimal       ;CaptionML=[DEU=Menge fakturiert;
+                                                              ENU=Qty. Invoiced];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes }
+    { 1000;   ;Document No. Filter ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Belegnr. Filter;
+                                                              ENU=Document No. Filter] }
+    { 1001;   ;Document Date Filter;Text30        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Belegdatum Filter;
+                                                              ENU=Document Date Filter] }
+    { 1002;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort Filter;
+                                                              ENU=Location Filter] }
+    { 1003;   ;Item No. Filter     ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr. Filter;
+                                                              ENU=Item No. Filter] }
+    { 1004;   ;Customer No. Filter ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitornr. Filter;
+                                                              ENU=Customer No. Filter] }
+    { 1005;   ;Season Filter       ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Season;
+                                                   CaptionML=[DEU=Saison Filter;
+                                                              ENU=Season Filter] }
+    { 1006;   ;Vendor No. Filter   ;Code35        ;FieldClass=FlowFilter;
+                                                   TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditornr. Filter;
+                                                              ENU=Vendor No. Filter] }
+    { 1007;   ;External Document No. Filter;Code20;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Externe Belegnr. Filter;
+                                                              ENU=External Document No. Filter] }
+    { 1008;   ;Vendor Shipment No. Filter;Code20  ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Kred.-Lieferungsnr. Filter }
+    { 1009;   ;Vendor Invoice No. Filter;Code20   ;FieldClass=FlowFilter;
+                                                   CaptionML=DEU=Kred.-Rechnungsnr. Filter }
+    { 1010;   ;Starting Level      ;Option        ;CaptionML=[DEU=Startebene;
+                                                              ENU=Starting Level];
+                                                   OptionCaptionML=[DEU=" ,Auftrag,Warenausgang,Geb. Warenausgang,Rechnung,Geb. Rechnung,Reklamation,Geb. Reklamation,Gutschrift,Geb. Gutschrift";
+                                                                    ENU=" ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo"];
+                                                   OptionString=[ ,Order,Whse. Shipment,Posted W. Shipment,Invoice,Posted Invoice,Return Order,Posted Return Order,Cr. Memo,Posted Cr. Memo] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Entry No.                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

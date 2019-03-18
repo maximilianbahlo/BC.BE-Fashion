@@ -1,0 +1,3087 @@
+﻿OBJECT Report 5079316 Print Inventory Inform. Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ausdruck Bestandsanzeige Matrix;
+               ENU=Print Inventory Inform. Matrix];
+  }
+  DATASET
+  {
+    { 5444;    ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               FirstSizeRun_G := TRUE;
+
+                               TempInventoryMatrix_GT.RESET;
+                               //!!TempInventoryMatrix_GT.SETCURRENTKEY("Item No.",Colour,"Size Run","Item Category Code");
+                               TempInventoryMatrixTest_GT.RESET;
+                               //!!TempInventoryMatrixTest_GT.SETCURRENTKEY("Item No.",Colour,"Size Run","Item Category Code");
+
+                               Integer.SETRANGE(Number,1,TempInventoryMatrix_GT.COUNT);
+                               First_G := TRUE;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ColAss_LT@1117300001 : Record 5079216;
+                                  Colours_LT@1117300002 : Record 5079215;
+                                  Vendor_LT@1117300003 : Record 23;
+                                BEGIN
+                                  IF First_G THEN BEGIN
+                                    TempInventoryMatrix_GT.FIND('-');
+                                    First_G := FALSE;
+                                  END ELSE
+                                    TempInventoryMatrix_GT.NEXT;
+
+                                  IF TempInventoryMatrix_GT."Line Type" = TempInventoryMatrix_GT."Line Type"::Size THEN BEGIN
+                                    NewSizeRun_G := TRUE;
+                                    TempInventoryMatrixTest_GT.GET(TempInventoryMatrix_GT."Line No.");
+                                  END ELSE BEGIN
+                                    NewSizeRun_G := FALSE;
+                                  END;
+
+                                  Item_GT.GET(TempInventoryMatrix_GT."Item No.");
+                                  VendorItemNo_G := Item_GT."Vendor Item No.";
+                                  Description_G := Item_GT.Description;
+
+                                  IF ColAss_LT.GET(TempInventoryMatrix_GT."Item No.",TempInventoryMatrix_GT.Colour) THEN BEGIN
+                                    IF Colours_LT.GET(ColAss_LT."Statistic Colour Code") THEN
+                                      ColourText_G := Colours_LT.Description
+                                    ELSE
+                                      ColourText_G := '';
+                                  END ELSE BEGIN
+                                    ColourText_G := '';
+                                  END;
+
+                                  Vendor_LT.GET(Item_GT."Vendor No.");
+                                  VendorNo_G := Vendor_LT."No.";
+                                  VendorName_G := Vendor_LT.Name;
+
+                                  IF ItemCat_GT.GET(Item_GT."Item Category Code") THEN;
+
+                                  IF (TempInventoryMatrix_GT."Location Code" = '') AND
+                                     (TempInventoryMatrix_GT."Line Type" <> TempInventoryMatrix_GT."Line Type"::Size)
+                                  THEN
+                                    SumText_G := Text5079200_G
+                                  ELSE
+                                    SumText_G := '';
+                                END;
+                                 }
+
+    { 1117300000;1;Column;COMPANYNAME        ;
+               SourceExpr=COMPANYNAME }
+
+    { 1117300049;1;Column;WORKDATE           ;
+               SourceExpr=WORKDATE }
+
+    { 1117300051;1;Column;USERID             ;
+               SourceExpr=USERID }
+
+    { 1117300053;1;Column;CurrReport_PAGENO  ;
+               SourceExpr=CurrReport.PAGENO }
+
+    { 1117300044;1;Column;VendorItemNo_G     ;
+               SourceExpr=VendorItemNo_G }
+
+    { 63000;1  ;Column  ;Item_GTNo2          ;
+               SourceExpr=Item_GT."No. 2" }
+
+    { 1117300007;1;Column;Item_GT_Brand      ;
+               SourceExpr=Item_GT.Brand }
+
+    { 1117300015;1;Column;Item_GT__Unit_Price_;
+               SourceExpr=Item_GT."Unit Price" }
+
+    { 1117300019;1;Column;ItemCat_GT_Code_________ItemCat_GT_Description;
+               SourceExpr=ItemCat_GT.Code + ' ' + ItemCat_GT.Description }
+
+    { 1117300073;1;Column;ColourSizeRun      ;
+               SourceExpr=TempInventoryMatrixTest_GT.Colour + '  ' + ColourText_G }
+
+    { 1117300074;1;Column;LocationCode       ;
+               SourceExpr=TempInventoryMatrixTest_GT."Location Code" }
+
+    { 1117300075;1;Column;Size1              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 1" }
+
+    { 1117300076;1;Column;Size2              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 2" }
+
+    { 1117300077;1;Column;Size3              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 3" }
+
+    { 1117300078;1;Column;Size4              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 4" }
+
+    { 1117300079;1;Column;Size5              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 5" }
+
+    { 1117300080;1;Column;Size6              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 6" }
+
+    { 1117300081;1;Column;Size7              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 7" }
+
+    { 1117300082;1;Column;Size8              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 8" }
+
+    { 1117300083;1;Column;Size9              ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 9" }
+
+    { 1117300084;1;Column;Size10             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 10" }
+
+    { 1117300085;1;Column;Size11             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 14" }
+
+    { 1117300086;1;Column;Size12             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 15" }
+
+    { 1117300087;1;Column;Size13             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 16" }
+
+    { 1117300088;1;Column;Size14             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 17" }
+
+    { 1117300089;1;Column;Size15             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 18" }
+
+    { 1117300090;1;Column;Size16             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 19" }
+
+    { 1117300091;1;Column;Size17             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 20" }
+
+    { 1117300092;1;Column;Size18             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 18" }
+
+    { 1117300093;1;Column;Size19             ;
+               SourceExpr=TempInventoryMatrixTest_GT."Field 19" }
+
+    { 1117300094;1;Column;Size20             ;
+               SourceExpr=TempInventoryMatrix_GT."Field 20" }
+
+    { 1117300005;1;Column;Size20_Control1117300005;
+               SourceExpr=TempInventoryMatrix_GT."Field 20" }
+
+    { 1117300023;1;Column;Size19_Control1117300023;
+               SourceExpr=TempInventoryMatrix_GT."Field 19" }
+
+    { 1117300025;1;Column;Size18_Control1117300025;
+               SourceExpr=TempInventoryMatrix_GT."Field 18" }
+
+    { 1117300027;1;Column;Size17_Control1117300027;
+               SourceExpr=TempInventoryMatrix_GT."Field 17" }
+
+    { 1117300029;1;Column;Size16_Control1117300029;
+               SourceExpr=TempInventoryMatrix_GT."Field 16" }
+
+    { 1117300031;1;Column;Size15_Control1117300031;
+               SourceExpr=TempInventoryMatrix_GT."Field 15" }
+
+    { 1117300033;1;Column;Size14_Control1117300033;
+               SourceExpr=TempInventoryMatrix_GT."Field 14" }
+
+    { 1117300035;1;Column;Size13_Control1117300035;
+               SourceExpr=TempInventoryMatrix_GT."Field 13" }
+
+    { 1117300037;1;Column;Size12_Control1117300037;
+               SourceExpr=TempInventoryMatrix_GT."Field 12" }
+
+    { 1117300039;1;Column;Size11_Control1117300039;
+               SourceExpr=TempInventoryMatrix_GT."Field 11" }
+
+    { 1117300041;1;Column;Size10_Control1117300041;
+               SourceExpr=TempInventoryMatrix_GT."Field 10" }
+
+    { 1117300043;1;Column;Size9_Control1117300043;
+               SourceExpr=TempInventoryMatrix_GT."Field 9" }
+
+    { 1117300047;1;Column;Size8_Control1117300047;
+               SourceExpr=TempInventoryMatrix_GT."Field 8" }
+
+    { 1117300056;1;Column;Size7_Control1117300056;
+               SourceExpr=TempInventoryMatrix_GT."Field 7" }
+
+    { 1117300057;1;Column;Size6_Control1117300057;
+               SourceExpr=TempInventoryMatrix_GT."Field 6" }
+
+    { 1117300060;1;Column;Size5_Control1117300060;
+               SourceExpr=TempInventoryMatrix_GT."Field 5" }
+
+    { 1117300061;1;Column;Size4_Control1117300061;
+               SourceExpr=TempInventoryMatrix_GT."Field 4" }
+
+    { 1117300062;1;Column;Size3_Control1117300062;
+               SourceExpr=TempInventoryMatrix_GT."Field 3" }
+
+    { 1117300063;1;Column;Size2_Control1117300063;
+               SourceExpr=TempInventoryMatrix_GT."Field 2" }
+
+    { 1117300064;1;Column;Size1_Control1117300064;
+               SourceExpr=TempInventoryMatrix_GT."Field 1" }
+
+    { 1117300066;1;Column;ColourSizeRun_Control1117300066;
+               SourceExpr=TempInventoryMatrix_GT.Colour + '  ' + ColourText_G }
+
+    { 1117300067;1;Column;LocationCode_Control1117300067;
+               SourceExpr=TempInventoryMatrix_GT."Location Code" }
+
+    { 1117300003;1;Column;TempInventoryMatrix_GT__Size_Run_;
+               SourceExpr=TempInventoryMatrix_GT."Size Run" }
+
+    { 1117300002;1;Column;LineType           ;
+               OptionCaptionML=[DEU=Größe,Bestand,Verkauf,Order,Transit,Einkauf,Auftrag, ,Verfügbar,Frei verfügbar,Sollbestand,Sollbestand neu;
+                                ENU=Size,Inventory,Sale,Purch. Order,Transit,Purchase,Sales Order, ,Available,Free Available,Keep on Stock,Keep on Stock new];
+               OptionString=<Size,Inventory,Sale,Purch. Order,Transit,Purchase,Sales Order, ,Available,Free Available,Keep on Stock,Keep on Stock new>;
+               SourceExpr=TempInventoryMatrix_GT."Line Type" }
+
+    { 1117300004;1;Column;Size1_Control1117300004;
+               SourceExpr=TempInventoryMatrix_GT."Field 1" }
+
+    { 1117300006;1;Column;Size2_Control1117300006;
+               SourceExpr=TempInventoryMatrix_GT."Field 2" }
+
+    { 1117300008;1;Column;Size3_Control1117300008;
+               SourceExpr=TempInventoryMatrix_GT."Field 3" }
+
+    { 1117300010;1;Column;Size4_Control1117300010;
+               SourceExpr=TempInventoryMatrix_GT."Field 4" }
+
+    { 1117300012;1;Column;Size5_Control1117300012;
+               SourceExpr=TempInventoryMatrix_GT."Field 5" }
+
+    { 1117300014;1;Column;Size6_Control1117300014;
+               SourceExpr=TempInventoryMatrix_GT."Field 6" }
+
+    { 1117300016;1;Column;Size7_Control1117300016;
+               SourceExpr=TempInventoryMatrix_GT."Field 7" }
+
+    { 1117300018;1;Column;Size8_Control1117300018;
+               SourceExpr=TempInventoryMatrix_GT."Field 8" }
+
+    { 1117300020;1;Column;Size9_Control1117300020;
+               SourceExpr=TempInventoryMatrix_GT."Field 9" }
+
+    { 1117300022;1;Column;Size10_Control1117300022;
+               SourceExpr=TempInventoryMatrix_GT."Field 10" }
+
+    { 1117300024;1;Column;Size11_Control1117300024;
+               SourceExpr=TempInventoryMatrix_GT."Field 11" }
+
+    { 1117300026;1;Column;Size12_Control1117300026;
+               SourceExpr=TempInventoryMatrix_GT."Field 12" }
+
+    { 1117300028;1;Column;Size13_Control1117300028;
+               SourceExpr=TempInventoryMatrix_GT."Field 13" }
+
+    { 1117300030;1;Column;Size14_Control1117300030;
+               SourceExpr=TempInventoryMatrix_GT."Field 14" }
+
+    { 1117300032;1;Column;Size15_Control1117300032;
+               SourceExpr=TempInventoryMatrix_GT."Field 15" }
+
+    { 1117300034;1;Column;Size16_Control1117300034;
+               SourceExpr=TempInventoryMatrix_GT."Field 16" }
+
+    { 1117300036;1;Column;Size17_Control1117300036;
+               SourceExpr=TempInventoryMatrix_GT."Field 17" }
+
+    { 1117300038;1;Column;Size18_Control1117300038;
+               SourceExpr=TempInventoryMatrix_GT."Field 18" }
+
+    { 1117300040;1;Column;Size19_Control1117300040;
+               SourceExpr=TempInventoryMatrix_GT."Field 19" }
+
+    { 1117300042;1;Column;Size20_Control1117300042;
+               SourceExpr=TempInventoryMatrix_GT."Field 20" }
+
+    { 1117300102;1;Column;LocationCode_Control1117300102;
+               SourceExpr=TempInventoryMatrix_GT."Location Code" }
+
+    { 1117300068;1;Column;SumText_G          ;
+               SourceExpr=SumText_G }
+
+    { 1117300070;1;Column;TempInventoryMatrix_GT__Total_Quantity_;
+               DecimalPlaces=0:0;
+               SourceExpr=TempInventoryMatrix_GT."Total Quantity" }
+
+    { 1117300065;1;Column;BEDAV_Microsoft_Dynamics_NAV_FashionCaption;
+               SourceExpr=BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl }
+
+    { 1117300071;1;Column;Sample_ReportingCaption;
+               SourceExpr=Sample_ReportingCaptionLbl }
+
+    { 1117300072;1;Column;Item_InfomatrixCaption;
+               SourceExpr=Item_InfomatrixCaptionLbl }
+
+    { 1117300095;1;Column;Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_Caption;
+               SourceExpr=Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_CaptionLbl }
+
+    { 1117300096;1;Column;Grouped_by_Item_Variant_and_LocationCaption;
+               SourceExpr=Grouped_by_Item_Variant_and_LocationCaptionLbl }
+
+    { 1117300055;1;Column;Item_InfomatrixCaption_Control1117300055;
+               SourceExpr=Item_InfomatrixCaption_Control1117300055Lbl }
+
+    { 1117300048;1;Column;Company_Caption    ;
+               SourceExpr=Company_CaptionLbl }
+
+    { 1117300050;1;Column;DateCaption        ;
+               SourceExpr=DateCaptionLbl }
+
+    { 1117300052;1;Column;UserCaption        ;
+               SourceExpr=UserCaptionLbl }
+
+    { 1117300054;1;Column;PageCaption        ;
+               SourceExpr=PageCaptionLbl }
+
+    { 1117300001;1;Column;ItemCaption        ;
+               SourceExpr=ItemCaptionLbl }
+
+    { 1117300009;1;Column;BrandCaption       ;
+               SourceExpr=BrandCaptionLbl }
+
+    { 1117300017;1;Column;Unit_PriceCaption  ;
+               SourceExpr=Unit_PriceCaptionLbl }
+
+    { 1117300021;1;Column;Item_CategoryCaption;
+               SourceExpr=Item_CategoryCaptionLbl }
+
+    { 1117300097;1;Column;Total_QuantityCaption;
+               SourceExpr=Total_QuantityCaptionLbl }
+
+    { 1117300098;1;Column;Line_TypeCaption   ;
+               SourceExpr=Line_TypeCaptionLbl }
+
+    { 1117300099;1;Column;Vend_____House_ColourCaption;
+               SourceExpr=Vend_____House_ColourCaptionLbl }
+
+    { 1117300100;1;Column;LocationCaption    ;
+               SourceExpr=LocationCaptionLbl }
+
+    { 7272;1   ;Column  ;Integer_Number      ;
+               SourceExpr=Number }
+
+    { 63001;1  ;Column  ;TempInventoryMatrix_GTLineType;
+               SourceExpr=TempInventoryMatrix_GT."Line Type" }
+
+    { 63002;1  ;Column  ;ItemNoCaption       ;
+               SourceExpr=ItemNoCaption }
+
+    { 63003;1  ;Column  ;ColourCaption       ;
+               SourceExpr=ColourCaption }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Item_GT@1117300008 : Record 27;
+      ItemCat_GT@1117300009 : Record 5722;
+      VendorItemNo_G@1117300001 : Code[50];
+      Description_G@1117300002 : Text[50];
+      ColourText_G@1117300003 : Text[50];
+      NewSizeRun_G@1117300005 : Boolean;
+      VendorNo_G@1117300006 : Code[20];
+      VendorName_G@1117300007 : Text[50];
+      FirstSizeRun_G@1117300010 : Boolean;
+      TempInventoryMatrix_GT@1117300011 : TEMPORARY Record 5079315;
+      TempInventoryMatrixTest_GT@1117300012 : TEMPORARY Record 5079315;
+      First_G@1117300013 : Boolean;
+      LineFilter_G@1117300014 : Code[250];
+      Text5079200_G@1117300015 : TextConst 'DEU=Summe;ENU=Sum';
+      SumText_G@1117300016 : Text[30];
+      ColourFilterText_G@1117300018 : Text[30];
+      SizeRunFilterText_G@1117300017 : Text[30];
+      BEDAV_Microsoft_Dynamics_NAV_FashionCaptionLbl@1192193040 : TextConst 'DEU=BEDAV Microsoft Dynamics NAV Fashion;ENU=BEDAV Microsoft Dynamics NAV Fashion';
+      Sample_ReportingCaptionLbl@1111481217 : TextConst 'DEU=Musterauswertung;ENU=Sample Reporting';
+      Item_InfomatrixCaptionLbl@1120592117 : TextConst 'DEU=Artikelinfomatrix;ENU=Item Infomatrix';
+      Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_CaptionLbl@1142015467 : TextConst 'DEU=Anzeige von Bestand, Einkauf, Verkauf, Auftrag und Bestellung für die einzelne Größen eines Artikels.;ENU=Shows Inventory, Purchase, Sale, Sales Order and Purchase Order for all sizes of an item.';
+      Grouped_by_Item_Variant_and_LocationCaptionLbl@1125817643 : TextConst 'DEU=Gruppiert nach Artikelvariante und Filiale;ENU=Grouped by Item Variant and Location';
+      Item_InfomatrixCaption_Control1117300055Lbl@1159184216 : TextConst 'DEU=Artikelinfomatrix;ENU=Item Infomatrix';
+      Company_CaptionLbl@1135133911 : TextConst 'DEU=Mandant:;ENU=Company:';
+      DateCaptionLbl@1117640051 : TextConst 'DEU=Datum;ENU=Date';
+      UserCaptionLbl@1152447038 : TextConst 'DEU=Benutzer;ENU=User';
+      PageCaptionLbl@1133106911 : TextConst 'DEU=Seite;ENU=Page';
+      ItemCaptionLbl@1179215002 : TextConst 'DEU=Artikel;ENU=Item';
+      BrandCaptionLbl@1167431277 : TextConst 'DEU=Marke;ENU=Brand';
+      Unit_PriceCaptionLbl@1160462557 : TextConst 'DEU=VK Preis;ENU=Unit Price';
+      Item_CategoryCaptionLbl@1151658230 : TextConst 'DEU=Warengruppe;ENU=Item Category';
+      Total_QuantityCaptionLbl@1141399484 : TextConst 'DEU=Ges.-Menge;ENU=Total Quantity';
+      Line_TypeCaptionLbl@1160066541 : TextConst 'DEU=Zeilenart;ENU=Line Type';
+      Vend_____House_ColourCaptionLbl@1129848230 : TextConst 'DEU=Lief.- / Haus-Farbe;ENU=Vend.- / House-Colour';
+      LocationCaptionLbl@1189827154 : TextConst 'DEU=Lagerort;ENU=Location';
+      ItemNoCaption@63000 : TextConst 'DEU=Artikelnr.;ENU=Item No.';
+      ColourCaption@63001 : TextConst 'DEU=Farbe;ENU=Colour';
+
+    PROCEDURE TypeToShow@1117300000(LineFilter_P@1117300000 : Code[250];ColourFilterText_P@1117300002 : Text[30];SizeRunFilterText_P@1117300001 : Text[30]);
+    BEGIN
+      LineFilter_G := LineFilter_P;
+      ColourFilterText_G := ColourFilterText_P;
+      SizeRunFilterText_G := SizeRunFilterText_P;
+    END;
+
+    PROCEDURE FillInventoryMatrixTable@1117300001(VAR InventoryMatrix_PT@1117300000 : Record 5079315);
+    BEGIN
+      TempInventoryMatrix_GT.RESET;
+      TempInventoryMatrix_GT.DELETEALL;
+      TempInventoryMatrixTest_GT.RESET;
+      TempInventoryMatrixTest_GT.DELETEALL;
+
+      InventoryMatrix_PT.RESET;
+      InventoryMatrix_PT.SETFILTER("Line Type",LineFilter_G);
+      InventoryMatrix_PT.SETFILTER("Size Run",SizeRunFilterText_G);
+      InventoryMatrix_PT.SETFILTER(Colour,ColourFilterText_G);
+      InventoryMatrix_PT.SETFILTER("Line Type", '<>%1',InventoryMatrix_PT."Line Type"::" ");
+      //InventoryMatrix_PT.setfilter("Line Type",'<>%1',InventoryMatrix_PT."Line Type" :: Size);
+      IF InventoryMatrix_PT.FIND('-') THEN
+        REPEAT
+          TempInventoryMatrix_GT.INIT;
+          TempInventoryMatrix_GT.TRANSFERFIELDS(InventoryMatrix_PT);
+          TempInventoryMatrix_GT.INSERT;
+          TempInventoryMatrixTest_GT.INIT;
+          TempInventoryMatrixTest_GT.TRANSFERFIELDS(InventoryMatrix_PT);
+          TempInventoryMatrixTest_GT.INSERT;
+        UNTIL InventoryMatrix_PT.NEXT = 0;
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>d911f7be-831d-43f5-b31f-4b0efa2d3855</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="COMPANYNAME">
+          <DataField>COMPANYNAME</DataField>
+        </Field>
+        <Field Name="WORKDATE">
+          <DataField>WORKDATE</DataField>
+        </Field>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
+        </Field>
+        <Field Name="CurrReport_PAGENO">
+          <DataField>CurrReport_PAGENO</DataField>
+        </Field>
+        <Field Name="VendorItemNo_G">
+          <DataField>VendorItemNo_G</DataField>
+        </Field>
+        <Field Name="Item_GTNo2">
+          <DataField>Item_GTNo2</DataField>
+        </Field>
+        <Field Name="Item_GT_Brand">
+          <DataField>Item_GT_Brand</DataField>
+        </Field>
+        <Field Name="Item_GT__Unit_Price_">
+          <DataField>Item_GT__Unit_Price_</DataField>
+        </Field>
+        <Field Name="Item_GT__Unit_Price_Format">
+          <DataField>Item_GT__Unit_Price_Format</DataField>
+        </Field>
+        <Field Name="ItemCat_GT_Code_________ItemCat_GT_Description">
+          <DataField>ItemCat_GT_Code_________ItemCat_GT_Description</DataField>
+        </Field>
+        <Field Name="ColourSizeRun">
+          <DataField>ColourSizeRun</DataField>
+        </Field>
+        <Field Name="LocationCode">
+          <DataField>LocationCode</DataField>
+        </Field>
+        <Field Name="Size1">
+          <DataField>Size1</DataField>
+        </Field>
+        <Field Name="Size2">
+          <DataField>Size2</DataField>
+        </Field>
+        <Field Name="Size3">
+          <DataField>Size3</DataField>
+        </Field>
+        <Field Name="Size4">
+          <DataField>Size4</DataField>
+        </Field>
+        <Field Name="Size5">
+          <DataField>Size5</DataField>
+        </Field>
+        <Field Name="Size6">
+          <DataField>Size6</DataField>
+        </Field>
+        <Field Name="Size7">
+          <DataField>Size7</DataField>
+        </Field>
+        <Field Name="Size8">
+          <DataField>Size8</DataField>
+        </Field>
+        <Field Name="Size9">
+          <DataField>Size9</DataField>
+        </Field>
+        <Field Name="Size10">
+          <DataField>Size10</DataField>
+        </Field>
+        <Field Name="Size11">
+          <DataField>Size11</DataField>
+        </Field>
+        <Field Name="Size12">
+          <DataField>Size12</DataField>
+        </Field>
+        <Field Name="Size13">
+          <DataField>Size13</DataField>
+        </Field>
+        <Field Name="Size14">
+          <DataField>Size14</DataField>
+        </Field>
+        <Field Name="Size15">
+          <DataField>Size15</DataField>
+        </Field>
+        <Field Name="Size16">
+          <DataField>Size16</DataField>
+        </Field>
+        <Field Name="Size17">
+          <DataField>Size17</DataField>
+        </Field>
+        <Field Name="Size18">
+          <DataField>Size18</DataField>
+        </Field>
+        <Field Name="Size19">
+          <DataField>Size19</DataField>
+        </Field>
+        <Field Name="Size20">
+          <DataField>Size20</DataField>
+        </Field>
+        <Field Name="Size20_Control1117300005">
+          <DataField>Size20_Control1117300005</DataField>
+        </Field>
+        <Field Name="Size19_Control1117300023">
+          <DataField>Size19_Control1117300023</DataField>
+        </Field>
+        <Field Name="Size18_Control1117300025">
+          <DataField>Size18_Control1117300025</DataField>
+        </Field>
+        <Field Name="Size17_Control1117300027">
+          <DataField>Size17_Control1117300027</DataField>
+        </Field>
+        <Field Name="Size16_Control1117300029">
+          <DataField>Size16_Control1117300029</DataField>
+        </Field>
+        <Field Name="Size15_Control1117300031">
+          <DataField>Size15_Control1117300031</DataField>
+        </Field>
+        <Field Name="Size14_Control1117300033">
+          <DataField>Size14_Control1117300033</DataField>
+        </Field>
+        <Field Name="Size13_Control1117300035">
+          <DataField>Size13_Control1117300035</DataField>
+        </Field>
+        <Field Name="Size12_Control1117300037">
+          <DataField>Size12_Control1117300037</DataField>
+        </Field>
+        <Field Name="Size11_Control1117300039">
+          <DataField>Size11_Control1117300039</DataField>
+        </Field>
+        <Field Name="Size10_Control1117300041">
+          <DataField>Size10_Control1117300041</DataField>
+        </Field>
+        <Field Name="Size9_Control1117300043">
+          <DataField>Size9_Control1117300043</DataField>
+        </Field>
+        <Field Name="Size8_Control1117300047">
+          <DataField>Size8_Control1117300047</DataField>
+        </Field>
+        <Field Name="Size7_Control1117300056">
+          <DataField>Size7_Control1117300056</DataField>
+        </Field>
+        <Field Name="Size6_Control1117300057">
+          <DataField>Size6_Control1117300057</DataField>
+        </Field>
+        <Field Name="Size5_Control1117300060">
+          <DataField>Size5_Control1117300060</DataField>
+        </Field>
+        <Field Name="Size4_Control1117300061">
+          <DataField>Size4_Control1117300061</DataField>
+        </Field>
+        <Field Name="Size3_Control1117300062">
+          <DataField>Size3_Control1117300062</DataField>
+        </Field>
+        <Field Name="Size2_Control1117300063">
+          <DataField>Size2_Control1117300063</DataField>
+        </Field>
+        <Field Name="Size1_Control1117300064">
+          <DataField>Size1_Control1117300064</DataField>
+        </Field>
+        <Field Name="ColourSizeRun_Control1117300066">
+          <DataField>ColourSizeRun_Control1117300066</DataField>
+        </Field>
+        <Field Name="LocationCode_Control1117300067">
+          <DataField>LocationCode_Control1117300067</DataField>
+        </Field>
+        <Field Name="TempInventoryMatrix_GT__Size_Run_">
+          <DataField>TempInventoryMatrix_GT__Size_Run_</DataField>
+        </Field>
+        <Field Name="LineType">
+          <DataField>LineType</DataField>
+        </Field>
+        <Field Name="Size1_Control1117300004">
+          <DataField>Size1_Control1117300004</DataField>
+        </Field>
+        <Field Name="Size2_Control1117300006">
+          <DataField>Size2_Control1117300006</DataField>
+        </Field>
+        <Field Name="Size3_Control1117300008">
+          <DataField>Size3_Control1117300008</DataField>
+        </Field>
+        <Field Name="Size4_Control1117300010">
+          <DataField>Size4_Control1117300010</DataField>
+        </Field>
+        <Field Name="Size5_Control1117300012">
+          <DataField>Size5_Control1117300012</DataField>
+        </Field>
+        <Field Name="Size6_Control1117300014">
+          <DataField>Size6_Control1117300014</DataField>
+        </Field>
+        <Field Name="Size7_Control1117300016">
+          <DataField>Size7_Control1117300016</DataField>
+        </Field>
+        <Field Name="Size8_Control1117300018">
+          <DataField>Size8_Control1117300018</DataField>
+        </Field>
+        <Field Name="Size9_Control1117300020">
+          <DataField>Size9_Control1117300020</DataField>
+        </Field>
+        <Field Name="Size10_Control1117300022">
+          <DataField>Size10_Control1117300022</DataField>
+        </Field>
+        <Field Name="Size11_Control1117300024">
+          <DataField>Size11_Control1117300024</DataField>
+        </Field>
+        <Field Name="Size12_Control1117300026">
+          <DataField>Size12_Control1117300026</DataField>
+        </Field>
+        <Field Name="Size13_Control1117300028">
+          <DataField>Size13_Control1117300028</DataField>
+        </Field>
+        <Field Name="Size14_Control1117300030">
+          <DataField>Size14_Control1117300030</DataField>
+        </Field>
+        <Field Name="Size15_Control1117300032">
+          <DataField>Size15_Control1117300032</DataField>
+        </Field>
+        <Field Name="Size16_Control1117300034">
+          <DataField>Size16_Control1117300034</DataField>
+        </Field>
+        <Field Name="Size17_Control1117300036">
+          <DataField>Size17_Control1117300036</DataField>
+        </Field>
+        <Field Name="Size18_Control1117300038">
+          <DataField>Size18_Control1117300038</DataField>
+        </Field>
+        <Field Name="Size19_Control1117300040">
+          <DataField>Size19_Control1117300040</DataField>
+        </Field>
+        <Field Name="Size20_Control1117300042">
+          <DataField>Size20_Control1117300042</DataField>
+        </Field>
+        <Field Name="LocationCode_Control1117300102">
+          <DataField>LocationCode_Control1117300102</DataField>
+        </Field>
+        <Field Name="SumText_G">
+          <DataField>SumText_G</DataField>
+        </Field>
+        <Field Name="TempInventoryMatrix_GT__Total_Quantity_">
+          <DataField>TempInventoryMatrix_GT__Total_Quantity_</DataField>
+        </Field>
+        <Field Name="TempInventoryMatrix_GT__Total_Quantity_Format">
+          <DataField>TempInventoryMatrix_GT__Total_Quantity_Format</DataField>
+        </Field>
+        <Field Name="BEDAV_Microsoft_Dynamics_NAV_FashionCaption">
+          <DataField>BEDAV_Microsoft_Dynamics_NAV_FashionCaption</DataField>
+        </Field>
+        <Field Name="Sample_ReportingCaption">
+          <DataField>Sample_ReportingCaption</DataField>
+        </Field>
+        <Field Name="Item_InfomatrixCaption">
+          <DataField>Item_InfomatrixCaption</DataField>
+        </Field>
+        <Field Name="Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_Caption">
+          <DataField>Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_Caption</DataField>
+        </Field>
+        <Field Name="Grouped_by_Item_Variant_and_LocationCaption">
+          <DataField>Grouped_by_Item_Variant_and_LocationCaption</DataField>
+        </Field>
+        <Field Name="Item_InfomatrixCaption_Control1117300055">
+          <DataField>Item_InfomatrixCaption_Control1117300055</DataField>
+        </Field>
+        <Field Name="Company_Caption">
+          <DataField>Company_Caption</DataField>
+        </Field>
+        <Field Name="DateCaption">
+          <DataField>DateCaption</DataField>
+        </Field>
+        <Field Name="UserCaption">
+          <DataField>UserCaption</DataField>
+        </Field>
+        <Field Name="PageCaption">
+          <DataField>PageCaption</DataField>
+        </Field>
+        <Field Name="ItemCaption">
+          <DataField>ItemCaption</DataField>
+        </Field>
+        <Field Name="BrandCaption">
+          <DataField>BrandCaption</DataField>
+        </Field>
+        <Field Name="Unit_PriceCaption">
+          <DataField>Unit_PriceCaption</DataField>
+        </Field>
+        <Field Name="Item_CategoryCaption">
+          <DataField>Item_CategoryCaption</DataField>
+        </Field>
+        <Field Name="Total_QuantityCaption">
+          <DataField>Total_QuantityCaption</DataField>
+        </Field>
+        <Field Name="Line_TypeCaption">
+          <DataField>Line_TypeCaption</DataField>
+        </Field>
+        <Field Name="Vend_____House_ColourCaption">
+          <DataField>Vend_____House_ColourCaption</DataField>
+        </Field>
+        <Field Name="LocationCaption">
+          <DataField>LocationCaption</DataField>
+        </Field>
+        <Field Name="Integer_Number">
+          <DataField>Integer_Number</DataField>
+        </Field>
+        <Field Name="TempInventoryMatrix_GTLineType">
+          <DataField>TempInventoryMatrix_GTLineType</DataField>
+        </Field>
+        <Field Name="ItemNoCaption">
+          <DataField>ItemNoCaption</DataField>
+        </Field>
+        <Field Name="ColourCaption">
+          <DataField>ColourCaption</DataField>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSet</rd:DataSetName>
+        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
+        <rd:TableName>Result</rd:TableName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Textbox Name="BrandCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!BrandCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Height>0.423cm</Height>
+            <Width>2.1cm</Width>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Item_GT__Unit_Price_">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Item_GT__Unit_Price_.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <Format>=First(Fields!Item_GT__Unit_Price_Format.Value)</Format>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.23cm</Top>
+            <Left>14.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.4cm</Width>
+            <ZIndex>1</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Unit_PriceCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Unit_PriceCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.23cm</Top>
+            <Left>12.3cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.95cm</Width>
+            <ZIndex>2</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="ItemCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!ItemCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.23cm</Top>
+            <Height>0.423cm</Height>
+            <Width>2.1cm</Width>
+            <ZIndex>3</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="VendorItemNo_G">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!VendorItemNo_G.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.23cm</Top>
+            <Left>2.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>6.3cm</Width>
+            <ZIndex>4</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Item_GT_Brand">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Item_GT_Brand.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Left>2.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>6.3cm</Width>
+            <ZIndex>5</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="ItemCat_GT_Code_________ItemCat_GT_Description">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!ItemCat_GT_Code_________ItemCat_GT_Description.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Left>14.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>3.6cm</Width>
+            <ZIndex>6</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Vend_____House_ColourCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!ItemNoCaption.Value, "DataSet_Result")</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.499cm</Top>
+            <Left>1.3675cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.42944cm</Width>
+            <ZIndex>7</ZIndex>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="LocationCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!LocationCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.499cm</Top>
+            <Height>0.423cm</Height>
+            <Width>1.33222cm</Width>
+            <ZIndex>8</ZIndex>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>1.35cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.1cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.4cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>3.3cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.7cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.9cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.05cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.75cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LocationCode_Control1117300102">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!LocationCode_Control1117300067.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!ItemCaption.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox4</rd:DefaultName>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="SumText_G">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!SumText_G.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Right</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LineType">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!LineType.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TempInventoryMatrix_GT__Total_Quantity_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!TempInventoryMatrix_GT__Total_Quantity_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Format>=Fields!TempInventoryMatrix_GT__Total_Quantity_Format.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size1_Control1117300004">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size1_Control1117300064.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size2_Control1117300006">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size2_Control1117300063.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size3_Control1117300008">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size3_Control1117300062.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size4_Control1117300010">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size4_Control1117300061.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size5_Control1117300012">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size5_Control1117300060.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size6_Control1117300014">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size6_Control1117300057.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size7_Control1117300016">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size7_Control1117300056.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size8_Control1117300018">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size8_Control1117300047.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size9_Control1117300020">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size9_Control1117300043.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size10_Control1117300022">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size10_Control1117300041.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size11_Control1117300024">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size11_Control1117300039.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size12_Control1117300026">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size12_Control1117300037.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size13_Control1117300028">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size13_Control1117300035.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size14_Control1117300030">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size14_Control1117300033.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size15_Control1117300032">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size15_Control1117300031.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size16_Control1117300034">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size16_Control1117300029.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size17_Control1117300036">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size17_Control1117300027.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size18_Control1117300038">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size18_Control1117300025.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size19_Control1117300040">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size19_Control1117300023.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size20_Control1117300042">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size20.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.423cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="LocationCode_Control1117300067">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!LocationCode_Control1117300067.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox5">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Item_GTNo2.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ColourSizeRun_Control1117300066">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!ColourSizeRun_Control1117300066.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TempInventoryMatrix_GT__Size_Run_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!TempInventoryMatrix_GT__Size_Run_.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox1">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size1_Control1117300064">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size1_Control1117300064.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size2_Control1117300063">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size2_Control1117300063.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size3_Control1117300062">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size3_Control1117300062.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size4_Control1117300061">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size4_Control1117300061.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size5_Control1117300060">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size5_Control1117300060.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size6_Control1117300057">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size6_Control1117300057.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size7_Control1117300056">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size7_Control1117300056.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size8_Control1117300047">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size8_Control1117300047.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size9_Control1117300043">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size9_Control1117300043.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size10_Control1117300041">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size10_Control1117300041.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size11_Control1117300039">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size11_Control1117300039.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size12_Control1117300037">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size12_Control1117300037.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size13_Control1117300035">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size13_Control1117300035.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size14_Control1117300033">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size14_Control1117300033.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size15_Control1117300031">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size15_Control1117300031.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                        <rd:Selected>true</rd:Selected>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size16_Control1117300029">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size16_Control1117300029.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size17_Control1117300027">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size17_Control1117300027.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size18_Control1117300025">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size18_Control1117300025.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size19_Control1117300023">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size19_Control1117300023.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>0.075cm</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Size20_Control1117300005">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Size20.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>0.075cm</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Table1_Details_Group">
+                    <DataElementName>Detail</DataElementName>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <Visibility>
+                        <Hidden>=IIF(Fields!SumText_G.Value&lt;&gt;"",false,true)</Hidden>
+                      </Visibility>
+                    </TablixMember>
+                    <TablixMember />
+                  </TablixMembers>
+                  <DataElementName>Detail_Collection</DataElementName>
+                  <DataElementOutput>Output</DataElementOutput>
+                  <KeepTogether>true</KeepTogether>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Top>5.922cm</Top>
+            <Height>0.846cm</Height>
+            <Width>29.35cm</Width>
+            <ZIndex>9</ZIndex>
+            <Style />
+          </Tablix>
+          <Textbox Name="Item_CategoryCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Item_CategoryCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>4.653cm</Top>
+            <Left>12.3cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.95cm</Width>
+            <ZIndex>10</ZIndex>
+            <Visibility>
+              <Hidden>true</Hidden>
+            </Visibility>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Total_QuantityCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Total_QuantityCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.499cm</Top>
+            <Left>5.2675cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.8cm</Width>
+            <ZIndex>11</ZIndex>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Line_TypeCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Line_TypeCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.499cm</Top>
+            <Left>3.9175cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.35cm</Width>
+            <ZIndex>12</ZIndex>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="PageCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!PageCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.807cm</Top>
+            <Left>25.35cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <ZIndex>13</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Shows_Inventory__Purchase__Sale__Sales_Order_and_Purchase_Order_for_all_sizes_of_an_item_Caption.Value)</Value>
+                    <Style>
+                      <FontSize>8pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.115cm</Top>
+            <Left>3.3cm</Left>
+            <Height>0.423cm</Height>
+            <Width>16.35cm</Width>
+            <ZIndex>14</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Grouped_by_Item_Variant_and_LocationCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Grouped_by_Item_Variant_and_LocationCaption.Value)</Value>
+                    <Style>
+                      <FontSize>8pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>2.538cm</Top>
+            <Left>3.3cm</Left>
+            <Height>0.423cm</Height>
+            <Width>16.35cm</Width>
+            <ZIndex>15</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Item_InfomatrixCaption_Control1117300055">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Item_InfomatrixCaption_Control1117300055.Value)</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Height>0.423cm</Height>
+            <Width>29.1cm</Width>
+            <ZIndex>16</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="BEDAV_Microsoft_Dynamics_NAV_FashionCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!BEDAV_Microsoft_Dynamics_NAV_FashionCaption.Value)</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.423cm</Top>
+            <Height>0.423cm</Height>
+            <Width>29.1cm</Width>
+            <ZIndex>17</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Sample_ReportingCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Sample_ReportingCaption.Value)</Value>
+                    <Style>
+                      <FontSize>9pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Center</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>0.846cm</Top>
+            <Height>0.423cm</Height>
+            <Width>29.1cm</Width>
+            <ZIndex>18</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Item_InfomatrixCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Item_InfomatrixCaption.Value)</Value>
+                    <Style>
+                      <FontSize>8pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>1.692cm</Top>
+            <Left>1.35cm</Left>
+            <Height>0.423cm</Height>
+            <Width>18.3cm</Width>
+            <ZIndex>19</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="COMPANYNAME">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!COMPANYNAME.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Left>2.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>6.3cm</Width>
+            <ZIndex>20</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="USERID">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!USERID.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.807cm</Top>
+            <Left>2.25cm</Left>
+            <Height>0.423cm</Height>
+            <Width>6.3cm</Width>
+            <ZIndex>21</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="UserCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!UserCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.807cm</Top>
+            <Height>0.423cm</Height>
+            <Width>2.1cm</Width>
+            <ZIndex>22</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="CurrReport_PAGENO">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!CurrReport_PAGENO.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.807cm</Top>
+            <Left>26.85cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.25cm</Width>
+            <ZIndex>23</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Company_Caption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!Company_Caption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Height>0.423cm</Height>
+            <Width>2.1cm</Width>
+            <ZIndex>24</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="WORKDATE">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!WORKDATE.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style>
+                  <TextAlign>Left</TextAlign>
+                </Style>
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Left>26.85cm</Left>
+            <Height>0.423cm</Height>
+            <Width>2.25cm</Width>
+            <ZIndex>25</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="DateCaption">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!DateCaption.Value)</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>3.384cm</Top>
+            <Left>25.35cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.5cm</Width>
+            <ZIndex>26</ZIndex>
+            <Style>
+              <VerticalAlign>Middle</VerticalAlign>
+            </Style>
+          </Textbox>
+          <Textbox Name="Vend_____House_ColourCaption2">
+            <KeepTogether>true</KeepTogether>
+            <Paragraphs>
+              <Paragraph>
+                <TextRuns>
+                  <TextRun>
+                    <Value EvaluationMode="Auto">=First(Fields!ColourCaption.Value, "DataSet_Result")</Value>
+                    <Style>
+                      <FontSize>7pt</FontSize>
+                      <FontWeight>Bold</FontWeight>
+                    </Style>
+                  </TextRun>
+                </TextRuns>
+                <Style />
+              </Paragraph>
+            </Paragraphs>
+            <Top>5.49547cm</Top>
+            <Left>2.8675cm</Left>
+            <Height>0.423cm</Height>
+            <Width>1.05cm</Width>
+            <ZIndex>27</ZIndex>
+            <Style>
+              <VerticalAlign>Bottom</VerticalAlign>
+            </Style>
+          </Textbox>
+        </ReportItems>
+        <Height>6.768cm</Height>
+        <Style />
+      </Body>
+      <Width>29.45cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>30.3cm</PageWidth>
+        <LeftMargin>0.5cm</LeftMargin>
+        <TopMargin>1.5cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>fb230438-fbd6-4f63-b74e-910df886ac78</rd:ReportID>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

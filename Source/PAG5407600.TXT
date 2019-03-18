@@ -1,0 +1,422 @@
+﻿OBJECT Page 5407600 HTTP Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=HTTP Einrichtung;
+               ENU=HTTP Setup];
+    InsertAllowed=Yes;
+    DeleteAllowed=Yes;
+    SourceTable=Table5407570;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 5079289;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079288;1;Group     ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 5079287;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079286;2;Field     ;
+                SourceExpr="Webchannel Description" }
+
+    { 5079285;2;Field     ;
+                SourceExpr="Max No.of http request channel" }
+
+    { 5079284;2;Field     ;
+                SourceExpr="HTTP-Request Url" }
+
+    { 5079283;2;Field     ;
+                SourceExpr="HTTP-Request User" }
+
+    { 5079282;2;Field     ;
+                SourceExpr="HTTP-Request Password" }
+
+    { 5079281;2;Field     ;
+                SourceExpr="HTTP-Request BasicAuth" }
+
+    { 5079280;2;Field     ;
+                SourceExpr="Send HTTP-Requests" }
+
+    { 5079279;2;Field     ;
+                SourceExpr="COMMIT Befor Send" }
+
+    { 5079278;2;Field     ;
+                SourceExpr="Sleep Time between requests" }
+
+    { 5079277;2;Field     ;
+                SourceExpr="Send Request by EasyLog Import" }
+
+    { 5079276;1;Group     ;
+                CaptionML=DEU=Request;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079275;2;Group     ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 5079274;3;Group     ;
+                CaptionML=DEU=Artikel;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079273;4;Field     ;
+                SourceExpr="Activate Item Request";
+                ShowCaption=No }
+
+    { 5079272;4;Field     ;
+                SourceExpr="Update Item Command";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+
+                ShowCaption=No }
+
+    { 5079271;4;Field     ;
+                SourceExpr="Update Item Command LU";
+                ShowCaption=No }
+
+    { 5079270;3;Group     ;
+                CaptionML=DEU=Bestand;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079269;4;Field     ;
+                SourceExpr="Activate Stock Request";
+                ShowCaption=No }
+
+    { 5079268;4;Field     ;
+                SourceExpr="Update Stock Command";
+                ShowCaption=No }
+
+    { 5079267;4;Field     ;
+                SourceExpr="Update Stock Command LU";
+                ShowCaption=No }
+
+    { 5079266;3;Group     ;
+                CaptionML=DEU=Bestand Dokumente;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079265;4;Field     ;
+                SourceExpr="Activate Stock Doc. Request";
+                ShowCaption=No }
+
+    { 5079264;4;Field     ;
+                SourceExpr="Update Stock Doc. Command";
+                ShowCaption=No }
+
+    { 5079263;4;Field     ;
+                SourceExpr="Update Stock Doc. Command LU";
+                ShowCaption=No }
+
+    { 5079262;3;Group     ;
+                CaptionML=DEU=Preise;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079261;4;Field     ;
+                SourceExpr="Activate Price Request";
+                ShowCaption=No }
+
+    { 5079260;4;Field     ;
+                SourceExpr="Update Price Command";
+                ShowCaption=No }
+
+    { 5079259;4;Field     ;
+                SourceExpr="Update Price Command LU";
+                ShowCaption=No }
+
+    { 5079258;3;Group     ;
+                CaptionML=DEU=Attribute;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079257;4;Field     ;
+                SourceExpr="Activate Dyn.Attribute Request";
+                ShowCaption=No }
+
+    { 5079256;4;Field     ;
+                SourceExpr="Update Dyn.Attribute Command";
+                ShowCaption=No }
+
+    { 5079255;4;Field     ;
+                SourceExpr="Update DynAttribute Command LU";
+                ShowCaption=No }
+
+    { 5079254;3;Group     ;
+                CaptionML=DEU=Freitext;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079253;4;Field     ;
+                SourceExpr="Activate Freetext Attr.Request";
+                ShowCaption=No }
+
+    { 5079252;4;Field     ;
+                SourceExpr="Update Freetext Attr. Command";
+                ShowCaption=No }
+
+    { 5079251;4;Field     ;
+                SourceExpr="Update FreetextAttr.Command LU";
+                ShowCaption=No }
+
+    { 5079250;3;Group     ;
+                CaptionML=DEU=Marken;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079249;4;Field     ;
+                SourceExpr="Activate Brand Request";
+                ShowCaption=No }
+
+    { 5079248;4;Field     ;
+                SourceExpr="Update Brand Command";
+                ShowCaption=No }
+
+    { 5079247;4;Field     ;
+                SourceExpr="Update Brand Command LU";
+                ShowCaption=No }
+
+    { 5079246;3;Group     ;
+                CaptionML=DEU=Storekategorie;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079245;4;Field     ;
+                SourceExpr="Activate StoreCategory Request";
+                ShowCaption=No }
+
+    { 5079244;4;Field     ;
+                SourceExpr="Update Store Category Command";
+                ShowCaption=No }
+
+    { 5079243;4;Field     ;
+                SourceExpr="Update Store Cat. Command LU";
+                ShowCaption=No }
+
+    { 5079242;3;Group     ;
+                CaptionML=DEU=Kontakt;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079241;4;Field     ;
+                SourceExpr="Activate Contact Request";
+                ShowCaption=No }
+
+    { 5079240;4;Field     ;
+                SourceExpr="Update Contact Command";
+                ShowCaption=No }
+
+    { 5079239;4;Field     ;
+                SourceExpr="Update Contact Command LU";
+                ShowCaption=No }
+
+    { 5079238;3;Group     ;
+                CaptionML=[DEU=Lagerort;
+                           ENU=Location];
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079237;4;Field     ;
+                SourceExpr="Activate Location Request";
+                ShowCaption=No }
+
+    { 5079236;4;Field     ;
+                SourceExpr="Update Location Command";
+                ShowCaption=No }
+
+    { 5079235;4;Field     ;
+                SourceExpr="Update Location Command LU";
+                ShowCaption=No }
+
+    { 5079234;3;Group     ;
+                CaptionML=[DEU=Webshopbeleg verarbeitet;
+                           ENU=Webshop Doc. Processed];
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079233;4;Field     ;
+                SourceExpr="Activate Web Doc Process Req.";
+                ShowCaption=No }
+
+    { 5079232;4;Field     ;
+                SourceExpr="Update Web Doc Process Command";
+                ShowCaption=No }
+
+    { 5079231;4;Field     ;
+                SourceExpr="Update Web Doc Process Com. LU";
+                ShowCaption=No }
+
+    { 5079230;3;Group     ;
+                CaptionML=DEU=Auftrag Storno;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079229;4;Field     ;
+                SourceExpr="Activate Sales Cancel Request";
+                ShowCaption=No }
+
+    { 5079228;4;Field     ;
+                SourceExpr="Update Sale Cancel Command";
+                ShowCaption=No }
+
+    { 5079227;4;Field     ;
+                SourceExpr="Update Sale Cancel Command LU";
+                ShowCaption=No }
+
+    { 5079226;3;Group     ;
+                CaptionML=DEU=Auftrag Storno Reset;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079225;4;Field     ;
+                SourceExpr="Activate SaleCancReset Request";
+                ShowCaption=No }
+
+    { 5079224;4;Field     ;
+                SourceExpr="Update Sale Cancel Res.Command";
+                ShowCaption=No }
+
+    { 5079223;4;Field     ;
+                SourceExpr="Update Sale Canc.ResCommand LU";
+                ShowCaption=No }
+
+    { 5079222;3;Group     ;
+                CaptionML=DEU=Auftrag Lieferung;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079221;4;Field     ;
+                SourceExpr="Activate Sale Shipped Request";
+                ShowCaption=No }
+
+    { 5079220;4;Field     ;
+                SourceExpr="Update Sale Shipped Command";
+                ShowCaption=No }
+
+    { 5079219;4;Field     ;
+                SourceExpr="Update Sale Shipped Command LU";
+                ShowCaption=No }
+
+    { 5079293;3;Group     ;
+                CaptionML=DEU=Auftrag Rechnung;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079292;4;Field     ;
+                SourceExpr="Activate Sale Invoiced Request";
+                ShowCaption=No }
+
+    { 5079291;4;Field     ;
+                SourceExpr="Update Sale Invoiced Command";
+                ShowCaption=No }
+
+    { 5079290;4;Field     ;
+                SourceExpr="Update SaleInvoiced Command LU";
+                ShowCaption=No }
+
+    { 5079218;3;Group     ;
+                CaptionML=DEU=Auftrag Retoure;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079217;4;Field     ;
+                SourceExpr="Activate Sale Return Request";
+                ShowCaption=No }
+
+    { 5079216;4;Field     ;
+                SourceExpr="Update Sale Return Command";
+                ShowCaption=No }
+
+    { 5079215;4;Field     ;
+                SourceExpr="Update Sale Return Command LU";
+                ShowCaption=No }
+
+    { 5079214;3;Group     ;
+                CaptionML=DEU=Auftrag Gutschrift;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079213;4;Field     ;
+                SourceExpr="Activate Credit Memo Request";
+                ShowCaption=No }
+
+    { 5079212;4;Field     ;
+                SourceExpr="Update CreditMemo Post Command";
+                ShowCaption=No }
+
+    { 5079211;4;Field     ;
+                SourceExpr="Update Cred.MemoPostCommand LU";
+                ShowCaption=No }
+
+    { 5079210;3;Group     ;
+                CaptionML=DEU=Gutscheine;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079209;4;Field     ;
+                SourceExpr="Activate Voucher Request";
+                ShowCaption=No }
+
+    { 5079208;4;Field     ;
+                SourceExpr="Update Voucher Command";
+                ShowCaption=No }
+
+    { 5079207;4;Field     ;
+                SourceExpr="Update Voucher Command LU";
+                ShowCaption=No }
+
+    { 5079206;3;Group     ;
+                CaptionML=DEU=Rabatt;
+                GroupType=Group;
+                Layout=Columns }
+
+    { 5079205;4;Field     ;
+                SourceExpr="Activate Disc.Reason Request";
+                ShowCaption=No }
+
+    { 5079204;4;Field     ;
+                SourceExpr="Update Discount Reason Command";
+                ShowCaption=No }
+
+    { 5079203;4;Field     ;
+                SourceExpr="Update Disc. Reason Command LU";
+                ShowCaption=No }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                Enabled=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

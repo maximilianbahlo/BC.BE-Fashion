@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.02,IC;
   }
   PROPERTIES
   {
@@ -21,10 +21,12 @@
       { 23      ;1   ;ActionGroup;
                       CaptionML=[DEU=&Eingangstransaktion;
                                  ENU=&Inbox Transaction];
+                      Visible=false;
                       Image=Import }
       { 32      ;2   ;Action    ;
                       CaptionML=[DEU=Details;
                                  ENU=Details];
+                      Visible=false;
                       Image=View;
                       OnAction=BEGIN
                                  ShowDetails;
@@ -38,6 +40,7 @@
                                   Transaction No.=FIELD(Transaction No.),
                                   IC Partner Code=FIELD(IC Partner Code),
                                   Transaction Source=FIELD(Transaction Source);
+                      Visible=false;
                       Image=ViewComments }
       { 1900000004;0 ;ActionContainer;
                       ActionContainerType=ActionItems }
@@ -48,10 +51,12 @@
       { 35      ;2   ;ActionGroup;
                       CaptionML=[DEU=Zeilenaktion festlegen;
                                  ENU=Set Line Action];
+                      Visible=false;
                       Image=SelectLineToApply }
       { 8       ;3   ;Action    ;
                       CaptionML=[DEU=Keine Aktion;
                                  ENU=No Action];
+                      Visible=false;
                       Image=Cancel;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ICInboxTransaction);
@@ -65,6 +70,7 @@
       { 36      ;3   ;Action    ;
                       CaptionML=[DEU=Akzeptieren;
                                  ENU=Accept];
+                      Visible=false;
                       Image=Approve;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ICInboxTransaction);
@@ -79,6 +85,7 @@
       { 37      ;3   ;Action    ;
                       CaptionML=[DEU=Zurück an IC-Partner;
                                  ENU=Return to IC Partner];
+                      Visible=false;
                       Image=Return;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ICInboxTransaction);
@@ -93,6 +100,7 @@
       { 40      ;3   ;Action    ;
                       CaptionML=[DEU=Abbrechen;
                                  ENU=Cancel];
+                      Visible=false;
                       Image=Cancel;
                       OnAction=BEGIN
                                  CurrPage.SETSELECTIONFILTER(ICInboxTransaction);
@@ -108,6 +116,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Zeilenaktionen abschließen;
                                  ENU=Complete Line Actions];
+                      Visible=false;
                       Image=CompleteLine;
                       OnAction=BEGIN
                                  REPORT.RUN(REPORT::"Complete IC Inbox Action",TRUE,FALSE,Rec);
@@ -120,7 +129,25 @@
                                  ENU=Import Transaction File];
                       RunObject=Codeunit 435;
                       RunPageOnRec=Yes;
+                      Visible=false;
                       Image=Import }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Transaktion verarbeiten;
+                                 ENU=Process Transaction];
+                      Description=FN IC;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CompleteLine;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ICPostingMgt_LC@5079200 : Codeunit 5232605;
+                               BEGIN
+                                 //Fashion IC
+                                 CLEAR(ICPostingMgt_LC);
+                                 ICPostingMgt_LC.RUN(Rec);
+                                 CurrPage.UPDATE(TRUE);
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -128,7 +155,8 @@
     { 1900000001;0;Container;
                 ContainerType=ContentArea }
 
-    { 25  ;1   ;Group      }
+    { 25  ;1   ;Group     ;
+                Visible=false }
 
     { 29  ;2   ;Field     ;
                 CaptionML=[DEU=Partnerfilter;
@@ -217,7 +245,20 @@
                 SourceExpr="Document Date" }
 
     { 20  ;2   ;Field     ;
-                SourceExpr="Line Action" }
+                SourceExpr="Line Action";
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Error Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Error Time" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Park }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -258,6 +299,9 @@
     END;
 
     BEGIN
+    {
+      Fashion IC ActionItem "Transaktion verarbeiten"; StandardActions ausgeblendet; Filter ausgeblendet; Fehlerfelder
+    }
     END.
   }
 }

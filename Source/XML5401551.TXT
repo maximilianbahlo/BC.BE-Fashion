@@ -1,0 +1,83 @@
+﻿OBJECT XMLport 5401551 BEM Phys. Invt. Rec. Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.01.16;
+    Time=11:34:58;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    TransactionType=Browse;
+    CaptionML=[DEU=Inventur Erfassung Export;
+               ENU=Physical Inventory Recording Export];
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+  }
+  ELEMENTS
+  {
+    { [{2634C659-E00D-4ED6-8B63-0F068F714D56}];  ;PhysicalInvtRec     ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{917AD3D7-713A-4C30-BFDE-092571C12511}];1 ;PhysInvtRecording   ;Element ;Table   ;
+                                                  SourceTable=Table5005352;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             DateRecorded_G := FORMAT("Phys. Invt. Recording Header"."Date Recorded");
+                                                                             "Phys. Invt. Recording Header".CALCFIELDS("Total Qty. MDE");
+                                                                             Qty_G := FORMAT("Phys. Invt. Recording Header"."Total Qty. MDE");
+                                                                           END;
+                                                                            }
+
+    { [{F4EF2490-6AF0-4C03-BFE8-ED558DF1C777}];2 ;OrderNo             ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Header::Order No. }
+
+    { [{726145F1-0CAC-438F-989E-17CBD93A2A87}];2 ;RecordingNo         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Phys. Invt. Recording Header::Recording No. }
+
+    { [{9520D611-5059-4093-886E-15C5C61C7333}];2 ;UserRecorded        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Header::User Recorded }
+
+    { [{62AA65F5-E656-4EC5-82B4-F4FC005C7855}];2 ;LocationCode        ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Header::Location Code }
+
+    { [{22951ABE-4491-4C49-9DCB-4336A0CCDB72}];2 ;DateRecorded        ;Element ;Text    ;
+                                                  VariableName=DateRecorded_G;
+                                                  DataType=Date;
+                                                  MaxOccurs=Once }
+
+    { [{3B9FFE5E-A725-4917-8CDB-8026FFD42F5B}];2 ;InventoryZone       ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Phys. Invt. Recording Header::Inventory Zone }
+
+    { [{5F6CF11D-6FC5-4E28-B03C-8546C370AA46}];2 ;Quantity            ;Element ;Text    ;
+                                                  VariableName=Qty_G;
+                                                  MaxOccurs=Once }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV RR 14.09.2015 Objekt erstellt (Auslagerung)
+    }
+    END.
+  }
+}
+

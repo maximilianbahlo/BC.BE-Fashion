@@ -1,0 +1,72 @@
+﻿OBJECT Table 5158001 Object Run
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Created By" := USERID;
+             END;
+
+    CaptionML=[DEU=Objektausführung;
+               ENU=Object Run];
+    LookupPageID=Page5158001;
+    DrillDownPageID=Page5158001;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=" ,,,Bericht,,Codeunit,XMLPort,,Seite";
+                                                                    ENU=" ,,,Report,,Codeunit,XMLPort,,Page"];
+                                                   OptionString=[ ,,,Report,,Codeunit,XMLPort,,Page] }
+    { 2   ;   ;Object ID           ;Integer       ;TableRelation=IF (Object Type=FILTER(>' ')) AllObjWithCaption."Object ID" WHERE (Object Type=FIELD(Object Type));
+                                                   CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Created By          ;Code50        ;TableRelation=User."User Name";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Angelegt von;
+                                                              ENU=Created By];
+                                                   Editable=No }
+    { 4   ;   ;Start ID            ;Code10        ;CaptionML=[DEU=Start ID;
+                                                              ENU=Start ID] }
+    { 5   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Object Name         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Object.Name WHERE (Type=FIELD(Object Type),
+                                                                                         ID=FIELD(Object ID)));
+                                                   CaptionML=[DEU=Objektname;
+                                                              ENU=Object Name];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Object Type,Object ID                   ;Clustered=Yes }
+    {    ;Start ID                                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.07.15   OPplus general
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

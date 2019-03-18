@@ -1,0 +1,468 @@
+﻿OBJECT Page 5407531 Phys. Inventory Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,INV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Inventurterminverwaltung;
+               ENU=Phys. Inventory Management];
+    SourceTable=Table5407531;
+    DelayedInsert=Yes;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 GetRecFilters;
+                 UpdateRecFilters;
+
+                 ErrorIfUserIsNotWhseEmployee;//BEDAV bg LT 04.03.15
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec(Which));//BEDAV bg LT 04.03.15
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec(Steps));//BEDAV bg LT 04.03.15
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       //BEDAV OL CZ 05.08.14
+                       CLEAR(QtyRecorded_G);
+                       CLEAR(QtyExpected_G);
+                       CLEAR(Difference_G);
+                       IF "Document No." <> '' THEN BEGIN
+                         IF "Journal Created" THEN BEGIN
+                           CalcQtyExpected(QtyExpected_G,"Document No.","Phys. Inventory Posted");
+                           CalcQtyRecorded(QtyRecorded_G,"Document No.","Phys. Inventory Posted");
+                         END;
+                       END;
+
+                       Difference_G := QtyRecorded_G - QtyExpected_G;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           //BEDAV OL CZ 05.08.14
+                           CLEAR(QtyRecorded_G);
+                           CLEAR(QtyExpected_G);
+                           CLEAR(Difference_G);
+                           IF "Document No." <> '' THEN BEGIN
+                             IF "Journal Created" THEN BEGIN
+                               CalcQtyExpected(QtyExpected_G,"Document No.","Phys. Inventory Posted");
+                               CalcQtyRecorded(QtyRecorded_G,"Document No.","Phys. Inventory Posted");
+                             END;
+                           END;
+
+                           Difference_G := QtyRecorded_G - QtyExpected_G;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079237 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079236 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Inventurtermin;
+                                 ENU=Phys. Inventory Date] }
+      { 5079235 ;2   ;Action    ;
+                      CaptionML=[DEU=Archiv;
+                                 ENU=Archive];
+                      RunObject=Page 5407532;
+                      Image=Archive }
+      { 5079234 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079233 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Functions] }
+      { 5079232 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+B;
+                      CaptionML=[DEU=Inventur errichten (für bestätigte Stichtage);
+                                 ENU=Create Phys. Inventory for confirmed Dates];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PhysicalInventory;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(Text001_G,FALSE) THEN
+                                   EXIT;
+
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInventoryMgt_GC.CreatePhysInventoryOrderFromInvMgtBatch;
+                               END;
+                                }
+      { 5079231 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Berechne/Aktualisiere Inventurquoten;
+                                 ENU=Calculate Phys. Inventory Rates];
+                      Promoted=Yes;
+                      Visible=false;
+                      Enabled=false;
+                      Image=Recalculate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInvMgt_LT@1119402000 : Record 5407531;
+                               BEGIN
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInvMgt_LT.RESET;
+                                 PhysInvMgt_LT.COPYFILTERS(Rec);
+                                 IF PhysInvMgt_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                                   REPEAT
+                                     PhysInventoryMgt_GC.CalcPhysInventoryRate(Rec);
+                                   UNTIL PhysInvMgt_LT.NEXT = 0;
+                                 END;
+
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5079230 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+I;
+                      CaptionML=[DEU=Inventur errichten;
+                                 ENU=Create Phys. Inventory];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(STRSUBSTNO(Text002_G,"Location Code","Phys. Inventory Date"),FALSE) THEN
+                                   EXIT;
+
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInventoryMgt_GC.CreatePhysInventoryOrderFromInvMgt(Rec);
+                               END;
+                                }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU=Inventur für Transitlager errichten;
+                                 ENU=Create Phys. Inv. for Transit Location];
+                      Visible=false;
+                      Enabled=false;
+                      Image=CreateCreditMemo;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(STRSUBSTNO(Text003_G,"Location Code","Phys. Inventory Date"),FALSE) THEN
+                                   EXIT;
+
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInventoryMgt_GC.CreatePhysInvTransit(Rec);
+                               END;
+                                }
+      { 5079228 ;2   ;Action    ;
+                      CaptionML=[DEU=Berechne Transitinventurmenge;
+                                 ENU=Calc. Phys. Inv. Transit Quantity];
+                      Visible=false;
+                      Enabled=false;
+                      Image=Calculate;
+                      OnAction=BEGIN
+                                 IF "In-Transit" THEN BEGIN
+                                   IF NOT CONFIRM(STRSUBSTNO(Text006_G,"Location Code"),FALSE) THEN
+                                     EXIT;
+
+                                   PhysInventoryMgt_GC.UpdateTransitQuantities(Rec);
+                                 END;
+                               END;
+                                }
+      { 5079226 ;2   ;Action    ;
+                      CaptionML=[DEU=Berechne Inventurquote;
+                                 ENU=Calculate Phys. Inv. Rate];
+                      Visible=false;
+                      Enabled=false;
+                      Image=CalculateDepreciation;
+                      OnAction=BEGIN
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInventoryMgt_GC.CalcPhysInventoryRate(Rec);
+                               END;
+                                }
+      { 5079225 ;2   ;Action    ;
+                      CaptionML=[DEU=Inventur manuell auf geprüft setzen;
+                                 ENU=Set checked manually];
+                      Visible=false;
+                      Enabled=false;
+                      Image=Confirm;
+                      OnAction=VAR
+                                 Text001_L@1119402000 : TextConst 'DEU=Wollen Sie die Inventur wirklich manuell auf gepfüft setzen?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE) THEN BEGIN
+                                   "POS Data imported" := TRUE;
+                                   "Phys. Inventory Checked" := TRUE;
+                                   "POS Data assigned to Journal" := TRUE;
+                                   MODIFY;
+                                 END;
+                               END;
+                                }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=Buche aktuelle Zeile;
+                                 ENU=Post Line];
+                      Visible=false;
+                      Enabled=false;
+                      Image=PostApplication;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(STRSUBSTNO(Text005_G,"Location Code","Phys. Inventory Date"),FALSE) THEN
+                                   EXIT;
+
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInventoryMgt_GC.PostItemJnlByBatch(Rec,FALSE);
+                               END;
+                                }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=[DEU=Archivieren;
+                                 ENU=Archive];
+                      Image=Archive;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(STRSUBSTNO(Text004_G,"Location Code","Phys. Inventory Date"),FALSE) THEN
+                                   EXIT;
+
+                                 CLEAR(PhysInventoryMgt_GC);
+                                 PhysInventoryMgt_GC.ArchivePhysInventoryDate(Rec);
+                               END;
+                                }
+      { 5079222 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+N;
+                      CaptionML=[DEU=Inventurauftrag öffnen;
+                                 ENU=Open Phys. Inventory öffnen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenWorksheet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInventoryMgt_LC@71500 : Codeunit 5407530;
+                               BEGIN
+                                 PhysInventoryMgt_LC.OpenPhysInvtOrder(Rec);
+                               END;
+                                }
+      { 5079221 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+D;
+                      CaptionML=[DEU=Inventurdifferenzen berechnen;
+                                 ENU=Calculace Phys. Inventory Deviances];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CalculateInventory;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 PhysInventoryMgt_LC@71500 : Codeunit 5407530;
+                               BEGIN
+                                 PhysInventoryMgt_LC.CalcInventoryDeviances(Rec);
+                               END;
+                                }
+      { 5079220 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Test;
+                                 ENU=Test];
+                      Visible=FALSE;
+                      Image=TestFile }
+      { 5079219 ;2   ;Action    ;
+                      CaptionML=[DEU=Test Import;
+                                 ENU=Test Import];
+                      Visible=false;
+                      Image=Import;
+                      OnAction=BEGIN
+                                 "POS Data imported" := TRUE;
+                                 MODIFY;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079218;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079217;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Visible=False;
+                Enabled=False }
+
+    { 5079216;2;Field     ;
+                CaptionML=[DEU=Datumsfilter;
+                           ENU=Date Filter];
+                SourceExpr=DateFilter_G;
+                OnValidate=BEGIN
+                             UpdateRecFilters;
+                             GetRecFilters;
+                           END;
+                            }
+
+    { 5079215;2;Field     ;
+                CaptionML=[DEU=Lagerortfilter;
+                           ENU=Location Filter];
+                SourceExpr=LocationFilter_G;
+                OnValidate=BEGIN
+                             UpdateRecFilters;
+                           END;
+                            }
+
+    { 5079214;2;Field     ;
+                CaptionML=[DEU=Inventurartfilter;
+                           ENU=Phys. Inventory Type Filter];
+                OptionCaptionML=[DEU=" ,Inventur,Bestandsabgleich";
+                                 ENU=None,Phys. Inventory,Inventory Adjustment];
+                SourceExpr=PhysInventoryTypeFilter_G;
+                OnValidate=BEGIN
+                             UpdateRecFilters;
+                           END;
+                            }
+
+    { 5079213;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Phys. Inventory Date" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Phys. Inventory Date Precision";
+                Visible=false;
+                Editable=false }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Phys. Inventory Type" }
+
+    { 5079208;2;Field     ;
+                Name=Qty. Exp.;
+                CaptionML=[DEU=Menge erw.;
+                           ENU=Qty. Exp.];
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=QtyExpected_G;
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                Name=Qty. Rec.;
+                CaptionML=[DEU=Menge gezählt;
+                           ENU=Qty. Recorded];
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=QtyRecorded_G;
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                Name=Difference;
+                CaptionML=DEU=Differenz;
+                DecimalPlaces=0:5;
+                BlankZero=Yes;
+                SourceExpr=Difference_G;
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Phys. Inventory Date Confirmed";
+                OnValidate=BEGIN
+                             TESTFIELD("Journal Created",FALSE);
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                CaptionML=[DEU=Beleg errichtet;
+                           ENU=Doc. Created];
+                SourceExpr="Journal Created";
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Not Finish Recording exists" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Phys. Inventory Checked";
+                Editable=False }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Phys. Inventory Posted" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Document No.";
+                Editable=False }
+
+  }
+  CODE
+  {
+    VAR
+      PhysInventoryMgt_GC@5079206 : Codeunit 5407530;
+      DateFilter_G@5079205 : Text[30];
+      LocationFilter_G@5079204 : Text[250];
+      PhysInventoryTypeFilter_G@5079203 : 'None,Phys. Inventory,Inventory Adjustment';
+      QtyRecorded_G@5079202 : Decimal;
+      QtyExpected_G@5079201 : Decimal;
+      Difference_G@5079200 : Decimal;
+      Text001_G@5079212 : TextConst 'DEU=Wollen Sie die Inventuren für bestätigte Stichtage wirklich errichten?';
+      Text002_G@5079211 : TextConst 'DEU=Wollen Sie die Inventur für Filiale %1 am %2 wirklich errichten?';
+      Text003_G@5079210 : TextConst 'DEU=Wollen Sie die Inventur für den Transitlagerot der Filiale %1 am %2 wirklich errichten?';
+      Text004_G@5079209 : TextConst 'DEU=Wollen Sie den Inventurtermin für Filiale %1 am %2 wirklich archivieren?';
+      Text005_G@5079208 : TextConst 'DEU=Wollen Sie die Inventur für Filiale %1 am %2 wirklich buchen?';
+      Text006_G@5079207 : TextConst 'DEU=Wollen Sie wirklich die Inventurmengen von Transitlagerort %1 neu berechnen?';
+
+    PROCEDURE UpdateRecFilters@5079203();
+    BEGIN
+      IF DateFilter_G <> '' THEN
+        SETFILTER("Phys. Inventory Date",DateFilter_G)
+      ELSE
+        SETRANGE("Phys. Inventory Date");
+
+      IF LocationFilter_G <> '' THEN
+        SETFILTER("Location Code",LocationFilter_G)
+      ELSE
+        SETRANGE("Location Code");
+
+      CASE PhysInventoryTypeFilter_G OF
+        PhysInventoryTypeFilter_G::None:
+          SETRANGE("Phys. Inventory Type");
+        PhysInventoryTypeFilter_G::"Phys. Inventory":
+          SETRANGE("Phys. Inventory Type","Phys. Inventory Type"::"Phys. Inventory");
+        PhysInventoryTypeFilter_G::"Inventory Adjustment":
+          SETRANGE("Phys. Inventory Type","Phys. Inventory Type"::"Inventory Adjustment");
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE GetRecFilters@5079202();
+    BEGIN
+      IF GETFILTERS <> '' THEN BEGIN
+        DateFilter_G := GETFILTER("Phys. Inventory Date");
+        LocationFilter_G := GETFILTER("Location Code");
+      END;
+    END;
+
+    PROCEDURE CalcQtyRecorded@5079201(VAR QtyRecorded_P@5079202 : Decimal;DocNo_P@5079201 : Code[20];IsPosted_P@5079200 : Boolean);
+    VAR
+      PhysInventoryOrderLine_LT@5079204 : Record 5005351;
+      PostedPhysInvtOrderLine_LT@5079203 : Record 5005355;
+    BEGIN
+      IF NOT IsPosted_P THEN BEGIN
+        PhysInventoryOrderLine_LT.RESET;
+        PhysInventoryOrderLine_LT.SETRANGE("Document No.",DocNo_P);
+        IF NOT PhysInventoryOrderLine_LT.ISEMPTY THEN
+          PhysInventoryOrderLine_LT.CALCSUMS("Qty. Recorded (Base)");
+        QtyRecorded_P := PhysInventoryOrderLine_LT."Qty. Recorded (Base)";
+      END ELSE BEGIN
+        PostedPhysInvtOrderLine_LT.RESET;
+        PostedPhysInvtOrderLine_LT.SETRANGE("Document No.",DocNo_P);
+        IF NOT PostedPhysInvtOrderLine_LT.ISEMPTY THEN
+          PostedPhysInvtOrderLine_LT.CALCSUMS("Qty. Recorded (Base)");
+        QtyRecorded_P := PostedPhysInvtOrderLine_LT."Qty. Recorded (Base)";
+      END;
+    END;
+
+    PROCEDURE CalcQtyExpected@5079200(VAR QtyExpected_P@5079202 : Decimal;DocNo_P@5079201 : Code[20];IsPosted_P@5079200 : Boolean);
+    VAR
+      PhysInventoryOrderLine_LT@5079204 : Record 5005351;
+      PostedPhysInvtOrderLine_LT@5079203 : Record 5005355;
+    BEGIN
+      IF NOT IsPosted_P THEN BEGIN
+        PhysInventoryOrderLine_LT.RESET;
+        PhysInventoryOrderLine_LT.SETCURRENTKEY("Qty. Exp. Calculated");
+        PhysInventoryOrderLine_LT.SETRANGE("Qty. Exp. Calculated",TRUE);
+        PhysInventoryOrderLine_LT.SETRANGE("Document No.",DocNo_P);
+        IF NOT PhysInventoryOrderLine_LT.ISEMPTY THEN
+          PhysInventoryOrderLine_LT.CALCSUMS("Qty. Expected (Base)");
+        QtyExpected_P := PhysInventoryOrderLine_LT."Qty. Expected (Base)";
+      END ELSE BEGIN
+        PostedPhysInvtOrderLine_LT.RESET;
+        PostedPhysInvtOrderLine_LT.SETRANGE("Document No.",DocNo_P);
+        IF NOT PostedPhysInvtOrderLine_LT.ISEMPTY THEN
+          PostedPhysInvtOrderLine_LT.CALCSUMS("Qty. Expected (Base)");
+        QtyExpected_P := PostedPhysInvtOrderLine_LT."Qty. Expected (Base)";
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

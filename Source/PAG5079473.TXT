@@ -1,0 +1,208 @@
+﻿OBJECT Page 5079473 IN INVRPT Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079466;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 5079207 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079206 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktion;
+                                 ENU=Fun&ction] }
+      { 5079205 ;2   ;Action    ;
+                      CaptionML=[DEU=Setze ignoriere Zeile (Auswahl);
+                                 ENU=Set ignore Line (Selection)];
+                      Image=Approve;
+                      OnAction=VAR
+                                 ININVRPTLine_LT@71000 : Record 5079466;
+                                 ININVRPTMgt_LC@5079200 : Codeunit 5079463;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ININVRPTLine_LT);
+                                 ININVRPTMgt_LC.SetIgnoreLine(ININVRPTLine_LT,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Entferne ignoriere Zeile (Auswahl);
+                                 ENU=Reset ignore Line (Selection)];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 ININVRPTLine_LT@5079201 : Record 5079466;
+                                 ININVRPTMgt_LC@5079200 : Codeunit 5079463;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(ININVRPTLine_LT);
+                                 ININVRPTMgt_LC.SetIgnoreLine(ININVRPTLine_LT,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=EAN ändern;
+                                 ENU=Change EAN];
+                      Image=Edit;
+                      OnAction=VAR
+                                 ININVRPTLine_LT@5079201 : Record 5079466;
+                                 ININVRPTMgt_LC@5079200 : Codeunit 5079463;
+                               BEGIN
+                                 ININVRPTMgt_LC.UpdateEAN(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=EANs;
+                                 ENU=EANs];
+                      RunObject=Page 5079221;
+                      RunPageLink=Item No.=FIELD("Item No. (internal)"),
+                                  Variant Code=FIELD("Variant Code (internal)") }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="Item Jnl. Line No." }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 5079215;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Inventory Qty. (internal)" }
+
+    { 5079214;2;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Transfer Qty. (internal)" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Inventory Withdraw Qty. (int.)" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Inv. Correction Qty. (int.)" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Return Qty. Customer (int.)" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Return Qty. to Vendor (int.)" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Real. Gross Sales Price (int.)" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Internal Receipts (int.)" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Exchange Quantity Branch (int)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Transit Inventory (int.)" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Record Key" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=EAN }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Origin EAN";
+                Visible=FALSE }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Vendor Item No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Size }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Colour }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Current Inventory" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Inventory Withdraw Quantity" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Outstanding Quantity" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Shortfall Quantity" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr=Receipts }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Inventory Movement Quantity" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Returned Quantity" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Inventory Correction Quantity" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Reserved Quantity" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Available Quantity" }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Return Customer" }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Return Central Whse. to Vendor" }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Exchange Quantity Branch" }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Realized Gross Sales Price" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 01.02.2017 : .Anp. Layout
+    }
+    END.
+  }
+}
+

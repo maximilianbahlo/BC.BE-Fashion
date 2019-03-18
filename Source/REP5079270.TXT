@@ -1,0 +1,573 @@
+﻿OBJECT Report 5079270 Prepare Redistribution
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Umschichtung vorbereiten;
+               ENU=Prepare Redistribution];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 8129;    ;DataItem;                    ;
+               DataItemTable=Table27;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               IF BlockedItem_G THEN
+                                 SETRANGE(Blocked,TRUE)
+                               ELSE
+                                 SETRANGE(Blocked,FALSE);
+
+                               Location1_GT.RESET;
+                               Location1_GT.SETRANGE(Active,TRUE);
+                               Location1_GT.SETRANGE(Shop,TRUE);
+                               Location1_GT.SETRANGE(Type,Location1_GT.Type::Retail);
+                               Location1_GT.SETRANGE("Use As In-Transit",FALSE);
+                               DialWindow_G.OPEN(Text5079201_G +
+                                                 Text5079202_G +
+                                                 Text5079203_G +
+                                                 Text5079204_G);
+
+                               ItemLedgerEntry_GT.RESET;
+                               ItemLedgerEntry_GT.SETCURRENTKEY("Item No.",Open,"Variant Code",Positive);
+                               ItemLedgerEntry_GT.SETRANGE(Open,TRUE);
+                               ItemLedgerEntry_GT.SETRANGE(Positive,TRUE);
+
+                               IF DeleteOld_G THEN
+                                 DeleteOldDocs();
+
+                               IF PredefinedDoc_G = '' THEN BEGIN
+                                 FashionSetup_GT.GET;
+                                 FashionSetup_GT.TESTFIELD(Redistribution);
+                                 PredefinedDoc_G := NoSeriesMgt_GC.GetNextNo(FashionSetup_GT.Redistribution,WORKDATE,TRUE);
+                                 RedistrDoc_GT.INIT;
+                                 RedistrDoc_GT."No." := PredefinedDoc_G;
+                                 RedistrDoc_GT."Redistribution Date" := WORKDATE;
+                                 RedistrDoc_GT.INSERT;
+                               END ELSE
+                                 RedistrDoc_GT.GET(PredefinedDoc_G);
+
+                               RedistrDoc_GT.TESTFIELD(Status,RedistrDoc_GT.Status::Open);
+                               RedistrDoc_GT."Used Filters" := GETFILTERS;
+                               RedistrDoc_GT."Warehouse redistributed" := RedistrCentral_G;
+                               RedistrDoc_GT."Surplus redistributed" := RedistrSurplus_G;
+                               RedistrDoc_GT."Branches redistributed" := RedistrBranch_G;
+                               RedistrDoc_GT."Surplus fetch back" := SurplusBack_G;
+                               RedistrDoc_GT.Status := RedistrDoc_GT.Status::Released;
+                               RedistrDoc_GT.MODIFY;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Summary_G := COUNT;
+                                  k_G := k_G + 1;
+                                  SETRANGE("Location Filter");
+                                  SETRANGE("Colour Filter");
+                                  SETRANGE("Size Run Filter");
+                                  SETRANGE("Sizes Filter");
+
+
+                                  RedistrItem_GT.RESET;
+                                  RedistrItem_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+                                  RedistrItem_GT.SETRANGE("Item No.",Item."No.");
+                                  RedistrItem_GT.DELETEALL;
+
+                                  RedistrRank_GT.RESET;
+                                  RedistrRank_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+                                  RedistrRank_GT.SETRANGE("Item No.",Item."No.");
+                                  RedistrRank_GT.DELETEALL;
+
+                                  RedistrVariant_GT.RESET;
+                                  RedistrVariant_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+                                  RedistrVariant_GT.SETRANGE("Item No.",Item."No.");
+                                  RedistrVariant_GT.DELETEALL;
+
+                                  RedistrRequire_GT.RESET;
+                                  RedistrRequire_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+                                  RedistrRequire_GT.SETRANGE("Item No.",Item."No.");
+                                  RedistrRequire_GT.DELETEALL;
+
+                                  RedistrFromTo_GT.RESET;
+                                  RedistrFromTo_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+                                  RedistrFromTo_GT.SETRANGE("Item No.",Item."No.");
+                                  RedistrFromTo_GT.DELETEALL;
+
+                                  DialWindow_G.UPDATE(1,"No.");
+                                  DialWindow_G.UPDATE(4,ROUND(k_G / Summary_G * 10000,1));
+
+                                  DialWindow_G.UPDATE(1,"No.");
+                                  SETRANGE("Location Filter");
+                                  CALCFIELDS(Inventory,"Sales (Qty.)");
+
+                                  IF (Inventory > 0) AND ("Sales (Qty.)" > 0) THEN BEGIN
+                                    Preparing();
+                                    IF RedistrCentral_G THEN
+                                      RedistributeCentralInventory();
+                                    IF RedistrSurplus_G THEN
+                                      RedistributeSurplus();
+                                    IF RedistrBranch_G THEN
+                                      RedistributeBranchInventory();
+                                    IF SurplusBack_G THEN
+                                      SurplusGetBack();
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                DialWindow_G.CLOSE;
+                              END;
+
+               ReqFilterFields=No.,Item Category Code,Season }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      OnOpenPage=BEGIN
+                   DeleteOld_G := TRUE;
+                   BlockedItem_G := FALSE;
+                   RedistrCentral_G := TRUE;
+                   RedistrBranch_G := TRUE;
+                   RedistrSurplus_G := TRUE;
+                   SurplusBack_G := TRUE;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 1900000001;0;Container;
+                  ContainerType=ContentArea }
+
+      { 1900000002;1;Group  ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 1117300000;2;Field  ;
+                  CaptionML=[DEU=Verteilerschlüssel;
+                             ENU=Distribution Key];
+                  SourceExpr=DistribKey_G;
+                  OnValidate=BEGIN
+                               IF DistribKey_G <> '' THEN
+                                 Ranking_GT.GET(DistribKey_G);
+                             END;
+
+                  OnLookup=BEGIN
+                             Ranking_GT.RESET;
+                             IF PAGE.RUNMODAL(0,Ranking_GT) = ACTION::LookupOK THEN BEGIN
+                               DistribKey_G := Ranking_GT.Code;
+                               Ranking_GT.GET(DistribKey_G);
+                             END;
+                           END;
+                            }
+
+      { 13  ;2   ;Field     ;
+                  CaptionML=[DEU=Alle bisherigen Umschichtungen löschen ?;
+                             ENU=Delete old Proposal_Gs?];
+                  SourceExpr=DeleteOld_G }
+
+      { 21  ;2   ;Field     ;
+                  CaptionML=[DEU=Für Umschichtung gesperrte Artikel umschichten ?;
+                             ENU=Redistribute blocked items?];
+                  SourceExpr=BlockedItem_G }
+
+      { 44  ;2   ;Field     ;
+                  CaptionML=[DEU=aus Zentrale verteilen?;
+                             ENU=Redistribute from central warehouse?];
+                  SourceExpr=RedistrCentral_G }
+
+      { 52  ;2   ;Field     ;
+                  CaptionML=[DEU=Überbestände umschichten?;
+                             ENU=Redistribute surplus?];
+                  SourceExpr=RedistrSurplus_G }
+
+      { 53  ;2   ;Field     ;
+                  CaptionML=[DEU=Filialen umschichten?;
+                             ENU=Redistribute from branches?];
+                  SourceExpr=RedistrBranch_G }
+
+      { 50  ;2   ;Field     ;
+                  CaptionML=[DEU=Überbestände zurückrufen?;
+                             ENU=Get back surplus?];
+                  SourceExpr=SurplusBack_G }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      CentralWarehouse_GT@1117300004 : Record 14;
+      ItemLedgerEntry_GT@1117300005 : Record 32;
+      FashionSetup_GT@1000 : Record 5079200;
+      Location1_GT@1117300006 : Record 14;
+      Location2_GT@1117300007 : Record 14;
+      RankingLines_GT@1117300001 : Record 5079278;
+      Ranking_GT@1117300002 : Record 5079277;
+      RedistrDoc_GT@1001 : Record 5079270;
+      RedistrFromTo_GT@1117300011 : Record 5079275;
+      RedistrItem_GT@1018 : Record 5079272;
+      RedistrOffer_GT@1117300009 : Record 5079274;
+      RedistrRank_GT@1117300008 : Record 5079271;
+      RedistrRequire_GT@1029 : Record 5079274;
+      RedistrVariant_GT@1117300010 : Record 5079273;
+      NoSeriesMgt_GC@1038 : Codeunit 396;
+      DialWindow_G@1117300017 : Dialog;
+      DistribKey_G@1117300000 : Code[10];
+      PredefinedDoc_G@1017 : Code[20];
+      RestAvailable_G@1006 : Decimal;
+      RestRequired_G@1005 : Decimal;
+      Summary_G@1117300012 : Decimal;
+      Counter_G@1117300014 : Integer;
+      InProcess_G@1117300015 : Integer;
+      k_G@1003 : Integer;
+      Proposal_G@1117300016 : Integer;
+      Rank_G@1022 : Integer;
+      BlockedItem_G@1117300020 : Boolean;
+      BranchInventory_G@1010 : Boolean;
+      CentralInventory_G@1117300018 : Boolean;
+      DeleteOld_G@1117300019 : Boolean;
+      NoOtherOffer_G@1117300021 : Boolean;
+      RedistrBranch_G@1117300022 : Boolean;
+      RedistrCentral_G@1012 : Boolean;
+      RedistrSurplus_G@1013 : Boolean;
+      SurplusBack_G@1037 : Boolean;
+      Text5079201_G@1032 : TextConst 'DEU=Artikel      : #1##########\;ENU=Item         : #1##########\';
+      Text5079202_G@1033 : TextConst 'DEU=vorgeschlagen: #2##########\;ENU=Proposal_G: #2##########\';
+      Text5079203_G@1035 : TextConst 'DEU=bearbeitet   : #3##########\;ENU=In Process   : #3##########\';
+      Text5079204_G@1117300003 : TextConst 'DEU=@4@@@@@@@@@@@@@@@@@@@@@@@@@;ENU=@4@@@@@@@@@@@@@@@@@@@@@@@@@';
+
+    PROCEDURE DefDoc@5079200(RedistrDoc_PT@1000 : Record 5079270);
+    BEGIN
+      PredefinedDoc_G := RedistrDoc_PT."No.";
+    END;
+
+    PROCEDURE DeleteOldDocs@5079201();
+    BEGIN
+      RedistrDoc_GT.RESET;
+      IF PredefinedDoc_G<>'' THEN
+        RedistrDoc_GT.SETFILTER(RedistrDoc_GT."No.",'<>%1',PredefinedDoc_G);
+      RedistrDoc_GT.DELETEALL(TRUE);
+    END;
+
+    PROCEDURE Preparing@5079202();
+    VAR
+      Variant_LT@1117300000 : Record 5401;
+    BEGIN
+      // items, item categories and varianta are prepared
+      // 1. find moved items
+      RedistrItem_GT.INIT;
+      RedistrItem_GT."Document No." := RedistrDoc_GT."No.";
+      RedistrItem_GT."Item No." := Item."No.";
+      RedistrItem_GT."Redistribution Date" := WORKDATE;
+      RedistrItem_GT.Season := Item.Season;
+      RedistrItem_GT."Item Category Code" := Item."Item Category Code";
+      RedistrItem_GT.INSERT;
+
+      Location1_GT.RESET;
+      Location1_GT.SETRANGE(Active,TRUE);
+      Location1_GT.SETRANGE("Use As In-Transit",FALSE);
+      Location1_GT.SETRANGE(Type,Location1_GT.Type::Retail);
+      IF Location1_GT.FINDSET THEN BEGIN
+        REPEAT
+          Item.SETFILTER("Location Filter",Location1_GT.Code);
+          Item.CALCFIELDS(Inventory,Item."Sales (Qty.)");
+          Proposal_G := Proposal_G + 1;
+          DialWindow_G.UPDATE(2,Proposal_G);
+          RedistrRank_GT.INIT;
+          RedistrRank_GT."Document No." := RedistrDoc_GT."No.";
+          RedistrRank_GT."Item No." := Item."No.";
+          RedistrRank_GT."Location Code" := Location1_GT.Code;
+          RedistrRank_GT."Sales Total" := Item."Sales (Qty.)";
+          RedistrRank_GT."Inventory Total" := Item.Inventory;
+          IF Location1_GT."Main Warehouse" THEN
+            RedistrRank_GT.Sequence := -(Location1_GT.Sequence + 999)
+          ELSE
+            RedistrRank_GT.Sequence := -Location1_GT.Sequence;
+          RedistrRank_GT.INSERT;
+        UNTIL Location1_GT.NEXT = 0;
+      END;
+
+      // finde Varianten zum Umschichten
+      Variant_LT.RESET;
+      Variant_LT.SETCURRENTKEY("Item No.");
+      Variant_LT.SETRANGE("Item No.",Item."No.");
+      IF Variant_LT.FINDFIRST THEN BEGIN
+        REPEAT
+          ItemLedgerEntry_GT.SETRANGE("Item No.",Item."No.");
+          ItemLedgerEntry_GT.SETRANGE("Variant Code",Variant_LT.Code);
+
+          IF NOT RedistrVariant_GT.GET(RedistrDoc_GT."No.",
+                                       Item."No.",
+                                       Variant_LT.Colour,
+                                       Variant_LT."Size Run",
+                                       Variant_LT.Size) AND
+             ItemLedgerEntry_GT.FINDFIRST
+          THEN BEGIN
+            // 2. find out, which variants had to be checked
+            RedistrVariant_GT.INIT;
+            RedistrVariant_GT."Document No." := RedistrDoc_GT."No.";
+            RedistrVariant_GT."Item No." := Item."No.";
+            RedistrVariant_GT.Colour := Variant_LT.Colour;
+            RedistrVariant_GT."Size Run" := Variant_LT."Size Run";
+            RedistrVariant_GT.Size := Variant_LT.Size;
+            RedistrVariant_GT."Item Category Code" := Item."Item Category Code";
+            RedistrVariant_GT.INSERT;
+
+            Location2_GT.RESET;
+            Location2_GT.SETRANGE(Active,TRUE);
+            Location2_GT.SETRANGE("Use As In-Transit",FALSE);
+            Location2_GT.SETRANGE(Type,Location2_GT.Type::Retail);
+            IF Location2_GT.FINDSET THEN BEGIN
+              REPEAT
+                IF NOT RedistrRequire_GT.GET(RedistrDoc_GT."No.",
+                                             Item."No.",
+                                             Variant_LT.Colour,
+                                             Variant_LT."Size Run",
+                                             Variant_LT.Size,
+                                             Location2_GT.Code)
+                THEN BEGIN
+                  // 3. Who need something? Who has inventory?
+                  RedistrRequire_GT.INIT;
+                  RedistrRequire_GT."Document No." := RedistrDoc_GT."No.";
+                  RedistrRequire_GT."Item No." := Item."No.";
+                  RedistrRequire_GT."Size Run" := Variant_LT."Size Run";
+                  RedistrRequire_GT.Size := Variant_LT.Size;
+                  RedistrRequire_GT.Colour := Variant_LT.Colour;
+                  RedistrRequire_GT."Location Code" := Location2_GT.Code;
+                  RedistrRequire_GT."Central Warehouse" := Location2_GT."Main Warehouse";
+
+                  IF DistribKey_G = '' THEN
+                    RedistrRequire_GT.Requirement := Location2_GT.Ranking
+                  ELSE BEGIN
+                    Ranking_GT.GET(DistribKey_G);
+                    RedistrRequire_GT.Requirement := 0;
+                    IF RankingLines_GT.GET(DistribKey_G,Location2_GT.Code) THEN    // nicht alle haben eine Wichtung
+                      RedistrRequire_GT.Requirement := RankingLines_GT.Ranking;
+                  END;
+                  RedistrRequire_GT.INSERT;
+                END;
+              UNTIL Location2_GT.NEXT = 0;
+              InProcess_G := InProcess_G + 1;
+              DialWindow_G.UPDATE(3,InProcess_G);
+            END;
+          END;
+        UNTIL Variant_LT.NEXT = 0;
+      END;
+
+      // 4. find hierarchy best sale
+      RedistrRank_GT.RESET;
+      RedistrRank_GT.SETCURRENTKEY("Document No.","Item No.","Sales Total",Sequence);
+      RedistrRank_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+      RedistrRank_GT.SETRANGE("Item No.",Item."No.");
+      Rank_G := 0;
+      IF RedistrRank_GT.FIND('-') THEN BEGIN
+        REPEAT
+          Rank_G := Rank_G - 1;
+          RedistrRank_GT.Ranking := Rank_G;
+          RedistrRank_GT.MODIFY;
+        UNTIL RedistrRank_GT.NEXT = 0;
+      END;
+
+      RedistrRequire_GT.RESET;
+      RedistrRequire_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+      RedistrRequire_GT.SETRANGE("Item No.",Item."No.");
+      IF RedistrRequire_GT.FIND('-') THEN BEGIN
+        REPEAT
+          // 5. put hirarchy to the variants
+          IF RedistrRank_GT.GET(RedistrDoc_GT."No.",RedistrRequire_GT."Item No.",RedistrRequire_GT."Location Code") THEN BEGIN
+            Location2_GT.GET(RedistrRequire_GT."Location Code");
+            RedistrRequire_GT.Ranking := RedistrRank_GT.Ranking;
+            RedistrRequire_GT.MODIFY;
+          END
+        UNTIL RedistrRequire_GT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE RedistributeBranchInventory@5079208();
+    VAR
+      FilialLocation_LT@1000 : Record 14;
+    BEGIN
+      FilialLocation_LT.RESET;
+      FilialLocation_LT.SETRANGE("Main Warehouse",FALSE);
+      IF FilialLocation_LT.FIND('-') THEN REPEAT
+        Item.SETRANGE("Location Filter",FilialLocation_LT.Code);
+        Item.CALCFIELDS(Inventory);
+        IF Item.Inventory > 0 THEN
+          BranchInventory_G := TRUE;
+      UNTIL FilialLocation_LT.NEXT = 0;
+      IF NOT BranchInventory_G THEN
+        CurrReport.SKIP
+      ELSE
+        Redistributing(2);   // too much inventory,centarl inventory, shop inventory, rests
+    END;
+
+    PROCEDURE RedistributeCentralInventory@5079203();
+    BEGIN
+      CentralWarehouse_GT.RESET;
+      CentralWarehouse_GT.SETRANGE("Main Warehouse",TRUE);
+      IF CentralWarehouse_GT.FIND('-') THEN REPEAT
+        Item.SETRANGE("Location Filter",CentralWarehouse_GT.Code);
+        Item.CALCFIELDS(Inventory);
+        IF Item.Inventory > 0 THEN
+          CentralInventory_G := TRUE;
+      UNTIL CentralWarehouse_GT.NEXT = 0;
+      IF NOT CentralInventory_G THEN
+        CurrReport.SKIP
+      ELSE
+        Redistributing(1);  // too much inventory,centarl inventory, shop inventory, rests
+    END;
+
+    PROCEDURE RedistributeSurplus@5079204();
+    VAR
+      FilialLocation_LT@1000 : Record 14;
+    BEGIN
+      FilialLocation_LT.RESET;
+      FilialLocation_LT.SETRANGE("Main Warehouse",FALSE);
+      IF FilialLocation_LT.FIND('-') THEN REPEAT
+        Item.SETRANGE("Location Filter",FilialLocation_LT.Code);
+        Item.CALCFIELDS(Inventory);
+        IF Item.Inventory > 0 THEN
+          BranchInventory_G := TRUE;
+      UNTIL FilialLocation_LT.NEXT = 0;
+      IF NOT BranchInventory_G THEN
+        CurrReport.SKIP
+      ELSE
+        Redistributing(0);   // too much inventory,centarl inventory, shop inventory, rests
+    END;
+
+    PROCEDURE Redistributing@5079206(FromWhere@1000 : 'Überbestand,Zentralbestand,Filialbestand,Reste');
+    BEGIN
+      // 6. start redistributing
+      RedistrVariant_GT.RESET;
+      RedistrVariant_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+      RedistrVariant_GT.SETRANGE("Item No.",Item."No.");
+      IF RedistrVariant_GT.FIND('-') THEN REPEAT
+        IF FromWhere = FromWhere::Zentralbestand THEN BEGIN
+          RedistrFromTo_GT.RESET;
+          RedistrFromTo_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+          RedistrFromTo_GT.SETRANGE("Item No.",RedistrVariant_GT."Item No.");
+          RedistrFromTo_GT.SETRANGE(Colour,RedistrVariant_GT.Colour);
+          RedistrFromTo_GT.SETRANGE("Size Run",RedistrVariant_GT."Size Run");
+          RedistrFromTo_GT.SETRANGE(Size,RedistrVariant_GT.Size);
+          IF RedistrFromTo_GT.FIND('-') THEN
+            RedistrFromTo_GT.DELETEALL;
+        END;
+
+        RedistrRequire_GT.RESET;
+        RedistrRequire_GT.SETCURRENTKEY("Document No.","Item No.",Colour,"Size Run",Size,Ranking);
+        RedistrRequire_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+        RedistrRequire_GT.SETRANGE("Item No.",RedistrVariant_GT."Item No.");
+        RedistrRequire_GT.SETRANGE(Colour,RedistrVariant_GT.Colour);
+        RedistrRequire_GT.SETRANGE("Size Run",RedistrVariant_GT."Size Run");
+        RedistrRequire_GT.SETRANGE(Size,RedistrVariant_GT.Size);
+        IF FromWhere=FromWhere::Reste THEN
+          RedistrRequire_GT.SETRANGE("Central Warehouse",TRUE);
+        IF RedistrRequire_GT.FIND('-') THEN REPEAT
+          RedistrRequire_GT.CALCFIELDS(Inventory,"Quantity to receive","Quantity to give away");
+          IF FromWhere = FromWhere::Reste THEN
+            RestRequired_G := 100000
+          ELSE
+            RestRequired_G := (RedistrRequire_GT.Requirement-RedistrRequire_GT.Inventory-RedistrRequire_GT."Quantity to receive"+
+            RedistrRequire_GT."Quantity to give away");
+          NoOtherOffer_G := FALSE;
+          WHILE (RestRequired_G > 0) AND (NOT NoOtherOffer_G) DO BEGIN
+            RedistrOffer_GT.RESET;
+            RedistrOffer_GT.SETCURRENTKEY("Document No.","Item No.",Colour,"Size Run",Size,Ranking);
+            RedistrOffer_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+            RedistrOffer_GT.SETRANGE("Item No.",RedistrVariant_GT."Item No.");
+            RedistrOffer_GT.SETRANGE(Colour,RedistrVariant_GT.Colour);
+            RedistrOffer_GT.SETRANGE("Size Run",RedistrVariant_GT."Size Run");
+            RedistrOffer_GT.SETRANGE(Size,RedistrVariant_GT.Size);
+            IF NOT RedistrCentral_G THEN
+              RedistrOffer_GT.SETRANGE("Central Warehouse",FALSE);
+            CASE FromWhere OF
+              FromWhere::Zentralbestand : RedistrOffer_GT.SETRANGE("Central Warehouse",TRUE);
+              FromWhere::Filialbestand : RedistrOffer_GT.SETFILTER(Ranking,'>%1',RedistrRequire_GT.Ranking);
+              FromWhere::Überbestand :
+                BEGIN
+                  RedistrOffer_GT.SETRANGE("Central Warehouse",FALSE);
+                  RedistrOffer_GT.SETFILTER("Location Code",'<>%1',RedistrRequire_GT."Location Code");
+                END;
+              FromWhere::Reste : RedistrOffer_GT.SETRANGE(RedistrOffer_GT."Central Warehouse",FALSE);
+            END;
+            IF RedistrOffer_GT.FIND('+') THEN REPEAT
+              RedistrOffer_GT.CALCFIELDS(RedistrOffer_GT.Inventory,RedistrOffer_GT."Quantity to give away",RedistrOffer_GT.
+      "Quantity to receive");
+              IF (FromWhere = FromWhere::Überbestand) OR (FromWhere = FromWhere::Reste)THEN
+                RestAvailable_G := RedistrOffer_GT.Inventory-RedistrOffer_GT.Requirement-RedistrOffer_GT."Quantity to give away"+
+                RedistrOffer_GT."Quantity to receive"
+              ELSE
+                RestAvailable_G := RedistrOffer_GT.Inventory-RedistrOffer_GT."Quantity to give away"+
+                RedistrOffer_GT."Quantity to receive";
+              IF RestAvailable_G > 0 THEN BEGIN
+                RedistrFromTo_GT.RESET;
+                RedistrFromTo_GT.SETRANGE("Document No.",RedistrDoc_GT."No.");
+                RedistrFromTo_GT.SETRANGE("Item No.",RedistrVariant_GT."Item No.");
+                IF RedistrFromTo_GT.FIND('+') THEN
+                  Counter_G := RedistrFromTo_GT."Line No."
+                ELSE
+                  Counter_G := 0;
+                RedistrFromTo_GT.SETRANGE("Redistribution-from Code",RedistrOffer_GT."Location Code");
+                RedistrFromTo_GT.SETRANGE("Redistribution-to Code",RedistrRequire_GT."Location Code");
+                RedistrFromTo_GT.SETRANGE(Colour,RedistrVariant_GT.Colour);
+                RedistrFromTo_GT.SETRANGE("Size Run",RedistrVariant_GT."Size Run");
+                RedistrFromTo_GT.SETRANGE(Size,RedistrVariant_GT.Size);
+                IF RedistrFromTo_GT.FIND('-') THEN BEGIN
+                  IF RestAvailable_G <= RestRequired_G THEN BEGIN
+                    RedistrFromTo_GT."Redistribution (Quantity)" := RedistrFromTo_GT."Redistribution (Quantity)"+RestAvailable_G;
+                  END ELSE BEGIN
+                    RedistrFromTo_GT."Redistribution (Quantity)" := RedistrFromTo_GT."Redistribution (Quantity)"+RestRequired_G;
+                  END;
+                  RedistrFromTo_GT.MODIFY;
+                END ELSE BEGIN
+                  RedistrFromTo_GT.INIT;
+                  RedistrFromTo_GT."Document No." := RedistrDoc_GT."No.";
+                  RedistrFromTo_GT."Item No." := RedistrVariant_GT."Item No.";
+                  RedistrFromTo_GT."Redistribution-from Code" := RedistrOffer_GT."Location Code";
+                  RedistrFromTo_GT."Redistribution-to Code" := RedistrRequire_GT."Location Code";
+                  Counter_G := Counter_G+1000;
+                  RedistrFromTo_GT."Line No." := Counter_G;
+                  RedistrFromTo_GT.Colour := RedistrVariant_GT.Colour;
+                  RedistrFromTo_GT."Size Run" := RedistrVariant_GT."Size Run";
+                  RedistrFromTo_GT.Size := RedistrVariant_GT.Size;
+                  RedistrFromTo_GT."Item Category Code" := RedistrVariant_GT."Item Category Code";
+                  IF RestAvailable_G <= RestRequired_G THEN
+                    RedistrFromTo_GT."Redistribution (Quantity)":=RestAvailable_G
+                  ELSE
+                    RedistrFromTo_GT."Redistribution (Quantity)":=RestRequired_G;
+                  RedistrFromTo_GT.INSERT;
+                END;
+                RedistrRequire_GT.CALCFIELDS(Inventory,"Quantity to receive","Quantity to give away");
+                IF FromWhere = FromWhere::Reste THEN
+                  RestRequired_G := 100000
+                ELSE
+                  RestRequired_G := (RedistrRequire_GT.Requirement-RedistrRequire_GT.Inventory-
+                  RedistrRequire_GT."Quantity to receive"+RedistrRequire_GT."Quantity to give away");
+              END;
+            UNTIL (RestRequired_G = 0) OR (RedistrOffer_GT.NEXT(-1) = 0);
+            IF RestRequired_G <> 0 THEN
+              NoOtherOffer_G := TRUE;
+          END;
+        UNTIL NoOtherOffer_G OR (RedistrRequire_GT.NEXT = 0);
+      UNTIL RedistrVariant_GT.NEXT = 0;
+    END;
+
+    PROCEDURE SurplusGetBack@5079205();
+    BEGIN
+      Redistributing(3);   // too much inventory,centarl inventory, shop inventory, rests
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

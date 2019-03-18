@@ -1,0 +1,79 @@
+﻿OBJECT Page 5079327 Commission Calculation List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,PROV;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Provisionsabrechnungen;
+               ENU=Commission Calcualtion List];
+    SourceTable=Table5079327;
+    PageType=List;
+    CardPageID=Commission Calculation;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Created by User" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Agent No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Status }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Applies to Document Type" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Agent Name" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Currency Code (Agent)" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Calculation Period";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Calculated Automatically";
+                Editable=false }
+
+    { 5079212; ;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079211;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079208;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

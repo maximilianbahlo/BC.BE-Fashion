@@ -1,0 +1,1588 @@
+﻿OBJECT Report 5158000 Export and Import OPplus Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Exportieren und Importieren von OPplus-Einrichtungen;
+               ENU=Export and Import OPplus Setups];
+    ProcessingOnly=Yes;
+    OnPostReport=BEGIN
+                   OPPLicense.SetLicenseRead;
+                 END;
+
+  }
+  DATASET
+  {
+    { 5444;    ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               MaxIteration=1;
+               OnAfterGetRecord=BEGIN
+                                  IF (DelPrevSettings IN [DelPrevSettings::All,DelPrevSettings::Set]) AND (direction = direction::Import)  THEN BEGIN
+                                    DeleteSetups;
+                                    OPPLicense.SetLicenseRead;
+                                  END;
+                                  IF Filename <> '' THEN
+                                    MessageFilename := ExtractFilename(Filename);
+
+                                  CASE direction OF
+                                    direction::Export:
+                                      BEGIN
+                                        window.OPEN(Text007);
+                                        IF PrepareWorkfile(Filename,ServerFilename,MessageFilename) THEN;
+                                        IF EXISTS(ServerFilename) THEN
+                                          ERASE(ServerFilename);
+                                      END;
+                                    direction::Import:
+                                      BEGIN
+                                        IF PrepareWorkfile(Filename,ServerFilename,MessageFilename) THEN;
+                                        window.OPEN(Text006);
+                                      END;
+                                  END;
+
+                                  FileOpen;
+
+                                  IF Company.GET(COMPANYNAME) THEN BEGIN
+                                    CASE Companies OF
+                                      Companies::Alle:
+                                        BEGIN
+                                          Company.RESET;
+                                          IF Company.FINDSET THEN
+                                            REPEAT
+                                              CopyTables(Company.Name,'');
+                                              IF direction = direction::Import THEN BEGIN
+                                                Datei.CLOSE;
+                                                FileOpen;
+                                              END;
+                                            UNTIL Company.NEXT = 0;
+                                        END;
+                                      Companies::Aktuell:
+                                        CopyTables(Company.Name,'');
+                                      Companies::Mandantenbezogen:
+                                        CopyCompanywise;
+                                    END;
+                                  END;
+                                END;
+
+               OnPostDataItem=BEGIN
+                                window.CLOSE;
+                                Datei.CLOSE;
+                                CLEAR(oStream);
+                                CLEAR(iStream);
+
+                                IF direction = direction::Import THEN
+                                  MESSAGE(Text008)
+                                ELSE BEGIN
+                                  FileMgt.DownloadToFile(ServerFilename,Filename);
+                                  MESSAGE(Text009);
+                                END;
+                              END;
+                               }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      SaveValues=Yes;
+      OnOpenPage=BEGIN
+                   DelPrevSettings := DelPrevSettings::" ";
+                   UpdateEditablePage;
+                 END;
+
+    }
+    CONTROLS
+    {
+      { 5157803;0;Container ;
+                  ContainerType=ContentArea }
+
+      { 5157802;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options] }
+
+      { 5157804;2;Field     ;
+                  CaptionML=[DEU=Richtung;
+                             ENU=Direction];
+                  SourceExpr=direction;
+                  OnValidate=BEGIN
+                               IF (Companies = Companies::Mandantenbezogen) AND (direction = direction::Export) THEN
+                                 ERROR(Text002);
+                               IF direction = direction::Export THEN
+                                  DelPrevSettings := DelPrevSettings::" ";
+                               UpdateEditablePage;
+                             END;
+                              }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Dateiname;
+                             ENU=Filename];
+                  SourceExpr=Filename;
+                  OnAssistEdit=BEGIN
+                                 GetFilename();
+                               END;
+                                }
+
+      { 5157806;2;Field     ;
+                  CaptionML=[DEU=Mandant;
+                             ENU=Company];
+                  OptionCaptionML=[DEU=Alle,Aktuell,Mandantenbezogen;
+                                   ENU=All,Current,Company-related];
+                  SourceExpr=Companies;
+                  OnValidate=BEGIN
+                               IF (Companies = Companies::Mandantenbezogen) AND (direction = direction::Export) THEN
+                                 ERROR(Text002);
+
+                               UpdateEditablePage;
+                             END;
+                              }
+
+      { 5157843;2;Field     ;
+                  Name=<Control5157807>;
+                  CaptionML=[DEU=vorhandene Einrichtung zurücksetzen?;
+                             ENU=Delete previous Settings?];
+                  OptionCaptionML=[DEU=" ,Alle,Ausgewählte,Aus Datei";
+                                   ENU=" ,All,Set,From File"];
+                  SourceExpr=DelPrevSettings;
+                  OnValidate=BEGIN
+                               IF DelPrevSettings IN [DelPrevSettings::All,DelPrevSettings::Set,DelPrevSettings::"From File"] THEN BEGIN
+                                 OPPLicense.SetLicenseRead;
+                               END;
+                               UpdateEditablePage;
+                             END;
+                              }
+
+      { 5157807;1;Group     ;
+                  CaptionML=[DEU=Module;
+                             ENU=Modules] }
+
+      { 5157808;2;Field     ;
+                  CaptionML=[DEU=Basis Einrichtung;
+                             ENU=Base Setup];
+                  SourceExpr=SR_Basis;
+                  Enabled=SR_Basis_Editable;
+                  Editable=SR_Basis_Editable }
+
+      { 5157824;2;Field     ;
+                  CaptionML=[DEU=Kontierungsregeln;
+                             ENU=Accounting Rules];
+                  SourceExpr=SR_AccountingRule;
+                  Enabled=SR_AccountingRule_Editable;
+                  Editable=SR_AccountingRule_Editable }
+
+      { 5157809;2;Field     ;
+                  CaptionML=[DEU=Sachkonten - Offene Posten;
+                             ENU=G/L Open Entries];
+                  SourceExpr=SR_OpenEntries;
+                  Enabled=SR_OpenEntries_Editable;
+                  Editable=SR_OpenEntries_Editable }
+
+      { 5157810;2;Field     ;
+                  CaptionML=[DEU=Postenanzeige und Druck;
+                             ENU=Extended Lists and Reports];
+                  SourceExpr="SR_Views and Lists";
+                  Enabled="SR_Views and Lists_Editable";
+                  Editable="SR_Views and Lists_Editable" }
+
+      { 5157811;2;Field     ;
+                  CaptionML=[DEU=Bilanz und Umsatzsteuer;
+                             ENU="Trial Balance and VAT "];
+                  SourceExpr=SR_Analysis;
+                  Enabled=SR_Analysis_Editable;
+                  Editable=SR_Analysis_Editable }
+
+      { 5157812;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr;
+                             ENU=Payment];
+                  SourceExpr=SR_payment;
+                  Enabled=SR_payment_Editable;
+                  Editable=SR_payment_Editable }
+
+      { 5157813;2;Field     ;
+                  CaptionML=[DEU=Zahlungsarten;
+                             ENU=Payment Types];
+                  SourceExpr=SR_payment_types;
+                  Enabled=SR_payment_types_editable;
+                  Editable=SR_payment_types_editable }
+
+      { 5157825;2;Field     ;
+                  CaptionML=[DEU=Zahlungsschema Auftraggeberbank;
+                             ENU=Pmt. Schema Orderer Bank];
+                  SourceExpr=SR_PmtSchemaOrdererBank;
+                  Enabled=SR_PmtSchemaOrdererBank_EDITABLE;
+                  Editable=SR_PmtSchemaOrdererBank_EDITABLE }
+
+      { 5157826;2;Field     ;
+                  CaptionML=[DEU=Zahlungsschema Transaktion;
+                             ENU=Pmt. Transaction Schema];
+                  SourceExpr=SR_PmtTransactionSchema;
+                  Enabled=SR_PmtTransactionSchema_Editable;
+                  Editable=SR_PmtTransactionSchema_Editable }
+
+      { 5157814;2;Field     ;
+                  CaptionML=[DEU=Zahlungsbuchungsmatrix;
+                             ENU=Payment Posting Setup];
+                  SourceExpr=SR_payment_Post;
+                  Enabled=SR_payment_Post_Editable;
+                  Editable=SR_payment_Post_Editable }
+
+      { 5157815;2;Field     ;
+                  CaptionML=[DEU=Bundesbank Länder;
+                             ENU=Bundesbank Country];
+                  SourceExpr=SR_Buba;
+                  Enabled=SR_Buba_Editable;
+                  Editable=SR_Buba_Editable }
+
+      { 5157816;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr DTAZV;
+                             ENU=DTAZV Payment];
+                  SourceExpr=SR_AZV;
+                  Enabled=SR_AZV_editable;
+                  Editable=SR_AZV_editable }
+
+      { 5157817;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr FR Allgemein;
+                             ENU=FR Payment Misc.];
+                  SourceExpr=SR_FR_Misc;
+                  Enabled=SR_FR_Misc_editable;
+                  Editable=SR_FR_Misc_editable }
+
+      { 5157818;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr FR;
+                             ENU=FR Payment];
+                  SourceExpr=SR_FR;
+                  Enabled=SR_FR_editable;
+                  Editable=SR_FR_editable }
+
+      { 5157819;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr UK;
+                             ENU=UK Payment];
+                  SourceExpr=SR_UK;
+                  Enabled=SR_UK_editable;
+                  Editable=SR_UK_editable }
+
+      { 5157820;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr CH;
+                             ENU=CH Payment];
+                  SourceExpr=SR_CH;
+                  Enabled=SR_CH_editable;
+                  Editable=SR_CH_editable }
+
+      { 5157821;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr CH Weisungsschlüssel;
+                             ENU=CH Payment Supp.];
+                  SourceExpr=SR_CH_Supp;
+                  Enabled=SR_CH_Supp_editable;
+                  Editable=SR_CH_Supp_editable }
+
+      { 5157822;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr NL;
+                             ENU=NL Payment];
+                  SourceExpr=SR_NL;
+                  Enabled=SR_NL_editable;
+                  Editable=SR_NL_editable }
+
+      { 5157823;2;Field     ;
+                  CaptionML=[DEU=Zahlungsverkehr AT;
+                             ENU=AT Payment];
+                  SourceExpr=SR_AT;
+                  Enabled=SR_AT_Editable;
+                  Editable=SR_AT_Editable }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Company@1000000001 : Record 2000000006;
+      Basis@5157802 : Record 5157802;
+      OpenEntries@5157803 : Record 5157853;
+      "Views and Lists"@5157804 : Record 5157863;
+      Analysis@5157805 : Record 5157882;
+      Payment@5157806 : Record 5157892;
+      PaymentTypes@5157852 : Record 5157893;
+      PaymentPost@5157854 : Record 5157899;
+      BubaCountry@5157855 : Record 5157904;
+      "AZV Payment"@5157807 : Record 5157906;
+      Fields@5157844 : Record 2000000041;
+      Objects@5157862 : Record 2000000001;
+      OPPLicense@5157815 : Codeunit 5158000;
+      FileMgt@5157838 : Codeunit 419;
+      RecRef@5157850 : RecordRef;
+      RecRef2@5157842 : RecordRef;
+      Datei@5157816 : File;
+      oStream@5157848 : OutStream;
+      iStream@5157846 : InStream;
+      iStreamCheck@5157896 : InStream;
+      BigLine@5157847 : BigText;
+      Filename@5157814 : Text[1024];
+      ImportFilename@5157820 : Text[1024];
+      ServerFilename@5157819 : Text[1024];
+      MessageFilename@5157817 : Text[255];
+      Text015@5157841 : TextConst 'DEU=OPplus-Einrichtung(en) speichern unter.;ENU=Save OPplus-Setup(s) under.';
+      Text100@5157822 : TextConst 'DEU=Datei öffnen;ENU=Open File';
+      Text101@5157821 : TextConst 'DEU=Alle Dateien (*.*)|*.*;ENU=All Files (*.*)|*.*';
+      CRLF@5157830 : Text[2];
+      TempComanyName@5157849 : Text[30];
+      direction@5157861 : 'Import,Export';
+      Companies@5157813 : 'Alle,Aktuell,Mandantenbezogen';
+      myType@5157845 : 'Integer,Decimal,Date';
+      HeaderTableNo@5157843 : Integer;
+      SR_Basis@5157823 : Boolean INDATASET;
+      SR_AccountingRule@5157860 : Boolean INDATASET;
+      SR_OpenEntries@5157824 : Boolean INDATASET;
+      "SR_Views and Lists"@5157825 : Boolean INDATASET;
+      SR_Analysis@5157826 : Boolean INDATASET;
+      SR_payment@5157827 : Boolean INDATASET;
+      SR_payment_types@5157851 : Boolean INDATASET;
+      SR_payment_Post@5157853 : Boolean INDATASET;
+      SR_PmtSchemaOrdererBank@5157812 : Boolean INDATASET;
+      SR_PmtTransactionSchema@5157892 : Boolean INDATASET;
+      SR_Buba@5157856 : Boolean INDATASET;
+      SR_AZV@5157828 : Boolean INDATASET;
+      SR_FR_Misc@5157857 : Boolean INDATASET;
+      SR_FR@5157829 : Boolean INDATASET;
+      SR_UK@5157833 : Boolean INDATASET;
+      SR_CH@5157834 : Boolean INDATASET;
+      SR_CH_Supp@5157859 : Boolean INDATASET;
+      SR_NL@5157836 : Boolean INDATASET;
+      SR_AT@5157837 : Boolean INDATASET;
+      SR_Basis_Editable@5157878 : Boolean INDATASET;
+      SR_AccountingRule_Editable@5157858 : Boolean INDATASET;
+      SR_OpenEntries_Editable@5157877 : Boolean INDATASET;
+      "SR_Views and Lists_Editable"@5157876 : Boolean INDATASET;
+      SR_Analysis_Editable@5157875 : Boolean INDATASET;
+      SR_payment_Editable@5157874 : Boolean INDATASET;
+      SR_payment_types_Editable@5157873 : Boolean INDATASET;
+      SR_payment_Post_Editable@5157872 : Boolean INDATASET;
+      SR_PmtSchemaOrdererBank_Editable@5157839 : Boolean INDATASET;
+      SR_PmtTransactionSchema_Editable@5157893 : Boolean INDATASET;
+      SR_Buba_Editable@5157871 : Boolean INDATASET;
+      SR_AZV_Editable@5157870 : Boolean INDATASET;
+      SR_FR_Misc_Editable@5157869 : Boolean INDATASET;
+      SR_FR_Editable@5157868 : Boolean INDATASET;
+      SR_UK_Editable@5157867 : Boolean INDATASET;
+      SR_CH_Editable@5157866 : Boolean INDATASET;
+      SR_CH_Supp_Editable@5157865 : Boolean INDATASET;
+      SR_NL_Editable@5157864 : Boolean INDATASET;
+      SR_AT_Editable@5157863 : Boolean INDATASET;
+      Text002@5157879 : TextConst 'DEU="""Mandantenbezogen"" darf nur bei Richtung ""Import"" ausgewählt sein.";ENU="""Company related"" can only be selected if you import data."';
+      Text006@5157880 : TextConst 'DEU=Die Daten werden importiert. \Mandant: #1###########\Tabelle: #2####################;ENU=The data is being imported.\Company: #1###########\Table: #2####################';
+      window@5157881 : Dialog;
+      Text007@5157882 : TextConst 'DEU=Die Daten werden exportiert. \Mandant: #1###########\Tabelle: #2####################;ENU=The data is being exported.\Company: #1###########\Table: #2####################';
+      Text008@5157808 : TextConst 'DEU=Die Daten wurden erfolgreich importiert.;ENU=The data was successfully imported.';
+      Text009@5157809 : TextConst 'DEU=Die Daten wurden erfolgreich exportiert.;ENU=The data was successfully exported.';
+      TableStarted@5157810 : Boolean;
+      DontDeleteJustInsert@5157811 : Boolean;
+      AccountingRule@5157883 : Record 5157811;
+      PmtSchemaOrdererBank@5157884 : Record 5157912;
+      PmtTransactionSchema@5157891 : Record 5157917;
+      PaymentTypeCode@5157885 : Record 5157893;
+      PaymentPostingSetup@5157886 : Record 5157899;
+      BundesbankCountrySupplement@5157887 : Record 5157908;
+      DelPrevSettings@5157889 : ' ,All,Set,From File';
+      OldTable@5157894 : Integer;
+      ActTable@5157895 : Integer;
+
+    PROCEDURE CopyCompanywise@5157804();
+    VAR
+      TempStr@5157802 : Text[1024];
+      Line@5157803 : Text[1024];
+      Counter@5157804 : Integer;
+    BEGIN
+      IF direction = direction::Import THEN BEGIN
+        Counter := 0;
+        WHILE Counter < 2 DO BEGIN
+          iStream.READTEXT(Line);
+          IF Line <> '' THEN BEGIN
+            Counter := 0;
+            TempStr := GetStreamValue(Line,1);
+            IF TempStr <> TempComanyName THEN BEGIN
+              IF Company.GET(TempStr) THEN BEGIN
+                TempComanyName := TempStr;
+                CopyTables(TempStr,Line);
+              END;
+            END;
+          END ELSE
+            IF Counter = 1 THEN
+              Counter := 2
+            ELSE
+              Counter := 1;
+        END;
+      END ELSE
+        EXIT;
+    END;
+
+    PROCEDURE CopyTables@1000000000(CompanyName@1000000000 : Text[30];InLine@5157802 : Text[1024]);
+    BEGIN
+      //Tables
+      //5157802,5157853,5157863,5157882,5157892,5157893,5157899,5157904,5157906,5157910,5157920,5157930,5157940,5157941,5157950,5157960
+      IF SR_Basis OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT OPPLicense.IsBasics) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157802,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157802,CompanyName,InLine);
+      END;
+      IF (SR_AccountingRule AND OPPLicense.IsBasicsLicensed) OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File"))
+      THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT AccountingRule.FINDFIRST) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157811,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157811,CompanyName,InLine);
+      END;
+
+      IF SR_OpenEntries OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT OPPLicense.IsGLOE) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157853,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157853,CompanyName,InLine);
+      END;
+
+      IF "SR_Views and Lists" OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT OPPLicense.IsVaL) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157863,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157863,CompanyName,InLine);
+      END;
+      IF SR_Analysis OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF NOT (OPPLicense.IsAnalysis) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157882,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157882,CompanyName,InLine);
+      END;
+      IF SR_payment OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF NOT (OPPLicense.IsPmt) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157892,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157892,CompanyName,InLine);
+      END;
+      IF SR_payment_types AND OPPLicense.IsPmtLicensed OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File"))
+      THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT PaymentTypeCode.FINDFIRST) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157893,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157893,CompanyName,InLine);
+      END;
+      IF SR_payment_Post AND OPPLicense.IsPmtLicensed OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File"))
+      THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT PaymentPostingSetup.FINDFIRST) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157899,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157899,CompanyName,InLine);
+      END;
+
+      IF SR_PmtTransactionSchema AND OPPLicense.IsPmtLicensed OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File"))
+      THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT PmtTransactionSchema.FINDFIRST) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157917,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157917,CompanyName,InLine);
+      END;
+
+      IF SR_PmtSchemaOrdererBank AND OPPLicense.IsPmtLicensed OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File"))
+      THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT PmtSchemaOrdererBank.FINDFIRST) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157912,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157912,CompanyName,InLine);
+      END;
+      IF SR_Buba AND OPPLicense.IsPmtLicensed OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File"))
+      THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT BundesbankCountrySupplement.FINDFIRST) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157904,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157904,CompanyName,InLine);
+      END;
+      IF SR_AZV  OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF NOT OPPLicense.IsDTAZV OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157906,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157906,CompanyName,InLine);
+      END;
+      IF SR_FR_Misc OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF NOT (OPPLicense.IsPmtFR) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157910,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157910,CompanyName,InLine);
+      END;
+
+      IF SR_AT OR ((direction = direction::Import) AND (DelPrevSettings = DelPrevSettings::"From File")) THEN BEGIN
+        IF direction = direction::Import THEN BEGIN
+          IF (NOT OPPLicense.IsPmtAT) OR (DelPrevSettings IN [DelPrevSettings::"From File",DelPrevSettings::Set]) THEN
+            ImpEx(5157960,CompanyName,InLine);
+        END ELSE
+          ImpEx(5157960,CompanyName,InLine);
+      END;
+    END;
+
+    PROCEDURE ImpEx@5157805(Table@5157803 : Integer;CompanyName@1000000000 : Text[30];Line@5157802 : Text[1024]) : Boolean;
+    VAR
+      TempStr@5157808 : Text[1024];
+      Line2@5157804 : Text[1024];
+      TableFound@5157805 : Boolean;
+    BEGIN
+      CASE direction OF
+        direction::Export:
+          BEGIN
+            window.UPDATE(1,CompanyName);
+            CRLF[1] := 13;
+            CRLF[2] := 10;
+            TableOpen(Table);
+            RecRefOpen(Table,CompanyName);
+            ExportTables(CompanyName);
+          END;
+        direction::Import:
+          BEGIN
+            window.UPDATE(1,CompanyName);
+            TableStarted := FALSE;
+            DontDeleteJustInsert := FALSE;
+            TableFound := FALSE;
+            CreateIstreamCheck;
+            REPEAT
+              iStreamCheck.READTEXT(Line2);
+              IF STRPOS(Line2,FORMAT(Table)) <> 0 THEN
+                TableFound := TRUE;
+            UNTIL TableFound OR iStreamCheck.EOS;
+            IF TableFound THEN BEGIN
+              IF Line = '' THEN BEGIN
+                iStream.READTEXT(Line);
+                TempStr := GetStreamValue(Line,1);
+                IF TempStr = '' THEN
+                  EXIT(FALSE); // File End
+                IF TempComanyName = '' THEN
+                  TempComanyName := TempStr;
+                IF TempStr <> TempComanyName THEN
+                  EXIT(FALSE); // Not actual Company
+              END;
+              IF NOT CheckTable(Table,Line) THEN
+                EXIT(FALSE);
+              TableOpen(Table);
+              ActTable := Table;
+              window.UPDATE(2,FORMAT(Objects.ID) + ' ' + Objects.Name);
+              RecRefOpen(Table,CompanyName);
+              WHILE Line <> '' DO BEGIN
+                ProcessInstreamValues(Line,Table);
+                iStream.READTEXT(Line);
+              END;
+              RecRef2Write(Table,CompanyName);
+            END;
+          END;
+      END;
+
+      RecRef.CLOSE;
+      RecRef2.CLOSE;
+      CLEAR(Objects);
+      CLEAR(Fields);
+    END;
+
+    PROCEDURE ExportTables@5157811(CompanyName@5157802 : Text[30]);
+    BEGIN
+      IF Fields.FINDFIRST THEN BEGIN
+        ExportDataLine(RecRef,BigLine,CompanyName);
+        BigLine.WRITE(oStream);
+      END;
+    END;
+
+    PROCEDURE ExportDataLine@1140000(myRecRef@5157805 : RecordRef;VAR BigLine@5157807 : BigText;CompanyName@5157802 : Text[30]);
+    VAR
+      All@5157806 : Record 2000000041;
+      Fields1@5157804 : Record 2000000041;
+      myField@1140001 : FieldRef;
+      FieldText@5157810 : Text[255];
+      TempText@5157808 : Text[510];
+      Separator@5157803 : Text[1];
+      myDate@5157811 : Date;
+      myDec@1140006 : Decimal;
+      myInt@1140008 : Integer;
+      myBool@5157809 : Boolean;
+      myOption@1000 : Integer;
+    BEGIN
+      Separator := ';';
+      CLEAR(BigLine);
+      IF myRecRef.FINDSET THEN BEGIN
+        window.UPDATE(2,FORMAT(Objects.ID) + ' ' + Objects.Name);
+        REPEAT
+          Fields1.RESET;
+          Fields1.SETRANGE(TableNo, HeaderTableNo);
+          Fields1.SETFILTER("No.",'<>%1',0);
+          IF Fields1.FINDSET THEN;
+          REPEAT
+            All.GET(HeaderTableNo,Fields1."No.");
+            myField := myRecRef.FIELD(All."No.");
+
+            IF All.Class = All.Class::FlowField THEN
+              myField.CALCFIELD;
+
+            CASE All.Type OF
+              All.Type::Boolean:
+                BEGIN
+                  CLEAR(FieldText);
+                  myBool := myField.VALUE;
+                  FieldText := FORMAT(myField.VALUE);
+                END;
+
+              All.Type::Decimal:
+                BEGIN
+                  myType := myType::Decimal;
+                  EVALUATE(myDec,FORMAT(myField.VALUE));
+                  FieldText := myFormat(0D,myDec,0);
+                END;
+
+              All.Type::Integer:
+                BEGIN
+                  myType := myType::Integer;
+                  EVALUATE(myInt,FORMAT(myField.VALUE));
+                  FieldText := myFormat(0D,0,myInt);
+                END;
+
+              All.Type::Date:
+                BEGIN
+                  myType := myType::Date;
+                  EVALUATE(myDate,FORMAT(myField.VALUE));
+                  FieldText := myFormat(myDate,0,0);
+                END;
+              All.Type::Option:
+                BEGIN
+                  myOption := myField.VALUE;
+                  FieldText := FORMAT(myOption);
+                END;
+              ELSE
+                BEGIN
+                  FieldText := FORMAT(myField.VALUE);
+                END;
+            END;
+
+            TempText := FieldText;
+
+            BigLine.ADDTEXT(CompanyName + Separator + FORMAT(All.TableNo) + Separator + FORMAT(All."No.") + Separator + TempText);
+            BigLine.ADDTEXT(CRLF);
+          UNTIL Fields1.NEXT = 0;
+        UNTIL myRecRef.NEXT = 0;
+        BigLine.ADDTEXT(CRLF);
+      END;
+    END;
+
+    PROCEDURE GetStreamValue@5157802(TextLine@5157802 : Text[1024];TextPart@5157804 : Integer) : Text[1024];
+    VAR
+      NewTextValue@5157805 : Text[1024];
+      NewLine@5157806 : Text[1024];
+      Pos@5157803 : Integer;
+      i@5157807 : Integer;
+    BEGIN
+      NewLine := TextLine;
+      FOR i := 1 TO TextPart DO BEGIN
+        Pos := STRPOS(NewLine,';');
+        IF Pos > 0 THEN BEGIN
+          NewTextValue := COPYSTR(NewLine,1,Pos - 1);
+          NewLine := COPYSTR(NewLine,Pos + 1);
+        END ELSE BEGIN
+          NewTextValue := NewLine;
+          NewLine := COPYSTR(NewLine,STRLEN(TextLine) + 1);
+        END;
+      END;
+      EXIT(NewTextValue);
+    END;
+
+    PROCEDURE ProcessInstreamValues@5157813(Inline@5157802 : Text[1024];Table@5157807 : Integer);
+    VAR
+      FRef@5157806 : FieldRef;
+      TempStr@5157803 : Text[1024];
+      Fieldno@5157805 : Integer;
+      z@5157804 : Integer;
+    BEGIN
+      REPEAT
+        TempStr := GetStreamValue(Inline,3); // Field
+        IF EVALUATE(Fieldno,TempStr) THEN BEGIN
+          z := Fieldno;
+          IF (Fieldno = 1) AND (TableStarted) THEN
+            RecRef2Write(Table,COMPANYNAME);
+          IF (Fieldno = 1) AND (NOT TableStarted) AND (DelPrevSettings = DelPrevSettings::"From File") THEN BEGIN
+            DontDeleteJustInsert := FALSE;
+            TableStarted := TRUE;
+          END ELSE
+          IF (Fieldno = 1) AND (NOT TableStarted) THEN BEGIN
+            DontDeleteJustInsert := TRUE;
+            TableStarted := TRUE;
+          END;
+
+          TempStr := GetStreamValue(Inline,4); // Value
+      // Werte immer eintragen, es gibt auch leere Felder, bei zusammengesetztem Schlüssel
+            IF RecRef.FIELDEXIST(z) THEN BEGIN
+              FRef := RecRef.FIELD(z);
+              FillField(FRef,TempStr);
+              TempStr := '';
+            END ELSE
+              TempStr := '';
+        END;
+      UNTIL STRLEN(TempStr) = 0;
+    END;
+
+    PROCEDURE FileOpen@5157814();
+    BEGIN
+      IF direction = direction::Export THEN BEGIN
+        Datei.WRITEMODE := TRUE;
+        Datei.CREATE(ServerFilename);
+        Datei.CREATEOUTSTREAM(oStream);
+      END ELSE BEGIN
+        Datei.WRITEMODE := FALSE;
+        Datei.OPEN(ServerFilename);
+        Datei.CREATEINSTREAM(iStream);
+      END;
+    END;
+
+    PROCEDURE TableOpen@5157808(Table@5157802 : Integer);
+    BEGIN
+      CLEAR(Objects);
+      CLEAR(Fields);
+      CLEAR(BigLine);
+
+      Objects.SETRANGE(Type,Objects.Type::Table);
+      Objects.SETRANGE(ID,Table);
+      Objects.FINDFIRST;
+      HeaderTableNo := Table;
+      Fields.SETRANGE(TableNo, Table);
+      Fields.SETFILTER("No.",'<>%1',0);
+    END;
+
+    PROCEDURE RecRefOpen@5157812(Table@5157803 : Integer;CompanyName@1000000000 : Text[30]);
+    BEGIN
+      RecRef.CLOSE;
+      RecRef.OPEN(Table,FALSE,CompanyName);
+      IF RecRef.FINDFIRST THEN;
+    END;
+
+    PROCEDURE RecRef2Write@5157815(Table@5157803 : Integer;CompanyName@1000000000 : Text[30]);
+    BEGIN
+      RecRef2.OPEN(Table,FALSE,CompanyName);
+      IF NOT DontDeleteJustInsert AND (OldTable <> ActTable) THEN BEGIN
+        IF (RecRef2.COUNT > 1) AND TableStarted THEN BEGIN
+          RecRef2.DELETEALL;
+          TableStarted := TRUE;
+        END ELSE IF (RecRef2.COUNT = 1) AND TableStarted THEN BEGIN
+          IF RecRef2.FINDFIRST THEN
+            RecRef2.DELETE;
+        END;
+        OldTable := ActTable;
+      END;
+      IF NOT RecRef.INSERT THEN
+        RecRef.MODIFY;
+      RecRef2.CLOSE;
+
+      RecRef.INIT;
+    END;
+
+    PROCEDURE CheckTable@5157803(Table@5157803 : Integer;VAR Line2@5157804 : Text[1024]) : Boolean;
+    VAR
+      TempStr@5157802 : Text[1024];
+    BEGIN
+      TempStr := GetStreamValue(Line2, 2);
+      IF TempStr = FORMAT(Table) THEN
+        EXIT(TRUE);
+      IF TempStr > FORMAT(Table) THEN
+        EXIT(FALSE);
+      IF TempStr < FORMAT(Table) THEN BEGIN
+        REPEAT
+          iStream.READTEXT(Line2);
+          TempStr := GetStreamValue(Line2, 2);
+        UNTIL (TempStr = FORMAT(Table)) OR (iStream.EOS);
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE GetFilename@5157809();
+    BEGIN
+      IF GetImportFilename(Filename,Text100,Text101) THEN
+        ImportFilename := Filename;
+    END;
+
+    PROCEDURE ExtractFilename@5157816(Filename@5157802 : Text[1024]) : Text[254];
+    VAR
+      i@5157803 : Integer;
+    BEGIN
+      Filename := CONVERTSTR(Filename,'/','\'); // UNC safe
+      i := STRPOS(Filename,'\');
+      WHILE i > 0 DO BEGIN
+        Filename := COPYSTR(Filename,i + 1);
+        i := STRPOS(Filename,'\');
+      END;
+      EXIT(Filename);
+    END;
+
+    PROCEDURE fsExists@5157827(Filename@5157802 : Text[1024]) : Boolean;
+    VAR
+      fso@5157803 : Automation "{420B2830-E718-11CF-893D-00A0C9054228} 1.0:{0D43FE01-F093-11CF-8940-00A0C9054228}:'Microsoft Scripting Runtime'.FileSystemObject";
+    BEGIN
+      IF ISCLEAR(fso) THEN
+        CREATE(fso,FALSE,TRUE);
+      EXIT(fso.FileExists(Filename));
+    END;
+
+    PROCEDURE PrepareWorkfile@5157834(ImportFilename@5157802 : Text[1024];VAR ServerFilename@5157803 : Text[1024];VAR MessageFilename@5157805 : Text[255]) : Boolean;
+    VAR
+      FileMgt2@5157804 : Codeunit 419;
+      OPplusLicInfo@5157806 : Codeunit 5158000;
+    BEGIN
+      IF fsExists(ImportFilename) THEN BEGIN // client!
+        ServerFilename := FileMgt2.UploadFileSilent(ImportFilename);
+        MessageFilename := OPplusLicInfo.ExtractFilename(ImportFilename);
+        EXIT(EXISTS(ServerFilename)); // "server"!
+      END ELSE BEGIN
+        ServerFilename := FileMgt2.ServerTempFileName('TXT');
+        EXIT(EXISTS(ServerFilename));
+      END;
+    END;
+
+    PROCEDURE GetImportFilename@5157833(VAR Importfilename@5157802 : Text[1024];WinCaption@5157806 : Text[80];FileMask@5157803 : Text[80]) : Boolean;
+    VAR
+      Text10000@5157804 : TextConst 'DEU=Datei öffnen;ENU=Open File';
+    BEGIN
+      IF WinCaption = '' THEN
+        WinCaption := Text10000;
+      IF FileMask = '' THEN
+        FileMask := '*.*';
+      IF direction = direction::Export THEN
+        Filename := FileMgt.SaveFileDialog(Text015,Importfilename,FileMask)
+      ELSE
+        Filename := FileMgt.OpenFileDialog(Text015,Importfilename,FileMask);
+      IF Filename = '' THEN
+        EXIT;
+
+      IF (STRPOS(Importfilename,'*') > 0) OR (Importfilename = '') THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE myFormat@1140004(DatePara@1140003 : Date;DecPara@1140000 : Decimal;IntPara@1140001 : Integer) : Text[30];
+    BEGIN
+      CASE myType OF
+        // Date
+        myType::Date: BEGIN
+          EXIT(FORMAT(DatePara));
+        END;
+
+        // Decimal
+        myType::Decimal: BEGIN
+          IF DecPara <> 0 THEN BEGIN
+            EXIT(FORMAT(DecPara));
+          END;
+        END;
+
+        // Integer
+        myType::Integer: BEGIN
+            EXIT(FORMAT(IntPara));
+          END;
+      END;
+    END;
+
+    PROCEDURE FillField@5157810(VAR FieldVar@5157802 : FieldRef;TextPara@5157803 : Text[1024]);
+    VAR
+      Max@5157805 : Integer;
+      FieldType@5157804 : Text[30];
+      TestDate@5157808 : Date;
+      TestInt@5157807 : Integer;
+      TestDec@5157806 : Decimal;
+      TestTime@5157809 : Time;
+      TestDTime@5157810 : DateTime;
+      TestDateFormula@5157811 : DateFormula;
+      TestDateFormula2@5157812 : DateFormula;
+    BEGIN
+      // "if FRef.Type = FRef.Type::Boolean ..." won∩t work, so
+
+      TestInt := 0;
+      TestDec := 0;
+      TestDate := 0D;
+      TestTime := 0T;
+      TestDTime := 0DT;
+      TestDateFormula := TestDateFormula2;
+
+      FieldType := FORMAT(FieldVar.TYPE);
+      Max := FieldVar.LENGTH;
+      CASE FieldType OF
+        'Text':
+          FieldVar.VALUE := COPYSTR(TextPara,1,Max);
+        'Code':
+          FieldVar.VALUE := COPYSTR(TextPara,1,Max);
+        'Integer':
+          IF EVALUATE(TestInt,TextPara) THEN
+            FieldVar.VALUE := TestInt;
+        'Option':
+          IF EVALUATE(TestInt,TextPara) THEN
+            FieldVar.VALUE := TestInt;
+        'Decimal':
+          IF EVALUATE(TestDec,TextPara) THEN
+            FieldVar.VALUE := TestDec;
+        'Date':
+          IF EVALUATE(TestDate,TextPara) THEN
+            FieldVar.VALUE := TestDate;
+        'Time':
+          IF EVALUATE(TestTime,TextPara) THEN
+            FieldVar.VALUE := TestTime;
+        'DateTime':
+          IF EVALUATE(TestDTime,TextPara) THEN
+            FieldVar.VALUE := TestDTime;
+        'Boolean':
+          IF LOWERCASE(TextPara) IN ['1','ja','yes','wahr','true'] THEN
+            FieldVar.VALUE := TRUE;
+        'DateFormula':
+          IF EVALUATE(TestDateFormula,TextPara) THEN
+            FieldVar.VALUE := TestDateFormula;
+        'Boolean':
+          EXIT;
+        ELSE
+          FieldVar.VALUE := COPYSTR(FORMAT(TextPara),1,Max);
+      END;
+    END;
+
+    PROCEDURE UpdateEditablePage@5157806();
+    BEGIN
+      IF direction = direction::Export THEN BEGIN
+        IF OPPLicense.IsBasics THEN BEGIN
+          SR_Basis := TRUE;
+          SR_Basis_Editable := TRUE;
+          SR_AccountingRule := TRUE;
+          SR_AccountingRule_Editable := TRUE;
+        END ELSE BEGIN
+          SR_Basis := FALSE;
+          SR_Basis_Editable := FALSE;
+          SR_AccountingRule := FALSE;
+          SR_AccountingRule_Editable := FALSE;
+        END;
+
+        IF OPPLicense.IsGLOE THEN BEGIN
+          SR_OpenEntries := TRUE;
+          SR_OpenEntries_Editable := TRUE;
+        END ELSE BEGIN
+          SR_OpenEntries := FALSE;
+          SR_OpenEntries_Editable := FALSE;
+        END;
+        IF OPPLicense.IsVaL THEN BEGIN
+          "SR_Views and Lists" := TRUE;
+          "SR_Views and Lists_Editable" := TRUE;
+        END ELSE BEGIN
+          "SR_Views and Lists" := FALSE;
+          "SR_Views and Lists_Editable" := FALSE;
+        END;
+        IF OPPLicense.IsAnalysis THEN BEGIN
+          SR_Analysis := TRUE;
+          SR_Analysis_Editable := TRUE;
+        END ELSE BEGIN
+          SR_Analysis := FALSE;
+          SR_Analysis_Editable := FALSE;
+        END;
+        IF OPPLicense.IsPmt THEN BEGIN
+          SR_payment := TRUE;
+          SR_payment_types := TRUE;
+          SR_payment_Post := TRUE;
+          SR_Buba := TRUE;
+          SR_PmtSchemaOrdererBank := TRUE;
+          SR_PmtTransactionSchema := TRUE;
+          SR_payment_Editable := TRUE;
+          SR_payment_types_Editable := TRUE;
+          SR_payment_Post_Editable := TRUE;
+          SR_Buba_Editable := TRUE;
+          SR_PmtSchemaOrdererBank_Editable := TRUE;
+          SR_PmtTransactionSchema_Editable := TRUE;
+        END ELSE BEGIN
+          SR_payment := FALSE;
+          SR_payment_types := FALSE;
+          SR_payment_Post := FALSE;
+          SR_Buba := FALSE;
+          SR_PmtSchemaOrdererBank := FALSE;
+          SR_PmtTransactionSchema := FALSE;
+          SR_payment_Editable := FALSE;
+          SR_payment_types_Editable := FALSE;
+          SR_payment_Post_Editable := FALSE;
+          SR_Buba_Editable := FALSE;
+          SR_PmtSchemaOrdererBank_Editable := FALSE;
+          SR_PmtTransactionSchema_Editable := FALSE;
+        END;
+        IF OPPLicense.IsDTAZV THEN BEGIN
+          SR_AZV := TRUE;
+          SR_AZV_Editable := TRUE;
+        END ELSE BEGIN
+          SR_AZV := FALSE;
+          SR_AZV_Editable := FALSE;
+        END;
+        IF OPPLicense.IsPmtUK THEN BEGIN
+          SR_UK := TRUE;
+          SR_UK_Editable := TRUE;
+        END ELSE BEGIN
+          SR_UK := FALSE;
+          SR_UK_Editable := FALSE;
+        END;
+        IF OPPLicense.IsPmtCH THEN BEGIN
+          SR_CH := TRUE;
+          SR_CH_Supp := TRUE;
+          SR_CH_Editable := TRUE;
+          SR_CH_Supp_Editable := TRUE;
+        END ELSE BEGIN
+          SR_CH := FALSE;
+          SR_CH_Supp := FALSE;
+          SR_CH_Editable := FALSE;
+          SR_CH_Supp_Editable := FALSE;
+        END;
+        IF OPPLicense.IsPmtNL THEN BEGIN
+          SR_NL := TRUE;
+          SR_NL_Editable := TRUE;
+        END ELSE BEGIN
+          SR_NL := FALSE;
+          SR_NL_Editable := FALSE;
+        END;
+        IF OPPLicense.IsPmtAT THEN BEGIN
+          SR_AT := TRUE;
+          SR_AT_Editable := TRUE;
+        END ELSE BEGIN
+          SR_AT := FALSE;
+          SR_AT_Editable := FALSE;
+        END;
+        IF OPPLicense.IsPmtFR THEN BEGIN
+          SR_FR := TRUE;
+          SR_FR_Misc := TRUE;
+          SR_FR_Editable := TRUE;
+          SR_FR_Misc_Editable := TRUE;
+        END ELSE BEGIN
+          SR_FR := FALSE;
+          SR_FR_Misc := FALSE;
+          SR_FR_Editable := FALSE;
+          SR_FR_Misc_Editable := FALSE;
+        END;
+      END ELSE BEGIN
+        IF Companies = Companies::Aktuell THEN BEGIN
+          IF OPPLicense.IsBasicsLicensed AND ((NOT OPPLicense.IsBasics) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_Basis := TRUE;
+            SR_Basis_Editable := TRUE;
+          END ELSE BEGIN
+            SR_Basis := FALSE;
+            SR_Basis_Editable := FALSE;
+          END;
+
+          IF OPPLicense.IsBasicsLicensed THEN BEGIN
+            IF NOT AccountingRule.FINDFIRST OR (DelPrevSettings <> DelPrevSettings::" ") THEN BEGIN
+              SR_AccountingRule := TRUE;
+              SR_AccountingRule_Editable := TRUE;
+            END ELSE BEGIN
+              SR_AccountingRule := FALSE;
+              SR_AccountingRule_Editable := FALSE;
+            END;
+          END;
+          IF OPPLicense.IsGLOELicensed AND ((NOT OPPLicense.IsGLOE) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_OpenEntries := TRUE;
+            SR_OpenEntries_Editable := TRUE;
+          END ELSE BEGIN
+            SR_OpenEntries := FALSE;
+            SR_OpenEntries_Editable := FALSE;
+          END;
+          IF OPPLicense.IsVaLLicensed AND ((NOT OPPLicense.IsVaL) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            "SR_Views and Lists" := TRUE;
+            "SR_Views and Lists_Editable" := TRUE;
+          END ELSE BEGIN
+            "SR_Views and Lists" := FALSE;
+            "SR_Views and Lists_Editable" := FALSE;
+          END;
+          IF OPPLicense.IsAnalysisLicensed AND ((NOT OPPLicense.IsAnalysis) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_Analysis := TRUE;
+            SR_Analysis_Editable := TRUE;
+          END ELSE BEGIN
+            SR_Analysis := FALSE;
+            SR_Analysis_Editable := FALSE;
+          END;
+          IF OPPLicense.IsPmtLicensed AND ((NOT OPPLicense.IsPmt) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_payment := TRUE;
+            SR_payment_Editable := TRUE;
+          END ELSE BEGIN
+            SR_payment := FALSE;
+            SR_payment_Editable := FALSE;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF NOT BundesbankCountrySupplement.FINDFIRST OR (DelPrevSettings <> DelPrevSettings::" ") THEN BEGIN
+              SR_Buba := TRUE;
+              SR_Buba_Editable := TRUE;
+            END ELSE BEGIN
+              SR_Buba := FALSE;
+              SR_Buba_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF NOT PaymentPostingSetup.FINDFIRST OR (DelPrevSettings <> DelPrevSettings::" ") THEN BEGIN
+              SR_payment_Post := TRUE;
+              SR_payment_Post_Editable := TRUE;
+            END ELSE BEGIN
+              SR_payment_Post := FALSE;
+              SR_payment_Post_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF NOT PaymentTypeCode.FINDFIRST OR (DelPrevSettings <> DelPrevSettings::" ") THEN BEGIN
+              SR_payment_types := TRUE;
+              SR_payment_types_Editable := TRUE;
+            END ELSE BEGIN
+              SR_payment_types := FALSE;
+              SR_payment_types_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF (NOT PmtSchemaOrdererBank.FINDFIRST) OR (DelPrevSettings <> DelPrevSettings::" ") THEN BEGIN
+              SR_PmtSchemaOrdererBank := TRUE;
+              SR_PmtSchemaOrdererBank_Editable := TRUE;
+            END ELSE BEGIN
+              SR_PmtSchemaOrdererBank := FALSE;
+              SR_PmtSchemaOrdererBank_Editable := FALSE;
+            END;
+          END;
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF (NOT PmtTransactionSchema.FINDFIRST) OR (DelPrevSettings <> DelPrevSettings::" ") THEN BEGIN
+              SR_PmtTransactionSchema := TRUE;
+              SR_PmtTransactionSchema_Editable := TRUE;
+            END ELSE BEGIN
+              SR_PmtTransactionSchema := FALSE;
+              SR_PmtTransactionSchema_Editable := FALSE;
+            END;
+          END;
+          IF OPPLicense.IsDTAZVLicensed AND ((NOT OPPLicense.IsDTAZV)  OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_AZV := TRUE;
+            SR_AZV_Editable := TRUE;
+          END ELSE BEGIN
+            SR_AZV := FALSE;
+            SR_AZV_Editable := FALSE;
+          END;
+          IF OPPLicense.IsPmtUKLicensed AND ((NOT OPPLicense.IsPmtUK) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_UK := TRUE;
+            SR_UK_Editable := TRUE;
+          END ELSE BEGIN
+            SR_UK := FALSE;
+            SR_UK_Editable := FALSE;
+          END;
+          IF OPPLicense.IsPmtCHLicensed AND ((NOT OPPLicense.IsPmtCH) OR (DelPrevSettings <> DelPrevSettings::" ")) THEN BEGIN
+            SR_CH := TRUE;
+            SR_CH_Editable := TRUE;
+          END ELSE BEGIN
+            SR_CH := FALSE;
+            SR_CH_Editable := FALSE;
+          END;
+
+        END ELSE BEGIN
+          IF OPPLicense.IsBasicsLicensed THEN BEGIN
+            SR_Basis := TRUE;
+            SR_Basis_Editable := TRUE;
+            SR_AccountingRule := TRUE;
+            SR_AccountingRule_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsGLOELicensed THEN BEGIN
+            SR_OpenEntries := TRUE;
+            SR_OpenEntries_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsVaLLicensed THEN BEGIN
+            "SR_Views and Lists" := TRUE;
+            "SR_Views and Lists_Editable" := TRUE;
+          END;
+
+          IF OPPLicense.IsAnalysisLicensed THEN BEGIN
+            SR_Analysis := TRUE;
+            SR_Analysis_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            SR_payment := TRUE;
+            SR_payment_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            SR_Buba := TRUE;
+            SR_Buba_Editable := TRUE;
+            SR_payment_Post := TRUE;
+            SR_payment_Post_Editable := TRUE;
+            SR_payment_types := TRUE;
+            SR_payment_types_Editable := TRUE;
+            SR_PmtSchemaOrdererBank := TRUE;
+            SR_PmtSchemaOrdererBank_Editable := TRUE;
+            SR_PmtTransactionSchema := TRUE;
+            SR_PmtTransactionSchema_Editable :=TRUE;
+          END;
+
+          IF OPPLicense.IsDTAZVLicensed THEN BEGIN
+            SR_AZV := TRUE;
+            SR_AZV_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtUKLicensed THEN BEGIN
+            SR_UK := TRUE;
+            SR_UK_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtCHLicensed THEN BEGIN
+            SR_CH := TRUE;
+            SR_CH_Editable := TRUE;
+            SR_CH_Supp := TRUE;
+            SR_CH_Supp_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtNLLicensed THEN BEGIN
+            SR_NL := TRUE;
+            SR_NL_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtATLicensed THEN BEGIN
+            SR_AT := TRUE;
+            SR_AT_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtFRLicensed THEN BEGIN
+            SR_FR := TRUE;
+            SR_FR_Misc := TRUE;
+            SR_FR_Editable := TRUE;
+            SR_FR_Misc_Editable := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteSetups@5157896();
+    BEGIN
+      IF DelPrevSettings = DelPrevSettings::All THEN BEGIN
+        IF OPPLicense.IsBasicsLicensed THEN BEGIN
+          Basis.DELETEALL;
+          AccountingRule.DELETEALL;
+        END;
+        IF OPPLicense.IsGLOELicensed THEN
+          OpenEntries.DELETEALL;
+        IF OPPLicense.IsVaL THEN
+          "Views and Lists".DELETEALL;
+        IF OPPLicense.IsAnalysisLicensed THEN
+          Analysis.DELETEALL;
+        IF OPPLicense.IsPmtLicensed THEN BEGIN
+          Payment.DELETEALL;
+          PaymentTypes.DELETEALL;
+          PaymentPost.DELETEALL;
+          BubaCountry.DELETEALL;
+          PmtSchemaOrdererBank.DELETEALL;
+          PmtTransactionSchema.DELETEALL;
+          BundesbankCountrySupplement.DELETEALL;
+        END;
+        IF OPPLicense.IsDTAZVLicensed THEN
+          "AZV Payment".DELETEALL;
+      END ELSE IF DelPrevSettings = DelPrevSettings::Set THEN BEGIN
+        IF SR_Basis THEN
+          Basis.DELETEALL;
+        IF SR_AccountingRule THEN
+          AccountingRule.DELETEALL;
+        IF SR_OpenEntries THEN
+          OpenEntries.DELETEALL;
+        IF "SR_Views and Lists" THEN
+          "Views and Lists".DELETEALL;
+        IF SR_Analysis THEN
+          Analysis.DELETEALL;
+        IF SR_payment THEN
+          Payment.DELETEALL;
+        IF SR_payment_types THEN
+          PaymentTypes.DELETEALL;
+        IF SR_payment_Post THEN
+          PaymentPost.DELETEALL;
+        IF SR_Buba THEN
+          BubaCountry.DELETEALL;
+        IF SR_PmtSchemaOrdererBank THEN
+          PmtSchemaOrdererBank.DELETEALL;
+        IF SR_PmtTransactionSchema THEN
+          PmtTransactionSchema.DELETEALL;
+        IF SR_Buba THEN
+          BundesbankCountrySupplement.DELETEALL;
+        IF SR_AZV THEN
+          "AZV Payment".DELETEALL;
+      END;
+    END;
+
+    PROCEDURE UpdatePage@5157895();
+    BEGIN
+      IF direction = direction::Import THEN BEGIN
+        IF Companies = Companies::Aktuell THEN BEGIN
+          IF OPPLicense.IsBasicsLicensed THEN
+            IF NOT Basis.GET THEN BEGIN
+              SR_Basis := TRUE;
+              SR_Basis_Editable := TRUE;
+            END ELSE BEGIN
+              SR_Basis := FALSE;
+              SR_Basis_Editable := FALSE;
+            END;
+
+          IF OPPLicense.IsBasicsLicensed THEN BEGIN
+            IF SR_Basis THEN BEGIN
+              SR_AccountingRule := TRUE;
+              SR_AccountingRule_Editable := TRUE;
+            END ELSE BEGIN
+              SR_AccountingRule := FALSE;
+              SR_AccountingRule_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsGLOELicensed THEN
+            IF NOT OpenEntries.GET THEN BEGIN
+              SR_OpenEntries := TRUE;
+              SR_OpenEntries_Editable := TRUE;
+            END ELSE BEGIN
+              SR_OpenEntries := FALSE;
+              SR_OpenEntries_Editable := FALSE;
+            END;
+          IF OPPLicense.IsVaLLicensed THEN
+            IF NOT "Views and Lists".GET THEN BEGIN
+              "SR_Views and Lists" := TRUE;
+              "SR_Views and Lists_Editable" := TRUE;
+            END ELSE BEGIN
+              "SR_Views and Lists" := FALSE;
+              "SR_Views and Lists_Editable" := FALSE;
+            END;
+          IF OPPLicense.IsAnalysisLicensed THEN
+            IF NOT Analysis.GET THEN BEGIN
+              SR_Analysis := TRUE;
+              SR_Analysis_Editable := TRUE;
+            END ELSE BEGIN
+              SR_Analysis := FALSE;
+              SR_Analysis_Editable := FALSE;
+            END;
+          IF OPPLicense.IsPmtLicensed THEN
+            IF NOT Payment.GET THEN BEGIN
+              SR_payment := TRUE;
+              SR_payment_Editable := TRUE;
+            END ELSE BEGIN
+              SR_payment := FALSE;
+              SR_payment_Editable := FALSE;
+            END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF SR_payment THEN BEGIN
+              SR_Buba := TRUE;
+              SR_Buba_Editable := TRUE;
+            END ELSE BEGIN
+              SR_Buba := FALSE;
+              SR_Buba_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF SR_payment THEN BEGIN
+              SR_payment_Post := TRUE;
+              SR_payment_Post_Editable := TRUE;
+            END ELSE BEGIN
+              SR_payment_Post := FALSE;
+              SR_payment_Post_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF SR_payment THEN BEGIN
+              SR_payment_types := TRUE;
+              SR_payment_types_Editable := TRUE;
+            END ELSE BEGIN
+              SR_payment_types := FALSE;
+              SR_payment_types_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF SR_payment THEN BEGIN
+              SR_PmtTransactionSchema := TRUE;
+              SR_PmtTransactionSchema_Editable := TRUE;
+            END ELSE BEGIN
+              SR_PmtTransactionSchema := FALSE;
+              SR_PmtTransactionSchema_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            IF SR_payment THEN BEGIN
+              SR_PmtSchemaOrdererBank := TRUE;
+              SR_PmtSchemaOrdererBank_Editable := TRUE;
+            END ELSE BEGIN
+              SR_PmtSchemaOrdererBank := FALSE;
+              SR_PmtSchemaOrdererBank_Editable := FALSE;
+            END;
+          END;
+
+          IF OPPLicense.IsDTAZVLicensed THEN
+            IF NOT "AZV Payment".GET THEN BEGIN
+              SR_AZV := TRUE;
+              SR_AZV_Editable := TRUE;
+            END ELSE BEGIN
+              SR_AZV := FALSE;
+              SR_AZV_Editable := FALSE;
+            END;
+          IF OPPLicense.IsPmtUKLicensed AND (NOT OPPLicense.IsPmtUK) THEN BEGIN
+            SR_UK := TRUE;
+            SR_UK_Editable := TRUE;
+          END ELSE BEGIN
+            SR_UK := FALSE;
+            SR_UK_Editable := FALSE;
+          END;
+          IF OPPLicense.IsPmtCHLicensed AND (NOT OPPLicense.IsPmtCH) THEN BEGIN
+            SR_CH := TRUE;
+            SR_CH_Editable := TRUE;
+          END ELSE BEGIN
+            SR_CH := FALSE;
+            SR_CH_Editable := FALSE;
+          END;
+
+      {
+          IF OPPLicense.IsPmtCHLicensed THEN BEGIN
+            IF NOT CHPaymentSuppCode.FINDFIRST THEN BEGIN
+              SR_CH_Supp := TRUE;
+              SR_CH_Supp_Editable := TRUE;
+            END ELSE BEGIN
+              SR_CH_Supp := FALSE;
+              SR_CH_Supp_Editable := FALSE;
+            END;
+          END;
+      }
+
+          IF OPPLicense.IsPmtNLLicensed AND (NOT OPPLicense.IsPmtNL) THEN BEGIN
+            SR_NL := TRUE;
+            SR_NL_Editable := TRUE;
+          END ELSE BEGIN
+            SR_NL := FALSE;
+            SR_NL_Editable := FALSE;
+          END;
+          IF OPPLicense.IsPmtATLicensed AND (NOT OPPLicense.IsPmtAT) THEN BEGIN
+            SR_AT := TRUE;
+            SR_AT_Editable := TRUE;
+          END ELSE BEGIN
+            SR_AT := FALSE;
+            SR_AT_Editable := FALSE;
+          END;
+          IF OPPLicense.IsPmtFRLicensed AND (NOT OPPLicense.IsPmtFR) THEN BEGIN
+            SR_FR := TRUE;
+            SR_FR_Misc := TRUE;
+            SR_FR_Editable := TRUE;
+            SR_FR_Misc_Editable := TRUE;
+          END ELSE BEGIN
+            SR_FR := FALSE;
+            SR_FR_Misc := FALSE;
+            SR_FR_Editable := FALSE;
+            SR_FR_Misc_Editable := FALSE;
+          END;
+        END ELSE BEGIN
+          IF OPPLicense.IsBasicsLicensed THEN BEGIN
+            SR_Basis := TRUE;
+            SR_Basis_Editable := TRUE;
+            SR_AccountingRule := TRUE;
+            SR_AccountingRule_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsGLOELicensed THEN BEGIN
+            SR_OpenEntries := TRUE;
+            SR_OpenEntries_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsVaLLicensed THEN BEGIN
+            "SR_Views and Lists" := TRUE;
+            "SR_Views and Lists_Editable" := TRUE;
+          END;
+
+          IF OPPLicense.IsAnalysisLicensed THEN BEGIN
+            SR_Analysis := TRUE;
+            SR_Analysis_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            SR_payment := TRUE;
+            SR_payment_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtLicensed THEN BEGIN
+            SR_Buba := TRUE;
+            SR_Buba_Editable := TRUE;
+            SR_payment_Post := TRUE;
+            SR_payment_Post_Editable := TRUE;
+            SR_payment_types := TRUE;
+            SR_payment_types_Editable := TRUE;
+            SR_PmtSchemaOrdererBank := TRUE;
+            SR_PmtSchemaOrdererBank_Editable := TRUE;
+            SR_PmtTransactionSchema := TRUE;
+            SR_PmtTransactionSchema_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsDTAZVLicensed THEN BEGIN
+            SR_AZV := TRUE;
+            SR_AZV_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtUKLicensed THEN BEGIN
+            SR_UK := TRUE;
+            SR_UK_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtCHLicensed THEN BEGIN
+            SR_CH := TRUE;
+            SR_CH_Editable := TRUE;
+            SR_CH_Supp := TRUE;
+            SR_CH_Supp_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtNLLicensed THEN BEGIN
+            SR_NL := TRUE;
+            SR_NL_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtATLicensed THEN BEGIN
+            SR_AT := TRUE;
+            SR_AT_Editable := TRUE;
+          END;
+
+          IF OPPLicense.IsPmtFRLicensed THEN BEGIN
+            SR_FR := TRUE;
+            SR_FR_Misc := TRUE;
+            SR_FR_Editable := TRUE;
+            SR_FR_Misc_Editable := TRUE;
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateIstreamCheck@5157817();
+    BEGIN
+      Datei.CREATEINSTREAM(iStreamCheck);
+    END;
+
+    BEGIN
+    {
+
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      ALL  01.05.12   OPplus Foundation
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

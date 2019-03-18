@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN9.02;
   }
   PROPERTIES
   {
@@ -96,6 +96,22 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
+      { 5079320 ;2   ;Action    ;
+                      CaptionML=[DEU=Ungeb. Artikelrechnungszeilen;
+                                 ENU=Uunposted Invoice Lines];
+                      OnAction=VAR
+                                 PurchLine_LT@5079200 : Record 39;
+                               BEGIN
+                                 // Fashion...
+                                 PurchLine_LT.RESET;
+                                 PurchLine_LT.SETCURRENTKEY("Document Type","Receipt No.","Receipt Line No.");
+                                 PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Invoice);
+                                 PurchLine_LT.SETRANGE("Receipt No.","Document No.");
+                                 PurchLine_LT.SETRANGE("Receipt Line No.","Line No.");
+                                 PAGE.RUNMODAL(0,Rec);
+                                 // ...Fashion
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -114,6 +130,10 @@
                            ENU=Specifies the number of a general ledger account, item, additional cost, or fixed asset, depending on what you selected in the Type field.];
                 ApplicationArea=#Suite;
                 SourceExpr="No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="No. 2";
+                Visible=FALSE }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -135,6 +155,18 @@
     { 20  ;2   ;Field     ;
                 SourceExpr="Return Reason Code";
                 Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 38  ;2   ;Field     ;
                 SourceExpr="Location Code" }
@@ -237,6 +269,12 @@
                 SourceExpr=Correction;
                 Visible=FALSE }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Amount }
+
   }
   CODE
   {
@@ -284,6 +322,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

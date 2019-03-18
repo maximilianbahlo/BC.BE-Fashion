@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -167,6 +167,9 @@
       HideDialog@1030 : Boolean;
       UnrealizedVATReverseErr@1027 : TextConst 'DEU=Sie können %1 Nr. %2 nicht stornieren, da dem Posten ein Posten für unreal. MwSt.-Posten zugeordnet ist.;ENU=You cannot reverse %1 No. %2 because the entry has an associated Unrealized VAT Entry.';
       HideWarningDialogs@1029 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+      OPPGlTools@5157802 : Codeunit 5157852;
 
     PROCEDURE ReverseTransaction@8(TransactionNo@1000 : Integer);
     BEGIN
@@ -303,6 +306,10 @@
       BalanceCheckAmount := BalanceCheckAmount + GLEntry.Amount;
       IF GLSetup."Additional Reporting Currency" <> '' THEN
         BalanceCheckAddCurrAmount := BalanceCheckAddCurrAmount + GLEntry."Additional-Currency Amount";
+      // gbedv GLOE -------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.IsGLOE THEN
+        OPPGlTools.CheckDtldGLEntry(GLEntry);
+      // gbedv GLOE -------------------------------------------------- END
     END;
 
     LOCAL PROCEDURE CheckCust@16(CustLedgEntry@1001 : Record 21);
@@ -969,6 +976,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - New Function added
+      -----------------------------------------------------
+    }
     END.
   }
 }

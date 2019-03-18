@@ -1,0 +1,370 @@
+﻿OBJECT Table 5079332 Freight Document Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               FashionSetup_GT.GET;
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.TESTFIELD("Sales Distribution");
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT."Sales Distribution",xRec."No. Series",0D,"No.","No. Series");
+               END;
+               IF "Sending Date"=0D THEN
+                 "Sending Date":=WORKDATE;
+             END;
+
+    OnDelete=BEGIN
+               FreightDocLine_GT.RESET;
+               FreightDocLine_GT.SETRANGE("Document No.","No.");
+               FreightDocLine_GT.DELETEALL();
+             END;
+
+    CaptionML=[DEU=Versandpapier;
+               ENU=Freight Document Header];
+    LookupPageID=Page5079334;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                FashionSetup_GT.GET;
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  NoSeriesMgmt_GC.TestManual(FashionSetup_GT."Sales Distribution");
+                                                                  "No. Series":='';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   OnValidate=BEGIN
+                                                                IF Cust_GT.GET("Customer No.") THEN BEGIN
+                                                                  VALIDATE("Shipping Agent Code",Cust_GT."Shipping Agent Code");
+                                                                  VALIDATE("Shipping Service",Cust_GT."Shipping Agent Service Code");
+                                                                END;
+                                                                IF "Document Type" = "Document Type"::"Whs.Shipment" THEN
+                                                                  VALIDATE("Up to Customer No.","Customer No.")
+                                                                ELSE
+                                                                  GetDocument(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Debitorennr.;
+                                                              ENU=Customer No.] }
+    { 3   ;   ;Sending Date        ;Date          ;CaptionML=[DEU=Versendedatum;
+                                                              ENU=Shipment Date] }
+    { 4   ;   ;Shipping Service    ;Code10        ;TableRelation="Shipping Agent Services".Code;
+                                                   OnValidate=BEGIN
+                                                                IF "Shipping Service" = '' THEN
+                                                                  "Shipping Agent Code" := ''
+                                                                ELSE BEGIN
+                                                                  ShipAgentServ_GT.RESET;
+                                                                  ShipAgentServ_GT.SETRANGE(ShipAgentServ_GT.Code,"Shipping Service");
+                                                                  IF ShipAgentServ_GT.FIND('-') THEN BEGIN
+                                                                    "Hang/Lie Goods" := ShipAgentServ_GT."Hang/Lie Goods";
+                                                                    "Shipping Agent Code" := ShipAgentServ_GT."Shipping Agent Code";
+                                                                    "Free of Charge" := ShipAgentServ_GT."Free of Charge";
+                                                                    "Our Account No." := ShipAgentServ_GT."Our Account No.";
+                                                                    "Bill of Lading" := ShipAgentServ_GT."Bill of Lading";
+                                                                    "Bill of Lading Form" := ShipAgentServ_GT."Bill of Lading Form";
+                                                                    "DPD Label" := ShipAgentServ_GT."DPD Label";
+                                                                  END;
+                                                                END;
+                                                                UpdateLines(Rec,FIELDNO("Shipping Service"));
+                                                                UpdateLines(Rec,FIELDNO("Shipping Agent Code"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Versandart;
+                                                              ENU=Shipping Service] }
+    { 5   ;   ;Up to Customer No.  ;Code10        ;TableRelation=Customer;
+                                                   OnValidate=BEGIN
+                                                                GetDocument(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Bis Debitorennr.;
+                                                              ENU=Up to Customer No.] }
+    { 6   ;   ;Shipment No.        ;Code20        ;TableRelation=IF (Customer No.=FILTER(<>'')) "Warehouse Shipment Header".No. WHERE (Destination Type=CONST(Customer),
+                                                                                                                                       Destination No.=FIELD(Customer No.))
+                                                                                                                                       ELSE IF (Customer No.=FILTER(='')) "Warehouse Shipment Header".No.;
+                                                   OnValidate=BEGIN
+                                                                GetDocument(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Packscheinnr.;
+                                                              ENU=Shipment No.] }
+    { 7   ;   ;Up to Shipment No.  ;Code20        ;TableRelation=IF (Customer No.=FILTER(<>'')) "Warehouse Shipment Header".No. WHERE (Destination No.=FIELD(Customer No.),
+                                                                                                                                       Destination Type=CONST(Customer))
+                                                                                                                                       ELSE IF (Customer No.=FILTER(='')) "Warehouse Shipment Header".No.;
+                                                   OnValidate=BEGIN
+                                                                GetDocument(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Bis Packscheinnr.;
+                                                              ENU=Up to Shipment No.] }
+    { 9   ;   ;Document Type       ;Option        ;InitValue=Customer;
+                                                   CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Packliste,Debitor;
+                                                                    ENU=Whs.Shipment,Customer];
+                                                   OptionString=Whs.Shipment,Customer }
+    { 10  ;   ;Hang/Lie Goods      ;Option        ;InitValue=Lie;
+                                                   CaptionML=[DEU=Hänge-/Liegeware;
+                                                              ENU=Hang/Lie Goods];
+                                                   OptionCaptionML=[DEU=Hängeware,Liegeware;
+                                                                    ENU=Hang,Lie];
+                                                   OptionString=Hang,Lie }
+    { 18  ;   ;No. Series          ;Code10        ;CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series] }
+    { 20  ;   ;Shipping Agent Code ;Code20        ;TableRelation="Shipping Agent";
+                                                   OnValidate=BEGIN
+                                                                UpdateLines(Rec,FIELDNO("Shipping Agent Code"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Zusteller;
+                                                              ENU=Shipping Agent Code] }
+    { 30  ;   ;Free of Charge      ;Boolean       ;CaptionML=[DEU=Versand erfolgt frei;
+                                                              ENU=Free of Charge] }
+    { 40  ;   ;Our Account No.     ;Code10        ;CaptionML=[DEU=Unsere Kundennummer;
+                                                              ENU=Our Account No.] }
+    { 50  ;   ;Bill of Lading      ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "Bill of Lading" THEN BEGIN
+                                                                  VALIDATE("No. of Bills of Lading",0);
+                                                                  VALIDATE("Bill of Lading Form",0);
+                                                                END ELSE
+                                                                  VALIDATE("No. of Bills of Lading",1);
+
+                                                                UpdateLines(Rec,FIELDNO("Bill of Lading"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Frachtpapiere;
+                                                              ENU=Bill of Lading] }
+    { 60  ;   ;Bill of Lading Form ;Option        ;OnValidate=BEGIN
+                                                                UpdateLines(Rec,FIELDNO("Bill of Lading Form"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Frachtpapier Formular;
+                                                              ENU=Bill of Lading Form];
+                                                   OptionCaptionML=[DEU=" ,Allgemein,Nedlloyd,Fashionet";
+                                                                    ENU=" ,Default,Nedlloyd,Fashionet"];
+                                                   OptionString=[ ,Default,Nedlloyd,Fashionet] }
+    { 61  ;   ;No. of Bills of Lading;Integer     ;InitValue=1;
+                                                   OnValidate=BEGIN
+                                                                UpdateLines(Rec,FIELDNO("No. of Bills of Lading"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzahl Frachtpapiere;
+                                                              ENU=No. of Bills of Lading];
+                                                   MinValue=0;
+                                                   BlankZero=Yes }
+    { 100 ;   ;Package Label       ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Package Label" THEN
+                                                                  VALIDATE("No. of Package Label",3)
+                                                                ELSE
+                                                                  VALIDATE("No. of Package Label",0);
+
+                                                                UpdateLines(Rec,FIELDNO("Package Label"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Paketaufkleber;
+                                                              ENU=Package Label] }
+    { 101 ;   ;No. of Package Label;Integer       ;OnValidate=BEGIN
+                                                                UpdateLines(Rec,FIELDNO("No. of Package Label"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Paketaufkleber Anzahl;
+                                                              ENU=No. of Package Label];
+                                                   BlankZero=Yes }
+    { 110 ;   ;DPD Label           ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "DPD Label" THEN
+                                                                  VALIDATE("No. of DPD Label",0);
+
+                                                                UpdateLines(Rec,FIELDNO("DPD Label"));
+                                                              END;
+
+                                                   CaptionML=[DEU=DPD-Aufkleber;
+                                                              ENU=DPD Label] }
+    { 111 ;   ;No. of DPD Label    ;Integer       ;OnValidate=BEGIN
+                                                                UpdateLines(Rec,FIELDNO("No. of DPD Label"));
+                                                              END;
+
+                                                   CaptionML=[DEU=DPD-Aufkleber Anzahl;
+                                                              ENU=No. of DPD Label];
+                                                   BlankZero=Yes }
+    { 112 ;   ;Hanging Goods Label ;Boolean       ;OnValidate=BEGIN
+                                                                IF NOT "Hanging Goods Label" THEN
+                                                                  VALIDATE("No. of Hanging Goods Label",0);
+
+                                                                UpdateLines(Rec,FIELDNO("Hanging Goods Label"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Hängeteile Aufkleber;
+                                                              ENU=Hanging Goods Label] }
+    { 113 ;   ;No. of Hanging Goods Label;Integer ;OnValidate=BEGIN
+                                                                UpdateLines(Rec,FIELDNO("No. of Hanging Goods Label"));
+                                                              END;
+
+                                                   CaptionML=[DEU=Hängeteile Aufkleber Anzahl;
+                                                              ENU=No. of Hanging Goods Label];
+                                                   BlankZero=Yes }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ShipAgentServ_GT@1000 : Record 5790;
+      FreightDocLine_GT@1001 : Record 5079333;
+      FashionSetup_GT@1003 : Record 5079200;
+      Cust_GT@1004 : Record 18;
+      WhsShipmHead_GT@1005 : Record 7320;
+      WhsShipmLine_GT@1006 : Record 7321;
+      FreightDocHead_GT@1117300000 : Record 5079332;
+      NoSeriesMgmt_GC@1117300001 : Codeunit 396;
+
+    PROCEDURE AssistEdit@1117300000(OldFreightDocHeader_PT@1000 : Record 5079332) : Boolean;
+    BEGIN
+      WITH FreightDocHead_GT DO BEGIN
+        FreightDocHead_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD("Sales Distribution");
+        IF NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT."Sales Distribution",OldFreightDocHeader_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD("Sales Distribution");
+          NoSeriesMgmt_GC.SetSeries("No.");
+          Rec := FreightDocHead_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE GetDocument@1(FreightDocHead_PT@1000 : Record 5079332);
+    VAR
+      FreightDocLine2_LT@1001 : Record 5079333;
+      Cust_LT@1003 : Record 18;
+      NextNo_L@1117300002 : Integer;
+    BEGIN
+      FreightDocLine2_LT.RESET;
+      FreightDocLine2_LT.SETRANGE("Document No.",FreightDocHead_PT."No.");
+      FreightDocLine2_LT.DELETEALL;
+
+      FreightDocLine2_LT.RESET;
+      FreightDocLine2_LT.SETRANGE(FreightDocLine2_LT."Document No.",FreightDocHead_PT."No.");
+      IF FreightDocLine2_LT.FIND('+') THEN
+        NextNo_L := FreightDocLine2_LT."Line No."
+      ELSE
+        NextNo_L := 0;
+
+      CASE FreightDocHead_PT."Document Type" OF
+        FreightDocHead_PT."Document Type"::Customer:
+          // without Shipment, only for Print Labels
+          BEGIN
+            IF FreightDocHead_PT."Up to Customer No." = '' THEN
+              Cust_LT.SETRANGE("No.",FreightDocHead_PT."Customer No.")
+            ELSE
+              Cust_LT.SETRANGE("No.",FreightDocHead_PT."Customer No.",FreightDocHead_PT."Up to Customer No.");
+            IF Cust_LT.FIND('-') THEN REPEAT
+              NextNo_L := NextNo_L + 10000;
+              InsertLines(FreightDocHead_PT,NextNo_L,Cust_LT."No.");
+            UNTIL Cust_LT.NEXT=0;
+          END;
+        FreightDocHead_PT."Document Type"::"Whs.Shipment":
+          BEGIN
+            WhsShipmHead_GT.SETRANGE("No.",FreightDocHead_PT."Shipment No.",FreightDocHead_PT."Up to Shipment No.");
+            IF WhsShipmHead_GT.FIND('-') THEN REPEAT
+              WhsShipmLine_GT.SETRANGE("No.",WhsShipmHead_GT."No.");
+              IF WhsShipmLine_GT.FIND('-') THEN REPEAT
+                NextNo_L := NextNo_L + 10000;
+                InsertLines(FreightDocHead_PT,NextNo_L,'');
+              UNTIL WhsShipmLine_GT.NEXT=0;
+            UNTIL WhsShipmHead_GT.NEXT=0;
+          END;
+      END;
+    END;
+
+    PROCEDURE InsertLines@1117300001(FreightDocHead_PT@1117300002 : Record 5079332;NextNo_P@1117300001 : Integer;CustNo_P@1117300003 : Code[20]);
+    VAR
+      FreightDocLine1_LT@1117300005 : Record 5079333;
+      FreightDocLine2_LT@1117300000 : Record 5079333;
+      Cust_LT@1117300004 : Record 18;
+    BEGIN
+      FreightDocLine1_LT.RESET;
+      FreightDocLine1_LT.SETRANGE("Document No.",FreightDocHead_PT."No.");
+      FreightDocLine1_LT.SETRANGE("Document Type",FreightDocHead_PT."Document Type");
+      IF FreightDocHead_PT."Document Type" = FreightDocHead_PT."Document Type"::"Whs.Shipment" THEN
+        FreightDocLine1_LT.SETRANGE("Source Document No.",WhsShipmHead_GT."No.")
+      ELSE
+        FreightDocLine1_LT.SETRANGE("Customer No.",Cust_LT."No.");
+      IF NOT FreightDocLine1_LT.FIND('-') THEN BEGIN
+        FreightDocLine2_LT.INIT;
+        FreightDocLine2_LT."Document No." := FreightDocHead_PT."No.";
+        FreightDocLine2_LT."Document Type" := FreightDocHead_PT."Document Type";
+        FreightDocLine2_LT."Line No." := NextNo_P;
+        IF FreightDocHead_PT."Document Type" = FreightDocHead_PT."Document Type"::"Whs.Shipment" THEN BEGIN
+          FreightDocLine2_LT."Customer No." := WhsShipmHead_GT."Destination No.";
+          FreightDocLine2_LT."Source Document Type" := DATABASE::"Warehouse Shipment Line";
+          FreightDocLine2_LT."Source Document Subtype" := 0;
+          FreightDocLine2_LT."Source Document No." := WhsShipmHead_GT."No.";
+          FreightDocLine2_LT."Shipping Agent Code" := WhsShipmHead_GT."Shipping Agent Code";
+          FreightDocLine2_LT."Shipping Service" := WhsShipmHead_GT."Shipping Agent Service Code";
+        END ELSE BEGIN
+          Cust_LT.GET(CustNo_P);
+          FreightDocLine2_LT."Customer No." := Cust_LT."No.";
+          FreightDocLine2_LT."Source Document Type" := DATABASE::Customer;
+          FreightDocLine2_LT."Source Document Subtype" := 0;
+          FreightDocLine2_LT."Source Document No." := Cust_LT."No.";
+          FreightDocLine2_LT."Shipping Agent Code" := Cust_LT."Shipping Agent Code";
+          FreightDocLine2_LT."Shipping Service" := Cust_LT."Shipping Agent Service Code";
+        END;
+        FreightDocLine2_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE UpdateLines@2(FreightDocHead_PT@1000 : Record 5079332;ChangeFieldNo_P@1001 : Integer);
+    VAR
+      FreightDocLine_LT@1002 : Record 5079333;
+    BEGIN
+      FreightDocLine_LT.SETRANGE("Document No.",FreightDocHead_PT."No.");
+      IF FreightDocLine_LT.FIND('-') THEN REPEAT
+        CASE ChangeFieldNo_P OF
+          FreightDocHead_PT.FIELDNO("Shipping Service"):
+            FreightDocLine_LT.VALIDATE("Shipping Service",FreightDocHead_PT."Shipping Service");
+          FreightDocHead_PT.FIELDNO(FreightDocHead_PT."Shipping Agent Code"):
+            FreightDocLine_LT.VALIDATE("Shipping Agent Code",FreightDocHead_PT."Shipping Agent Code");
+          FreightDocHead_PT.FIELDNO("Bill of Lading"):
+            FreightDocLine_LT.VALIDATE("Bill of Lading",FreightDocHead_PT."Bill of Lading");
+          FreightDocHead_PT.FIELDNO("Bill of Lading Form"):
+            FreightDocLine_LT.VALIDATE("Bill of Lading Form",FreightDocHead_PT."Bill of Lading Form");
+          FreightDocHead_PT.FIELDNO("No. of Bills of Lading"):
+            FreightDocLine_LT.VALIDATE("No. of Bill of Lading",FreightDocHead_PT."No. of Bills of Lading");
+          FreightDocHead_PT.FIELDNO("Package Label"):
+            FreightDocLine_LT.VALIDATE("Package Label",FreightDocHead_PT."Package Label");
+          FreightDocHead_PT.FIELDNO("No. of Package Label"):
+            FreightDocLine_LT.VALIDATE("No. of Package Label",FreightDocHead_PT."No. of Package Label");
+          FreightDocHead_PT.FIELDNO("DPD Label"):
+            FreightDocLine_LT.VALIDATE("DPD Label",FreightDocHead_PT."DPD Label");
+          FreightDocHead_PT.FIELDNO("No. of DPD Label"):
+            FreightDocLine_LT.VALIDATE("No. of DPD Label",FreightDocHead_PT."No. of DPD Label");
+          FreightDocHead_PT.FIELDNO("Hanging Goods Label"):
+            FreightDocLine_LT.VALIDATE("Hanging Goods Label",FreightDocHead_PT."Hanging Goods Label");
+          FreightDocHead_PT.FIELDNO("No. of Hanging Goods Label"):
+            FreightDocLine_LT.VALIDATE("No. of Hanging Goods Label",FreightDocHead_PT."No. of Hanging Goods Label");
+        END;
+        FreightDocLine_LT.MODIFY;
+      UNTIL FreightDocLine_LT.NEXT=0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

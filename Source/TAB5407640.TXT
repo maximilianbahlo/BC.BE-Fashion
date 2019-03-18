@@ -1,0 +1,65 @@
+﻿OBJECT Table 5407640 MDM Objects
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    LinkedObject=Yes;
+    CaptionML=[DEU=Stammdaten SQL-Server Objekte;
+               ENU=Master Data SQL Server Objects];
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Description=PK }
+    { 2   ;   ;SQL Object ID       ;Integer       ;CaptionML=[DEU=SQL-Server Objekt-ID;
+                                                              ENU=SQL Object ID] }
+    { 3   ;   ;Linked Server       ;Text50        ;CaptionML=[DEU=Verbindungsserver;
+                                                              ENU=Linked Server] }
+    { 4   ;   ;On Linked Server    ;Text50        ;CaptionML=[DEU=Auf Verbindungsserver;
+                                                              ENU=On Linked Server] }
+    { 5   ;   ;Database            ;Text50        ;CaptionML=[DEU=Datenbank;
+                                                              ENU=Database] }
+    { 6   ;   ;On Database         ;Text50        ;CaptionML=[DEU=Auf Datenbank;
+                                                              ENU=On Database] }
+    { 7   ;   ;Company             ;Text50        ;CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 8   ;   ;On Company          ;Text50        ;CaptionML=[DEU=Auf Mandant;
+                                                              ENU=On Company] }
+    { 9   ;   ;Table Name          ;Text50        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+    { 10  ;   ;Name                ;Text128       ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 11  ;   ;SQL Table Name      ;Text128       ;CaptionML=[DEU=SQL-Tabllenname;
+                                                              ENU=SQL Table Name] }
+    { 12  ;   ;Create Date         ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Create Date] }
+    { 13  ;   ;Modify Date         ;DateTime      ;CaptionML=[DEU=Geändert am;
+                                                              ENU=Modify Date] }
+    { 14  ;   ;Object Type         ;Text5         ;CaptionML=[DEU=SQL-Objekttyp;
+                                                              ENU=SQL Object Type] }
+    { 15  ;   ;Create Type         ;Text10        ;CaptionML=[DEU=Erstellungsart;
+                                                              ENU=Create Type] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

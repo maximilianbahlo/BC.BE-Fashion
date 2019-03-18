@@ -1,0 +1,146 @@
+﻿OBJECT Page 5407778 IN SLSRPT Archive Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407718;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 71527;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71526;1  ;Group     ;
+                GroupType=Repeater }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 5079233;2;Field     ;
+                SourceExpr="Has Error" }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="No Unit Price" }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Sales Period Beginning (int.)" }
+
+    { 5079227;2;Field     ;
+                SourceExpr="Sales Period End (internal)" }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Unit Price" }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Sales Quantity (internal)" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Line Amount" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Real. Gross Sales Price (int.)" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Real. Gross Sales Price VAT %";
+                Visible=FALSE }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Realized Sales Price (int.)" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Original Sales Price (int.)" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Record Key" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="GLN Point of Sale" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Sales Period Beginning" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Sales Period End" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Position No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr=EAN }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Customer Item No." }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Sales Quantity" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Unit of Measure" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Realized Sales Price" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Original Sales Price" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Sales Slip No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Time (Sales Slip)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Customer No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Reduction Type" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 01.02.2017 : Layout
+      BEDAV BL 02.02.2017 : Seite nicht editierbar
+    }
+    END.
+  }
+}
+

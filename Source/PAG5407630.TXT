@@ -1,0 +1,140 @@
+﻿OBJECT Page 5407630 Master Data Dependency
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenabhängigkeit;
+               ENU=Master Data Dependency];
+    SourceTable=Table5407627;
+    DataCaptionExpr=TABLECAPTION + ' ' + TableCaption_G;
+    PageType=Document;
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := FALSE;
+             MasterDataToolkit_GC.TestCompany();
+           END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                     BEGIN
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                          Object_LT.CALCFIELDS(Object_LT.Caption);
+                          TableCaption_G := Object_LT.Caption;
+                       END;
+                     END;
+
+    OnInsertRecord=VAR
+                     Object_LT@5407620 : Record 2000000001;
+                   BEGIN
+                     IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                        Object_LT.CALCFIELDS(Object_LT.Caption);
+                        TableCaption_G := Object_LT.Caption;
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5407629 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5407628 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ahängigkeiten;
+                                 ENU=Relations] }
+      { 5407627 ;2   ;Action    ;
+                      Name=BTN_AllRelations;
+                      CaptionML=[DEU=Zugeh. Relationen anzeigen;
+                                 ENU=Show corresponding Relations];
+                      RunObject=Page 5407627;
+                      RunPageLink=Table No.=FIELD(Table No.);
+                      Image=Relationship }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=[DEU=Abhängigkeiten für Tabelle initialisieren;
+                                 ENU=Init Dependencies for Table];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestTables;
+                      PromotedCategory=New;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 30.10.15..
+                                 IF "Table No." = 0 THEN BEGIN
+                                   MESSAGE(Text001_G);
+                                   EXIT;
+                                 END;
+
+                                 CurrPage.SAVERECORD;
+                                 SuggestDependenciesForTable;
+                                 CurrPage."Master Data Dependency Subform".PAGE.UpdatePage;
+                                 CurrPage.UPDATE;
+                                 //..BEDAV-GH 30.10.15
+                               END;
+                                }
+      { 1117300000;2 ;Action    ;
+                      CaptionML=[DEU=Bedingung vorschlagen;
+                                 ENU=Suggest Condition];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=SuggestField;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 24.08.15..
+                                 CurrPage."Master Data Dependency Subform".PAGE.SuggestConditionRec;
+                                 //..BEDAV-GH 24.08.15
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407626; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5407625;1;Group     ;
+                CaptionML=[DEU=Tabelle mit Stammdatenrelation;
+                           ENU=Master Data Relation Table];
+                Enabled=TRUE;
+                GroupType=Group }
+
+    { 5407624;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="Table No." }
+
+    { 5407621;2;Field     ;
+                SourceExpr="Dependency Count";
+                Editable=FALSE }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Table Name";
+                Editable=FALSE }
+
+    { 5407622;2;Field     ;
+                Name=Table Caption;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE }
+
+    { 5407620;1;Part      ;
+                Name=Master Data Dependency Subform;
+                CaptionML=[DEU=Abhängige Tabellen;
+                           ENU=Dependend Tables];
+                SubPageView=SORTING(Table No.,Affiliation);
+                SubPageLink=Table No.=FIELD(Table No.);
+                PagePartID=Page5407628;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      TableCaption_G@5407621 : Text[80] INDATASET;
+      Text001_G@1117300000 : TextConst 'DEU=Keine Tabelle angegeben.;ENU=No Table given.';
+
+    BEGIN
+    END.
+  }
+}
+

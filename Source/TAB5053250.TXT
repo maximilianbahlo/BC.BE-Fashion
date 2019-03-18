@@ -1,0 +1,1456 @@
+﻿OBJECT Table 5053250 Cash Register Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.12.16;
+    Time=08:15:00;
+    Version List=NAVPOS8.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+               POSMgmt_LC@1117300002 : Codeunit 5053250;
+             BEGIN
+
+               "Cash Register ID" := POSMgmt_LC.CheckCashRegisterID(Rec);
+               IF "Cash Register ID" = '' THEN
+                 "Cash Register ID" := POSMgmt_LC.CreateCashRegisterID(Rec);
+             END;
+
+    OnDelete=VAR
+               CashRegisterSetupII_LT@1117300002 : Record 5053261;
+               EFTCashRegisterSetup_LT@1117300000 : Record 5053268;
+               Tender_LT@1117300003 : Record 5053256;
+               Denomination_LT@1117300004 : Record 5053254;
+             BEGIN
+
+               CashRegisterSetupII_LT.RESET();
+               IF CashRegisterSetupII_LT.GET(Location, POS) THEN
+                 CashRegisterSetupII_LT.DELETE();
+
+               EFTCashRegisterSetup_LT.RESET();
+               IF EFTCashRegisterSetup_LT.GET(Location, POS) THEN
+                 EFTCashRegisterSetup_LT.DELETE();
+
+               Tender_LT.RESET();
+               Tender_LT.SETRANGE(Branch,Location);
+               Tender_LT.SETRANGE(POS,POS);
+               Tender_LT.DELETEALL(TRUE);
+
+               Denomination_LT.RESET();
+               Denomination_LT.SETRANGE(Branch,Location);
+               Denomination_LT.SETRANGE(POS,POS);
+               Denomination_LT.DELETEALL(TRUE);
+             END;
+
+    OnRename=VAR
+               Text001_L@1117300000 : TextConst 'DEU=Nicht erlaubt!;ENU=Not allowed!';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Kassenstamm;
+               ENU=Cash Register Setup];
+    LookupPageID=Page5053261;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location];
+                                                   NotBlank=Yes }
+    { 2   ;   ;POS                 ;Code10        ;OnValidate=BEGIN
+                                                                IF POS = Text006 THEN
+                                                                  ERROR(Text002);
+                                                                IF POS <> '' THEN BEGIN
+                                                                  IF UPPERCASE(COPYSTR(POS,1,1)) = Text007 THEN
+                                                                    ERROR(Text003);
+                                                                END;
+                                                                "Code Practice POS" := Text007 + POS;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kasse;
+                                                              ENU=POS];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Type                ;Text30        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type] }
+    { 4   ;   ;Header Message Line 1;Text40       ;CaptionML=[DEU=Bonkopf Zeile 1;
+                                                              ENU=Header Message Line 1] }
+    { 5   ;   ;Header Message Line 2;Text40       ;CaptionML=[DEU=Bonkopf Zeile 2;
+                                                              ENU=Header Message Line 2] }
+    { 6   ;   ;Header Message Line 3;Text40       ;CaptionML=[DEU=Bonkopf Zeile 3;
+                                                              ENU=Header Message Line 3] }
+    { 7   ;   ;Header Message Line 4;Text40       ;CaptionML=[DEU=Bonkopf Zeile 4;
+                                                              ENU=Header Message Line 4] }
+    { 8   ;   ;Header Message Line 5;Text40       ;CaptionML=[DEU=Bonkopf Zeile 5;
+                                                              ENU=Header Message Line 5] }
+    { 9   ;   ;Header Message Line 6;Text40       ;CaptionML=[DEU=Bonkopf Zeile 6;
+                                                              ENU=Header Message Line 6] }
+    { 10  ;   ;Footer Message Line 1;Text40       ;CaptionML=[DEU=Bonfuß Zeile 1;
+                                                              ENU=Footer Message Line 1] }
+    { 11  ;   ;Footer Message Line 2;Text40       ;CaptionML=[DEU=Bonfuß Zeile 2;
+                                                              ENU=Footer Message Line 2] }
+    { 12  ;   ;Footer Message Line 3;Text40       ;CaptionML=[DEU=Bonfuß Zeile 3;
+                                                              ENU=Footer Message Line 3] }
+    { 13  ;   ;Footer Message Line 4;Text40       ;CaptionML=[DEU=Bonfuß Zeile 4;
+                                                              ENU=Footer Message Line 4] }
+    { 14  ;   ;Footer Message Line 5;Text40       ;CaptionML=[DEU=Bonfuß Zeile 5;
+                                                              ENU=Footer Message Line 5] }
+    { 15  ;   ;Footer Message Line 6;Text40       ;CaptionML=[DEU=Bonfuß Zeile 6;
+                                                              ENU=Footer Message Line 6] }
+    { 20  ;   ;Change Date at Start;Boolean       ;CaptionML=[DEU=Datum ändern bei Start;
+                                                              ENU=Change Date at Start] }
+    { 21  ;   ;Verify Amount       ;Decimal       ;CaptionML=[DEU=Bestätigung ab Betrag;
+                                                              ENU=Verify Amount] }
+    { 22  ;   ;Permit Invalid Employee Number;Boolean;
+                                                   CaptionML=[DEU=ungültige Personalnummer erlaubt;
+                                                              ENU=Permit Invalid Employee Number] }
+    { 23  ;   ;Allow Reduce After Discount %;Boolean;
+                                                   CaptionML=[DEU=Rabatt zulässig bei Nachlass;
+                                                              ENU=Allow Reduce After Discount %] }
+    { 24  ;   ;Voucher Management  ;Option        ;OnValidate=BEGIN
+                                                                IF "Voucher Management" = "Voucher Management"::No THEN
+                                                                  SetVoucherButtonAktiv(Rec,TRUE)
+                                                                ELSE
+                                                                  SetVoucherButtonAktiv(Rec,FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Gutscheine verwalten;
+                                                              ENU=Voucher Management];
+                                                   OptionCaptionML=[DEU=keine,eigene,alle;
+                                                                    ENU=No,Own,All];
+                                                   OptionString=No,Own,All;
+                                                   Description=keine,eigene,alle }
+    { 25  ;   ;Maximum Discount %  ;Decimal       ;OnValidate=BEGIN
+                                                                IF "Maximum Discount %" < "Maximum Item Discount %" THEN
+                                                                  "Maximum Discount %" := "Maximum Item Discount %";
+                                                                IF "Maximum Discount %" < "Maximum Total Sum Discount %" THEN
+                                                                  "Maximum Discount %" := "Maximum Total Sum Discount %";
+                                                              END;
+
+                                                   CaptionML=[DEU=Max. Rabatt %;
+                                                              ENU=Maximum Discount %] }
+    { 26  ;   ;Maximum Employee discount %;Decimal;CaptionML=[DEU=Max. Personalrabatt %;
+                                                              ENU=Maximum Employee discount %] }
+    { 27  ;   ;Maximum Item Discount %;Decimal    ;OnValidate=BEGIN
+                                                                IF "Maximum Discount %" < "Maximum Item Discount %" THEN
+                                                                  "Maximum Discount %" := "Maximum Item Discount %";
+                                                              END;
+
+                                                   CaptionML=[DEU=Max. Artikelrabatt %;
+                                                              ENU=Maximum Item Discount %] }
+    { 28  ;   ;Maximum Total Sum Discount %;Decimal;
+                                                   OnValidate=BEGIN
+                                                                IF "Maximum Discount %" < "Maximum Total Sum Discount %" THEN
+                                                                  "Maximum Discount %" := "Maximum Total Sum Discount %";
+                                                              END;
+
+                                                   CaptionML=[DEU=Max. Endsummenrabatt %;
+                                                              ENU=Maximum Total Sum Discount %] }
+    { 29  ;   ;Check Limit         ;Decimal       ;CaptionML=[DEU=Schecklimit;
+                                                              ENU=Check Limit] }
+    { 31  ;   ;Income Acquisition  ;Option        ;OnValidate=BEGIN
+                                                                IF "Income Acquisition" = "Income Acquisition"::None THEN BEGIN
+                                                                  "Cash Withdrawal at POS End" := FALSE;
+                                                                  "Transfer Change" := FALSE;
+                                                                  "Register Change Withdrawal" := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einnahmenerfassung;
+                                                              ENU=Income Acquisition];
+                                                   OptionCaptionML=[DEU=keine,Betrag,Stückelung;
+                                                                    ENU=None,Amount,Denomination];
+                                                   OptionString=None,Amount,Denomination;
+                                                   Description=keine,Betrag,Stückelung }
+    { 32  ;   ;Print Cashier       ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Print Cashier" THEN BEGIN
+                                                                  "Cashier Per Receipt Position" := FALSE;
+                                                                  "Cashier = Salesperson" := FALSE;
+                                                                END ELSE
+                                                                  "Cashier = Salesperson" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkäufer im Bonkopf angeben;
+                                                              ENU=Print Cashier] }
+    { 33  ;   ;Welcome Message1    ;Text20        ;CaptionML=[DEU=Begrüßungstext 1;
+                                                              ENU=Welcome Message 1] }
+    { 34  ;   ;Number Of Copies by Return;Integer ;CaptionML=[DEU=Anzahl Retouren-Kopien;
+                                                              ENU=Number Of Copies by Return] }
+    { 35  ;   ;Debit Limit         ;Decimal       ;CaptionML=[DEU=Lastschrift-Limit;
+                                                              ENU=Debit Limit] }
+    { 36  ;   ;Print VAT           ;Option        ;CaptionML=[DEU=MwSt. drucken;
+                                                              ENU=Print VAT];
+                                                   OptionCaptionML=[DEU=Summe,Zeile;
+                                                                    ENU=Sum,Line];
+                                                   OptionString=Summe,Zeile;
+                                                   Description=Summe,Zeile }
+    { 37  ;   ;Logging in Cashier  ;Boolean       ;CaptionML=[DEU=Kassierer anmelden;
+                                                              ENU=Logging in Cashier] }
+    { 38  ;   ;Receipt Report      ;Text30        ;CaptionML=[DEU=Bon-Report;
+                                                              ENU=Receipt Report] }
+    { 39  ;   ;Change Acquisition  ;Option        ;CaptionML=[DEU=Wechselgelderfassung;
+                                                              ENU=Change Acquisition];
+                                                   OptionCaptionML=[DEU=keine,Betrag,Stückelung;
+                                                                    ENU=None,Amount,Denomination];
+                                                   OptionString=None,Amount,Denomination;
+                                                   Description=keine,Betrag,Stückelung }
+    { 40  ;   ;Advertising Text 1  ;Text40        ;CaptionML=[DEU=Werbetext 1;
+                                                              ENU=Advertising Text 1] }
+    { 41  ;   ;Advertising Text 2  ;Text40        ;CaptionML=[DEU=Werbetext 2;
+                                                              ENU=Advertising Text 2] }
+    { 42  ;   ;Advertising Text 3  ;Text40        ;CaptionML=[DEU=Werbetext 3;
+                                                              ENU=Advertising Text 3] }
+    { 43  ;   ;Advertising Text 4  ;Text40        ;CaptionML=[DEU=Werbetext 4;
+                                                              ENU=Advertising Text 4] }
+    { 44  ;   ;Last Receipt Number ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Max(Table5053252.Field3 WHERE (Field1=FIELD(POS),Field31=FIELD(Location)));
+                                                   CaptionML=[DEU=letzte Bonnummer;
+                                                              ENU=Last Receipt Number];
+                                                   Editable=No }
+    { 45  ;   ;Connected to Scanner;Boolean       ;CaptionML=[DEU=Scanner angeschlossen;
+                                                              ENU=Connected to Scanner] }
+    { 46  ;   ;Connected to Cash Drawer;Boolean   ;CaptionML=[DEU=Schublade angeschlossen;
+                                                              ENU=Connected to Cash Drawer] }
+    { 47  ;   ;Connected to Pole Display;Boolean  ;CaptionML=[DEU=Kundenanzeige angeschlossen;
+                                                              ENU=Connected to Pole Display] }
+    { 48  ;   ;Connected to MSR    ;Boolean       ;CaptionML=[DEU=Kartenleser angeschlossen;
+                                                              ENU=Connected to MSR] }
+    { 49  ;   ;Connected to Slip Printer;Boolean  ;CaptionML=[DEU=Belegdrucker angeschlossen;
+                                                              ENU=Connected to Slip Printer] }
+    { 50  ;   ;Connected to Receipt Printer;Boolean;
+                                                   CaptionML=[DEU=Bondrucker angeschlossen;
+                                                              ENU=Connected to Receipt Printer] }
+    { 71  ;   ;Allow Overpayment   ;Boolean       ;CaptionML=[DEU=Überzahlung erlaubt;
+                                                              ENU=Allow Overpayment] }
+    { 72  ;   ;Confirm Amount      ;Boolean       ;CaptionML=[DEU=Kartenzahlung total;
+                                                              ENU=Total Card Payment];
+                                                   Description=[LL 130830 Kartenzahlung ohne Betragseingabe ] }
+    { 73  ;   ;Open Cash Drawer After Income;Boolean;
+                                                   CaptionML=[DEU=Lade auf bei Einnahme;
+                                                              ENU=Open Cash Drawer After Income] }
+    { 74  ;   ;Allow Cash Withdrawal;Boolean      ;CaptionML=[DEU=Abschöpfung erlaubt;
+                                                              ENU=Allow Cash Withdrawal] }
+    { 75  ;   ;Allow Change Tender ;Boolean       ;CaptionML=[DEU=ZAMI umbuchen erlaubt;
+                                                              ENU=Allow Change Tender] }
+    { 76  ;   ;Default Tender      ;Integer       ;TableRelation=Table5053256;
+                                                   CaptionML=[DEU=Standard-Zahlungsmittel;
+                                                              ENU=Default Tender] }
+    { 77  ;   ;Print Subtotal      ;Boolean       ;CaptionML=[DEU=Zwischensumme drucken;
+                                                              ENU=Print Subtotal] }
+    { 78  ;   ;Item Discount       ;Option        ;CaptionML=[DEU=Artikelrabatt;
+                                                              ENU=Item Discount];
+                                                   OptionCaptionML=[DEU=kein Rabatt,Einfachrabatt,Mehrfachrabatt,Kettenrabatt;
+                                                                    ENU=No Discount,Single Discount,Multi Discount,Chain Discount];
+                                                   OptionString=No Discount,Single Discount,Multi Discount,Chain Discount;
+                                                   Description=kein Rabatt,Einfachrabatt,Mehrfachrabatt,Kettenrabatt }
+    { 79  ;   ;Receipt Discount    ;Option        ;CaptionML=[DEU=Bonrabatt;
+                                                              ENU=Receipt Discount];
+                                                   OptionCaptionML=[DEU=kein Rabatt,Einfachrabatt,Mehrfachrabatt,Kettenrabatt;
+                                                                    ENU=No Discount,Single Discount,Multi Discount,Chain Discount];
+                                                   OptionString=No Discount,Single Discount,Multi Discount,Chain Discount;
+                                                   Description=kein Rabatt,Einfachrabatt,Mehrfachrabatt,Kettenrabatt }
+    { 80  ;   ;Welcome Message 2   ;Text20        ;CaptionML=[DEU=Begrüßungstext 2;
+                                                              ENU=Welcome Message 2] }
+    { 81  ;   ;Use Discount Reasons;Boolean       ;CaptionML=[DEU=Rabattgründe verwenden;
+                                                              ENU=Use Discount Reasons] }
+    { 87  ;   ;Blank Lines At Receipt Footer;Integer;
+                                                   CaptionML=[DEU=Leerzeilen am Bonende;
+                                                              ENU=Blank Lines At Receipt Footer] }
+    { 88  ;   ;Selection Slip Inventory;Code10    ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Auswahlschein Lager;
+                                                              ENU=Selection Slip Inventory] }
+    { 89  ;   ;Registration Check Payment;Option  ;CaptionML=[DEU=Registrierung Scheckzahlung;
+                                                              ENU=Registration Check Payment];
+                                                   OptionCaptionML=[DEU=Betrag,Schecknr+Betrag,Bank+Schecknr+Betrag;
+                                                                    ENU=Amount,CheckNo+Amount,Bank+CheckNo+Amount];
+                                                   OptionString=Amount,CheckNo+Amount,Bank+CheckNo+Amount;
+                                                   Description=Betrag,Schecknr+Betrag,Bank+Schecknr+Betrag }
+    { 90  ;   ;Registration Card Payment;Option   ;CaptionML=[DEU=Registrierung Kartenzahlung;
+                                                              ENU=Registration Card Payment];
+                                                   OptionCaptionML=[DEU=Betrag,Bank+Kartennr+Betrag;
+                                                                    ENU=Amount,Bank+CardNo+Amount];
+                                                   OptionString=Amount,Bank+CardNo+Amount;
+                                                   Description=Betrag,Bank+Kartennr+Betrag }
+    { 91  ;   ;Offline - Mode      ;Boolean       ;CaptionML=[DEU=Offline - Betrieb;
+                                                              ENU=Offline - Mode];
+                                                   Editable=No }
+    { 92  ;   ;Print Mode          ;Option        ;OnValidate=BEGIN
+
+                                                                "Verify Mode" := FORMAT("Print Mode");
+                                                              END;
+
+                                                   CaptionML=[DEU=Druckmodus;
+                                                              ENU=Print Mode];
+                                                   OptionCaptionML=[DEU=Epson OPOS,BEDAV Add-In,Navision;
+                                                                    ENU=Epson OPOS,BEDAV OCX,BEDAV-Add-In,Navision];
+                                                   OptionString=Epson OPOS,Add on,Navision;
+                                                   Description=Epson OPOS,Add on,Navision }
+    { 93  ;   ;Cash Drawer Control ;Option        ;OnValidate=BEGIN
+                                                                "Drawer Port" := FORMAT("Cash Drawer Control");
+                                                              END;
+
+                                                   CaptionML=[DEU=Lade-Steuerung;
+                                                              ENU=Cash Drawer Control];
+                                                   OptionCaptionML=[DEU=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB;
+                                                                    ENU=Epson Ocash desk,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB];
+                                                   OptionString=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB;
+                                                   Description=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB }
+    { 94  ;   ;Receipt Printer Control;Option     ;OnValidate=BEGIN
+                                                                "Print Port" := FORMAT("Receipt Printer Control");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bondrucker-Steuerung;
+                                                              ENU=Receipt Printer Control];
+                                                   OptionCaptionML=[DEU=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB;
+                                                                    ENU=Epson Ocash desk,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB];
+                                                   OptionString=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB;
+                                                   Description=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB }
+    { 96  ;   ;Slip Printer Control;Option        ;CaptionML=[DEU=Belegdrucker-Steuerung;
+                                                              ENU=Slip Printer Control];
+                                                   OptionCaptionML=[DEU=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB;
+                                                                    ENU=Epson Ocash desk,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB];
+                                                   OptionString=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB;
+                                                   Description=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB }
+    { 97  ;   ;Pole Display Control;Option        ;OnValidate=BEGIN
+                                                                "Display Port" := FORMAT("Pole Display Control");
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzeige-Steuerung;
+                                                              ENU=Pole Display Control];
+                                                   OptionCaptionML=[DEU=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB,Desktop;
+                                                                    ENU=Epson Ocash desk,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB,Desktop];
+                                                   OptionString=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB,Desktop;
+                                                   Description=Epson OPOS,Lpt1,Lpt2,Lpt3,Com1,Com2,Com3,Com4,Com5,USB,Desktop }
+    { 98  ;   ;Pole Display Type   ;Option        ;CaptionML=[DEU=Anzeigetyp;
+                                                              ENU=Pole Display Type];
+                                                   OptionCaptionML=[DEU=Epson,IBM;
+                                                                    ENU=Epson,IBM];
+                                                   OptionString=Epson,IBM;
+                                                   Description=Epson,IBM }
+    { 101 ;   ;Print Transfer Slip doubly;Boolean ;CaptionML=DEU=Umlagerungsbon doppelt drucken;
+                                                   Description=LH 090505 }
+    { 102 ;   ;Print Transfer Slip ;Boolean       ;CaptionML=[DEU=Umlagerungsbon drucken;
+                                                              ENU=Print Transfer Slip] }
+    { 103 ;   ;Account Payables by Voucher;Code20 ;TableRelation="G/L Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Konto Verbindl. durch Gutsch.;
+                                                              ENU=Account Payables by Voucher] }
+    { 104 ;   ;Cash Account Book   ;Code20        ;TableRelation="G/L Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Kassenbuchkonto;
+                                                              ENU=Cash Account Book] }
+    { 105 ;   ;Change Tender       ;Integer       ;TableRelation=Table5053256;
+                                                   CaptionML=[DEU=Wechselgeldzahlungsmittel;
+                                                              ENU=Change Tender] }
+    { 107 ;   ;Print Price Look Up ;Boolean       ;CaptionML=[DEU=PLU-Preis drucken;
+                                                              ENU=Print Price Look Up] }
+    { 108 ;   ;Post Receipt Online ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Post Receipt Online" THEN
+                                                                  "POS Warehouse Receipt" := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bon Online buchen;
+                                                              ENU=Post Receipt Online];
+                                                   Editable=No }
+    { 109 ;   ;Generate Sales in ASCII;Boolean    ;OnValidate=BEGIN
+                                                                TESTFIELD("Name Turnover File");
+                                                              END;
+
+                                                   CaptionML=[DEU=Umsatz in ASCII bereitstellen;
+                                                              ENU=Generate Sales in ASCII] }
+    { 110 ;   ;Input External Receipt No.;Boolean ;CaptionML=[DEU=externen Bonbeleg eingeben;
+                                                              ENU=Input External Receipt No.];
+                                                   Description=jedem Bon wird eine externe Belegnummer zugeordnet }
+    { 111 ;   ;Receipt Type Transfer;Boolean      ;OnValidate=BEGIN
+                                                                IF "Receipt Type Transfer" <> xRec."Receipt Type Transfer" THEN BEGIN
+                                                                  IF CheckLayout(0) THEN
+                                                                    SetButtonActiv(38,"Receipt Type Transfer",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(38,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonart Umlagerung;
+                                                              ENU=Receipt Type Transfer] }
+    { 112 ;   ;Receipt Type Warehouse Receipt;Boolean;
+                                                   OnValidate=BEGIN
+                                                                // LL 150119
+                                                                IF "Receipt Type Warehouse Receipt" <> xRec."Receipt Type Warehouse Receipt" THEN BEGIN
+                                                                  IF CheckLayout(0) THEN
+                                                                    SetButtonActiv(145,"Receipt Type Warehouse Receipt",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(145,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                                // ..150119
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonart Wareneingang;
+                                                              ENU=Receipt Type Warehouse Receipt] }
+    { 113 ;   ;Receipt Type Withdrawal;Boolean    ;OnValidate=BEGIN
+                                                                IF "Receipt Type Withdrawal" <> xRec."Receipt Type Withdrawal" THEN BEGIN
+                                                                  IF CheckLayout(2) THEN
+                                                                    SetButtonActiv(53,"Receipt Type Withdrawal",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(53,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonart Auszahlung;
+                                                              ENU=Receipt Type Withdrawal] }
+    { 114 ;   ;Receipt Type Receive Cash;Boolean  ;OnValidate=BEGIN
+                                                                IF "Receipt Type Receive Cash" <> xRec."Receipt Type Receive Cash" THEN BEGIN
+                                                                  IF CheckLayout(3) THEN
+                                                                    SetButtonActiv(48,"Receipt Type Receive Cash",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(48,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonart Einzahlung;
+                                                              ENU=Receipt Type Receive Cash] }
+    { 115 ;   ;Receipt Type Selection;Boolean     ;OnValidate=BEGIN
+                                                                IF "Receipt Type Selection" THEN
+                                                                  TESTFIELD("Selection Slip Inventory");
+                                                                IF "Receipt Type Selection" <> xRec."Receipt Type Selection" THEN BEGIN
+                                                                  IF CheckLayout(4) THEN BEGIN
+                                                                    SetButtonActiv(45,"Receipt Type Selection",FALSE,"Template Code");
+                                                                    SetButtonActiv(52,"Receipt Type Selection",FALSE,"Template Code");
+                                                                    SetButtonActiv(81,"Receipt Type Selection",FALSE,"Template Code");
+                                                                  END ELSE BEGIN
+                                                                    SetButtonActiv(45,TRUE,FALSE,"Template Code");
+                                                                    SetButtonActiv(52,TRUE,FALSE,"Template Code");
+                                                                    SetButtonActiv(81,TRUE,FALSE,"Template Code");
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonart Auswahl;
+                                                              ENU=Receipt Type Selection] }
+    { 116 ;   ;Receipt Type Open Item Balance;Boolean;
+                                                   OnValidate=BEGIN
+                                                                // BettenRid muss beides gehen --> Suche auf Kontakt, ansonsten OP-Ausgleich mit Standardkunde
+                                                                // IF "Receipt Type Open Item Balance" THEN
+                                                                //   TESTFIELD("Customer Type","Customer Type"::Customer);
+
+                                                                IF "Receipt Type Open Item Balance" <> xRec."Receipt Type Open Item Balance" THEN BEGIN
+                                                                  IF CheckLayout(5) THEN
+                                                                    SetButtonActiv(47,"Receipt Type Open Item Balance",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(47,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonart OP-Ausgleich;
+                                                              ENU=Receipt Type Open Item Balance] }
+    { 117 ;   ;Post POS Difference ;Boolean       ;CaptionML=[DEU=Kassendifferenz buchen;
+                                                              ENU=Post POS Difference] }
+    { 119 ;   ;Calculate Customer Discount;Boolean;CaptionML=[DEU=Debitoren-Rechnungsrabatt berechnen;
+                                                              ENU=Calculate Customer Discount] }
+    { 120 ;   ;Cashier Per Receipt Position;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "Cashier Per Receipt Position" THEN
+                                                                BEGIN
+                                                                  "Print Cashier" := FALSE;
+                                                                  "Cashier = Salesperson" := FALSE;
+                                                                END ELSE
+                                                                  "Print Cashier" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkäufer je Position;
+                                                              ENU=Cashier Per Receipt Position];
+                                                   Description=Verkäufer }
+    { 121 ;   ;Quantity per Receipt Position;Boolean;
+                                                   CaptionML=[DEU=Menge je Position;
+                                                              ENU=Quantity per Receipt Position];
+                                                   Description=Menge }
+    { 122 ;   ;Item per Receipt Position;Boolean  ;InitValue=Yes;
+                                                   CaptionML=[DEU=Ware je Position;
+                                                              ENU=Item per Receipt Position];
+                                                   Description=Ware }
+    { 123 ;   ;Price per Receipt Position;Boolean ;CaptionML=[DEU=Preis je Position;
+                                                              ENU=Price per Receipt Position];
+                                                   Description=Preis }
+    { 124 ;   ;Discount per Position;Boolean      ;CaptionML=[DEU=Rabatt je Position;
+                                                              ENU=Discount per Position];
+                                                   Description=Rabatt }
+    { 130 ;   ;Price Group         ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Preisgruppe;
+                                                              ENU=Price Group] }
+    { 200 ;   ;Select Customer     ;Option        ;OnValidate=BEGIN
+                                                                CASE "Select Customer" OF
+                                                                  "Select Customer"::None : "Enter Customer with F-Key" := FALSE;
+                                                                  "Select Customer"::Allways : "Enter Customer with F-Key" := TRUE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kundeneingabe;
+                                                              ENU=Select Customer];
+                                                   OptionCaptionML=[DEU=nein,möglich,grundsätzlich;
+                                                                    ENU=None,Possible,Allways];
+                                                   OptionString=None,Possible,Allways }
+    { 1000;   ;Print Without Discount;Boolean     ;CaptionML=[DEU=Druck ohne Rabatt;
+                                                              ENU=Print Without Discount] }
+    { 1001;   ;Write Register      ;Boolean       ;CaptionML=[DEU=Protokoll schreiben;
+                                                              ENU=Write Register] }
+    { 1002;   ;Default VAT         ;Decimal       ;CaptionML=[DEU=Standard MwSt;
+                                                              ENU=Default VAT] }
+    { 1003;   ;Device Timeout      ;Integer       ;CaptionML=[DEU=Timeout Geräteansteuerung;
+                                                              ENU=Device Timeout] }
+    { 1004;   ;Compoulsory Price Input;Boolean    ;CaptionML=[DEU=Pflichteingabe Preis;
+                                                              ENU=Compoulsory Price Input] }
+    { 1005;   ;Currency            ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währung;
+                                                              ENU=Currency] }
+    { 1006;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 1007;   ;Enter Voucher Message;Boolean      ;CaptionML=[DEU=Gutscheintext eingeben;
+                                                              ENU=Enter Voucher Message] }
+    { 1050;   ;Shortcut Description Branch;Text30 ;CaptionML=[DEU=Filialkurzbezeichnung;
+                                                              ENU=Shortcut Description Branch] }
+    { 1090;   ;POS active          ;Boolean       ;CaptionML=[DEU=Kasse aktiv;
+                                                              ENU=POS active] }
+    { 1100;   ;Import active       ;Boolean       ;CaptionML=[DEU=Import aktiv;
+                                                              ENU=Import active] }
+    { 1101;   ;Sales Report Imported;Boolean      ;CaptionML=[DEU=Abverkauf importiert;
+                                                              ENU=Sales Report Imported];
+                                                   Editable=No }
+    { 1102;   ;Sales Report Imported (Date);Date  ;CaptionML=[DEU=Abverkauf importiert am;
+                                                              ENU=Sales Report Imported (Date)];
+                                                   Editable=No }
+    { 1103;   ;Archive Sales Report File;Boolean  ;CaptionML=[DEU=Abverkaufsdatei archvieren;
+                                                              ENU=Archive Sales Report File] }
+    { 1105;   ;Import Archived     ;Boolean       ;CaptionML=[DEU=Import archiviert;
+                                                              ENU=Import Archived];
+                                                   Editable=No }
+    { 1106;   ;Import Archived at  ;Date          ;CaptionML=[DEU=Import archiviert am;
+                                                              ENU=Import Archived at];
+                                                   Editable=No }
+    { 1107;   ;Bal. Account No. Cust. Entry;Code20;TableRelation="G/L Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Gegenkonto Debitorenposten;
+                                                              ENU=Bal. Account No. Cust. Entry];
+                                                   Description=LH 111006 }
+    { 1108;   ;Sales Report Imported (Time);Time  ;CaptionML=[DEU=Abverkauf importiert um;
+                                                              ENU=Sales Report Imported (Time)];
+                                                   Editable=No }
+    { 1109;   ;Generate Customer Entry;Boolean    ;OnValidate=BEGIN
+                                                                IF "Generate Customer Entry" THEN BEGIN
+                                                                  "Generate Invoice" := FALSE;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Debitorenposten generieren;
+                                                              ENU=Generate Customer Entry];
+                                                   Description=LH 111006 }
+    { 1110;   ;Item Journal Template;Code10       ;TableRelation="Item Journal Template";
+                                                   CaptionML=[DEU=Artikel Buchblattvorlage;
+                                                              ENU=Item Journal Template] }
+    { 1111;   ;Item Journal Batch  ;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Item Journal Template));
+                                                   CaptionML=[DEU=Artikel Buchblattname;
+                                                              ENU=Item Journal Batch] }
+    { 1112;   ;Gen. Journal Template;Code10       ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Fibu Buchblattvorlage;
+                                                              ENU=Gen. Journal Template] }
+    { 1113;   ;Gen. Journal Batch  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Gen. Journal Template));
+                                                   CaptionML=[DEU=Fibu Buchblattname;
+                                                              ENU=Gen. Journal Batch] }
+    { 1114;   ;Transfer Journal Template;Code10   ;TableRelation="Item Journal Template";
+                                                   CaptionML=[DEU=Umlagerung Buchblattvorlage;
+                                                              ENU=Tranfer Journal Template] }
+    { 1115;   ;Transfer Journal Batch;Code10      ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Transfer Journal Template));
+                                                   CaptionML=[DEU=Umlagerung Buchblattname;
+                                                              ENU=Transfer Journal Batch] }
+    { 1116;   ;No. Series Item Posting;Code10     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummerserie Artikelbuchung;
+                                                              ENU=No. Series Item Posting] }
+    { 1117;   ;No. Series General Posting;Code10  ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummerserie Fibubuchung;
+                                                              ENU=No. Series General Posting] }
+    { 1118;   ;Cust. Gen. Journal Template;Code10 ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=[DEU=Debitor Fibu Buchblattvorlage;
+                                                              ENU=Cust. Gen. Journal Template];
+                                                   Description=LH 111006 }
+    { 1119;   ;Cust. Gen. Journal Batch;Code10    ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Cust. Gen. Journal Template));
+                                                   CaptionML=[DEU=Debitor Fibu Buchblattname;
+                                                              ENU=Cust. Gen. Journal Batch];
+                                                   Description=LH 111006 }
+    { 1120;   ;Export Active       ;Boolean       ;CaptionML=[DEU=Export aktiv;
+                                                              ENU=Export Active] }
+    { 1121;   ;Print Quantity Line ;Boolean       ;OnValidate=VAR
+                                                                Text001_L@1117300000 : TextConst 'DEU=Menge wird schon gedruckt.;ENU=Quantity is already printed.';
+                                                              BEGIN
+                                                                IF "Print Quantity Line" THEN BEGIN
+                                                                  IF ("Print Line 2" = 2) OR ("Print Line 2" = 3) OR ("Print Line 2" = 4) OR
+                                                                     ("Print Line 3" = 2) OR ("Print Line 3" = 3) OR ("Print Line 3" = 4)
+                                                                  THEN BEGIN
+                                                                    IF CurrFieldNo = FIELDNO("Print Quantity Line") THEN
+                                                                      MESSAGE(Text001_L);
+                                                                    "Print Quantity Line" := FALSE;
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Drucke Mengenzeile mit Preis;
+                                                              ENU=Print Quantity Line];
+                                                   Description=LL 130521 }
+    { 1122;   ;Inventory Data Exported at;Date    ;CaptionML=[DEU=Lagerdaten exportiert am;
+                                                              ENU=Inventory Data Exported at];
+                                                   Editable=No }
+    { 1123;   ;Inventory Data Exported (Time);Time;CaptionML=[DEU=Lagerdaten exportiert um;
+                                                              ENU=Inventory Data Exported (Time)];
+                                                   Editable=No }
+    { 1125;   ;Res. Journal Template;Code10       ;TableRelation="Res. Journal Template";
+                                                   CaptionML=[DEU=Ressourcen Buchblattvorlage;
+                                                              ENU=Resource Journal Template] }
+    { 1126;   ;Res. Journal Batch  ;Code10        ;TableRelation="Res. Journal Batch".Name WHERE (Journal Template Name=FIELD(Res. Journal Template));
+                                                   CaptionML=[DEU=Ressourcen Buchblattname;
+                                                              ENU=Resource Journal Batch] }
+    { 1127;   ;No. Series Res. Posting;Code10     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummerserie Resourcenbuchung;
+                                                              ENU=No. Series Res. Posting] }
+    { 1130;   ;Latency in Sec.     ;Integer       ;CaptionML=[DEU=Wartezeit in Sekunden;
+                                                              ENU=Latency in seconds] }
+    { 1131;   ;Posting General Ledger Data;Boolean;CaptionML=[DEU=Fibu-Daten verarbeiten;
+                                                              ENU=Posting General Ledger Data] }
+    { 1132;   ;Item Journal automatic Posting;Boolean;
+                                                   CaptionML=[DEU=WWS automatisch buchen;
+                                                              ENU=Item Journal automatic Posting] }
+    { 1133;   ;Compress Gen. Ledger Data;Boolean  ;CaptionML=[DEU=Fibu-Daten komprimieren;
+                                                              ENU=Compress Gen. Ledger Data] }
+    { 1134;   ;Interface Type      ;Integer       ;CaptionML=[DEU=Schnittstellentyp;
+                                                              ENU=Interface Type] }
+    { 1136;   ;G/L Journal automatic Posting;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "G/L Journal automatic Posting" THEN
+                                                                  TESTFIELD("Compensation Account");
+                                                              END;
+
+                                                   CaptionML=[DEU=Fibu automatisch buchen;
+                                                              ENU=G/L Journal automatic Posting];
+                                                   Description=LL 130411 }
+    { 1137;   ;Compensation Account;Code20        ;TableRelation="G/L Account";
+                                                   CaptionML=[DEU=Fibu Ausgleichskonto;
+                                                              ENU=Compensation Account];
+                                                   Description=LL 130411 }
+    { 1140;   ;Archive Price Look Up File;Boolean ;CaptionML=[DEU=PLU-Datei archivieren;
+                                                              ENU=Archive Price Look Up File] }
+    { 1141;   ;Archive Price Look Up (Date);Boolean;
+                                                   CaptionML=[DEU=PLU archiviert;
+                                                              ENU=Archive Price Look Up (Date)];
+                                                   Editable=No }
+    { 1142;   ;Archive Price Look Up (Time);Date  ;CaptionML=[DEU=PLU archiviert am;
+                                                              ENU=Archive Price Look Up (Time)];
+                                                   Editable=No }
+    { 1143;   ;Programming Infobar ON/OFF;Boolean ;CaptionML=[DEU=Datenleiste sichtbar;
+                                                              ENU=Programming Infobar ON/OFF] }
+    { 1144;   ;No Series Voucher   ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummerserie Gutscheine;
+                                                              ENU=No Series Voucher] }
+    { 1150;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 1151;   ;No. Series Journals ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie Buchblätter;
+                                                              ENU=No. Series Journals] }
+    { 1152;   ;Cashier = Salesperson;Boolean      ;OnValidate=BEGIN
+                                                                IF "Cashier = Salesperson" = TRUE THEN
+                                                                  VALIDATE("Print Cashier",FALSE)
+                                                                ELSE
+                                                                  VALIDATE("Print Cashier",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU="Kassierer = Verkäufer";
+                                                              ENU="Cashier = Salesperson"] }
+    { 1153;   ;POS VAT Business Posting Group;Code20;
+                                                   TableRelation="VAT Business Posting Group".Code;
+                                                   CaptionML=[DEU=Kassen-MWSt-Geschäftsbuchungsgruppe;
+                                                              ENU=POS VAT Business Posting Group] }
+    { 1154;   ;Function Key Return ;Integer       ;CaptionML=[DEU=Funktionstastenrückgabe;
+                                                              ENU=Function Key Return] }
+    { 1155;   ;Archive Receipts    ;Boolean       ;CaptionML=[DEU=Bons archivieren;
+                                                              ENU=Archive Receipts] }
+    { 1156;   ;Archive Receipts to ;DateFormula   ;CaptionML=[DEU=Bons archivieren nach;
+                                                              ENU=Archive Receipts to] }
+    { 1160;   ;Print Line 1        ;Option        ;CaptionML=[DEU=Bonrollendruck Zeile 1;
+                                                              ENU=Print Line 1];
+                                                   OptionCaptionML=[DEU=" ,Artikelbezeichnung,Artikelnummer,Barcode (WGR),Warengruppenbezeichnung";
+                                                                    ENU=" ,Item Description,Item No.,Barcode ,Item Category Description"];
+                                                   OptionString=[ ,Item Description,Item No.,Barcode,Item Category Description ] }
+    { 1161;   ;Print Line 2        ;Option        ;OnValidate=BEGIN
+                                                                VALIDATE("Print Quantity Line");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonrollendruck Zeile 2;
+                                                              ENU=Print Line 2];
+                                                   OptionCaptionML=[DEU=" ,Artikelbezeichnung,Artikelnummer mit Menge,Artikelnummer und Variante mit Menge,Artikelnummer mit Menge und Preis,Warengruppe,Barcode (WGR),Label und Verkäufercode";
+                                                                    ENU=" ,Item Description,Item No. with Quantity,Item No. and variant with quantity,Item No. with quantity and price,Item category,Barcode,Label and Salesperson code"];
+                                                   OptionString=[ ,Item Description,Item No. with Quantity,Item No. and variant with quantity,Item No. with quantity and price,Item category,Barcode,Label and Salesperson code ] }
+    { 1162;   ;Print Line 3        ;Option        ;OnValidate=BEGIN
+                                                                VALIDATE("Print Quantity Line");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonrollendruck Zeile 3;
+                                                              ENU=Print Line 3];
+                                                   OptionCaptionML=[DEU=" ,Artikelbezeichnung,Artikelnummer mit Menge,Artikelnummer und Variante mit Menge,Artikelnummer mit Menge und Preis,Warengruppe,Barcode (WGR),Farbe und Größe und Lief. Artikelnr.";
+                                                                    ENU=" ,Item Description,Item No. with Quantity,Item No. and variant with quantity,Item No. with quantity and price,Item category,Barcode,Colour and Size and Vendor Item no."];
+                                                   OptionString=[ ,Artikelbezeichnung,Artikelnummer mit Menge,Artikelnummer und Variante mit Menge,Artikelnummer mit Menge und Preis,Warengruppe,Barcode (WGR),Colour and Size and Vendor Item no.] }
+    { 1163;   ;Print Line 4        ;Option        ;OnValidate=BEGIN
+                                                                VALIDATE("Print Quantity Line");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bonrollendruck Zeile 4;
+                                                              ENU=Print Line 4];
+                                                   OptionCaptionML=[DEU=" ,Größe und Farbe";
+                                                                    ENU=" ,Size and Colour";
+                                                                    FRA=" ,Size and Colour"];
+                                                   OptionString=[ ,Size and Colour] }
+    { 1170;   ;Fill Res. Journal   ;Boolean       ;CaptionML=[DEU=Ressourcenbuchblatt füllen;
+                                                              ENU=Fill Res. Journal] }
+    { 1171;   ;Ressource Automatic Posting;Boolean;CaptionML=[DEU=Ressourcen automatisch buchen;
+                                                              ENU=Ressource Automatic Posting] }
+    { 1172;   ;Generate Invoice    ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Generate Invoice" THEN
+                                                                  "Generate Customer Entry" := FALSE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Rechnungen erstellen;
+                                                              ENU=Generate Invoice] }
+    { 1173;   ;Post Invoice        ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Post Invoice" THEN
+                                                                  VALIDATE("Generate Invoice",TRUE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Rechnungen buchen;
+                                                              ENU=Post Invoice] }
+    { 1174;   ;Print Turnover Report;Boolean      ;CaptionML=[DEU=Umsatzauswertung drucken;
+                                                              ENU=Print Turnover Report] }
+    { 1175;   ;Print Cashier Analysis;Boolean     ;CaptionML=[DEU=Verkäuferauswertung drucken;
+                                                              ENU=Print Cashier Analysis] }
+    { 1176;   ;Print Hourly Frequence Report;Boolean;
+                                                   CaptionML=[DEU=Stundenfrequenzbericht drucken;
+                                                              ENU=Print Hourly Frequence Report] }
+    { 1178;   ;No. Series POS Invoice;Code10      ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Nummernserie Kassenrechnung;
+                                                              ENU=No. Series POS Invoice] }
+    { 1179;   ;No. Series POS Credit Memo;Code10  ;TableRelation="No. Series".Code;
+                                                   CaptionML=[DEU=Nummernserie Kassengutschrift;
+                                                              ENU=No. Series POS Credit Memo] }
+    { 1180;   ;Shortcut Dimension 1 Code;Code20   ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   OnValidate=BEGIN
+                                                                //ValidateShortcutDimCode(1,"Shortcut Dimension 1 Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=Shortcut Dimension 1 Code;
+                                                              ENU=Shortcut Dimension 1 Code];
+                                                   CaptionClass='1,2,1' }
+    { 1181;   ;Name Turnover File  ;Text50        ;CaptionML=[DEU=Name für Umsatzdatei;
+                                                              ENU=Name Turnover File] }
+    { 1182;   ;Use EAN List        ;Boolean       ;CaptionML=[DEU=EAN-Übersicht verwenden;
+                                                              ENU=Use EAN List] }
+    { 1185;   ;POS Business Posting Group;Code20  ;TableRelation="Gen. Business Posting Group";
+                                                   CaptionML=[DEU=Kassen-Geschäftsbuchungsgruppe;
+                                                              ENU=POS Business Posting Group] }
+    { 1190;   ;Generate Receipt Data;Boolean      ;CaptionML=[DEU=Bondaten bereitstellen;
+                                                              ENU=Generate Receipt Data] }
+    { 1191;   ;No. Series Receipt File;Code10     ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie Bondatendatei;
+                                                              ENU=No. Series Receipt File] }
+    { 1193;   ;Generate Rec. Data Particular;Boolean;
+                                                   CaptionML=[DEU=Bondaten einzeln bereitstellen;
+                                                              ENU=Generate Rec. Data Particular] }
+    { 1200;   ;Print Old Price     ;Boolean       ;CaptionML=[DEU=Alten Preis drucken;
+                                                              ENU=Print Old Price] }
+    { 1201;   ;Customer Type       ;Option        ;OnValidate=BEGIN
+                                                                IF "Customer Type" = "Customer Type"::Contact THEN BEGIN
+                                                                  TESTFIELD("Generate Invoice",FALSE);
+                                                                  TESTFIELD("Post Invoice",FALSE);
+                                                                  TESTFIELD("Find Price with Sales Line",FALSE);
+                                                                  // TESTFIELD("Receipt Type Open Item Balance",FALSE);   // LL 140415 BettenRid
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kundenart;
+                                                              ENU=Customer Type];
+                                                   OptionCaptionML=[DEU=Debitor,Kontakt;
+                                                                    ENU=Customer,Contact];
+                                                   OptionString=Customer,Contact }
+    { 1300;   ;Receipt Printer Baud Rate;Text6    ;CaptionML=[DEU=Bondrucker Baud Rate;
+                                                              ENU=Receipt Printer Baud Rate];
+                                                   Description=Bondrucker }
+    { 1301;   ;Receipt Printer Data bits;Text4    ;CaptionML=[DEU=Bondrucker Data bits;
+                                                              ENU=Receipt Printer Data bits];
+                                                   Description=Bondrucker }
+    { 1302;   ;Receipt Printer Parity;Option      ;CaptionML=[DEU=Bondrucker Parity;
+                                                              ENU=Receipt Printer Parity];
+                                                   OptionString=none,odd,even;
+                                                   Description=Bondrucker }
+    { 1303;   ;Receipt Printer Stop bit;Text2     ;CaptionML=[DEU=Bondrucker Stop bit;
+                                                              ENU=Receipt Printer Stop bit];
+                                                   Description=Bondrucker }
+    { 1304;   ;Receipt Printer Flow Control;Option;CaptionML=[DEU=Bondrucker Flow Control;
+                                                              ENU=Receipt Printer Flow Control];
+                                                   OptionString=DTR/DSR;
+                                                   Description=Bondrucker }
+    { 1310;   ;Allow Tender Cash   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=ZAMI Bar zulassen;
+                                                              ENU=Allow Tender Cash] }
+    { 1311;   ;Allow Tender Voucher;Boolean       ;CaptionML=[DEU=ZAMI Gutschein zulassen;
+                                                              ENU=Allow Tender Voucher];
+                                                   Description=LH 080213 }
+    { 1312;   ;Allow Tender Invoice;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=ZAMI Rechnung zulassen;
+                                                              ENU=Allow Tender Invoice] }
+    { 1313;   ;Allow Tender Deposit;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=ZAMI Anzahlung zulassen;
+                                                              ENU=Allow Tender Deposit] }
+    { 1314;   ;Allow Tender Card   ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=ZAMI Karte zulassen;
+                                                              ENU=Allow Tender Card] }
+    { 1315;   ;Item List to use    ;Option        ;CaptionML=[DEU=Artikelübersicht;
+                                                              ENU=Item List to use];
+                                                   OptionCaptionML=[DEU=Artikel,Variante,EAN,Identnummer;
+                                                                    ENU=Item,Variant,EAN,Ident No.];
+                                                   OptionString=Item,Variant,EAN,Ident No. }
+    { 1400;   ;Sale with Quantity  ;Boolean       ;InitValue=Yes;
+                                                   OnValidate=BEGIN
+                                                                IF "Sale with Quantity" <> xRec."Sale with Quantity" THEN BEGIN
+                                                                  IF CheckLayout(9) THEN
+                                                                    SetButtonActiv(17,"Sale with Quantity",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(17,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Verkauf mit Mengen;
+                                                              ENU=Sale with Quantity] }
+    { 1450;   ;Change Price not allowed;Boolean   ;OnValidate=BEGIN
+                                                                IF "Change Price not allowed" <> xRec."Change Price not allowed" THEN BEGIN
+                                                                  IF CheckLayout(8) THEN
+                                                                    SetButtonActiv(51,NOT "Change Price not allowed",FALSE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(51,TRUE,FALSE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Preisänderungen nicht zulassen;
+                                                              ENU=Change Price not allowed];
+                                                   Description=LH 111014 }
+    { 1500;   ;Language Code       ;Code10        ;TableRelation=Language;
+                                                   CaptionML=[DEU=Sprachcode;
+                                                              ENU=Language Code];
+                                                   Description=LH 110518 }
+    { 2111;   ;Print Register      ;Boolean       ;CaptionML=[DEU=Journal drucken;
+                                                              ENU=Print Register] }
+    { 2200;   ;Rest Voucher without No.Series;Boolean;
+                                                   CaptionML=[DEU=Restgutscheinnummer ohne Nummernserie;
+                                                              ENU=Rest Voucher without No.-Series];
+                                                   Description=LH 090422 }
+    { 2201;   ;Amount at Rest Voucher;Decimal     ;CaptionML=[DEU=Wert ab wann Restgutschein;
+                                                              ENU=Amount at Rest Voucher];
+                                                   Description=LH 090422 }
+    { 2202;   ;Rest Voucher automatic;Boolean     ;CaptionML=[DEU=Restgutschein automatisch;
+                                                              ENU=Rest Voucher automatic];
+                                                   Description=LH 090422 }
+    { 2211;   ;Print Voucher Barcode;Boolean      ;CaptionML=[DEU=Gutscheinbarcode drucken;
+                                                              ENU=Print Voucher Barcode] }
+    { 2212;   ;Number of Daily Closing Copies;Integer;
+                                                   CaptionML=[DEU=Anzahl Tagesabschluss Kopien;
+                                                              ENU=Number of Daily Closing Copies] }
+    { 2213;   ;Print Daily Closing Report;Boolean ;CaptionML=[DEU=Tagesabschluss Report drucken;
+                                                              ENU=Print Daily Closing Report] }
+    { 2214;   ;Code Practice POS   ;Code10        ;CaptionML=[DEU=Kassencode Schulungskasse;
+                                                              ENU=Code Practice POS] }
+    { 2215;   ;Practice Mode       ;Boolean       ;CaptionML=[DEU=Schulungsmodus;
+                                                              ENU=Practice Mode] }
+    { 2216;   ;Find Price with Sales Line;Boolean ;OnValidate=BEGIN
+                                                                IF "Find Price with Sales Line" THEN
+                                                                  TESTFIELD("Customer Type","Customer Type"::Customer);
+                                                              END;
+
+                                                   CaptionML=[DEU=Preisfindung über Verkaufszeile;
+                                                              ENU=Find Price with Sales Line] }
+    { 2217;   ;Enter Customer with F-Key;Boolean  ;OnValidate=BEGIN
+                                                                IF "Enter Customer with F-Key" AND ("Select Customer" = "Select Customer"::None) THEN
+                                                                  ERROR(Text005);
+                                                                IF NOT "Enter Customer with F-Key" AND ("Select Customer" = "Select Customer"::Allways) THEN
+                                                                  ERROR(Text004);
+                                                              END;
+
+                                                   CaptionML=[DEU=Kunde erfassen über F-Taste;
+                                                              ENU=Enter Customer with F-Key] }
+    { 2218;   ;Carryover Amount Left;Boolean      ;CaptionML=[DEU=Restbetrag übernehmen;
+                                                              ENU=Carryover Amount Left] }
+    { 2219;   ;Close Receipt Automatic;Boolean    ;CaptionML=[DEU=Bon automatisch abschließen;
+                                                              ENU=Close Receipt Automatic] }
+    { 2220;   ;Preallocate Tender Cash;Boolean    ;CaptionML=[DEU=ZAMI Bar vorbelegen;
+                                                              ENU=Preallocate Tender Cash] }
+    { 2221;   ;Set Sale Active     ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Set Sale Active" <> xRec."Set Sale Active" THEN BEGIN
+                                                                  IF CheckLayout(7) THEN BEGIN
+                                                                    SetButtonActiv(58,"Set Sale Active",FALSE,"Template Code");
+                                                                    SetButtonActiv(82,"Set Sale Active",FALSE,"Template Code");
+                                                                    SetButtonActiv(97,"Set Sale Active",TRUE,"Template Code");
+                                                                  END ELSE BEGIN
+                                                                    SetButtonActiv(58,TRUE,FALSE,"Template Code");
+                                                                    SetButtonActiv(82,TRUE,FALSE,"Template Code");
+                                                                    SetButtonActiv(97,TRUE,TRUE,"Template Code");
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Setverkauf aktiv;
+                                                              ENU=Set Sale Active] }
+    { 2222;   ;Set Sale n+1 for free;Boolean      ;CaptionML=[DEU=Setverkauf n+1 gratis;
+                                                              ENU=Set Sale n+1 for free] }
+    { 2223;   ;Open Cash Drawer by Cash Paym.;Boolean;
+                                                   CaptionML=[DEU=Lade auf nur bei Barzahlung;
+                                                              ENU=Open Cash Drawer by Cash Paym.];
+                                                   Description=LH 070330 }
+    { 2224;   ;Use Receipt Discount/Reduce;Boolean;CaptionML=[DEU=Bonrabatte / -nachlässe verwenden;
+                                                              ENU=Use Receipt Discount/Reduce];
+                                                   Description=LH 080125 }
+    { 2245;   ;Rounding Precision  ;Decimal       ;InitValue=0,01;
+                                                   OnValidate=BEGIN
+                                                                IF "Rounding Precision" <= 0 THEN
+                                                                  "Rounding Precision" := 0.01;
+                                                              END;
+
+                                                   CaptionML=[DEU=Rundungspräzision;
+                                                              ENU=Rounding Precision];
+                                                   Description=LH 100422;
+                                                   AutoFormatType=1 }
+    { 2246;   ;Rounding Type       ;Option        ;CaptionML=[DEU=Rundungsmethode;
+                                                              ENU=Rounding Type;
+                                                              FRA=Type arrondi];
+                                                   OptionCaptionML=[DEU=Kaufmännisch,Aufrunden,Abrunden;
+                                                                    ENU=Nearest,Up,Down;
+                                                                    FRA=Au plus près,Par excès,Par défaut];
+                                                   OptionString=Nearest,Up,Down;
+                                                   Description=LH 100422 }
+    { 2300;   ;Rights to the Salesperson;Boolean  ;CaptionML=[DEU=Rechte am Verkäufer;
+                                                              ENU=Rights to the Salesperson] }
+    { 2999;   ;No File Transfer    ;Boolean       ;CaptionML=[DEU=Kein Dateitransfer;
+                                                              ENU=No File Transfer];
+                                                   Editable=No }
+    { 3000;   ;Repl Reserve Text1  ;Text50        ;CaptionML=[DEU=Repl Reserve Text1;
+                                                              ENU=Repl Reserve Text1] }
+    { 3001;   ;Repl Reserve Text2  ;Text50        ;CaptionML=[DEU=Repl Reserve Text2;
+                                                              ENU=Repl Reserve Text2] }
+    { 3002;   ;Repl Reserve Text3  ;Text50        ;CaptionML=[DEU=Repl Reserve Text3;
+                                                              ENU=Repl Reserve Text3] }
+    { 3003;   ;Repl Reserve Text4  ;Text50        ;CaptionML=[DEU=Repl Reserve Text4;
+                                                              ENU=Repl Reserve Text4] }
+    { 3004;   ;Repl Reserve Text5  ;Text50        ;CaptionML=[DEU=Repl Reserve Text5;
+                                                              ENU=Repl Reserve Text5] }
+    { 3005;   ;Repl Reserve Boolean1;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean1;
+                                                              ENU=Repl Reserve Boolean1] }
+    { 3006;   ;Repl Reserve Boolean2;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean2;
+                                                              ENU=Repl Reserve Boolean2] }
+    { 3007;   ;Repl Reserve Boolean3;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean3;
+                                                              ENU=Repl Reserve Boolean3] }
+    { 3008;   ;Repl Reserve Boolean4;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean4;
+                                                              ENU=Repl Reserve Boolean4] }
+    { 3009;   ;Repl Reserve Boolean5;Boolean      ;CaptionML=[DEU=Repl Reserve Boolean5;
+                                                              ENU=Repl Reserve Boolean5] }
+    { 3010;   ;Repl Reserve Option1;Option        ;CaptionML=[DEU=Repl Reserve Option1;
+                                                              ENU=Repl Reserve Option1];
+                                                   OptionString=0,1 }
+    { 3011;   ;Repl Reserve Option2;Option        ;CaptionML=[DEU=Repl Reserve Option2;
+                                                              ENU=Repl Reserve Option2];
+                                                   OptionString=0,1 }
+    { 3012;   ;Repl Reserve Option3;Option        ;CaptionML=[DEU=Repl Reserve Option3;
+                                                              ENU=Repl Reserve Option3];
+                                                   OptionString=0,1 }
+    { 3013;   ;Repl Reserve Option4;Option        ;CaptionML=[DEU=Repl Reserve Option4;
+                                                              ENU=Repl Reserve Option4];
+                                                   OptionString=0,1 }
+    { 3014;   ;Repl Reserve Option5;Option        ;CaptionML=[DEU=Repl Reserve Option5;
+                                                              ENU=Repl Reserve Option5];
+                                                   OptionString=0,1 }
+    { 3015;   ;Repl Reserve Integer1;Integer      ;CaptionML=[DEU=Repl Reserve Integer1;
+                                                              ENU=Repl Reserve Integer1] }
+    { 3016;   ;Repl Reserve Integer2;Integer      ;CaptionML=[DEU=Repl Reserve Integer2;
+                                                              ENU=Repl Reserve Integer2] }
+    { 3017;   ;Repl Reserve Integer3;Integer      ;CaptionML=[DEU=Repl Reserve Integer3;
+                                                              ENU=Repl Reserve Integer3] }
+    { 3018;   ;Repl Reserve Integer4;Integer      ;CaptionML=[DEU=Repl Reserve Integer4;
+                                                              ENU=Repl Reserve Integer4] }
+    { 3019;   ;Repl Reserve Integer5;Integer      ;CaptionML=[DEU=Repl Reserve Integer5;
+                                                              ENU=Repl Reserve Integer5] }
+    { 3020;   ;Repl Reserve Code1  ;Code20        ;CaptionML=[DEU=Repl Reserve Code1;
+                                                              ENU=Repl Reserve Code1] }
+    { 3021;   ;Repl Reserve Code2  ;Code20        ;CaptionML=[DEU=Repl Reserve Code2;
+                                                              ENU=Repl Reserve Code2] }
+    { 3022;   ;Repl Reserve Code3  ;Code20        ;CaptionML=[DEU=Repl Reserve Code3;
+                                                              ENU=Repl Reserve Code3] }
+    { 3023;   ;Repl Reserve Code4  ;Code20        ;CaptionML=[DEU=Repl Reserve Code4;
+                                                              ENU=Repl Reserve Code4] }
+    { 3024;   ;Repl Reserve Code5  ;Code20        ;CaptionML=[DEU="Repl Reserve Code5 ";
+                                                              ENU=Repl Reserve Code5] }
+    { 3025;   ;Repl Reserve Time1  ;Time          ;CaptionML=[DEU=Repl Reserve Time1;
+                                                              ENU=Repl Reserve Time1] }
+    { 3026;   ;Repl Reserve Time2  ;Time          ;CaptionML=[DEU=Repl Reserve Time2;
+                                                              ENU=Repl Reserve Time2] }
+    { 3027;   ;Repl Reserve Date1  ;Date          ;CaptionML=[DEU=Repl Reserve Date1;
+                                                              ENU=Repl Reserve Date1] }
+    { 3028;   ;Repl Reserve Date2  ;Date          ;CaptionML=[DEU=Repl Reserve Date2;
+                                                              ENU=Repl Reserve Date2] }
+    { 3029;   ;Repl Reserve Decimal1;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal1;
+                                                              ENU=Repl Reserve Decimal1] }
+    { 3030;   ;Repl Reserve Decimal2;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal2;
+                                                              ENU=Repl Reserve Decimal2] }
+    { 3031;   ;Repl Reserve Decimal3;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal3;
+                                                              ENU=Repl Reserve Decimal3] }
+    { 3032;   ;Repl Reserve Decimal4;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal4;
+                                                              ENU=Repl Reserve Decimal4] }
+    { 3033;   ;Repl Reserve Decimal5;Decimal      ;CaptionML=[DEU=Repl Reserve Decimal5;
+                                                              ENU=Repl Reserve Decimal5] }
+    { 3034;   ;Inserted at         ;Date          ;CaptionML=DES=Freifeld Date1 }
+    { 3035;   ;Modified at         ;Date          ;CaptionML=DES=Freifeld Date2 }
+    { 5000;   ;Belated Receipt Reversal;Boolean   ;OnValidate=BEGIN
+                                                                IF "Belated Receipt Reversal" <> xRec."Belated Receipt Reversal" THEN BEGIN
+                                                                  IF CheckLayout(6) THEN
+                                                                    SetButtonActiv(99,"Belated Receipt Reversal",TRUE,"Template Code")
+                                                                  ELSE
+                                                                    SetButtonActiv(99,TRUE,TRUE,"Template Code");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachträgliches Bonstorno zulassen;
+                                                              ENU=Belated Receipt Reversal allowed];
+                                                   Description=LH 090505 }
+    { 5001;   ;Belated R. Reversal Transfer;Boolean;
+                                                   OnValidate=BEGIN
+                                                                IF "Belated R. Reversal Transfer" THEN
+                                                                  TESTFIELD("Belated Receipt Reversal",TRUE)
+                                                              END;
+
+                                                   CaptionML=[DEU=Nachträgliches Bonstorno nur für Umlagerungen;
+                                                              ENU=Belated R. Reversal Transfer only];
+                                                   Description=LH 090505 }
+    { 7000;   ;Connected to EC-Cash Terminal;Boolean;
+                                                   CaptionML=[DEU=EC-Cash Terminal angeschlossen;
+                                                              ENU=Connected to EC-Cash Terminal];
+                                                   Description=EC-Cash }
+    { 7001;   ;EC-Cash Terminal online;Boolean    ;CaptionML=[DEU=EC-Cash Terminal online;
+                                                              ENU=EC-Cash Terminal online];
+                                                   Description=EC-Cash }
+    { 7002;   ;EC-Cash PIN as Amount;Decimal      ;CaptionML=[DEU=EC-Cash PIN ab Betrag;
+                                                              ENU=EC-Cash PIN as Amount];
+                                                   Description=EC-Cash }
+    { 7003;   ;Allow EC-Cash Reversal;Boolean     ;CaptionML=[DEU=EC-Cash Storno benutzen;
+                                                              ENU=Allow EC-Cash Reversal];
+                                                   Description=EC-Cash }
+    { 8000;   ;IP-Address POS      ;Text20        ;CaptionML=[DEU=IP-Adresse Kasse;
+                                                              ENU=IP-Address POS];
+                                                   Description=LH 080125 }
+    { 8001;   ;IP-Address Server   ;Text20        ;CaptionML=[DEU=IP-Adresse Server;
+                                                              ENU=IP-Address Server];
+                                                   Description=LH 080125 }
+    { 8002;   ;Drive Export POS    ;Text10        ;CaptionML=[DEU=Laufwerk Kassenexport;
+                                                              ENU=Drive Export POS];
+                                                   Description=LH 080125 }
+    { 8003;   ;Drive Import POS    ;Text10        ;CaptionML=[DEU=Laufwerk Kassenimport;
+                                                              ENU=Drive Import POS];
+                                                   Description=LH 080125 }
+    { 8004;   ;Path Export POS     ;Text50        ;CaptionML=[DEU=Pfad Kassenexport;
+                                                              ENU=Path Export POS];
+                                                   Description=LH 080125 }
+    { 8005;   ;Path Import POS     ;Text50        ;CaptionML=[DEU=Pfad Kassenimport;
+                                                              ENU=Path Import POS];
+                                                   Description=LH 080125 }
+    { 8006;   ;Path Export Server  ;Text50        ;CaptionML=[DEU=Pfad Serverexport;
+                                                              ENU=Path Export Server];
+                                                   Description=LH 080125 }
+    { 8007;   ;Path Import Server  ;Text50        ;CaptionML=[DEU=Pfad Serverimport;
+                                                              ENU=Path Import Server];
+                                                   Description=LH 080125 }
+    { 8008;   ;Filename Sales File ;Text20        ;CaptionML=[DEU=Name Abverkaufsdatei;
+                                                              ENU=Filename Salesreport];
+                                                   Description=LH 080125 }
+    { 8009;   ;Archive Path Import POS;Text50     ;CaptionML=[DEU=Kassenimportarchivpfad;
+                                                              ENU=Archive Path Import POS];
+                                                   Description=LH 080125 }
+    { 8010;   ;Archive Path Import Server;Text50  ;CaptionML=[DEU=Serverimportarchivpfad;
+                                                              ENU=Archive Path Import Server];
+                                                   Description=LH 080125 }
+    { 9000;   ;POS Warehouse Receipt;Boolean      ;OnValidate=BEGIN
+                                                                IF "POS Warehouse Receipt" THEN
+                                                                  TESTFIELD("Post Receipt Online",FALSE);
+                                                              END;
+
+                                                   CaptionML=[DEU=Wareneingang;
+                                                              ENU=POS Warehouse Receipt];
+                                                   Description=LH 090331 }
+    { 9001;   ;POS Whse Receipt completely;Boolean;CaptionML=[DEU=Wareneingang komplett erfassen;
+                                                              ENU=POS Whse Receipt completely];
+                                                   Description=LH 090401 }
+    { 9002;   ;POS Return Order    ;Boolean       ;CaptionML=[DEU=Reklamationsbelege;
+                                                              ENU=POS Return Order];
+                                                   Description=LH 090401 }
+    { 9004;   ;Reclamation Location;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Reklamationslager;
+                                                              ENU=Reclamation Location];
+                                                   Description=LH 090429 }
+    { 9005;   ;Transfer to Reclamation Loc.;Boolean;
+                                                   OnValidate=BEGIN
+                                                                TESTFIELD("Reclamation Location");
+                                                              END;
+
+                                                   CaptionML=[DEU=Umlagerungen in Reklamationslager buchen;
+                                                              ENU=Transfer to Reclamation Loc.];
+                                                   Description=LH 090429 }
+    { 9006;   ;Use Reclamation Item Barcode;Boolean;
+                                                   CaptionML=[DEU=Kassenreklamationsartikel Barcode drucken;
+                                                              ENU=Use Reclamation Item Barcode];
+                                                   Description=LH 090429 }
+    { 9007;   ;Location Code for Barcode;Code2    ;CaptionML=[DEU=Lagerortcode für Barcode d. Reklamationsartikel;
+                                                              ENU=Location Code for Barcode];
+                                                   Description=LH 091001 }
+    { 9010;   ;Use POS Inventory   ;Boolean       ;CaptionML=[DEU="Kasseninventur ";
+                                                              ENU=Use POS Inventory];
+                                                   Description=LH 091125 }
+    { 9020;   ;Use Customer Sales Prices;Boolean  ;CaptionML=[DEU=Kundenpreise nutzen;
+                                                              ENU=Use Customer Sales Prices];
+                                                   Description=LH 100617 }
+    { 9021;   ;Campaign Code       ;Code10        ;TableRelation=Campaign;
+                                                   CaptionML=[DEU=Kampagne;
+                                                              ENU=Campaign];
+                                                   Description=LH 100617 }
+    { 9030;   ;Print Logo          ;Boolean       ;CaptionML=[DEU=Logo drucken;
+                                                              ENU=Print Logo];
+                                                   Description=LH 110816 }
+    { 9031;   ;Logo                ;Option        ;CaptionML=[DEU=Logo;
+                                                              ENU=Logo];
+                                                   OptionCaptionML=[DEU=Ohne Logo,Logo 1,Logo 2,Logo 3,Logo 4,Logo 5,Logo 6;
+                                                                    ENU=Without Logo,Logo 1,Logo 2,Logo 3,Logo 4,Logo 5,Logo 6];
+                                                   OptionString=Without Logo,Logo 1,Logo 2,Logo 3,Logo 4,Logo 5,Logo 6;
+                                                   Description=LH 110816 }
+    { 9032;   ;USB Receipt Printer Name;Text50    ;CaptionML=[DEU=Drucker Treibername;
+                                                              ENU=Printer driver name];
+                                                   Description=LH 110816 }
+    { 9033;   ;Printer for Display Name;Text30    ;CaptionML=[DEU=Display Treibername;
+                                                              ENU=Display driver name];
+                                                   Description=LH 110816 }
+    { 9034;   ;Printer for Display DriverName;Text30;
+                                                   CaptionML=[DEU=Display Treibername;
+                                                              ENU=Display driver name];
+                                                   Description=LH 110816 }
+    { 9100;   ;Print Login Receipt ;Boolean       ;CaptionML=[DEU=Anmeldebon drucken;
+                                                              ENU=Print Login Receipt];
+                                                   Description=LL 130826 }
+    { 9101;   ;Print Reversal receipt;Boolean     ;CaptionML=[DEU=Bonstorno drucken;
+                                                              ENU=Print Reversal receipt];
+                                                   Description=LL 130826 }
+    { 10000;  ;Cash Withdrawal at POS End;Boolean ;CaptionML=[DEU=Abschöpfung am Kassenabschluss;
+                                                              ENU=Cash Withdrawal at POS End];
+                                                   Description=LH 091001 }
+    { 10001;  ;Voucher Value amortise;Boolean     ;CaptionML=[DEU=Gutscheinwert abtragen;
+                                                              ENU=Voucher Value amortise];
+                                                   Description=LH 100527 }
+    { 10100;  ;Disc. only for non red. good;Boolean;
+                                                   CaptionML=[DEU=Rabatt nur auf nichtreduzierte Ware;
+                                                              ENU=Discount only for non reduced good];
+                                                   Description=LH 101022 }
+    { 11000;  ;Server Name         ;Text50        ;CaptionML=[DEU=Servername;
+                                                              ENU=Server name];
+                                                   Description=LH 110428 }
+    { 11001;  ;Database Name       ;Text50        ;CaptionML=[DEU=Datenbankname;
+                                                              ENU=Database Name];
+                                                   Description=LH 110428 }
+    { 11002;  ;Company             ;Text50        ;CaptionML=[DEU=Mandant;
+                                                              ENU=Company];
+                                                   Description=LH 110428 }
+    { 11003;  ;Database User       ;Text30        ;CaptionML=[DEU=Datenbank Benutzer;
+                                                              ENU=Database User];
+                                                   Description=LH 110428 }
+    { 11004;  ;Password            ;Text30        ;CaptionML=[DEU=Passwort;
+                                                              ENU=Password];
+                                                   Description=LH 110428 }
+    { 20000;  ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Kundennummer;
+                                                              ENU=Customer No.];
+                                                   Description=LH 100826 }
+    { 20100;  ;Standard Salesperson Code;Code10   ;TableRelation=Table5053305;
+                                                   CaptionML=[DEU=Standardverkäufercode;
+                                                              ENU=Standard Salesperson Code];
+                                                   Description=LL 130819 }
+    { 20101;  ;Drawers Management  ;Boolean       ;OnValidate=BEGIN
+                                                                IF "Drawers Management" THEN BEGIN
+                                                                  TESTFIELD("Logging in Cashier",TRUE);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Schubladenverwaltung;
+                                                              ENU=Drawers Management];
+                                                   Description=LL 140401 }
+    { 20102;  ;POS Close with Register;Boolean    ;CaptionML=[DEU=Kassenabschluss mit Kassiererabfrage;
+                                                              ENU=POS Close with Register Cashier];
+                                                   Description=LL 140404 }
+    { 20200;  ;Use Return Reasons  ;Boolean       ;CaptionML=[DEU=Reklamationsgründe erfassen;
+                                                              ENU=Use Return Reasons];
+                                                   Description=LL 140429 }
+    { 30000;  ;Cash Register ID    ;Code5         ;CaptionML=[DEU=Kassen ID;
+                                                              ENU=Cash Register ID];
+                                                   Description=LL 130716;
+                                                   Editable=No }
+    { 40000;  ;Start with Process No.;Integer     ;InitValue=1;
+                                                   CaptionML=[DEU=Starten mit Vorgangsnr.;
+                                                              ENU=Start with Process No.];
+                                                   Description=LL 140919 }
+    { 40001;  ;Start with Receipt No.;Integer     ;InitValue=1;
+                                                   CaptionML=[DEU=Starten mit Bonnummer;
+                                                              ENU=Start with Receipt No.];
+                                                   Description=LL 140919 }
+    { 40002;  ;Data Transfer Line No.;Integer     ;InitValue=1;
+                                                   CaptionML=[DEU=Zeilennummer Datentransfer;
+                                                              ENU=Data Transfer Line No.];
+                                                   Description=LL 140919 }
+    { 64300;  ;Voucher Message Line 1;Text40      ;CaptionML=[DEU=Gutscheintext Zeile 1;
+                                                              ENU=Voucher Message Line 1];
+                                                   Description=LH 090422 }
+    { 64301;  ;Voucher Message Line 2;Text40      ;CaptionML=[DEU=Gutscheintext Zeile 2;
+                                                              ENU=Voucher Message Line 2];
+                                                   Description=LH 090422 }
+    { 64302;  ;Voucher Message Line 3;Text40      ;CaptionML=[DEU=Gutscheintext Zeile 3;
+                                                              ENU=Voucher Message Line 3];
+                                                   Description=LH 090422 }
+    { 64303;  ;Voucher Message Line 4;Text40      ;CaptionML=[DEU=Gutscheintext Zeile 4;
+                                                              ENU=Voucher Message Line 4];
+                                                   Description=LH 090422 }
+    { 64304;  ;Voucher Message Line 5;Text40      ;CaptionML=[DEU=Gutscheintext Zeile 5;
+                                                              ENU=Voucher Message Line 5];
+                                                   Description=LH 090422 }
+    { 64305;  ;Voucher Message Line 6;Text40      ;CaptionML=[DEU=Gutscheintext Zeile 6;
+                                                              ENU=Voucher Message Line 6];
+                                                   Description=LH 090422 }
+    { 64306;  ;Use unknowed Voucher;Boolean       ;CaptionML=[DEU=Nicht verkaufte Gutscheine einlösen;
+                                                              ENU=Use unknowed Voucher];
+                                                   Description=LH 090422 }
+    { 64307;  ;Use Voucher List    ;Boolean       ;CaptionML=[DEU=Gutscheinübersicht verwenden;
+                                                              ENU=Use Voucher List];
+                                                   Description=LH 090422 }
+    { 64308;  ;Register Customer Counter;Boolean  ;CaptionML=[DEU=Kundenfrequenz erfassen;
+                                                              ENU=Register Customer Counter];
+                                                   Description=LH 090603 }
+    { 64312;  ;Change Inventory    ;Decimal       ;CaptionML=[DEU=Wechselgeldbestand;
+                                                              ENU=Change Inventory];
+                                                   DecimalPlaces=2:2;
+                                                   Description=LH 091104 }
+    { 64313;  ;Transfer Change     ;Boolean       ;CaptionML=[DEU=Wechselgeldbestand übernehmen;
+                                                              ENU=Transfer Change];
+                                                   Description=LH 091104 }
+    { 64314;  ;Register Change Withdrawal;Boolean ;OnValidate=BEGIN
+                                                                IF "Register Change Withdrawal" THEN
+                                                                  "Transfer Change" := TRUE;
+                                                              END;
+
+                                                   CaptionML=[DEU=Wechselgeldentnahme registrieren;
+                                                              ENU=Change withdrawal at POS End];
+                                                   Description=LH 100426 }
+    { 64315;  ;Use Reduce by New Price;Boolean    ;CaptionML=[DEU=Nachlass bei Neupreis;
+                                                              ENU=Use Reduce by New Price];
+                                                   Description=LH 100120 }
+    { 64316;  ;Use Quick Discount Buttons;Boolean ;CaptionML=[DEU=Schnellrabatttasten nutzen;
+                                                              ENU=Use Quick Discount Buttons];
+                                                   Description=LH 100127 }
+    { 64320;  ;Mapping Drive       ;Text10        ;CaptionML=[DEU=Netzlaufwerk für Datentransfer;
+                                                              ENU=Mapping Drive];
+                                                   Description=LH 100202 }
+    { 64321;  ;POS Mode            ;Option        ;OnValidate=BEGIN
+                                                                CASE "POS Mode" OF
+                                                                 "POS Mode"::Online : BEGIN
+                                                                   "No File Transfer" := TRUE;
+                                                                   "Post Receipt Online" := TRUE;
+                                                                 END;
+                                                                 "POS Mode"::Replication : BEGIN
+                                                                   "No File Transfer" := TRUE;
+                                                                   "Post Receipt Online" := FALSE;
+                                                                 END;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kassenmodus;
+                                                              ENU=POS Mode];
+                                                   OptionCaptionML=[DEU=Online,Replikation;
+                                                                    ENU=Online,Replication];
+                                                   OptionString=Online,Replication;
+                                                   Description=EE 220612 }
+    { 64322;  ;General Journal Interface;Boolean  ;CaptionML=[DEU=Fibu-Schnittstelle nutzen;
+                                                              ENU=Use General Journal Interface];
+                                                   Description=DK 141015 }
+    { 64323;  ;Item Category unknown EAN;Code10   ;TableRelation="Item Category".Code;
+                                                   CaptionML=DEU=Warengruppe für unbekannte EAN;
+                                                   Description=SSW 150930 }
+    { 80000;  ;POS Check Group Code;Code20        ;TableRelation=Table5053343.Field10;
+                                                   CaptionML=[DEU=Kassenprüfungsgruppe Code;
+                                                              ENU=POS Check Group Code];
+                                                   Description=DK 150902 FiBu Kassenprüfung }
+    { 5053250;;Voucher Verify Amount;Decimal      ;CaptionML=[DEU=Gutschein-Bestätigung ab Betrag;
+                                                              ENU=Voucher Verify Amount];
+                                                   Description=LL 150130 (Voucher Card) }
+    { 5053251;;Voucher Max. Amount ;Decimal       ;CaptionML=[DEU=Max. Gutschein Betrag;
+                                                              ENU=Voucher Max. Amount];
+                                                   Description=LL 150130 (Voucher Card) }
+    { 5053600;;Template Code       ;Code10        ;TableRelation=Table5053600;
+                                                   OnValidate=VAR
+                                                                POSSetupMgmt_LC@1117300000 : Codeunit 5053283;
+                                                                Windows_L@1117300001 : Dialog;
+                                                                Text001_L@1117300002 : TextConst 'DEU=@1@@@@@@@@@@@@@@@@@;ENU=@1@@@@@@@@@@@@@@@@@';
+                                                              BEGIN
+                                                                IF ("Template Code" <> xRec."Template Code") AND ("Template Code" <> '') THEN BEGIN
+                                                                  Windows_L.OPEN(Text001_L);
+                                                                  Windows_L.UPDATE(1,ROUND(1/9 * 10000,1));
+                                                                  VALIDATE("Receipt Type Transfer");
+                                                                  Windows_L.UPDATE(1,ROUND(2/9 * 10000,1));
+                                                                  VALIDATE("Receipt Type Warehouse Receipt");
+                                                                  Windows_L.UPDATE(1,ROUND(3/9 * 10000,1));
+                                                                  VALIDATE("Receipt Type Withdrawal");
+                                                                  Windows_L.UPDATE(1,ROUND(4/9 * 10000,1));
+                                                                  VALIDATE("Receipt Type Receive Cash");
+                                                                  Windows_L.UPDATE(1,ROUND(5/9 * 10000,1));
+                                                                  VALIDATE("Receipt Type Selection");
+                                                                  Windows_L.UPDATE(1,ROUND(6/9 * 10000,1));
+                                                                  VALIDATE("Receipt Type Open Item Balance");
+                                                                  Windows_L.UPDATE(1,ROUND(7/9 * 10000,1));
+                                                                  VALIDATE("Belated Receipt Reversal");
+                                                                  Windows_L.UPDATE(1,ROUND(8/9 * 10000,1));
+                                                                  VALIDATE("Set Sale Active");
+                                                                  Windows_L.UPDATE(1,ROUND(9/9 * 10000,1));
+                                                                  POSSetupMgmt_LC.EvaluateButtonDesigner();
+                                                                  Windows_L.CLOSE();
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vorlage;
+                                                              ENU=Template Code];
+                                                   Description=LH 110411 }
+    { 5053602;;Print Port          ;Text30        ;CaptionML=[DEU=Drucker Port;
+                                                              ENU=Print Port] }
+    { 5053603;;Drawer Port         ;Text30        ;CaptionML=[DEU=Lade Port;
+                                                              ENU=Drawer Port] }
+    { 5053604;;Verify Mode         ;Text30        ;CaptionML=[DEU=Identifizierung Druckmodus;
+                                                              ENU=Identification Print Mode] }
+    { 5053605;;Display Port        ;Text30        ;CaptionML=[DEU=Anzeige Port;
+                                                              ENU=Display Port] }
+    { 5053606;;Picture Path        ;Text30        ;CaptionML=[DEU=Pfad Display-Bild;
+                                                              ENU=Path for display picture] }
+    { 5053607;;Video Path          ;Text30        ;CaptionML=[DEU=Pfad Display-Video;
+                                                              ENU=Path display video] }
+    { 5053608;;Price Discount by Salesprice;Boolean;
+                                                   CaptionML=[DEU=Hinweis Preisnachlass unter EK-Preis;
+                                                              ENU=Message Price discount by Salesprice] }
+  }
+  KEYS
+  {
+    {    ;Location,POS                            ;Clustered=Yes }
+    {    ;POS active,Import active                 }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text002@1117300000 : TextConst 'DEU=Kasse 999 ist der Schulungsmodus!;ENU=Cash desk 999 is the school mode!';
+      Text003@1117300001 : TextConst 'DEU=Kassencode darf nicht mit S anfangen!;ENU=Cash register code must not start with S!';
+      Text004@1117300002 : TextConst 'DEU=Kunde muss erfasst werden!';
+      Text005@1117300003 : TextConst 'DEU=Kunde darf nicht erfasst werden!';
+      Text006@1117300004 : TextConst 'DEU=999;ENU=999';
+      Text007@1117300005 : TextConst 'DEU=S;ENU=S';
+
+    PROCEDURE ValidateShortcutDimCode@8(FieldNumber@1000 : Integer;VAR ShortcutDimCode@1001 : Code[20]);
+    VAR
+      DimMgt@1002 : Codeunit 408;
+    BEGIN
+      DimMgt.ValidateDimValueCode(FieldNumber,ShortcutDimCode);
+      DimMgt.SaveDefaultDim(DATABASE::"Cash Register Setup",Location,FieldNumber,ShortcutDimCode);
+      MODIFY;
+    END;
+
+    PROCEDURE SetButtonActiv@1117300000(ButtonNo_P@1117300000 : Integer;Aktiv_P@1117300001 : Boolean;FunctionButton_P@1117300002 : Boolean;Template_P@1117300005 : Code[20]);
+    VAR
+      POSButtonStatus_LT@1117300003 : Record 5053607;
+      POSFunctionButton_LT@1117300004 : Record 5053608;
+    BEGIN
+      IF FunctionButton_P THEN BEGIN
+        POSFunctionButton_LT.RESET();
+        POSFunctionButton_LT.SETRANGE("POS Template",Template_P);
+        POSFunctionButton_LT.SETRANGE("Button No.",ButtonNo_P);
+        POSFunctionButton_LT.MODIFYALL(NotActiv,NOT Aktiv_P);
+      END ELSE BEGIN
+        POSButtonStatus_LT.RESET();
+        POSButtonStatus_LT.SETRANGE("POS Template",Template_P);
+        POSButtonStatus_LT.SETRANGE("Button No.",ButtonNo_P);
+        POSButtonStatus_LT.MODIFYALL("Not Activ",NOT Aktiv_P);
+      END;
+    END;
+
+    PROCEDURE SetVoucherButtonAktiv@5012400(CashRegisterSetup_PT@5012400 : Record 5053250;Inactiv_P@5012401 : Boolean);
+    VAR
+      ButtonStatus_LT@5012402 : Record 5053607;
+      FunctionButton_LT@5012403 : Record 5053608;
+    BEGIN
+      ButtonStatus_LT.RESET();
+      ButtonStatus_LT.SETRANGE("POS Template",CashRegisterSetup_PT."Template Code");
+      ButtonStatus_LT.SETRANGE("Button No.",28);
+      ButtonStatus_LT.MODIFYALL("Not Activ",Inactiv_P);
+      ButtonStatus_LT.SETRANGE("Button No.",29);
+      ButtonStatus_LT.MODIFYALL("Not Activ",Inactiv_P);
+      ButtonStatus_LT.SETRANGE("Button No.",41);
+      ButtonStatus_LT.MODIFYALL("Not Activ",Inactiv_P);
+      ButtonStatus_LT.SETRANGE("Button No.",60);
+      ButtonStatus_LT.MODIFYALL("Not Activ",Inactiv_P);
+      ButtonStatus_LT.SETRANGE("Button No.",104);
+      ButtonStatus_LT.MODIFYALL("Not Activ",Inactiv_P);
+      ButtonStatus_LT.SETRANGE("Button No.",106);
+      ButtonStatus_LT.MODIFYALL("Not Activ",Inactiv_P);
+
+      FunctionButton_LT.RESET();
+      FunctionButton_LT.SETRANGE("POS Template",CashRegisterSetup_PT."Template Code");
+      FunctionButton_LT.SETRANGE("Button No.",94);
+      FunctionButton_LT.MODIFYALL(NotActiv,Inactiv_P);
+    END;
+
+    PROCEDURE CheckLayout@1117300001(Option_P@1117300001 : '0,1,2,3,4,5,6,7,8,9') : Boolean;
+    VAR
+      CashRegisterSetup_LT@1117300000 : Record 5053250;
+    BEGIN
+      // @CheckLayout();
+      // Transfer(0),Warehouse Receipt(1),Withdrawal(2),Receive Cash(3),Selection(4),
+      // Open Item Balance(5),Belated Receipt Reversal(6),Set Sale Active(7),Change Price(8),Sale with Quantity(9)
+
+      CashRegisterSetup_LT.RESET();
+      CashRegisterSetup_LT.SETRANGE("POS active",TRUE);
+      CASE Option_P OF
+        0 : CashRegisterSetup_LT.SETRANGE("Receipt Type Transfer",TRUE);
+        1 : CashRegisterSetup_LT.SETRANGE("Receipt Type Warehouse Receipt",TRUE);
+        2 : CashRegisterSetup_LT.SETRANGE("Receipt Type Withdrawal",TRUE);
+        3 : CashRegisterSetup_LT.SETRANGE("Receipt Type Receive Cash",TRUE);
+        4 : CashRegisterSetup_LT.SETRANGE("Receipt Type Selection",TRUE);
+        5 : CashRegisterSetup_LT.SETRANGE("Receipt Type Open Item Balance",TRUE);
+        6 : CashRegisterSetup_LT.SETRANGE("Belated Receipt Reversal",TRUE);
+        7 : CashRegisterSetup_LT.SETRANGE("Set Sale Active",TRUE);
+        8 : CashRegisterSetup_LT.SETRANGE("Change Price not allowed",FALSE);
+        9 : CashRegisterSetup_LT.SETRANGE("Sale with Quantity",TRUE);
+      END;
+      IF CashRegisterSetup_LT.COUNT() > 1 THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Objekt nur angelegt für Kontrollzeilen --> für dieses Objekte fehlen noch die weiteren Kassenobjekte
+    }
+    END.
+  }
+}
+

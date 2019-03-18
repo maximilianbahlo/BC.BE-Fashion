@@ -1,0 +1,412 @@
+﻿OBJECT Page 84101 Tablemapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.04.12;
+    Time=17:08:03;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table84101;
+    DelayedInsert=Yes;
+    PageType=ListPlus;
+    OnInit=BEGIN
+             //Cronus
+             SourceServerDatabase_G := '';
+             SourceCompany_G := '';
+             SourceTableName_G := '';
+             TargetCompany_G := COMPANYNAME;
+             TargetTableName_G := '';
+             ObjectID_G := 0;
+
+             MasterDataTables_G := FALSE;
+             EntryTables_G := FALSE;
+             OperativeTables_G := FALSE;
+             UseMapping_G := FALSE;
+             CreateScript_G := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 Company_LT@1117300000 : Record 2000000006;
+               BEGIN
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       {
+                       count_G := 0;
+                       IF "Objekt ID" <> 0 THEN BEGIN
+                         RecordRef_G.OPEN("Objekt ID");
+                         count_G := RecordRef_G.COUNT;
+                         RecordRef_G.CLOSE;
+                       END;
+                       }
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ShowFieldMapping_G := "Use Field Mapping";
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300054;1 ;Action    ;
+                      ShortCutKey=Ctrl+F3;
+                      CaptionML=[DEU=Anlegen eine Zeile;
+                                 ENU=Create Line];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateLinesFromJob;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 TableMapping_LT@1117300000 : Record 84101;
+                               BEGIN
+                                 TableMapping_LT.INIT;
+                                 TableMapping_LT."Target Company" := TargetCompany_G;
+                                 TableMapping_LT."Target Table Name" := TargetTableName_G;
+                                 TableMapping_LT."Source Company" := SourceCompany_G;
+                                 TableMapping_LT."Source Table Name" := SourceTableName_G;
+                                 TableMapping_LT."Master Data Table" := MasterDataTables_G;
+                                 TableMapping_LT."Entry Table" := EntryTables_G;
+                                 TableMapping_LT."Operative Table" := OperativeTables_G;
+                                 TableMapping_LT."Use Field Mapping" := UseMapping_G;
+                                 TableMapping_LT."Source Server Database" := SourceServerDatabase_G;
+                                 TableMapping_LT."Create Script" := CreateScript_G;
+                                 TableMapping_LT."Object ID" := ObjectID_G;
+                                 TableMapping_LT.INSERT(TRUE);
+                               END;
+                                }
+      { 5079200 ;1   ;Action    ;
+                      CaptionML=[DEU=Anlegen alle Tabellen;
+                                 ENU=Create Lines for all Tables];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateLinesFromJob;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 TableMapping_LT@1117300003 : Record 84101;
+                                 Object_LT@1117300002 : Record 2000000001;
+                                 KonvertStringMIG@1117300001 : Codeunit 84001;
+                               BEGIN
+                                 TableMapping_LT.CreateAllTables(TargetCompany_G,SourceCompany_G,SourceServerDatabase_G);
+                               END;
+                                }
+      { 50003   ;1   ;Action    ;
+                      CaptionML=[DEU=Alles als Errichte Skript setzen;
+                                 ENU=Set all Line to Create Script];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 HandleCreateScript(FALSE,TRUE);
+                               END;
+                                }
+      { 50000   ;1   ;Action    ;
+                      CaptionML=[DEU=Alles als Errichte Skript zurücksetzen;
+                                 ENU=Set all Line to Not Create Script];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 HandleCreateScript(FALSE,FALSE);
+                               END;
+                                }
+      { 50001   ;1   ;Action    ;
+                      CaptionML=[DEU=Markierte Zeilen als Errichte Skript setzen;
+                                 ENU=Set all marked Line to Create Script];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 HandleCreateScript(TRUE,TRUE);
+                               END;
+                                }
+      { 50002   ;1   ;Action    ;
+                      CaptionML=[DEU=Markierte Zeilen als Errichte Skript zurücksetzen;
+                                 ENU=Set all marked Line to Not Create Script];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Cancel;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 HandleCreateScript(TRUE,FALSE);
+                               END;
+                                }
+      { 5079206 ;1   ;Action    ;
+                      CaptionML=[DEU=Felder für Tabelle anlegen;
+                                 ENU=Add Fields for Table];
+                      Promoted=Yes;
+                      Enabled=ShowFieldMapping_G;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Field_LT@5079200 : Record 2000000041;
+                                 FieldMapping_LT@5079201 : Record 84100;
+                               BEGIN
+                                 Field_LT.RESET;
+                                 Field_LT.SETRANGE(TableNo,"Object ID");
+                                 Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+                                 IF Field_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+                                   REPEAT
+                                     IF NOT FieldMapping_LT.GET("Target Company","Target Table Name",Field_LT.FieldName) THEN BEGIN
+                                       FieldMapping_LT.INIT;
+                                       FieldMapping_LT."Target Company" := "Target Company";
+                                       FieldMapping_LT."Target Table Name" := "Target Table Name";
+                                       FieldMapping_LT."Target Field Name" := Field_LT.FieldName;
+                                       FieldMapping_LT."Source Company" := "Source Company";
+                                       FieldMapping_LT."Source Table Name" := "Source Table Name";
+                                       FieldMapping_LT."Source Field Name" := '';
+                                       FieldMapping_LT.INSERT;
+                                     END;
+                                   UNTIL Field_LT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+      { 5079207 ;1   ;Action    ;
+                      CaptionML=[DEU=Fülle Zielfeldname;
+                                 ENU=Fill Target Field Name];
+                      Promoted=Yes;
+                      Enabled=ShowFieldMapping_G;
+                      PromotedIsBig=Yes;
+                      Image=Copy;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 FieldMapping_LT@5079200 : Record 84100;
+                               BEGIN
+                                 FieldMapping_LT.RESET;
+                                 FieldMapping_LT.SETRANGE("Target Company","Target Company");
+                                 FieldMapping_LT.SETRANGE("Target Table Name","Target Table Name");
+                                 IF FieldMapping_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                                   REPEAT
+                                     IF FieldMapping_LT."Source Field Name" = '' THEN BEGIN
+                                       FieldMapping_LT."Source Field Name" := FieldMapping_LT."Target Field Name";
+                                       FieldMapping_LT.MODIFY;
+                                     END;
+                                   UNTIL FieldMapping_LT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 70200;1  ;Group     ;
+                GroupType=Group }
+
+    { 1117300028;2;Field  ;
+                CaptionML=[DEU=Quellmandant;
+                           ENU=Source Company];
+                SourceExpr=SourceCompany_G }
+
+    { 1117300030;2;Field  ;
+                CaptionML=[DEU=Quelltabellenname;
+                           ENU=Source Table Name];
+                SourceExpr=SourceTableName_G }
+
+    { 1117300032;2;Field  ;
+                CaptionML=[DEU=Zielmandant;
+                           ENU=Target Company];
+                SourceExpr=TargetCompany_G }
+
+    { 1117300034;2;Field  ;
+                CaptionML=[DEU=Zieltabellenname;
+                           ENU=Target Table Name];
+                SourceExpr=TargetTableName_G;
+                OnValidate=BEGIN
+                             ZieltabellennameGOnAfterValida;
+                           END;
+                            }
+
+    { 1117300036;2;Field  ;
+                CaptionML=[DEU=Quellserver Datenbank;
+                           ENU=Source Server Database];
+                SourceExpr=SourceServerDatabase_G }
+
+    { 1117300042;2;Field  ;
+                CaptionML=[DEU=Objekt ID;
+                           ENU=Object ID];
+                SourceExpr=ObjectID_G;
+                OnValidate=BEGIN
+                             ObjektIDGOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300044;2;Field  ;
+                CaptionML=[DEU=Stammtabelle;
+                           ENU=Master Data Table];
+                SourceExpr=MasterDataTables_G }
+
+    { 1117300046;2;Field  ;
+                CaptionML=[DEU=Posten;
+                           ENU=Entry Table];
+                SourceExpr=EntryTables_G }
+
+    { 1117300048;2;Field  ;
+                CaptionML=[DEU=Operativ;
+                           ENU=Operative Table];
+                SourceExpr=OperativeTables_G }
+
+    { 1117300050;2;Field  ;
+                CaptionML=[DEU=Skript erstellen;
+                           ENU=Create Script];
+                SourceExpr=CreateScript_G }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300026;2;Field  ;
+                ToolTipML=DEU=Eingabe Quellserver.Datenbank;
+                SourceExpr="Source Server Database" }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Source Company" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Source Table Name" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Target Company" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Target Table Name" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Master Data Table" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Entry Table" }
+
+    { 50004;2  ;Field     ;
+                SourceExpr="Operative Table" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Use Field Mapping";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Create Script" }
+
+    { 50005;2  ;Field     ;
+                SourceExpr="Check SQL" }
+
+    { 50006;2  ;Field     ;
+                SourceExpr=Comment }
+
+    { 5079205;2;Field     ;
+                SourceExpr="No. of Records" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Object ID" }
+
+    { 5079202;1;Part      ;
+                SubPageView=SORTING(Target Company,Target Table Name,Target Field Name);
+                SubPageLink=Source Company=FIELD(Source Company),
+                            Source Table Name=FIELD(Source Table Name),
+                            Target Company=FIELD(Target Company),
+                            Target Table Name=FIELD(Target Table Name);
+                PagePartID=Page84100;
+                Visible=ShowFieldMapping_G;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      Count_G@1117300000 : Integer;
+      RecordRef_G@1117300001 : RecordRef;
+      SourceCompany_G@1117300002 : Text[30];
+      SourceTableName_G@1117300003 : Text[30];
+      TargetCompany_G@1117300004 : Text[30];
+      TargetTableName_G@1117300005 : Text[30];
+      MasterDataTables_G@1117300006 : Boolean;
+      EntryTables_G@1117300007 : Boolean;
+      OperativeTables_G@1117300008 : Boolean;
+      UseMapping_G@1117300009 : Boolean;
+      SourceServerDatabase_G@1117300010 : Text[30];
+      CreateScript_G@1117300011 : Boolean;
+      ObjectID_G@1117300012 : Integer;
+      ShowFieldMapping_G@5079200 : Boolean;
+
+    LOCAL PROCEDURE ZieltabellennameGOnAfterValida@19001056();
+    VAR
+      Object_LT@1117300001 : Record 2000000001;
+      NameTemp_L@1117300000 : Text[50];
+    BEGIN
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+
+      // Prüfe, ob Name enthalten ist
+      NameTemp_L := TargetTableName_G;
+      Object_LT.SETRANGE(Name,NameTemp_L);
+
+      // Konvertierung _ auf .
+      IF Object_LT.ISEMPTY THEN BEGIN
+        NameTemp_L := CONVERTSTR(TargetTableName_G,'_','.');
+        Object_LT.SETRANGE(Name,NameTemp_L);
+      END;
+
+      // Konvertierung _ auf /
+      IF Object_LT.ISEMPTY THEN BEGIN
+        NameTemp_L := CONVERTSTR(TargetTableName_G,'_','/');
+        Object_LT.SETRANGE(Name,NameTemp_L);
+      END;
+
+      IF Object_LT.FINDFIRST THEN BEGIN
+        ObjectID_G := Object_LT.ID;
+      END;
+    END;
+
+    LOCAL PROCEDURE ObjektIDGOnAfterValidate@19014820();
+    VAR
+      Object_LT@1117300000 : Record 2000000001;
+      KonvertStringMIG@1117300002 : Codeunit 84001;
+    BEGIN
+      Object_LT.RESET;
+      Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+      Object_LT.SETRANGE(ID,ObjectID_G);
+      Object_LT.FINDFIRST;
+      TargetTableName_G := KonvertStringMIG.ConvertStringSQL(Object_LT.Name);
+      IF COPYSTR(TargetTableName_G,STRLEN(TargetTableName_G) - 2,3) = 'SAI' THEN
+        SourceTableName_G := COPYSTR(TargetTableName_G,1,STRLEN(TargetTableName_G) - 3)
+      ELSE BEGIN
+        IF COPYSTR(TargetTableName_G,STRLEN(TargetTableName_G) - 1,2) = 'SP' THEN
+          SourceTableName_G := COPYSTR(TargetTableName_G,1,STRLEN(TargetTableName_G) - 2)
+        ELSE
+          SourceTableName_G := KonvertStringMIG.ConvertStringSQL(Object_LT.Name);
+      END;
+    END;
+
+    LOCAL PROCEDURE HandleCreateScript@50000(OnlyMarked_P@50000 : Boolean;SetTrue_P@50001 : Boolean);
+    VAR
+      TableMapping@50002 : Record 84101;
+    BEGIN
+      IF OnlyMarked_P THEN BEGIN
+        CurrPage.SETSELECTIONFILTER(TableMapping);
+        TableMapping.MODIFYALL("Create Script",SetTrue_P);
+      END ELSE BEGIN
+        MODIFYALL("Create Script",SetTrue_P);
+      END;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

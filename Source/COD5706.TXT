@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.04;
   }
   PROPERTIES
   {
@@ -19,7 +19,7 @@
   CODE
   {
     VAR
-      Text000@1000 : TextConst 'DEU=A&usgang,&Eingang;ENU=&Ship,&Receive';
+      Text000@1000 : TextConst 'DEU=A&usgang,&Eingang,&Ohne Transitlager;ENU=&Ship,&Receive,&Without Transit';
       TransHeader@1001 : Record 5740;
 
     LOCAL PROCEDURE Code@1();
@@ -27,10 +27,17 @@
       TransLine@1000 : Record 5741;
       TransferPostShipment@1002 : Codeunit 5704;
       TransferPostReceipt@1003 : Codeunit 5705;
+      TransfOrderWithoutTransfer_LC@5079200 : Codeunit 5079345;
       DefaultNumber@1001 : Integer;
       Selection@1004 : ' ,Shipment,Receipt';
     BEGIN
       WITH TransHeader DO BEGIN
+        // Fashion...
+        IF "In-Transit Code" = '' THEN
+          DefaultNumber := 3
+        ELSE BEGIN
+          CheckInventoryType_FN();
+        // ...Fashion
         TransLine.SETRANGE("Document No.","No.");
         IF TransLine.FIND('-') THEN
           REPEAT
@@ -44,6 +51,7 @@
               DefaultNumber := 2;
           UNTIL (TransLine.NEXT = 0) OR (DefaultNumber > 0);
 
+        END;   // Fashion
         IF DefaultNumber = 0 THEN
           DefaultNumber := 1;
         Selection := STRMENU(Text000,DefaultNumber);
@@ -54,11 +62,32 @@
             TransferPostShipment.RUN(TransHeader);
           2:
             TransferPostReceipt.RUN(TransHeader);
+          3 :                                                // Fashion
+           TransfOrderWithoutTransfer_LC.RUN(TransHeader);   // Fashion
         END;
       END;
     END;
 
+    PROCEDURE "###Fashion###"@5079201();
     BEGIN
+    END;
+
+    PROCEDURE CheckInventoryType_FN@5079200();
+    VAR
+      TransitLoca_LT@5079200 : Record 14;
+      ToLoca_LT@5079201 : Record 14;
+    BEGIN
+      // Fashion...
+      TransitLoca_LT.GET(TransHeader."In-Transit Code");
+      ToLoca_LT.GET(TransHeader."Transfer-to Code");
+      TransitLoca_LT.TESTFIELD(Type,ToLoca_LT.Type);
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 04.12.14 - CONFIRM bevor Posting Date auf Workdate gesetzt wird
+    }
     END.
   }
 }

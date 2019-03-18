@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.15052,FN9.02;
   }
   PROPERTIES
   {
@@ -379,6 +379,9 @@
                 ApplicationArea=#All;
                 SourceExpr="Buy-from Vendor No." }
 
+    { 5079202;2;Field     ;
+                SourceExpr="Vendor Cr. Memo No." }
+
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Bestelladresscode an, der mit der Bestelladresse des jeweiligen Kreditors verknüpft ist.;
                            ENU=Specifies the order address code linked to the relevant vendor's order address.];
@@ -511,8 +514,7 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Einkaufszeilen an.;
                            ENU=Specifies the code of the currency of the amounts on the purchase lines.];
-                SourceExpr="Currency Code";
-                Visible=FALSE }
+                SourceExpr="Currency Code" }
 
     { 1102601002;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum der Rechnung des Kreditors an.;
@@ -523,14 +525,12 @@
     { 1102601004;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
-                SourceExpr=Status;
-                Visible=FALSE }
+                SourceExpr=Status }
 
     { 1102601006;2;Field  ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
-                SourceExpr="Payment Terms Code";
-                Visible=FALSE }
+                SourceExpr="Payment Terms Code" }
 
     { 1102601008;2;Field  ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Rechnung an. Die Anwendung berechnet das Datum unter Verwendung der Felder "Zlg.-Bedingungscode" und "Belegdatum".;
@@ -547,8 +547,7 @@
     { 1102601010;2;Field  ;
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
                            ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
-                SourceExpr="Payment Discount %";
-                Visible=FALSE }
+                SourceExpr="Payment Discount %" }
 
     { 1102601012;2;Field  ;
                 ToolTipML=[DEU=Sie können dieses Feld beim Buchen des Einkaufskopfs verwenden, damit ein Ausgleich mit einem bereits gebuchten Beleg durchgeführt wird. In diesem Fall geben Sie hier die Belegart für den Ausgleich an.;
@@ -562,6 +561,12 @@
                 ApplicationArea=#All;
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Vendor Shipment No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Vendor Invoice No." }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -616,6 +621,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+    }
     END.
   }
 }

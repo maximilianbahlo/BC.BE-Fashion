@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.01;
   }
   PROPERTIES
   {
@@ -257,6 +257,20 @@
                            LookupAdjmtValueEntries(0);
                          END;
                           }
+
+    { 5079201;2;Field     ;
+                CaptionML=[DEU=Gesamtmenge (inkl. Storno);
+                           ENU=Total Quantity (Incl. Cancel)];
+                DecimalPlaces=0:2;
+                BlankZero=Yes;
+                SourceExpr=TotalSalesLine[1].Quantity+SumQtyCanceled_G;
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                CaptionML=[DEU=Gesamtwert (inkl. Storno);
+                           ENU=Total Amount (Incl. Cancel)];
+                SourceExpr=TotalAmount1[1]+SumAmountCanceled_G;
+                Editable=FALSE }
 
     { 119 ;2   ;Field     ;
                 Name=NoOfVATLines_General;
@@ -791,6 +805,8 @@
       SalesSetup@1012 : Record 311;
       SalesPost@1013 : Codeunit 80;
       VATLinesForm@1032 : Page 9401;
+      SumQtyCanceled_G@5079205 : Decimal;
+      SumAmountCanceled_G@5079206 : Decimal;
       TotalAmount1@1014 : ARRAY [3] OF Decimal;
       TotalAmount2@1015 : ARRAY [3] OF Decimal;
       VATAmount@1016 : ARRAY [3] OF Decimal;
@@ -912,6 +928,11 @@
       TempVATAmountLine4.MODIFYALL(Modified,FALSE);
 
       PrevTab := -1;
+      // Fashion...
+      CLEAR(SumQtyCanceled_G);
+      CLEAR(SumAmountCanceled_G);
+      CalcSumQtiesCanceled_FN(Rec,SumQtyCanceled_G,SumAmountCanceled_G);
+      // ...Fashion
 
       UpdateHeaderInfo(2,TempVATAmountLine2);
     END;
@@ -1167,6 +1188,29 @@
           "Inv. Discount Amount" := "Line Amount" - Amount;
       END;
       UpdateInvDiscAmount(1);
+    END;
+
+    PROCEDURE "###Fashion###"@5079210();
+    BEGIN
+    END;
+
+    PROCEDURE CalcSumQtiesCanceled_FN@5079211(SalesHeader_LP@5079200 : Record 36;VAR Quantity_LP@5079202 : Decimal;VAR Amount_LP@5079203 : Decimal);
+    VAR
+      SalesLine_LT@5079201 : Record 37;
+    BEGIN
+      // Fashion...
+      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_LP."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_LP."No.");
+      SalesLine_LT.SETRANGE(Canceled,TRUE);
+      IF SalesLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          Quantity_LP := Quantity_LP + SalesLine_LT."Canceled Quantity";
+          Amount_LP := Amount_LP + (SalesLine_LT."Unit Price" * SalesLine_LT."Canceled Quantity");
+        UNTIL SalesLine_LT.NEXT = 0;
+      END;
+      // ...Fashion
     END;
 
     BEGIN

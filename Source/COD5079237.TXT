@@ -1,0 +1,2248 @@
+﻿OBJECT Codeunit 5079237 In-Season Controlling Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,TRACK;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Window_G@1117300000 : Dialog;
+      Text001_G@1117300001 : TextConst 'DEU=Artikelverfolgung wird errichtet';
+      Total_G@1117300002 : Integer;
+      Counter_G@1117300003 : Integer;
+      ProposeNewGrSalesPrice_G@1117300015 : Decimal;
+      HideDialog_G@1117300018 : Boolean;
+      AdviceLocationCode_G@5079200 : Text;
+
+    [EventSubscriber(Codeunit,22,OnAfterInsertItemLedgEntry)]
+    LOCAL PROCEDURE InsertInSeasonFromItemLedgerEntry@5079209(VAR ItemLedgerEntry@5079200 : Record 32;VAR ItemJournalLine@5079201 : Record 83);
+    VAR
+      InSeasonItemTracking_LT@5079202 : Record 5407605;
+      Location_LT@5079206 : Record 14;
+      CurrentCalendarWeek_L@5079203 : Integer;
+      CurrentYear_L@5079204 : Integer;
+      IsBranch_L@5079205 : Boolean;
+    BEGIN
+      //In-Season Artikelverfolgung
+      IF ItemLedgerEntry.Quantity <> 0 THEN BEGIN
+        InSeasonItemTracking_LT.LOCKTABLE;
+        CLEAR(CurrentCalendarWeek_L);
+        CLEAR(CurrentYear_L);
+        CurrentCalendarWeek_L := DATE2DWY(ItemLedgerEntry."Posting Date",2);
+        CurrentYear_L := DATE2DWY(ItemLedgerEntry."Posting Date",3);
+        IF NOT InSeasonItemTracking_LT.GET(ItemLedgerEntry."Item No.",ItemLedgerEntry.Colour,
+                                           CurrentYear_L,CurrentCalendarWeek_L,ItemLedgerEntry."Location Code")
+        THEN BEGIN
+          CLEAR(IsBranch_L);
+          Location_LT.RESET;
+          IF (ItemLedgerEntry."Location Code" <> '') AND
+             Location_LT.GET(ItemLedgerEntry."Location Code")
+          THEN BEGIN
+            IF (NOT Location_LT."Use As In-Transit") AND
+               (NOT Location_LT."Main Warehouse") AND
+               (NOT Location_LT."Advice Location")
+            THEN
+              IsBranch_L := TRUE;
+          END;
+
+          InSeasonItemTracking_LT.INIT;
+          InSeasonItemTracking_LT."Item No." := ItemLedgerEntry."Item No.";
+          InSeasonItemTracking_LT."Colour Code" := ItemLedgerEntry.Colour;
+          InSeasonItemTracking_LT."Item Category Code" := ItemLedgerEntry."Item Category Code";
+          InSeasonItemTracking_LT."Location Code" := ItemLedgerEntry."Location Code";
+          InSeasonItemTracking_LT."Is Branch" := IsBranch_L;
+          InSeasonItemTracking_LT.Year := CurrentYear_L;
+          InSeasonItemTracking_LT."Calendar Week" := CurrentCalendarWeek_L;
+          InSeasonItemTracking_LT."Swimming Goods" := Location_LT."Advice Location";
+          InSeasonItemTracking_LT."From Date" := DWY2DATE(1,CurrentCalendarWeek_L,CurrentYear_L);
+          InSeasonItemTracking_LT."To Date" := DWY2DATE(7,CurrentCalendarWeek_L,CurrentYear_L);
+          InSeasonItemTracking_LT."Inventory Modification" := ItemLedgerEntry.Quantity;
+          CASE ItemLedgerEntry."Entry Type" OF
+            ItemLedgerEntry."Entry Type"::Sale:
+              InSeasonItemTracking_LT."Sales Quantity" := -ItemLedgerEntry.Quantity;
+            ItemLedgerEntry."Entry Type"::Purchase:
+              InSeasonItemTracking_LT."Purchase Quantity" := ItemLedgerEntry.Quantity;
+            ItemLedgerEntry."Entry Type"::"Positive Adjmt.":
+              InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := ItemLedgerEntry.Quantity;
+            ItemLedgerEntry."Entry Type"::"Negative Adjmt.":
+              InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := -ItemLedgerEntry.Quantity;
+            ItemLedgerEntry."Entry Type"::Transfer:
+              BEGIN
+                IF ItemLedgerEntry.Quantity > 0 THEN
+                  InSeasonItemTracking_LT."Transfer Receipt Qty." := ItemLedgerEntry.Quantity;
+              END;
+          END;
+          InSeasonItemTracking_LT."Gross Sales Price (LCY)" := ItemLedgerEntry."Gross Sales Price (LCY)";
+          InSeasonItemTracking_LT.INSERT;
+        END ELSE BEGIN
+          InSeasonItemTracking_LT."Inventory Modification" := InSeasonItemTracking_LT."Inventory Modification" +
+                                                              ItemLedgerEntry.Quantity;
+          CASE ItemLedgerEntry."Entry Type" OF
+            ItemLedgerEntry."Entry Type"::Sale:
+              InSeasonItemTracking_LT."Sales Quantity" := InSeasonItemTracking_LT."Sales Quantity"+ (-ItemLedgerEntry.Quantity);
+            ItemLedgerEntry."Entry Type"::Purchase:
+              InSeasonItemTracking_LT."Purchase Quantity" := InSeasonItemTracking_LT."Purchase Quantity" + ItemLedgerEntry.Quantity;
+            ItemLedgerEntry."Entry Type"::"Positive Adjmt.":
+              InSeasonItemTracking_LT."Pos. Adjmt. Quantity" := InSeasonItemTracking_LT."Pos. Adjmt. Quantity" +
+                                                                ItemLedgerEntry.Quantity;
+            ItemLedgerEntry."Entry Type"::"Negative Adjmt.":
+              InSeasonItemTracking_LT."Neg. Adjmt. Quantity" := InSeasonItemTracking_LT."Neg. Adjmt. Quantity" +
+                                                                (-ItemLedgerEntry.Quantity);
+            ItemLedgerEntry."Entry Type"::Transfer:
+              BEGIN
+                IF ItemLedgerEntry.Quantity > 0 THEN
+                  InSeasonItemTracking_LT."Transfer Receipt Qty." := InSeasonItemTracking_LT."Transfer Receipt Qty." +
+                                                                     ItemLedgerEntry.Quantity;
+              END;
+          END;
+          InSeasonItemTracking_LT."Gross Sales Price (LCY)" := ItemLedgerEntry."Gross Sales Price (LCY)";
+          InSeasonItemTracking_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateMatrix@5079202(VAR ControllingMatrix_PT@1117300000 : Record 5407606) : Boolean;
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Bitte wählen Sie eine Verdichtungsart aus.';
+      FilterControllingMatrix_LT@5079200 : Record 5407606;
+      Summarized_L@5079201 : Boolean;
+      ShowIgnoredItems_L@5079202 : Boolean;
+    BEGIN
+      IF NOT HideDialog_G THEN
+        Window_G.OPEN(Text001_G + '@1@@@@@@@@@@@@@@@@@@@@@@');
+      CLEAR(Total_G);
+      CLEAR(Counter_G);
+
+      FilterControllingMatrix_LT.COPYFILTERS(ControllingMatrix_PT);
+      Summarized_L:=ControllingMatrix_PT.Summary;
+      ShowIgnoredItems_L:=ControllingMatrix_PT."Show Ignored Items";
+
+      ControllingMatrix_PT.RESET;
+      ControllingMatrix_PT.DELETEALL;
+
+      ControllingMatrix_PT.COPYFILTERS(FilterControllingMatrix_LT);
+
+      CASE ControllingMatrix_PT."Compression Type" OF
+        ControllingMatrix_PT."Compression Type"::Item:
+          CreateMatrixByItem(ControllingMatrix_PT,Summarized_L,ShowIgnoredItems_L);
+        ControllingMatrix_PT."Compression Type"::"Item Colour":
+          CreateMatrixByItemColour(ControllingMatrix_PT,Summarized_L,ShowIgnoredItems_L);
+        ControllingMatrix_PT."Compression Type"::"Item Category":
+          CreateMatrixByItemCat(ControllingMatrix_PT,Summarized_L);
+      END;
+
+      IF NOT HideDialog_G THEN
+        Window_G.CLOSE;
+      ControllingMatrix_PT.RESET;
+      IF NOT ControllingMatrix_PT.ISEMPTY THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CreateMatrixByItem@1117300003(VAR ControllingMatrix_PT@5079200 : Record 5407606;Summarized_P@1117300002 : Boolean;ShowIgnoredItems_P@1117300003 : Boolean);
+    VAR
+      Item_LT@1119402005 : Record 27;
+      GetInSeasonPerItem_LQ@5079204 : Query 5407652;
+      GetInSeasonPerItemDESC_LQ@5079205 : Query 5407657;
+      xItemNo_L@1119402006 : Code[20];
+      NextLineNo_L@1119402002 : Integer;
+      ItemCatFilter_L@1117300004 : Text[250];
+      ItemFilter_L@1119402007 : Text[250];
+      ColourFilter_L@1119402013 : Text[250];
+      SeasonFilter_L@5079203 : Text[250];
+      VendorFilter_L@5079202 : Text[250];
+      LocationFilter_L@5079201 : Text[100];
+      CreateLines_L@5079206 : Boolean;
+    BEGIN
+
+      NextLineNo_L := 0;
+
+      ItemCatFilter_L := ControllingMatrix_PT.GETFILTER("Item Category Filter");
+      ItemFilter_L := ControllingMatrix_PT.GETFILTER("Item No. Filter");
+      ColourFilter_L := ControllingMatrix_PT.GETFILTER("Colour Filter");
+      SeasonFilter_L := ControllingMatrix_PT.GETFILTER("Season Filter");
+      VendorFilter_L := ControllingMatrix_PT.GETFILTER("Vendor Filter");
+      LocationFilter_L := ControllingMatrix_PT.GETFILTER("Location Filter");
+
+      Item_LT.RESET;
+      //TODO Item_LT.SETCURRENTKEY("Item Category Code","No.","In-Season Show Item Tracking");
+      Item_LT.SETFILTER("No.",ItemFilter_L);
+
+      //TODO IF NOT ShowIgnoredItems_P THEN BEGIN
+      //TODO  Item_LT.SETRANGE("In-Season Show Item Tracking",TRUE);
+      //TODO END;
+
+      Item_LT.SETFILTER("Item Category Code",ItemCatFilter_L);
+      Item_LT.SETFILTER(Season,SeasonFilter_L);
+      Item_LT.SETFILTER("Vendor No.",VendorFilter_L);
+
+      IF Item_LT.FINDSET THEN BEGIN
+        Total_G := Item_LT.COUNT;
+        REPEAT
+          CreateLines_L := TRUE;
+          IF ControllingMatrix_PT."Only With Inventory" THEN
+            CreateLines_L := CalcCurrInventory(Item_LT."No.",'',LocationFilter_L) > 0;
+
+          IF CreateLines_L THEN BEGIN
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETRANGE(Item_No_Filter,Item_LT."No.");
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItem_LQ.OPEN;
+              WHILE GetInSeasonPerItem_LQ.READ DO BEGIN
+                IF (xItemNo_L <> GetInSeasonPerItem_LQ.Item_No) AND (xItemNo_L <> '') THEN BEGIN
+                  NextLineNo_L += 10;
+                  InitSpaceLine(NextLineNo_L,ControllingMatrix_PT);
+                END;
+
+                NextLineNo_L += 10;
+                InsertBufferMatrixLine( ControllingMatrix_PT,
+                                        NextLineNo_L,DATABASE::Item,
+                                        Item_LT."No.",
+                                        '',
+                                        '',
+                                        GetInSeasonPerItem_LQ.Year,
+                                        GetInSeasonPerItem_LQ.Calendar_Week,
+                                        Summarized_P,
+                                        LocationFilter_L
+                                        );
+
+
+
+                xItemNo_L := GetInSeasonPerItem_LQ.Item_No;
+              END;
+            END ELSE BEGIN
+
+              CLEAR(GetInSeasonPerItemDESC_LQ);
+              GetInSeasonPerItemDESC_LQ.SETFILTER(Item_No_Filter,GetInSeasonPerItem_LQ.GETFILTER(Item_No_Filter));
+              GetInSeasonPerItemDESC_LQ.SETFILTER(Colour_Code_Filter,GetInSeasonPerItem_LQ.GETFILTER(Colour_Code_Filter));
+              GetInSeasonPerItemDESC_LQ.SETFILTER(Year_Filter,GetInSeasonPerItem_LQ.GETFILTER(Year_Filter));
+              GetInSeasonPerItemDESC_LQ.SETFILTER(Calendar_Week_Filter,GetInSeasonPerItem_LQ.GETFILTER(Calendar_Week_Filter));
+              GetInSeasonPerItemDESC_LQ.SETFILTER(To_Date_Filter,GetInSeasonPerItem_LQ.GETFILTER(To_Date_Filter));
+              GetInSeasonPerItemDESC_LQ.SETFILTER(Location_Code_Filter,GetInSeasonPerItem_LQ.GETFILTER(Location_Code_Filter));
+              GetInSeasonPerItemDESC_LQ.SETFILTER(Is_Branch_Filter,GetInSeasonPerItem_LQ.GETFILTER(Is_Branch_Filter));
+              GetInSeasonPerItemDESC_LQ.TOPNUMBEROFROWS(1);
+              GetInSeasonPerItemDESC_LQ.OPEN;
+              IF GetInSeasonPerItemDESC_LQ.READ THEN BEGIN
+                NextLineNo_L += 10;
+                InsertBufferMatrixLine( ControllingMatrix_PT,
+                                        NextLineNo_L,DATABASE::Item,
+                                        Item_LT."No.",
+                                        '',
+                                        '',
+                                        GetInSeasonPerItemDESC_LQ.Year,
+                                        GetInSeasonPerItemDESC_LQ.Calendar_Week,
+                                        Summarized_P,
+                                        LocationFilter_L
+                                        );
+              END;
+            END;
+          END;
+          Counter_G += 1;
+          IF NOT HideDialog_G THEN //ML FD 16.01.13
+            Window_G.UPDATE(1,ROUND(Counter_G / Total_G * 10000,1));
+        UNTIL Item_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMatrixByItemColour@1117300004(VAR ControllingMatrix_PT@1117300000 : Record 5407606;Summarized_P@1117300002 : Boolean;ShowIgnoredItems_P@1117300003 : Boolean);
+    VAR
+      ColoursAssigned_LT@5079215 : Record 5079216;
+      Item_LT@5079214 : Record 27;
+      GetInSeasonPerItemColour_LQ@5079202 : Query 5407651;
+      GetInSeasonPerItemColDESC_LQ@5079203 : Query 5407656;
+      xItemNo_L@5079204 : Code[20];
+      xColourCode_L@5079205 : Code[20];
+      ItemFilter_L@5079211 : Text[250];
+      ColourFilter_L@5079212 : Text[250];
+      ItemCatFilter_L@5079210 : Text[250];
+      SeasonFilter_L@5079209 : Text[250];
+      VendorFilter_L@5079208 : Text[250];
+      OnlyItemsWithInventoryFilter_L@5079207 : Text[250];
+      LocationFilter_L@5079201 : Text[100];
+      CreateLines_L@5079200 : Boolean;
+      NextLineNo_L@5079213 : Integer;
+    BEGIN
+      NextLineNo_L := 0;
+
+      ItemFilter_L := ControllingMatrix_PT.GETFILTER("Item No. Filter");
+      ColourFilter_L := ControllingMatrix_PT.GETFILTER("Colour Filter");
+      ItemCatFilter_L := ControllingMatrix_PT.GETFILTER("Item Category Filter");
+      SeasonFilter_L := ControllingMatrix_PT.GETFILTER("Season Filter");
+      VendorFilter_L := ControllingMatrix_PT.GETFILTER("Vendor Filter");
+      LocationFilter_L := ControllingMatrix_PT.GETFILTER("Location Filter");
+
+      Item_LT.RESET;
+      //TODO Item_LT.SETCURRENTKEY("Item Category Code","No.","In-Season Show Item Tracking");
+      IF ItemFilter_L <> '' THEN
+        Item_LT.SETFILTER("No.",ItemFilter_L);
+
+      //TODO
+      // IF NOT ShowIgnoredItems_P THEN BEGIN
+      //  Item_LT.SETRANGE("In-Season Show Item Tracking",TRUE);
+      // END;
+
+      Item_LT.SETFILTER(Season,SeasonFilter_L);
+
+      IF VendorFilter_L <> '' THEN
+        Item_LT.SETFILTER("Vendor No.",VendorFilter_L);
+
+      //TODO
+      // IF SeasonTypeFilter_G <> SeasonTypeFilter_G::" " THEN
+      //  Item_LT.SETRANGE("Season Type",SeasonTypeFilter_G-1)
+      // ELSE
+      //  Item_LT.SETRANGE("Season Type");
+
+      Item_LT.SETFILTER("Item Category Code",ItemCatFilter_L);
+
+      IF Item_LT.FINDSET THEN BEGIN
+        Total_G := Item_LT.COUNT;
+        REPEAT
+          ColoursAssigned_LT.RESET;
+          ColoursAssigned_LT.SETRANGE("Item No.",Item_LT."No.");
+          IF ColourFilter_L <> '' THEN
+            ColoursAssigned_LT.SETFILTER("Colour Code",ColourFilter_L);
+
+          IF ColoursAssigned_LT.FINDSET THEN BEGIN
+            REPEAT
+              CreateLines_L := TRUE;
+              IF ControllingMatrix_PT."Only With Inventory" THEN
+                CreateLines_L := CalcCurrInventory(Item_LT."No.",ColoursAssigned_LT."Colour Code",LocationFilter_L) > 0;
+
+              IF CreateLines_L THEN BEGIN
+                CLEAR(GetInSeasonPerItemColour_LQ);
+                GetInSeasonPerItemColour_LQ.SETRANGE(Item_No_Filter,ColoursAssigned_LT."Item No.");
+                GetInSeasonPerItemColour_LQ.SETRANGE(Colour_Code_Filter,ColoursAssigned_LT."Colour Code");
+                IF NOT Summarized_P THEN BEGIN
+                  GetInSeasonPerItemColour_LQ.OPEN;
+                  WHILE GetInSeasonPerItemColour_LQ.READ DO BEGIN
+                    IF ((xItemNo_L <> GetInSeasonPerItemColour_LQ.Item_No) AND (xItemNo_L <> '')) OR
+                        ((xColourCode_L <> GetInSeasonPerItemColour_LQ.Colour_Code) AND (xColourCode_L <> ''))
+                    THEN BEGIN
+                      NextLineNo_L += 10;
+                      InitSpaceLine(NextLineNo_L,ControllingMatrix_PT);
+                    END;
+
+                    NextLineNo_L += 10;
+                    InsertBufferMatrixLine(ControllingMatrix_PT,
+                                           NextLineNo_L,DATABASE::"Colours Assigned",
+                                           ColoursAssigned_LT."Item No.",
+                                           ColoursAssigned_LT."Colour Code",
+                                           '',
+                                           GetInSeasonPerItemColour_LQ.Year,
+                                           GetInSeasonPerItemColour_LQ.Calendar_Week,
+                                           Summarized_P,
+                                           LocationFilter_L
+                                            );
+
+
+                    xItemNo_L := GetInSeasonPerItemColour_LQ.Item_No;
+                    xColourCode_L := GetInSeasonPerItemColour_LQ.Colour_Code;
+                  END;
+                  GetInSeasonPerItemColour_LQ.CLOSE
+                END ELSE BEGIN
+                  CLEAR(GetInSeasonPerItemColDESC_LQ);
+                  GetInSeasonPerItemColDESC_LQ.SETRANGE(Item_No_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(Item_No_Filter));
+                  GetInSeasonPerItemColDESC_LQ.SETRANGE(Colour_Code_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(Colour_Code_Filter));
+                  GetInSeasonPerItemColDESC_LQ.SETFILTER(Year_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(Year_Filter));
+                  GetInSeasonPerItemColDESC_LQ.SETFILTER(Calendar_Week_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(Calendar_Week_Filter));
+                  GetInSeasonPerItemColDESC_LQ.SETFILTER(To_Date_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(To_Date_Filter));
+                  GetInSeasonPerItemColDESC_LQ.SETFILTER(Location_Code_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(Location_Code_Filter));
+                  GetInSeasonPerItemColDESC_LQ.SETFILTER(Is_Branch_Filter,GetInSeasonPerItemColour_LQ.GETFILTER(Is_Branch_Filter));
+                  GetInSeasonPerItemColDESC_LQ.TOPNUMBEROFROWS(1);
+                  GetInSeasonPerItemColDESC_LQ.OPEN;
+                  IF GetInSeasonPerItemColDESC_LQ.READ THEN BEGIN
+                    NextLineNo_L += 10;
+                    InsertBufferMatrixLine(ControllingMatrix_PT,
+                                           NextLineNo_L,DATABASE::"Colours Assigned",
+                                           ColoursAssigned_LT."Item No.",
+                                           ColoursAssigned_LT."Colour Code",
+                                           '',
+                                           GetInSeasonPerItemColDESC_LQ.Year,
+                                           GetInSeasonPerItemColDESC_LQ.Calendar_Week,
+                                           Summarized_P,
+                                           LocationFilter_L
+                                            );
+                  END;
+                END;
+              END;
+            UNTIL ColoursAssigned_LT.NEXT = 0;
+          END;
+
+          Counter_G += 1;
+          IF NOT HideDialog_G THEN
+            Window_G.UPDATE(1,ROUND(Counter_G / Total_G * 10000,1));
+        UNTIL Item_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateMatrixByItemCat@5079201(VAR ControllingMatrix_PT@5079206 : Record 5407606;Summarized_P@1117300010 : Boolean);
+    VAR
+      ItemCategory_LT@1117300007 : Record 5722;
+      GetInSeasonPerItemCategory_LQ@5079203 : Query 5407650;
+      GetInSeasonPerItemCatDESC_LQ@5079207 : Query 5407655;
+      xItemCategory_L@1117300004 : Code[10];
+      NextLineNo_L@1117300002 : Integer;
+      SalesQtySum_L@1119402004 : Decimal;
+      ItemCatFilter_L@1117300011 : Text[250];
+      ItemFilter_L@1119402001 : Text[250];
+      ColourFilter_L@1119402002 : Text[250];
+      SeasonFilter_L@5079202 : Text[250];
+      VendorFilter_L@5079201 : Text[250];
+      LocationFilter_L@5079200 : Text[100];
+      Text001_L@1119402007 : TextConst 'DEU=Analysiere In-Season Artikelverfolgung';
+      StartSeason_L@5079204 : Date;
+      EndSeason_L@5079205 : Date;
+    BEGIN
+      NextLineNo_L := 0;
+
+      ItemCatFilter_L := ControllingMatrix_PT.GETFILTER("Item Category Filter");
+      ItemFilter_L := ControllingMatrix_PT.GETFILTER("Item No. Filter");
+      ColourFilter_L := ControllingMatrix_PT.GETFILTER("Colour Filter");
+      SeasonFilter_L := ControllingMatrix_PT.GETFILTER("Season Filter");
+      VendorFilter_L := ControllingMatrix_PT.GETFILTER("Vendor Filter");
+      LocationFilter_L := ControllingMatrix_PT.GETFILTER("Location Filter");
+
+      GetSeasonStartEndDate(SeasonFilter_L,StartSeason_L,EndSeason_L);
+
+      ItemCategory_LT.RESET;
+      IF ItemCatFilter_L <> '' THEN
+        ItemCategory_LT.SETFILTER(Code,ItemCatFilter_L);
+      IF ItemCategory_LT.FINDSET THEN BEGIN
+        Total_G := ItemCategory_LT.COUNT;
+        REPEAT
+          CLEAR(GetInSeasonPerItemCategory_LQ);
+          GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,ItemCategory_LT.Code);
+          GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,ItemFilter_L);
+          GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,ColourFilter_L);
+
+          IF NOT Summarized_P THEN BEGIN
+            IF (StartSeason_L <> 0D) AND (EndSeason_L <> 0D) THEN
+              GetInSeasonPerItemCategory_LQ.SETFILTER(To_Date_Filter,'>=%1&<=%2',StartSeason_L,EndSeason_L);
+            GetInSeasonPerItemCategory_LQ.OPEN;
+            WHILE GetInSeasonPerItemCategory_LQ.READ DO BEGIN
+              IF (xItemCategory_L <> ItemCategory_LT.Code) AND (xItemCategory_L <> '') THEN BEGIN
+                NextLineNo_L += 10;
+                InitSpaceLine(NextLineNo_L,ControllingMatrix_PT);
+              END;
+
+              NextLineNo_L += 10;
+              InsertBufferMatrixLine( ControllingMatrix_PT,
+                                      NextLineNo_L,DATABASE::"Item Category",
+                                      ItemCategory_LT.Code,
+                                      '',
+                                      '',
+                                      GetInSeasonPerItemCategory_LQ.Year,
+                                      GetInSeasonPerItemCategory_LQ.Calendar_Week,
+                                      Summarized_P,
+                                      LocationFilter_L
+                                      );
+
+
+              xItemCategory_L := GetInSeasonPerItemCategory_LQ.Item_Category_Code;
+            END;
+          END ELSE BEGIN
+            CLEAR(GetInSeasonPerItemCatDESC_LQ);
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Item_Category_Code_Filter,GetInSeasonPerItemCategory_LQ.GETFILTER(Item_Category_Code_Filter ));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Item_No_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(Item_No_Filter));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Colour_Code_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(Colour_Code_Filter));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Year_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(Year_Filter));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Calendar_Week_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(Calendar_Week_Filter));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(To_Date_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(To_Date_Filter));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Location_Code_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(Location_Code_Filter));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Is_Branch_Filter, GetInSeasonPerItemCategory_LQ.GETFILTER(Is_Branch_Filter));
+            GetInSeasonPerItemCatDESC_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItemCatDESC_LQ.OPEN;
+            IF GetInSeasonPerItemCatDESC_LQ.READ THEN BEGIN
+              NextLineNo_L += 10;
+              InsertBufferMatrixLine( ControllingMatrix_PT,
+                                      NextLineNo_L,DATABASE::"Item Category",
+                                      ItemCategory_LT.Code,
+                                      '',
+                                      '',
+                                      GetInSeasonPerItemCatDESC_LQ.Year,
+                                      GetInSeasonPerItemCatDESC_LQ.Calendar_Week,
+                                      Summarized_P,
+                                      LocationFilter_L
+                                      );
+            END;
+          END;
+          Counter_G += 1;
+          IF NOT HideDialog_G THEN
+            Window_G.UPDATE(1,ROUND(Counter_G / Total_G * 10000,1));
+        UNTIL ItemCategory_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetReductionDates@1117300013(Item_PT@1117300000 : Record 27;ColourCode_P@1117300001 : Code[10];VAR FirstRedDate_P@1117300002 : Date;VAR FirstRedPrice_P@1117300003 : Decimal;VAR SecRedDate_P@1117300004 : Date;VAR SecRedPrice_P@1117300005 : Decimal;VAR Reduced_P@1117300007 : Boolean;VAR OriginSalesPrice_P@1117300008 : Decimal;FromDate_P@1117300009 : Date;ToDate_P@1117300010 : Date;Summarized_P@1117300011 : Boolean;VAR ReducedOverall_P@1119402000 : Boolean);
+    VAR
+      PstdPriceMgtDetailLine_LT@1117300006 : Record 5079259;
+    BEGIN
+      CLEAR(ReducedOverall_P);
+      PstdPriceMgtDetailLine_LT.RESET;
+      IF ColourCode_P = '' THEN
+        PstdPriceMgtDetailLine_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF ColourCode_P <> '' THEN
+        PstdPriceMgtDetailLine_LT.SETRANGE(Colour,ColourCode_P);
+      IF PstdPriceMgtDetailLine_LT.FINDFIRST THEN BEGIN
+        FirstRedDate_P := PstdPriceMgtDetailLine_LT."Posting Date";
+        IF ColourCode_P <> '' THEN BEGIN
+          OriginSalesPrice_P := PstdPriceMgtDetailLine_LT."Label Price (LCY)";
+          FirstRedPrice_P := PstdPriceMgtDetailLine_LT."New Label Price (LCY)";
+
+          ReducedOverall_P := TRUE;
+        END;
+        IF Summarized_P THEN BEGIN
+          Reduced_P := TRUE;
+        END;
+      END;
+
+      PstdPriceMgtDetailLine_LT.SETRANGE("Entry No.",2);
+      IF PstdPriceMgtDetailLine_LT.FINDFIRST THEN BEGIN
+        SecRedDate_P := PstdPriceMgtDetailLine_LT."Posting Date";
+        IF ColourCode_P <> '' THEN BEGIN
+          SecRedPrice_P := PstdPriceMgtDetailLine_LT."New Gross Sales Price (LCY)";
+
+          ReducedOverall_P := TRUE;
+        END;
+        IF Summarized_P THEN BEGIN
+          IF NOT Reduced_P THEN
+            Reduced_P := TRUE;
+        END;
+      END;
+
+      IF NOT Summarized_P THEN BEGIN
+        PstdPriceMgtDetailLine_LT.SETRANGE("Entry No.");
+        PstdPriceMgtDetailLine_LT.SETRANGE("Posting Date",FromDate_P,ToDate_P);
+        Reduced_P := NOT PstdPriceMgtDetailLine_LT.ISEMPTY;
+      END;
+    END;
+
+    PROCEDURE GetFirstSalesPriceLine@1119402005(Item_PT@1119402001 : Record 27;ColourCode_P@1119402000 : Code[10]) : Decimal;
+    VAR
+      FashionSetup_LT@1119402003 : Record 5079200;
+      SalesPrice_LT@1119402002 : Record 7002;
+    BEGIN
+      //Erster vorhandener VK-Preis
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Retail Price Group");
+
+      WITH SalesPrice_LT DO BEGIN
+        RESET;
+        SETRANGE("Item No.",Item_PT."No.");
+        SETRANGE("Sales Type","Sales Type"::"Customer Price Group");
+        SETRANGE("Sales Code",FashionSetup_LT."Retail Price Group");
+        IF FINDFIRST THEN
+          EXIT("Unit Price");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFirstItemCatReceiptDate@1117300031(ItemCat_P@1117300000 : Code[10]) : Date;
+    VAR
+      PostedWhseReceiptLine_LT@5079200 : Record 7319;
+    BEGIN
+      //TODO
+      //
+      // PostedWhseReceiptLine_LT.RESET;
+      // PostedWhseReceiptLine_LT.SETRANGE("Item Category Code",ItemCat_P);
+      // PostedWhseReceiptLine_LT.SETRANGE("Swimming Goods Whse.",FALSE);
+      // IF PostedWhseReceiptLine_LT.FINDFIRST THEN
+      //  EXIT(PostedWhseReceiptLine_LT."Posting Date");
+    END;
+
+    PROCEDURE CallCreateReduction@1117300019(VAR ControllingMatrix_PT@1117300000 : Record 5407606;CompressionType_P@1117300001 : 'Item Category,Item,Item Colour,SKU';HideValidationDialog_P@1117300007 : Boolean) : Boolean;
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=In der Verdichtungsart %1 ist keine Abschrift möglich!';
+      Text002_L@1117300003 : TextConst 'DEU=Abgebrochen';
+      Text003_L@1117300004 : TextConst 'DEU=Wollen Sie wirklich den kompletten Artikel %1 reduzieren?';
+      Text004_L@1117300005 : TextConst 'DEU=Wollen Sie wirklich den Artikel %1 in der Farbe %2 reduzieren?';
+      Item_LT@1117300006 : Record 27;
+      Text005_L@1000000000 : TextConst 'DEU=Der Artikel %1 verfügt über folgende abschriftsrelevante Eigenschaften:\\%2: %3\%4: %5\\Trotzdem fortfahren?';
+      IncludeNOS_L@1000000001 : Boolean;
+      IncludeReturn_L@1000000002 : Boolean;
+    BEGIN
+      WITH ControllingMatrix_PT DO BEGIN
+        IF CompressionType_P IN [CompressionType_P::Item,CompressionType_P::"Item Colour"] THEN BEGIN
+          IF NOS OR ("Item Status" = "Item Status"::Retoure) THEN BEGIN
+            //ML CZ 17.12.12 ...
+            IF NOT HideValidationDialog_P THEN BEGIN
+              IF NOT CONFIRM(STRSUBSTNO(Text005_L,"Item No.",FIELDCAPTION(NOS),NOS,FIELDCAPTION("Item Status"),"Item Status"),FALSE)
+              THEN BEGIN
+                MESSAGE(Text002_L);
+                EXIT(FALSE);    //ML CZ 17.12.12
+              END;
+            END;
+            //... ML CZ 17.12.12
+            IncludeNOS_L := TRUE;
+            IncludeReturn_L := TRUE;
+          END;
+        END;
+
+        CASE CompressionType_P OF
+          CompressionType_P::"Item Category":
+            ERROR(Text001_L,CompressionType_P);
+          CompressionType_P::Item:
+            BEGIN
+              IF "Item No." <> '' THEN BEGIN
+                //ML CZ 17.12.12 ...
+                IF NOT HideValidationDialog_P THEN BEGIN
+                  IF NOT CONFIRM(STRSUBSTNO(Text003_L,"Item No."),FALSE) THEN BEGIN
+                    MESSAGE(Text002_L);
+                    EXIT(FALSE);
+                  END;
+                END;
+                //... ML CZ 17.12.12
+                Item_LT.RESET;
+                Item_LT.SETRANGE("No.","Item No.");
+                IF Item_LT.FINDFIRST THEN
+                  CollectReductions(ControllingMatrix_PT,Item_LT,IncludeNOS_L,IncludeReturn_L,HideValidationDialog_P);
+              END;
+            END;
+          CompressionType_P::"Item Colour":
+            BEGIN
+              IF "Item No." <> '' THEN BEGIN
+                //ML CZ 17.12.12 ...
+                IF NOT HideValidationDialog_P THEN BEGIN
+                  IF NOT CONFIRM(STRSUBSTNO(Text004_L,"Item No.","Colour Code"),FALSE) THEN BEGIN
+                    MESSAGE(Text002_L);
+                    EXIT(FALSE);  //ML CZ 17.12.12
+                  END;
+                END;
+                //... ML CZ 17.12.12
+                Item_LT.RESET;
+                Item_LT.SETRANGE("No.","Item No.");
+                IF "Colour Code" <> '' THEN
+                  Item_LT.SETFILTER("Colour Filter","Colour Code");
+                IF Item_LT.FINDFIRST THEN
+                  CollectReductions(ControllingMatrix_PT,Item_LT,IncludeNOS_L,IncludeReturn_L,HideValidationDialog_P);
+              END;
+            END;
+        END;
+      END;
+
+      EXIT(TRUE);  //ML CZ 17.12.12
+    END;
+
+    LOCAL PROCEDURE CollectReductions@1117300028(VAR ControllingMatrix_PT@1117300006 : Record 5407606;VAR Item_PT@1117300000 : Record 27;IncludeNOS_P@1000000000 : Boolean;IncludeReturn_P@1000000001 : Boolean;HideValidationDialog_P@1117300007 : Boolean);
+    VAR
+      GrossSalesPriceReduction_LT@1117300001 : Record 5079251;
+      GrossSalesPriceRedLine_LT@1117300003 : Record 5079252;
+      ColoursAssigned_LT@1117300005 : Record 5079216;
+      CreateRedLines_LR@1117300002 : Report 5079251;
+      Text001_L@1117300004 : TextConst 'DEU=Artikel %1 ist bereits in einer Abschrift enthalten.';
+    BEGIN
+      //TODO
+      //
+      // //ML CZ 28.08.12
+      // GrossSalesPriceRedLine_LT.RESET;
+      // GrossSalesPriceRedLine_LT.SETCURRENTKEY("Item No.","Colour Code");
+      // GrossSalesPriceRedLine_LT.SETRANGE("Item No.",Item_PT."No.");
+      // ColoursAssigned_LT.RESET;
+      // ColoursAssigned_LT.SETRANGE("Item No.",Item_PT."No.");
+      // IF ControllingMatrix_PT."Colour Code" <> '' THEN
+      //  ColoursAssigned_LT.SETRANGE("Colour Code",ControllingMatrix_PT."Colour Code");
+      // IF ColoursAssigned_LT.FIND('-') THEN BEGIN
+      //  REPEAT
+      //    GrossSalesPriceRedLine_LT.SETRANGE("Colour Code",ColoursAssigned_LT."Colour Code");
+      //    IF NOT GrossSalesPriceRedLine_LT.ISEMPTY THEN BEGIN
+      //      IF NOT HideValidationDialog_P THEN   //ML CZ 17.12.12
+      //        MESSAGE(Text001_L,Item_PT."No.");
+      //      EXIT;
+      //    END;
+      //  UNTIL ColoursAssigned_LT.NEXT = 0;
+      // END ELSE BEGIN
+      //  IF NOT GrossSalesPriceRedLine_LT.ISEMPTY THEN BEGIN
+      //    IF NOT HideValidationDialog_P THEN   //ML CZ 17.12.12
+      //      MESSAGE(Text001_L,Item_PT."No.");
+      //    EXIT;
+      //  END;
+      // END;
+      //
+      // GrossSalesPriceReduction_LT.RESET;
+      // GrossSalesPriceReduction_LT.SETCURRENTKEY("Purchase Area","From In-Season Controlling",Status);
+      // GrossSalesPriceReduction_LT.SETRANGE("From In-Season Controlling",TRUE);
+      // GrossSalesPriceReduction_LT.SETRANGE("Purchase Area",Item_PT."Purchase Area");    //ML CZ 13.12.12
+      // GrossSalesPriceReduction_LT.SETRANGE(Status,GrossSalesPriceReduction_LT.Status::"0");
+      // IF NOT GrossSalesPriceReduction_LT.FINDFIRST THEN BEGIN
+      //  GrossSalesPriceReduction_LT.RESET;
+      //  GrossSalesPriceReduction_LT.INIT;
+      //  GrossSalesPriceReduction_LT."No." := '';
+      //  GrossSalesPriceReduction_LT."From In-Season Controlling" := TRUE;
+      //  GrossSalesPriceReduction_LT."Purchase Area" := Item_PT."Purchase Area";
+      //  GrossSalesPriceReduction_LT.INSERT(TRUE);
+      //
+      //  GrossSalesPriceReduction_LT."Skip Nos Items" := FALSE;
+      //  GrossSalesPriceReduction_LT."Skip Item In Return" := FALSE;
+      //  GrossSalesPriceReduction_LT."Skip Goods on Sale or Return" := FALSE;
+      //
+      //  GrossSalesPriceReduction_LT.MODIFY;
+      //  COMMIT;
+      // END;
+      //
+      // GrossSalesPriceReduction_LT.FIND;
+      // GrossSalesPriceReduction_LT.SETRECFILTER;
+      //
+      // CLEAR(CreateRedLines_LR);
+      // CreateRedLines_LR.SETTABLEVIEW(GrossSalesPriceReduction_LT);
+      // CreateRedLines_LR.SetItemFilters(Item_PT,TRUE,TRUE); //ML CZ 28.08.12
+      // CreateRedLines_LR.SetProposeReductionValue(ControllingMatrix_PT."New Gr. Sales Price"); //ML CZ 28.08.12
+      // CreateRedLines_LR.SetControllingMatrix(ControllingMatrix_PT); //ML CZ 24.09.12
+      // CreateRedLines_LR.SetHideValidationDialog(HideValidationDialog_P);  //ML CZ 17.12.12
+      // CreateRedLines_LR.USEREQUESTPAGE(FALSE);
+      // CreateRedLines_LR.RUNMODAL;
+      //
+      // //ML CZ 10.01.13 ...
+      // GrossSalesPriceRedLine_LT.RESET;
+      // GrossSalesPriceRedLine_LT.SETCURRENTKEY("Item No.","Colour Code");
+      // GrossSalesPriceRedLine_LT.SETRANGE("Document No.",GrossSalesPriceReduction_LT."No.");
+      // GrossSalesPriceRedLine_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
+      // IF ControllingMatrix_PT."Colour Code" <> '' THEN
+      //  GrossSalesPriceRedLine_LT.SETRANGE("Colour Code",ControllingMatrix_PT."Colour Code");
+      // IF GrossSalesPriceRedLine_LT.FINDFIRST THEN BEGIN
+      //  ControllingMatrix_PT."Gr. Sales Price Red Doc. No." := GrossSalesPriceReduction_LT."No.";
+      //  ControllingMatrix_PT."Gr. Sales Price Red Line No." := GrossSalesPriceRedLine_LT."Line No.";
+      //  ControllingMatrix_PT."Record Modified" := FALSE;
+      //  ControllingMatrix_PT.MODIFY;
+      // END;
+      // //... ML CZ 10.01.13
+      //
+      // ControllingMatrix_PT.RESET;
+      // ControllingMatrix_PT.SETRANGE("Item No.",Item_PT."No.");
+      // IF ControllingMatrix_PT."Colour Code" <> '' THEN
+      //  ControllingMatrix_PT.SETRANGE("Colour Code",ControllingMatrix_PT."Colour Code");
+      // ControllingMatrix_PT.MODIFYALL("In Gross Sales Price Reduction",TRUE);
+      //
+      //
+
+      {Nicht öffnen
+      PAGE.RUN(PAGE::"Gross Sales Price Red. Header",GrossSalesPriceReduction_LT);
+      }
+    END;
+
+    PROCEDURE CallCreateRestacking@1117300018(VAR ControllingMatrix_PT@1117300003 : Record 5407606;CompressionType_P@1117300002 : 'Item Category,Item,Item Colour,SKU');
+    VAR
+      Text001_L@1117300007 : TextConst 'DEU=In der Verdichtungsart %1 ist keine Umschichtung möglich!';
+      Text002_L@1117300006 : TextConst 'DEU=Abgebrochen';
+      Text003_L@1117300005 : TextConst 'DEU=Wollen Sie wirklich den kompletten Artikel %1 umschichten?';
+      Text004_L@1117300004 : TextConst 'DEU=Wollen Sie wirklich den Artikel %1 in der Farbe %2 umschichten?';
+    BEGIN
+      //ML CZ 05.09.12
+      WITH ControllingMatrix_PT DO BEGIN
+        CASE CompressionType_P OF
+          CompressionType_P::"Item Category":
+            ERROR(Text001_L,CompressionType_P);
+          CompressionType_P::Item:
+            BEGIN
+              IF "Item No." <> '' THEN BEGIN
+                IF NOT CONFIRM(STRSUBSTNO(Text003_L,"Item No."),FALSE) THEN BEGIN
+                  MESSAGE(Text002_L);
+                  EXIT;
+                END;
+
+                //CreateRestacking(InvMatrixRestackHead_LT,ControllingMatrix_PT,FALSE);
+                CollectRestackings(ControllingMatrix_PT,FALSE);
+              END;
+            END;
+          CompressionType_P::"Item Colour":
+            BEGIN
+              IF "Item No." <> '' THEN BEGIN
+                IF NOT CONFIRM(STRSUBSTNO(Text004_L,"Item No.","Colour Code"),FALSE) THEN BEGIN
+                  MESSAGE(Text002_L);
+                  EXIT;
+                END;
+
+                //CreateRestacking(InvMatrixRestackHead_LT,ControllingMatrix_PT,TRUE);
+                CollectRestackings(ControllingMatrix_PT,TRUE);
+              END;
+            END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateRestacking@1117300020(VAR ControllingMatrix_PT@1117300004 : Record 5407606;PerColour_P@1117300005 : Boolean);
+    VAR
+      FashionSetup_LT@1117300001 : Record 5079200;
+      StartingDate_L@1117300002 : Date;
+      Text001_L@1117300003 : TextConst 'DEU="Der Betrachtungszeitraum muss sich auf die Vergangenheit beziehen. (z.B. Vor einer Woche = -1W)"';
+    BEGIN
+      {
+      FashionSetup_LT.RESET;
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Default Calc. Base Period");
+      StartingDate_L := CALCDATE(FashionSetup_LT."Default Calc. Base Period",WORKDATE);
+      IF StartingDate_L > WORKDATE THEN
+        ERROR(Text001_L);
+
+      InvMatrixRestackHead_PT.RESET;
+      InvMatrixRestackHead_PT.INIT;
+      InvMatrixRestackHead_PT."No." := '';
+      InvMatrixRestackHead_PT.INSERT(TRUE);
+
+      InvMatrixRestackHead_PT."Item No." := ControllingMatrix_PT."Item No.";
+      IF NOT PerColour_P THEN
+        InvMatrixRestackHead_PT."Restacking Level" := InvMatrixRestackHead_PT."Restacking Level"::"0"
+      ELSE BEGIN
+        IF ControllingMatrix_PT."Colour Code" <> '' THEN BEGIN
+          InvMatrixRestackHead_PT."Restacking Level" := InvMatrixRestackHead_PT."Restacking Level"::"1";
+          InvMatrixRestackHead_PT."Colour Code" := ControllingMatrix_PT."Colour Code";
+        END ELSE
+          InvMatrixRestackHead_PT."Restacking Level" := InvMatrixRestackHead_PT."Restacking Level"::"0";
+      END;
+
+      InvMatrixRestackHead_PT."Period Start" := StartingDate_L;
+      InvMatrixRestackHead_PT."Period End" := WORKDATE;
+      InvMatrixRestackHead_PT."Automatically Created" := TRUE;
+      InvMatrixRestackHead_PT."Ranking Type" := InvMatrixRestackHead_PT."Ranking Type"::"0";
+      InvMatrixRestackHead_PT.MODIFY;
+      }
+    END;
+
+    PROCEDURE CollectRestackings@1117300021(VAR ControllingMatrix_PT@1117300001 : Record 5407606;PerColour_P@1117300000 : Boolean);
+    VAR
+      Item_LT@1117300004 : Record 27;
+      Text001_L@1117300006 : TextConst 'DEU=Errichtet aus In-Season Controlling;ENU=Created from In-Season Controlling';
+      Text002_L@1117300007 : TextConst 'DEU=Artikel %1 kann nicht in zur Umschichtungsauswahl hinzugefügt werden, da er bereits für eine Umschichtung vorgesehen ist.';
+    BEGIN
+      //TODO
+      // //ML CZ
+    END;
+
+    PROCEDURE CalcTotalCalendarWeeks@1119402002(Date_P@1119402000 : Date) : Integer;
+    BEGIN
+      //Bestimmung der Anzahl KW für LUG-Berechnung
+      IF DATE2DWY(CALCDATE('<CY>',Date_P),2) <= DATE2DWY(Date_P,2) THEN BEGIN
+        IF DATE2DWY(CALCDATE('<CY-1W>',Date_P),2) < DATE2DWY(Date_P,2) THEN
+          EXIT(DATE2DWY(CALCDATE('<CY-2W>',Date_P),2))
+        ELSE
+          EXIT(DATE2DWY(CALCDATE('<CY-1W>',Date_P),2));
+      END ELSE
+        EXIT(DATE2DWY(CALCDATE('<CY>',Date_P),2));
+    END;
+
+    PROCEDURE GetCommissionSign@1119402010(ItemNo_P@1119402000 : Code[20]) : Boolean;
+    VAR
+      ColoursAssigned_LT@1119402001 : Record 5079216;
+    BEGIN
+      EXIT(FALSE); //ML FD 10.04.12
+      {statt:
+      ColoursAssigned_LT.RESET;
+      ColoursAssigned_LT.SETRANGE("Item No.",ItemNo_P);
+      ColoursAssigned_LT.SETRANGE("Released on Commission",TRUE);
+      EXIT(NOT ColoursAssigned_LT.ISEMPTY);
+      }
+    END;
+
+    PROCEDURE GetPurchRefPrice@1119402009(Item_PT@1119402001 : Record 27;ColourCode_P@1119402002 : Code[10];VAR ControllingMatrix_PT@1119402004 : Record 5407606) : Decimal;
+    VAR
+      PurchPrice_LT@1119402000 : Record 7012;
+      Item_LT@1119402003 : Record 27;
+      AverageCost_L@1119402005 : Decimal;
+      AverageCostACY_L@1117300000 : Decimal;
+      FashionSetup_LT@1119402006 : Record 5079200;
+      ItemCostMgt_LC@1117300001 : Codeunit 5804;
+    BEGIN
+      //durchschnittlicher Einstandspreis
+      FashionSetup_LT.GET;
+      CLEAR(AverageCost_L);
+      IF Item_PT."No." = '' THEN
+        EXIT(0);
+      Item_LT.GET(Item_PT."No.");
+      Item_LT.SETFILTER("Date Filter",'..%1',WORKDATE);
+      IF ColourCode_P <> '' THEN
+        Item_LT.SETRANGE("Colour Filter",ColourCode_P);
+      ItemCostMgt_LC.CalculateAverageCost(Item_LT,AverageCost_L,AverageCostACY_L);
+      EXIT(AverageCost_L);
+    END;
+
+    PROCEDURE "###ML###"@1117300024();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetLastReceiptValues@1117300042(VAR InSeasonControllingMatrix_PT@1117300000 : Record 5407606);
+    VAR
+      FashionSetup_LT@1117300002 : Record 5079200;
+      PostedWhseReceiptLine_LT@1117300001 : Record 7319;
+      PurchRcptLine_LT@1117300004 : Record 121;
+    BEGIN
+      IF InSeasonControllingMatrix_PT."Item No." <> '' THEN BEGIN
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("Item No.",InSeasonControllingMatrix_PT."Item No.");
+        PostedWhseReceiptLine_LT.SETFILTER(Colour,InSeasonControllingMatrix_PT."Colour Code");
+        PostedWhseReceiptLine_LT.SETRANGE("Posting Date",0D,WORKDATE);
+        IF PostedWhseReceiptLine_LT.FINDLAST THEN BEGIN
+          InSeasonControllingMatrix_PT."Last Receipt Date" := PostedWhseReceiptLine_LT."Posting Date";
+          InSeasonControllingMatrix_PT."Last Receipt Quantity" := PostedWhseReceiptLine_LT.Quantity;
+          IF PostedWhseReceiptLine_LT."Order No."<> '' THEN
+            InSeasonControllingMatrix_PT."Last Order No." := PostedWhseReceiptLine_LT."Order No.";
+
+          IF InSeasonControllingMatrix_PT."Last Order No." <> '' THEN BEGIN
+            PurchRcptLine_LT.RESET;
+            PurchRcptLine_LT.SETCURRENTKEY("Order No.");
+            PurchRcptLine_LT.SETRANGE("Order No.",InSeasonControllingMatrix_PT."Last Order No.");
+            PurchRcptLine_LT.SETRANGE(Type,PurchRcptLine_LT.Type::Item);
+            PurchRcptLine_LT.SETRANGE("No.",InSeasonControllingMatrix_PT."Item No.");
+            PurchRcptLine_LT.SETFILTER(Colour,InSeasonControllingMatrix_PT."Colour Code");
+            IF PurchRcptLine_LT.FINDFIRST THEN BEGIN
+              IF (PurchRcptLine_LT."Buy-from Vendor No." <> '') AND (PurchRcptLine_LT."Buy-from Vendor No." <> InSeasonControllingMatrix_PT."Vendor No.") THEN
+                InSeasonControllingMatrix_PT.VALIDATE("Vendor No.",PurchRcptLine_LT."Buy-from Vendor No.");
+              IF (PurchRcptLine_LT."Vendor Item No." <> '') AND (PurchRcptLine_LT."Vendor Item No." <> InSeasonControllingMatrix_PT."Vendor Item No.") THEN BEGIN
+                InSeasonControllingMatrix_PT."Vendor Item No." := PurchRcptLine_LT."Vendor Item No.";
+                InSeasonControllingMatrix_PT."Vendor Item Description" := '';
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckIfRedExist@1117300035(VAR ControllingMatrix_PTT@1117300007 : TEMPORARY Record 5407606;VAR DocNo_P@1117300004 : Code[20];VAR LineNo_P@1117300005 : Integer;VAR ReductionGrossSalesPrice_P@1117300000 : Decimal) : Boolean;
+    VAR
+      GrossSalesPriceReduction_LT@1117300001 : Record 5079251;
+      GrossSalesPriceRedLine_LT@1117300003 : Record 5079252;
+    BEGIN
+      //ML CZ 30.08.12
+      //ML FD 10.01.13...
+      GrossSalesPriceRedLine_LT.RESET;
+      GrossSalesPriceRedLine_LT.SETCURRENTKEY("Item No.","Colour Code");
+      GrossSalesPriceRedLine_LT.SETRANGE("Item No.",ControllingMatrix_PTT."Item No.");
+      GrossSalesPriceRedLine_LT.SETFILTER("Colour Code",'=%1',ControllingMatrix_PTT."Colour Code");
+      IF GrossSalesPriceRedLine_LT.FINDFIRST THEN BEGIN
+        ProposeNewGrSalesPrice_G := GrossSalesPriceRedLine_LT.Value;
+        ReductionGrossSalesPrice_P := GrossSalesPriceRedLine_LT.Value;
+        DocNo_P := GrossSalesPriceRedLine_LT."Document No.";
+        LineNo_P := GrossSalesPriceRedLine_LT."Line No.";
+        EXIT(GrossSalesPriceRedLine_LT."Perform Reduction"); //ML AxS 25.01.13
+        //statt: EXIT(TRUE);
+      END;
+
+      {statt:
+      //ML CZ 28.12.12 ...
+      GrossSalesPriceReduction_LT.RESET;
+      GrossSalesPriceReduction_LT.SETCURRENTKEY("Purchase Area","From In-Season Controlling",Status);
+      GrossSalesPriceReduction_LT.SETRANGE(Status,GrossSalesPriceReduction_LT.Status::Open);
+
+      IF GrossSalesPriceReduction_LT.FIND('-') THEN BEGIN
+        REPEAT
+          GrossSalesPriceRedLine_LT.RESET;
+          GrossSalesPriceRedLine_LT.SETCURRENTKEY("Purchase Area","Item Category Code",Brand,"Item No.","Colour Code");
+          GrossSalesPriceRedLine_LT.SETRANGE("Purchase Area",ControllingMatrix_PTT."Purchase Area");
+          GrossSalesPriceRedLine_LT.SETRANGE("Item No.",ControllingMatrix_PTT."Item No.");
+          GrossSalesPriceRedLine_LT.SETFILTER("Colour Code",'%1',ControllingMatrix_PTT."Colour Code");
+          GrossSalesPriceRedLine_LT.SETRANGE("Item Category Code",ControllingMatrix_PTT."Item Category Code");
+          GrossSalesPriceRedLine_LT.SETRANGE(Posted,FALSE);
+          GrossSalesPriceRedLine_LT.SETRANGE("Document No.",GrossSalesPriceReduction_LT."No.");
+          IF GrossSalesPriceRedLine_LT.FINDFIRST THEN BEGIN
+            ProposeNewGrSalesPrice_G := GrossSalesPriceRedLine_LT.Value;
+            ReductionGrossSalesPrice_P := GrossSalesPriceRedLine_LT.Value;
+            //ML CZ 13.12.12 ...
+            DocNo_P := GrossSalesPriceRedLine_LT."Document No.";
+            LineNo_P := GrossSalesPriceRedLine_LT."Line No.";
+            //... ML CZ 13.12.12
+            EXIT(TRUE);
+          END;
+        UNTIL GrossSalesPriceReduction_LT.NEXT = 0;
+      END ELSE
+        EXIT(FALSE);
+      //... ML CZ 28.12.12
+      }
+      //...ML FD 10.01.13
+    END;
+
+    PROCEDURE CheckIfRestackExist@1117300023(ItemNo_P@1117300001 : Code[20];ColourCode_P@1117300002 : Code[10]) : Boolean;
+    BEGIN
+      //TODO
+      // ItemRestackSelLine_LT.RESET;
+      // ItemRestackSelLine_LT.SETRANGE("Item No.",ItemNo_P);
+      // ItemRestackSelLine_LT.SETFILTER("Colour Code",'%1',ColourCode_P);
+      // ItemRestackSelLine_LT.SETRANGE(Processed,FALSE);
+      // IF NOT ItemRestackSelLine_LT.ISEMPTY THEN
+      //  EXIT(TRUE);
+      // EXIT(FALSE);
+    END;
+
+    PROCEDURE UpdateGrSalesPriceRedLine@1117300027(VAR ControllingMatrix_PTT@1117300000 : TEMPORARY Record 5407606;VAR GrossSalesPriceRedLine_PT@1117300006 : Record 5079252;HideDialog_P@1117300001 : Boolean);
+    VAR
+      Text001_L@1117300002 : TextConst 'DEU=Wollen Sie den akt. Abschriftenpreis in Höhe von %1 auf %2 ändern?';
+      GrossSalesPriceRedLine_LT@1117300003 : Record 5079252;
+      DialogMgt_LC@1117300004 : Codeunit 5232540;
+      Text002_L@1117300005 : TextConst 'DEU=Aktualisiere;ENU=Update';
+      Text003_L@1117300007 : TextConst 'DEU=Der gewählte Artikel ist nicht mehr in der Brutto-Preis-Abschrift vorhanden. Preis wird nicht übernommen.;ENU=The selected Item does not exist. The change does not succeed.';
+      Text004_L@1117300008 : TextConst 'DEU=Wollen Sie den Artikel %1 mit der Farbe %2 wirklich aus der Brutto-Preis-Abschrift entfernen?;ENU=Do you want to delete the Item %1 with colour from the Gross Sales Price Reduction Document?';
+      Confirmed_L@1117300009 : Boolean;
+    BEGIN
+      //ML CZ 13.12.12
+      CLEAR(DialogMgt_LC);
+
+      IF GrossSalesPriceRedLine_PT.GET(ControllingMatrix_PTT."Gr. Sales Price Red Doc. No.",ControllingMatrix_PTT."Gr. Sales Price Red Line No.") THEN BEGIN
+        IF (ControllingMatrix_PTT."Item No." = GrossSalesPriceRedLine_PT."Item No.")             //ML CZ 13.01.13
+           AND (ControllingMatrix_PTT."Colour Code" = GrossSalesPriceRedLine_PT."Colour Code")   //ML CZ 13.01.13
+        THEN BEGIN
+          IF NOT HideDialog_P THEN BEGIN
+            IF ControllingMatrix_PTT."New Gr. Sales Price" <> 0 THEN BEGIN
+              //ML axS 25.01.13...
+              IF GrossSalesPriceRedLine_PT."Perform Reduction" THEN
+                Confirmed_L := CONFIRM(STRSUBSTNO(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE)
+              ELSE
+                Confirmed_L := TRUE;
+              IF Confirmed_L THEN BEGIN
+              //statt: IF CONFIRM(STRSUBSTNO(Text001_L,GrossSalesPriceRedLine_PT.Value,ControllingMatrix_PTT."New Gr. Sales Price"),TRUE) THEN BEGIN
+              //...ML AxS 25.01.13
+                GrossSalesPriceRedLine_PT.VALIDATE(Value,ControllingMatrix_PTT."New Gr. Sales Price");
+                GrossSalesPriceRedLine_PT.MODIFY;
+              END;
+            END ELSE IF ControllingMatrix_PTT."New Gr. Sales Price" = 0 THEN BEGIN
+              IF CONFIRM(STRSUBSTNO(Text004_L,ControllingMatrix_PTT."Item No.",ControllingMatrix_PTT."Colour Text"),FALSE) THEN BEGIN
+                GrossSalesPriceRedLine_PT.SETRECFILTER;
+                GrossSalesPriceRedLine_PT.DELETE(TRUE);
+              END;
+            END ELSE BEGIN
+              ControllingMatrix_PTT."New Gr. Sales Price" := GrossSalesPriceRedLine_PT.Value;
+            END;
+          END ELSE BEGIN
+            GrossSalesPriceRedLine_PT.VALIDATE(Value,ControllingMatrix_PTT."New Gr. Sales Price");
+            GrossSalesPriceRedLine_PT.MODIFY;
+          END;
+        END ELSE BEGIN
+          ERROR(Text003_L);
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateGrSalesPriceReductions@1117300029(VAR ControllingMatrix_PTT@1117300000 : TEMPORARY Record 5407606);
+    VAR
+      ControllingMatrix_LTT@1117300001 : TEMPORARY Record 5407606;
+      GrossSalesPriceRedLine_LT@1117300004 : Record 5079252;
+      DialogMgt_LC@1117300002 : Codeunit 5232540;
+      Text001_L@1117300003 : TextConst 'DEU=Aktualisiere;ENU=Update';
+      MatrixEntryNo_L@1117300005 : Integer;
+      Text002_L@1117300006 : TextConst 'DEU=Es existieren %1 mit Wert 0. Wollen Sie fortfahren?;ENU=There are %1 with value 0. Continue?';
+      Text003_L@1117300007 : TextConst 'DEU=Abgebrochen.;ENU=Canceled.';
+    BEGIN
+
+      IF CheckIfNewPriceIsZero(ControllingMatrix_PTT) THEN BEGIN
+        IF NOT CONFIRM(STRSUBSTNO(Text002_L,ControllingMatrix_PTT.FIELDCAPTION("New Gr. Sales Price")),TRUE) THEN BEGIN
+          MESSAGE(Text003_L);
+          EXIT;
+        END;
+      END;
+
+
+      GrossSalesPriceRedLine_LT.RESET;
+      //TODO GrossSalesPriceRedLine_LT.SetHideDialog(TRUE);
+
+      MatrixEntryNo_L := ControllingMatrix_PTT."Entry No.";
+
+      ControllingMatrix_PTT.RESET;
+      ControllingMatrix_PTT.SETFILTER("New Gr. Sales Price",'>%1',0);
+      DialogMgt_LC.OpenDialog(ControllingMatrix_PTT.COUNT,Text001_L);
+      IF ControllingMatrix_PTT.FIND('-') THEN BEGIN
+        REPEAT
+          CLEAR(ControllingMatrix_LTT);
+          ControllingMatrix_LTT.INIT;
+          ControllingMatrix_LTT.TRANSFERFIELDS(ControllingMatrix_PTT);
+          UpdateGrSalesPriceRedLine(ControllingMatrix_LTT,GrossSalesPriceRedLine_LT,TRUE);
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL ControllingMatrix_PTT.NEXT = 0;
+      END;
+      DialogMgt_LC.CloseDialog;
+
+      IF ControllingMatrix_PTT.GET(MatrixEntryNo_L) THEN;
+    END;
+
+    PROCEDURE CheckIfNewPriceIsZero@1117300030(VAR ControllingMatrix_PTT@1117300000 : TEMPORARY Record 5407606) : Boolean;
+    VAR
+      ControllingMatrix_LTT@1117300001 : TEMPORARY Record 5407606;
+      MatrixEntryNo_L@1117300002 : Integer;
+    BEGIN
+      //ML CZ 18.12.12
+      ControllingMatrix_PTT.SETFILTER("New Gr. Sales Price",'%1',0);
+      EXIT(NOT ControllingMatrix_LTT.ISEMPTY);
+    END;
+
+    PROCEDURE CreateGrossSalesPriceReductions@1117300033(VAR ControllingMatrix_PTT@1117300000 : TEMPORARY Record 5407606;CompressionType_P@1117300002 : 'Item Category,Item,Item Colour,SKU';HideValidationDialog_P@1117300001 : Boolean);
+    VAR
+      DialogMgt_LC@1117300003 : Codeunit 5232540;
+      Text001_L@1117300004 : TextConst 'DEU=Berechne;ENU=Calculate';
+      Text002_L@1117300005 : TextConst 'DEU=Es existieren %1 mit Wert 0. Wollen Sie fortfahren?;ENU=There are %1 with value 0. Continue?';
+      Text003_L@1117300006 : TextConst 'DEU=Abgebrochen;ENU=Canceled';
+    BEGIN
+      //ML CZ 17.12.12
+      DialogMgt_LC.OpenDialog(ControllingMatrix_PTT.COUNT,Text001_L);
+      IF ControllingMatrix_PTT.FIND('-') THEN BEGIN
+        REPEAT
+          CallCreateReduction(ControllingMatrix_PTT,CompressionType_P,HideValidationDialog_P);
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL ControllingMatrix_PTT.NEXT = 0;
+      END;
+      DialogMgt_LC.CloseDialog;
+    END;
+
+    PROCEDURE SetHideDialog@1117300036(Set_P@1117300000 : Boolean);
+    BEGIN
+      HideDialog_G := Set_P;
+    END;
+
+    PROCEDURE CalcCurrInventory@1117300039(ItemNo_P@1117300000 : Code[20];Colour_P@1117300001 : Code[10];LocationFilter_P@5079200 : Code[100]) : Decimal;
+    VAR
+      InSeasonItemTracking_LT@1117300002 : Record 5407605;
+      Location_LT@1117300003 : Record 14;
+      LocationFilter_L@1117300004 : Text;
+    BEGIN
+      InSeasonItemTracking_LT.RESET;
+      InSeasonItemTracking_LT.SETCURRENTKEY("Item No.","Colour Code","Location Code");
+      InSeasonItemTracking_LT.SETRANGE("Item No.",ItemNo_P);
+      InSeasonItemTracking_LT.SETFILTER("Colour Code",Colour_P);
+
+      Location_LT.RESET;
+      Location_LT.SETRANGE("Advice Location",TRUE);
+      IF Location_LT.FINDFIRST THEN BEGIN
+        CLEAR(LocationFilter_L);
+        LocationFilter_L := '<>' + Location_LT.Code;
+        InSeasonItemTracking_LT.SETFILTER("Location Code",LocationFilter_L);
+      END;
+
+      IF LocationFilter_P <> '' THEN BEGIN
+        LocationFilter_L += '|' + LocationFilter_P;
+        InSeasonItemTracking_LT.SETFILTER("Location Code",LocationFilter_L);
+      END;
+
+      IF NOT InSeasonItemTracking_LT.ISEMPTY THEN
+        InSeasonItemTracking_LT.CALCSUMS("Inventory Modification");
+
+      EXIT(InSeasonItemTracking_LT."Inventory Modification");
+    END;
+
+    PROCEDURE CalcProfit@1117300037(VAR GrossSalesProfit_P@1117300003 : Decimal;CurrentGrossSalesPr_P@1117300000 : Decimal;UnitCost_P@1117300005 : Decimal);
+    VAR
+      GrossSalesPrice_L@1117300004 : Decimal;
+    BEGIN
+      //ACHTUNG: Statt CalcProfit direkt nur noch GetGrossSalesProfit aufrufen!
+
+      IF CurrentGrossSalesPr_P = 0 THEN
+        GrossSalesProfit_P := 0
+      ELSE
+        GrossSalesProfit_P := ROUND((CurrentGrossSalesPr_P - UnitCost_P) / CurrentGrossSalesPr_P * 100,0.1);
+    END;
+
+    LOCAL PROCEDURE "###new###"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE InitSpaceLine@5079207(NextLineNo_P@5079200 : Integer;VAR ControllingMatrix_PT@5079201 : Record 5407606);
+    BEGIN
+      ControllingMatrix_PT.INIT;
+      ControllingMatrix_PT."Entry No." := NextLineNo_P;
+      ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::Spaceline;
+      ControllingMatrix_PT."Season Type" := ControllingMatrix_PT."Season Type"::" ";
+      ControllingMatrix_PT.INSERT;
+    END;
+
+    LOCAL PROCEDURE InsertBufferMatrixLine@5079208(VAR ControllingMatrix_PT@5079200 : Record 5407606;NextLineNo_P@5079201 : Integer;SourceType_P@5079203 : Integer;SourceCode1_P@5079204 : Code[20];SourceCode2_P@5079205 : Code[20];SourceCode3_P@5079206 : Code[20];Year_P@5079215 : Integer;CalenderWeek_P@5079216 : Integer;Summarized_P@5079218 : Boolean;LocationFilter_P@5079223 : Text[150]);
+    VAR
+      ItemCategory_LT@5079202 : Record 5722;
+      Item_LT@5079207 : Record 27;
+      ColoursAssigned_LT@5079208 : Record 5079216;
+      RecRef_LTR@5079214 : RecordRef;
+      FieldRef_L@5079213 : FieldRef;
+      Index_L@5079212 : Integer;
+      FieldNo_L@5079211 : Integer;
+      LastWeek_L@5079210 : Integer;
+      LastWeekYear_L@5079209 : Integer;
+      TotalNoOfWeeks_L@5079221 : Integer;
+      RefDate_L@5079217 : Date;
+      EndingInventorySum_L@5079220 : Decimal;
+      StartingInventorySum_L@5079219 : Decimal;
+    BEGIN
+
+      ControllingMatrix_PT.INIT;
+      ControllingMatrix_PT."Entry No." := NextLineNo_P;
+
+      CASE SourceType_P OF
+        DATABASE :: "Item Category":
+          BEGIN
+            ControllingMatrix_PT."Source Type" := DATABASE :: "Item Category";
+            ControllingMatrix_PT."Source Code 1" := SourceCode1_P;
+            ItemCategory_LT.GET(SourceCode1_P);
+            ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::"Item Category";
+            ControllingMatrix_PT."Item Category Code" := ItemCategory_LT.Code;
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            ControllingMatrix_PT."Source Type" := DATABASE :: Item;
+            ControllingMatrix_PT."Source Code 1" := SourceCode1_P;
+            Item_LT.GET(SourceCode1_P);
+
+            ControllingMatrix_PT.VALIDATE("Item No.",Item_LT."No.");
+            ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::Item;
+            ControllingMatrix_PT.Description := Item_LT.Description;
+            ControllingMatrix_PT.Brand := Item_LT.Brand;
+            ControllingMatrix_PT.NOS := Item_LT.NOS;
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            ControllingMatrix_PT."Source Type" := DATABASE :: "Colours Assigned";
+            ControllingMatrix_PT."Source Code 1" := SourceCode1_P;
+            ControllingMatrix_PT."Source Code 2" := SourceCode2_P;
+            Item_LT.GET(SourceCode1_P);
+            ColoursAssigned_LT.GET(SourceCode1_P,SourceCode2_P);
+
+            ControllingMatrix_PT.VALIDATE("Item No.",ColoursAssigned_LT."Item No.");
+            ControllingMatrix_PT.VALIDATE("Colour Code",ColoursAssigned_LT."Colour Code");
+            ControllingMatrix_PT."Line Type" := ControllingMatrix_PT."Line Type"::"Item Colour";
+            ControllingMatrix_PT."Colour Text" := ColoursAssigned_LT."Colour Description";
+            ControllingMatrix_PT.Description := Item_LT.Description;
+            ControllingMatrix_PT.Brand := Item_LT.Brand;
+            ControllingMatrix_PT.NOS := Item_LT.NOS;
+          END;
+      END;
+
+
+      LastWeek_L := DATE2DWY(CALCDATE('<0W>',WORKDATE),2);
+      LastWeekYear_L := DATE2DWY(CALCDATE('<0W>',WORKDATE),3);
+      ControllingMatrix_PT."Sales Qty. Curr. Calendar Week" := CalcLastWeekSales(ControllingMatrix_PT,
+                                                                                 LastWeekYear_L,
+                                                                                 LastWeek_L);
+
+      LastWeek_L := DATE2DWY(CALCDATE('<-1W>',WORKDATE),2);
+      LastWeekYear_L := DATE2DWY(CALCDATE('<-1W>',WORKDATE),3);
+      ControllingMatrix_PT."Sales Qty. Last Calendar Week" := CalcLastWeekSales(ControllingMatrix_PT,
+                                                                                LastWeekYear_L,
+                                                                                LastWeek_L);
+      CLEAR(RecRef_LTR);
+      CLEAR(Index_L);
+      RecRef_LTR.GETTABLE(ControllingMatrix_PT);
+      Index_L := 1;
+      FOR FieldNo_L := ControllingMatrix_PT.FIELDNO("2Sales Qty. Last Calendar Week") TO
+                       ControllingMatrix_PT.FIELDNO("4Sales Qty. Last Calendar Week") DO BEGIN
+        Index_L += 1;
+        LastWeek_L := DATE2DWY(CALCDATE('<-' + FORMAT(Index_L) + 'W>',WORKDATE),2);
+        LastWeekYear_L := DATE2DWY(CALCDATE('<-' + FORMAT(Index_L) + 'W>',WORKDATE),3);
+        FieldRef_L := RecRef_LTR.FIELD(FieldNo_L);
+        FieldRef_L.VALUE(CalcLastWeekSales(ControllingMatrix_PT,LastWeekYear_L,LastWeek_L));
+        RecRef_LTR.SETTABLE(ControllingMatrix_PT);
+      END;
+
+      ControllingMatrix_PT.Year := Year_P;
+      ControllingMatrix_PT."Calendar Week" := CalenderWeek_P;
+      TotalNoOfWeeks_L := CalcTotalCalendarWeeks(GetFromDate(ControllingMatrix_PT."Calendar Week",ControllingMatrix_PT.Year));
+      ControllingMatrix_PT."From Date" := GetFromDate(ControllingMatrix_PT."Calendar Week",ControllingMatrix_PT.Year);
+      ControllingMatrix_PT."To Date" := GetToDate(ControllingMatrix_PT."Calendar Week",ControllingMatrix_PT.Year);
+      ControllingMatrix_PT."First Receipt Date" := GetFirstReceiptDate(Item_LT,ColoursAssigned_LT."Colour Code");
+      RefDate_L := ControllingMatrix_PT."First Receipt Date";
+      IF RefDate_L <> 0D THEN
+        ControllingMatrix_PT."Week No." := ROUND((ControllingMatrix_PT."To Date" - RefDate_L) / 7,1,'<') + 1;
+
+      IF ControllingMatrix_PT."Week No." < 0 THEN
+        ControllingMatrix_PT."Week No." := 0;
+
+      ControllingMatrix_PT."Total Sales Quantity" := CalcSales(ControllingMatrix_PT,TRUE,Summarized_P,LocationFilter_P);
+      ControllingMatrix_PT."Cumulated Sales Qty." := CalcSales(ControllingMatrix_PT,FALSE,Summarized_P,LocationFilter_P);
+      ControllingMatrix_PT."Total Ending Inventory" := CalcInventory(ControllingMatrix_PT,FALSE,Summarized_P,LocationFilter_P);
+      ControllingMatrix_PT."Total Starting Inventory" := ControllingMatrix_PT."Total Sales Quantity" + ControllingMatrix_PT."Total Ending Inventory";
+      StartingInventorySum_L := StartingInventorySum_L + ControllingMatrix_PT."Total Starting Inventory";
+      EndingInventorySum_L := EndingInventorySum_L + ControllingMatrix_PT."Total Ending Inventory";
+      ControllingMatrix_PT."Cumulated Starting Inventory" := StartingInventorySum_L;
+      ControllingMatrix_PT."Cumulated Ending Inventory" := EndingInventorySum_L;
+      ControllingMatrix_PT."No. of Calendar Weeks" := TotalNoOfWeeks_L;
+      IF (ControllingMatrix_PT."Total Starting Inventory" + ControllingMatrix_PT."Total Ending Inventory") <> 0 THEN
+        ControllingMatrix_PT."Weekly Stock Turnover" := (ControllingMatrix_PT."Total Sales Quantity" /
+                                                        ((ControllingMatrix_PT."Total Starting Inventory" + ControllingMatrix_PT."Total Ending Inventory") / 2)) * TotalNoOfWeeks_L;
+
+      IF (ControllingMatrix_PT."Cumulated Sales Qty." <> ControllingMatrix_PT."Total Ending Inventory") AND
+         ((ControllingMatrix_PT."Total Ending Inventory" + ControllingMatrix_PT."Cumulated Sales Qty." + ControllingMatrix_PT."Total Ending Inventory") <> 0) AND
+          (ControllingMatrix_PT."Week No." <> 0)
+      THEN
+        ControllingMatrix_PT."Total Stock Turnover" := (ControllingMatrix_PT."Cumulated Sales Qty." / ControllingMatrix_PT."Week No." * TotalNoOfWeeks_L) /
+                                                       ((ControllingMatrix_PT."Total Ending Inventory" + ControllingMatrix_PT."Cumulated Sales Qty." +
+                                                         ControllingMatrix_PT."Total Ending Inventory") / 2);
+
+      ControllingMatrix_PT."Branch Ending Inventory" := CalcInventory(ControllingMatrix_PT,TRUE,Summarized_P,LocationFilter_P);
+      ControllingMatrix_PT."Branch Receipts" := CalcReceipts(ControllingMatrix_PT,TRUE,Summarized_P,LocationFilter_P);
+      ControllingMatrix_PT."Transfer Receipt Qty. Branch" := CalcTransferReceipts(ControllingMatrix_PT,TRUE,Summarized_P,FALSE,LocationFilter_P)+
+                                                             ControllingMatrix_PT."Branch Receipts";
+      ControllingMatrix_PT."Transfer Receipt Qty. Whse." := CalcTransferReceipts(ControllingMatrix_PT,FALSE,Summarized_P,TRUE,LocationFilter_P);
+      ControllingMatrix_PT."No. of Branches with Inventory" := CalcNoOfBranches(ControllingMatrix_PT);
+      ControllingMatrix_PT."Total Receipts" := CalcReceipts(ControllingMatrix_PT,FALSE,Summarized_P,LocationFilter_P);
+
+      IF ControllingMatrix_PT."Total Starting Inventory" <> 0 THEN
+        ControllingMatrix_PT."Weekly Sales Rate" := (ControllingMatrix_PT."Total Sales Quantity" / ControllingMatrix_PT."Total Starting Inventory") * 100;
+
+      IF (ControllingMatrix_PT."Cumulated Sales Qty." + ControllingMatrix_PT."Total Ending Inventory") <> 0 THEN
+        ControllingMatrix_PT."Total Sales Rate" := (ControllingMatrix_PT."Cumulated Sales Qty." / (ControllingMatrix_PT."Cumulated Sales Qty." + ControllingMatrix_PT."Total Ending Inventory")) * 100;
+
+      //TODO
+      //Abschriften
+      {
+      GetReductionDates(Item_LT,ColoursAssigned_LT."Colour Code","First Reduction Date",
+                      "Gr. Sales Pr. after first Red.","Second Reduction Date",
+                      "Gr. Sales Pr. after sec. Red.",Reduced,"First Gross Sales Price",
+                      InSeasonItemTracking_PT."From Date",InSeasonItemTracking_PT."To Date",Summarized_P,
+                      Reduced_L);
+
+      IF NOT Reduced_L THEN
+        "First Gross Sales Price" := GetFirstSalesPriceLine(Item_LT,ColoursAssigned_LT."Colour Code");
+      }
+
+      ControllingMatrix_PT."Current Gr. Sales Price" := GetSalesPrice(Item_LT,ColoursAssigned_LT."Colour Code",ControllingMatrix_PT."To Date");
+
+
+      IF NOT CheckIsPriceLinePrice(Item_LT,ColoursAssigned_LT."Colour Code",ControllingMatrix_PT."Current Gr. Sales Price") THEN
+        ControllingMatrix_PT."Current Gr. Sales Price" := ControllingMatrix_PT."First Gross Sales Price";
+
+      ControllingMatrix_PT.Ordered := GetOpenOrders(Item_LT,ColoursAssigned_LT."Colour Code",ControllingMatrix_PT."From Date",ControllingMatrix_PT."To Date");
+      ControllingMatrix_PT.Restacked := GetRestacking(Item_LT,ColoursAssigned_LT."Colour Code",ControllingMatrix_PT."From Date",ControllingMatrix_PT."To Date");
+      UpdateMeasureActive(ControllingMatrix_PT,ColoursAssigned_LT."Colour Code");
+
+      IF (ControllingMatrix_PT."Total Sales Quantity" <> 0) AND (ControllingMatrix_PT."From Date" <> 0D) THEN
+        ControllingMatrix_PT."Current Rest Range in Weeks" := ROUND(ControllingMatrix_PT."Total Ending Inventory" / (ControllingMatrix_PT."Total Sales Quantity" /
+                                                                   (ControllingMatrix_PT."To Date" - ControllingMatrix_PT."From Date" + 1)) / 7,0.1);
+
+
+      ControllingMatrix_PT."Reference Price" := GetPurchRefPrice(Item_LT,ColoursAssigned_LT."Colour Code",ControllingMatrix_PT);
+      IF ControllingMatrix_PT."Current Gr. Sales Price" <> 0 THEN
+        ControllingMatrix_PT."Realized Calculation" := (ControllingMatrix_PT."Current Gr. Sales Price" - ControllingMatrix_PT."Reference Price") / ControllingMatrix_PT."Current Gr. Sales Price" * 100;
+
+      //TODO
+      //Abschriften
+      {
+      IF CheckIfRedExist(ControllingMatrix_PT,
+                         ControllingMatrix_PT."Gr. Sales Price Red Doc. No.",ControllingMatrix_PT."Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L)
+      THEN BEGIN
+        ControllingMatrix_PT."New Gr. Sales Price" := ProposeNewGrSalesPrice_G;
+        ControllingMatrix_PT."Total Reduction Amount" := ControllingMatrix_PT."Total Ending Inventory" * (ControllingMatrix_PT."Current Gr. Sales Price" - ControllingMatrix_PT."New Gr. Sales Price");
+      END;
+      }
+
+      ControllingMatrix_PT."Purchase Amount Sales (LCY)" := ControllingMatrix_PT."Reference Price" * ControllingMatrix_PT."Total Sales Quantity";
+      ControllingMatrix_PT."Sales Amount (LCY)" := ControllingMatrix_PT."Current Gr. Sales Price" * ControllingMatrix_PT."Total Sales Quantity";
+      ControllingMatrix_PT."Warehouse Ending Iventory" := ControllingMatrix_PT."Total Ending Inventory" - ControllingMatrix_PT."Branch Ending Inventory";
+
+      ControllingMatrix_PT."Last Receipt Date" := GetLastReceiptDate(ControllingMatrix_PT."Item No.",ControllingMatrix_PT."Colour Code",LocationFilter_P);
+      ControllingMatrix_PT."Last Receipt Quantity" := GetLastReceiptQuantity(ControllingMatrix_PT."Item No.",ControllingMatrix_PT."Colour Code",LocationFilter_P);
+      ControllingMatrix_PT."Item Runtime Since" := CalcItemRuntime(ControllingMatrix_PT);
+
+      SetLastReceiptValues(ControllingMatrix_PT);
+
+      CLEAR(FieldNo_L);
+      CLEAR(RecRef_LTR);
+      RecRef_LTR.GETTABLE(ControllingMatrix_PT);
+      Index_L := -1;
+      FOR FieldNo_L :=  ControllingMatrix_PT.FIELDNO("Exp. Shipment Cur. Month") TO
+                        ControllingMatrix_PT.FIELDNO("Exp. Shipment o.t.n. Month")
+      DO BEGIN
+        Index_L += 1;
+        FieldRef_L := RecRef_LTR.FIELD(FieldNo_L);
+        FieldRef_L.VALUE(CalcExpShipment(ControllingMatrix_PT,
+                                         CALCDATE('<+'+FORMAT(Index_L)+'M>',WORKDATE),
+                                         LocationFilter_P));
+        RecRef_LTR.SETTABLE(ControllingMatrix_PT);
+      END;
+
+      ControllingMatrix_PT."Exp. Shipment Foll. Month" := CalcExpShipmentFollMonths(ControllingMatrix_PT,
+                                                                                    CALCDATE('<+3M>',WORKDATE),
+                                                                                    LocationFilter_P);
+
+      ControllingMatrix_PT."Av. Gr. SalesPr. (all colours)" := GetAverageGrSalesPriceAllColours(ControllingMatrix_PT."Item No.");
+
+
+
+      ControllingMatrix_PT."Gross Sales Profit %" := GetGrossSalesProfit(ControllingMatrix_PT);
+
+      CalcProfit(ControllingMatrix_PT."Gross Sales Profit %",
+                ControllingMatrix_PT."Current Gr. Sales Price",
+                ControllingMatrix_PT."Reference Price");
+
+
+      ControllingMatrix_PT.INSERT;
+    END;
+
+    LOCAL PROCEDURE CalcSales@1117300011(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606;Weekly_P@1119402002 : Boolean;Summarized_P@1117300000 : Boolean;LocationFilter_P@5079202 : Code[100]) : Decimal;
+    VAR
+      GetInSeasonPerItemColour_LQ@5079201 : Query 5407651;
+      GetInSeasonPerItem_LQ@5079204 : Query 5407652;
+      GetInSeasonPerItemCategory_LQ@5079205 : Query 5407650;
+      Sale_L@5079203 : Decimal;
+    BEGIN
+      CLEAR(Sale_L);
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //ItemCategory_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItemCategory_LQ);
+            GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              IF NOT Weekly_P THEN BEGIN
+                GetInSeasonPerItemCategory_LQ.SETFILTER(To_Date_Filter,'..%1',InSeasonControllingMatrix_PT."To Date")
+              END ELSE BEGIN
+                GetInSeasonPerItemCategory_LQ.SETFILTER(Year_Filter,FORMAT(InSeasonControllingMatrix_PT.Year));
+                GetInSeasonPerItemCategory_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+              END;
+            END;
+            IF GetInSeasonPerItemCategory_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemCategory_LQ.READ DO BEGIN
+                Sale_L+=GetInSeasonPerItemCategory_LQ.Sum_Sales_Quantity;
+              END;
+              EXIT(Sale_L);
+            END;
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            //Item_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItem_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              IF NOT Weekly_P THEN BEGIN
+                GetInSeasonPerItem_LQ.SETFILTER(To_Date_Filter,'..%1',InSeasonControllingMatrix_PT."To Date")
+              END ELSE BEGIN
+                GetInSeasonPerItem_LQ.SETFILTER(Year_Filter,FORMAT(InSeasonControllingMatrix_PT.Year));
+                GetInSeasonPerItem_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+              END;
+            END;
+            IF GetInSeasonPerItem_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItem_LQ.READ DO BEGIN
+                Sale_L+=GetInSeasonPerItem_LQ.Sum_Sales_Quantity;
+              END;
+              EXIT(Sale_L);
+            END;
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            CLEAR(GetInSeasonPerItemColour_LQ);
+            GetInSeasonPerItemColour_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              IF NOT Weekly_P THEN BEGIN
+                GetInSeasonPerItemColour_LQ.SETFILTER(To_Date_Filter,'..%1',InSeasonControllingMatrix_PT."To Date")
+              END ELSE BEGIN
+                GetInSeasonPerItemColour_LQ.SETFILTER(Year_Filter,FORMAT(InSeasonControllingMatrix_PT.Year));
+                GetInSeasonPerItemColour_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+              END;
+            END;
+            IF GetInSeasonPerItemColour_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemColour_LQ.READ DO BEGIN
+                Sale_L+=GetInSeasonPerItemColour_LQ.Sum_Sales_Quantity;
+              END;
+              EXIT(Sale_L);
+            END;
+          END;
+      END;
+
+
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalcLastWeekSales@1119402021(VAR InSeasonControllingMatrix_PT@1119402000 : Record 5407606;Year_P@1119402002 : Integer;Week_P@1119402003 : Integer) : Decimal;
+    VAR
+      Location_LT@1117300000 : Record 14;
+      GetInSeasonPerItemColour_LQ@5079200 : Query 5407651;
+      GetInSeasonPerItem_LQ@5079202 : Query 5407652;
+      GetInSeasonPerItemCategory_LQ@5079203 : Query 5407650;
+      WeekSale_L@5079201 : Decimal;
+    BEGIN
+      CLEAR(WeekSale_L);
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //ItemCategory_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItemCategory_LQ);
+            GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Year_Filter,FORMAT(Year_P));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(Week_P));
+            IF GetInSeasonPerItemCategory_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemCategory_LQ.READ DO
+                WeekSale_L+=GetInSeasonPerItemCategory_LQ.Sum_Sales_Quantity;
+            END;
+            EXIT(WeekSale_L);
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            //Item_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItem_LQ.SETFILTER(Location_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Location Filter"));
+            GetInSeasonPerItem_LQ.SETFILTER(Year_Filter,FORMAT(Year_P));
+            GetInSeasonPerItem_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(Week_P));
+            IF GetInSeasonPerItem_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItem_LQ.READ DO
+                WeekSale_L+=GetInSeasonPerItem_LQ.Sum_Sales_Quantity;
+            END;
+            EXIT(WeekSale_L);
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            //ColoursAssigned_LT.GET(SourceCode1_P,SourceCode2_P);
+            CLEAR(GetInSeasonPerItemColour_LQ);
+            GetInSeasonPerItemColour_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Location_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Location Filter"));
+            GetInSeasonPerItemColour_LQ.SETFILTER(Year_Filter,FORMAT(Year_P));
+            GetInSeasonPerItemColour_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(Week_P));
+            IF GetInSeasonPerItemColour_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemColour_LQ.READ DO
+                WeekSale_L+=GetInSeasonPerItemColour_LQ.Sum_Sales_Quantity;
+            END;
+            EXIT(WeekSale_L);
+          END;
+      END;
+
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalcInventory@5079211(VAR InSeasonControllingMatrix_PT@5079201 : Record 5407606;BranchesOnly_P@1117300000 : Boolean;Summarized_P@1117300001 : Boolean;LocationFilter_P@5079200 : Code[100]) : Decimal;
+    VAR
+      GetInSeasonPerItemColour_LQ@5079202 : Query 5407651;
+      GetInSeasonPerItem_LQ@5079206 : Query 5407652;
+      GetInSeasonPerItemCategory_LQ@5079207 : Query 5407650;
+      Location_LT@5079203 : Record 14;
+      SubFilter_L@5079204 : Text;
+      Inventory_L@5079205 : Decimal;
+    BEGIN
+      CLEAR(Inventory_L);
+      Location_LT.RESET;
+      Location_LT.SETRANGE("Advice Location",TRUE);
+      IF Location_LT.FINDFIRST THEN BEGIN
+        SubFilter_L := '<>' + Location_LT.Code;
+        IF LocationFilter_P <> '' THEN
+          LocationFilter_P := SubFilter_L + '&' + LocationFilter_P
+        ELSE
+          LocationFilter_P := SubFilter_L;
+      END;
+
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //ItemCategory_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItemCategory_LQ);
+            GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN
+              GetInSeasonPerItemCategory_LQ.SETFILTER(To_Date_Filter,'..%1',InSeasonControllingMatrix_PT."To Date");
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItemCategory_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+
+            IF GetInSeasonPerItemCategory_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemCategory_LQ.READ DO
+                Inventory_L += GetInSeasonPerItemCategory_LQ.Sum_Inventory_Modification;
+              GetInSeasonPerItemCategory_LQ.CLOSE;
+              EXIT(Inventory_L);
+            END;
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            //Item_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItem_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItem_LQ.SETFILTER(To_Date_Filter,'..%1',InSeasonControllingMatrix_PT."To Date");
+            END;
+
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItem_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+
+            IF GetInSeasonPerItem_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItem_LQ.READ DO
+                Inventory_L +=GetInSeasonPerItem_LQ.Sum_Inventory_Modification;
+            END;
+            EXIT(Inventory_L);
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            CLEAR(GetInSeasonPerItemColour_LQ);
+            GetInSeasonPerItemColour_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItemColour_LQ.SETFILTER(To_Date_Filter,'..%1',InSeasonControllingMatrix_PT."To Date");
+            END;
+
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItemColour_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+
+            IF GetInSeasonPerItemColour_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemColour_LQ.READ DO
+                Inventory_L +=GetInSeasonPerItemColour_LQ.Sum_Inventory_Modification;
+            END;
+            EXIT(Inventory_L);
+          END;
+      END;
+
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalcReceipts@1117300009(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606;BranchesOnly_P@1117300000 : Boolean;Summarized_P@1117300001 : Boolean;LocationFilter_P@5079202 : Code[100]) : Decimal;
+    VAR
+      GetInSeasonPerItemColour_LQ@5079201 : Query 5407651;
+      GetInSeasonPerItem_LQ@5079204 : Query 5407652;
+      GetInSeasonPerItemCategory_LQ@5079205 : Query 5407650;
+      Receipts_L@5079203 : Decimal;
+    BEGIN
+      CLEAR(Receipts_L);
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //ItemCategory_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItemCategory_LQ);
+            GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Year_Filter,FORMAT(InSeasonControllingMatrix_PT.Year));
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+            END;
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItemCategory_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+            IF GetInSeasonPerItemCategory_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemCategory_LQ.READ DO
+              Receipts_L += (GetInSeasonPerItemCategory_LQ.Sum_Purchase_Quantity + GetInSeasonPerItemCategory_LQ.Sum_Pos_Adjmt_Quantity);
+            END;
+            EXIT(Receipts_L);
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            //Item_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItem_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItem_LQ.SETFILTER(Year,FORMAT(InSeasonControllingMatrix_PT.Year));
+              GetInSeasonPerItem_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+            END;
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItem_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+            IF GetInSeasonPerItem_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItem_LQ.READ DO
+              Receipts_L += (GetInSeasonPerItem_LQ.Sum_Purchase_Quantity + GetInSeasonPerItem_LQ.Sum_Pos_Adjmt_Quantity);
+            END;
+            EXIT(Receipts_L);
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            CLEAR(GetInSeasonPerItemColour_LQ);
+            GetInSeasonPerItemColour_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItemColour_LQ.SETFILTER(Year,FORMAT(InSeasonControllingMatrix_PT.Year));
+              GetInSeasonPerItemColour_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+            END;
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItemColour_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+            IF GetInSeasonPerItemColour_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemColour_LQ.READ DO
+              Receipts_L += (GetInSeasonPerItemColour_LQ.Sum_Purchase_Quantity + GetInSeasonPerItemColour_LQ.Sum_Pos_Adjmt_Quantity);
+            END;
+            EXIT(Receipts_L);
+          END;
+      END;
+
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalcTransferReceipts@5079214(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606;BranchesOnly_P@1117300000 : Boolean;Summarized_P@1117300001 : Boolean;CentralWhseOnly_P@1119402002 : Boolean;LocationFilter_P@5079202 : Code[100]) : Decimal;
+    VAR
+      FashionSetup_LT@5079203 : Record 5079200;
+      GetInSeasonPerItemColour_LQ@5079201 : Query 5407651;
+      GetInSeasonPerItem_LQ@5079205 : Query 5407652;
+      GetInSeasonPerItemCategory_LQ@5079206 : Query 5407650;
+      Transfers_L@5079204 : Decimal;
+    BEGIN
+      CLEAR(Transfers_L);
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //ItemCategory_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItemCategory_LQ);
+            GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Year_Filter,FORMAT(InSeasonControllingMatrix_PT.Year));
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+            END;
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItemCategory_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+            IF CentralWhseOnly_P THEN BEGIN
+              FashionSetup_LT.GET;
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Location_Code_Filter,FashionSetup_LT."Central Warehouse Retail");
+            END;
+            IF GetInSeasonPerItemCategory_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemCategory_LQ.READ DO
+                Transfers_L+=GetInSeasonPerItemCategory_LQ.Sum_Transfer_Receipt_Qty;
+            END;
+            EXIT(Transfers_L);
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            //Item_LT.GET(SourceCode1_P);
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItem_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItem_LQ.SETFILTER(Year,FORMAT(InSeasonControllingMatrix_PT.Year));
+              GetInSeasonPerItem_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+            END;
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItem_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+            IF CentralWhseOnly_P THEN BEGIN
+              FashionSetup_LT.GET;
+              GetInSeasonPerItem_LQ.SETFILTER(Location_Code_Filter,FashionSetup_LT."Central Warehouse Retail");
+            END;
+            IF GetInSeasonPerItem_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItem_LQ.READ DO
+                Transfers_L+=GetInSeasonPerItem_LQ.Sum_Transfer_Receipt_Qty;
+            END;
+            EXIT(Transfers_L);
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            CLEAR(GetInSeasonPerItemColour_LQ);
+            GetInSeasonPerItemColour_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Location_Code_Filter,LocationFilter_P);
+            IF NOT Summarized_P THEN BEGIN
+              GetInSeasonPerItemColour_LQ.SETFILTER(Year,FORMAT(InSeasonControllingMatrix_PT.Year));
+              GetInSeasonPerItemColour_LQ.SETFILTER(Calendar_Week_Filter,FORMAT(InSeasonControllingMatrix_PT."Calendar Week"));
+            END;
+            IF BranchesOnly_P THEN
+              GetInSeasonPerItemColour_LQ.SETRANGE(Is_Branch_Filter,TRUE);
+            IF CentralWhseOnly_P THEN BEGIN
+              FashionSetup_LT.GET;
+              GetInSeasonPerItemColour_LQ.SETFILTER(Location_Code_Filter,FashionSetup_LT."Central Warehouse Retail");
+            END;
+            IF GetInSeasonPerItemColour_LQ.OPEN THEN BEGIN
+              WHILE GetInSeasonPerItemColour_LQ.READ DO
+                Transfers_L+=GetInSeasonPerItemColour_LQ.Sum_Transfer_Receipt_Qty;
+            END;
+            EXIT(Transfers_L);
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcNoOfBranches@5079215(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606) : Integer;
+    VAR
+      Location_LT@1117300001 : Record 14;
+      Counter_L@1117300003 : Integer;
+      GetInSeasonPerItemColour_LQ@5079201 : Query 5407651;
+      GetInSeasonPerItem_LQ@5079202 : Query 5407652;
+      GetInSeasonPerItemCategory_LQ@5079203 : Query 5407650;
+    BEGIN
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //ItemCategory_LT.GET(SourceCode1_P);
+            CLEAR(Counter_L);
+            Location_LT.RESET;
+            Location_LT.SETRANGE("Main Warehouse",FALSE);
+            Location_LT.SETRANGE("Use As In-Transit",FALSE);
+            Location_LT.SETRANGE("Advice Location",FALSE);
+            IF Location_LT.FINDSET THEN BEGIN
+              CLEAR(GetInSeasonPerItemCategory_LQ);
+              GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+              GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+              GetInSeasonPerItemCategory_LQ.SETRANGE(To_Date_Filter,0D,InSeasonControllingMatrix_PT."To Date");
+              REPEAT
+                GetInSeasonPerItemCategory_LQ.SETRANGE(Location_Code_Filter,Location_LT.Code);
+                IF GetInSeasonPerItemCategory_LQ.OPEN AND GetInSeasonPerItemCategory_LQ.READ THEN BEGIN
+                  IF GetInSeasonPerItemCategory_LQ.Sum_Inventory_Modification > 0 THEN
+                    Counter_L += 1;
+                END;
+              UNTIL Location_LT.NEXT = 0;
+            END;
+            EXIT(Counter_L);
+          END;
+
+        DATABASE :: Item:
+          BEGIN
+            //Item_LT.GET(SourceCode1_P);
+            CLEAR(Counter_L);
+            Location_LT.RESET;
+            Location_LT.SETRANGE("Main Warehouse",FALSE);
+            Location_LT.SETRANGE("Use As In-Transit",FALSE);
+            Location_LT.SETRANGE("Advice Location",FALSE);
+            IF Location_LT.FINDSET THEN BEGIN
+              CLEAR(GetInSeasonPerItem_LQ);
+              GetInSeasonPerItem_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+              GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+              GetInSeasonPerItem_LQ.SETRANGE(To_Date_Filter,0D,InSeasonControllingMatrix_PT."To Date");
+              REPEAT
+                GetInSeasonPerItem_LQ.SETRANGE(Location_Code_Filter,Location_LT.Code);
+                IF GetInSeasonPerItem_LQ.OPEN AND GetInSeasonPerItem_LQ.READ THEN BEGIN
+                  IF GetInSeasonPerItem_LQ.Sum_Inventory_Modification > 0 THEN
+                    Counter_L += 1;
+                END;
+              UNTIL Location_LT.NEXT = 0;
+            END;
+            EXIT(Counter_L);
+          END;
+
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            CLEAR(Counter_L);
+            Location_LT.RESET;
+            Location_LT.SETRANGE("Main Warehouse",FALSE);
+            Location_LT.SETRANGE("Use As In-Transit",FALSE);
+            Location_LT.SETRANGE("Advice Location",FALSE);
+            IF Location_LT.FINDSET THEN BEGIN
+              CLEAR(GetInSeasonPerItemColour_LQ);
+              GetInSeasonPerItemColour_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+              GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+              GetInSeasonPerItemColour_LQ.SETRANGE(To_Date_Filter,0D,InSeasonControllingMatrix_PT."To Date");
+              REPEAT
+                GetInSeasonPerItemColour_LQ.SETRANGE(Location_Code_Filter,Location_LT.Code);
+                IF GetInSeasonPerItemColour_LQ.OPEN AND GetInSeasonPerItemColour_LQ.READ THEN BEGIN
+                  IF GetInSeasonPerItemColour_LQ.Sum_Inventory_Modification > 0 THEN
+                    Counter_L += 1;
+                END;
+              UNTIL Location_LT.NEXT = 0;
+            END;
+            EXIT(Counter_L);
+          END;
+      END;
+      EXIT(0);
+    END;
+
+    LOCAL PROCEDURE CalcItemRuntime@5079212(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606) : Decimal;
+    VAR
+      GetInSeasonPerItemColDESC_LQ@5079201 : Query 5407656;
+      GetInSeasonPerItemColour_LQ@5079204 : Query 5407651;
+      GetInSeasonPerItemDESC_LQ@5079202 : Query 5407657;
+      GetInSeasonPerItem_LQ@5079203 : Query 5407652;
+      GetInSeasonPerItemCatDESC_LQ@5079205 : Query 5407655;
+      GetInSeasonPerItemCategory_LQ@5079206 : Query 5407650;
+      StartingDate_L@1117300003 : Date;
+      EndingDate_L@1117300004 : Date;
+    BEGIN
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            //Sortierung auf DESC Year und CW umgestellt
+            CLEAR(GetInSeasonPerItemCatDESC_LQ);
+            GetInSeasonPerItemCatDESC_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCatDESC_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCatDESC_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItemCatDESC_LQ.OPEN;
+            IF GetInSeasonPerItemDESC_LQ.READ THEN
+              EndingDate_L := GetToDate(GetInSeasonPerItemCatDESC_LQ.Calendar_Week,GetInSeasonPerItemCatDESC_LQ.Year);
+
+            CLEAR(GetInSeasonPerItemCategory_LQ);
+            GetInSeasonPerItemCategory_LQ.SETRANGE(Item_Category_Code_Filter,InSeasonControllingMatrix_PT."Item Category Code");
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Item_No_Filter,InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            GetInSeasonPerItemCategory_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemCategory_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItemCategory_LQ.OPEN;
+            IF GetInSeasonPerItemCategory_LQ.READ THEN
+              StartingDate_L := GetFromDate(GetInSeasonPerItemCategory_LQ.Calendar_Week,GetInSeasonPerItemCategory_LQ.Year);
+          END;
+        DATABASE :: Item:
+          BEGIN
+            //Sortierung auf DESC Year und CW umgestellt
+            CLEAR(GetInSeasonPerItemDESC_LQ);
+            GetInSeasonPerItemDESC_LQ.SETRANGE(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemDESC_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemDESC_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItemDESC_LQ.OPEN;
+            IF GetInSeasonPerItemDESC_LQ.READ THEN
+              EndingDate_L := GetToDate(GetInSeasonPerItemDESC_LQ.Calendar_Week,GetInSeasonPerItemDESC_LQ.Year);
+
+            CLEAR(GetInSeasonPerItem_LQ);
+            GetInSeasonPerItem_LQ.SETRANGE(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItem_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItem_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItem_LQ.OPEN;
+            IF GetInSeasonPerItem_LQ.READ THEN
+              StartingDate_L := GetFromDate(GetInSeasonPerItem_LQ.Calendar_Week,GetInSeasonPerItem_LQ.Year);
+
+          END;
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            //Sortierung auf DESC Year und CW umgestellt
+            CLEAR(GetInSeasonPerItemColDESC_LQ);
+            GetInSeasonPerItemColDESC_LQ.SETRANGE(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColDESC_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT."Colour Code");
+            GetInSeasonPerItemColDESC_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItemColDESC_LQ.OPEN;
+            IF GetInSeasonPerItemColDESC_LQ.READ THEN
+              EndingDate_L := GetToDate(GetInSeasonPerItemColDESC_LQ.Calendar_Week,GetInSeasonPerItemColDESC_LQ.Year);
+
+            CLEAR(GetInSeasonPerItemColour_LQ);
+            GetInSeasonPerItemColour_LQ.SETRANGE(Item_No_Filter,InSeasonControllingMatrix_PT."Item No.");
+            GetInSeasonPerItemColour_LQ.SETFILTER(Colour_Code_Filter,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+            GetInSeasonPerItemColour_LQ.TOPNUMBEROFROWS(1);
+            GetInSeasonPerItemColour_LQ.OPEN;
+            IF GetInSeasonPerItemColour_LQ.READ THEN
+              StartingDate_L := GetFromDate(GetInSeasonPerItemColour_LQ.Calendar_Week,GetInSeasonPerItemColour_LQ.Year);
+          END;
+      END;
+
+      IF (StartingDate_L <> 0D) AND
+         (EndingDate_L <> 0D)
+      THEN BEGIN
+        IF (EndingDate_L - StartingDate_L) <> 0 THEN
+          EXIT(ROUND((EndingDate_L - StartingDate_L) / 7,1,'<') + 1);
+
+      EXIT(0);
+      END;
+    END;
+
+    PROCEDURE CalcExpShipment@1117300032(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606;ExpReceiptDate_P@1117300004 : Date;LocationCode_P@1117300005 : Code[20]) ExpShip : Integer;
+    VAR
+      PurchaseHeader_LT@1117300003 : Record 38;
+      PurchaseLine_LT@1117300002 : Record 39;
+    BEGIN
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("No.",Colour,"Expected Receipt Date",Type,"Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type"::Order);
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            PurchaseLine_LT.SETRANGE("Item Category Code",InSeasonControllingMatrix_PT."Item Category Code");
+            PurchaseLine_LT.SETFILTER("No.",InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            PurchaseLine_LT.SETFILTER(Colour,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+          END;
+        DATABASE :: Item:
+          BEGIN
+            PurchaseLine_LT.SETRANGE("No.",InSeasonControllingMatrix_PT."Item No.");
+            PurchaseLine_LT.SETFILTER(Colour,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+          END;
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            PurchaseLine_LT.SETRANGE("No.",InSeasonControllingMatrix_PT."Item No.");
+            PurchaseLine_LT.SETRANGE(Colour,InSeasonControllingMatrix_PT."Colour Code");
+          END;
+      END;
+
+      PurchaseLine_LT.SETFILTER("Expected Receipt Date",'%1..%2',CALCDATE('<-CM>',ExpReceiptDate_P),CALCDATE('<+CM>',ExpReceiptDate_P));
+      PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+      IF NOT PurchaseLine_LT.ISEMPTY THEN
+        PurchaseLine_LT.CALCSUMS("Outstanding Quantity");
+      EXIT(PurchaseLine_LT."Outstanding Quantity");
+    END;
+
+    PROCEDURE CalcExpShipmentFollMonths@1117300041(VAR InSeasonControllingMatrix_PT@5079200 : Record 5407606;ExpReceiptDate_P@1117300004 : Date;LocationCode_P@1117300005 : Code[20]) ExpShip : Integer;
+    VAR
+      PurchaseHeader_LT@1117300003 : Record 38;
+      PurchaseLine_LT@1117300002 : Record 39;
+    BEGIN
+      PurchaseLine_LT.RESET;
+      PurchaseLine_LT.SETCURRENTKEY("No.",Colour,"Expected Receipt Date",Type,"Document Type");
+      PurchaseLine_LT.SETRANGE("Document Type",PurchaseLine_LT."Document Type"::Order);
+      PurchaseLine_LT.SETRANGE(Type,PurchaseLine_LT.Type::Item);
+
+      CASE InSeasonControllingMatrix_PT."Source Type" OF
+        DATABASE :: "Item Category":
+          BEGIN
+            PurchaseLine_LT.SETRANGE("Item Category Code",InSeasonControllingMatrix_PT."Item Category Code");
+            PurchaseLine_LT.SETFILTER("No.",InSeasonControllingMatrix_PT.GETFILTER("Item No. Filter"));
+            PurchaseLine_LT.SETFILTER(Colour,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+          END;
+        DATABASE :: Item:
+          BEGIN
+            PurchaseLine_LT.SETRANGE("No.",InSeasonControllingMatrix_PT."Item No.");
+            PurchaseLine_LT.SETFILTER(Colour,InSeasonControllingMatrix_PT.GETFILTER("Colour Filter"));
+          END;
+        DATABASE :: "Colours Assigned":
+          BEGIN
+            PurchaseLine_LT.SETRANGE("No.",InSeasonControllingMatrix_PT."Item No.");
+            PurchaseLine_LT.SETRANGE(Colour,InSeasonControllingMatrix_PT."Colour Code");
+          END;
+      END;
+
+      PurchaseLine_LT.SETFILTER("Expected Receipt Date",'%1..',CALCDATE('<-CM>',ExpReceiptDate_P));
+      PurchaseLine_LT.SETFILTER("Outstanding Quantity",'>%1',0);
+      IF NOT PurchaseLine_LT.ISEMPTY THEN
+        PurchaseLine_LT.CALCSUMS("Outstanding Quantity");
+      EXIT(PurchaseLine_LT."Outstanding Quantity");
+    END;
+
+    LOCAL PROCEDURE GetFromDate@5079204(Week_P@5079201 : Integer;Year_P@5079200 : Integer) : Date;
+    BEGIN
+      EXIT(DWY2DATE(1,Week_P,Year_P));
+    END;
+
+    LOCAL PROCEDURE GetToDate@5079206(Week_P@5079200 : Integer;Year_P@5079201 : Integer) : Date;
+    BEGIN
+      EXIT(DWY2DATE(7,Week_P,Year_P));
+    END;
+
+    LOCAL PROCEDURE GetFirstReceiptDate@1117300014(Item_PT@1117300001 : Record 27;ColourCode_P@1117300000 : Code[10]) : Date;
+    VAR
+      PostedWhseReceiptLine_LT@1117300002 : Record 7319;
+    BEGIN
+      PostedWhseReceiptLine_LT.RESET;
+      PostedWhseReceiptLine_LT.SETCURRENTKEY("Item No.","Location Code","Variant Code");
+      PostedWhseReceiptLine_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF ColourCode_P <> '' THEN
+        PostedWhseReceiptLine_LT.SETRANGE(Colour,ColourCode_P);
+      IF PostedWhseReceiptLine_LT.FINDFIRST THEN
+        EXIT(PostedWhseReceiptLine_LT."Posting Date");
+    END;
+
+    LOCAL PROCEDURE GetOpenOrders@1117300015(Item_PT@1117300001 : Record 27;ColourCode_P@1117300002 : Code[10];FromDate_P@1117300003 : Date;ToDate_P@1117300004 : Date) : Boolean;
+    VAR
+      PurchLine_LT@1117300000 : Record 39;
+    BEGIN
+      PurchLine_LT.RESET;
+      PurchLine_LT.SETCURRENTKEY("Document Type","Document No.",Type,"No.","Size Run",Size,
+                                 Colour,"Lot Code","Location Code","Expected Receipt Date");
+      PurchLine_LT.SETRANGE("Document Type",PurchLine_LT."Document Type"::Order);
+      PurchLine_LT.SETRANGE(Type,PurchLine_LT.Type::Item);
+      PurchLine_LT.SETRANGE("No.",Item_PT."No.");
+      IF ColourCode_P <> '' THEN
+        PurchLine_LT.SETRANGE(Colour,ColourCode_P);
+      PurchLine_LT.SETRANGE("Expected Receipt Date",FromDate_P,ToDate_P);
+      PurchLine_LT.SETFILTER("Outstanding Quantity",'<>%1',0);
+      EXIT(NOT PurchLine_LT.ISEMPTY);
+    END;
+
+    LOCAL PROCEDURE GetRestacking@1117300016(Item_PT@1117300004 : Record 27;ColourCode_P@1117300003 : Code[10];FromDate_P@1117300002 : Date;ToDate_P@1117300001 : Date) : Boolean;
+    BEGIN
+      {Vorerst deaktiviert
+      RegInvRestackingLine_LT.RESET;
+      RegInvRestackingLine_LT.SETCURRENTKEY("Item No.",Colour,"Registration Date");
+      RegInvRestackingLine_LT.SETRANGE("Item No.",Item_PT."No.");
+      IF ColourCode_P <> '' THEN
+        RegInvRestackingLine_LT.SETRANGE(Colour,ColourCode_P);
+      RegInvRestackingLine_LT.SETRANGE("Registration Date",FromDate_P,ToDate_P);
+      EXIT(NOT RegInvRestackingLine_LT.ISEMPTY);
+      }
+    END;
+
+    PROCEDURE GetLastReceiptDate@1117300025(ItemNo_P@1117300000 : Code[20];ColourCode_P@1117300001 : Code[10];LocationCode_P@1117300003 : Code[20]) : Date;
+    VAR
+      PostedWhseReceiptLine_LT@5079200 : Record 7319;
+    BEGIN
+      IF ItemNo_P <> '' THEN BEGIN
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("Item No.",ItemNo_P);
+        PostedWhseReceiptLine_LT.SETFILTER(Colour,'%1',ColourCode_P);
+        PostedWhseReceiptLine_LT.SETFILTER("Posting Date",'..%1',WORKDATE);
+        IF PostedWhseReceiptLine_LT.FINDLAST THEN
+          EXIT(PostedWhseReceiptLine_LT."Posting Date");
+      END;
+    END;
+
+    PROCEDURE GetLastReceiptQuantity@1117300026(ItemNo_P@1117300000 : Code[20];ColourCode_P@1117300001 : Code[10];LocationCode_P@1117300003 : Code[20]) : Integer;
+    VAR
+      PostedWhseReceiptLine_LT@5079200 : Record 7319;
+    BEGIN
+      IF ItemNo_P <> '' THEN BEGIN
+        PostedWhseReceiptLine_LT.RESET;
+        PostedWhseReceiptLine_LT.SETRANGE("Item No.",ItemNo_P);
+        PostedWhseReceiptLine_LT.SETFILTER(Colour,'%1',ColourCode_P);
+        PostedWhseReceiptLine_LT.SETFILTER("Posting Date",'..%1',WORKDATE);
+        IF PostedWhseReceiptLine_LT.FINDLAST THEN
+          EXIT(PostedWhseReceiptLine_LT.Quantity);
+      END;
+    END;
+
+    PROCEDURE GetAverageGrSalesPriceAllColours@1117300038(ItemNo_P@1117300000 : Code[20]) : Decimal;
+    VAR
+      FashionSetup_LT@1117300005 : Record 5079200;
+      SalesLine_LTT@1117300002 : Record 37;
+      ColoursAssigned_LT@1117300003 : Record 5079216;
+      ItemVariant_LT@1117300004 : Record 5401;
+      SalesPriceCalcMgt_LC@1117300001 : Codeunit 7000;
+      AverageGrSalesPrice_L@1117300007 : Decimal;
+      Counter_L@1117300006 : Integer;
+    BEGIN
+      FashionSetup_LT.GET;
+      CLEAR(Counter_L);
+      CLEAR(AverageGrSalesPrice_L);
+
+      IF ItemNo_P = '' THEN
+        EXIT(0);
+      ColoursAssigned_LT.RESET;
+      ColoursAssigned_LT.SETRANGE("Item No.",ItemNo_P);
+      IF ColoursAssigned_LT.FINDSET THEN BEGIN
+        REPEAT
+          CLEAR(SalesLine_LTT);
+          CLEAR(SalesPriceCalcMgt_LC);
+          ItemVariant_LT.RESET;
+          ItemVariant_LT.SETCURRENTKEY("Item No.",Colour,"Size Run","Sequence Size");
+          ItemVariant_LT.SETRANGE("Item No.",ItemNo_P);
+          ItemVariant_LT.SETRANGE(Colour,ColoursAssigned_LT."Colour Code");
+          IF ItemVariant_LT.FINDFIRST THEN BEGIN
+            SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,'',ItemNo_P,ItemVariant_LT,'','',FashionSetup_LT."Retail Price Group",WORKDATE);
+            AverageGrSalesPrice_L := AverageGrSalesPrice_L + SalesLine_LTT."Unit Price";
+          END;
+        UNTIL ColoursAssigned_LT.NEXT = 0;
+      END;
+
+      EXIT(AverageGrSalesPrice_L/ColoursAssigned_LT.COUNT);
+    END;
+
+    PROCEDURE GetGrossSalesProfit@1117300045(InSeasonControllingMatrix_PT@1117300000 : Record 5407606) GrossSalesProfit_R : Decimal;
+    BEGIN
+      //TODO
+      //
+      // IF CompressionType_G <> CompressionType_G::"Item Colour" THEN BEGIN
+      //  GrossSalesProfit_R := 0;
+      //  EXIT;
+      // END;
+      //
+      // IF GrossSalesProfitCurrent_G THEN
+      //  CalcProfit(GrossSalesProfit_R,InSeasonControllingMatrix_PT."Current Gr. Sales Price",InSeasonControllingMatrix_PT."Reference Price")
+      // ELSE BEGIN
+      //  ItemSalesView_LT.SETRANGE("Item No.",InSeasonControllingMatrix_PT."Item No.");
+      //  ItemSalesView_LT.SETRANGE("Colour Code",InSeasonControllingMatrix_PT."Colour Code");
+      //  ItemSalesView_LT.CALCSUMS("Cost Amount","Realized Gross Sales Amount");
+      //  // BEDAV SK 12.08.14 ...
+      //  IF ItemSalesView_LT."Realized Gross Sales Amount" = 0 THEN
+      //    GrossSalesProfit_R := 0
+      //  ELSE
+      //  // ... BEDAV SK 12.08.14
+      //    GrossSalesProfit_R := ROUND((1 - ItemSalesView_LT."Cost Amount" / ItemSalesView_LT."Realized Gross Sales Amount") * 100,0.1);
+      // END;
+    END;
+
+    LOCAL PROCEDURE GetSalesPrice@1119402000(Item_PT@1119402000 : Record 27;ColourCode_P@1119402001 : Code[10];StartingDate_P@1119402005 : Date) : Decimal;
+    VAR
+      FashionSetup_LT@1117300000 : Record 5079200;
+      ItemVariant_LT@1119402008 : Record 5401;
+      SalesLine_LTT@1119402007 : TEMPORARY Record 37;
+      SalesPriceCalcMgt_LC@1119402006 : Codeunit 7000;
+    BEGIN
+      IF Item_PT."No." = '' THEN
+        EXIT(0);
+
+      FashionSetup_LT.RESET;
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Retail Price Group");
+
+      ItemVariant_LT.RESET;
+      ItemVariant_LT.SETCURRENTKEY("Item No.",Colour,"Size Run","Sequence Size");
+      ItemVariant_LT.SETRANGE("Item No.",Item_PT."No.");
+      ItemVariant_LT.SETFILTER(Colour,'%1',ColourCode_P);
+      IF ItemVariant_LT.FINDFIRST THEN BEGIN
+        SalesPriceCalcMgt_LC.GetSalesPrice_FN(SalesLine_LTT,
+                                              '',
+                                              Item_PT."No.",
+                                              ItemVariant_LT,
+                                              '',
+                                              '',
+                                              FashionSetup_LT."Retail Price Group",
+                                              StartingDate_P);
+        EXIT(SalesLine_LTT."Unit Price");
+      END;
+    END;
+
+    LOCAL PROCEDURE GetSeasonStartEndDate@5079213(SeasonFilter_P@5079200 : Code[100];VAR StartSeason_P@5079202 : Date;VAR EndSeason_P@5079203 : Date);
+    VAR
+      Season_LT@5079201 : Record 5079230;
+    BEGIN
+      IF SeasonFilter_P <> '' THEN BEGIN
+        Season_LT.RESET;
+        Season_LT.SETFILTER(Code,SeasonFilter_P);
+        IF Season_LT.FINDFIRST THEN BEGIN
+          StartSeason_P := Season_LT."Starting Date";
+          EndSeason_P := Season_LT."End Date";
+          IF Season_LT.COUNT > 1 THEN BEGIN
+            IF Season_LT.FINDLAST THEN
+              EndSeason_P := Season_LT."End Date";
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateMeasureActive@1117300022(VAR ControllingMatrix_PT@1117300000 : Record 5407606;ColourCode_P@1119402000 : Code[10]);
+    VAR
+      GrossSalesPriceRedLine_LT@1117300003 : Record 5079252;
+      ColoursAssigned_LT@1117300002 : Record 5079216;
+    BEGIN
+      //TODO
+      // RestackSelLine_LT.RESET;
+      // RestackSelLine_LT.SETCURRENTKEY("Item No.",Processed);
+      // RestackSelLine_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
+      // RestackSelLine_LT.SETRANGE(Processed,FALSE);
+      // IF ColourCode_P <> '' THEN
+      //  RestackSelLine_LT.SETRANGE("Colour Code",ColourCode_P);
+      //
+      // IF NOT RestackSelLine_LT.ISEMPTY THEN BEGIN
+      //  ControllingMatrix_PT."In Inventory Restacking" := TRUE;
+      // END;
+      //
+      // GrossSalesPriceRedLine_LT.RESET;
+      // GrossSalesPriceRedLine_LT.SETCURRENTKEY("Item No.","Colour Code");
+      // GrossSalesPriceRedLine_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
+      // GrossSalesPriceRedLine_LT.SETRANGE(Posted,FALSE);
+      // GrossSalesPriceRedLine_LT.SETRANGE("Colour Code",ControllingMatrix_PT."Colour Code");
+      // IF NOT GrossSalesPriceRedLine_LT.ISEMPTY THEN BEGIN
+      //  ControllingMatrix_PT."In Gross Sales Price Reduction" := TRUE;
+      // END;
+    END;
+
+    PROCEDURE CheckIsPriceLinePrice@1119402003(Item_PT@1119402001 : Record 27;ColourCode_P@1119402000 : Code[10];UnitPrice_P@1119402002 : Decimal) : Boolean;
+    VAR
+      FashionSetup_LT@1119402004 : Record 5079200;
+      SalesPrice_LT@1119402003 : Record 7002;
+    BEGIN
+      FashionSetup_LT.GET;
+      FashionSetup_LT.TESTFIELD("Retail Price Group");
+
+      WITH SalesPrice_LT DO BEGIN
+        RESET;
+        SETRANGE("Item No.",Item_PT."No.");
+        SETRANGE("Sales Type","Sales Type"::"Customer Price Group");
+        SETRANGE("Sales Code",FashionSetup_LT."Retail Price Group");
+        SETRANGE("Unit Price",UnitPrice_P);
+        EXIT(NOT ISEMPTY);
+      END;
+    END;
+
+    BEGIN
+    {
+      TODO
+        Kommentierungen löschen
+        Dialog Fenster auf den Ebenen optimieren
+
+
+        1. Umsetzungsschritt : Ebene Artikel - Farbe  -->Erledigt
+        2. Umsetzungsschritt : Ebene Artikel          -->Erledigt
+        3. Umsetzungsschritt : Ebene Artikelkategorie -->Erledigt
+    }
+    END.
+  }
+}
+

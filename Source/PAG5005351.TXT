@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00,FN9.02,INV;
   }
   PROPERTIES
   {
@@ -14,8 +14,30 @@
     SourceTable=Table5005350;
     PageType=List;
     CardPageID=Phys. Inventory Order;
+    OnOpenPage=BEGIN
+                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
+               END;
+
+    OnFindRecord=BEGIN
+                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
+                 END;
+
+    OnNextRecord=BEGIN
+                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
+                 END;
+
     ActionList=ACTIONS
     {
+      { 5079200 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=[DEU=Inventurterminverwaltung;
+                                 ENU=Phys. Inventory Management];
+                      RunObject=Page 5407531;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=DataEntry;
+                      PromotedCategory=Process }
       { 1900000006;0 ;ActionContainer;
                       ActionContainerType=Reports }
       { 1903115606;1 ;Action    ;
@@ -23,6 +45,7 @@
                                  ENU=Phys. Inventory Order Diff.];
                       RunObject=Report 5005350;
                       Promoted=No;
+                      Image=PhysicalInventoryLedger;
                       PromotedCategory=Report }
       { 1905170706;1 ;Action    ;
                       CaptionML=[DEU=Inventurauftrag - Test;
@@ -81,6 +104,9 @@
   {
 
     BEGIN
+    {
+      Fashion INV
+    }
     END.
   }
 }

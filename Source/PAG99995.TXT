@@ -1,0 +1,120 @@
+﻿OBJECT Page 99995 StrSplit Test
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.12.16;
+    Time=15:23:14;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnOpenPage=BEGIN
+                 NewLen := 35;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079212 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079213 ;1   ;Action    ;
+                      CaptionML=DEU=Split Text;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SplitText;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5079205;1;Field     ;
+                CaptionML=DEU=Max. Länge;
+                SourceExpr=NewLen }
+
+    { 5079214;1;Group     ;
+                CaptionML=DEU=Split Text;
+                GroupType=Group }
+
+    { 5079206;2;Group     ;
+                CaptionML=DEU=Text;
+                GroupType=Group }
+
+    { 5079201;3;Field     ;
+                CaptionML=DEU=Alt 1;
+                SourceExpr=So1;
+                OnValidate=BEGIN
+                             Lo1 := STRLEN(So1);
+                           END;
+                            }
+
+    { 5079202;3;Field     ;
+                CaptionML=DEU=Alt 2;
+                SourceExpr=So2;
+                OnValidate=BEGIN
+                             Lo2 := STRLEN(So2);
+                           END;
+                            }
+
+    { 5079203;3;Field     ;
+                CaptionML=DEU=Neu 1;
+                SourceExpr=Sn1 }
+
+    { 5079204;3;Field     ;
+                CaptionML=DEU=Neu 2;
+                SourceExpr=Sn2 }
+
+    { 5079207;2;Group     ;
+                CaptionML=DEU=Länge;
+                GroupType=Group }
+
+    { 5079208;3;Field     ;
+                CaptionML=DEU=Länge alt 1;
+                SourceExpr=Lo1 }
+
+    { 5079209;3;Field     ;
+                CaptionML=DEU=Länge alt 2;
+                SourceExpr=Lo2 }
+
+    { 5079210;3;Field     ;
+                CaptionML=DEU=Länge neu 1;
+                SourceExpr=Ln1 }
+
+    { 5079211;3;Field     ;
+                CaptionML=DEU=Länge neu 2;
+                SourceExpr=Ln2 }
+
+  }
+  CODE
+  {
+    VAR
+      So1@5079200 : Text;
+      So2@5079201 : Text;
+      Sn1@5079202 : Text;
+      Sn2@5079203 : Text;
+      Lo1@5079204 : Integer;
+      Lo2@5079205 : Integer;
+      Ln1@5079206 : Integer;
+      Ln2@5079207 : Integer;
+      NewLen@5079208 : Integer;
+
+    LOCAL PROCEDURE SplitText@5079201();
+    VAR
+      ShipAgLabelMgt@5079200 : Codeunit 5232715;
+    BEGIN
+      Sn1 := So1;
+      Sn2 := So2;
+      ShipAgLabelMgt.SplitText(Sn1,Sn2,NewLen);
+      Ln1 := STRLEN(Sn1);
+      Ln2 := STRLEN(Sn2);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,2600 @@
+﻿OBJECT Report 5157896 Payment Bank Advice
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Begleitzettel;
+               ENU=Pmt. Acc. Letter];
+  }
+  DATASET
+  {
+    { 7863;    ;DataItem;                    ;
+               DataItemTable=Table5157895;
+               OnPreDataItem=BEGIN
+                               OPplusPaymentSetup.GET;
+                               HashValueActive := OPplusPaymentSetup."Calculate SHA256 Hash";
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  IF Status < Status::"Payment Done" THEN
+                                    ERROR(Text001);
+
+                                  CompanyInfo.GET;
+                                  GLSetup.GET;
+                                  PmtSetup.GET;
+
+                                  BankAccount.GET("Bal. Account No.");
+                                  FormatAddr.BankAcc(BankAddr,BankAccount);
+
+                                  CurrencyCode := Text004;
+
+                                  SeqTp[1] := 'FRST';
+                                  SeqTp[2] := 'RCUR';
+                                  SeqTp[3] := 'FNAL';
+                                  SeqTp[4] := 'OOFF';
+                                END;
+                                 }
+
+    { 8890;1   ;Column  ;Payment_Proposal_Journal_Template_Name;
+               SourceExpr="Journal Template Name" }
+
+    { 8512;1   ;Column  ;Payment_Proposal_Journal_Batch_Name;
+               SourceExpr="Journal Batch Name" }
+
+    { 5157810;1;Column  ;PmtTypeCode         ;
+               SourceExpr=PmtType.Code }
+
+    { 5157805;1;Column  ;GetSepaDD           ;
+               SourceExpr=PmtTools.GetSepaDD }
+
+    { 5157806;1;Column  ;GetSepa             ;
+               SourceExpr=PmtTools.GetSepa }
+
+    { 5157807;1;Column  ;GetSepaB2B          ;
+               SourceExpr=PmtTools.GetSepaB2B }
+
+    { 5157808;1;Column  ;GetSepaCor1         ;
+               SourceExpr=PmtTools.GetSepaCor1 }
+
+    { 5157809;1;Column  ;GetSepaUrgent       ;
+               SourceExpr=PmtTools.GetSepaUrgent }
+
+    { 5157812;1;Column  ;HashValueActive     ;
+               SourceExpr=HashValueActive }
+
+    { 5444;1   ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number);
+               OnPreDataItem=BEGIN
+                               SETRANGE(Number,1,17);
+                               CLEAR(Totals);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  CLEAR(Totals);
+                                  CASE Number OF
+                                    1 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetTX05,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        PaymentType := Text003;
+                                        BankIDCaption := Text009;
+                                        BankAccountCaption := Text010;
+                                        ExecutionDatePrint := 0D;
+                                        BankID := BankAccount."Bank Branch No.";
+                                        BankAccountID := BankAccount."Bank Account No.";
+                                        CtrlSumBankCaption := Text013 + ' / ' + Text009;
+                                        CtrlSumAccountCaption := Text013 + ' / ' + Text010;
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETFILTER("Payment Type Code",'%1|%2',PmtTools.GetTX04,PmtTools.GetTX05);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        PaymentHeader.FINDSET(FALSE,FALSE);
+                                        PmtType.GET(PaymentHeader."Payment Type Code");
+                                        FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                        WHILE STRPOS(FileName,'\') > 0 DO
+                                          FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                        REPEAT
+                                          PaymentHeader.CALCFIELDS("Payment Amount");
+                                          Totals[1] := Totals[1] + 1;
+                                          Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                          DummyStr := PmtTools.Clean_Number(PaymentHeader."Bank Account No.");
+                                          IF STRLEN(DummyStr) > 9 THEN
+                                            DummyStr := CONVERTSTR(FORMAT(DummyStr,10),' ','0')    // 10-stellig führende Nullen
+                                          ELSE BEGIN
+                                            EVALUATE(DummyInt,DummyStr);
+                                            DummyStr := CONVERTSTR(FORMAT(DummyInt,10),' ','0');   // 10-stellig führende Nullen
+                                          END;
+                                          EVALUATE(DummyInt,DummyStr);
+                                          Totals[3] := Totals[3] + DummyInt;  // Konto
+                                          DummyStr := PmtTools.Clean_Number(PaymentHeader."Bank Branch No.");
+                                          EVALUATE(DummyInt,DummyStr);
+                                          Totals[4] := Totals[4] + DummyInt;  // Blz
+                                        UNTIL PaymentHeader.NEXT = 0;
+                                      END;
+                                    2 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetTX51,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        PaymentType := Text002;
+                                        BankIDCaption := Text009;
+                                        BankAccountCaption := Text010;
+                                        ExecutionDatePrint := 0D;
+                                        BankID := BankAccount."Bank Branch No.";
+                                        BankAccountID := BankAccount."Bank Account No.";
+                                        CtrlSumBankCaption := Text013 + ' / ' + Text009;
+                                        CtrlSumAccountCaption := Text013 + ' / ' + Text010;
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetTX51);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        PaymentHeader.FINDSET(FALSE,FALSE);
+                                        PmtType.GET(PaymentHeader."Payment Type Code");
+                                        FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                        WHILE STRPOS(FileName,'\') > 0 DO
+                                          FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                        REPEAT
+                                          PaymentHeader.CALCFIELDS("Payment Amount");
+                                          Totals[1] := Totals[1] + 1;
+                                          Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                          DummyStr := PmtTools.Clean_Number(PaymentHeader."Bank Account No.");
+                                          IF STRLEN(DummyStr) > 9 THEN
+                                            DummyStr := CONVERTSTR(FORMAT(DummyStr,10),' ','0')    // 10-stellig führende Nullen
+                                          ELSE BEGIN
+                                            EVALUATE(DummyInt,DummyStr);
+                                            DummyStr := CONVERTSTR(FORMAT(DummyInt,10),' ','0');   // 10-stellig führende Nullen
+                                          END;
+                                          EVALUATE(DummyInt,DummyStr);
+                                          Totals[3] := Totals[3] + DummyInt;  // Konto
+                                          DummyStr := PmtTools.Clean_Number(PaymentHeader."Bank Branch No.");
+                                          EVALUATE(DummyInt,DummyStr);
+                                          Totals[4] := Totals[4] + DummyInt;  // Blz
+
+                                        UNTIL PaymentHeader.NEXT = 0;
+                                      END;
+                                    3 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetSepa,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        PaymentType := Text002;
+                                        BankIDCaption := Text011;
+                                        BankAccountCaption := Text012;
+                                        ExecutionDatePrint := "Payment Proposal"."Execution Date";
+                                        BankID := BankAccount."SWIFT Code";
+                                        BankAccountID := PmtTools.PrintIBANInBlocks(BankAccount.IBAN);
+                                        CtrlSumBankCaption := '';
+                                        CtrlSumAccountCaption := '';
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetSepa);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        PaymentHeader.FINDSET(FALSE,FALSE);
+                                        PmtType.GET(PaymentHeader."Payment Type Code");
+                                        FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                        WHILE STRPOS(FileName,'\') > 0 DO
+                                          FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                        REPEAT
+                                          PaymentHeader.CALCFIELDS("Payment Amount");
+                                          Totals[1] := Totals[1] + 1;
+                                          Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                          HashValue := PaymentHeader."SHA-256 Hash Value";
+                                        UNTIL PaymentHeader.NEXT = 0;
+
+                                      END;
+                                    4,5,6,7 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetSepaDD,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        IF Number = 4 THEN
+                                          SplittSEPADD := SplittSEPA(PmtTools.GetSepaDD)
+                                        ELSE
+                                          IF NOT SplittSEPADD THEN
+                                            CurrReport.SKIP;
+                                        PaymentType := Text003;
+                                        BankIDCaption := Text011;
+                                        BankAccountCaption := Text012;
+                                        ExecutionDatePrint := "Payment Proposal"."Execution Date";
+                                        BankID := BankAccount."SWIFT Code";
+                                        BankAccountID := PmtTools.PrintIBANInBlocks(BankAccount.IBAN);
+                                        CtrlSumBankCaption := '';
+                                        CtrlSumAccountCaption := '';
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetSepaDD);
+                                        IF SplittSEPADD THEN
+                                           PaymentHeader.SETRANGE("Mandate Status",SeqTp[Number-3]);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        IF PaymentHeader.FINDSET(FALSE,FALSE) THEN BEGIN
+                                          PmtType.GET(PaymentHeader."Payment Type Code");
+                                          FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                          IF SplittSEPADD THEN
+                                            FileName := COPYSTR(FileName,1,STRLEN(FileName)-4) + '_' + SeqTp[Number-3] + '.xml';
+                                          WHILE STRPOS(FileName,'\') > 0 DO
+                                            FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                          REPEAT
+                                            PaymentHeader.CALCFIELDS("Payment Amount");
+                                            Totals[1] := Totals[1] + 1;
+                                            Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                            HashValue := PaymentHeader."SHA-256 Hash Value";
+                                          UNTIL PaymentHeader.NEXT = 0;
+                                        END ELSE BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    8,9,10,11 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetSepaB2B,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        IF Number = 8 THEN
+                                          SplittSEPAB2B := SplittSEPA(PmtTools.GetSepaB2B)
+                                        ELSE
+                                          IF NOT SplittSEPAB2B THEN
+                                            CurrReport.SKIP;
+                                        PaymentType := Text003;
+                                        BankIDCaption := Text011;
+                                        BankAccountCaption := Text012;
+                                        ExecutionDatePrint := "Payment Proposal"."Execution Date";
+                                        BankID := BankAccount."SWIFT Code";
+                                        BankAccountID := PmtTools.PrintIBANInBlocks(BankAccount.IBAN);
+                                        CtrlSumBankCaption := '';
+                                        CtrlSumAccountCaption := '';
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetSepaB2B);
+                                        IF SplittSEPAB2B THEN
+                                           PaymentHeader.SETRANGE("Mandate Status",SeqTp[Number-7]);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        IF PaymentHeader.FINDSET(FALSE,FALSE) THEN BEGIN
+                                          PmtType.GET(PaymentHeader."Payment Type Code");
+                                          FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                          IF SplittSEPAB2B THEN
+                                            FileName := COPYSTR(FileName,1,STRLEN(FileName)-4) + '_' + SeqTp[Number-7] + '.xml';
+                                          WHILE STRPOS(FileName,'\') > 0 DO
+                                            FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                          REPEAT
+                                            PaymentHeader.CALCFIELDS("Payment Amount");
+                                            Totals[1] := Totals[1] + 1;
+                                            Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                          UNTIL PaymentHeader.NEXT = 0;
+                                        END ELSE BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                     12,13,14,15 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetSepaCor1,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        IF Number = 12 THEN
+                                          SplittSEPACor1 := SplittSEPA(PmtTools.GetSepaCor1)
+                                        ELSE
+                                          IF NOT SplittSEPACor1 THEN
+                                            CurrReport.SKIP;
+                                        PaymentType := Text003;
+                                        BankIDCaption := Text011;
+                                        BankAccountCaption := Text012;
+                                        ExecutionDatePrint := "Payment Proposal"."Execution Date";
+                                        BankID := BankAccount."SWIFT Code";
+                                        BankAccountID := PmtTools.PrintIBANInBlocks(BankAccount.IBAN);
+                                        CtrlSumBankCaption := '';
+                                        CtrlSumAccountCaption := '';
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetSepaCor1);
+                                        IF SplittSEPACor1 THEN
+                                           PaymentHeader.SETRANGE("Mandate Status",SeqTp[Number-11]);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        IF PaymentHeader.FINDSET(FALSE,FALSE) THEN BEGIN
+                                          PmtType.GET(PaymentHeader."Payment Type Code");
+                                          FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                          IF SplittSEPACor1 THEN
+                                            FileName := COPYSTR(FileName,1,STRLEN(FileName)-4) + '_' + SeqTp[Number-11] + '.xml';
+                                          WHILE STRPOS(FileName,'\') > 0 DO
+                                            FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                          REPEAT
+                                            PaymentHeader.CALCFIELDS("Payment Amount");
+                                            Totals[1] := Totals[1] + 1;
+                                            Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                          UNTIL PaymentHeader.NEXT = 0;
+                                        END ELSE BEGIN
+                                          CurrReport.SKIP;
+                                        END;
+                                      END;
+                                    16 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetSepaUrgent,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        PaymentType := Text002;
+                                        BankIDCaption := Text011;
+                                        BankAccountCaption := Text012;
+                                        ExecutionDatePrint := "Payment Proposal"."Execution Date";
+                                        BankID := BankAccount."SWIFT Code";
+                                        BankAccountID := PmtTools.PrintIBANInBlocks(BankAccount.IBAN);
+                                        CtrlSumBankCaption := '';
+                                        CtrlSumAccountCaption := '';
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetSepaUrgent);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        PaymentHeader.FINDSET(FALSE,FALSE);
+                                        PmtType.GET(PaymentHeader."Payment Type Code");
+                                        FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                        WHILE STRPOS(FileName,'\') > 0 DO
+                                          FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                        REPEAT
+                                          PaymentHeader.CALCFIELDS("Payment Amount");
+                                          Totals[1] := Totals[1] + 1;
+                                          Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                        UNTIL PaymentHeader.NEXT = 0;
+                                      END;
+                                    17 :
+                                      BEGIN
+                                        IF PmtType.PaymentTotalTypeCode(PmtTools.GetISOPMT,"Payment Proposal"."Journal Template Name","Payment Proposal"."Journal Batch Name") = 0 THEN
+                                          CurrReport.SKIP;
+                                        PaymentType := Text002;
+                                        BankIDCaption := Text011;
+                                        BankAccountCaption := Text012;
+                                        ExecutionDatePrint := "Payment Proposal"."Execution Date";
+                                        BankID := BankAccount."SWIFT Code";
+                                        BankAccountID := PmtTools.PrintIBANInBlocks(BankAccount.IBAN);
+                                        CtrlSumBankCaption := '';
+                                        CtrlSumAccountCaption := '';
+                                        PaymentHeader.RESET;
+                                        PaymentHeader.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+                                        PaymentHeader.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+                                        PaymentHeader.SETRANGE("Payment Type Code",PmtTools.GetISOPMT);
+                                        PaymentHeader.SETFILTER("Payment Amount",'<>0');
+                                        PaymentHeader.FINDSET(FALSE,FALSE);
+                                        PmtType.GET(PaymentHeader."Payment Type Code");
+                                        FileName := PmtTools.GetFileName(BankAccount,PmtType,PaymentHeader."Gen. Journal Batch",'');
+                                        WHILE STRPOS(FileName,'\') > 0 DO
+                                          FileName := COPYSTR(FileName,STRPOS(FileName,'\') + 1);
+                                        REPEAT
+                                          PaymentHeader.CALCFIELDS("Payment Amount");
+                                          Totals[1] := Totals[1] + 1;
+                                          Totals[2] := Totals[2] + ABS(PaymentHeader."Payment Amount");
+                                        UNTIL PaymentHeader.NEXT = 0;
+                                      END;
+                                  END;
+                                END;
+                                 }
+
+    { 5157842;2;Column  ;Totals_3_           ;
+               DecimalPlaces=0:0;
+               SourceExpr=Totals[3] }
+
+    { 5157843;2;Column  ;Totals_4_           ;
+               DecimalPlaces=0:0;
+               SourceExpr=Totals[4] }
+
+    { 5157844;2;Column  ;Totals_2_           ;
+               SourceExpr=Totals[2] }
+
+    { 5157846;2;Column  ;Totals_1_           ;
+               DecimalPlaces=0:0;
+               SourceExpr=Totals[1] }
+
+    { 5157847;2;Column  ;BankAccountID       ;
+               SourceExpr=BankAccountID }
+
+    { 5157848;2;Column  ;BankID              ;
+               SourceExpr=BankID }
+
+    { 5157851;2;Column  ;TODAY               ;
+               SourceExpr=FORMAT(TODAY,0,'<Day,2>-<Month,2>-<Year,2>') }
+
+    { 5157853;2;Column  ;CompanyInfo_Name    ;
+               SourceExpr=CompanyInfo.Name }
+
+    { 5157855;2;Column  ;USERID              ;
+               SourceExpr=USERID }
+
+    { 5157859;2;Column  ;BankAddr_8_         ;
+               SourceExpr=BankAddr[8] }
+
+    { 5157860;2;Column  ;BankAddr_7_         ;
+               SourceExpr=BankAddr[7] }
+
+    { 5157861;2;Column  ;BankAddr_6_         ;
+               SourceExpr=BankAddr[6] }
+
+    { 5157862;2;Column  ;BankAddr_5_         ;
+               SourceExpr=BankAddr[5] }
+
+    { 5157863;2;Column  ;BankAddr_4_         ;
+               SourceExpr=BankAddr[4] }
+
+    { 5157864;2;Column  ;BankAddr_3_         ;
+               SourceExpr=BankAddr[3] }
+
+    { 5157865;2;Column  ;BankAddr_2_         ;
+               SourceExpr=BankAddr[2] }
+
+    { 5157866;2;Column  ;BankAddr_1_         ;
+               SourceExpr=BankAddr[1] }
+
+    { 5157867;2;Column  ;PaymentType         ;
+               SourceExpr=PaymentType }
+
+    { 5157868;2;Column  ;FileName            ;
+               SourceExpr=FileName }
+
+    { 5157869;2;Column  ;Text005_________CurrencyCode;
+               SourceExpr=Text005 + ' ' + CurrencyCode }
+
+    { 5157870;2;Column  ;BankIDCaption       ;
+               SourceExpr=BankIDCaption }
+
+    { 5157871;2;Column  ;BankAccountCaption  ;
+               SourceExpr=BankAccountCaption }
+
+    { 5157872;2;Column  ;CtrlSumAccountCaption;
+               SourceExpr=CtrlSumAccountCaption }
+
+    { 5157873;2;Column  ;CtrlSumBankCaption  ;
+               SourceExpr=CtrlSumBankCaption }
+
+    { 5157802;2;Column  ;Integer_Number      ;
+               SourceExpr=Number }
+
+    { 5157813;2;Column  ;EmptyStringCaption  ;
+               SourceExpr=EmptyStringCaptionLbl }
+
+    { 5157839;2;Column  ;EmptyStringCaption_Control5157839;
+               SourceExpr=EmptyStringCaption_Control5157839Lbl }
+
+    { 5157840;2;Column  ;Ort___DatumCaption  ;
+               SourceExpr=Ort___DatumCaptionLbl }
+
+    { 5157841;2;Column  ;UnterschriftCaption ;
+               SourceExpr=UnterschriftCaptionLbl }
+
+    { 5157845;2;Column  ;Anzahl_SätzeCaption ;
+               SourceExpr=Anzahl_SätzeCaptionLbl }
+
+    { 5157849;2;Column  ;Belastetes_Konto___Beauftragtes_KreditinstitutCaption;
+               SourceExpr=Belastetes_Konto___Beauftragtes_KreditinstitutCaptionLbl }
+
+    { 5157850;2;Column  ;ErstellungsdatumCaption;
+               SourceExpr=ErstellungsdatumCaptionLbl }
+
+    { 5157804;2;Column  ;ExecutionDate       ;
+               SourceExpr=FORMAT(ExecutionDatePrint ,0,'<Day,2>-<Month,2>-<Year,2>') }
+
+    { 5157803;2;Column  ;ExecutionDateLbl    ;
+               SourceExpr=ExecutionDateLbl }
+
+    { 5157852;2;Column  ;KundennameCaption   ;
+               SourceExpr=KundennameCaptionLbl }
+
+    { 5157854;2;Column  ;BenutzernameCaption ;
+               SourceExpr=BenutzernameCaptionLbl }
+
+    { 5157856;2;Column  ;DateinameCaption    ;
+               SourceExpr=DateinameCaptionLbl }
+
+    { 5157857;2;Column  ;Belegloser_DatenträgeraustauschCaption;
+               SourceExpr=Belegloser_DatenträgeraustauschCaptionLbl }
+
+    { 5157858;2;Column  ;BegleitzettelCaption;
+               SourceExpr=BegleitzettelCaptionLbl }
+
+    { 5157811;2;Column  ;HashLbl             ;
+               SourceExpr=HashLbl }
+
+    { 5157814;2;Column  ;HashValue           ;
+               SourceExpr=HashValue }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Begleitzettel;
+                 ENU=Payment Bank Advice];
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157802 : Record 98;
+      PmtSetup@5157814 : Record 5157892;
+      CompanyInfo@5157813 : Record 79;
+      BankAccount@5157832 : Record 270;
+      PaymentHeader@5157803 : Record 5157896;
+      FormatAddr@5157810 : Codeunit 365;
+      PmtTools@5157807 : Codeunit 5157892;
+      CurrencyCode@5157826 : Code[10];
+      Text001@5157821 : TextConst 'DEU=Der Status darf nicht kleiner als "Bezahlt" sein.;ENU=Posting State must not be lower than "Payment Done".';
+      Text002@5157823 : TextConst 'DEU=Überweisung;ENU=Credit Memo';
+      Text003@5157824 : TextConst 'DEU=Lastschrift;ENU=Debit Item';
+      Text004@5157825 : TextConst 'DEU=EUR;ENU=EUR';
+      Text005@5157822 : TextConst 'DEU="Gesamtsumme in ";ENU="Total in "';
+      DummyStr@5157817 : Code[20];
+      DummyInt@5157818 : BigInteger;
+      Totals@5157830 : ARRAY [4] OF Decimal;
+      PaymentType@5157815 : Text[30];
+      BankAddr@5157827 : ARRAY [8] OF Text[90];
+      FileName@5157808 : Text[1024];
+      BankIDCaption@5157806 : Text[30];
+      BankAccountCaption@5157809 : Text[30];
+      BankID@5157812 : Text[30];
+      BankAccountID@5157816 : Text[30];
+      CtrlSumBankCaption@5157819 : Text[30];
+      CtrlSumAccountCaption@5157820 : Text[30];
+      Text009@5157829 : TextConst 'DEU=BLZ;ENU=Bank Code';
+      Text010@5157831 : TextConst 'DEU=Kontonummer;ENU=Account No.';
+      Text011@5157833 : TextConst 'DEU=BIC;ENU=BIC';
+      Text012@5157834 : TextConst 'DEU=IBAN;ENU=IBAN';
+      Text013@5157835 : TextConst 'DEU=Kontrollsumme;ENU=Control Amount';
+      PmtType@5157804 : Record 5157893;
+      EmptyStringCaptionLbl@5389 : TextConst 'DEU=.....................................................................................................;ENU=.....................................................................................................';
+      EmptyStringCaption_Control5157839Lbl@9605 : TextConst 'DEU=.......................................................................................;ENU=.......................................................................................';
+      Ort___DatumCaptionLbl@3208 : TextConst 'DEU=Ort / Datum;ENU=City / Date';
+      UnterschriftCaptionLbl@2638 : TextConst 'DEU=Unterschrift;ENU=Signature';
+      "Anzahl_SätzeCaptionLbl"@6418 : TextConst 'DEU=Anzahl Sätze;ENU=No. of Records';
+      Belastetes_Konto___Beauftragtes_KreditinstitutCaptionLbl@2035 : TextConst 'DEU=Belastetes Konto / Beauftragtes Kreditinstitut;ENU=Loaded Account / Ordered Bank';
+      ErstellungsdatumCaptionLbl@6799 : TextConst 'DEU=Erstellungsdatum;ENU=Creation Date';
+      KundennameCaptionLbl@9059 : TextConst 'DEU=Kundenname;ENU=Customer Name';
+      BenutzernameCaptionLbl@8890 : TextConst 'DEU=Benutzername;ENU=Username';
+      DateinameCaptionLbl@2850 : TextConst 'DEU=Dateiname;ENU=Filename';
+      "Belegloser_DatenträgeraustauschCaptionLbl"@6455 : TextConst 'DEU=Belegloser Datenträgeraustausch;ENU=Data Carrier Exchange';
+      BegleitzettelCaptionLbl@1236 : TextConst 'DEU=Begleitzettel;ENU=Accompanied Letter';
+      ExecutionDateLbl@5157805 : TextConst 'DEU=Ausführungsdatum des Zahlungsvorschlages;ENU=Execution Date';
+      ExecutionDatePrint@5157811 : Date;
+      HashLbl@5157842 : TextConst 'DEU=SHA Verschlüsselungswert';
+      HashValueActive@5157839 : Boolean INDATASET;
+      HashValue@5157840 : Text[100] INDATASET;
+      OPplusPaymentSetup@5157841 : Record 5157892;
+      SplittSEPADD@5157828 : Boolean;
+      SplittSEPAB2B@5157836 : Boolean;
+      SplittSEPACor1@5157837 : Boolean;
+      SeqTp@5157838 : ARRAY [4] OF Text[30];
+
+    PROCEDURE SplittSEPA@5157802(PmtType@5157802 : Code[10]) : Boolean;
+    VAR
+      PmtHead@5157803 : Record 5157896;
+      SchemaOrdrBank@5157808 : Record 5157912;
+      PmtHeaderMappedCountryCode@5157805 : Code[10];
+      SchemaOrdrBankFound@5157807 : Boolean;
+    BEGIN
+      PmtHead.RESET;
+      PmtHead.SETRANGE("Gen. Journal Template","Payment Proposal"."Journal Template Name");
+      PmtHead.SETRANGE("Gen. Journal Batch","Payment Proposal"."Journal Batch Name");
+      PmtHead.SETRANGE("Payment Type Code",PmtType);
+      PmtHead.SETFILTER("Payment Amount",'<>0');
+
+      // Use last PmtHead, like in Clearing DD
+      IF PmtHead.FINDLAST THEN BEGIN
+        PmtSetup.GET;
+        PmtHeaderMappedCountryCode := PmtSetup.GetPmtCountryReverse(PmtHead."Orderer Country/Region Code",FALSE);
+
+        SchemaOrdrBankFound := SchemaOrdrBank.GET(
+          PmtHead."Bal. Account No.",PmtHead."Payment Type Code",PmtHeaderMappedCountryCode);
+        IF NOT SchemaOrdrBankFound THEN
+          SchemaOrdrBankFound := SchemaOrdrBank.GET(PmtHead."Bal. Account No.",PmtHead."Payment Type Code",'');
+
+        IF SchemaOrdrBankFound AND (SchemaOrdrBank.SepaFilePerBatch > 0) THEN BEGIN
+          IF SchemaOrdrBank.SepaFilePerBatch = SchemaOrdrBank.SepaFilePerBatch::Yes THEN
+            EXIT(TRUE);
+        END ELSE BEGIN
+          IF PmtSetup.SepaFilePerBatch THEN
+            EXIT(TRUE);
+        END;
+      END;
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+    <?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns:cl="http://schemas.microsoft.com/sqlserver/reporting/2010/01/componentdefinition" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2010/01/reportdefinition">
+  <AutoRefresh>0</AutoRefresh>
+  <DataSources>
+    <DataSource Name="DataSource">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+      <rd:SecurityType>None</rd:SecurityType>
+      <rd:DataSourceID>bc7cdf33-6ab0-4ea9-8ed8-c725aecea9f1</rd:DataSourceID>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="DataSet_Result">
+      <Query>
+        <DataSourceName>DataSource</DataSourceName>
+        <CommandText />
+      </Query>
+      <Fields>
+        <Field Name="Payment_Proposal_Journal_Template_Name">
+          <DataField>Payment_Proposal_Journal_Template_Name</DataField>
+        </Field>
+        <Field Name="Payment_Proposal_Journal_Batch_Name">
+          <DataField>Payment_Proposal_Journal_Batch_Name</DataField>
+        </Field>
+        <Field Name="PmtTypeCode">
+          <DataField>PmtTypeCode</DataField>
+        </Field>
+        <Field Name="GetSepaDD">
+          <DataField>GetSepaDD</DataField>
+        </Field>
+        <Field Name="GetSepa">
+          <DataField>GetSepa</DataField>
+        </Field>
+        <Field Name="GetSepaB2B">
+          <DataField>GetSepaB2B</DataField>
+        </Field>
+        <Field Name="GetSepaCor1">
+          <DataField>GetSepaCor1</DataField>
+        </Field>
+        <Field Name="GetSepaUrgent">
+          <DataField>GetSepaUrgent</DataField>
+        </Field>
+        <Field Name="HashValueActive">
+          <DataField>HashValueActive</DataField>
+        </Field>
+        <Field Name="Totals_3_">
+          <DataField>Totals_3_</DataField>
+        </Field>
+        <Field Name="Totals_3_Format">
+          <DataField>Totals_3_Format</DataField>
+        </Field>
+        <Field Name="Totals_4_">
+          <DataField>Totals_4_</DataField>
+        </Field>
+        <Field Name="Totals_4_Format">
+          <DataField>Totals_4_Format</DataField>
+        </Field>
+        <Field Name="Totals_2_">
+          <DataField>Totals_2_</DataField>
+        </Field>
+        <Field Name="Totals_2_Format">
+          <DataField>Totals_2_Format</DataField>
+        </Field>
+        <Field Name="Totals_1_">
+          <DataField>Totals_1_</DataField>
+        </Field>
+        <Field Name="Totals_1_Format">
+          <DataField>Totals_1_Format</DataField>
+        </Field>
+        <Field Name="BankAccountID">
+          <DataField>BankAccountID</DataField>
+        </Field>
+        <Field Name="BankID">
+          <DataField>BankID</DataField>
+        </Field>
+        <Field Name="TODAY">
+          <DataField>TODAY</DataField>
+        </Field>
+        <Field Name="CompanyInfo_Name">
+          <DataField>CompanyInfo_Name</DataField>
+        </Field>
+        <Field Name="USERID">
+          <DataField>USERID</DataField>
+        </Field>
+        <Field Name="BankAddr_8_">
+          <DataField>BankAddr_8_</DataField>
+        </Field>
+        <Field Name="BankAddr_7_">
+          <DataField>BankAddr_7_</DataField>
+        </Field>
+        <Field Name="BankAddr_6_">
+          <DataField>BankAddr_6_</DataField>
+        </Field>
+        <Field Name="BankAddr_5_">
+          <DataField>BankAddr_5_</DataField>
+        </Field>
+        <Field Name="BankAddr_4_">
+          <DataField>BankAddr_4_</DataField>
+        </Field>
+        <Field Name="BankAddr_3_">
+          <DataField>BankAddr_3_</DataField>
+        </Field>
+        <Field Name="BankAddr_2_">
+          <DataField>BankAddr_2_</DataField>
+        </Field>
+        <Field Name="BankAddr_1_">
+          <DataField>BankAddr_1_</DataField>
+        </Field>
+        <Field Name="PaymentType">
+          <DataField>PaymentType</DataField>
+        </Field>
+        <Field Name="FileName">
+          <DataField>FileName</DataField>
+        </Field>
+        <Field Name="Text005_________CurrencyCode">
+          <DataField>Text005_________CurrencyCode</DataField>
+        </Field>
+        <Field Name="BankIDCaption">
+          <DataField>BankIDCaption</DataField>
+        </Field>
+        <Field Name="BankAccountCaption">
+          <DataField>BankAccountCaption</DataField>
+        </Field>
+        <Field Name="CtrlSumAccountCaption">
+          <DataField>CtrlSumAccountCaption</DataField>
+        </Field>
+        <Field Name="CtrlSumBankCaption">
+          <DataField>CtrlSumBankCaption</DataField>
+        </Field>
+        <Field Name="Integer_Number">
+          <DataField>Integer_Number</DataField>
+        </Field>
+        <Field Name="EmptyStringCaption">
+          <DataField>EmptyStringCaption</DataField>
+        </Field>
+        <Field Name="EmptyStringCaption_Control5157839">
+          <DataField>EmptyStringCaption_Control5157839</DataField>
+        </Field>
+        <Field Name="Ort___DatumCaption">
+          <DataField>Ort___DatumCaption</DataField>
+        </Field>
+        <Field Name="UnterschriftCaption">
+          <DataField>UnterschriftCaption</DataField>
+        </Field>
+        <Field Name="Anzahl_SätzeCaption">
+          <DataField>Anzahl_SätzeCaption</DataField>
+        </Field>
+        <Field Name="Belastetes_Konto___Beauftragtes_KreditinstitutCaption">
+          <DataField>Belastetes_Konto___Beauftragtes_KreditinstitutCaption</DataField>
+        </Field>
+        <Field Name="ErstellungsdatumCaption">
+          <DataField>ErstellungsdatumCaption</DataField>
+        </Field>
+        <Field Name="ExecutionDate">
+          <DataField>ExecutionDate</DataField>
+        </Field>
+        <Field Name="ExecutionDateLbl">
+          <DataField>ExecutionDateLbl</DataField>
+        </Field>
+        <Field Name="KundennameCaption">
+          <DataField>KundennameCaption</DataField>
+        </Field>
+        <Field Name="BenutzernameCaption">
+          <DataField>BenutzernameCaption</DataField>
+        </Field>
+        <Field Name="DateinameCaption">
+          <DataField>DateinameCaption</DataField>
+        </Field>
+        <Field Name="Belegloser_DatenträgeraustauschCaption">
+          <DataField>Belegloser_DatenträgeraustauschCaption</DataField>
+        </Field>
+        <Field Name="BegleitzettelCaption">
+          <DataField>BegleitzettelCaption</DataField>
+        </Field>
+        <Field Name="HashLbl">
+          <DataField>HashLbl</DataField>
+        </Field>
+        <Field Name="HashValue">
+          <DataField>HashValue</DataField>
+        </Field>
+      </Fields>
+      <rd:DataSetInfo>
+        <rd:DataSetName>DataSet</rd:DataSetName>
+        <rd:SchemaPath>Report.xsd</rd:SchemaPath>
+        <rd:TableName>Result</rd:TableName>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <ReportSections>
+    <ReportSection>
+      <Body>
+        <ReportItems>
+          <Tablix Name="Table1">
+            <TablixBody>
+              <TablixColumns>
+                <TablixColumn>
+                  <Width>7.93651cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>8.54525cm</Width>
+                </TablixColumn>
+              </TablixColumns>
+              <TablixRows>
+                <TablixRow>
+                  <Height>0.63492cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox2">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox2</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox3">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox3</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_1_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Integer_Number">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Integer_Number.Value</Value>
+                                  <Style>
+                                    <FontSize>7pt</FontSize>
+                                    <Color>#ffff00</Color>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Visibility>
+                            <Hidden>true</Hidden>
+                          </Visibility>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_2_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_2_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox12">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_3_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_3_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox15">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_4_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_4_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox18">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_5_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_5_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox111">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_6_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_6_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox114">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_7_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_7_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox117">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.45001cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAddr_8_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAddr_8_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox120">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox9">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox9</rd:DefaultName>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BegleitzettelCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BegleitzettelCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox126">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Belegloser_DatenträgeraustauschCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Belegloser_DatenträgeraustauschCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1.3cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox129">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="PaymentType">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!PaymentType.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DateinameCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!DateinameCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="FileName">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!FileName.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.97034cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="DateinameCaption2">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!HashLbl.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="FileName2">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!HashValue.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BenutzernameCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BenutzernameCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="USERID">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!USERID.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="KundennameCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!KundennameCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CompanyInfo_Name">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!CompanyInfo_Name.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="ErstellungsdatumCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!ErstellungsdatumCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TODAY">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!TODAY.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>d</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox5">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!ExecutionDateLbl.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox5</rd:DefaultName>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Textbox8">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!ExecutionDate.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>Textbox8</rd:DefaultName>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Belastetes_Konto___Beauftragtes_KreditinstitutCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Belastetes_Konto___Beauftragtes_KreditinstitutCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="TextBox142">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankIDCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankIDCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>20pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankID">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankID.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAccountCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAccountCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>20pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="BankAccountID">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!BankAccountID.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Anzahl_SätzeCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Anzahl_SätzeCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Totals_1_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Totals_1_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>=Fields!Totals_1_Format.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Text005_________CurrencyCode">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Text005_________CurrencyCode.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Totals_2_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Totals_2_.Value</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                    <Format>=Fields!Totals_2_Format.Value</Format>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CtrlSumAccountCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!CtrlSumAccountCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Totals_3_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Totals_3_.Value)</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>1cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="CtrlSumBankCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!CtrlSumBankCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Totals_4_">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Code.BlankZero(Fields!Totals_4_.Value)</Value>
+                                  <Style>
+                                    <FontSize>9pt</FontSize>
+                                    <FontWeight>Bold</FontWeight>
+                                  </Style>
+                                </TextRun>
+                              </TextRuns>
+                              <Style>
+                                <TextAlign>Left</TextAlign>
+                              </Style>
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.95237cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="Ort___DatumCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!Ort___DatumCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox1">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Dotted</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.95237cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="UnterschriftCaption">
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto">=Fields!UnterschriftCaption.Value</Value>
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <VerticalAlign>Bottom</VerticalAlign>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox4">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <Style>
+                            <BottomBorder>
+                              <Style>Dotted</Style>
+                            </BottomBorder>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+                <TablixRow>
+                  <Height>0.63492cm</Height>
+                  <TablixCells>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox6">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox6</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                    <TablixCell>
+                      <CellContents>
+                        <Textbox Name="textbox7">
+                          <CanGrow>true</CanGrow>
+                          <KeepTogether>true</KeepTogether>
+                          <Paragraphs>
+                            <Paragraph>
+                              <TextRuns>
+                                <TextRun>
+                                  <Value EvaluationMode="Auto" />
+                                  <Style />
+                                </TextRun>
+                              </TextRuns>
+                              <Style />
+                            </Paragraph>
+                          </Paragraphs>
+                          <rd:DefaultName>textbox7</rd:DefaultName>
+                          <Style>
+                            <PaddingLeft>2pt</PaddingLeft>
+                            <PaddingRight>2pt</PaddingRight>
+                            <PaddingTop>2pt</PaddingTop>
+                            <PaddingBottom>2pt</PaddingBottom>
+                          </Style>
+                        </Textbox>
+                      </CellContents>
+                    </TablixCell>
+                  </TablixCells>
+                </TablixRow>
+              </TablixRows>
+            </TablixBody>
+            <TablixColumnHierarchy>
+              <TablixMembers>
+                <TablixMember />
+                <TablixMember />
+              </TablixMembers>
+            </TablixColumnHierarchy>
+            <TablixRowHierarchy>
+              <TablixMembers>
+                <TablixMember>
+                  <Group Name="Table1_Group1">
+                    <GroupExpressions>
+                      <GroupExpression>=Fields!Integer_Number.Value</GroupExpression>
+                    </GroupExpressions>
+                    <PageBreak>
+                      <BreakLocation>End</BreakLocation>
+                    </PageBreak>
+                  </Group>
+                  <TablixMembers>
+                    <TablixMember>
+                      <KeepWithGroup>After</KeepWithGroup>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                    <TablixMember>
+                      <Group Name="Table1_Details_Group">
+                        <DataElementName>Detail</DataElementName>
+                      </Group>
+                      <TablixMembers>
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember>
+                          <Visibility>
+                            <Hidden>=NOT Fields!HashValueActive.Value</Hidden>
+                          </Visibility>
+                        </TablixMember>
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember>
+                          <Visibility>
+                            <Hidden>=IIf(Fields!PmtTypeCode.Value =  Fields!GetSepa.Value or 
+     Fields!PmtTypeCode.Value =  Fields!GetSepaDD.Value or 
+     Fields!PmtTypeCode.Value = Fields!GetSepaB2B.Value or 
+        Fields!PmtTypeCode.Value = Fields!GetSepaCor1.Value or 
+    Fields!PmtTypeCode.Value = Fields!GetSepaUrgent.Value,false,true)</Hidden>
+                          </Visibility>
+                        </TablixMember>
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                        <TablixMember />
+                      </TablixMembers>
+                      <DataElementName>Detail_Collection</DataElementName>
+                      <DataElementOutput>Output</DataElementOutput>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                    <TablixMember>
+                      <KeepWithGroup>Before</KeepWithGroup>
+                      <KeepTogether>true</KeepTogether>
+                    </TablixMember>
+                  </TablixMembers>
+                </TablixMember>
+              </TablixMembers>
+            </TablixRowHierarchy>
+            <DataSetName>DataSet_Result</DataSetName>
+            <Height>23.045cm</Height>
+            <Width>16.48176cm</Width>
+            <Style />
+          </Tablix>
+        </ReportItems>
+        <Height>23.30958cm</Height>
+        <Style />
+      </Body>
+      <Width>16.48176cm</Width>
+      <Page>
+        <PageHeight>29.7cm</PageHeight>
+        <PageWidth>22.45cm</PageWidth>
+        <LeftMargin>2.1cm</LeftMargin>
+        <TopMargin>2cm</TopMargin>
+        <BottomMargin>2cm</BottomMargin>
+        <Style />
+      </Page>
+    </ReportSection>
+  </ReportSections>
+  <Code>Public Function BlankZero(ByVal Value As Decimal)
+    if Value = 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankPos(ByVal Value As Decimal)
+    if Value &gt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankZeroAndPos(ByVal Value As Decimal)
+    if Value &gt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNeg(ByVal Value As Decimal)
+    if Value &lt; 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+
+Public Function BlankNegAndZero(ByVal Value As Decimal)
+    if Value &lt;= 0 then
+        Return ""
+    end if
+    Return Value
+End Function
+</Code>
+  <Language>=User!Language</Language>
+  <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
+  <rd:ReportUnitType>Cm</rd:ReportUnitType>
+  <rd:ReportID>841a4ab8-49d0-43d3-95d3-1778d0726ae1</rd:ReportID>
+</Report>
+    END_OF_RDLDATA
+  }
+}
+

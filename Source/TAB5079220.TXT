@@ -1,0 +1,456 @@
+﻿OBJECT Table 5079220 EAN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=23.02.17;
+    Time=10:03:08;
+    Version List=FN10.03,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code,Item No.;
+    OnInsert=BEGIN
+               IF (Code = '') OR (STRLEN(Code) < 13) THEN
+                 CreateNewEAN();
+             END;
+
+    OnModify=BEGIN
+               "Transfer To Cash Reg." := FALSE;
+             END;
+
+    OnDelete=VAR
+               FashCheckMgt_GC@5079201 : Codeunit 5079310;
+               RecRefToCheck_GTR@5079200 : RecordRef;
+             BEGIN
+               // BEDAV THK 29.01.16...
+               RecRefToCheck_GTR.GETTABLE(Rec);
+               FashCheckMgt_GC.CheckDelete(RecRefToCheck_GTR);
+               // ...BEDAV THK 29.01.16
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079203_G);
+             END;
+
+    CaptionML=[DEU=EAN;
+               ENU=EAN];
+    LookupPageID=Page5079221;
+    DrillDownPageID=Page5079221;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;OnValidate=BEGIN
+                                                                IF Code = '' THEN BEGIN
+                                                                  FashSetup_GT.GET;
+                                                                  FashSetup_GT.TESTFIELD(FashSetup_GT."EAN Codes");
+                                                                  NoSeriesMgmt_GC.InitSeries(FashSetup_GT."EAN Codes",xRec."Vendor Item No.",0D,Code,"Vendor Item No.");
+                                                                END;
+
+                                                                IF STRLEN(Code) <> 12 THEN
+                                                                  ERROR(Text5079201_G)
+                                                                ELSE
+                                                                  CreateNewEAN();
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=BEGIN
+                                                                GetItem;
+
+                                                                "Item Category Code" := Item_GT."Item Category Code";
+                                                                "Vendor No." := Item_GT."Vendor No.";
+                                                                "Vendor Item No." := Item_GT."Vendor Item No.";
+                                                                Description := Item_GT.Description;
+                                                                Season := Item_GT.Season;
+                                                                "Unit Cost (LCY)" := Item_GT."Standard Cost";
+                                                                Brand := Item_GT.Brand;
+                                                                IF Item_GT."Price Includes VAT" THEN
+                                                                  "Gross Sales Price (LCY)" := Item_GT."Unit Price";
+
+                                                                // BEDAV USC 14.10.15...
+                                                                ColoursAssigned_GT.SETRANGE("Item No.","Item No.");
+                                                                IF ColoursAssigned_GT.FIND('-') AND (ColoursAssigned_GT.NEXT = 0) THEN BEGIN
+                                                                  "Colour Code" := ColoursAssigned_GT."Colour Code";
+                                                                  "Statistic Colour Code" := ColoursAssigned_GT."Statistic Colour Code";
+                                                                END;
+                                                                // ...BEDAV USC 14.10.15
+
+                                                                SizeRunsAssigned_GT.SETRANGE("Item No.","Item No.");
+                                                                IF SizeRunsAssigned_GT.FIND('-') AND (SizeRunsAssigned_GT.NEXT = 0) THEN
+                                                                  "Size Run" := SizeRunsAssigned_GT."Size Run";
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 3   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant@1000 : Record 5401;
+                                                                ColoursAssigned_LT@5079200 : Record 5079216;
+                                                              BEGIN
+                                                                IF "Variant Code" <> '' THEN
+                                                                  ItemVariant.GET("Item No.","Variant Code");
+
+                                                                "Size Run" := ItemVariant."Size Run";
+                                                                Size := ItemVariant.Size;
+
+                                                                // BEDAV USC 30.07.15...
+                                                                ColoursAssigned_LT.RESET;
+                                                                ColoursAssigned_LT.SETRANGE("Item No.",ItemVariant."Item No.");
+                                                                ColoursAssigned_LT.SETRANGE("Colour Code",ItemVariant.Colour);
+                                                                IF ColoursAssigned_LT.FINDFIRST THEN BEGIN
+                                                                  "Colour Code" := ColoursAssigned_LT."Colour Code";  // BEDAV USC 14.10.15
+                                                                  "Statistic Colour Code" := ColoursAssigned_LT."Statistic Colour Code";  // BEDAV USC 14.10.15
+                                                                END;
+                                                                // ...BEDAV USC 30.07.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 4   ;   ;Unit of Measure Code;Code10        ;TableRelation="Item Unit of Measure".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                IF "Item No." <> '' THEN
+                                                                  GetItemUnitOfMeasure;
+                                                              END;
+
+                                                   CaptionML=[DEU=Einheitencode;
+                                                              ENU=Unit of Measure Code] }
+    { 5   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 6   ;   ;EAN Type            ;Option        ;CaptionML=[DEU=EAN Art;
+                                                              ENU=EAN Type];
+                                                   OptionCaptionML=[DEU=Artikelvariante,Lot;
+                                                                    ENU=Item Variant,Lot];
+                                                   OptionString=Item Variant,Lot;
+                                                   Editable=No }
+    { 7   ;   ;Lot Code            ;Code10        ;TableRelation="Lot Header"."Lot Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Lotcode;
+                                                              ENU=Lot Code] }
+    { 10  ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 11  ;   ;Product Group Code  ;Code10        ;TableRelation="Product Group".Code WHERE (Item Category Code=FIELD(Item Category Code));
+                                                   CaptionML=[DEU=Produktgruppencode;
+                                                              ENU=Product Group Code] }
+    { 12  ;   ;Size Run            ;Code10        ;TableRelation=IF (Item No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.))
+                                                                 ELSE IF (Item No.=FILTER(='')) "Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 13  ;   ;Size                ;Code10        ;TableRelation=IF (Size Run=FILTER(<>'')) "Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run))
+                                                                 ELSE IF (Size Run=FILTER(='')) "Sizes Total".Code;
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 15  ;   ;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saisoncode;
+                                                              ENU=Season Code] }
+    { 16  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=USC 11.06.14 Text30 => Text50 }
+    { 17  ;   ;Colour Code         ;Code35        ;TableRelation=Colour;
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=USC 14.10.15 }
+    { 18  ;   ;Statistic Colour Code;Code10       ;TableRelation="Statistic Colour";
+                                                   CaptionML=[DEU=Statistikfarbcode;
+                                                              ENU=Statistic Colour Code];
+                                                   Description=USC 14.10.15 }
+    { 20  ;   ;Vendor Item No.     ;Code35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.];
+                                                   Description=Fashion Code20 -> Code35 }
+    { 21  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 22  ;   ;Vendor Colour       ;Code35        ;TableRelation="Vendor Colour";
+                                                   OnValidate=VAR
+                                                                VendorColourAss_LT@5079200 : Record 5079217;
+                                                              BEGIN
+                                                                // BEDAV USC 14.10.15 ..
+                                                                IF "Vendor Colour" = '' THEN
+                                                                  "Vendor Colour Desription" := ''
+                                                                ELSE BEGIN
+                                                                  IF VendorColourAss_LT.GET("Item No.","Colour Code","Vendor No.","Vendor Colour") THEN
+                                                                    "Vendor Colour Desription" := VendorColourAss_LT."Vendor Colour Description";
+                                                                END;
+                                                                // .. BEDAV USC 14.10.15
+                                                              END;
+
+                                                   CaptionML=[DEU=Kred.-Farbcode;
+                                                              ENU=Vendor Colour];
+                                                   Description=Fashion Code 10 -> Code 35 }
+    { 23  ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Name];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 24  ;   ;Vendor Size Run     ;Code10        ;CaptionML=[DEU=Kred.-Größengang Code;
+                                                              ENU=Vendor Size Run] }
+    { 25  ;   ;Vendor Size         ;Code10        ;CaptionML=[DEU=Kred.-Größe;
+                                                              ENU=Vendor Size] }
+    { 26  ;   ;Vendor Colour Desription;Text50    ;CaptionML=[DEU=Kred.-Farbbeschreibung;
+                                                              ENU=Vendor Colour Desription];
+                                                   Description=USC 14.10.15 Text30 => Text50 }
+    { 30  ;   ;Unit Cost (LCY)     ;Decimal       ;CaptionML=[DEU=Einstandspreis (MW);
+                                                              ENU=Unit Cost (LCY)] }
+    { 31  ;   ;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Gross Sales Amount (LCY)] }
+    { 32  ;   ;Label Price (LCY)   ;Decimal       ;CaptionML=[DEU=Etikettenpreis (MW);
+                                                              ENU=Label Price (LCY)] }
+    { 40  ;   ;First Possible Order Date;Date     ;CaptionML=[DEU=Erster möglicher Bestelltag;
+                                                              ENU=First Possible Order Date] }
+    { 41  ;   ;Last Possible Order Date;Date      ;CaptionML=[DEU=Letzter möglicher Bestelltag;
+                                                              ENU=Last Possible Order Date] }
+    { 42  ;   ;Earliest Shipment Date;Date        ;CaptionML=[DEU=Frühestes Lieferdatum;
+                                                              ENU=Earliest Shipment Date] }
+    { 43  ;   ;Latest Shipment Date;Date          ;CaptionML=[DEU=Spätestes Lieferdatum;
+                                                              ENU=Latest Shipment Date] }
+    { 44  ;   ;Lead Time Calculation;Code20       ;CaptionML=[DEU=Lieferzeit;
+                                                              ENU=Lead Time Calculation] }
+    { 50  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 51  ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 52  ;   ;Transfer To Cash Reg.;Boolean      ;CaptionML=[DEU=An Kasse übertragen;
+                                                              ENU=Transfer To Cash Reg.];
+                                                   Editable=No }
+    { 53  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 54  ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 55  ;   ;Manual EAN-Code     ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Manueller EAN-Code;
+                                                              ENU=Manual EAN-Code] }
+    { 56  ;   ;Label Type          ;Code10        ;TableRelation="Label Type";
+                                                   CaptionML=[DEU=Etikettentyp;
+                                                              ENU=Label Type] }
+    { 60  ;   ;Brand               ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand];
+                                                   Description=USC 30.11.11 Text => Code }
+    { 61  ;   ;FDim1               ;Code20        ;TableRelation="Fashion Dimension 1".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 1;
+                                                              ENU=Fashion Dimension 1 Code];
+                                                   CaptionClass='12,1,1' }
+    { 62  ;   ;FDim2               ;Code20        ;TableRelation="Fashion Dimension 2".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 2;
+                                                              ENU=Fashion Dimension 2 Code];
+                                                   CaptionClass='12,2,1' }
+    { 63  ;   ;FDim3               ;Code20        ;TableRelation="Fashion Dimension 3".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 3;
+                                                              ENU=Fashion Dimension 3 Code];
+                                                   CaptionClass='12,3,1' }
+    { 64  ;   ;FDim4               ;Code20        ;TableRelation="Fashion Dimension 4".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 4;
+                                                              ENU=Fashion Dimension 4 Code];
+                                                   CaptionClass='12,4,1' }
+    { 65  ;   ;FDim5               ;Code20        ;TableRelation="Fashion Dimension 5".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 5;
+                                                              ENU=Fashion Dimension 5 Code];
+                                                   CaptionClass='12,5,1' }
+    { 66  ;   ;FDim6               ;Code20        ;TableRelation="Fashion Dimension 6".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 6;
+                                                              ENU=Fashion Dimension 6 Code];
+                                                   CaptionClass='12,6,1' }
+    { 67  ;   ;FDim7               ;Code20        ;TableRelation="Fashion Dimension 7".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 7;
+                                                              ENU=Fashion Dimension 7 Code];
+                                                   CaptionClass='12,7,1' }
+    { 68  ;   ;FDim8               ;Code20        ;TableRelation="Fashion Dimension 8".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 8;
+                                                              ENU=Fashion Dimension 8 Code];
+                                                   CaptionClass='12,8,1' }
+    { 69  ;   ;FDim9               ;Code20        ;TableRelation="Fashion Dimension 9".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 9;
+                                                              ENU=Fashion Dimension 9 Code];
+                                                   CaptionClass='12,9,1' }
+    { 70  ;   ;FDim10              ;Code20        ;TableRelation="Fashion Dimension 10".Code;
+                                                   CaptionML=[DEU=Fashion Dimensionscode 10;
+                                                              ENU=Fashion Dimension 10 Code];
+                                                   CaptionClass='12,10,1' }
+    { 75  ;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 76  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 80  ;   ;Inventory           ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Value Entry"."Item Ledger Entry Quantity" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Location Code=FIELD(Location Filter),
+                                                                                                                     Posting Date=FIELD(UPPERLIMIT(Date Filter)),
+                                                                                                                     Variant Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Lagerbestand;
+                                                              ENU=Inventory];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 81  ;   ;Sales (Qty.)        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=-Sum("Value Entry"."Item Ledger Entry Quantity" WHERE (Item Ledger Entry Type=CONST(Sale),
+                                                                                                                      Item No.=FIELD(Item No.),
+                                                                                                                      Posting Date=FIELD(Date Filter),
+                                                                                                                      Location Code=FIELD(Location Filter),
+                                                                                                                      Variant Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Verkauf (Menge);
+                                                              ENU=Sales (Qty.)];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 83  ;   ;Purchases (Qty.)    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Value Entry"."Item Ledger Entry Quantity" WHERE (Item Ledger Entry Type=CONST(Purchase),
+                                                                                                                     Item No.=FIELD(Item No.),
+                                                                                                                     Posting Date=FIELD(Date Filter),
+                                                                                                                     Location Code=FIELD(Location Filter),
+                                                                                                                     Variant Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Einkauf (Menge);
+                                                              ENU=Purchases (Qty.)];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 100 ;   ;Depository Item     ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."Depository Item" WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Depot-Artikel;
+                                                              ENU=Depository Item];
+                                                   Editable=No }
+    { 64000;  ;From EDI Import     ;Boolean       ;CaptionML=[DEU=Aus EDI Einlesung;
+                                                              ENU=From EDI Import];
+                                                   Editable=No }
+    { 5079207;;Tmp2                ;Code10        ;CaptionML=[DEU=Tmp2;
+                                                              ENU=Tmp2] }
+    { 5079225;;Tmp                 ;Code10        ;CaptionML=[DEU=Tmp;
+                                                              ENU=Tmp] }
+    { 5079226;;Fashion Cloud Imported;Boolean     ;CaptionML=[DEU=Fashion Cloud importiert;
+                                                              ENU=Fashion Cloud Imported];
+                                                   Description=BEDAV YB 23.02.17, Fashion Cloud }
+    { 5079227;;Fashion Cloud Imported Date;Date   ;CaptionML=[DEU=Fashion Cloud importiert (Datum);
+                                                              ENU=Fashion Cloud Imported Date];
+                                                   Description=BEDAV YB 23.02.17, Fashion Cloud }
+    { 5079228;;Fashion Document Entry No.;Integer ;TableRelation="Fashion Document"."Entry No.";
+                                                   CaptionML=[DEU=Fashion Document Lfd. Nr.;
+                                                              ENU=Fashion Document Entry No.];
+                                                   Description=BEDAV YB 23.02.17, Fashion Cloud }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Item No.,Variant Code,Unit of Measure Code }
+    {    ;Item No.,Vendor Colour,Size Run,Size,Vendor No. }
+    {    ;Vendor No.,Vendor Item No.               }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Item_GT@1000 : Record 27;
+      ItemUnitOfMeasure_GT@1001 : Record 5404;
+      EAN2_GT@1003 : Record 5079220;
+      FashSetup_GT@1004 : Record 5079200;
+      ColoursAssigned_GT@1011 : Record 5079216;
+      SizeRunsAssigned_GT@1010 : Record 5079206;
+      NoSeriesMgmt_GC@1006 : Codeunit 396;
+      CreateEAN_GC@1005 : Codeunit 5079305;
+      Text5079200_G@1007 : TextConst 'DEU=EAN-Nr. %1 ist schon vergeben.;ENU=EAN %1 already exists.';
+      Text5079201_G@1008 : TextConst 'DEU=Die Eingabe muss 12 stellig sein. Prüfziffer wird ergänzt.;ENU=You have to enter 12 figures. Check digit will be added.';
+      Text5079203_G@1117300000 : TextConst 'DEU=Sie können den Datensatz nicht umbenennen.;ENU=Rename is not allowed.';
+
+    LOCAL PROCEDURE GetItem@15();
+    BEGIN
+      IF Item_GT."No." <> "Item No." THEN BEGIN
+        Item_GT.GET("Item No.");
+      END;
+    END;
+
+    PROCEDURE GetItemUnitOfMeasure@18();
+    BEGIN
+      GetItem;
+      Item_GT.TESTFIELD("No.");
+      IF (Item_GT."No." <> ItemUnitOfMeasure_GT."Item No.") OR
+         ("Unit of Measure Code" <> ItemUnitOfMeasure_GT.Code)
+      THEN
+        IF NOT ItemUnitOfMeasure_GT.GET(Item_GT."No.","Unit of Measure Code") THEN
+          ItemUnitOfMeasure_GT.GET(Item_GT."No.",Item_GT."Base Unit of Measure");
+    END;
+
+    PROCEDURE VerifyItem@1() : Boolean;
+    VAR
+      ItemIdent_LT@1000 : Record 5079220;
+    BEGIN
+      ItemIdent_LT.SETCURRENTKEY("Item No.");
+      ItemIdent_LT.SETRANGE("Item No.","Item No.");
+      ItemIdent_LT.SETRANGE("Variant Code","Variant Code");
+      ItemIdent_LT.SETRANGE("Unit of Measure Code","Unit of Measure Code");
+      IF ItemIdent_LT.FIND('-') THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    PROCEDURE AssistEdit@5079200(OldEAN_PT@1000 : Record 5079220) : Boolean;
+    BEGIN
+      EAN2_GT.RESET;
+      WITH EAN2_GT DO BEGIN
+        EAN2_GT := Rec;
+        FashSetup_GT.GET;
+        FashSetup_GT.TESTFIELD("EAN Codes");
+        IF NoSeriesMgmt_GC.SelectSeries(FashSetup_GT."EAN Codes",OldEAN_PT."Vendor Item No.","Vendor Item No.")
+        THEN BEGIN
+          FashSetup_GT.GET;
+          FashSetup_GT.TESTFIELD("EAN Codes");
+          NoSeriesMgmt_GC.SetSeries(Code);
+          Rec := EAN2_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateNewEAN@5079201();
+    BEGIN
+      Code := CreateEAN_GC.CreateNewEAN(Code);
+      EAN2_GT.RESET;
+      EAN2_GT.SETRANGE(EAN2_GT.Code,Code);
+      IF EAN2_GT.FIND('-') THEN
+        ERROR(Text5079200_G,Code);
+    END;
+
+    PROCEDURE GetEAN_FN@5079213(ItemNo_P@5079200 : Code[20];ItemVariantCode_P@5079202 : Code[10];VAR EAN_PT@5079203 : Record 5079220) : Boolean;
+    BEGIN
+      // BEDAV SF 22.02.16
+      IF ItemNo_P = '' THEN
+        EXIT(FALSE);
+
+      IF ItemVariantCode_P = '' THEN
+        EXIT(FALSE);
+
+      EAN_PT.RESET;
+      EAN_PT.SETCURRENTKEY("Item No.","Variant Code");
+      EAN_PT.SETRANGE("Item No.",ItemNo_P);
+      EAN_PT.SETRANGE("Variant Code",ItemVariantCode_P);
+      IF EAN_PT.FIND('-') AND (EAN_PT.NEXT = 0) THEN BEGIN
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 30.07.15 Korrektur in Variant Code - OnValidate
+      BEDAV USC 14.10.15 - Feld Vendor Colour: Code10 => Code35, TableRealtion geändert
+                         - Feld Vendor Colour Description: Text30 => Text50, deutsche Caption geändert
+                         - neues Feld Colour Code
+                         - neues Feld Statistic Colour Code
+                         - diverse Anpassungen an neues Farbdatenmodell
+      BEDAV THK 29.01.16 - Ticket 600: Löschung von EANs überprüfen
+      BEDAV SF 22.02.16 Zentrale GetEAN Fkt. GetEAN_FN
+      BEDAV FD 31.01.17 #656 CaptionClass bei FDim1 .. FDim10
+      BEDADV YB 23.02.17 - Fashion Cloud - Neue Felder
+    }
+    END.
+  }
+}
+

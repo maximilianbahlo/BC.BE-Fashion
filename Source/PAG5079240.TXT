@@ -1,0 +1,84 @@
+﻿OBJECT Page 5079240 Price Class
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preislagen;
+               ENU=Price Class];
+    SourceTable=Table5079241;
+    DataCaptionFields=Code;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 11      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Preislagen;
+                                 ENU=&Price Classes] }
+      { 12      ;2   ;Action    ;
+                      CaptionML=[DEU=&Bereiche;
+                                 ENU=&Track];
+                      RunObject=Page 5079241;
+                      RunPageLink=Price Class Code=FIELD(Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewPage;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 9   ;2   ;Field     ;
+                SourceExpr="No. of Price Ranges" }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr="No. of Low" }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="No. of Normal" }
+
+    { 17  ;2   ;Field     ;
+                SourceExpr="No. of High" }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="No. of Exclusiv" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

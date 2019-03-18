@@ -1,0 +1,195 @@
+﻿OBJECT Page 51000 Nav Color Picture
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.04.13;
+    Time=15:58:10;
+    Version List=NAV Color Picture;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Navision Farbbild;
+               ENU=Nav Color Picture];
+    SourceTable=Table51000;
+    PageType=List;
+    OnNewRecord=BEGIN
+                  TRANSFERFIELDS(xRec,FALSE);
+                  CLEAR(Picture);
+                  Description := '';
+                  "Back Transparent" := TRUE;
+                END;
+
+    OnInsertRecord=BEGIN
+                     CreateBitmap(TRUE);
+                   END;
+
+    OnModifyRecord=BEGIN
+                     CreateBitmap(TRUE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300017;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300018;1 ;Action    ;
+                      ShortCutKey=F11;
+                      CaptionML=[DEU=Bild erzeugen;
+                                 ENU=Create Image];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateBitmap(FALSE);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Nav Color Code";
+                OnAssistEdit=BEGIN
+                               "Nav Color Code" := DotNetDialogFunctions.ColorSelectionDialog("Nav Color Code");
+                             END;
+                              }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Back Transparent" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Picture }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Draw as Circle" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description;
+                OnAssistEdit=BEGIN
+                               ChooseFont;
+                             END;
+                              }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Fontname;
+                OnAssistEdit=BEGIN
+                               ChooseFont;
+                             END;
+                              }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Fontsize }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Fontcolor;
+                OnAssistEdit=BEGIN
+                               Fontcolor := DotNetDialogFunctions.ColorSelectionDialog(Fontcolor);
+                               CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 1117300011;2;Field  ;
+                SourceExpr=Italic }
+
+    { 1117300012;2;Field  ;
+                SourceExpr=Bold }
+
+    { 1117300013;2;Field  ;
+                SourceExpr=Underline }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Strikeout }
+
+    { 1117300015;2;Field  ;
+                SourceExpr=Width }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Height }
+
+    { 1117300005;1;Group  ;
+                GroupType=Group }
+
+    { 1117300006;2;Field  ;
+                Name=Picture_1;
+                SourceExpr=Picture }
+
+  }
+  CODE
+  {
+    VAR
+      DotNetDialogFunctions@1117300000 : Codeunit 5232532;
+
+    LOCAL PROCEDURE ChooseFont@1117300000();
+    VAR
+      NewFont@1117300000 : Text[30];
+    BEGIN
+      DotNetDialogFunctions.SetImageTextFontName := Fontname;
+      DotNetDialogFunctions.SetImageTextFontSize := Fontsize;
+      DotNetDialogFunctions.SetImageTextColor := Fontcolor;
+      DotNetDialogFunctions.SetImageTextFontItalic := Italic;
+      DotNetDialogFunctions.SetImageTextFontBold := Bold;
+      DotNetDialogFunctions.SetImageTextFontUnderline := Underline;
+      DotNetDialogFunctions.SetImageTextFontStrikeout := Strikeout;
+      NewFont := DotNetDialogFunctions.FontSelectionDialog;
+      IF NewFont <> '' THEN BEGIN
+        Fontname := NewFont;
+        Fontsize := DotNetDialogFunctions.GetImageTextFontSize;
+        Fontcolor := DotNetDialogFunctions.GetImageTextColor;
+        Italic := DotNetDialogFunctions.GetImageTextFontItalic;
+        Bold := DotNetDialogFunctions.GetImageTextFontBold;
+        Underline := DotNetDialogFunctions.GetImageTextFontUnderline;
+        Strikeout := DotNetDialogFunctions.GetImageTextFontStrikeout;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateBitmap@1117300001(CalledFromTrigger@1117300001 : Boolean);
+    VAR
+      OutStrm@1117300000 : OutStream;
+    BEGIN
+      CLEAR(Picture);
+      IF NOT CalledFromTrigger THEN BEGIN
+        MODIFY;
+        CurrPage.UPDATE;
+      END;
+      Picture.CREATEOUTSTREAM(OutStrm);
+
+      IF "Draw as Circle" THEN
+        DotNetDialogFunctions.SetDrawCircle;
+      IF Description <> '' THEN
+        DotNetDialogFunctions.SetImageText := Description;
+      IF Fontsize <> 0 THEN
+        DotNetDialogFunctions.SetImageTextFontSize := Fontsize;
+      IF Fontname <> '' THEN
+        DotNetDialogFunctions.SetImageTextFontName := Fontname;
+      IF Fontcolor <> 0 THEN
+        DotNetDialogFunctions.SetImageTextColor := Fontcolor;
+      DotNetDialogFunctions.SetImageTextFontItalic := Italic;
+      DotNetDialogFunctions.SetImageTextFontBold := Bold;
+      DotNetDialogFunctions.SetImageTextFontUnderline := Underline;
+      DotNetDialogFunctions.SetImageTextFontStrikeout := Strikeout;
+
+      IF ("Nav Color Code" = 0) AND "Back Transparent" THEN
+        DotNetDialogFunctions.CreateImageFromColor(-1,Width,Height,OutStrm)
+      ELSE
+        DotNetDialogFunctions.CreateImageFromColor("Nav Color Code",Width,Height,OutStrm);
+      CALCFIELDS(Picture);
+      IF NOT CalledFromTrigger THEN BEGIN
+        MODIFY;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

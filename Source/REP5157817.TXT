@@ -1,0 +1,1282 @@
+﻿OBJECT Report 5157817 Pmt. Import via CAMT
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.01.17;
+    Time=12:00:00;
+    Version List=OPP10.00.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zlg. Import via CAMT;
+               ENU=Pmt. Import via CAMT];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  ImportInterface.PreparePmtImport;
+                  IF PortCodeOption <> PortCodeOption::"CAMT.054" THEN BEGIN
+                    CLEARALL;
+                    IF InitReport('',TRUE) <> '' THEN
+                      ProcessFile;
+                  END ELSE BEGIN
+                    ProcessFile;
+                  END;
+                END;
+
+    OnPostReport=BEGIN
+                   IF ServerFilename <> '' THEN
+                     FinishReport;
+                 END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+      CaptionML=[DEU=Zlg. Import via Kreditkarte (EPA);
+                 ENU=Pmt. Import via CC (EPA)];
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text000@5157862 : TextConst 'DEU=%1 kann nicht geöffnet werden.;ENU=%1 could not be opened.';
+      Text002@5157854 : TextConst 'DEU=Importiere Belege...\\;ENU=Importing Statement...\\';
+      Text003@5157853 : TextConst 'DEU=Dateiname        #1##################\;ENU=Filename    #1##################\';
+      Text004@5157852 : TextConst 'DEU=Schnittstelle    #2##################\\;ENU=Interface   #2##################\\';
+      Text005@5157851 : TextConst 'DEU=Datensatz\;ENU=Records\';
+      Text006@5157850 : TextConst 'DEU="  gelesen   #3##################";ENU="  read      #3##################"';
+      Text007@5157805 : TextConst 'DEU=%1 %2 angelegt.;ENU=%1 %2 added.';
+      PmtDocument@5157849 : Record 5157809;
+      ImportRegister@5157847 : Record 5157808;
+      OPplusSetup@5157846 : Record 5157802;
+      ImportInterface@5157842 : Record 5157810;
+      NoSeriesMgmt@5157840 : Codeunit 396;
+      FinanceTools@5157826 : Codeunit 5157802;
+      OPplusLicInfo@5157811 : Codeunit 5158000;
+      OPPTriggerMgt@5157823 : Codeunit 5158001;
+      Window@5157839 : Dialog;
+      UserInterface@5157827 : Boolean;
+      MessageFilename@5157813 : Text[255];
+      ServerFilename@5157802 : Text[1024];
+      Process@5157837 : Boolean;
+      EntryNo@5157825 : Integer;
+      CurrTime@5157822 : Time;
+      CurrDate@5157821 : Date;
+      CurrUser@5157820 : Code[50];
+      AccountsInserted@5157814 : Integer;
+      Text100@5157865 : TextConst 'DEU=XML-Kontoauszug (CAMT) importieren;ENU="Import XML (CAMT) Statement "';
+      CRLF@5157803 : Text[2];
+      TAB@5157804 : Text[1];
+      PortCodeOption@5157806 : 'CAMT.053,CAMT.054';
+      StatementDate@5157807 : Date;
+      StatementNo@5157808 : Text[30];
+      ImportFilePath@5157809 : Text[1024];
+      AttribSeparator@5157810 : Text[1];
+      Text103@5157812 : TextConst 'DEU=*.xml;ENU=*.xml';
+      Text102@5157815 : TextConst 'DEU=|Alle Dateien (*.*)|*.*;ENU=|All Files (*.*)|*.*';
+      Text101@5157816 : TextConst 'DEU=XML-Dateien;ENU=XML Files';
+      EntryCounter@5157817 : Integer;
+      CalledFromCamt53@5157818 : Boolean;
+      Text012@5157819 : TextConst 'DEU=Import über Webclient;ENU=Import via Webclient';
+
+    PROCEDURE InsertBankDoc@1140005(xBank@5157804 : Text[35];xAccount@5157803 : Text[35];xCurrency@5157802 : Text[30];EntryCounter@5157805 : Integer;StmtNo@5157806 : Code[20]) : Boolean;
+    VAR
+      PmtImportLine2@5157808 : Record 5157809;
+      Skip@5157807 : Boolean;
+    BEGIN
+      PmtImportLine2.CHANGECOMPANY(ImportInterface."Import to Company");
+      PmtImportLine2.SETCURRENTKEY("Pmt. Import Interface Code","Statement No.","Statement Line No.");
+      PmtImportLine2.SETRANGE("Pmt. Import Interface Code", ImportInterface.Code);
+      PmtImportLine2.SETRANGE("Statement Start Date",StatementDate);
+      PmtImportLine2.SETRANGE("Statement Line No.", EntryCounter);
+      PmtImportLine2.SETRANGE("MT942-Entry",FALSE);
+      PmtImportLine2.SETFILTER("Statement No.",'%1',FORMAT(StmtNo));
+      Skip := PmtImportLine2.FINDFIRST;
+      IF NOT Skip THEN
+        WITH PmtDocument DO BEGIN
+          InitEntryNo;
+          INIT;
+          CHANGECOMPANY(ImportInterface."Import to Company");
+          EntryNo := EntryNo + 1;
+
+          "Entry No." := EntryNo;
+          "Pmt. Import Interface Code" := ImportInterface.Code;
+          "Import Register No." := ImportRegister."No.";
+          "Bank-ID" := xBank;
+          "Bank Account-ID" := xAccount;
+          "Currency-ID" := xCurrency;
+          "Statement No." := StmtNo;
+          "Statement Line No." := EntryCounter ;
+          "Import Date" := CurrDate;
+          "Import Time" := CurrTime;
+          "User ID" := CurrUser;
+          "Import in Acc. Type" := ImportInterface."Import to Account Type";
+          "Import in Acc. No." := ImportInterface."Import to Account No.";
+          "Statement Start Date" := StatementDate;
+          INSERT;
+        END;
+      EXIT(NOT Skip);
+    END;
+
+    PROCEDURE InsertJournal@1140013(ClosingDate@5157804 : Date);
+    BEGIN
+      WITH ImportRegister DO BEGIN
+        CHANGECOMPANY(ImportInterface."Import to Company");
+        SETRANGE("Pmt. Import Interface",ImportInterface.Code);
+        SETRANGE("Statement Date",ClosingDate);
+        IF NOT FINDFIRST THEN BEGIN
+          INIT;
+          "No." := NoSeriesMgmt.GetNextNo(OPplusSetup."Pmt. Import Journal Nos.",CurrDate,TRUE);
+          "Pmt. Import Interface" := ImportInterface.Code;
+          "No. Series" := OPplusSetup."Pmt. Import Journal Nos.";
+          "Port Code" := FORMAT(PortCodeOption);
+          IF CURRENTCLIENTTYPE = CLIENTTYPE::Web THEN
+            Filename := Text012
+          ELSE
+            Filename := COPYSTR(MessageFilename,1,MAXSTRLEN(Filename));
+          "Statement Date" := ClosingDate;
+          "Import Date" := CurrDate;
+          Time := CurrTime;
+          "User ID" := CurrUser;
+          // CHG_001402 -
+          "Data from Company" := COMPANYNAME;
+          // CHG_001402 +
+          INSERT;
+          EntryNo := 0;
+        END;
+      END;
+      InitEntryNo;
+    END;
+
+    PROCEDURE InitReport@1000000001(ImportFileName@1000000000 : Text[1024];Verbose@5157803 : Boolean) : Text[255];
+    VAR
+      SelectionText@5157802 : Text[80];
+      TempFile@5157804 : File;
+    BEGIN
+      OPplusSetup.GET;
+      OPplusSetup.TESTFIELD("Pmt. Import Journal Nos.");
+      OPplusSetup.TESTFIELD("Pmt. Import Interface Nos.");
+
+      UserInterface := GUIALLOWED AND Verbose;
+      PortCodeOption := PortCodeOption::"CAMT.053";
+
+      IF OPplusSetup."CAMT File Extension" = '' THEN
+        OPplusSetup."CAMT File Extension" := Text103;
+      SelectionText := COPYSTR(Text101 + '(' + OPplusSetup."CAMT File Extension" + ')|' +
+          OPplusSetup."CAMT File Extension" + Text102,1,MAXSTRLEN(SelectionText));
+
+      IF ImportFileName = '' THEN BEGIN
+        IF CURRENTCLIENTTYPE = CLIENTTYPE::Web THEN BEGIN
+          TempFile.CREATETEMPFILE;
+          ImportFileName := TempFile.NAME + '.txt';
+          TempFile.CLOSE;
+          IF NOT UPLOAD(Text100,'',SelectionText,'',ImportFileName) THEN
+            EXIT('');
+        END ELSE BEGIN
+          IF NOT FinanceTools.GetPmtImportFilename(ImportFileName,Text100,SelectionText) THEN
+             EXIT('');
+        END;
+      END;
+      IF NOT FinanceTools.PrepareWorkfile(ImportFileName,ServerFilename,MessageFilename) THEN BEGIN
+        IF UserInterface THEN
+          ERROR(Text000,MessageFilename)
+        ELSE
+          EXIT('');
+      END;
+
+      CurrTime := TIME;
+      CurrDate := TODAY;
+      CurrUser := USERID;
+      EntryCounter := 1;
+      ImportFilePath := FinanceTools.ExtractFilePath(ImportFileName);
+      IF UserInterface THEN BEGIN
+        Window.OPEN(Text002 + Text003 + Text004 + Text005 + Text006);
+        Window.UPDATE(1,MessageFilename);
+        Window.UPDATE(2,FORMAT(PortCodeOption));
+      END;
+      EXIT(MessageFilename);
+    END;
+
+    PROCEDURE InitReportForCAMT54@5157808(ImportFileName@1000000000 : Text[1024];CurrTimeCAMT53@5157802 : Time;CurrDateCAMT53@5157803 : Date;StatementDateCAMT53@5157804 : Date;StatementNoCAMT53@5157805 : Text[30]) : Text[255];
+    BEGIN
+      UserInterface := FALSE;
+
+      PortCodeOption := PortCodeOption::"CAMT.054";
+
+      IF ImportFileName = '' THEN BEGIN
+        EXIT('');
+      END;
+
+      IF NOT FinanceTools.PrepareWorkfile(ImportFileName,ServerFilename,MessageFilename) THEN BEGIN
+        EXIT('');
+      END;
+
+      OPplusSetup.GET;
+
+      CurrTime := CurrTimeCAMT53;
+      CurrDate := CurrDateCAMT53;
+      CurrUser := USERID;
+      StatementDate := StatementDateCAMT53;
+      StatementNo := StatementNoCAMT53;
+
+      EXIT(MessageFilename);
+    END;
+
+    PROCEDURE FinishReport@1000000003() : Integer;
+    BEGIN
+      IF UserInterface THEN
+        Window.CLOSE;
+      IF (AccountsInserted > 0) AND UserInterface THEN
+        MESSAGE(Text007,AccountsInserted,ImportInterface.TABLECAPTION);
+      EXIT(AccountsInserted);
+    END;
+
+    PROCEDURE GetInterface@1000000004(xBank@5157802 : Text[35];xAccount@5157803 : Text[35];xCurrency@5157804 : Text[30]);
+    BEGIN
+      ImportInterface.RESET;
+      ImportInterface.SETCURRENTKEY("Interface Currency-ID","Interface Bank-ID","Interface Account No.");
+      ImportInterface.SETRANGE("Interface Bank-ID",xBank);
+      ImportInterface.SETRANGE("Interface Account No.",xAccount);
+      ImportInterface.SETRANGE("Interface Currency-ID",xCurrency);
+
+      IF NOT ImportInterface.FINDFIRST THEN
+        IF PortCodeOption = PortCodeOption::"CAMT.054" THEN
+          ImportInterface.SETRANGE("Interface Currency-ID");
+      IF NOT ImportInterface.FINDFIRST THEN BEGIN
+        OPplusSetup.GET;
+        ImportInterface.INIT;
+        ImportInterface.Code := NoSeriesMgmt.GetNextNo(OPplusSetup."Pmt. Import Interface Nos.",TODAY,TRUE);
+        ImportInterface."Interface Bank-ID" := xBank;
+        ImportInterface."Interface Account No." := xAccount;
+        ImportInterface."Interface Currency-ID" := xCurrency;
+        ImportInterface.New := TRUE;
+        ImportInterface."Created At" := CURRENTDATETIME;
+        ImportInterface."Created From" := USERID;
+        ImportInterface.INSERT;
+
+        Process := FALSE;
+        AccountsInserted += 1;
+
+      END ELSE BEGIN
+        // Kein Mandant: Zeile überspringen
+        IF STRLEN(ImportInterface."Import to Company") = 0 THEN BEGIN
+          IF ImportInterface.New THEN
+            AccountsInserted += 1;
+          Process := FALSE;
+        END ELSE
+          Process := TRUE;
+      END;
+    END;
+
+    PROCEDURE UpdateImportLine@5157806();
+    VAR
+      ReasonArray@5157802 : ARRAY [14] OF Text[70];
+    BEGIN
+      ReasonArray[1] := PmtDocument."Reason Row 1";
+      ReasonArray[2] := PmtDocument."Reason Row 2";
+      ReasonArray[3] := PmtDocument."Reason Row 3";
+      ReasonArray[4] := PmtDocument."Reason Row 4";
+      ReasonArray[5] := PmtDocument."Reason Row 5";
+      ReasonArray[6] := PmtDocument."Reason Row 6";
+      ReasonArray[7] := PmtDocument."Reason Row 7";
+      ReasonArray[8] := PmtDocument."Reason Row 8";
+      ReasonArray[9] := PmtDocument."Reason Row 9";
+      ReasonArray[10] := PmtDocument."Reason Row 10";
+      ReasonArray[11] := PmtDocument."Reason Row 11";
+      ReasonArray[12] := PmtDocument."Reason Row 12";
+      ReasonArray[13] := PmtDocument."Reason Row 13";
+      ReasonArray[14] := PmtDocument."Reason Row 14";
+
+      COMPRESSARRAY(ReasonArray);
+
+      PmtDocument."Reason Row 1" := ReasonArray[1];
+      PmtDocument."Reason Row 2" := ReasonArray[2];
+      PmtDocument."Reason Row 3" := ReasonArray[3];
+      PmtDocument."Reason Row 4" := ReasonArray[4];
+      PmtDocument."Reason Row 5" := ReasonArray[5];
+      PmtDocument."Reason Row 6" := ReasonArray[6];
+      PmtDocument."Reason Row 7" := ReasonArray[7];
+      PmtDocument."Reason Row 8" := ReasonArray[8];
+      PmtDocument."Reason Row 9" := ReasonArray[9];
+      PmtDocument."Reason Row 10" := ReasonArray[10];
+      PmtDocument."Reason Row 11" := ReasonArray[11];
+      PmtDocument."Reason Row 12" := ReasonArray[12];
+      PmtDocument."Reason Row 13" := ReasonArray[13];
+      PmtDocument."Reason Row 14" := ReasonArray[14];
+    END;
+
+    PROCEDURE InitEntryNo@5157821();
+    BEGIN
+      FinanceTools.GetPmtImportLineEntryNo(EntryNo,ImportInterface);
+    END;
+
+    PROCEDURE InitEntryCounter@5157807(_EntryCounter@5157803 : Integer);
+    BEGIN
+      EntryCounter := _EntryCounter;
+      CalledFromCamt53 := TRUE;
+    END;
+
+    PROCEDURE GetEntryCounter@5157815() : Integer;
+    BEGIN
+      EXIT(EntryCounter);
+    END;
+
+    PROCEDURE ProcessFile@5157843();
+    VAR
+      inStream@5157803 : InStream;
+      InputFile@5157830 : File;
+      offset@5157813 : Integer;
+      StartAmount@5157812 : Decimal;
+      EndAmount@5157814 : Decimal;
+      i@5157805 : Integer;
+      posStatement@5157816 : Integer;
+      posEntry@5157824 : Integer;
+      LastStmtLine@5157810 : Integer;
+      Document@5157828 : BigText;
+      Statement@5157819 : BigText;
+      Entry@5157835 : BigText;
+      Segment@5157820 : BigText;
+      Amt@5157817 : Decimal;
+      field@5157821 : Text[1024];
+      Attrib@5157802 : Text[255];
+      xBank@5157808 : Text[35];
+      xAccount@5157807 : Text[35];
+      xCurrency@5157818 : Text[30];
+      posEntryDtls@5157823 : Integer;
+      EntryDtls@5157811 : BigText;
+      NbOfEntries@5157806 : Integer;
+    BEGIN
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+      TAB[1] := 9;
+
+      // Only for Versions >= NAV 2013 R2 !!
+      //InputFile.OPEN(ServerFilename);
+      InputFile.OPEN(ServerFilename,TEXTENCODING::UTF8);
+      InputFile.CREATEINSTREAM(inStream);
+      Document.READ(inStream);
+      InputFile.CLOSE;
+      CLEAR(InputFile);
+
+      posStatement := 1;
+      // <Stmt> --> CAMT 053
+      xttSegmentCopy(posStatement,Document,'Stmt',Statement);
+      IF posStatement = 0 THEN BEGIN
+        // <Ntfctn> --> CAMT 054
+        posStatement := 1;
+        xttSegmentCopy(posStatement,Document,'Ntfctn',Statement);
+        PortCodeOption := PortCodeOption::"CAMT.054";
+      END;
+
+      IF (PortCodeOption = PortCodeOption::"CAMT.053") OR CalledFromCamt53 THEN BEGIN
+        WHILE posStatement > 0 DO BEGIN
+
+          // Account- and purpose-information: Section between <Stmt> and <Ntry>
+          i := Statement.TEXTPOS('<Ntry>');
+          IF i = 0 THEN
+            i := Statement.TEXTPOS('</Stmt>');
+
+          Statement.GETSUBTEXT(Segment,1,i-1);
+          xBank := xttSubFieldXP(Segment,'Acct/Svcr/FinInstnId/BIC');
+          IF xBank = '' THEN
+            xBank := xttSubFieldXP(Segment,'Acc/Svcr/FinInstnId/Id/Othr');
+          xAccount := xttSubFieldXP(Segment,'Acct/Id/IBAN');
+          IF xAccount = '' THEN
+            xAccount := xttSubFieldXP(Segment,'Acct/Id/Othr');
+          xCurrency := xttSubFieldXP(Segment,'Acct/Ccy');
+
+          xBank := COPYSTR(xBank,1,MAXSTRLEN(ImportInterface."Interface Bank-ID"));
+          xAccount := COPYSTR(xAccount,1,MAXSTRLEN(ImportInterface."Interface Account No."));
+          xCurrency := COPYSTR(xCurrency,1,MAXSTRLEN(ImportInterface."Interface Currency-ID"));
+          GetInterface(xBank,xAccount,xCurrency);
+
+          IF Process THEN BEGIN
+            IF ImportInterface."Find Statement No. first" = ImportInterface."Find Statement No. first"::LglSeqNb THEN BEGIN
+              IF StatementNo = '' THEN
+                StatementNo := xttFirstField(Segment,'LglSeqNb');
+              IF StatementNo = '' THEN
+                StatementNo := xttFirstField(Segment,'ElctrncSeqNb');
+            END ELSE BEGIN
+              IF StatementNo = '' THEN
+                StatementNo := xttFirstField(Segment,'ElctrncSeqNb');
+              IF StatementNo = '' THEN
+                StatementNo := xttFirstField(Segment,'LglSeqNb');
+            END;
+            // balances
+            offset := 1;
+            xttSegmentCopy(offset,Statement,'Bal',Segment);
+            WHILE offset > 0 DO BEGIN
+              field := xttFirstFieldAttr(Segment,'Amt',Attrib);
+              Amt := xml2decimal(field);
+              field := xttSubFieldXP(Segment,'Bal/CdtDbtInd');
+              IF field = 'DBIT' THEN
+                Amt := -Amt;
+              field := xttFirstField(Segment,'Cd');
+              IF field IN ['CLBD'] THEN BEGIN
+                EndAmount := Amt;
+                StatementDate := xml2date(xttSubFieldXP(Segment,'Bal/Dt/Dt'));
+
+              END ELSE IF field IN ['PRCD'] THEN
+                StartAmount := Amt;
+              xttSegmentCopy(offset,Statement,'Bal',Segment);
+            END;
+
+            InsertJournal(StatementDate);
+
+            IF EVALUATE(ImportRegister."Actual Statement No.",StatementNo) THEN;
+            ImportRegister."Balance Last Statement" := StartAmount;
+            ImportRegister."Statement Ending Balance" := EndAmount;
+
+            ImportRegister.MODIFY;
+
+            ImportRegister.CALCFIELDS("No. of Entries");
+            LastStmtLine := ImportRegister."No. of Entries";
+
+            // Sales
+            posEntry := 1;
+            // EntryCounter := 0;
+            xttSegmentCopy(posEntry,Statement,'Ntry',Entry);
+            WHILE posEntry > 0 DO BEGIN
+              CASE PortCodeOption OF
+                PortCodeOption::"CAMT.053":
+                  BEGIN
+                    //Prüfen, ob Sammlerauflösung innerhalb CAMT53
+                    field := xttFirstField(Entry,'NbOfTxs');
+                    // Looking for second TxDtl
+                    NbOfEntries := 1;
+                    IF field <> '' THEN BEGIN
+                      posEntryDtls := 1;
+                      xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                      IF posEntryDtls > 0 THEN BEGIN
+                        xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                        IF posEntryDtls > 0 THEN
+                          NbOfEntries := 2;
+                      END;
+                    END;
+                    IF (field = '') OR NOT ImportInterface."Process MBS" OR (NbOfEntries = 1) THEN BEGIN
+                      IF InsertBankDoc(xBank, xAccount, xCurrency,EntryCounter,StatementNo) THEN BEGIN
+                        ProcessEntryDtl(Entry,Entry,FALSE);
+                        EntryCounter += 1;
+                      END;
+                    END ELSE BEGIN
+                      posEntryDtls := 1;
+                      xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                      IF posEntryDtls > 0 THEN
+                        field := xttSubFieldXP(EntryDtls,'BkTxCd/Prtry/Cd');
+                      IF (field = '004') OR (field = '051') THEN
+                        xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                      WHILE posEntryDtls > 0 DO BEGIN
+                        IF InsertBankDoc(xBank, xAccount, xCurrency,EntryCounter,StatementNo) THEN BEGIN
+                          ProcessEntryDtl(Entry,EntryDtls,TRUE);
+                          EntryCounter += 1;
+                        END;
+
+                        xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                      END;
+                    END;
+                  END;
+                PortCodeOption::"CAMT.054":
+                  BEGIN
+                    posEntryDtls := 1;
+                    xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                    WHILE posEntryDtls > 0 DO BEGIN
+                      IF InsertBankDoc(xBank, xAccount, xCurrency,EntryCounter,StatementNo) THEN BEGIN
+                        ProcessEntryDtl(Entry,EntryDtls,FALSE);
+                        EntryCounter += 1;
+                      END;
+                      xttSegmentCopy(posEntryDtls,Entry,'TxDtls',EntryDtls);
+                    END;
+                  END;
+              END;
+              xttSegmentCopy(posEntry,Statement,'Ntry',Entry);
+              //END;
+
+            END; // eof <Ntry>
+          END; // eof if Process
+          // Update Journal if neccessary
+          WITH ImportRegister DO BEGIN
+            Filename := COPYSTR(MessageFilename,1,MAXSTRLEN(Filename));
+            "Import Date" := CurrDate;
+            Time := CurrTime;
+            "User ID" := CurrUser;
+            IF MODIFY THEN;
+          END;
+
+          CASE PortCodeOption OF
+            PortCodeOption::"CAMT.053": xttSegmentCopy(posStatement,Document,'Stmt',Statement);
+            PortCodeOption::"CAMT.054": xttSegmentCopy(posStatement,Document,'Ntfctn',Statement);
+          END;
+
+        END; // eof <Stmt>
+      END;
+
+      CLEAR(inStream);
+    END;
+
+    PROCEDURE ProcessEntryDtl@5157819(VAR Entry@5157802 : BigText;VAR EntryDtl@5157805 : BigText;UseDtl@5157816 : Boolean);
+    VAR
+      segment@5157811 : BigText;
+      Credit@5157804 : Boolean;
+      TestDate@5157809 : Date;
+      counter@5157812 : Integer;
+      offset@5157810 : Integer;
+      field@5157807 : Text[1024];
+      Attrib@5157806 : Text[255];
+      path@5157803 : Text[255];
+      pathNtry@5157814 : Text[30];
+      PosEntry@5157813 : Integer;
+      PmtImportCAMT54@5157815 : Report 5157817;
+      CreditAcc@5157817 : Boolean;
+      DebitAcc@5157818 : Boolean;
+      i@5157819 : Integer;
+    BEGIN
+      // NtryRef: opt. max.35
+
+      WITH PmtDocument DO BEGIN
+        // Amt:
+        CASE PortCodeOption OF
+          PortCodeOption::"CAMT.053":
+            BEGIN
+              //prüfen, ob Hinweis auf Sammlerauflösung in separater CAMT54-Datei in AddtlInfInd
+              IF ImportInterface."Process MBS" THEN BEGIN
+                PosEntry := 1;
+                xttSegmentCopy(PosEntry,Entry,'AddtlInfInd',segment);
+                IF PosEntry > 0 THEN BEGIN
+                  field := xttFirstField(segment,'MsgId');
+                  IF field <> '' THEN BEGIN
+                    IF PmtImportCAMT54.InitReportForCAMT54(SearchCAMT54(field),
+                      CurrTime,CurrDate,StatementDate,StatementNo) <> ''
+                    THEN BEGIN
+                      DELETE;
+                      PmtImportCAMT54.InitEntryNo;
+                      PmtImportCAMT54.InitEntryCounter(EntryCounter);
+                      PmtImportCAMT54.ProcessFile;
+                      EntryCounter := PmtImportCAMT54.GetEntryCounter;
+                      EXIT;
+                    END;
+                  END;
+                END;
+              END;
+              IF UseDtl THEN BEGIN
+                PosEntry := 1;
+                xttSegmentCopy(PosEntry,EntryDtl,'TxAmt',segment);
+                field := xttFirstFieldAttr(segment,'Amt',Attrib);
+                pathNtry := '';
+              END ELSE BEGIN
+                field := xttFirstFieldAttr(Entry,'Amt',Attrib);
+                pathNtry := 'NtryDtls/';
+              END;
+            END;
+          PortCodeOption::"CAMT.054":
+            BEGIN
+              PosEntry := 1;
+              xttSegmentCopy(PosEntry,EntryDtl,'TxAmt',segment);
+              field := xttFirstFieldAttr(segment,'Amt',Attrib);
+              pathNtry := '';
+            END;
+        END;
+        Amount := xml2decimal(field);
+        "Currency-ID" := Attrib;
+
+        // CdtDbtInd: 'DBIT/CRDT'
+        IF xttFirstField(Entry,'CdtDbtInd') = 'DBIT' THEN BEGIN
+          Amount := -Amount;
+          Credit := FALSE;
+        END ELSE
+          Credit := TRUE;
+        // RvslInd: opt. true/false
+        // "Reversal-ID" := NodeText(node,'RvslInd');
+
+        // BookgDt: opt. .../Dt preferred
+        TestDate := xml2date(xttSubFieldXP(Entry,'BookgDt/Dt'));
+        IF TestDate = 0D THEN
+          TestDate := xml2date(xttSubFieldXP(Entry,'BookgDt/DtTm'));
+        IF TestDate <> 0D THEN
+          "Posting Date" := TestDate;
+        TestDate := xml2date(xttSubFieldXP(Entry,'ValDt/Dt'));
+        IF TestDate = 0D THEN
+          TestDate := xml2date(xttSubFieldXP(Entry,'ValDt/DtTm'));
+        IF TestDate <> 0D THEN
+          "Value Date" := TestDate;
+        /// --- NtryDtls -----------------
+
+        // RltdPties u. RltdAgts
+        path := pathNtry + 'TxDtls/RltdPties/';
+
+        // <InitgtPty> n.a.
+
+        // Name u. Konto Dbtr/Cdtr (in der Datei sind beide)
+        field := xml2Text(xttSubFieldXP(EntryDtl,path + 'Dbtr/Nm'));
+        IF field <> '' THEN
+          DebitAcc := TRUE;
+        field := xml2Text(xttSubFieldXP(EntryDtl,path + 'Cdtr/Nm'));
+        IF field <> '' THEN
+          CreditAcc := TRUE;
+        field := xttSubFieldXP(EntryDtl,path + 'DbtrAcct/Id/IBAN');
+        IF field = '' THEN
+          field := xttSubFieldXP(EntryDtl,path + 'DbtrAcct/Id/Othr/Id');
+        IF (Credit AND DebitAcc AND CreditAcc) OR
+           (Credit AND DebitAcc AND (NOT CreditAcc)) OR
+           ((NOT Credit) AND DebitAcc AND (NOT CreditAcc)) OR
+           ((NOT Credit) AND ((field <> "Bank Account-ID") AND (field <> ''))) THEN BEGIN
+          field := xml2Text(xttSubFieldXP(EntryDtl,path + 'Dbtr/Nm'));
+          // Only for Versions >= NAV 2013 R2 !!
+          //Orderer := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN(Orderer)));
+          Orderer := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN(Orderer)));
+          field := xttSubFieldXP(EntryDtl,path + 'DbtrAcct/Id/IBAN');
+          IF field = '' THEN
+            field := xttSubFieldXP(EntryDtl,path + 'DbtrAcct/Id/Othr/Id');
+          // Only for Versions >= NAV 2013 R2 !!
+          //"Account Orderer" := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN("Account Orderer")));
+          "Account Orderer" := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN("Account Orderer")));
+          path := pathNtry + 'TxDtls/RltdAgts/DbtrAgt/FinInstnId/';
+          field := xml2Text(xttSubFieldXP(EntryDtl,path + 'UltmtDbtr/Nm'));
+          // Only for Versions >= NAV 2013 R2 !!
+          //"Ultimate Debtor (ABWA)" := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN("Ultimate Debtor (ABWA)")));
+          "Ultimate Debtor (ABWA)" := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN("Ultimate Debtor (ABWA)")));
+        END ELSE BEGIN
+          field := xml2Text(xttSubFieldXP(EntryDtl,path + 'Cdtr/Nm'));
+          // Only for Versions >= NAV 2013 R2 !!
+          //Orderer := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN(Orderer)));
+          Orderer := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN(Orderer)));
+          field := xttSubFieldXP(EntryDtl,path + 'CdtrAcct/Id/IBAN');
+          IF field = '' THEN
+            field := xttSubFieldXP(EntryDtl,path + 'CdtrAcct/Id/Othr/Id');
+          // Only for Versions >= NAV 2013 R2 !!
+          //"Account Orderer" := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN("Account Orderer")));
+          "Account Orderer" := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN("Account Orderer")));
+          path := pathNtry + 'TxDtls/RltdAgts/CdtrAgt/FinInstnId/';
+          field := xml2Text(xttSubFieldXP(EntryDtl,path + 'UltmtCdtr/Nm'));
+          // Only for Versions >= NAV 2013 R2 !!
+          //"Ultimate Creditor (ABWE)" := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN("Ultimate Creditor (ABWE)")));
+          "Ultimate Creditor (ABWE)" := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN("Ultimate Creditor (ABWE)")));
+        END;
+        "Reason Row 14" := "Account Orderer";
+
+        // <TrdgPty>
+        // <Prty>
+        // Banken - Dbtr/Cdtr
+        field := xttSubFieldXP(EntryDtl,path + 'Nm');
+        field := xttSubFieldXP(EntryDtl,path + 'BIC');
+        IF field = '' THEN
+          field := xttSubFieldXP(EntryDtl,path + 'Othr/Id');
+        // Only for Versions >= NAV 2013 R2 !!
+        //"Bank Orderer" := OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(field,1,MAXSTRLEN("Bank Orderer")));
+        "Bank Orderer" := OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(field,1,MAXSTRLEN("Bank Orderer")));
+        // eof RltdPties/RltdAgts
+
+        // Bank-Referenz, GVC etc.
+        "Bank Reference" := COPYSTR(xttFirstField(Entry,'AcctSvcrRef'),1,MAXSTRLEN("Bank Reference"));
+        // Only for Versions >= NAV 2013 R2 !!
+        //"Posting Description" :=
+        //  OPplusLicInfo.Convert_UTF8_Sign(COPYSTR(xml2Text(xttFirstField(Entry,'AddtlNtryInf')),1,MAXSTRLEN("Posting Description")));
+        "Posting Description" :=
+          OPplusLicInfo.ConvertReservedXMLchars(COPYSTR(xml2Text(xttFirstField(Entry,'AddtlNtryInf')),1,MAXSTRLEN("Posting Description")));
+
+        path := pathNtry + 'TxDtls/BkTxCd/Prtry/';
+        field := xttSubFieldXP(EntryDtl, path + 'Issr');
+        IF (field = 'ZKA') OR (field = 'DK') THEN BEGIN
+          field := xttSubFieldXP(EntryDtl, path + 'Cd');
+          BCCandPrimanota(field);
+        END ELSE IF field = 'APC' THEN BEGIN
+          "Business Case Code" := COPYSTR(xttSubFieldXP(EntryDtl, path + 'Cd'),1,MAXSTRLEN("Business Case Code"));
+        END ELSE IF field = '' THEN BEGIN
+          path := 'Ntry/BkTxCd/Prtry/';
+          "Business Case Code" := COPYSTR(xttSubFieldXP(EntryDtl,path + 'Cd'),1,MAXSTRLEN("Business Case Code"));
+        END;
+
+        // SDD betreffende Felder
+        path := pathNtry + 'TxDtls/Refs/';
+        field := xttSubFieldXP(EntryDtl, path + 'PmtInfId');
+        IF field <> '' THEN
+          "Reason Row 10" := COPYSTR('PmtInfId: ' + field,1,MAXSTRLEN("Reason Row 10"));
+
+        field := xttSubFieldXP(EntryDtl, path + 'EndToEndId');
+        IF field <> '' THEN
+          "Reason Row 11" := COPYSTR('EndToEndId: ' + field,1,MAXSTRLEN("Reason Row 11"));
+        IF field <> '' THEN
+          "EndtoEndID (EREF)" := COPYSTR(field,1,MAXSTRLEN("EndtoEndID (EREF)"));
+
+        // dieses kommt auch bei SCT meist:
+        field := xttSubFieldXP(EntryDtl, path + 'TxId');
+        IF field <> '' THEN
+          "Reason Row 12" := COPYSTR('TxId: ' + field,1,MAXSTRLEN("Reason Row 12"));
+
+        field := xttSubFieldXP(EntryDtl, path + 'MndtId');
+        IF field <> '' THEN
+          "Reason Row 13" := COPYSTR('MndtId: ' + field,1,MAXSTRLEN("Reason Row 13"));
+        IF field <> '' THEN
+          "Mandate ID (MREF)" := COPYSTR(field,1,MAXSTRLEN("Mandate ID (MREF)"));
+
+        // Return Information Reasoncode
+        path := pathNtry + 'TxDtls/RtrInf/Rsn/';
+        field := xttSubFieldXP(EntryDtl, path + 'Cd');
+        IF field <> '' THEN
+          "Sepa Error Code" := COPYSTR(field,1,MAXSTRLEN("Sepa Error Code"));
+
+        // Instructed amount
+        PosEntry := 1;
+        xttSegmentCopy(PosEntry,EntryDtl,'InstdAmt',segment);
+        field := xttFirstFieldAttr(segment,'Amt',Attrib);
+        IF field <> '' THEN
+          "Origin Amount" := xml2decimal(field);
+
+        // Charges
+        PosEntry := 1;
+        xttSegmentCopy(PosEntry,EntryDtl,'Chrgs',segment);
+        WHILE PosEntry > 0 DO BEGIN
+          field := xttFirstFieldAttr(segment,'Amt',Attrib);
+          IF field <> '' THEN BEGIN
+            i += 1;
+            CASE i OF
+              1 : Fees := xml2decimal(field);
+              2 : "Fee 1 Declared" := xml2decimal(field);
+              3 : "Fee 2 Declared" := xml2decimal(field);
+              4 : "Fee 3 Declared" := xml2decimal(field);
+            END;
+            "Currency Code Fees" := Attrib;
+          END;
+          xttSegmentCopy(PosEntry,EntryDtl,'Chrgs',segment);
+        END;
+        // Verwendungszweck (unstrukturiert)
+        offset := 1;
+        counter := 0;
+        xttSegmentCopy(offset,EntryDtl,'Ustrd',segment);
+        IF offset > 0 THEN
+          ProcessUstrdSVWZ(EntryDtl);
+        UpdateImportLine;
+        MODIFY;
+      END; // eof with PmtImportLine
+    END;
+
+    PROCEDURE BCCandPrimanota@5157804(Textpara@5157802 : Text[125]);
+    VAR
+      myPos@5157805 : Integer;
+    BEGIN
+      // Beispiel NDDT+109+9002/405+901
+      // Mapping
+      //   SWIFT-Transactionscode => rec."Text Code"
+      //   GVC                    => rec."Business Case Code"
+      //   Primanota (opt.)       => rec."Prima nota"
+      //   Textschl.erg           => rec."Additional Info"
+
+      WITH PmtDocument DO BEGIN
+        myPos := STRPOS(Textpara,'+');
+        IF myPos > 0 THEN BEGIN
+          "Text Code" := COPYSTR(COPYSTR(Textpara,1,myPos-1),1,MAXSTRLEN("Text Code"));
+          Textpara := COPYSTR(Textpara,myPos + 1);
+
+          myPos := STRPOS(Textpara,'+');
+          IF myPos > 0 THEN BEGIN
+            "Business Case Code" := COPYSTR(COPYSTR(Textpara,1,myPos-1),1,MAXSTRLEN("Business Case Code"));
+            Textpara := COPYSTR(Textpara,myPos + 1);
+
+            myPos := STRPOS(Textpara,'+');
+            IF myPos > 0 THEN BEGIN
+              "Prima Nota" := COPYSTR(COPYSTR(Textpara,1,myPos-1),1,MAXSTRLEN("Prima Nota"));
+              Textpara := COPYSTR(Textpara,myPos + 1);
+
+              IF Textpara <> '' THEN
+                "Additional Info" := COPYSTR(Textpara,1,MAXSTRLEN("Additional Info"));
+
+            END ELSE IF Textpara <> '' THEN
+              "Prima Nota" := COPYSTR(Textpara,1,MAXSTRLEN("Prima Nota"));
+
+          END ELSE IF Textpara <> '' THEN
+            "Business Case Code" := COPYSTR(Textpara,1,MAXSTRLEN("Business Case Code"));
+
+        END ELSE IF Textpara <> '' THEN
+          "Text Code" := COPYSTR(Textpara,1,MAXSTRLEN("Text Code"));
+      END;
+    END;
+
+    PROCEDURE ProcessUstrd@5157803(VAR Segment@5157802 : BigText;loop@5157804 : Integer);
+    VAR
+      myPos@5157803 : Integer;
+      field@5157805 : Text[1024];
+    BEGIN
+      EXIT;
+      myPos := Segment.TEXTPOS('>');
+      IF myPos > 0 THEN BEGIN
+        Segment.GETSUBTEXT(field,myPos + 1,1024);
+        myPos := STRPOS(field,'</');
+        IF myPos > 0 THEN
+          field := xml2Text(COPYSTR(field,1,myPos-1));
+      END;
+      WITH PmtDocument DO BEGIN
+        CASE loop OF
+          1: BEGIN
+            "Reason Row 1" := DELCHR(COPYSTR(field,1,35),'<>');
+            "Reason Row 2" := DELCHR(COPYSTR(field,36,35),'<>');
+            "Reason Row 3" := DELCHR(COPYSTR(field,71,35),'<>');
+            "Reason Row 4" := DELCHR(COPYSTR(field,106,35),'<>');
+          END;
+          2: BEGIN
+            "Reason Row 5" := DELCHR(COPYSTR(field,1,35),'<>');
+            "Reason Row 6" := DELCHR(COPYSTR(field,36,35),'<>');
+            "Reason Row 7" := DELCHR(COPYSTR(field,71,35),'<>');
+            "Reason Row 8" := DELCHR(COPYSTR(field,106,35),'<>');
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE xttSegmentCopy@5157828(VAR offSet@5157802 : Integer;document@5157803 : BigText;tag@5157804 : Text[30];VAR segment@5157805 : BigText);
+    VAR
+      maxInt@5157807 : Integer;
+      myPos@5157806 : Integer;
+      needle@5157808 : Text[30];
+    BEGIN
+      // komplettes Segment <tag> ... </tag> ab Position "offSet" aus einem Text(fragment) kopieren
+      // und den Zeiger aktualisieren
+
+      maxInt := document.LENGTH;
+      document.GETSUBTEXT(document,offSet,maxInt);
+      myPos := document.TEXTPOS('<' + tag + '>');
+
+      IF myPos > 0 THEN BEGIN
+        offSet += myPos;
+        document.GETSUBTEXT(segment,myPos,maxInt);
+        needle := '</' + tag + '>';
+        myPos := segment.TEXTPOS(needle);
+        IF myPos > 0 THEN BEGIN
+          segment.GETSUBTEXT(segment,1,myPos + STRLEN(needle)-1);
+          offSet += myPos;
+        END ELSE BEGIN // eigentlich Error
+          CLEAR(segment);
+          offSet := 0;
+        END;
+      END ELSE BEGIN
+        CLEAR(segment);
+        offSet := 0;
+      END;
+    END;
+
+    PROCEDURE xttSegmentCut@5157832(VAR document@5157803 : BigText;tag@5157804 : Text[30];VAR segment@5157805 : BigText);
+    VAR
+      maxInt@5157807 : BigInteger;
+      myPos@5157806 : Integer;
+      myPos2@5157802 : Integer;
+      needle@5157808 : Text[30];
+      part1@5157810 : BigText;
+      part2@5157809 : BigText;
+    BEGIN
+      // komplettes Segment <tag> ... </tag> aus einem Text(fragment) ausschneiden
+      // aus einem Text(fragment) ausschneiden
+
+      needle := '<' + tag + '>';
+      myPos := document.TEXTPOS(needle);
+      needle := '</' + tag + '>';
+      myPos2 := document.TEXTPOS(needle);
+
+      IF (myPos > 0) AND (myPos2 > 0) THEN BEGIN
+
+        myPos2 += STRLEN(needle);
+
+        document.GETSUBTEXT(segment,myPos,myPos2-myPos);
+
+        document.GETSUBTEXT(part1,1,myPos-1);
+        document.GETSUBTEXT(part2,myPos2,maxInt);
+        CLEAR(document);
+        document.ADDTEXT(part1);
+        document.ADDTEXT(part2);
+      END ELSE
+        CLEAR(segment);
+    END;
+
+    PROCEDURE xttFirstField@5157837(Haystack@5157802 : BigText;Fieldname@5157803 : Text[30]) result : Text[1024];
+    VAR
+      maxInt@5157806 : BigInteger;
+      needle@5157804 : Text[30];
+      myPos@5157805 : Integer;
+    BEGIN
+      // Den Text des ersten <Fieldname></Fieldname> in Haystack extrahieren:
+      // ohne Attribute; "Haystack" kann ein beliebiges Fragment sein.
+
+      needle := '<' + Fieldname + '>';
+      myPos := Haystack.TEXTPOS(needle);
+
+      IF myPos > 0 THEN BEGIN
+        maxInt := Haystack.LENGTH;
+        Haystack.GETSUBTEXT(Haystack,myPos + STRLEN(needle),maxInt);
+        needle := '</' + Fieldname + '>';
+        myPos := Haystack.TEXTPOS(needle);
+        IF myPos > 0 THEN BEGIN
+          Haystack.GETSUBTEXT(result,1,myPos-1);
+          result := DELCHR(result,'<>',' ');
+        END ELSE
+          result := ''; // eigentlich Error
+      END ELSE
+        result := '';
+    END;
+
+    PROCEDURE xttFirstFieldAttr@5157830(Haystack@5157805 : BigText;FieldName@5157806 : Text[30];VAR Attrib@5157807 : Text[30]) result : Text[1024];
+    VAR
+      maxInt@5157802 : Integer;
+      myPos@5157803 : Integer;
+      needle@5157804 : Text[30];
+    BEGIN
+      // Den Text des ersten <Fieldname></Fieldname> in Haystack extrahieren:
+      // ggf. mit dem _ersten_ Attribut; "Haystack" kann ein beliebiges Fragment sein.
+
+      needle := '</' + FieldName + '>';
+      myPos := Haystack.TEXTPOS(needle);
+      IF myPos > 0 THEN BEGIN
+        Haystack.GETSUBTEXT(Haystack,1,myPos-1);
+        needle := '<' + FieldName;
+        myPos := Haystack.TEXTPOS(needle);
+        IF myPos > 0 THEN BEGIN
+          maxInt := Haystack.LENGTH;
+          Haystack.GETSUBTEXT(result,myPos,maxInt);
+          IF AttribSeparator = '' THEN
+            IF STRPOS(result,'"') <> 0 THEN
+              AttribSeparator := '"'
+            ELSE IF STRPOS(result,'''') <> 0 THEN
+              AttribSeparator := ''''
+            ELSE AttribSeparator := '"';
+          Attrib := COPYSTR(result, STRPOS(result,AttribSeparator) + 1, maxInt);
+          Attrib := COPYSTR(Attrib, 1, STRPOS(Attrib,AttribSeparator) -1);
+          result := COPYSTR(result, STRPOS(result,'>') + 1, maxInt);
+          result := DELCHR(result,'<>',' ');
+        END ELSE
+          result := ''; // eigentlich Error
+      END ELSE
+        result := '';
+    END;
+
+    PROCEDURE xttSubFieldXP@5157831(Haystack@5157802 : BigText;xPath@5157803 : Text[255]) result : Text[1024];
+    VAR
+      maxInt@5157804 : Integer;
+      myPos@5157805 : Integer;
+      myPos2@5157807 : Integer;
+      needle@5157806 : Text[30];
+    BEGIN
+      // ein Feld per Pfad aus einem Abschnitt extrahieren
+
+      // Pfad durchlaufen
+      maxInt := Haystack.LENGTH;
+      REPEAT
+        myPos := STRPOS(xPath,'/');
+        IF myPos > 0 THEN BEGIN
+          needle := '<' + COPYSTR(xPath,1,myPos-1) + '>';
+          xPath := COPYSTR(xPath,myPos + 1,MAXSTRLEN(xPath));
+        END ELSE
+          needle := '<' + xPath + '>';
+
+        myPos2 := Haystack.TEXTPOS(needle);
+        IF myPos2 > 0 THEN BEGIN
+          Haystack.GETSUBTEXT(Haystack,myPos2 + STRLEN(needle),maxInt);
+        END ELSE EXIT(result);
+      UNTIL myPos < 1;
+
+      // Feld holen, wenn nicht leer
+      needle := '</' + xPath + '>';
+      myPos := Haystack.TEXTPOS(needle);
+      IF myPos > 0 THEN BEGIN
+        Haystack.GETSUBTEXT(result,1,myPos-1);
+        result := DELCHR(result,'<>',' ' + TAB + CRLF);
+      END ELSE
+        result := '';
+    END;
+
+    PROCEDURE xml2date@5157809(Text@5157802 : Text[30]) : Date;
+    VAR
+      Year@5157803 : Integer;
+      Month@5157804 : Integer;
+      Day@5157805 : Integer;
+    BEGIN
+      IF EVALUATE(Year,COPYSTR(Text,1,4)) THEN BEGIN
+        IF EVALUATE(Month, COPYSTR(Text,6,2)) THEN BEGIN
+          IF EVALUATE(Day, COPYSTR(Text,9,2)) THEN BEGIN
+            IF (Month = 2) AND (Day > 28) THEN
+              EXIT(CALCDATE('<CM>',DMY2DATE(1,Month,Year)));
+            EXIT(DMY2DATE(Day,Month,Year));
+          END;
+        END;
+      END;
+      EXIT(0D);
+    END;
+
+    PROCEDURE xml2decimal@5157810(Text@5157802 : Text[30]) Result : Decimal;
+    VAR
+      i@5157803 : Integer;
+      len@5157804 : Integer;
+    BEGIN
+      i := STRPOS(Text,'.');
+      len := STRLEN(Text);
+      IF (i = len - 2) AND (i > 0) THEN BEGIN
+        IF EVALUATE(Result, DELCHR(Text,'=','.')) THEN
+          Result := Result / 100;
+      END ELSE IF (i = len - 1) AND (i > 0) THEN BEGIN
+        IF EVALUATE(Result, DELCHR(Text,'=','.')) THEN
+          Result := Result / 10;
+      END ELSE IF (i = len - 3) AND (i > 0) THEN BEGIN
+        IF EVALUATE(Result, DELCHR(Text,'=','.')) THEN
+          Result := Result / 1000;
+      END ELSE IF (i = len - 4) AND (i > 0) THEN BEGIN
+        IF EVALUATE(Result, DELCHR(Text,'=','.')) THEN
+          Result := Result / 10000;
+      END ELSE IF (i = len - 5) AND (i > 0) THEN BEGIN
+        IF EVALUATE(Result, DELCHR(Text,'=','.')) THEN
+          Result := Result / 100000;
+      END ELSE
+        IF EVALUATE(Result, DELCHR(Text,'=','.')) THEN;
+      IF (len > (i + 2)) AND (Result = 0) THEN BEGIN
+        Text := CONVERTSTR(Text,'.',',');
+        IF EVALUATE(Result, Text) THEN;
+      END;
+    END;
+
+    PROCEDURE xml2Text@5157813(Text@5157802 : Text[1024]) Result : Text[1024];
+    BEGIN
+      // Only for Versions >= NAV 2013 R2 !!
+      EXIT(Text);
+      //EXIT(Utf8ToStr(Text,TRUE));
+    END;
+
+    PROCEDURE Utf8ToStr@5157805(TextPara@5157802 : Text[1024];XML@5157807 : Boolean) Result : Text[1024];
+    VAR
+      i@5157803 : Integer;
+      max@5157804 : Integer;
+      Test@5157806 : Text[1];
+      New@5157808 : Text[1];
+    BEGIN
+      Result := '';
+      New[1] := 195;
+      max := STRLEN(TextPara);
+
+      FOR i := 1 TO max DO BEGIN
+        Test := COPYSTR(TextPara,i,1);
+        // Only for Versions >= NAV 2013 R2 !!
+
+        //IF (Test[1] = 195) OR
+        //   // '381' only NAV2013 or higher
+        //   (Test[1] = 381) THEN BEGIN
+        //  i += 1;
+        //  New[1] := decode(TextPara[i]);
+        //  Result += New;
+        //END ELSE
+        IF Test = '&' THEN BEGIN
+          IF COPYSTR(TextPara,i,5) = '&amp;' THEN BEGIN
+            Result += '&';
+            i += 4;
+          END ELSE IF COPYSTR(TextPara,i,4) = '&lt;' THEN BEGIN
+            Result += '<';
+            i += 3;
+          END ELSE IF COPYSTR(TextPara,i,4) = '&gt;' THEN BEGIN
+            Result += '>';
+            i += 3;
+          END ELSE
+            Result += Test;
+        END ELSE BEGIN
+          Result += Test;
+        END;
+      END;
+    END;
+
+    PROCEDURE decode@5157814(Para@5157802 : Char) result : Char;
+    BEGIN
+      // Only for Versions >= NAV 2013 R2 !!
+      result := Para;
+
+      // CASE Para OF
+      //  132 : result := 'Ä';
+      //  150,
+      //  // '251' only NAV2013 or higher
+      //  251 : result := 'Ö';
+      //  156,
+      //  // '163' only NAV2013 or higher
+      //  163 : result := 'Ü';
+      //  159,
+      //  // '402' only NAV2013 or higher
+      //  402 : result := 'ß';
+      //  160 : result := 'à';
+      //  161 : result := 'á';
+      //  164,
+      //  // '241' only NAV2013 or higher
+      //  241 : result := 'ä';
+      //  168 : result := 'è';
+      //  169 : result := 'é';
+      //  172 : result := 'ì';
+      //  173 : result := 'í';
+      //  177 : result := 'ñ';
+      //  178 : result := 'ò';
+      //  179 : result := 'ó';
+      //  182,
+      //  // '194' only NAV2013 or higher
+      //  194 : result := 'ö';
+      //  185 : result := 'ù';
+      //  186 : result := 'ú';
+      //  188,
+      // // '8240' only NAV2013 or higher
+      //  8240 : result := 'ü';
+      //  ELSE
+      // //    result := Para;
+      // END;
+    END;
+
+    PROCEDURE SearchCAMT54@5157811(MessageIDCAMT53@5157827 : Text[250]) : Text[250];
+    VAR
+      TmpFiles@5157802 : TEMPORARY Record 2000000022;
+      InputFile@5157803 : File;
+      MFilename@5157829 : Text[255];
+      SFilename@5157828 : Text[1024];
+      inStream@5157826 : InStream;
+      Document@5157817 : BigText;
+      MessageIDCAMT54@5157812 : Text[250];
+    BEGIN
+      TmpFiles.RESET;
+      TmpFiles.DELETEALL;
+      OPPTriggerMgt.GetFileInfoFromDirectory(ImportFilePath,'','*.xml','',TmpFiles);
+      TmpFiles.SETFILTER(Name,'*C54*.xml|*054*.xml');
+      IF TmpFiles.FINDSET THEN BEGIN
+        REPEAT
+          IF FinanceTools.PrepareWorkfile(TmpFiles.Path+TmpFiles.Name,SFilename,MFilename) THEN BEGIN
+            InputFile.OPEN(SFilename);
+            InputFile.CREATEINSTREAM(inStream);
+            Document.READ(inStream);
+            InputFile.CLOSE;
+            CLEAR(InputFile);
+            MessageIDCAMT54 := xttFirstField(Document,'MsgId');
+            IF MessageIDCAMT53 = MessageIDCAMT54 THEN
+              EXIT(TmpFiles.Path+TmpFiles.Name)
+          END;
+        UNTIL TmpFiles.NEXT = 0;
+      END;
+      EXIT('');
+    END;
+
+    PROCEDURE ProcessUstrdSVWZ@5157812(VAR EntryDtl@5157802 : BigText);
+    VAR
+      Segment@5157806 : BigText;
+      posEntryDtls@5157807 : Integer;
+      myPos@5157803 : Integer;
+      i@5157808 : Integer;
+      field@5157805 : ARRAY [20] OF Text[1024];
+      LocalText@5157811 : Text[24];
+      Pos@5157812 : Integer;
+      n@5157809 : Integer;
+      LocalText2@5157810 : Text[35];
+      Loop@5157804 : Integer;
+    BEGIN
+      posEntryDtls := 1;
+      xttSegmentCopy(posEntryDtls,EntryDtl,'Ustrd',Segment);
+      WHILE (posEntryDtls > 0) AND (i < 20) DO BEGIN
+        i += 1;
+        myPos := Segment.TEXTPOS('>');
+        IF myPos > 0 THEN BEGIN
+          Segment.GETSUBTEXT(field[i],myPos + 1,1024);
+          myPos := STRPOS(field[i],'</');
+          IF myPos > 0 THEN
+            field[i] := xml2Text(COPYSTR(field[i],1,myPos-1));
+        END;
+        xttSegmentCopy(posEntryDtls,EntryDtl,'Ustrd',Segment);
+      END;
+
+      FOR i := 1 TO 20 DO BEGIN
+        IF field[i] <> '' THEN BEGIN
+          LocalText := COPYSTR(field[i],1,5);
+          WITH PmtDocument DO BEGIN
+            IF Fees <> 0 THEN
+              IF LocalText IN['COAM+','CHGS+'] THEN
+                LocalText := '';
+            CASE LocalText OF
+              'EREF+': "EndtoEndID (EREF)" := COPYSTR(field[i],6,MAXSTRLEN("EndtoEndID (EREF)"));
+              'MREF+': "Mandate ID (MREF)" := COPYSTR(field[i],6,MAXSTRLEN("Mandate ID (MREF)"));
+              'DEBT+': "Debitor ID (DEBT)" := COPYSTR(field[i],6,MAXSTRLEN("Debitor ID (DEBT)"));
+              'CRED+': "Creditor ID (CRED)" := COPYSTR(field[i],6,MAXSTRLEN("Creditor ID (CRED)"));
+              'KREF+': Reference :=  COPYSTR(field[i],6,MAXSTRLEN(Reference));
+              'ABWA+': "Ultimate Debtor (ABWA)" := COPYSTR(field[i],6,MAXSTRLEN("Ultimate Debtor (ABWA)"));
+              'ABWE+': "Ultimate Creditor (ABWE)" := COPYSTR(field[i],6,MAXSTRLEN("Ultimate Creditor (ABWE)"));
+              'COAM+':
+                 BEGIN
+                   LocalText := COPYSTR(field[i],6);
+                   Pos := STRPOS(LocalText,' ');
+                   IF Pos = 0 THEN
+                     Pos := STRLEN(LocalText) + 1;
+                   IF EVALUATE("Fee 2 Declared",COPYSTR(LocalText,1,Pos-1)) THEN;
+                 END;
+              'OAMT+':
+                 BEGIN
+                   LocalText := COPYSTR(field[i],6);
+                   Pos := STRPOS(LocalText,' ');
+                   IF Pos = 0 THEN
+                     Pos := STRLEN(LocalText) + 1;
+                   IF EVALUATE("Origin Amount",COPYSTR(LocalText,1,Pos-1)) THEN;
+                 END;
+               'CHGS+':
+                 BEGIN
+                   LocalText := COPYSTR(field[i],6);
+                   Pos := STRPOS(LocalText,' ');
+                   IF Pos = 0 THEN
+                     Pos := STRLEN(LocalText) + 1;
+                   IF EVALUATE("Fee 1 Declared",COPYSTR(LocalText,1,Pos-1)) THEN;
+                 END;
+              ELSE BEGIN
+                FOR n := 1 TO ROUND(STRLEN(field[i])/35,1,'>') DO BEGIN
+                  LocalText2 := DELCHR(COPYSTR(field[i],1,35),'<>');
+                  Loop += 1;
+                  field[i] := COPYSTR(field[i],36);
+                  IF Loop <= 20 THEN
+                    CASE Loop OF
+                      1: "Reason Row 1" := LocalText2;
+                      2: "Reason Row 2" := LocalText2;
+                      3: "Reason Row 3" := LocalText2;
+                      4: "Reason Row 4" := LocalText2;
+                      5: "Reason Row 5" := LocalText2;
+                      6: "Reason Row 6" := LocalText2;
+                      7: "Reason Row 7" := LocalText2;
+                      8: "Reason Row 8" := LocalText2;
+                      9: "Reason Row 9" := LocalText2;
+                      10: "Reason Row 10" := LocalText2;
+                      11: "Reason Row 11" := LocalText2;
+                      12: "Reason Row 12" := LocalText2;
+                      13: "Reason Row 13" := LocalText2;
+                      14: "Reason Row 14" := LocalText2;
+                      15: "Reason Row 15" := LocalText2;
+                      16: "Reason Row 16" := LocalText2;
+                      17: "Reason Row 17" := LocalText2;
+                      18: "Reason Row 18" := LocalText2;
+                      19: "Reason Row 19" := LocalText2;
+                      20: "Reason Row 20" := LocalText2;
+                    END;
+                END;
+              END;
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   06.09.13   Extended Application
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001402  22.11.2016  gbedv.ar    Fill "Data from Company"
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

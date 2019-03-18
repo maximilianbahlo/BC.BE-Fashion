@@ -1,0 +1,258 @@
+﻿OBJECT Codeunit 5157810 OPplus Basis Events
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.01.17;
+    Time=12:00:00;
+    Version List=OPP10.00.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicInfo@5157802 : Codeunit 5158000;
+      GLTools@5157803 : Codeunit 5157802;
+
+    [EventSubscriber(Table,81,OnAfterInsertEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnInsertGenJnlLIne@5157802(VAR Rec@5157802 : Record 81;RunTrigger@5157803 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      GLTools.SetApplicationStatus(Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterModifyEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnModifyGenJnlLIne@5157804(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;RunTrigger@5157804 : Boolean);
+    BEGIN
+      IF NOT RunTrigger THEN
+        EXIT;
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      GLTools.SetApplicationStatus(Rec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Reopen-to ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLineReopenToId@5157806(VAR Rec@5157802 : Record 81;VAR xRec@5157803 : Record 81;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF (Rec."Reopen-to ID" <> xRec."Reopen-to ID") AND (xRec."Reopen-to ID" <> '') THEN
+        GLTools.ClearCustReopenEntry(Rec,xRec);
+    END;
+
+    [EventSubscriber(Table,81,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateGenJnlLinePmtTermsCode@5157807(VAR Rec@5157803 : Record 81;VAR xRec@5157804 : Record 81;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("Payment Terms Code") THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF ("Document Type" = "Document Type"::"Credit Memo") AND
+             (PaymentTerms."Immediate Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateSalesHeaderPmtTermsCode@5157839(VAR Rec@5157804 : Record 36;VAR xRec@5157805 : Record 36;CurrFieldNo@5157806 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("Payment Terms Code") THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF (("Document Type" = "Document Type"::"Credit Memo") OR ("Document Type" = "Document Type"::"Return Order")) AND
+             (PaymentTerms."Immediate Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidatePurchHeaderPmtTermsCode@5157846(VAR Rec@5157803 : Record 38;VAR xRec@5157804 : Record 38;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("Payment Terms Code") THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF (("Document Type" = "Document Type"::"Credit Memo") OR ("Document Type" = "Document Type"::"Return Order")) AND
+             (PaymentTerms."Immediate Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,5900,OnAfterValidateEvent,"Payment Terms Code",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateServiceHeaderPmtTermsCode@5157882(VAR Rec@5157803 : Record 5900;VAR xRec@5157804 : Record 5900;CurrFieldNo@5157805 : Integer);
+    VAR
+      PaymentTerms@5157802 : Record 3;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF CurrFieldNo <> Rec.FIELDNO("Payment Terms Code") THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Payment Terms Code" <> '') AND ("Document Date" <> 0D) THEN BEGIN
+          PaymentTerms.GET("Payment Terms Code");
+          IF ("Document Type" = "Document Type"::"Credit Memo") AND
+             (PaymentTerms."Immediate Annuity Credit Disc.")
+          THEN
+            VALIDATE("Due Date","Document Date");
+        END;
+      END;
+    END;
+
+    [EventSubscriber(Table,21,OnAfterValidateEvent,"Reopen-to ID",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateCustReopenToId@5157803(VAR Rec@5157802 : Record 21;VAR xRec@5157803 : Record 21;CurrFieldNo@5157804 : Integer);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      Rec.TESTFIELD(Open,FALSE);
+    END;
+
+    [EventSubscriber(Table,80,OnAfterValidateEvent,"Application Method",Skip,Skip)]
+    LOCAL PROCEDURE OnValidateBatchAppMethod@5157805(VAR Rec@5157802 : Record 80;VAR xRec@5157803 : Record 80;CurrFieldNo@5157804 : Integer);
+    VAR
+      OPplusSetup@5157805 : Record 5157802;
+      TextStartSetup@5157806 : TextConst 'DEU=Bitte zunächst die OPplus Einrichtung starten.;ENU=Please start the OPplus Setup first.';
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF NOT  OPplusSetup.GET THEN
+        ERROR(TextStartSetup);
+    END;
+
+    [EventSubscriber(Codeunit,11,OnAfterCheckGenJnlLine,"",Skip,Skip)]
+    LOCAL PROCEDURE OnAfterCheckGenJnlLine@5157808(VAR GenJournalLine@5157802 : Record 81);
+    VAR
+      OPplusSetup@5157803 : Record 5157802;
+      AmountsMustBeEqual@5157805 : TextConst 'DEU=%1 bei %2 %3 in %4 %5 muss mit %6 identisch sein.;ENU=%1 in %2 %3 in %4 %5 must be identical with %6.';
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+
+      WITH GenJournalLine DO BEGIN
+        IF Payback THEN
+          TESTFIELD("Payback Processed",TRUE);
+        IF "Applies-to ID" = OPplusSetup.GetExtendedText THEN BEGIN
+          CALCFIELDS("Allocated Application Amount","Allocated Appln. Amount (LCY)");  // PMT CC
+          IF OPPLicInfo.IsStandardExitAction THEN
+            IF "Applied Account Type" IN ["Applied Account Type"::"G/L Account","Applied Account Type"::"Bank Account"]
+            THEN BEGIN
+              IF ABS("Amount (LCY)") <> ABS("Allocated Appln. Amount (LCY)") THEN // PMT CC
+                ERROR(
+                  AmountsMustBeEqual,
+                  FIELDCAPTION(Amount),
+                  FIELDCAPTION("Document No."),"Document No.",
+                  FIELDCAPTION("Line No."),"Line No.",
+                  FIELDCAPTION("Allocated Application Amount"));
+            END ELSE BEGIN
+              IF ABS(Amount) <> ABS("Allocated Application Amount") THEN
+                ERROR(
+                  AmountsMustBeEqual,
+                  FIELDCAPTION(Amount),
+                  FIELDCAPTION("Document No."),"Document No.",
+                  FIELDCAPTION("Line No."),"Line No.",
+                  FIELDCAPTION("Allocated Application Amount"));
+            END;
+        END;
+        IF ("Account No." <> '') AND ("Account Type" = "Account Type"::"G/L Account") THEN
+          GLTools.CheckGLAccountTaxKey(GenJournalLine,TRUE);
+        IF ("Bal. Account No." <> '') AND ("Bal. Account Type" = "Bal. Account Type"::"G/L Account") THEN
+          GLTools.CheckGLAccountTaxKey(GenJournalLine,FALSE);
+      END;
+    END;
+
+    [EventSubscriber(Page,25,OnAfterActionEvent,ShowBankDoc,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionShowBankDocCustLedgEntry@5157809(VAR Rec@5157802 : Record 21);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      GLTools.ShowPmtImportLine(Rec."Pmt. Import Entry No.");
+    END;
+
+    [EventSubscriber(Page,29,OnAfterActionEvent,ShowBankDoc,Skip,Skip)]
+    LOCAL PROCEDURE OnAfterActionShowBankDocVendLedgEntry@5157810(VAR Rec@5157802 : Record 25);
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      GLTools.ShowPmtImportLine(Rec."Pmt. Import Entry No.");
+    END;
+
+    [EventSubscriber(Page,315,OnAfterActionEvent,ShowDimension,Skip,Skip)]
+    LOCAL PROCEDURE OnActionShowDimVatEntries@5157812(VAR Rec@5157802 : Record 254);
+    VAR
+      DimMgt@5157803 : Codeunit 408;
+    BEGIN
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      DimMgt.ShowDimensionSet(Rec."Dimension Set ID",STRSUBSTNO('%1 %2',Rec.TABLECAPTION,Rec."Entry No."));
+    END;
+
+    [EventSubscriber(Table,2000000006,OnBeforeDeleteEvent,"",Skip,Skip)]
+    LOCAL PROCEDURE OnDeleteCompany@5157813(VAR Rec@5157803 : Record 2000000006;RunTrigger@5157802 : Boolean);
+    VAR
+      RegPmtInterface@5157804 : Record 5158000;
+    BEGIN
+      // CHG_001436 -
+      IF NOT OPPLicInfo.IsBasics THEN
+        EXIT;
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+      RegPmtInterface.SETRANGE("Is in Company",Rec.Name);
+      RegPmtInterface.DELETEALL;
+      // CHG_001436 +
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.07.16   OPplus Extended Application
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001436  29.12.2016  gbedv.ast   delete reg. pmt import interfaces on deleting company
+    }
+    END.
+  }
+}
+
