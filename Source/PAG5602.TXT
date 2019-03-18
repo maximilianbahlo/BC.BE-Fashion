@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -50,11 +50,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Acquisition Date" }
 
-    { 8   ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 60  ;2   ;Field     ;
                 CaptionML=[DEU=Fibu-Anschaffungsdatum;
                            ENU=G/L Acquisition Date];
@@ -62,16 +57,6 @@
                            ENU=Specifies the G/L posting date of the first posted acquisition cost.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="G/L Acquisition Date" }
-
-    { 9   ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
-    { 10  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 62  ;2   ;Field     ;
                 CaptionML=[DEU=Verkauft;
@@ -88,11 +73,6 @@
                 SourceExpr="Disposal Date";
                 Visible=DisposalDateVisible }
 
-    { 11  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 57  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den gesamten Verkaufspreis der Anlage als FlowField an.;
                            ENU=Specifies the total proceeds on disposal for the fixed asset as a FlowField.];
@@ -100,22 +80,12 @@
                 SourceExpr="Proceeds on Disposal";
                 Visible=ProceedsOnDisposalVisible }
 
-    { 12  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 58  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die gesamten Gewinne (Haben) oder Verluste (Soll) der Anlage als FlowField an.;
                            ENU=Specifies the total gain (credit) or loss (debit) for the fixed asset as a FlowField.];
                 ApplicationArea=#All;
                 SourceExpr="Gain/Loss";
                 Visible=GainLossVisible }
-
-    { 13  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 4   ;2   ;Field     ;
                 Name=DisposalValue;
@@ -132,11 +102,6 @@
                               ShowBookValueAfterDisposal;
                             END;
                              }
-
-    { 14  ;2   ;Field     ;
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 1903895301;2;Group  ;
                 GroupType=FixedLayout }
@@ -185,15 +150,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Last Custom 1 Date" }
 
-    { 2   ;4   ;Field     ;
-                CaptionML=[DEU=Buchwert;
-                           ENU=Book Value];
-                ToolTipML=[DEU=Legt die Summe fest, die für Buchwerte gilt.;
-                           ENU=Specifies the sum that applies to book values.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 40  ;4   ;Field     ;
                 CaptionML=[DEU=Restwert;
                            ENU=Salvage Value];
@@ -202,15 +158,6 @@
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Last Salvage Value Date" }
 
-    { 6   ;4   ;Field     ;
-                CaptionML=[DEU=Grundlage für AfA;
-                           ENU=Depreciable Basis];
-                ToolTipML=[DEU=Gibt den Betrag der AfA-Grundlage der Anlage an. Dieser wird auf Grundlage der Beträge in den Anl.-Posten berechnet, die in der AfA-Grundlage enthalten sind.;
-                           ENU=Specifies the depreciable basis amount for the fixed asset. This is calculated based on the amounts in those FA ledger entries that are included in the depreciable basis.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
-
     { 45  ;4   ;Field     ;
                 CaptionML=[DEU=Benutzerdef. AfA;
                            ENU=Custom 2];
@@ -218,15 +165,6 @@
                            ENU=Specifies the FA posting date of the last posted custom 2 entry.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Last Custom 2 Date" }
-
-    { 7   ;4   ;Field     ;
-                CaptionML=[DEU=Wartung;
-                           ENU=Maintenance];
-                ToolTipML=[DEU=Gibt die gesamten Wartungskosten der Anlage an. Diese werden aus den Wartungsposten berechnet.;
-                           ENU=Specifies the total maintenance cost for the fixed asset. This is calculated from the maintenance ledger entries.];
-                ApplicationArea=#FixedAssets;
-                SourceExpr=Text000;
-                Visible=FALSE }
 
     { 1900295901;3;Group  ;
                 CaptionML=[DEU=Betrag;
@@ -298,7 +236,6 @@
     VAR
       Disposed@1000 : Boolean;
       BookValueAfterDisposal@1001 : Decimal;
-      Text000@1002 : TextConst 'DEU=Platzhalter;ENU=Placeholder';
       DisposalValueVisible@19039552 : Boolean INDATASET;
       ProceedsOnDisposalVisible@19043726 : Boolean INDATASET;
       GainLossVisible@19008122 : Boolean INDATASET;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     DataCaptionExpr=BalAccCaption;
     PageType=Worksheet;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Melden,Buchen,Navigate,Suchen,Einrichtung;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Buchen,Navigate,Suchen,Einrichtung;
                                 ENU=New,Process,Report,Post,Navigate,Search,Setup];
     OnOpenPage=BEGIN
                  PaymentRegistrationMgt.RunSetup;

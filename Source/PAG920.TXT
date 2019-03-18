@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,6 @@
     CaptionML=[DEU=Gebuchter Montageauftrag;
                ENU=Posted Assembly Order];
     InsertAllowed=No;
-    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table910;
     PageType=Document;
@@ -135,9 +134,6 @@
                            ENU=Specifies the number of the posted assembly item.];
                 SourceExpr="Item No." }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Item No. 2" }
-
     { 7   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Beschreibung des gebuchten Montageartikels an.;
                            ENU=Specifies the description of the posted assembly item.];
@@ -145,21 +141,6 @@
 
     { 8   ;2   ;Group     ;
                 GroupType=Group }
-
-    { 5079200;3;Field     ;
-                SourceExpr=Colour }
-
-    { 5079201;3;Field     ;
-                SourceExpr="Colour Description" }
-
-    { 5079202;3;Field     ;
-                SourceExpr="Size Run" }
-
-    { 5079203;3;Field     ;
-                SourceExpr=Size }
-
-    { 5079204;3;Field     ;
-                SourceExpr="EAN-Code" }
 
     { 9   ;3   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie viele Einheiten des Montageartikels mit diesem gebuchten Montageauftrag gebucht wurden.;
@@ -266,11 +247,6 @@
       UndoPostEnabledExpr@1000 : Boolean INDATASET;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 20.03.15 Fashion Felder rein
-      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
-    }
     END.
   }
 }

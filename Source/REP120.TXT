@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -42,7 +42,7 @@
                ReqFilterFields=No. }
 
     { 3   ;1   ;Column  ;TodayFormatted      ;
-               SourceExpr=FORMAT(TODAY,0,4) }
+               SourceExpr=TypeHelper.GetFormattedCurrentDateTimeInUserTimeZone('f') }
 
     { 4   ;1   ;Column  ;CompanyName         ;
                SourceExpr=COMPANYNAME }
@@ -722,6 +722,7 @@
       TempCurrency2@1030 : TEMPORARY Record 4;
       TempCurrencyAmount@1029 : TEMPORARY Record 264;
       DetailedCustomerLedgerEntry@1102601000 : Record 379;
+      TypeHelper@1033 : Codeunit 10;
       CustFilter@1000 : Text;
       PrintAmountInLCY@1012 : Boolean;
       EndingDate@1001 : Date;
@@ -6816,7 +6817,7 @@
                 </Paragraph>
               </Paragraphs>
               <Height>20pt</Height>
-              <Width>589pt</Width>
+              <Width>484.95402pt</Width>
               <ZIndex>1</ZIndex>
               <Style>
                 <FontFamily>Segoe UI</FontFamily>
@@ -6863,7 +6864,7 @@
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
-                        <Format>g</Format>
+                        <Format>D</Format>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -6874,9 +6875,9 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Left>20.77861cm</Left>
+              <Left>17.1081cm</Left>
               <Height>11pt</Height>
-              <Width>4.40515cm</Width>
+              <Width>8.07566cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <FontFamily>Segoe UI</FontFamily>

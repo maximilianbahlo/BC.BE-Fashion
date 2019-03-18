@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -12,7 +12,7 @@
                ENU=Report Selection - Purchase];
     SaveValues=Yes;
     SourceTable=Table77;
-    PageType=List;
+    PageType=Worksheet;
     OnOpenPage=BEGIN
                  SetUsageFilter(FALSE);
                END;
@@ -153,9 +153,6 @@
     END;
 
     BEGIN
-    {
-      Fashion FN FL 24.04.15 ListType von Worksheet auf Liste für Anzeige im Rollencenter
-    }
     END.
   }
 }

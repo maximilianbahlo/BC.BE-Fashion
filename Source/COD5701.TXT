@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -28,6 +28,7 @@
       NonstockItemMgt@1011 : Codeunit 5703;
       AvailToPromise@1012 : Codeunit 5790;
       ItemCheckAvail@1005 : Codeunit 311;
+      DimMgt@1009 : Codeunit 408;
       SaveDropShip@1013 : Boolean;
       SetupDataIsPresent@1014 : Boolean;
       GrossReq@1015 : Decimal;
@@ -101,6 +102,12 @@
           TempSalesLine."Drop Shipment" := SaveDropShip;
           TempSalesLine.VALIDATE(Quantity,SaveQty);
           TempSalesLine.VALIDATE("Unit of Measure Code",OldSalesUOM);
+
+          TempSalesLine.CreateDim(
+            DimMgt.TypeToTableID3(TempSalesLine.Type),TempSalesLine."No.",
+            DATABASE::Job,TempSalesLine."Job No.",
+            DATABASE::"Responsibility Center",TempSalesLine."Responsibility Center");
+
           COMMIT;
           IF ItemCheckAvail.SalesLineCheck(TempSalesLine) THEN
             TempSalesLine := SalesLine;

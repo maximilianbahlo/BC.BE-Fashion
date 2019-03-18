@@ -2,18 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00.00.19421;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Zusammenf. Meldung - Formular;
                ENU=VAT-Vies Declaration Tax - DE];
-    OnInitReport=BEGIN
-                   MaxRecCount := 1000;
-                 END;
-
     OnPreReport=VAR
                   RBMgt@1140000 : Codeunit 419;
                 BEGIN
@@ -24,17 +20,6 @@
                   XMLFile := RBMgt.ServerTempFileName('xml');
                   QuarterValue := ReportingPeriodText(RepPeriod);
                 END;
-
-    OnPostReport=BEGIN
-                   IF XMLFile <> '' THEN BEGIN
-                     SaveXMLFile;
-                     IF FileCreated THEN
-                       IF NoOfFiles > 1 THEN
-                         MESSAGE(Text1140037,NoOfFiles)
-                       ELSE
-                         MESSAGE(Text1140035,NoOfFiles);
-                   END;
-                 END;
 
   }
   DATASET
@@ -49,11 +34,8 @@
                                CompanyInfo.TESTFIELD("VAT Registration No.");
 
                                TempVATEntry.SETCURRENTKEY(Type,"Country/Region Code","VAT Registration No.");
-                               IF XMLFile <> '' THEN BEGIN
+                               IF XMLFile <> '' THEN
                                  CreateXMLDocument;
-                                 FirstFileName := XMLFile;
-                                 NoOfFiles := 1;
-                               END;
                              END;
 
                OnAfterGetRecord=VAR
@@ -109,8 +91,6 @@
                                   TempVATEntry.TESTFIELD("Country/Region Code");
                                   Country.GET("VAT Entry"."Country/Region Code");
                                   Country.TESTFIELD("EU Country/Region Code");
-                                  IF XMLFile <> '' THEN
-                                    CreateXMLSubmissionLine;
                                 END;
                                  }
 
@@ -524,10 +504,6 @@
   CODE
   {
     VAR
-      Text1140033@1140033 : TextConst 'DEU=XML-Dateien (*.xml)|*.xml|Alle Dateien (*.*)|*.*;ENU=XML Files (*.xml)|*.xml|All Files (*.*)|*.*';
-      Text1140034@1140034 : TextConst 'DEU=In XML-Datei exportieren;ENU=Export to XML File';
-      Text1140035@1140035 : TextConst 'DEU=Die %1-XML-Datei wurde erfolgreich erstellt.;ENU=%1 XML file has successfully been created.';
-      Text1140037@1140037 : TextConst 'DEU=Die %1-XML-Dateien wurden erfolgreich erstellt.;ENU=%1 XML files have successfully been created.';
       CompanyInfo@1140001 : Record 79;
       Country@1140002 : Record 9;
       Cust@11140003 : Record 18;
@@ -548,11 +524,6 @@
       CorrectedNotification@1140014 : Boolean;
       UseAmtsInAddCurr@1140015 : Boolean;
       XMLFile@1140028 : Text[1024];
-      RecCount@1140030 : Integer;
-      MaxRecCount@1140031 : Integer;
-      NoOfFiles@1140032 : Integer;
-      Text1140038@1140003 : TextConst 'DEU=Standard;ENU=Default';
-      ToXMLFile@1140007 : Text[1024];
       SheetNumber@1140038 : Integer;
       QuarterValue@1140041 : Text[30];
       Text11000@1140042 : TextConst 'DEU=''%1'' darf nicht kleiner sein als ''%2'' für Services.;ENU=%1 must not be less than %2 for Services.';
@@ -560,7 +531,6 @@
       RevokeMonthlyReporting@1140018 : Boolean;
       ChangeToMonthlyReportingMark@1140016 : Text[1];
       RevokeMonthlyReportingMark@1140017 : Text[1];
-      FileCreated@1170000000 : Boolean;
       Bitte_beachten_CaptionLbl@1140927 : TextConst 'DEU=Bitte beachten!;ENU=Bitte beachten!';
       Enclosure_Sheet_No_CaptionLbl@1140118 : TextConst 'DEU=Nr. der Anlage;ENU=Enclosure Sheet No.';
       Meldungder_CaptionLbl@1145973 : TextConst 'DEU=Meldung der Warenlieferungen (? 18a Abs. 4 Nr. 1 u. 2 UStG) vom Inland in das übrige Gemeinschaftsgebiet, der sonstigen Leistungen (? 18a Abs. 4 Satz 1 Nr. 3 UStG) und der Lieferungen i.S.d. ? 25b Abs. 2 UStG im Rahmen innergemeinschaftlicher Dreiecksgeschäfte (? 18a Abs. 4 Satz 1 Nr. 4 UStG);ENU=Meldung der Warenlieferungen (? 18a Abs. 4 Nr. 1 u. 2 UStG) vom Inland in das übrige Gemeinschaftsgebiet, der sonstigen Leistungen (? 18a Abs. 4 Satz 1 Nr. 3 UStG) und der Lieferungen i.S.d. ? 25b Abs. 2 UStG im Rahmen innergemeinschaftlicher Dreiecksgeschäfte (? 18a Abs. 4 Satz 1 Nr. 4 UStG)';
@@ -623,7 +593,6 @@
       cp____18_a_Par___1__S__5_UStG_CaptionLbl@1149847 : TextConst 'DEU=(vgl. ? 18 a Par. (1) S. 5 UStG);ENU=(cp. ? 18 a Par. (1) S. 5 UStG)';
       I_don_t__make_use_of_the_regularization_included_in___18a_Abs__1_Satz_2__In_future_I_will_submit_the_EU_Sales_List_on_a_monthLbl@1148688 : TextConst 'DEU=Ich verwende die Bestimmungen unter ? 18a Abs. 1 Satz 2 nicht. Zukünftig werde ich die EU-Verkaufsliste monatlich einreichen. Diese Ankündigung ist für mich bindend bis auf Widerruf, jedoch mindestens für einen Zeitraum von 12 Monaten.;ENU=I don''t  make use of the regularization included in ? 18a Abs. 1 Rate 2. In future I will submit the EU Sales List on a monthly base. This announcement is binding for me until the time of revokement, but for the duration of 12 months in minimum.';
       Revokement_of_my_announcement_according_to___18a_Abs__1_UStGCaptionLbl@1143338 : TextConst 'DEU=Widerruf meiner Ankündigung gemäß ? 18a Abs. 1 UStG;ENU=Revokement of my announcement according to ? 18a Abs. 1 UStG';
-      FirstFileName@1140000 : Text[1024];
 
     PROCEDURE CreateXMLDocument@1140000();
     BEGIN
@@ -785,71 +754,6 @@
       CreateNode('dataset');
       CreateAttribute('id','tbl_ZM_tabelle');
       XMLCurrNode.AppendChild(NewChildNode);
-    END;
-
-    PROCEDURE CreateXMLSubmissionLine@1140001();
-    BEGIN
-      XMLCurrNode := XMLOut.SelectSingleNode('/defns:xml-data/defns:instance/defns:dataset',XmlNamespaceManager);
-      CreateNode('datarow');
-      XMLCurrNode.AppendChild(NewChildNode);
-      XMLCurrNode := XMLCurrNode.LastChild;
-
-      CreateNode('element');
-      CreateAttribute('id','knre1');
-      NewChildNode.InnerText := COPYSTR(TempVATEntry."VAT Registration No.",1,2);
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','knre2');
-      NewChildNode.InnerText := COPYSTR(TempVATEntry."VAT Registration No.",3,STRLEN(TempVATEntry."VAT Registration No."));
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','umsatz_art');
-      NewChildNode.InnerText := FORMAT(GetIndicatorCode(TempVATEntry."EU 3-Party Trade",TempVATEntry."EU Service"));
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      CreateNode('element');
-      CreateAttribute('id','betrag');
-      NewChildNode.InnerText := FormatAmtXML(ROUND(SalesToCust,1));
-      XMLCurrNode.AppendChild(NewChildNode);
-
-      RecCount := RecCount + 1;
-      IF MaxRecCount > 0 THEN
-        IF RecCount >= MaxRecCount THEN
-          CreateAdditionalFile;
-    END;
-
-    PROCEDURE SaveXMLFile@1140002();
-    BEGIN
-      XMLOut.Save(XMLFile);
-      ToXMLFile := Text1140038 + '.xml';
-      IF NoOfFiles > 1 THEN
-        ToXMLFile := Text1140038 + '_' + FORMAT(NoOfFiles) + '.xml';
-      FileCreated := DOWNLOAD(XMLFile,Text1140034,'',Text1140033,ToXMLFile);
-    END;
-
-    PROCEDURE CreateAdditionalFile@1140003();
-    VAR
-      i@1140000 : Integer;
-    BEGIN
-      SaveXMLFile;
-      NoOfFiles := NoOfFiles + 1;
-      i := STRLEN(FirstFileName);
-      WHILE (i > 1) AND (FirstFileName[i] <> '.') DO
-        i := i - 1;
-      IF i > 1 THEN
-        XMLFile := STRSUBSTNO('%1%2%3',COPYSTR(FirstFileName,1,i - 1),'_' + FORMAT(NoOfFiles),COPYSTR(FirstFileName,i))
-      ELSE
-        XMLFile := FirstFileName + FORMAT(NoOfFiles);
-      CorrectedNotification := TRUE;
-      RecCount := 0;
-      CreateXMLDocument;
-    END;
-
-    LOCAL PROCEDURE FormatAmtXML@1140004(AmountToPrint@1040000 : Decimal) : Text[30];
-    BEGIN
-      EXIT(FORMAT(ROUND(-AmountToPrint,1),0,1));
     END;
 
     PROCEDURE NODE_ELEMENT@1140005() : Integer;

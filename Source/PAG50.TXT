@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,NAVDACH10.00.00.18197,OPP10.00;
+    Version List=NAVW110.00.00.18976,NAVDACH10.00.00.18976;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTableView=WHERE(Document Type=FILTER(Order));
     PageType=Document;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigen,Freigeben,Buchen,Vorbereiten,In Rechnung stellen,Genehmigung anfordern,Drucken;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Genehmigen,Freigeben,Buchen,Vorbereiten,In Rechnung stellen,Genehmigung anfordern,Drucken;
                                 ENU=New,Process,Report,Approve,Release,Posting,Prepare,Invoice,Request Approval,Print];
     OnInit=VAR
              PurchasesPayablesSetup@1000 : Record 312;
@@ -65,25 +65,6 @@
                       CaptionML=[DEU=Bes&tellung;
                                  ENU=O&rder];
                       Image=Order }
-      { 5157803 ;2   ;Action    ;
-                      Name=OPplus;
-                      ShortCutKey=Ctrl+S;
-                      CaptionML=[DEU=OPplu&s;
-                                 ENU=OPplu&s];
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=ExtendedDataEntry;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
-                                 RecRef@5157805 : RecordRef;
-                               BEGIN
-                                 // gbedv OPP ------------------------------------------------- BEGIN
-                                 RecRef.GETTABLE(Rec);
-                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
-                                 // gbedv OPP ------------------------------------------------- END
-                               END;
-                                }
       { 129     ;2   ;Action    ;
                       Name=Dimensions;
                       AccessByPermission=TableData 348=R;
@@ -122,8 +103,8 @@
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=Karte;
                                  ENU=Card];
-                      ToolTipML=[DEU=Zeigen Sie detaillierte Informationen über den Kreditor an, oder ändern Sie sie.;
-                                 ENU=View or change detailed information about the vendor.];
+                      ToolTipML=[DEU=Detaillierte Informationen über den Kreditor auf dem Einkaufsbeleg anzeigen oder bearbeiten.;
+                                 ENU=View or edit detailed information about the vendor on the purchase document.];
                       ApplicationArea=#Suite;
                       RunObject=Page 26;
                       RunPageLink=No.=FIELD(Buy-from Vendor No.);
@@ -541,7 +522,8 @@
                       Name=RemoveIncomingDoc;
                       CaptionML=[DEU=Eingehenden Beleg entfernen;
                                  ENU=Remove Incoming Document];
-                      ToolTipML=;
+                      ToolTipML=[DEU=Entfernt einen externen Beleg, der manuell oder automatisch erfasst und einem Beleg oder Posten als Datei angehängt wurde.;
+                                 ENU=Remove an external document that has been recorded, manually or automatically, and attached as a file to a document or ledger entry.];
                       ApplicationArea=#Suite;
                       Enabled=HasIncomingDocument;
                       Image=RemoveLine;
@@ -826,8 +808,8 @@
                            ENU=General] }
 
     { 2   ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer eines Sachkontos, eines Artikels, eines Zu-/Abschlags oder einer Anlage an, je nach der Auswahl im Feld "Art".;
-                           ENU=Specifies the number of a general ledger account, item, additional cost, or fixed asset, depending on what you selected in the Type field.];
+                ToolTipML=[DEU=Gibt die Nummer des Einkaufsbelegs an. Dieses Feld wird nur dann angezeigt, wenn Sie keine Nummernserie für die Art des Einkaufsbelegs eingerichtet haben oder wenn das Feld "Manuelle Nr." für die Nummernserie ausgewählt ist.;
+                           ENU=Specifies the number of the purchase document. The field is only visible if you have not set up a number series for the type of purchase document, or if the Manual Nos. field is selected for the number series.];
                 ApplicationArea=#Suite;
                 SourceExpr="No.";
                 Importance=Promoted;
@@ -1031,7 +1013,7 @@
                 SourceExpr="Currency Code";
                 Importance=Additional;
                 OnValidate=BEGIN
-                             CurrPage.UPDATE;
+                             CurrPage.SAVERECORD;
                              PurchCalcDiscByType.ApplyDefaultInvoiceDiscount(0,Rec);
                            END;
 
@@ -1551,16 +1533,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  01.11.16   OPplus Modules
-                      - New Action added
-      -----------------------------------------------------
-    }
     END.
   }
 }

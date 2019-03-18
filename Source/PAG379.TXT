@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table273;
     SourceTableView=WHERE(Statement Type=CONST(Bank Reconciliation));
     PageType=Document;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bank,Abgleich;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Abgleich;
                                 ENU=New,Process,Report,Bank,Matching];
     ActionList=ACTIONS
     {
@@ -301,7 +301,8 @@
                 ApplicationArea=#Basic,#Suite;
                 SubPageLink=Bank Account No.=FIELD(Bank Account No.),
                             Open=CONST(Yes),
-                            Statement Status=FILTER(Open|Bank Acc. Entry Applied|Check Entry Applied);
+                            Statement Status=FILTER(Open|Bank Acc. Entry Applied|Check Entry Applied),
+                            Reversed=FILTER(No);
                 PagePartID=Page381;
                 PartType=Page }
 

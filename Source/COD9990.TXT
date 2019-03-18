@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -116,6 +116,25 @@
 
       // Subtract baseline to produce delta
       NoOFLines -= ApplicationBaseline;
+    END;
+
+    PROCEDURE GetNoOfHitsCoverageForObject@23(ObjectType@1000 : Option;ObjectID@1001 : Integer;CodeLine@1002 : Text) NoOfHits : Integer;
+    VAR
+      CodeCoverage@1003 : Record 2000000049;
+    BEGIN
+      Refresh;
+      WITH CodeCoverage DO BEGIN
+        SETRANGE("Line Type","Line Type"::Code);
+        SETRANGE("Object Type",ObjectType);
+        SETRANGE("Object ID",ObjectID);
+        SETFILTER("No. of Hits",'>%1',0);
+        SETFILTER(Line,'@*' + CodeLine + '*');
+        IF FINDSET THEN
+          REPEAT
+            NoOfHits += "No. of Hits";
+          UNTIL NEXT = 0;
+        EXIT(NoOfHits);
+      END;
     END;
 
     PROCEDURE CoveragePercent@13(NoCodeLines@1000 : Integer;NoCodeLinesHit@1001 : Integer) : Decimal;

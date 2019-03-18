@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -734,6 +734,11 @@
     PROCEDURE GetPurchDeferralDocType@24() : Integer;
     BEGIN
       EXIT(DeferralHeader."Deferral Doc. Type"::Purchase)
+    END;
+
+    PROCEDURE GetGLDeferralDocType@10() : Integer;
+    BEGIN
+      EXIT(DeferralHeader."Deferral Doc. Type"::"G/L")
     END;
 
     PROCEDURE GetDeferralStartDate@26(DeferralDocType@1004 : Integer;RecordDocumentType@1003 : Integer;RecordDocumentNo@1002 : Code[20];RecordLineNo@1001 : Integer;DeferralCode@1006 : Code[10];PostingDate@1007 : Date) : Date;

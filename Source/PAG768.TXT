@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                END;
 
     OnAfterGetRecord=BEGIN
-                       IF PerCustomer AND ("No." <> xRec."No.") THEN BEGIN
+                       IF "No." <> xRec."No." THEN BEGIN
                          CustomerNo := "No.";
                          UpdateChart;
                        END;
@@ -123,7 +123,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Image=Info;
                       OnAction=BEGIN
-                                 MESSAGE(AgedAccReceivable.Description(PerCustomer));
+                                 MESSAGE(AgedAccReceivable.Description(TRUE));
                                END;
                                 }
     }
@@ -163,8 +163,8 @@
       QuarterEnabled@1009 : Boolean;
       YearEnabled@1010 : Boolean;
       AllEnabled@1000 : Boolean;
-      PerCustomer@1001 : Boolean;
       CustomerNo@1002 : Code[20];
+      UpdatedCustomerNo@1013 : Code[20];
 
     LOCAL PROCEDURE Initialize@4();
     BEGIN
@@ -185,15 +185,16 @@
       IF NOT isInitialized THEN
         EXIT;
 
-      IF PerCustomer AND (CustomerNo = '') THEN
+      IF CustomerNo = '' THEN
+        EXIT;
+
+      IF UpdatedCustomerNo = CustomerNo THEN
         EXIT;
 
       BusinessChartBuffer."Period Filter Start Date" := WORKDATE;
-      IF PerCustomer THEN
-        AgedAccReceivable.UpdateDataPerCustomer(BusinessChartBuffer,CustomerNo,TempEntryNoAmountBuf)
-      ELSE
-        AgedAccReceivable.UpdateDataPerGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
+      AgedAccReceivable.UpdateDataPerCustomer(BusinessChartBuffer,CustomerNo,TempEntryNoAmountBuf);
       BusinessChartBuffer.Update(CurrPage.BusinessChart);
+      UpdatedCustomerNo := CustomerNo;
     END;
 
     LOCAL PROCEDURE SavePeriodSelection@15();
@@ -233,18 +234,16 @@
       StatusText := AgedAccReceivable.UpdateStatusText(BusinessChartBuffer);
     END;
 
-    PROCEDURE SetPerCustomer@9();
+    PROCEDURE UpdateChartForCustomer@6(NewCustomerNo@1000 : Code[20]);
     BEGIN
-      PerCustomer := TRUE;
+      CustomerNo := NewCustomerNo;
+      UpdateChart;
     END;
 
     EVENT BusinessChart@-3::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       BusinessChartBuffer.SetDrillDownIndexes(point);
-      IF PerCustomer THEN
-        AgedAccReceivable.DrillDown(BusinessChartBuffer,CustomerNo,TempEntryNoAmountBuf)
-      ELSE
-        AgedAccReceivable.DrillDownByGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
+      AgedAccReceivable.DrillDown(BusinessChartBuffer,CustomerNo,TempEntryNoAmountBuf);
     END;
 
     EVENT BusinessChart@-3::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");

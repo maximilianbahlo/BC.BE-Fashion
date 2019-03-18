@@ -2,13 +2,13 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
-    CaptionML=[DEU=Verkaufsverzögerung - Zusammenfassung;
+    CaptionML=[DEU=Verkaufsabgrenzung - Zusammenfassung;
                ENU=Sales Deferral Summary];
     OnPreReport=VAR
                   CaptionManagement@1000 : Codeunit 42;
@@ -315,7 +315,7 @@
       BalanceCaptionLbl@6364 : TextConst 'DEU=Umfasst auch Sachkonten, die nur einen Saldo aufweisen.;ENU=This also includes general ledger accounts that only have a balance.';
       PeriodCaptionLbl@7978 : TextConst 'DEU=Dieser Bericht enthält auch Ultimobuchungen innerhalb der Periode.;ENU=This report also includes closing entries within the period.';
       GLBalCaptionLbl@2356 : TextConst 'DEU=Saldo;ENU=Balance';
-      DeferralSummarySalesCaptionLbl@1013 : TextConst 'DEU=Verzögerungszusammenfassung - Verkauf;ENU=Deferral Summary - Sales';
+      DeferralSummarySalesCaptionLbl@1013 : TextConst 'DEU=Abgrenzungszusammenfassung - Verkauf;ENU=Deferral Summary - Sales';
       RemAmtDefCaptionLbl@1018 : TextConst 'DEU=Abgrenzungsrestbetrag;ENU=Remaining Amt. Deferred';
       TotAmtDefCaptionLbl@1019 : TextConst 'DEU=Abgrenzungsgesamtbetrag;ENU=Total Amt. Deferred';
       BalanceAsOfDateFilter@1020 : Date;

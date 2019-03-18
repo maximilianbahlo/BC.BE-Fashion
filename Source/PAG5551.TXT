@@ -4,7 +4,7 @@
   {
     Date=28.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585,OPP10.00,FA;
+    Version List=NAVW110.00.00.16585;
   }
   PROPERTIES
   {
@@ -193,9 +193,6 @@
                              ValidateCurrentStep(Step);
                            END;
                             }
-
-    { 5483220;3;Field     ;
-                SourceExpr=Quantity }
 
     { 16  ;3   ;Field     ;
                 Name=AcquisitionDate;
@@ -437,15 +434,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

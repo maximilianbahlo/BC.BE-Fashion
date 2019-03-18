@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -37,7 +37,7 @@
                    ERROR(Text002,Code,Cust.TABLECAPTION,Cust."No.");
 
                IF "Vendor No." <> '' THEN
-                 IF Vend.GET("Customer No.") THEN
+                 IF Vend.GET("Vendor No.") THEN
                    ERROR(Text002,Code,Vend.TABLECAPTION,Vend."No.");
 
                ICInbox.SETRANGE("IC Partner Code",Code);

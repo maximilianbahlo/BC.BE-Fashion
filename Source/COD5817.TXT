@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -772,6 +772,7 @@
     VAR
       Job@1002 : Record 167;
       ItemJnlLine2@1003 : Record 83;
+      Item@1001 : Record 27;
     BEGIN
       CLEAR(ItemJnlLine2);
       ItemJnlLine2 := ItemJnlLine;
@@ -782,8 +783,9 @@
         ItemJnlLine2."Source Type" := ItemJnlLine2."Source Type"::Customer;
         ItemJnlLine2."Discount Amount" := 0;
         ItemJnlPostLine.RUN(ItemJnlLine2);
-
-        ItemJnlLine."Applies-to Entry" := ItemJnlLine2."Item Shpt. Entry No.";
+        Item.GET(ItemJnlLine2."Item No.");
+        IF Item.Type = Item.Type::Inventory THEN
+          ItemJnlLine."Applies-to Entry" := ItemJnlLine2."Item Shpt. Entry No.";
       END;
       ItemJnlPostLine.RUN(ItemJnlLine);
     END;

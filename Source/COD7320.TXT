@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -117,6 +117,8 @@
 
     PROCEDURE FindPostedWhseRcptLine@11(VAR PostedWhseRcptLine@1000 : Record 7319;UndoType@1006 : Integer;UndoID@1005 : Code[20];SourceType@1004 : Integer;SourceSubtype@1003 : Integer;SourceID@1002 : Code[20];SourceRefNo@1001 : Integer) Ok : Boolean;
     BEGIN
+      IF NOT PostedWhseRcptLine.READPERMISSION THEN
+        EXIT;
       WITH PostedWhseRcptLine DO BEGIN
         CLEAR(PostedWhseRcptLine);
         SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");
@@ -145,6 +147,8 @@
     VAR
       PostedWhseShptLine2@1007 : Record 7323;
     BEGIN
+      IF NOT PostedWhseShptLine.READPERMISSION THEN
+        EXIT;
       WITH PostedWhseShptLine DO BEGIN
         CLEAR(PostedWhseShptLine);
         SETCURRENTKEY("Source Type","Source Subtype","Source No.","Source Line No.");

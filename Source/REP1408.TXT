@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -615,6 +615,7 @@
     BEGIN
       BankAccountLedgerEntry.SETRANGE("Bank Account No.",BankAccountNo);
       BankAccountLedgerEntry.SETRANGE(Open,TRUE);
+      BankAccountLedgerEntry.SETRANGE(Reversed,FALSE);
       IF "Bank Acc. Reconciliation"."Statement Type" = "Bank Acc. Reconciliation"."Statement Type"::"Bank Reconciliation" THEN
         BankAccountLedgerEntry.SETRANGE("Statement Status",BankAccountLedgerEntry."Statement Status"::Open);
       IF BankAccountLedgerEntry.FINDSET THEN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN8.02;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -137,106 +137,6 @@
                                                    CaptionML=[DEU=Nummernserie;
                                                               ENU=No. Series];
                                                    Editable=No }
-    { 5138661;;Model No.           ;Code20        ;TableRelation=Item WHERE (Ingredient=CONST(No));
-                                                   OnValidate=VAR
-                                                                ProdBOMLine_LT@5079200 : Record 99000772;
-                                                                Item_LT@50792001 : Record 27;
-                                                              BEGIN
-                                                                // Fashion..
-                                                                ProdBOMLine_LT.RESET;
-                                                                ProdBOMLine_LT.SETRANGE("Production BOM No.","No.");
-                                                                IF NOT ProdBOMLine_LT.ISEMPTY THEN
-                                                                  ERROR(Text5079200_G);
-
-                                                                Item_LT.GET("Model No.");
-                                                                Description := Item_LT.Description;
-                                                                "Search Name" := Item_LT."Search Description";
-                                                                "Unit of Measure Code" := Item_LT."Base Unit of Measure";
-                                                                "Creation Date" := WORKDATE;
-                                                                Season := Item_LT.Season;
-                                                                "Vendor No." := Item_LT."Vendor No.";
-                                                                "Model No. 2" := Item_LT."No. 2";
-                                                                // ..Fashion
-                                                              END;
-
-                                                   CaptionML=[DEU=Modellnr.;
-                                                              ENU=Model No.];
-                                                   Description=FN }
-    { 5138662;;Vendor No.          ;Code20        ;TableRelation=Vendor;
-                                                   CaptionML=[DEU=Kreditornr.;
-                                                              ENU=Vendor No.];
-                                                   Description=FN }
-    { 5138663;;Season              ;Code10        ;TableRelation=Season;
-                                                   CaptionML=[DEU=Saison;
-                                                              ENU=Season];
-                                                   Description=FN }
-    { 5138664;;Nos. of Production BOM;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Production BOM Header" WHERE (Model No.=FIELD(Model No.)));
-                                                   CaptionML=[DEU=Anzahl Stücklisten;
-                                                              ENU=Nos. of Production BOM];
-                                                   Description=FN;
-                                                   Editable=No }
-    { 5138665;;Model Variant Filter;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Model No.));
-                                                   CaptionML=[DEU=Modell Variantenfilter;
-                                                              ENU=Model Variant Filter];
-                                                   Description=FN }
-    { 5138666;;Model Size Run Filter;Code10       ;FieldClass=FlowFilter;
-                                                   TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Model No.));
-                                                   CaptionML=[DEU=Modell Größengangfilter;
-                                                              ENU=Model Size Run Filter];
-                                                   Description=FN }
-    { 5138667;;Model Size Filter   ;Code10        ;FieldClass=FlowFilter;
-                                                   TableRelation=IF (Model Size Run Filter=CONST('')) "Sizes Total".Code
-                                                                 ELSE IF (Model Size Run Filter=CONST('')) "Sizes Assigned".Size WHERE (Size Run=FIELD(Model Size Run Filter));
-                                                   CaptionML=[DEU=Modell Größenfilter;
-                                                              ENU=Model Size Filter];
-                                                   Description=FN }
-    { 5138668;;Model Colour Filter ;Code35        ;FieldClass=FlowFilter;
-                                                   TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Model No.));
-                                                   CaptionML=[DEU=Modell Farbfilter;
-                                                              ENU=Model Colour Filter];
-                                                   Description=FN BEDAV USC 20.10.15 Code10 => Code35 }
-    { 5138669;;Is Template         ;Boolean       ;CaptionML=[DEU=Vorlage;
-                                                              ENU=Is Template];
-                                                   Description=FN }
-    { 5138670;;Model Description   ;Text30        ;FieldClass=FlowField;
-                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Model No.)));
-                                                   CaptionML=[DEU=Modell Beschreibung;
-                                                              ENU=Model Description];
-                                                   Description=FN BEDAV USC 22.07.15 Text30 => Text50;
-                                                   Editable=No }
-    { 5138671;;Model No. 2         ;Code20        ;OnValidate=VAR
-                                                                Item_LT@5079200 : Record 27;
-                                                                Text001_L@5079201 : TextConst 'DEU=Nr. 2 nicht eindeutig!;ENU=No.2 not unique!';
-                                                              BEGIN
-                                                                // Fashion...
-                                                                IF "Model No. 2" <> '' THEN BEGIN
-                                                                  Item_LT.RESET;
-                                                                  Item_LT.SETCURRENTKEY("No. 2");
-                                                                  Item_LT.SETRANGE("No. 2","Model No. 2");
-                                                                  IF Item_LT.FIND('-') AND (Item_LT.NEXT = 0) THEN
-                                                                    VALIDATE("Model No.",Item_LT."No.")
-                                                                  ELSE
-                                                                    ERROR(Text001_L);
-                                                                END;
-                                                                // ...Fashion
-                                                              END;
-
-                                                   OnLookup=VAR
-                                                              Item_LT@5079200 : Record 27;
-                                                            BEGIN
-                                                                // Fashion...
-                                                              IF "Model No." <> ''  THEN
-                                                                Item_LT.GET("Model No.");
-                                                              IF PAGE.RUNMODAL(PAGE::"Model List",Item_LT) = ACTION::LookupOK THEN
-                                                                VALIDATE("Model No. 2",Item_LT."No. 2");
-                                                                // ...Fashion
-                                                            END;
-
-                                                   CaptionML=[DEU=Modell Nr. 2;
-                                                              ENU=Model No. 2];
-                                                   Description=FN }
   }
   KEYS
   {
@@ -244,7 +144,6 @@
     {    ;Search Name                              }
     {    ;Description                              }
     {    ;Status                                   }
-    {    ;Is Template                             ;MaintainSIFTIndex=No }
   }
   FIELDGROUPS
   {
@@ -261,7 +160,6 @@
       MfgComment@1007 : Record 99000770;
       NoSeriesMgt@1008 : Codeunit 396;
       Text002@1009 : TextConst 'DEU=Sie können den %1 nicht umbenennen, wenn der %2 %3 ist.;ENU=You cannot rename the %1 when %2 is %3.';
-      Text5079200_G@5079200 : TextConst 'DEU=Es sind bereits Zeilen erfasst, löschen Sie diese zuerst.;ENU=Lines already exist, delete them before.';
 
     PROCEDURE AssistEdit@2(OldProdBOMHeader@1000 : Record 99000771) : Boolean;
     BEGIN
@@ -278,12 +176,6 @@
     END;
 
     BEGIN
-    {
-      Fashion Keys:  Is Template
-      BEDAV LT 24.03.15 Field Model No. 2
-      BEDAV USC 22.07.15 Model Description: Text30 => Text50
-      BEDAV USC 20.10.15 Anpassungen an neues Farbdatenmodell
-    }
     END.
   }
 }

@@ -2,16 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Währungswechselkurs-Dienst;
                ENU=Currency Exch. Rate Service];
     SourceTable=Table1650;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Einrichtung;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Einrichtung;
                                 ENU=New,Process,Report,Setup];
     OnOpenPage=BEGIN
                  CODEUNIT.RUN(CODEUNIT::"Check App. Area Only Basic");

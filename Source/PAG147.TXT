@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00,FN10.04;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -16,13 +16,12 @@
                     ORDER(Descending);
     PageType=List;
     CardPageID=Posted Purchase Credit Memo;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Abbrechen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Abbrechen;
                                 ENU=New,Process,Report,Cancel];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
                BEGIN
                  SetSecurityFilterOnRespCenter;
-                 IF FINDFIRST THEN;
                  IsOfficeAddin := OfficeMgt.IsAvailable;
                END;
 
@@ -174,9 +173,6 @@
                 ApplicationArea=#All;
                 SourceExpr="Buy-from Vendor No." }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Vendor Cr. Memo No." }
-
     { 15  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Bestelladresscode an, der in der Gutschrift verwendet wird.;
                            ENU=Specifies the order address code used in the credit memo.];
@@ -269,12 +265,14 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
                            ENU=Specifies the postal code of the address.];
-                SourceExpr="Buy-from Post Code" }
+                SourceExpr="Buy-from Post Code";
+                Visible=FALSE }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
                            ENU=Specifies the country/region code of the address.];
-                SourceExpr="Buy-from Country/Region Code" }
+                SourceExpr="Buy-from Country/Region Code";
+                Visible=FALSE }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
@@ -388,18 +386,6 @@
                 SourceExpr="Applies-to Doc. Type";
                 Visible=FALSE }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Terms Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Payment Method Code" }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Method Description" }
-
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -425,15 +411,8 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
-      PurchCrMemoHdrExtended_GT@5079200 : Record 5232548;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 PurchCrMemoHdrExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

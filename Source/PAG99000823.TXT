@@ -307,18 +307,6 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr=Colour;
-                Editable=FALSE }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Size Run";
-                Editable=FALSE }
-
-    { 5079202;2;Field     ;
-                SourceExpr=Size;
-                Editable=FALSE }
-
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
                            ENU=Specifies a description of the item on the journal line.];

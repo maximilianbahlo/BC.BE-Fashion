@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,OPP10.00,FA;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -105,8 +105,6 @@
     LOCAL PROCEDURE InsertGenJnlLine@7(VAR FALedgEntry@1000 : Record 5601;BalAccount@1001 : Boolean);
     VAR
       FAInsertGLAcc@1002 : Codeunit 5601;
-      "+++OPplus+++"@5483220 : Boolean;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       IF NOT GenJnlUsedOnce THEN BEGIN;
         GenJnlLine.LOCKTABLE;
@@ -129,30 +127,13 @@
         VALIDATE(Correction,DeprBook."Mark Errors as Corrections");
         "Posting No. Series" := FAJnlSetup.GetGenNoSeries(GenJnlLine);
         "Line No." := "Line No." + 10000;
-        // gbedv FA ------------------------------------------------- BEGIN
-        OPplusTriggerMgt.SetFAVATCorrection(GenJnlLine,FALedgEntry);
-        OPplusTriggerMgt.SetScrappingGJLineFromReverse(GenJnlLine,FALedgEntry);
-        // gbedv FA ------------------------------------------------- END
         INSERT(TRUE);
         IF BalAccount THEN
           FAInsertGLAcc.GetBalAcc(GenJnlLine);
-        // gbedv FA ------------------------------------------------- BEGIN
-        IF NOT BalAccount THEN
-          OPplusTriggerMgt.InsertFACustVendLineCorrection(GenJnlLine,FALedgEntry);
-        // gbedv FA ------------------------------------------------- END
       END;
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

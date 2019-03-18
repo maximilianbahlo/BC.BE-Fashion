@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=31.05.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601,FN9.01;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -56,6 +56,7 @@
       GLSetupShortcutDimCode@1026 : ARRAY [8] OF Code[20];
       DimSetFilterCtr@1036 : Integer;
       LastDimSetIDInFilter@1037 : Integer;
+      OverflowDimFilterErr@1038 : TextConst 'DEU=Die Konvertierung der Dimensionsfilterergebnisse ergibt einen Filter mit Überlänge.;ENU=Conversion of dimension filter results in a filter that becomes too long.';
 
     PROCEDURE GetDimensionSetID@123(VAR DimSetEntry2@1000 : Record 480) : Integer;
     BEGIN
@@ -962,7 +963,6 @@
 
     PROCEDURE SetupObjectNoList@40(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     BEGIN
-      // Fashion:  Erweiterung 31 Dimensionen Records
       InsertObject(TempAllObjWithCaption,DATABASE::"Salesperson/Purchaser");
       InsertObject(TempAllObjWithCaption,DATABASE::"G/L Account");
       InsertObject(TempAllObjWithCaption,DATABASE::Customer);
@@ -988,13 +988,6 @@
       InsertObject(TempAllObjWithCaption,DATABASE::"Service Item");
       InsertObject(TempAllObjWithCaption,DATABASE::"Cash Flow Manual Expense");
       InsertObject(TempAllObjWithCaption,DATABASE::"Cash Flow Manual Revenue");
-
-      // Fashion...
-      InsertObject(TempAllObjWithCaption,DATABASE::"Item Category");
-      InsertObject(TempAllObjWithCaption,DATABASE::Location);
-      InsertObject(TempAllObjWithCaption,DATABASE::Brand);
-      // ...Fashion
-
       OnAfterSetupObjectNoList(TempAllObjWithCaption);
     END;
 
@@ -1784,6 +1777,95 @@
         REPEAT
           ConsolidatedDimFilter += '|' + Dimension.Code;
         UNTIL Dimension.NEXT = 0;
+    END;
+
+    PROCEDURE ResolveDimValueFilter@47(VAR DimValueFilter@1001 : Text;DimensionCode@1000 : Code[20]);
+    VAR
+      TempDimensionValue@1002 : TEMPORARY Record 349;
+    BEGIN
+      GetDimValuesWithTotalings(TempDimensionValue,DimValueFilter,DimensionCode);
+      GetFilterFromDimValuesTable(TempDimensionValue,DimValueFilter);
+    END;
+
+    LOCAL PROCEDURE GetDimValuesWithTotalings@44(VAR TempDimensionValue@1004 : TEMPORARY Record 349;DimValueFilter@1002 : Text;DimensionCode@1000 : Code[20]);
+    VAR
+      DimensionValue@1001 : Record 349;
+    BEGIN
+      IF NOT TempDimensionValue.ISTEMPORARY OR (DimensionCode = '') THEN
+        EXIT;
+      DimensionValue.SETRANGE("Dimension Code",DimensionCode);
+      DimensionValue.SETFILTER(Code,DimValueFilter);
+      IF DimensionValue.FINDSET THEN
+        REPEAT
+          TempDimensionValue.INIT;
+          TempDimensionValue.Code := DimensionValue.Code;
+          TempDimensionValue."Dimension Code" := DimensionValue."Dimension Code";
+          TempDimensionValue."Dimension Value Type" := DimensionValue."Dimension Value Type";
+          IF TempDimensionValue.INSERT THEN
+            IF DimensionValue.Totaling <> '' THEN
+              GetDimValuesWithTotalings(TempDimensionValue,DimensionValue.Totaling,DimensionCode);
+        UNTIL DimensionValue.NEXT = 0;
+    END;
+
+    LOCAL PROCEDURE GetFilterFromDimValuesTable@42(VAR TempDimensionValue@1001 : TEMPORARY Record 349;VAR DimValueFilter@1000 : Text);
+    VAR
+      DimensionValue@1005 : Record 349;
+      RangeStartCode@1006 : Code[20];
+      PreviousCode@1002 : Code[20];
+      RangeStarted@1003 : Boolean;
+      Finished@1007 : Boolean;
+    BEGIN
+      WITH TempDimensionValue DO BEGIN
+        IF NOT ISTEMPORARY THEN
+          EXIT;
+        SETFILTER("Dimension Value Type",'%1|%2',"Dimension Value Type"::Standard,"Dimension Value Type"::Heading);
+        IF FINDSET THEN BEGIN
+          Finished := FALSE;
+          DimensionValue.SETRANGE("Dimension Code","Dimension Code");
+          DimensionValue.FINDSET;
+          DimValueFilter := '';
+          REPEAT
+            IF Code = DimensionValue.Code THEN BEGIN
+              IF NOT RangeStarted THEN BEGIN
+                RangeStarted := TRUE;
+                RangeStartCode := Code;
+              END;
+              PreviousCode := Code;
+              DimensionValue.NEXT;
+              IF NEXT = 0 THEN
+                Finished := TRUE;
+            END ELSE BEGIN
+              IF RangeStarted THEN BEGIN
+                AddRangeToFilter(DimValueFilter,RangeStartCode,PreviousCode);
+                RangeStarted := FALSE;
+              END;
+              REPEAT
+                DimensionValue.NEXT;
+              UNTIL DimensionValue.Code = Code;
+            END;
+          UNTIL Finished;
+          IF RangeStarted THEN
+            AddRangeToFilter(DimValueFilter,RangeStartCode,PreviousCode);
+        END
+      END
+    END;
+
+    LOCAL PROCEDURE AddRangeToFilter@38(VAR DimValueFilter@1000 : Text;RangeStartCode@1002 : Code[20];RangeEndCode@1001 : Code[20]);
+    BEGIN
+      IF DimValueFilter <> '' THEN BEGIN
+        IF STRLEN(DimValueFilter) + 1 > MAXSTRLEN(DimValueFilter) THEN
+          ERROR(OverflowDimFilterErr);
+        DimValueFilter := DimValueFilter + '|';
+      END;
+      IF RangeStartCode = RangeEndCode THEN BEGIN
+        IF STRLEN(DimValueFilter) + STRLEN(RangeStartCode) > MAXSTRLEN(DimValueFilter) THEN
+          ERROR(OverflowDimFilterErr);
+        DimValueFilter := DimValueFilter + RangeStartCode;
+      END ELSE BEGIN
+        IF STRLEN(DimValueFilter) + STRLEN(RangeStartCode) + 2 + STRLEN(RangeEndCode) > MAXSTRLEN(DimValueFilter) THEN
+          ERROR(OverflowDimFilterErr);
+        DimValueFilter := DimValueFilter + RangeStartCode + '..' + RangeEndCode;
+      END;
     END;
 
     [Integration]

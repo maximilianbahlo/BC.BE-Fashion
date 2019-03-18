@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -215,7 +215,14 @@
       ModifyActionMessage(ReservEntry);
       IF ReservEntry."Reservation Status" <> ReservEntry."Reservation Status"::Surplus THEN BEGIN
         ReservEntry2.GET(ReservEntry."Entry No.",NOT ReservEntry.Positive);
-        ReservEntry2.DELETE;
+        IF NOT TransferLineWithItemTracking(ReservEntry2) AND
+           ((ReservEntry2."Source Type" = DATABASE::"Item Ledger Entry") OR NOT ReservEntry2.TrackingExists)
+        THEN
+          ReservEntry2.DELETE
+        ELSE BEGIN
+          ReservEntry2."Reservation Status" := ReservEntry2."Reservation Status"::Surplus;
+          ReservEntry2.MODIFY;
+        END;
       END;
     END;
 

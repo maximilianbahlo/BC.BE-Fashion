@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -75,6 +75,7 @@
     VAR
       RequestPageParamsView@1000 : Text;
       FilterGroup@1001 : Integer;
+      ReportProcFirstErrorText@1002 : Text;
     BEGIN
       // If we're not yet initialized, exit - data needs to be set up before reports can be run
       IF NOT Initialized THEN
@@ -120,6 +121,8 @@
             OutputType::Print:
               ProcessReportPerLayout;
           END;
+          IF (ReportProcFirstErrorText = '') AND (GETLASTERRORTEXT <> '') AND (GETLASTERRORTEXT <> NoOutputErr) THEN
+            ReportProcFirstErrorText := GETLASTERRORTEXT;
         UNTIL ReportSelections.NEXT = 0;
       END;
 
@@ -148,8 +151,8 @@
       CleanupTempFiles;
 
       IF NOT (SupressOutput OR AnyOutputExists) THEN BEGIN
-        IF GETLASTERRORTEXT <> '' THEN
-          ERROR(GETLASTERRORTEXT);
+        IF ReportProcFirstErrorText <> '' THEN
+          ERROR(ReportProcFirstErrorText);
         ERROR(NoOutputErr);
       END;
     END;

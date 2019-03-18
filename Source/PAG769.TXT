@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -25,7 +25,7 @@
                END;
 
     OnAfterGetRecord=BEGIN
-                       IF PerVendor AND ("No." <> xRec."No.") THEN BEGIN
+                       IF "No." <> xRec."No." THEN BEGIN
                          VendorNo := "No.";
                          UpdateChart;
                        END;
@@ -123,7 +123,7 @@
                       ApplicationArea=#Basic,#Suite;
                       Image=Info;
                       OnAction=BEGIN
-                                 MESSAGE(AgedAccPayable.Description(PerVendor));
+                                 MESSAGE(AgedAccPayable.Description(TRUE));
                                END;
                                 }
     }
@@ -163,8 +163,8 @@
       QuarterEnabled@1009 : Boolean;
       YearEnabled@1010 : Boolean;
       AllEnabled@1000 : Boolean;
-      PerVendor@1001 : Boolean;
       VendorNo@1002 : Code[20];
+      UpdatedVendorNo@1013 : Code[20];
 
     LOCAL PROCEDURE Initialize@4();
     BEGIN
@@ -185,15 +185,16 @@
       IF NOT isInitialized THEN
         EXIT;
 
-      IF PerVendor AND (VendorNo = '') THEN
+      IF VendorNo = '' THEN
+        EXIT;
+
+      IF UpdatedVendorNo = VendorNo THEN
         EXIT;
 
       BusinessChartBuffer."Period Filter Start Date" := WORKDATE;
-      IF PerVendor THEN
-        AgedAccPayable.UpdateDataPerVendor(BusinessChartBuffer,VendorNo,TempEntryNoAmountBuf)
-      ELSE
-        AgedAccPayable.UpdateData(BusinessChartBuffer,TempEntryNoAmountBuf);
+      AgedAccPayable.UpdateDataPerVendor(BusinessChartBuffer,VendorNo,TempEntryNoAmountBuf);
       BusinessChartBuffer.Update(CurrPage.BusinessChart);
+      UpdatedVendorNo := VendorNo;
     END;
 
     LOCAL PROCEDURE SavePeriodSelection@15();
@@ -233,18 +234,16 @@
       StatusText := AgedAccPayable.UpdateStatusText(BusinessChartBuffer);
     END;
 
-    PROCEDURE SetPerVendor@9();
+    PROCEDURE UpdateChartForVendor@6(NewVendorNo@1000 : Code[20]);
     BEGIN
-      PerVendor := TRUE;
+      VendorNo := NewVendorNo;
+      UpdateChart;
     END;
 
     EVENT BusinessChart@-3::DataPointClicked@1(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");
     BEGIN
       BusinessChartBuffer.SetDrillDownIndexes(point);
-      IF PerVendor THEN
-        AgedAccPayable.DrillDown(BusinessChartBuffer,VendorNo,TempEntryNoAmountBuf)
-      ELSE
-        AgedAccPayable.DrillDownByGroup(BusinessChartBuffer,TempEntryNoAmountBuf);
+      AgedAccPayable.DrillDown(BusinessChartBuffer,VendorNo,TempEntryNoAmountBuf);
     END;
 
     EVENT BusinessChart@-3::DataPointDoubleClicked@2(point@1000 : DotNet "'Microsoft.Dynamics.Nav.Client.BusinessChart.Model, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Client.BusinessChart.BusinessChartDataPoint");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -31,7 +31,8 @@
                  IF NOT GET THEN BEGIN
                    INIT;
                    INSERT;
-                 END;
+                 END ELSE
+                   ConnectionString := GetConnectionString;
                END;
 
     OnAfterGetRecord=BEGIN
@@ -235,14 +236,22 @@
                            ENU=Specifies the URL of the Dynamics CRM server that hosts the Dynamics CRM solution that you want to connect to.];
                 ApplicationArea=#Suite;
                 SourceExpr="Server Address";
-                Editable=IsEditable }
+                Editable=IsEditable;
+                OnValidate=BEGIN
+                             ConnectionString := GetConnectionString;
+                           END;
+                            }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Benutzernamen eines Dynamics CRM-Kontos an.;
                            ENU=Specifies the user name of a Dynamics CRM account.];
                 ApplicationArea=#Suite;
                 SourceExpr="User Name";
-                Editable=IsEditable }
+                Editable=IsEditable;
+                OnValidate=BEGIN
+                             ConnectionString := GetConnectionString;
+                           END;
+                            }
 
     { 7   ;2   ;Field     ;
                 Name=Password;
@@ -447,6 +456,7 @@
                 Name=AuthTypeDetails;
                 CaptionML=[DEU=Authentifizierungstypdetails;
                            ENU=Authentication Type Details];
+                Visible=NOT SoftwareAsAService;
                 GroupType=Group }
 
     { 37  ;2   ;Field     ;
@@ -454,10 +464,10 @@
                            ENU=Specifies the authentication type that will be used to authenticate with Dynamics CRM];
                 ApplicationArea=#Suite;
                 SourceExpr="Authentication Type";
-                Visible=NOT SoftwareAsAService;
                 Editable=NOT "Is Enabled";
                 OnValidate=BEGIN
-                             SetIsConnectionStringEditable
+                             SetIsConnectionStringEditable;
+                             ConnectionString := GetConnectionString;
                            END;
                             }
 
@@ -465,16 +475,21 @@
                 ToolTipML=[DEU=Gibt den Domänennamen der Dynamics CRM-Bereitstellung an.;
                            ENU=Specifies the domain name of your Dynamics CRM deployment.];
                 ApplicationArea=#Suite;
-                SourceExpr=Domain;
-                Visible=NOT SoftwareAsAService }
+                SourceExpr=Domain }
 
     { 38  ;2   ;Field     ;
+                Name=Connection String;
+                CaptionML=[DEU=Verbindungszeichenfolge;
+                           ENU=Connection String];
                 ToolTipML=[DEU=Gibt die Verbindungszeichenfolge an, die für die Verbindung mit Dynamics CRM verwendet wird.;
                            ENU=Specifies the connection string that will be used to connect to Dynamics CRM];
                 ApplicationArea=#Suite;
-                SourceExpr="Connection String";
-                Visible=NOT SoftwareAsAService;
-                Editable=IsConnectionStringEditable }
+                SourceExpr=ConnectionString;
+                Editable=IsConnectionStringEditable;
+                OnValidate=BEGIN
+                             SetConnectionString(ConnectionString);
+                           END;
+                            }
 
   }
   CODE
@@ -507,6 +522,7 @@
       CRMSolutionInstalledStyleExpr@1012 : Text;
       CRMVersionStyleExpr@1013 : Text;
       UserMappedToCRMUserStyleExpr@1019 : Text;
+      ConnectionString@1020 : Text;
       ActiveJobs@1007 : Integer;
       TotalJobs@1004 : Integer;
       IsEditable@1008 : Boolean;
@@ -541,9 +557,7 @@
 
     LOCAL PROCEDURE SetIsConnectionStringEditable@4();
     BEGIN
-      IsConnectionStringEditable :=
-        NOT "Is Enabled" AND
-        ("Authentication Type" IN ["Authentication Type"::IFD,"Authentication Type"::OAuth]);
+      IsConnectionStringEditable := NOT "Is Enabled";
     END;
 
     LOCAL PROCEDURE GetRunningJobsStyleExpr@1() StyleExpr : Text;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -566,6 +566,17 @@
       GenJnlLine."Shortcut Dimension 2 Code" := Dim2Code;
       GenJnlLine."Dimension Set ID" := DimSetID;
       GenJnlLine."Source Currency Code" := CurrencyCode;
+    END;
+
+    [EventSubscriber(Table,81,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE CleanRecordIDToPrintOnAfterDeleteEventGenJournalLine@17(VAR Rec@1000 : Record 81;RunTrigger@1001 : Boolean);
+    VAR
+      CheckLedgerEntry@1002 : Record 272;
+      DummyRecordID@1003 : RecordID;
+    BEGIN
+      CheckLedgerEntry.SETRANGE("Record ID to Print",Rec.RECORDID);
+      IF NOT CheckLedgerEntry.ISEMPTY THEN
+        CheckLedgerEntry.MODIFYALL("Record ID to Print",DummyRecordID);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -157,7 +157,7 @@
                                  IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
                                    ERROR(CannotSetAppliesToIDErr);
 
-                                 SetVendApplId;
+                                 SetVendApplId(FALSE);
                                END;
                                 }
       { 11      ;2   ;Action    ;
@@ -304,11 +304,21 @@
                 GroupType=Repeater }
 
     { 22  ;2   ;Field     ;
+                Name=AppliesToID;
                 ToolTipML=[DEU=Gibt die ID der Posten an, die ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" auswählen.;
                            ENU=Specifies the ID of entries that will be applied to when you choose the Apply Entries action.];
                 ApplicationArea=#All;
                 SourceExpr="Applies-to ID";
-                Visible=AppliesToIDVisible }
+                Visible=AppliesToIDVisible;
+                OnValidate=BEGIN
+                             IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
+                               ERROR(CannotSetAppliesToIDErr);
+
+                             SetVendApplId(TRUE);
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt das Buchungsdatum des Kreditorenpostens an.;
@@ -401,13 +411,14 @@
                              IF (xRec."Amount to Apply" = 0) OR ("Amount to Apply" = 0) AND
                                 ((ApplnType = ApplnType::"Applies-to ID") OR (CalcType = CalcType::Direct))
                              THEN
-                               SetVendApplId;
+                               SetVendApplId(FALSE);
                              GET("Entry No.");
                              AmounttoApplyOnAfterValidate;
                            END;
                             }
 
     { 92  ;2   ;Field     ;
+                Name=ApplnAmountToApply;
                 CaptionML=[DEU=Ausgl. Ausgleichsbetrag;
                            ENU=Appln. Amount to Apply];
                 ToolTipML=[DEU=Gibt den auszugleichenden Betrag an.;
@@ -760,13 +771,13 @@
                 VendLedgEntry := ApplyingVendLedgEntry;
               CODEUNIT.RUN(CODEUNIT::"Vend. Entry-Edit",Rec);
               IF "Applies-to ID" = '' THEN
-                SetVendApplId;
+                SetVendApplId(FALSE);
               CALCFIELDS(Amount);
               ApplyingVendLedgEntry := Rec;
               IF VendLedgEntry."Entry No." <> 0 THEN BEGIN
                 Rec := VendLedgEntry;
                 "Applying Entry" := FALSE;
-                SetVendApplId;
+                SetVendApplId(FALSE);
               END;
               SETFILTER("Entry No.",'<> %1',ApplyingVendLedgEntry."Entry No.");
               ApplyingAmount := ApplyingVendLedgEntry."Remaining Amount";
@@ -796,7 +807,7 @@
       END;
     END;
 
-    PROCEDURE SetVendApplId@10();
+    PROCEDURE SetVendApplId@10(CurrentRec@1000 : Boolean);
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (ApplyingVendLedgEntry."Posting Date" < "Posting Date") THEN
         ERROR(
@@ -808,7 +819,10 @@
           ApplnCurrencyCode,"Currency Code",GenJnlLine."Account Type"::Vendor,TRUE);
 
       VendLedgEntry.COPY(Rec);
-      CurrPage.SETSELECTIONFILTER(VendLedgEntry);
+      IF CurrentRec THEN
+        VendLedgEntry.SETRECFILTER
+      ELSE
+        CurrPage.SETSELECTIONFILTER(VendLedgEntry);
       IF GenJnlLineApply THEN
         VendEntrySetApplID.SetApplId(VendLedgEntry,ApplyingVendLedgEntry,GenJnlLine."Applies-to ID")
       ELSE

@@ -4,7 +4,7 @@
   {
     Date=23.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601,OPP10.00,FA;
+    Version List=NAVW110.00.00.15601;
   }
   PROPERTIES
   {
@@ -225,17 +225,12 @@
     VAR
       DeprBook@1006 : Record 5611;
       MaxDepr@1007 : Decimal;
-      "+++OPP+++"@5483220 : Boolean;
-      OPPTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       IF FinalRoundingAmount = 0 THEN BEGIN
         DeprBook.GET(DeprBookCode);
         FinalRoundingAmount := DeprBook."Default Final Rounding Amount";
       END;
       Depreciation := CalcRounding(DeprBookCode,Depreciation);
-      // gbedv FA ------------------------------------------------- BEGIN
-      Depreciation := OPPTriggerMgt.RoundBookValueInPerDepr(DeprBookCode,Depreciation,BookValue);
-      // gbedv FA ------------------------------------------------- END
       IF Depreciation >= 0 THEN
         Depreciation := 0
       ELSE BEGIN
@@ -579,16 +574,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.10.16   Fixed Asset
-                      - Rounding BookValue
-      -----------------------------------------------------
-    }
     END.
   }
 }

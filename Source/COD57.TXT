@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -31,9 +31,8 @@
     BEGIN
       TotalSalesLine.SETRANGE("Document Type",SalesLine."Document Type");
       TotalSalesLine.SETRANGE("Document No.",SalesLine."Document No.");
-      TotalSalesLine.CALCSUMS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount","VAT Difference");
-      VATAmount := TotalSalesLine."Amount Including VAT" - TotalSalesLine.Amount + TotalSalesLine."VAT Difference";
-      TotalSalesLine."Amount Including VAT" += TotalSalesLine."VAT Difference";
+      TotalSalesLine.CALCSUMS("Line Amount",Amount,"Amount Including VAT","Inv. Discount Amount");
+      VATAmount := TotalSalesLine."Amount Including VAT" - TotalSalesLine.Amount;
     END;
 
     PROCEDURE CalculatePostedSalesInvoiceTotals@1(VAR SalesInvoiceHeader@1000 : Record 112;VAR VATAmount@1001 : Decimal;SalesInvoiceLine@1002 : Record 113);
@@ -84,6 +83,7 @@
       IF CurrentSalesLine."Document No." = '' THEN
         EXIT;
 
+      SalesCalcDiscountByType.DoNotCreateServiceChargeLine(TRUE);
       TotalSalesHeader.GET(CurrentSalesLine."Document Type",CurrentSalesLine."Document No.");
       RefreshMessageEnabled := SalesCalcDiscountByType.ShouldRedistributeInvoiceDiscountAmount(TotalSalesHeader);
 
@@ -160,13 +160,16 @@
     PROCEDURE SalesRedistributeInvoiceDiscountAmounts@4(VAR TempSalesLine@1003 : TEMPORARY Record 37;VAR VATAmount@1002 : Decimal;VAR TempTotalSalesLine@1001 : TEMPORARY Record 37);
     VAR
       SalesHeader@1000 : Record 36;
+      SalesCalcDiscountByType@1004 : Codeunit 56;
     BEGIN
       WITH SalesHeader DO
         IF GET(TempSalesLine."Document Type",TempSalesLine."Document No.") THEN BEGIN
           TESTFIELD(Status,Status::Open);
           CALCFIELDS("Recalculate Invoice Disc.");
-          IF "Recalculate Invoice Disc." THEN
-            CODEUNIT.RUN(CODEUNIT::"Sales - Calc Discount By Type",TempSalesLine);
+          IF "Recalculate Invoice Disc." THEN BEGIN
+            SalesCalcDiscountByType.DoNotCreateServiceChargeLine(TRUE);
+            SalesCalcDiscountByType.RUN(TempSalesLine);
+          END;
 
           SalesCalculateTotalsWithInvoiceRounding(TempSalesLine,VATAmount,TempTotalSalesLine);
         END;
@@ -178,6 +181,8 @@
     BEGIN
       IF CurrentPurchaseLine."Document No." = '' THEN
         EXIT;
+
+      PurchCalcDiscByType.DoNotCreateServiceChargeLine(TRUE);
 
       TotalPurchaseHeader.GET(CurrentPurchaseLine."Document Type",CurrentPurchaseLine."Document No.");
       RefreshMessageEnabled := PurchCalcDiscByType.ShouldRedistributeInvoiceDiscountAmount(TotalPurchaseHeader);
@@ -240,12 +245,15 @@
     PROCEDURE PurchaseRedistributeInvoiceDiscountAmounts@22(VAR TempPurchaseLine@1003 : TEMPORARY Record 39;VAR VATAmount@1002 : Decimal;VAR TempTotalPurchaseLine@1001 : TEMPORARY Record 39);
     VAR
       PurchaseHeader@1000 : Record 38;
+      PurchCalcDiscByType@1004 : Codeunit 66;
     BEGIN
       WITH PurchaseHeader DO
         IF GET(TempPurchaseLine."Document Type",TempPurchaseLine."Document No.") THEN BEGIN
           CALCFIELDS("Recalculate Invoice Disc.");
-          IF "Recalculate Invoice Disc." THEN
-            CODEUNIT.RUN(CODEUNIT::"Purch - Calc Disc. By Type",TempPurchaseLine);
+          IF "Recalculate Invoice Disc." THEN BEGIN
+            PurchCalcDiscByType.DoNotCreateServiceChargeLine(TRUE);
+            PurchCalcDiscByType.RUN(TempPurchaseLine);
+          END;
 
           PurchaseCalculateTotalsWithInvoiceRounding(TempPurchaseLine,VATAmount,TempTotalPurchaseLine);
         END;

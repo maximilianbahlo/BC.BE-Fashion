@@ -2,13 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
+    OnInsert=BEGIN
+               CheckMandatoryFields;
+             END;
+
+    OnModify=BEGIN
+               CheckMandatoryFields;
+             END;
+
     CaptionML=[DEU=Transformationsregel;
                ENU=Transformation Rule];
     LookupPageID=Page1237;
@@ -509,6 +517,15 @@
 
       TransformationRule.GET("Next Transformation Rule");
       PAGE.RUN(PAGE::"Transformation Rule Card",TransformationRule);
+    END;
+
+    LOCAL PROCEDURE CheckMandatoryFields@29();
+    BEGIN
+      IF "Transformation Type" IN ["Transformation Type"::Replace,
+                                   "Transformation Type"::"Regular Expression - Replace",
+                                   "Transformation Type"::"Regular Expression - Match"]
+      THEN
+        TESTFIELD("Find Value");
     END;
 
     [Integration]

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -286,12 +286,22 @@
       RecRef@1000 : RecordRef;
     BEGIN
       Vendor.SetInsertFromTemplate(TRUE);
+      InitVendorNo(Vendor,ConfigTemplateHeader);
       Vendor.INSERT(TRUE);
       RecRef.GETTABLE(Vendor);
       ConfigTemplateMgt.UpdateRecord(ConfigTemplateHeader,RecRef);
       RecRef.SETTABLE(Vendor);
 
       DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Vendor."No.",DATABASE::Vendor);
+    END;
+
+    LOCAL PROCEDURE InitVendorNo@9(VAR Vendor@1000 : Record 23;ConfigTemplateHeader@1004 : Record 8618);
+    VAR
+      NoSeriesMgt@1002 : Codeunit 396;
+    BEGIN
+      IF ConfigTemplateHeader."Instance No. Series" = '' THEN
+        EXIT;
+      NoSeriesMgt.InitSeries(ConfigTemplateHeader."Instance No. Series",'',0D,Vendor."No.",Vendor."No. Series");
     END;
 
     BEGIN

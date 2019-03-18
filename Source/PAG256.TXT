@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177,NAVDACH10.00.00.16177;
+    Version List=NAVW110.00.00.18609,NAVDACH10.00.00.18609;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     DelayedInsert=Yes;
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Bank,Vorbereiten,Genehmigen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Bank,Vorbereiten,Genehmigen;
                                 ENU=New,Process,Report,Bank,Prepare,Approve];
     OnOpenPage=VAR
                  JnlSelected@1000 : Boolean;

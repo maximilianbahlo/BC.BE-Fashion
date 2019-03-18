@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -486,6 +486,7 @@
         ServiceLine."Shortcut Dimension 1 Code" := ServiceOrderLine."Shortcut Dimension 1 Code";
         ServiceLine."Shortcut Dimension 2 Code" := ServiceOrderLine."Shortcut Dimension 2 Code";
         ServiceLine."Dimension Set ID" := ServiceOrderLine."Dimension Set ID";
+        ServiceLine.VALIDATE("Posting Date",ServiceInvHeader."Posting Date");
         ServiceLine.INSERT;
 
         IF (ServiceLine."Contract No." <> '') AND (ServiceLine.Type <> ServiceLine.Type::" ") THEN

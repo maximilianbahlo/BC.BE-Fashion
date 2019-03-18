@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -79,11 +79,10 @@
       ItemFilter.COPY(ParentItem);
 
       WITH ParentItem DO BEGIN
-        IF TreeType = TreeType::Availability THEN
-          IF GETRANGEMAX("Date Filter") <> 0D THEN
-            DemandDate := GETRANGEMAX("Date Filter")
-          ELSE
-            DemandDate := 31129998D;
+        IF GETFILTER("Date Filter") <> '' THEN
+          DemandDate := GETRANGEMAX("Date Filter")
+        ELSE
+          DemandDate := 31129998D;
         NoOfRecords := COUNT;
         IF FINDSET THEN
           REPEAT
@@ -259,6 +258,7 @@
       WITH ProdBOMLine DO BEGIN
         SETRANGE("Production BOM No.",ParentItem."Production BOM No.");
         SETRANGE("Version Code",VersionMgt.GetBOMVersion(ParentItem."Production BOM No.",WORKDATE,TRUE));
+        SETFILTER("Starting Date",'%1|..%2',0D,ParentBOMBuffer."Needed by Date");
         SETFILTER("Ending Date",'%1|%2..',0D,ParentBOMBuffer."Needed by Date");
         IF FINDSET THEN BEGIN
           IF ParentItem."Replenishment System" <> ParentItem."Replenishment System"::"Prod. Order" THEN

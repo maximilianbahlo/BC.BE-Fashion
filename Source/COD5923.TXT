@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
 
               "Quote No." := Rec."No.";
               RecordLinkManagement.CopyLinks(Rec,NewServHeader);
-              InsertServHeaderAndRecoverDocNo(Rec."Document Date");
+              InsertServHeader(NewServHeader,Rec);
 
               ServCommentLine.RESET;
               ServCommentLine.SETRANGE("Table Name",ServCommentLine."Table Name"::"Service Header");
@@ -187,11 +187,12 @@
       EXIT(NewServHeader."No.");
     END;
 
-    LOCAL PROCEDURE InsertServHeaderAndRecoverDocNo@4(DocDate@1000 : Date);
+    LOCAL PROCEDURE InsertServHeader@4(VAR ServiceHeaderOrder@1001 : Record 5900;ServiceHeaderQuote@1000 : Record 5900);
     BEGIN
-      NewServHeader.INSERT(TRUE);
-      NewServHeader."Document Date" := DocDate; // Inside OnInsert trigger it was updated with WORKDATE, but it should not
-      NewServHeader.MODIFY;
+      ServiceHeaderOrder.INSERT(TRUE);
+      ServiceHeaderOrder."Document Date" := ServiceHeaderQuote."Document Date";
+      ServiceHeaderOrder."Location Code" := ServiceHeaderQuote."Location Code";
+      ServiceHeaderOrder.MODIFY;
     END;
 
     BEGIN

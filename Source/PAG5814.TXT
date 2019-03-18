@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -60,6 +60,8 @@
                                  ItemChargeAssgntSales@1001 : Record 5809;
                                  ShipmentLines@1002 : Page 5824;
                                BEGIN
+                                 SalesLine2.TESTFIELD("Qty. to Invoice");
+
                                  ItemChargeAssgntSales.SETRANGE("Document Type","Document Type");
                                  ItemChargeAssgntSales.SETRANGE("Document No.","Document No.");
                                  ItemChargeAssgntSales.SETRANGE("Document Line No.","Document Line No.");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -72,7 +72,6 @@
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
       ProdOrderRtngLine.MODIFYALL("Next Operation No.",'');
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
       IF ProdOrderRtngLine.FIND('-') THEN
         REPEAT
@@ -81,7 +80,6 @@
           ProdOrderRtngLine2.SETRANGE("Prod. Order No.",ProdOrderLine."Prod. Order No.");
           ProdOrderRtngLine2.SETRANGE("Routing No.",ProdOrderLine."Routing No.");
           ProdOrderRtngLine2.SETRANGE("Routing Reference No.",ProdOrderLine."Routing Reference No.");
-          ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
           IF ProdOrderRtngLine2.FIND('>') THEN BEGIN
             ProdOrderRtngLine."Next Operation No." := ProdOrderRtngLine2."Operation No.";
             ProdOrderRtngLine.MODIFY;
@@ -98,7 +96,6 @@
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
       ProdOrderRtngLine.MODIFYALL("Previous Operation No.",'');
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
       IF ProdOrderRtngLine.FIND('-') THEN
         REPEAT
@@ -106,7 +103,6 @@
             SetRoutingFilter(
               ProdOrderRtngLine2,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
               ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
-            ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
             ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
             IF ProdOrderRtngLine2.FIND('-') THEN
               REPEAT
@@ -145,7 +141,6 @@
         SetRoutingFilter(
           ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
           ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-        ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
         IF ProdOrderRtngLine."Next Operation No." <> '' THEN BEGIN
           ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
           IF ProdOrderRtngLine2.FIND('-') THEN
@@ -179,7 +174,6 @@
         SetRoutingFilter(
           ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
           ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-        ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
         IF ProdOrderRtngLine2.FIND THEN
           REPEAT
             IF TotalCalculation THEN
@@ -215,7 +209,6 @@
         SetRoutingFilter(
           ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
           ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-        ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
         IF ProdOrderRtngLine."Previous Operation No." <> '' THEN BEGIN
           ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Previous Operation No.");
           IF ProdOrderRtngLine2.FIND('-') THEN
@@ -250,7 +243,6 @@
         SetRoutingFilter(
           ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
           ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-        ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
         IF ProdOrderRtngLine2.FIND THEN
           REPEAT
             IF TotalCalculation THEN
@@ -271,7 +263,6 @@
       SetRoutingFilter(
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
       IF ProdOrderRtngLine.FIND('-') THEN
         REPEAT
@@ -297,7 +288,6 @@
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
       ProdOrderRtngLine.MODIFYALL("Sequence No. (Forward)",0);
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
       MaxSeq := ProdOrderRtngLine.COUNT;
 
@@ -329,7 +319,6 @@
         ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
         ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
       ProdOrderRtngLine2.MODIFYALL("Sequence No. (Actual)",0);
-      ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
 
       MaxSeq := ProdOrderRtngLine2.COUNT;
 
@@ -362,7 +351,6 @@
       SetRoutingFilter(
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
-      ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
       IF ProdOrderRtngLine.FIND('-') THEN
         REPEAT
@@ -370,7 +358,6 @@
             SetRoutingFilter(
               ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
               ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-            ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
             ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
             CalcScrapFactor := 0;
             CalcScrapQty := 0;
@@ -408,10 +395,10 @@
           ProdOrderRtngLine.UpdateComponentsBin(1); // modify option
           ProdOrderRtngLine.MODIFY(FALSE);
         UNTIL ProdOrderRtngLine.NEXT = 0;
-      Check(ProdOrderLine,TRUE);
+      Check(ProdOrderLine);
     END;
 
-    PROCEDURE Check@5(ProdOrderLine@1000 : Record 5406;ExcludeFinishedLines@1004 : Boolean);
+    PROCEDURE Check@5(ProdOrderLine@1000 : Record 5406);
     VAR
       ProdOrderRtngLine@1001 : Record 5409;
       ProdOrderRtngLine2@1002 : Record 5409;
@@ -420,8 +407,6 @@
       SetRoutingFilter(
         ProdOrderRtngLine,ProdOrderLine.Status,ProdOrderLine."Prod. Order No.",
         ProdOrderLine."Routing No.",ProdOrderLine."Routing Reference No.");
-      IF ExcludeFinishedLines THEN
-        ProdOrderRtngLine.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine."Routing Status"::Finished);
 
       ProdOrderRtngLine.SETFILTER("Next Operation No.",'%1','');
 
@@ -487,8 +472,6 @@
           SetRoutingFilter(
             ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
             ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-          IF ExcludeFinishedLines THEN
-            ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
           ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Previous Operation No.");
           IF ProdOrderRtngLine2.ISEMPTY THEN
             ERROR(
@@ -506,8 +489,6 @@
           SetRoutingFilter(
             ProdOrderRtngLine2,ProdOrderRtngLine.Status,ProdOrderRtngLine."Prod. Order No.",
             ProdOrderRtngLine."Routing No.",ProdOrderRtngLine."Routing Reference No.");
-          IF ExcludeFinishedLines THEN
-            ProdOrderRtngLine2.SETFILTER("Routing Status",'<>%1',ProdOrderRtngLine2."Routing Status"::Finished);
           ProdOrderRtngLine2.SETFILTER("Operation No.",ProdOrderRtngLine."Next Operation No.");
           IF ProdOrderRtngLine2.ISEMPTY THEN
             ERROR(Text008,ProdOrderRtngLine."Routing No.");

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=08.06.01;
     Time=12:00:00;
-    Version List=NAVW13.00,OPP10.00,FA;
+    Version List=NAVW13.00;
   }
   PROPERTIES
   {
@@ -19,9 +19,6 @@
       GLAccNo@1001 : Code[20];
 
     PROCEDURE GetAccNo@1(VAR FALedgEntry@1000 : Record 5601) : Code[20];
-    VAR
-      "+++OPP+++"@5483220 : Integer;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
     BEGIN
       WITH FALedgEntry DO BEGIN
         FAPostingGr.GET("FA Posting Group");
@@ -70,14 +67,8 @@
                   GLAccNo := FAPostingGr."Gains Acc. on Disposal";
                 END;
                 IF "Result on Disposal" = "Result on Disposal"::Loss THEN BEGIN
-                  // gbedv FA -------------------------------------------------- BEGIN
-                  IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(FALedgEntry,FAPostingGr,9,GLAccNo) THEN BEGIN
-                  // gbedv FA -------------------------------------------------- END
                   FAPostingGr.TESTFIELD("Losses Acc. on Disposal");
                   GLAccNo := FAPostingGr."Losses Acc. on Disposal";
-                  // gbedv FA -------------------------------------------------- BEGIN
-                  END;
-                  // gbedv FA -------------------------------------------------- END
                 END;
               END;
           END;
@@ -121,14 +112,8 @@
                   GLAccNo := FAPostingGr."Book Val. Acc. on Disp. (Gain)";
                 END;
                 IF "Result on Disposal" = "Result on Disposal"::Loss THEN BEGIN
-                  // gbedv FA -------------------------------------------------- BEGIN
-                  IF NOT OPplusTriggerMgt.TestAndGetGLAccountScrapping(FALedgEntry,FAPostingGr,11,GLAccNo) THEN BEGIN
-                  // gbedv FA -------------------------------------------------- END
                   FAPostingGr.TESTFIELD("Book Val. Acc. on Disp. (Loss)");
                   GLAccNo := FAPostingGr."Book Val. Acc. on Disp. (Loss)";
-                  // gbedv FA -------------------------------------------------- BEGIN
-                  END;
-                  // gbedv FA -------------------------------------------------- END
                 END;
                 "Result on Disposal" := "Result on Disposal"::" ";
               END;
@@ -169,15 +154,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

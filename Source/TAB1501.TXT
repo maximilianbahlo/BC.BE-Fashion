@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -285,6 +285,7 @@
         IF FindWorkflowStepInstance(WorkflowStepInstance,WorkflowStep,InstanceID) THEN
           IF FindNextWorkflowStepInstance(NextWorkflowStepInstance,WorkflowStep,InstanceID,WorkflowStepInstance."Workflow Code")
           THEN BEGIN
+            FindLastResponseWorkflowStepInstanceBeforeEvent(NextWorkflowStepInstance,InstanceID,WorkflowStepInstance."Workflow Code");
             WorkflowStepInstance.VALIDATE("Next Workflow Step ID",NextWorkflowStepInstance."Workflow Step ID");
             WorkflowStepInstance.MODIFY(TRUE);
           END;
@@ -320,6 +321,32 @@
       WorkflowStepInstance.SETRANGE("Original Workflow Code",WorkflowStep."Workflow Code");
       WorkflowStepInstance.SETRANGE("Original Workflow Step ID",WorkflowStep."Next Workflow Step ID");
       EXIT(WorkflowStepInstance.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE FindLastResponseWorkflowStepInstanceBeforeEvent@34(VAR WorkflowStepInstance@1000 : Record 1504;InstanceID@1003 : GUID;WorkflowCode@1002 : Code[20]);
+    VAR
+      NextWorkflowStepInstance@1001 : Record 1504;
+      IsLastStep@1004 : Boolean;
+      WorkflowStepInstanceNumber@1006 : Integer;
+      i@1005 : Integer;
+    BEGIN
+      IF WorkflowStepInstance.Type = WorkflowStepInstance.Type::"Event" THEN
+        EXIT;
+      NextWorkflowStepInstance := WorkflowStepInstance;
+      NextWorkflowStepInstance.SETCURRENTKEY(ID,"Workflow Code","Previous Workflow Step ID");
+      NextWorkflowStepInstance.SETRANGE(ID,InstanceID);
+      NextWorkflowStepInstance.SETRANGE("Workflow Code",WorkflowCode);
+      WorkflowStepInstanceNumber := NextWorkflowStepInstance.COUNT - 1;
+      REPEAT
+        NextWorkflowStepInstance.SETRANGE("Previous Workflow Step ID",NextWorkflowStepInstance."Workflow Step ID");
+        IF NOT NextWorkflowStepInstance.FINDFIRST THEN
+          IsLastStep := TRUE;
+        i += 1;
+      UNTIL (NextWorkflowStepInstance.Type = NextWorkflowStepInstance.Type::"Event") OR IsLastStep OR (i = WorkflowStepInstanceNumber);
+      IF IsLastStep THEN
+        WorkflowStepInstance := NextWorkflowStepInstance
+      ELSE
+        WorkflowStepInstance.GET(InstanceID,WorkflowCode,NextWorkflowStepInstance."Previous Workflow Step ID");
     END;
 
     LOCAL PROCEDURE DeleteWorkflowSteps@1();

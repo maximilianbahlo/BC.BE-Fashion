@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -15,16 +15,8 @@
   CODE
   {
     VAR
-      SalesLine@1000 : Record 37;
-      TransLine@1007 : Record 5741;
       PurchaseLine@1006 : Record 39;
-      ProdOrderComp@1008 : Record 5407;
-      Location@1009 : Record 14;
       WhseMgt@1002 : Codeunit 5775;
-      CrossDockDate@1001 : Date;
-      QtyNeededBase2@1003 : Decimal;
-      QtyOnPickBase2@1004 : Decimal;
-      QtyPickedBase2@1005 : Decimal;
       SourceType2@1010 : Integer;
       UseCrossDocking@1011 : Boolean;
       TemplateName@1014 : Code[10];
@@ -170,150 +162,26 @@
 
     LOCAL PROCEDURE CalculateCrossDock@4(VAR CrossDockOpp@1000 : Record 5768;ItemNo@1001 : Code[20];VariantCode@1002 : Code[10];LocationCode@1003 : Code[10];VAR QtyNeededSumBase@1007 : Decimal;VAR QtyOnPickSumBase@1008 : Decimal;VAR QtyPickedSumBase@1013 : Decimal;LineNo@1009 : Integer);
     VAR
-      WhseRequest@1004 : Record 5765;
-      QtyOnPick@1005 : Decimal;
-      QtyOnPickBase@1006 : Decimal;
-      QtyPicked@1014 : Decimal;
-      QtyPickedBase@1012 : Decimal;
+      Location@1010 : Record 14;
+      QtyOnPick@1004 : Decimal;
+      QtyPicked@1005 : Decimal;
+      CrossDockDate@1006 : Date;
     BEGIN
-      // Init
-      QtyNeededBase2 := 0;
-      QtyOnPickBase2 := 0;
-      QtyPickedBase2 := 0;
       Location.GET(LocationCode);
       IF FORMAT(Location."Cross-Dock Due Date Calc.") <> '' THEN
         CrossDockDate := CALCDATE(Location."Cross-Dock Due Date Calc.",WORKDATE)
       ELSE
         CrossDockDate := WORKDATE;
 
-      // SalesLine
-      SalesLine.RESET;
-      SalesLine.SETCURRENTKEY(
-        "Document Type",Type,"No.","Variant Code","Drop Shipment","Location Code");
-      SalesLine.SETRANGE("Document Type",SalesLine."Document Type"::Order);
-      SalesLine.SETRANGE(Type,SalesLine.Type::Item);
-      SalesLine.SETRANGE("No.",ItemNo);
-      SalesLine.SETRANGE("Variant Code",VariantCode);
-      SalesLine.SETRANGE("Drop Shipment",FALSE);
-      SalesLine.SETRANGE("Location Code",LocationCode);
-      SalesLine.SETRANGE("Shipment Date",0D,CrossDockDate);
-      SalesLine.SETFILTER("Outstanding Quantity",'>0');
-      IF HasSpecialOrder THEN BEGIN
-        SalesLine.SETRANGE("Document No.",PurchaseLine."Special Order Sales No.");
-        SalesLine.SETRANGE("Line No.",PurchaseLine."Special Order Sales Line No.");
-      END ELSE
-        SalesLine.SETRANGE("Special Order",FALSE);
-      IF SalesLine.FIND('-') THEN
-        REPEAT
-          IF WhseRequest.GET(1,SalesLine."Location Code",37,
-               SalesLine."Document Type",SalesLine."Document No.") AND
-             (WhseRequest."Document Status" = 1)
-          THEN
-            IF SalesLine."Outstanding Qty. (Base)" > 0 THEN BEGIN
-              CalculatePickQty(
-                37,SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",
-                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,SalesLine.Quantity,SalesLine."Quantity (Base)",
-                SalesLine."Outstanding Quantity",SalesLine."Outstanding Qty. (Base)");
-              InsertCrossDockLine(CrossDockOpp,
-                37,
-                SalesLine."Document Type",
-                SalesLine."Document No.",
-                SalesLine."Line No.",
-                0,
-                SalesLine.Quantity,
-                SalesLine."Quantity (Base)",
-                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,
-                SalesLine."Unit of Measure Code",
-                SalesLine."Qty. per Unit of Measure",
-                SalesLine."Shipment Date",
-                SalesLine."No.",
-                SalesLine."Variant Code",
-                LineNo);
-            END;
-        UNTIL SalesLine.NEXT = 0;
+      CalcCrossDockToSalesOrder(CrossDockOpp,QtyOnPick,QtyPicked,ItemNo,VariantCode,LocationCode,CrossDockDate,LineNo);
+      CalcCrossDockToTransferOrder(CrossDockOpp,QtyOnPick,QtyPicked,ItemNo,VariantCode,LocationCode,CrossDockDate,LineNo);
+      CalcCrossDockToProdOrderComponent(CrossDockOpp,ItemNo,VariantCode,LocationCode,CrossDockDate,LineNo);
+      CalcCrossDockToServiceOrder(CrossDockOpp,QtyOnPick,QtyPicked,ItemNo,VariantCode,LocationCode,CrossDockDate,LineNo);
 
-      // Transfer Line
-      TransLine.RESET;
-      TransLine.SETCURRENTKEY(
-        "Transfer-from Code",Status,"Derived From Line No.",
-        "Item No.","Variant Code","Shortcut Dimension 1 Code","Shortcut Dimension 2 Code",
-        "Shipment Date","In-Transit Code");
-      TransLine.SETRANGE("Transfer-from Code",LocationCode);
-      TransLine.SETRANGE(Status,TransLine.Status::Released);
-      TransLine.SETRANGE("Derived From Line No.",0);
-      TransLine.SETRANGE("Item No.",ItemNo);
-      TransLine.SETRANGE("Variant Code",VariantCode);
-      TransLine.SETRANGE("Shipment Date",0D,CrossDockDate);
-      TransLine.SETFILTER("Outstanding Qty. (Base)",'>0');
-      IF TransLine.FIND('-') THEN
-        REPEAT
-          IF WhseRequest.GET(1,TransLine."Transfer-from Code",5741,
-               0,TransLine."Document No.") AND
-             (WhseRequest."Document Status" = 1)
-          THEN BEGIN
-            CalculatePickQty(
-              5741,0,TransLine."Document No.",TransLine."Line No.",
-              QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,TransLine.Quantity,TransLine."Quantity (Base)",
-              TransLine."Outstanding Quantity",TransLine."Outstanding Qty. (Base)");
-            IF TransLine."Outstanding Qty. (Base)" > 0 THEN
-              InsertCrossDockLine(CrossDockOpp,
-                5741,
-                0,
-                TransLine."Document No.",
-                TransLine."Line No.",
-                0,
-                TransLine.Quantity,
-                TransLine."Quantity (Base)",
-                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,
-                TransLine."Unit of Measure Code",
-                TransLine."Qty. per Unit of Measure",
-                TransLine."Shipment Date",
-                TransLine."Item No.",
-                TransLine."Variant Code",
-                LineNo);
-          END;
-        UNTIL TransLine.NEXT = 0;
-
-      // Production Line
-      ProdOrderComp.RESET;
-      ProdOrderComp.SETCURRENTKEY(Status,"Item No.","Variant Code","Location Code","Due Date");
-      ProdOrderComp.SETRANGE(Status,ProdOrderComp.Status::Released);
-      ProdOrderComp.SETRANGE("Item No.",ItemNo);
-      ProdOrderComp.SETRANGE("Variant Code",VariantCode);
-      ProdOrderComp.SETRANGE("Location Code",LocationCode);
-      ProdOrderComp.SETRANGE("Due Date",0D,CrossDockDate);
-      ProdOrderComp.SETRANGE("Flushing Method",ProdOrderComp."Flushing Method"::Manual);
-      ProdOrderComp.SETRANGE("Planning Level Code",0);
-      ProdOrderComp.SETFILTER("Remaining Qty. (Base)",'>0');
-      IF ProdOrderComp.FIND('-') THEN
-        REPEAT
-          IF ProdOrderComp."Remaining Qty. (Base)" > 0 THEN BEGIN
-            ProdOrderComp.CALCFIELDS("Pick Qty. (Base)");
-            InsertCrossDockLine(CrossDockOpp,
-              5407,
-              ProdOrderComp.Status,
-              ProdOrderComp."Prod. Order No.",
-              ProdOrderComp."Line No.",
-              ProdOrderComp."Prod. Order Line No.",
-              ProdOrderComp."Remaining Quantity",
-              ProdOrderComp."Remaining Qty. (Base)",
-              ProdOrderComp."Pick Qty.",
-              ProdOrderComp."Pick Qty. (Base)",
-              ProdOrderComp."Qty. Picked",
-              ProdOrderComp."Qty. Picked (Base)",
-              ProdOrderComp."Unit of Measure Code",
-              ProdOrderComp."Qty. per Unit of Measure",
-              ProdOrderComp."Due Date",
-              ProdOrderComp."Item No.",
-              ProdOrderComp."Variant Code",
-              LineNo);
-          END;
-        UNTIL ProdOrderComp.NEXT = 0;
-
-      // Post code
-      QtyNeededSumBase := QtyNeededBase2;
-      QtyOnPickSumBase := QtyOnPickBase2;
-      QtyPickedSumBase := QtyPickedBase2;
+      CrossDockOpp.CALCSUMS("Qty. Needed (Base)","Pick Qty. (Base)","Picked Qty. (Base)");
+      QtyNeededSumBase := CrossDockOpp."Qty. Needed (Base)";
+      QtyOnPickSumBase := CrossDockOpp."Pick Qty. (Base)";
+      QtyPickedSumBase := CrossDockOpp."Picked Qty. (Base)";
     END;
 
     LOCAL PROCEDURE InsertCrossDockLine@5(VAR CrossDockOpp@1000 : Record 5768;SourceType@1001 : Integer;SourceSubType@1002 : Integer;SourceNo@1003 : Code[20];SourceLineNo@1004 : Integer;SourceSubLineNo@1015 : Integer;QtyOutstanding@1011 : Decimal;QtyOutstandingBase@1005 : Decimal;QtyOnPick@1018 : Decimal;QtyOnPickBase@1016 : Decimal;QtyPicked@1019 : Decimal;QtyPickedBase@1017 : Decimal;UOMCode@1006 : Code[10];QtyPerUOM@1007 : Decimal;DueDate@1008 : Date;ItemNo@1009 : Code[20];VariantCode@1010 : Code[10];LineNo@1012 : Integer);
@@ -354,9 +222,6 @@
         "Picked Qty." := Maximum("Picked Qty." + QtyPicked,0);
 
         INSERT;
-        QtyNeededBase2 += "Qty. Needed (Base)";
-        QtyOnPickBase2 += "Pick Qty. (Base)";
-        QtyPickedBase2 += "Picked Qty. (Base)";
       END;
     END;
 
@@ -371,7 +236,6 @@
         SETRANGE("Source Template Name",SourceTemplateName);
         SETRANGE("Source Name/No.",SourceNameNo);
         SETRANGE("Location Code",LocationCode);
-        SETRANGE("Source Line No.",SourceLineNo);
         FILTERGROUP(0);
       END;
       ReceiptLine.GET(SourceNameNo,SourceLineNo);
@@ -607,6 +471,146 @@
         SETFILTER("Bin Code",PostedWhseReceiptLine."Cross-Dock Bin Code");
         CALCSUMS("Qty. (Base)");
         EXIT("Qty. (Base)");
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcCrossDockToSalesOrder@28(VAR WhseCrossDockOpp@1000 : Record 5768;VAR QtyOnPick@1001 : Decimal;VAR QtyPicked@1002 : Decimal;ItemNo@1003 : Code[20];VariantCode@1004 : Code[10];LocationCode@1005 : Code[10];CrossDockDate@1006 : Date;LineNo@1007 : Integer);
+    VAR
+      SalesLine@1008 : Record 37;
+      WhseRequest@1011 : Record 5765;
+      QtyOnPickBase@1009 : Decimal;
+      QtyPickedBase@1010 : Decimal;
+    BEGIN
+      WITH SalesLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE(Type,Type::Item);
+        SETRANGE("No.",ItemNo);
+        SETRANGE("Variant Code",VariantCode);
+        SETRANGE("Drop Shipment",FALSE);
+        SETRANGE("Location Code",LocationCode);
+        SETRANGE("Shipment Date",0D,CrossDockDate);
+        SETFILTER("Outstanding Qty. (Base)",'>0');
+        IF HasSpecialOrder THEN BEGIN
+          SETRANGE("Document No.",PurchaseLine."Special Order Sales No.");
+          SETRANGE("Line No.",PurchaseLine."Special Order Sales Line No.");
+        END ELSE
+          SETRANGE("Special Order",FALSE);
+        IF FIND('-') THEN
+          REPEAT
+            IF WhseRequest.GET(WhseRequest.Type::Outbound,"Location Code",DATABASE::"Sales Line","Document Type","Document No.") AND
+               (WhseRequest."Document Status" = WhseRequest."Document Status"::Released)
+            THEN BEGIN
+              CalculatePickQty(
+                DATABASE::"Sales Line","Document Type","Document No.","Line No.",
+                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,Quantity,"Quantity (Base)",
+                "Outstanding Quantity","Outstanding Qty. (Base)");
+              InsertCrossDockLine(
+                WhseCrossDockOpp,
+                DATABASE::"Sales Line","Document Type","Document No.","Line No.",0,
+                Quantity,"Quantity (Base)",QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,
+                "Unit of Measure Code","Qty. per Unit of Measure","Shipment Date",
+                "No.","Variant Code",LineNo);
+            END;
+          UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcCrossDockToTransferOrder@29(VAR WhseCrossDockOpp@1007 : Record 5768;VAR QtyOnPick@1006 : Decimal;VAR QtyPicked@1005 : Decimal;ItemNo@1004 : Code[20];VariantCode@1003 : Code[10];LocationCode@1002 : Code[10];CrossDockDate@1001 : Date;LineNo@1000 : Integer);
+    VAR
+      TransferLine@1011 : Record 5741;
+      WhseRequest@1010 : Record 5765;
+      QtyOnPickBase@1009 : Decimal;
+      QtyPickedBase@1008 : Decimal;
+    BEGIN
+      WITH TransferLine DO BEGIN
+        SETRANGE("Transfer-from Code",LocationCode);
+        SETRANGE(Status,Status::Released);
+        SETRANGE("Derived From Line No.",0);
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Variant Code",VariantCode);
+        SETRANGE("Shipment Date",0D,CrossDockDate);
+        SETFILTER("Outstanding Qty. (Base)",'>0');
+        IF FIND('-') THEN
+          REPEAT
+            IF WhseRequest.GET(WhseRequest.Type::Outbound,"Transfer-from Code",DATABASE::"Transfer Line",0,"Document No.") AND
+               (WhseRequest."Document Status" = WhseRequest."Document Status"::Released)
+            THEN BEGIN
+              CalculatePickQty(
+                DATABASE::"Transfer Line",0,"Document No.","Line No.",
+                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,Quantity,"Quantity (Base)",
+                "Outstanding Quantity","Outstanding Qty. (Base)");
+              InsertCrossDockLine(
+                WhseCrossDockOpp,
+                DATABASE::"Transfer Line",0,"Document No.","Line No.",0,
+                Quantity,"Quantity (Base)",
+                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,
+                "Unit of Measure Code","Qty. per Unit of Measure","Shipment Date",
+                "Item No.","Variant Code",LineNo);
+            END;
+          UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcCrossDockToProdOrderComponent@30(VAR WhseCrossDockOpp@1007 : Record 5768;ItemNo@1004 : Code[20];VariantCode@1003 : Code[10];LocationCode@1002 : Code[10];CrossDockDate@1001 : Date;LineNo@1000 : Integer);
+    VAR
+      ProdOrderComponent@1011 : Record 5407;
+    BEGIN
+      WITH ProdOrderComponent DO BEGIN
+        SETRANGE(Status,Status::Released);
+        SETRANGE("Item No.",ItemNo);
+        SETRANGE("Variant Code",VariantCode);
+        SETRANGE("Location Code",LocationCode);
+        SETRANGE("Due Date",0D,CrossDockDate);
+        SETRANGE("Flushing Method","Flushing Method"::Manual);
+        SETRANGE("Planning Level Code",0);
+        SETFILTER("Remaining Qty. (Base)",'>0');
+        IF FIND('-') THEN
+          REPEAT
+            CALCFIELDS("Pick Qty. (Base)");
+            InsertCrossDockLine(
+              WhseCrossDockOpp,
+              DATABASE::"Prod. Order Component",Status,"Prod. Order No.","Line No.","Prod. Order Line No.",
+              "Remaining Quantity","Remaining Qty. (Base)",
+              "Pick Qty.","Pick Qty. (Base)","Qty. Picked","Qty. Picked (Base)",
+              "Unit of Measure Code","Qty. per Unit of Measure","Due Date",
+              "Item No.","Variant Code",LineNo);
+          UNTIL NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CalcCrossDockToServiceOrder@31(VAR WhseCrossDockOpp@1007 : Record 5768;VAR QtyOnPick@1006 : Decimal;VAR QtyPicked@1005 : Decimal;ItemNo@1004 : Code[20];VariantCode@1003 : Code[10];LocationCode@1002 : Code[10];CrossDockDate@1001 : Date;LineNo@1000 : Integer);
+    VAR
+      ServiceLine@1011 : Record 5902;
+      WhseRequest@1010 : Record 5765;
+      QtyOnPickBase@1009 : Decimal;
+      QtyPickedBase@1008 : Decimal;
+    BEGIN
+      WITH ServiceLine DO BEGIN
+        SETRANGE("Document Type","Document Type"::Order);
+        SETRANGE(Type,Type::Item);
+        SETRANGE("No.",ItemNo);
+        SETRANGE("Variant Code",VariantCode);
+        SETRANGE("Location Code",LocationCode);
+        SETRANGE("Needed by Date",0D,CrossDockDate);
+        SETFILTER("Outstanding Qty. (Base)",'>0');
+        IF FIND('-') THEN
+          REPEAT
+            IF WhseRequest.GET(WhseRequest.Type::Outbound,"Location Code",DATABASE::"Service Line","Document Type","Document No.") AND
+               (WhseRequest."Document Status" = WhseRequest."Document Status"::Released)
+            THEN BEGIN
+              CalculatePickQty(
+                DATABASE::"Service Line","Document Type","Document No.","Line No.",
+                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,Quantity,"Quantity (Base)",
+                "Outstanding Quantity","Outstanding Qty. (Base)");
+              InsertCrossDockLine(
+                WhseCrossDockOpp,
+                DATABASE::"Service Line","Document Type","Document No.","Line No.",0,
+                Quantity,"Quantity (Base)",
+                QtyOnPick,QtyOnPickBase,QtyPicked,QtyPickedBase,
+                "Unit of Measure Code","Qty. per Unit of Measure","Needed by Date",
+                "No.","Variant Code",LineNo);
+            END;
+          UNTIL NEXT = 0;
       END;
     END;
 

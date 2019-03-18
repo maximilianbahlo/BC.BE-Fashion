@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197,FN10.04;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     PageType=List;
     CardPageID=Sales Quote;
     RefreshOnActivate=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Angebot,Genehmigung anfordern;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Angebot,Genehmigung anfordern;
                                 ENU=New,Process,Report,Quote,Request Approval];
     OnOpenPage=VAR
                  OfficeMgt@1000 : Codeunit 1630;
@@ -314,9 +314,6 @@
                 ApplicationArea=#All;
                 SourceExpr="No." }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Prices Including VAT" }
-
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Debitors an, der die Produkte erhält und standardmäßig fakturiert wird. Wenn Sie dieses Feld ausfüllen, werden die meisten anderen Felder auf dem Beleg aus der Debitorenkarte ausgefüllt.;
                            ENU=Specifies the number of the customer who will receive the products and be billed by default. When you fill this field, most of the other fields on the document are filled from the customer card.];
@@ -430,6 +427,12 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Requested Delivery Date" }
 
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
+                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Amount }
+
     { 121 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Dimensionswertcode an, der mit dem Verkaufskopf verknüpft ist.;
                            ENU=Specifies the dimension value code associated with the sales header.];
@@ -499,27 +502,6 @@
                 SourceExpr="Opportunity No.";
                 Visible=FALSE }
 
-    { 5079206;2;Field     ;
-                SourceExpr="Order Quantity" }
-
-    { 12  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Summe der Beträge im Feld "Zeilenbetrag" in den Auftragszeilen an. Diese wird zum Berechnen des Rechnungsrabatts für den Auftrag verwendet.;
-                           ENU=Specifies the sum of amounts in the Line Amount field on the sales order lines. It is used to calculate the invoice discount of the sales order.];
-                ApplicationArea=#Basic,#Suite;
-                BlankZero=Yes;
-                SourceExpr=Amount }
-
-    { 5079204;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Amount Including VAT" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Outstanding Order Quantity" }
-
-    { 5079202;2;Field     ;
-                BlankZero=Yes;
-                SourceExpr="Net Outstanding Order Amount" }
-
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Beleg offen ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the document is open, waiting to be approved, has been invoiced for prepayment, or has been released to the next stage of processing.];
@@ -566,7 +548,6 @@
       IsOfficeAddin@1000 : Boolean;
       CanCancelApprovalForRecord@1001 : Boolean;
       CustomerSelected@1003 : Boolean;
-      SalesHeaderExtended_GT@5079200 : Record 5232540;
 
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
@@ -588,11 +569,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV SF 23.04.15 Felder ein/aus
-      beterna USC 05.05.2017 SalesHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

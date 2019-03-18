@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -217,7 +217,7 @@
                                                    AutoFormatExpr="Currency Code" }
     { 54  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
-    { 55  ;   ;Vendor Invoice No.  ;Code20        ;CaptionML=[DEU=Kred.-Rechnungsnr.;
+    { 55  ;   ;Vendor Invoice No.  ;Code35        ;CaptionML=[DEU=Kred.-Rechnungsnr.;
                                                               ENU=Vendor Invoice No.] }
     { 56  ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Auftragsnr.;
                                                               ENU=Order No.] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -16,7 +16,7 @@
     SourceTable=Table9610;
     SourceTableView=SORTING(XML Schema Code,Sort Key);
     PageType=List;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Ansicht,Auswahl,Navigate;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Ansicht,Auswahl,Navigate;
                                 ENU=New,Process,Report,View,Selection,Navigate];
     OnOpenPage=BEGIN
                  IF XMLSchemaCodeInternal <> '' THEN

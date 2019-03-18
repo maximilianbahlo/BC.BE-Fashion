@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -32,13 +32,20 @@
     VAR
       UserSetup@1000 : Record 91;
       UserIDsbyNotificationType@1001 : Query 1511;
+      UserIdWithError@1002 : Code[50];
     BEGIN
       UserIDsbyNotificationType.OPEN;
-      WHILE UserIDsbyNotificationType.READ DO BEGIN
-        UserSetup.GET(UserIDsbyNotificationType.Recipient_User_ID);
-        IF ScheduledInstantly(UserSetup."User ID",UserIDsbyNotificationType.Type) THEN
-          DispatchForNotificationType(UserIDsbyNotificationType.Type,UserSetup);
-      END;
+      WHILE UserIDsbyNotificationType.READ DO
+        IF NOT UserSetup.GET(UserIDsbyNotificationType.Recipient_User_ID) THEN
+          UserIdWithError := UserIDsbyNotificationType.Recipient_User_ID
+        ELSE
+          IF ScheduledInstantly(UserSetup."User ID",UserIDsbyNotificationType.Type) THEN
+            DispatchForNotificationType(UserIDsbyNotificationType.Type,UserSetup);
+
+      COMMIT;
+
+      IF UserIdWithError <> '' THEN
+        UserSetup.GET(UserIdWithError);
     END;
 
     LOCAL PROCEDURE DispatchNotificationTypeForUser@5(Parameter@1003 : Text);
@@ -97,7 +104,7 @@
           NotificationManagement.MoveNotificationEntryToSentNotificationEntries(
             NotificationEntry,BodyText,TRUE,NotificationSetup."Notification Method"::Email)
         ELSE BEGIN
-          NotificationEntry.VALIDATE("Error Message",GETLASTERRORTEXT);
+          NotificationEntry.SetErrorMessage(GETLASTERRORTEXT);
           CLEARLASTERROR;
           NotificationEntry.MODIFY(TRUE);
         END;
@@ -194,7 +201,7 @@
       HtmlBodyFilePath := FileManagement.ServerTempFileName('html');
       ReportLayoutSelection.SetTempLayoutSelected('');
       IF NOT REPORT.SAVEASHTML(REPORT::"Notification Email",HtmlBodyFilePath,NotificationEntry) THEN BEGIN
-        NotificationEntry.VALIDATE("Error Message",GETLASTERRORTEXT);
+        NotificationEntry.SetErrorMessage(GETLASTERRORTEXT);
         CLEARLASTERROR;
         NotificationEntry.MODIFY(TRUE);
         EXIT(FALSE);

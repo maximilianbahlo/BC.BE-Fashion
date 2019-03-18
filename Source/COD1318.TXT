@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -91,9 +91,7 @@
               ValuesArr[Counter,Offset] := AccSchedManagement.CalcCell(AccScheduleLine,TempColumnLayout,FALSE);
               ColumnLayoutArr[Counter,Offset] := TempColumnLayout;
               AccScheduleLineArr[Counter] := AccScheduleLine;
-              AccSchedManagement.CalcColumnDates(
-                TempColumnLayout."Comparison Date Formula",TempColumnLayout."Comparison Period Formula",
-                FromDate,ToDate,FiscalStartDate);
+              AccSchedManagement.CalcColumnDates(TempColumnLayout,FromDate,ToDate,FiscalStartDate);
               PeriodCaptionTxt[Offset] := STRSUBSTNO('%1..%2',FromDate,ToDate);
               Offset := Offset - 1;
               TempNoOfColumns := TempNoOfColumns - 1;

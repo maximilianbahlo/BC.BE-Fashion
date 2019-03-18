@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00,FA;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -52,8 +52,6 @@
       NoOfPostingNoSeries@1031 : Integer;
       PostingNoSeriesNo@1032 : Integer;
       PreviewMode@1014 : Boolean;
-      "+++OPP+++"@5483220 : Integer;
-      OPplusTriggerMgt@5483221 : Codeunit 5158001;
 
     LOCAL PROCEDURE Code@1();
     VAR
@@ -185,9 +183,6 @@
             NoSeriesMgt2[PostingNoSeriesNo].SaveNoSeries;
           UNTIL NoSeries.NEXT = 0;
 
-        // gbedv FA -------------------------------------------------- BEGIN
-        OPplusTriggerMgt.PostFADuplicateFromRegister(FAReg."No.",FALSE);
-        // gbedv FA -------------------------------------------------- BEGIN
         IF PreviewMode THEN
           GenJnlPostPreview.ThrowError;
 
@@ -309,15 +304,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

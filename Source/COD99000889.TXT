@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -447,11 +447,11 @@
         CASE OrderPromisingLine."Source Type" OF
           OrderPromisingLine."Source Type"::Sales:
             BEGIN
-              SalesLineReserve.BindToRequisition(SalesLine2,ReqLine,ReservQty,ReservQtyBase);
-              IF SalesLine2.Reserve = SalesLine.Reserve::Never THEN BEGIN
+              IF (SalesLine2.Reserve = SalesLine2.Reserve::Never) AND NOT SalesLine2."Drop Shipment" THEN BEGIN
                 SalesLine2.Reserve := SalesLine.Reserve::Optional;
                 SalesLine2.MODIFY;
               END;
+              SalesLineReserve.BindToRequisition(SalesLine2,ReqLine,ReservQty,ReservQtyBase);
             END;
           OrderPromisingLine."Source Type"::"Service Order":
             BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -1537,6 +1537,7 @@
                        DATABASE::"Assembly Header",
                        DATABASE::"Assembly Line",
                        DATABASE::"Prod. Order Line",
+                       DATABASE::"Service Line",
                        DATABASE::"Prod. Order Component"])
       THEN
         EXIT(FALSE);
@@ -2276,12 +2277,10 @@
       IF (TempTrackingSpecification."Lot No." = '') OR (TempTrackingSpecification."Serial No." = '') THEN
         EXIT;
       TempTrackingSpecification.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
-      TempTrackingSpecification.SETRANGE("Serial No.",TempTrackingSpecification."Serial No.");
       TempTrackingSpecification.SETFILTER("Expiration Date",'<>%1',TempTrackingSpecification."Expiration Date");
       IF NOT TempTrackingSpecification.ISEMPTY THEN
         ERROR(Text007,TempTrackingSpecification."Lot No.");
       TempTrackingSpecification.SETRANGE("Lot No.");
-      TempTrackingSpecification.SETRANGE("Serial No.");
       TempTrackingSpecification.SETRANGE("Expiration Date");
     END;
 
@@ -2290,12 +2289,10 @@
       IF TempTrackingSpecification."New Lot No." = '' THEN
         EXIT;
       TempTrackingSpecification.SETRANGE("New Lot No.",TempTrackingSpecification."New Lot No.");
-      TempTrackingSpecification.SETRANGE("New Serial No.",TempTrackingSpecification."New Serial No.");
       TempTrackingSpecification.SETFILTER("New Expiration Date",'<>%1',TempTrackingSpecification."New Expiration Date");
       IF NOT TempTrackingSpecification.ISEMPTY THEN
         ERROR(Text007,TempTrackingSpecification."New Lot No.");
       TempTrackingSpecification.SETRANGE("New Lot No.");
-      TempTrackingSpecification.SETRANGE("New Serial No.");
       TempTrackingSpecification.SETRANGE("New Expiration Date");
     END;
 

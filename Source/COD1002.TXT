@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.03.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16177;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -384,8 +384,11 @@
       SalesLine."Description 2" := JobPlanningLine."Description 2";
       SalesLine."Line No." := GetNextLineNo(SalesLine);
       SalesLine.INSERT(TRUE);
-      IF SalesLine.Type <> SalesLine.Type::" " THEN
+
+      IF SalesLine.Type <> SalesLine.Type::" " THEN BEGIN
         NoOfSalesLinesCreated += 1;
+        CalculateInvoiceDiscount(SalesLine,SalesHeader);
+      END;
 
       IF SalesHeader."Prices Including VAT" AND
          (SalesLine.Type <> SalesLine.Type::" ")
@@ -418,6 +421,23 @@
       END;
       IF TransferExtendedText.SalesCheckIfAnyExtText(SalesLine,FALSE) THEN
         TransferExtendedText.InsertSalesExtText(SalesLine);
+    END;
+
+    LOCAL PROCEDURE CalculateInvoiceDiscount@25(VAR SalesLine@1001 : Record 37;SalesHeader@1000 : Record 36);
+    VAR
+      TotalSalesHeader@1002 : Record 36;
+      SalesReceivablesSetup@1003 : Record 311;
+    BEGIN
+      TotalSalesHeader.GET(SalesHeader."Document Type",SalesHeader."No.");
+      TotalSalesHeader.CALCFIELDS("Recalculate Invoice Disc.");
+
+      SalesReceivablesSetup.GET;
+      IF SalesReceivablesSetup."Calc. Inv. Discount" AND
+         (SalesLine."Document No." <> '') AND
+         (TotalSalesHeader."Customer Posting Group" <> '') AND
+         TotalSalesHeader."Recalculate Invoice Disc."
+      THEN
+        CODEUNIT.RUN(CODEUNIT::"Sales-Calc. Discount",SalesLine);
     END;
 
     LOCAL PROCEDURE TransferLine@16(VAR JobPlanningLine@1000 : Record 1003) : Boolean;
@@ -560,6 +580,8 @@
             TempJobPlanningLineInvoice."Quantity Transferred" := JobPlanningLineInvoice."Quantity Transferred";
             TempJobPlanningLineInvoice."Invoiced Amount (LCY)" := JobPlanningLineInvoice."Invoiced Amount (LCY)";
             TempJobPlanningLineInvoice."Invoiced Cost Amount (LCY)" := JobPlanningLineInvoice."Invoiced Cost Amount (LCY)";
+            TempJobPlanningLineInvoice."Invoiced Date" := JobPlanningLineInvoice."Invoiced Date";
+            TempJobPlanningLineInvoice."Transferred Date" := JobPlanningLineInvoice."Transferred Date";
             TempJobPlanningLineInvoice.INSERT;
           END;
         UNTIL JobPlanningLineInvoice.NEXT = 0;

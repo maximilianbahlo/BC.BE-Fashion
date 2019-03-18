@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -259,6 +259,7 @@
       ConfigTemplateMgt@1002 : Codeunit 8612;
       RecRef@1000 : RecordRef;
     BEGIN
+      InitItemNo(Item,ConfigTemplateHeader);
       Item.INSERT(TRUE);
       RecRef.GETTABLE(Item);
       ConfigTemplateMgt.UpdateRecord(ConfigTemplateHeader,RecRef);
@@ -272,6 +273,15 @@
         Item.VALIDATE("Base Unit of Measure",UnitOfMeasure.Code);
       END;
       DimensionsTemplate.InsertDimensionsFromTemplates(ConfigTemplateHeader,Item."No.",DATABASE::Item);
+    END;
+
+    LOCAL PROCEDURE InitItemNo@9(VAR Item@1000 : Record 27;ConfigTemplateHeader@1004 : Record 8618);
+    VAR
+      NoSeriesMgt@1002 : Codeunit 396;
+    BEGIN
+      IF ConfigTemplateHeader."Instance No. Series" = '' THEN
+        EXIT;
+      NoSeriesMgt.InitSeries(ConfigTemplateHeader."Instance No. Series",'',0D,Item."No.",Item."No. Series");
     END;
 
     BEGIN

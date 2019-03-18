@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -265,6 +265,11 @@
     PROCEDURE GetResiliencyError@62(VAR PlanningErrorLogEntry@1000 : Record 5430) : Boolean;
     BEGIN
       EXIT(InvtProfileOffsetting.GetResiliencyError(PlanningErrorLogEntry));
+    END;
+
+    PROCEDURE ClearInvtProfileOffsetting@10();
+    BEGIN
+      CLEAR(InvtProfileOffsetting);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -17,7 +17,7 @@
     SourceTableView=WHERE(Statement Type=CONST(Payment Application));
     PageType=Worksheet;
     AutoSplitKey=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Manueller Ausgleich,Prüfen,Details,Ansicht;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Manueller Ausgleich,Prüfen,Details,Ansicht;
                                 ENU=New,Process,Report,Manual Application,Review,Details,View];
     OnOpenPage=BEGIN
                  PageClosedByPosting := FALSE;

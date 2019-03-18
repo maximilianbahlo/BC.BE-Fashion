@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -142,16 +142,13 @@
                                                    OptionCaptionML=[DEU=Office365,AD,IFD,OAuth;
                                                                     ENU=Office365,AD,IFD,OAuth];
                                                    OptionString=Office365,AD,IFD,OAuth }
-    { 136 ;   ;Connection String   ;Text250       ;OnValidate=BEGIN
-                                                                IF STRPOS("Connection String",MissingPasswordTok) = 0 THEN
-                                                                  ERROR(ConnectionStringPwdPlaceHolderMissingErr);
-                                                              END;
-
-                                                   CaptionML=[DEU=Verbindungszeichenfolge;
+    { 136 ;   ;Connection String   ;Text250       ;CaptionML=[DEU=Verbindungszeichenfolge;
                                                               ENU=Connection String] }
     { 137 ;   ;Domain              ;Text250       ;CaptionML=[DEU=Domäne;
                                                               ENU=Domain];
                                                    Editable=No }
+    { 138 ;   ;Server Connection String;BLOB      ;CaptionML=[DEU=Server-Verbindungszeichenfolge;
+                                                              ENU=Server Connection String] }
   }
   KEYS
   {
@@ -274,17 +271,6 @@
       UNREGISTERTABLECONNECTION(TABLECONNECTIONTYPE::CRM,ConnectionName);
     END;
 
-    PROCEDURE ConstructConnectionString@3() : Text;
-    VAR
-      Password@1000 : Text;
-    BEGIN
-      IF "User Name" = '' THEN
-        Password := MissingPasswordTok
-      ELSE
-        Password := GetPassword;
-      EXIT(STRSUBSTNO(ConnectionStringFormatTok,"Server Address",GetUserName,Password,CrmAuthenticationType));
-    END;
-
     LOCAL PROCEDURE ConstructConnectionStringWithCalledID@16(CallerID@1000 : Text) : Text;
     BEGIN
       EXIT(GetConnectionStringWithPassword + 'CallerID=' + CallerID);
@@ -294,14 +280,15 @@
     VAR
       PasswordPlaceHolderPos@1000 : Integer;
     BEGIN
-      IF "Connection String" = '' THEN
-        UpdateConnectionString;
+      ConnectionString := GetConnectionString;
+      IF ConnectionString = '' THEN
+        ConnectionString := UpdateConnectionString;
       IF "User Name" = '' THEN
-        EXIT("Connection String");
-      PasswordPlaceHolderPos := STRPOS("Connection String",MissingPasswordTok);
+        EXIT(ConnectionString);
+      PasswordPlaceHolderPos := STRPOS(ConnectionString,MissingPasswordTok);
       ConnectionString :=
-        COPYSTR("Connection String",1,PasswordPlaceHolderPos - 1) + GetPassword +
-        COPYSTR("Connection String",PasswordPlaceHolderPos + STRLEN(MissingPasswordTok));
+        COPYSTR(ConnectionString,1,PasswordPlaceHolderPos - 1) + GetPassword +
+        COPYSTR(ConnectionString,PasswordPlaceHolderPos + STRLEN(MissingPasswordTok));
     END;
 
     PROCEDURE RegisterUserConnection@6() ConnectionName : Text;
@@ -440,7 +427,7 @@
     VAR
       crmConnection@1002 : DotNet "'Microsoft.Xrm.Tooling.Connector, Version=2.2.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Xrm.Tooling.Connector.CrmServiceClient";
     BEGIN
-      crmConnection := crmConnection.CrmServiceClient(ConstructConnectionString);
+      crmConnection := crmConnection.CrmServiceClient(GetConnectionStringWithPassword);
       IF crmConnection.IsReady THEN BEGIN
         IF NOT ISNULL(crmConnection.OrganizationWebProxyClient) THEN
           service := crmConnection.OrganizationWebProxyClient
@@ -663,6 +650,7 @@
     LOCAL PROCEDURE CreateTempNoDelegateConnection@41(VAR CRMConnectionSetup@1000 : Record 5330);
     BEGIN
       CRMConnectionSetup.INIT;
+      CALCFIELDS("Server Connection String");
       CRMConnectionSetup.TRANSFERFIELDS(Rec);
       CRMConnectionSetup."Primary Key" := COPYSTR('TEMP' + "Primary Key",1,MAXSTRLEN(CRMConnectionSetup."Primary Key"));
       CRMConnectionSetup."Is Enabled" := TRUE;
@@ -844,12 +832,11 @@
       END;
     END;
 
-    PROCEDURE UpdateConnectionString@50();
+    PROCEDURE UpdateConnectionString@50() ConnectionString : Text;
     BEGIN
-      VALIDATE(
-        "Connection String",
-        STRSUBSTNO(
-          ConnectionStringFormatTok,"Server Address",GetUserName,MissingPasswordTok,CrmAuthenticationType));
+      ConnectionString := STRSUBSTNO(
+          ConnectionStringFormatTok,"Server Address",GetUserName,MissingPasswordTok,CrmAuthenticationType);
+      SetConnectionString(ConnectionString);
     END;
 
     LOCAL PROCEDURE UpdateDomainName@54();
@@ -899,6 +886,29 @@
       GET;
       "Last Update Invoice Entry No." := DtldCustLedgEntry."Entry No.";
       MODIFY;
+    END;
+
+    PROCEDURE GetConnectionString@3() ConnectionString : Text;
+    VAR
+      CRMConnectionSetup@1001 : Record 5330;
+      InStream@1000 : InStream;
+    BEGIN
+      IF CRMConnectionSetup.GET("Primary Key") THEN
+        CALCFIELDS("Server Connection String");
+      "Server Connection String".CREATEINSTREAM(InStream);
+      InStream.READTEXT(ConnectionString);
+    END;
+
+    PROCEDURE SetConnectionString@56(ConnectionString@1000 : Text);
+    VAR
+      OutStream@1001 : OutStream;
+    BEGIN
+      IF STRPOS(ConnectionString,MissingPasswordTok) = 0 THEN
+        ERROR(ConnectionStringPwdPlaceHolderMissingErr);
+      CLEAR("Server Connection String");
+      "Server Connection String".CREATEOUTSTREAM(OutStream);
+      OutStream.WRITETEXT(ConnectionString);
+      IF NOT MODIFY THEN;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -48,6 +48,12 @@
                                                    CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By];
                                                    Editable=No }
+    { 15  ;   ;Error Message 2     ;Text250       ;CaptionML=[DEU=Fehlermeldung 2;
+                                                              ENU=Error Message 2] }
+    { 16  ;   ;Error Message 3     ;Text250       ;CaptionML=[DEU=Fehlermeldung 3;
+                                                              ENU=Error Message 3] }
+    { 17  ;   ;Error Message 4     ;Text250       ;CaptionML=[DEU=Fehlermeldung 4;
+                                                              ENU=Error Message 4] }
   }
   KEYS
   {
@@ -79,6 +85,20 @@
       INSERT(TRUE);
 
       NotificationSchedule.ScheduleNotification(Rec);
+    END;
+
+    PROCEDURE GetErrorMessage@3() : Text;
+    VAR
+      TextMgt@1000 : Codeunit 41;
+    BEGIN
+      EXIT(TextMgt.GetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4"));
+    END;
+
+    PROCEDURE SetErrorMessage@2(ErrorText@1000 : Text);
+    VAR
+      TextMgt@1001 : Codeunit 41;
+    BEGIN
+      TextMgt.SetRecordErrorMessage("Error Message","Error Message 2","Error Message 3","Error Message 4",ErrorText);
     END;
 
     BEGIN

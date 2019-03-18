@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.09.17;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00,FN10.05,INV;
+    Version List=NAVDACH10.00;
   }
   PROPERTIES
   {
@@ -12,21 +12,6 @@
                ENU=Phys. Inventory Recording];
     SourceTable=Table5005352;
     PageType=Document;
-    OnOpenPage=BEGIN
-                 SetEnabled;
-                 SetValues;
-
-                 ErrorIfUserIsNotWhseEmployee_FN;  // Fashion
-               END;
-
-    OnFindRecord=BEGIN
-                   EXIT(FindFirstAllowedRec_FN(Which));  // Fashion
-                 END;
-
-    OnNextRecord=BEGIN
-                   EXIT(FindNextAllowedRec_FN(Steps));  // Fashion
-                 END;
-
     ActionList=ACTIONS
     {
       { 1900000003;0 ;ActionContainer;
@@ -54,7 +39,6 @@
                       CaptionML=[DEU=Erfassungszeilen e&xportieren;
                                  ENU=E&xport Recording Lines];
                       Promoted=Yes;
-                      Visible=False;
                       Image=Export;
                       PromotedCategory=Process;
                       OnAction=BEGIN
@@ -70,44 +54,16 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=Erfassungszeilen i&mportieren;
                                  ENU=I&mport Recording Lines];
-                      Visible=false;
+                      Promoted=Yes;
                       Image=Import;
                       PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInventoryOrderHeader_LT@5079201 : Record 5005350;
-                                 PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInventoryOrderHeader_LT.GET("Order No.");
-                                 PhysInventoryMgt_LC.ImportPhysInventoryFile('',FALSE,FALSE,FALSE,FALSE,PhysInventoryOrderHeader_LT,Rec);
-
-                                 { statt:
+                      OnAction=BEGIN
                                  PhysInvtRecordingHeader.COPY(Rec);
 
                                  ImportPhysInvtRecLines2.Def(PhysInvtRecordingHeader);
                                  ImportPhysInvtRecLines2.IMPORTFILE := TRUE;
                                  ImportPhysInvtRecLines2.RUN;
                                  CLEAR(ImportPhysInvtRecLines2);
-                                 }
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079200 ;2   ;Action    ;
-                      Name=Prüfe Beleg;
-                      CaptionML=[DEU=Prüfe Beleg;
-                                 ENU=Check Document];
-                      Promoted=Yes;
-                      Visible=false;
-                      PromotedIsBig=Yes;
-                      Image=CheckList;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInventoryMgt_LC.CheckInventoryRecordingHeader(Rec);
-                                 CurrPage.UPDATE(FALSE);
-                                 // ...Fashion
                                END;
                                 }
       { 1140031 ;2   ;Separator  }
@@ -128,23 +84,6 @@
                       Promoted=Yes;
                       Image=ReOpen;
                       PromotedCategory=Process }
-      { 5079201 ;2   ;Action    ;
-                      CaptionML=[DEU=Inventur erfassen;
-                                 ENU=Record Phys. Inventory];
-                      Description=FN;
-                      Promoted=Yes;
-                      Visible=False;
-                      PromotedIsBig=Yes;
-                      PromotedCategory=Process;
-                      OnAction=VAR
-                                 PhysInvRecordingScanform_LP@5079200 : Page 5079309;
-                               BEGIN
-                                 // Fashion...
-                                 PhysInvRecordingScanform_LP.SetFormParameters('','',FALSE,"Order No.","Recording No.",TRUE,'',FALSE);
-                                 PhysInvRecordingScanform_LP.RUN;
-                                 // ...Fashion
-                               END;
-                                }
       { 1140036 ;1   ;Action    ;
                       Name=Print;
                       Ellipsis=Yes;
@@ -186,8 +125,7 @@
     { 1140012;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Lagerorts an, an dem die Artikel während der Inventur gezählt werden sollen.;
                            ENU=Specifies the code of the location where the items should be counted during physical inventory.];
-                SourceExpr="Location Code";
-                Editable=false }
+                SourceExpr="Location Code" }
 
     { 1140002;2;Field     ;
                 ToolTipML=[DEU=Gibt den Code des Mitarbeiters an, der für die Durchführung der Inventurerfassung verantwortlich ist.;
@@ -202,173 +140,22 @@
     { 1140008;2;Field     ;
                 ToolTipML=[DEU=Gibt die Benutzer-ID der Person an, die die Inventur durchgeführt hat.;
                            ENU=Specifies the User ID of the person who performed the physical inventory.];
-                SourceExpr="Person Recorded";
-                Visible=False }
+                SourceExpr="Person Recorded" }
 
     { 1140004;2;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Inventur durchgeführt wurde.;
                            ENU=Specifies the date when the physical inventory was taken.];
-                SourceExpr="Date Recorded";
-                Visible=false }
+                SourceExpr="Date Recorded" }
 
     { 1140006;2;Field     ;
                 ToolTipML=[DEU=Gibt die Uhrzeit an, zu der die Inventur durchgeführt wurde.;
                            ENU=Specifies the time when physical inventory was taken.];
-                SourceExpr="Time Recorded";
-                Visible=false }
+                SourceExpr="Time Recorded" }
 
     { 1140021;2;Field     ;
                 ToolTipML=[DEU=Gibt möglichst an, ob bei der Erfassung auch Zeilen erfasst werden dürfen, deren Werte in den vier Feldern "Artikelnr.", "Variantencode", "Lagerortcode" und "Lagerplatzcode" in keiner Inventurauftragszeile enthalten sind.;
                            ENU=Specifies, if possible, to record lines for this physical inventory recording, if the contents of the four fields, Item No., Variant Code, Location Code, and Bin Code, do not exist in some physical inventory order line.];
                 SourceExpr="Recording without order permit" }
-
-    { 5079221;2;Field     ;
-                SourceExpr="Source Type";
-                Visible=FALSE;
-                Editable=FALSE }
-
-    { 5079220;2;Field     ;
-                SourceExpr="Source No.";
-                Editable=FALSE }
-
-    { 5079219;2;Field     ;
-                SourceExpr="Inventory Zone" }
-
-    { 5079218;2;Field     ;
-                SourceExpr="MDE Recording Completed";
-                Editable=false }
-
-    { 5079217;2;Field     ;
-                SourceExpr="User Recorded";
-                Importance=Additional;
-                Editable=false }
-
-    { 5079216;2;Field     ;
-                SourceExpr=IsCancelRecording;
-                Editable=false }
-
-    { 5079215;2;Field     ;
-                SourceExpr="Cancelled by Recording No.";
-                Editable=false }
-
-    { 5079205;1;Group     ;
-                CaptionML=[DEU=Artikel Scan;
-                           ENU=Item Scan];
-                GroupType=Group }
-
-    { 5079203;2;Field     ;
-                Name=ScannField;
-                CaptionML=[DEU=Scannfeld;
-                           ENU=Scanfield];
-                SourceExpr=Barcode_G;
-                OnValidate=VAR
-                             BarcodeScanMgt_LC@5079212 : Codeunit 5079472;
-                             EAN_LT@5079205 : Record 5079220;
-                             ColoursAssigned_LT@5079201 : Record 5079216;
-                             PhysInvtRecordingLine_LT@5079202 : Record 5005353;
-                             Barcode_L@5079200 : Code[20];
-                           BEGIN
-                             // Fashion...
-                             CLEAR(LastScanItemNo_G);
-                             CLEAR(LastScanItemDescription_G);
-                             CLEAR(LastScanSize_G);
-                             CLEAR(LastScanColour_G);
-                             CLEAR(LastScanColourText_G);
-                             CLEAR(LastEAN_G);
-
-                             EAN_LT.GET(Barcode_G);
-
-                             MODIFY(TRUE);
-
-                             BarcodeScanMgt_LC.InsertEANFromBarcodeToINVRecording(Barcode_G,Rec,Cancel_G,'',Factor_G);
-
-                             GetLastScannInformation_FN(Rec,EAN_LT.Code,
-                                                     LastScanItemNo_G,
-                                                     LastScanItemDescription_G,
-                                                     LastScanSize_G,
-                                                     LastScanColour_G,
-                                                     LastScanColourText_G,
-                                                     LastEAN_G,
-                                                     QtyScannedLastSKU_G,
-                                                     QtyTotalScanned_G);
-
-                             CLEAR(Barcode_G);
-                             Cancel_G := FALSE;
-                             BarcodeGOnAfterValidate;
-
-                             CurrPage.PingPong.Ping(0);
-                             // ...Fashion
-                           END;
-                            }
-
-    { 5079202;2;Field     ;
-                CaptionML=[DEU=Storno;
-                           ENU=Cancel];
-                SourceExpr=Cancel_G }
-
-    { 5079204;2;Field     ;
-                CaptionML=[DEU=Scannfaktor;
-                           ENU=Scan Factor];
-                SourceExpr=Factor_G;
-                Enabled=EnabledScanFactor_G }
-
-    { 5079231;2;Field     ;
-                Name=FocusHandler;
-                ControlAddIn=[Beterna.NavAddins.FocusHandler;PublicKeyToken=b43dcd1e9b11a8fc] }
-
-    { 5079230;2;Field     ;
-                Name=PingPong;
-                ControlAddIn=[Microsoft.Dynamics.Nav.Client.PingPong;PublicKeyToken=31bf3856ad364e35] }
-
-    { 5079214;2;Group     ;
-                CaptionML=[DEU=Information;
-                           ENU=Information];
-                GroupType=Group }
-
-    { 5079213;3;Field     ;
-                CaptionML=[DEU=Artikelnr.;
-                           ENU=Itemno.];
-                SourceExpr=LastScanItemNo_G;
-                Editable=false }
-
-    { 5079212;3;Field     ;
-                CaptionML=[DEU=Artikelbeschreibung;
-                           ENU=Itemdescription];
-                SourceExpr=LastScanItemDescription_G;
-                Editable=false }
-
-    { 5079211;3;Field     ;
-                CaptionML=[DEU=Farbe;
-                           ENU=Colour];
-                SourceExpr=LastScanColour_G + '  ' + LastScanColourText_G;
-                Editable=false }
-
-    { 5079210;3;Field     ;
-                CaptionML=[DEU=Größe;
-                           ENU=Size];
-                SourceExpr=LastScanSize_G;
-                Editable=false }
-
-    { 5079209;3;Field     ;
-                CaptionML=DEU=EAN;
-                SourceExpr=LastEAN_G;
-                Editable=false }
-
-    { 5079208;3;Field     ;
-                CaptionML=[DEU=SKU Menge gescannt;
-                           ENU=Qty. last SKU scanned from User];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyScannedLastSKU_G;
-                Editable=false }
-
-    { 5079237;3;Field     ;
-                CaptionML=[DEU=Gesamtmenge gescannt;
-                           ENU=Total Qty. scanned];
-                DecimalPlaces=0:2;
-                BlankZero=Yes;
-                SourceExpr=QtyTotalScanned_G;
-                Editable=false }
 
     { 1140024;1;Part      ;
                 Name=Lines;
@@ -379,20 +166,6 @@
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
-
-    { 5079207;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page5232583;
-                ProviderID=1140024;
-                Visible=TRUE;
-                PartType=Page }
-
-    { 5079206;1;Part      ;
-                SubPageLink=No.=FIELD(Item No.);
-                PagePartID=Page9090;
-                ProviderID=1140024;
-                Visible=TRUE;
-                PartType=Page }
 
     { 1905767507;1;Part   ;
                 Visible=TRUE;
@@ -407,60 +180,8 @@
       PrintDocumentComfort@1140001 : Codeunit 5005396;
       ExportPhysInvtRecLines2@1461000 : XMLport 5005350;
       ImportPhysInvtRecLines2@1461001 : XMLport 5005351;
-      Barcode_G@5079200 : Code[20];
-      Cancel_G@5079201 : Boolean;
-      Factor_G@5079202 : Integer;
-      EnabledScanFactor_G@5079203 : Boolean INDATASET;
-      LastScanItemNo_G@5079211 : Code[20];
-      LastScanItemDescription_G@5079210 : Text[50];
-      LastScanSize_G@5079209 : Code[10];
-      LastScanColour_G@5079208 : Code[35];
-      LastScanColourText_G@5079207 : Text[50];
-      LastEAN_G@5079206 : Code[20];
-      QtyScannedLastSKU_G@5079205 : Decimal;
-      QtyTotalScanned_G@5079204 : Decimal;
-
-    LOCAL PROCEDURE BarcodeGOnAfterValidate@5079221();
-    BEGIN
-      MODIFY;
-      CurrPage.UPDATE(FALSE);
-      CurrPage.Lines.PAGE.FindLastRecord;
-    END;
-
-    PROCEDURE SetEnabled@5079211();
-    VAR
-      UserSetup_LT@66000 : Record 91;
-    BEGIN
-      EnabledScanFactor_G := UserSetup_LT.GET(USERID) //AND UserSetup_LT."Inv. Change Scan Qty. allowed";
-    END;
-
-    PROCEDURE SetValues@5079200();
-    BEGIN
-      Factor_G := 1;
-    END;
-
-    EVENT PingPong@-5079230::AddInReady@2();
-    BEGIN
-    END;
-
-    EVENT PingPong@-5079230::Pong@3();
-    BEGIN
-      CurrPage.FocusHandler.SelectControl(PAGE::"Phys. Inventory Recording",5079203);   //BEDAV LT 11.08.15 5079203 statt 66003
-    END;
-
-    EVENT FocusHandler@-5079231::AddinReady@2(sender@5079201 : Variant;e@5079200 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.EventArgs");
-    BEGIN
-    END;
 
     BEGIN
-    {
-      Fashion INV
-
-      BEDAV LT 11.08.15 PingPong ID getauscht
-      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (LastScanColour_G Code10 => Code35)
-      BEDAV RB 28.01.2015 Anpassungen Inventur
-      beterna USC 30.06.2017 Aktualisierung Controlladdin FocusHandler (#950)
-    }
     END.
   }
 }

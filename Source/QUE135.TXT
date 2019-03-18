@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -32,6 +32,9 @@
 
     { 5   ;2   ;Column  ;                    ;
                DataSource=Id }
+
+    { 9   ;2   ;Column  ;                    ;
+               DataSource=No. }
 
     { 6   ;2   ;DataItem;                    ;
                DataItemTable=Table5151;

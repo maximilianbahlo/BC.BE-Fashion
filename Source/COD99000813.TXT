@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -1267,12 +1267,12 @@
         DATABASE::"Sales Line":
           BEGIN
             SalesLine.GET(SupplyReqLine."Demand Subtype",SupplyReqLine."Demand Order No.",SupplyReqLine."Demand Line No.");
-            SalesLineReserve.BindToRequisition(
-              SalesLine,DemandReqLine,SupplyReqLine."Demand Quantity",SupplyReqLine."Demand Quantity (Base)");
-            IF SalesLine.Reserve = SalesLine.Reserve::Never THEN BEGIN
+            IF (SalesLine.Reserve = SalesLine.Reserve::Never) AND NOT SalesLine."Drop Shipment" THEN BEGIN
               SalesLine.Reserve := SalesLine.Reserve::Optional;
               SalesLine.MODIFY;
             END;
+            SalesLineReserve.BindToRequisition(
+              SalesLine,DemandReqLine,SupplyReqLine."Demand Quantity",SupplyReqLine."Demand Quantity (Base)");
           END;
         DATABASE::"Service Line":
           BEGIN

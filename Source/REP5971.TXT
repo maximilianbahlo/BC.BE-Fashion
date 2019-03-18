@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -92,8 +92,10 @@
                SourceExpr=FORMAT("Service Contract Header"."Starting Date") }
 
     { 94  ;2   ;Column  ;InvPeriod_ServeContrHdr;
-               IncludeCaption=Yes;
-               SourceExpr="Service Contract Header"."Invoice Period" }
+               SourceExpr=FORMAT("Service Contract Header"."Invoice Period") }
+
+    { 95  ;2   ;Column  ;InvoicePeriodCaption;
+               SourceExpr=InvoicePeriodCaptionLbl }
 
     { 96  ;2   ;Column  ;NextInvDate_ServeContrHdr;
                SourceExpr=FORMAT("Service Contract Header"."Next Invoice Date") }
@@ -107,8 +109,7 @@
                SourceExpr="Service Contract Header".Prepaid }
 
     { 2   ;2   ;Column  ;Status_ServeContrHdr;
-               IncludeCaption=Yes;
-               SourceExpr="Service Contract Header".Status }
+               SourceExpr=FORMAT("Service Contract Header".Status) }
 
     { 39  ;2   ;Column  ;CompanyInfoPhNo     ;
                IncludeCaption=No;
@@ -131,6 +132,9 @@
 
     { 47  ;2   ;Column  ;PrepaidFmt_ServeContrHdr;
                SourceExpr=FORMAT("Service Contract Header".Prepaid) }
+
+    { 99  ;2   ;Column  ;StatusCaption       ;
+               SourceExpr=StatusCaptionLbl }
 
     { 80  ;2   ;Column  ;InvoicetoCaption    ;
                SourceExpr=InvoicetoCaptionLbl }
@@ -362,6 +366,8 @@
       ServeCmntLineDateCaptionLbl@8551 : TextConst 'DEU=Datum;ENU=Date';
       ShiptoAddressCaptionLbl@8743 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       CommentsCaptionLbl@7447 : TextConst 'DEU=Bemerkungen;ENU=Comments';
+      StatusCaptionLbl@1008 : TextConst 'DEU=Status;ENU=Status';
+      InvoicePeriodCaptionLbl@1009 : TextConst 'DEU=Fakturierungsintervall;ENU=Invoice Period';
 
     BEGIN
     END.
@@ -442,6 +448,9 @@
         <Field Name="InvPeriod_ServeContrHdr">
           <DataField>InvPeriod_ServeContrHdr</DataField>
         </Field>
+        <Field Name="InvoicePeriodCaption">
+          <DataField>InvoicePeriodCaption</DataField>
+        </Field>
         <Field Name="NextInvDate_ServeContrHdr">
           <DataField>NextInvDate_ServeContrHdr</DataField>
         </Field>
@@ -474,6 +483,9 @@
         </Field>
         <Field Name="PrepaidFmt_ServeContrHdr">
           <DataField>PrepaidFmt_ServeContrHdr</DataField>
+        </Field>
+        <Field Name="StatusCaption">
+          <DataField>StatusCaption</DataField>
         </Field>
         <Field Name="InvoicetoCaption">
           <DataField>InvoicetoCaption</DataField>
@@ -7214,7 +7226,7 @@ Fields!CompanyInfoFaxNo.Value, 1)</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Parameters!InvPeriod_ServeContrHdrCaption.Value</Value>
+                      <Value EvaluationMode="Auto">=First(Fields!InvoicePeriodCaption.Value, "DataSet_Result")</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7455,7 +7467,7 @@ Fields!CompanyInfoFaxNo.Value, 1)</Hidden>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>=Parameters!Status_ServeContrHdrCaption.Value</Value>
+                      <Value EvaluationMode="Auto">=First(Fields!StatusCaption.Value, "DataSet_Result")</Value>
                       <Style>
                         <FontFamily>Segoe UI</FontFamily>
                         <FontSize>8pt</FontSize>
@@ -7596,15 +7608,6 @@ Fields!CompanyInfoFaxNo.Value, 1)</Hidden>
       </DefaultValue>
       <Prompt>ContrNo_ServeContrHdrCaption</Prompt>
     </ReportParameter>
-    <ReportParameter Name="InvPeriod_ServeContrHdrCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>InvPeriod_ServeContrHdrCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>InvPeriod_ServeContrHdrCaption</Prompt>
-    </ReportParameter>
     <ReportParameter Name="AnnualAmt_ServeContrHdrCaption">
       <DataType>String</DataType>
       <DefaultValue>
@@ -7622,15 +7625,6 @@ Fields!CompanyInfoFaxNo.Value, 1)</Hidden>
         </Values>
       </DefaultValue>
       <Prompt>Prepaid_ServeContrHdrCaption</Prompt>
-    </ReportParameter>
-    <ReportParameter Name="Status_ServeContrHdrCaption">
-      <DataType>String</DataType>
-      <DefaultValue>
-        <Values>
-          <Value>Status_ServeContrHdrCaption</Value>
-        </Values>
-      </DefaultValue>
-      <Prompt>Status_ServeContrHdrCaption</Prompt>
     </ReportParameter>
     <ReportParameter Name="Email_ServeContrHdrCaption">
       <DataType>String</DataType>

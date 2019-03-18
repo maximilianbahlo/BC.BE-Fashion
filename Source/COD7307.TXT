@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501,FN9.02,WHS;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -144,8 +144,7 @@
             THEN
               UpdateWhseDocHeader(OldWhseActivLine);
 
-            IF OldWhseActivLine."Action Type" = OldWhseActivLine."Action Type"::Take THEN
-              DeleteBinContent(OldWhseActivLine);
+            OldWhseActivLine.DeleteBinContent(OldWhseActivLine."Action Type"::Take);
           UNTIL LastLine;
         ItemTrackingMgt.SetPick(OldWhseActivLine."Activity Type" = OldWhseActivLine."Activity Type"::Pick);
         ItemTrackingMgt.SynchronizeWhseItemTracking(TempTrackingSpecification,RegisteredWhseActivLine."No.",FALSE);
@@ -189,11 +188,7 @@
         END;
         IF NOT HideDialog THEN
           Window.CLOSE;
-
-        // Fashion WHS...
-        // COMMIT;
-        // ...Fashion WHS
-
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
     END;
@@ -202,9 +197,6 @@
     VAR
       WhseJnlLine@1001 : Record 7311;
       WMSMgt@1002 : Codeunit 7302;
-      "---FN WHS---"@5232650 : Integer;
-      Item_LT@5232651 : Record 27;
-      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -287,19 +279,6 @@
         WhseJnlLine."Lot No." := "Lot No.";
         WhseJnlLine."Warranty Date" := "Warranty Date";
         WhseJnlLine."Expiration Date" := "Expiration Date";
-
-        // Fashion WHS...
-        Item_LT.GET(WhseJnlLine."Item No.");
-
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-        // ...Fashion WHS
-
         WhseJnlRegisterLine.RUN(WhseJnlLine);
       END;
     END;
@@ -312,9 +291,6 @@
       TableNameTo@1004 : Option;
       RegisteredType@1005 : Option;
       RegisteredNo@1006 : Code[20];
-      "----WHS----"@5079200 : Integer;
-      WarehouseActivityRequest_LT@5079201 : Record 5407674;
-      RegistWhseActivityRequest_LT@5079202 : Record 5407675;
     BEGIN
       TableNameFrom := WhseCommentLine."Table Name"::"Whse. Activity Header";
       IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Movement" THEN BEGIN
@@ -334,12 +310,6 @@
         RegisteredWhseActivHeader."No." := WhseActivHeader."Registering No.";
         RegisteredWhseActivHeader."Whse. Activity No." := WhseActivHeader."No.";
         RegisteredWhseActivHeader."Registering Date" := WORKDATE;
-
-        // Fashion WHS...
-        RegisteredWhseActivHeader."Registering Time" := TIME;
-        RegisteredWhseActivHeader."Registering by User" := USERID;
-        // ...Fashion WHS
-
         RegisteredWhseActivHeader."No. Series" := WhseActivHeader."Registering No. Series";
         RegisteredWhseActivHeader.INSERT;
 
@@ -362,21 +332,6 @@
           WhseCommentLine2."No." := RegisteredNo;
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
-
-      // Fashion BEDAV FL 14.04.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WhseActivHeader.Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.",WhseActivHeader."No.");
-      IF WarehouseActivityRequest_LT.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RegistWhseActivityRequest_LT.INIT;
-          RegistWhseActivityRequest_LT.TRANSFERFIELDS(WarehouseActivityRequest_LT);
-          RegistWhseActivityRequest_LT."Activity Type" := WhseActivHeader.Type;
-          RegistWhseActivityRequest_LT."No." := WhseActivHeader."Registering No.";
-          RegistWhseActivityRequest_LT."Whse. Activity No." := WhseActivHeader."No.";
-          RegistWhseActivityRequest_LT.INSERT;
-        UNTIL WarehouseActivityRequest_LT.NEXT = 0;
-      // ...Fashion BEDAV FL 14.04.16
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -825,25 +780,6 @@
           UNTIL BreakBulkWhseActivLine.NEXT = 0;
       END;
       EXIT(QtyBase);
-    END;
-
-    LOCAL PROCEDURE DeleteBinContent@15(WhseActivLine@1000 : Record 5767);
-    VAR
-      FromBinContent@1001 : Record 7302;
-    BEGIN
-      WITH WhseActivLine DO
-        IF FromBinContent.GET(
-             "Location Code","Bin Code","Item No.","Variant Code","Unit of Measure Code")
-        THEN
-          IF NOT FromBinContent.Fixed THEN BEGIN
-            FromBinContent.CALCFIELDS(
-              "Quantity (Base)","Positive Adjmt. Qty. (Base)","Put-away Quantity (Base)");
-            IF (FromBinContent."Quantity (Base)" = 0) AND
-               (FromBinContent."Positive Adjmt. Qty. (Base)" = 0) AND
-               (FromBinContent."Put-away Quantity (Base)" - "Qty. Outstanding (Base)" <= 0)
-            THEN
-              FromBinContent.DELETE;
-          END;
     END;
 
     LOCAL PROCEDURE CheckWhseItemTrkgLine@28(VAR WhseActivLine@1000 : Record 5767);
@@ -1816,11 +1752,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -15,7 +15,7 @@
     SourceTable=Table6707;
     PageType=List;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Melden,In Rechnung stellen;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,In Rechnung stellen;
                                 ENU=New,Process,Report,Invoicing];
     OnInit=VAR
              BookingManager@1000 : Codeunit 6721;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.01.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -38,6 +38,7 @@
                  EmailItem.Subject := OrigEmailItem.Subject;
                  EmailItem."Attachment Name" := OrigEmailItem."Attachment Name";
 
+                 InitBccCcText;
                  SendToText := OrigEmailItem."Send to";
                  IF OrigEmailItem."Send CC" <> '' THEN
                    CcText := OrigEmailItem."Send CC"
@@ -290,6 +291,12 @@
     LOCAL PROCEDURE UpdatePlainTextVisible@11();
     BEGIN
       PlainTextVisible := EmailItem."Message Type" = EmailItem."Message Type"::"Custom Message";
+    END;
+
+    LOCAL PROCEDURE InitBccCcText@2();
+    BEGIN
+      BccText := '';
+      CcText := '';
     END;
 
     EVENT BodyHTMLMessage@-6::ControlAddInReady@3(callbackUrl@1000 : Text);

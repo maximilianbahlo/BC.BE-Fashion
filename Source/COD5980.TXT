@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -38,7 +38,6 @@
       TempWarehouseShipmentHeader@1007 : TEMPORARY Record 7320;
       WarehouseShipmentHeader@1014 : Record 7320;
       TempWarehouseShipmentLine@1015 : TEMPORARY Record 7321;
-      TempReservationEntry@1018 : TEMPORARY Record 337;
       ServDocumentsMgt@1000 : Codeunit 5988;
       WhsePostShpt@1016 : Codeunit 5763;
       Window@1012 : Dialog;
@@ -134,6 +133,7 @@
 
         // main lines posting routine via Journals
         ServDocumentsMgt.PostDocumentLines(Window);
+        ServDocumentsMgt.CollectTrackingSpecification(TempTrackingSpecification);
 
         ServDocumentsMgt.SetLastNos(ServiceHeader);
         MODIFY;
@@ -146,7 +146,6 @@
         IF WhseShip THEN BEGIN
           IF TempWarehouseShipmentLine.FINDSET THEN
             REPEAT
-              CollectItemTrackingInformationFromWhseShptLine(TempWarehouseShipmentLine,TempTrackingSpecification);
               WarehouseShipmentLine.GET(TempWarehouseShipmentLine."No.",TempWarehouseShipmentLine."Line No.");
               WhsePostShpt.CreatePostedShptLine(WarehouseShipmentLine,PostedWhseShipmentHeader,
                 PostedWhseShipmentLine,TempTrackingSpecification);
@@ -385,7 +384,6 @@
     BEGIN
       TempWarehouseShipmentHeader.DELETEALL;
       TempWarehouseShipmentLine.DELETEALL;
-      TempReservationEntry.DELETEALL;
       ServiceLine.SETRANGE("Document Type",ServiceHeader."Document Type");
       ServiceLine.SETRANGE("Document No.",ServiceHeader."No.");
       ServiceLine.SETRANGE(Type,ServiceLine.Type::Item);
@@ -403,60 +401,12 @@
             IF WarehouseShipmentLineLocal."Qty. to Ship" <> 0 THEN BEGIN
               TempWarehouseShipmentLine := WarehouseShipmentLineLocal;
               TempWarehouseShipmentLine.INSERT;
-              SaveItemTrackingInformationForWhseShptLine(TempWarehouseShipmentLine);
               WarehouseShipmentHeaderLocal.GET(WarehouseShipmentLineLocal."No.");
               TempWarehouseShipmentHeader := WarehouseShipmentHeaderLocal;
               IF TempWarehouseShipmentHeader.INSERT THEN;
             END;
           UNTIL WarehouseShipmentLineLocal.NEXT = 0;
       UNTIL ServiceLine.NEXT = 0;
-    END;
-
-    LOCAL PROCEDURE CollectItemTrackingInformationFromWhseShptLine@105(WarehouseShipmentLine@1000 : Record 7321;VAR TempTrackingSpecification@1002 : TEMPORARY Record 336);
-    BEGIN
-      TempTrackingSpecification.DELETEALL;
-      WITH TempReservationEntry DO BEGIN
-        RESET;
-        SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-        SETRANGE("Source Type",WarehouseShipmentLine."Source Type");
-        SETRANGE("Source ID",WarehouseShipmentLine."Source No.");
-        SETRANGE("Source Subtype",WarehouseShipmentLine."Source Subtype");
-        SETRANGE("Source Ref. No.",WarehouseShipmentLine."Source Line No.");
-        IF NOT FINDSET THEN
-          EXIT;
-        REPEAT
-          TempTrackingSpecification.TRANSFERFIELDS(TempReservationEntry,TRUE);
-          TempTrackingSpecification."Quantity actual Handled (Base)" := "Qty. to Handle (Base)";
-          TempTrackingSpecification.INSERT;
-        UNTIL NEXT = 0;
-      END;
-    END;
-
-    LOCAL PROCEDURE SaveItemTrackingInformationForWhseShptLine@15(TempWarehouseShipmentLine@1000 : TEMPORARY Record 7321);
-    VAR
-      ReservationEntry@1001 : Record 337;
-      ItemTrackingManagement@1003 : Codeunit 6500;
-      ExpDate@1002 : Date;
-      EntriesExist@1004 : Boolean;
-    BEGIN
-      WITH ReservationEntry DO BEGIN
-        RESET;
-        SETCURRENTKEY("Source ID","Source Ref. No.","Source Type","Source Subtype");
-        SETRANGE("Source Type",TempWarehouseShipmentLine."Source Type");
-        SETRANGE("Source ID",TempWarehouseShipmentLine."Source No.");
-        SETRANGE("Source Subtype",TempWarehouseShipmentLine."Source Subtype");
-        SETRANGE("Source Ref. No.",TempWarehouseShipmentLine."Source Line No.");
-        IF NOT FINDSET THEN
-          EXIT;
-        REPEAT
-          TempReservationEntry := ReservationEntry;
-          ExpDate :=
-            ItemTrackingManagement.ExistingExpirationDate("Item No.","Variant Code","Lot No.","Serial No.",FALSE,EntriesExist);
-          IF EntriesExist THEN
-            TempReservationEntry."Expiration Date" := ExpDate;
-          TempReservationEntry.INSERT;
-        UNTIL NEXT = 0;
-      END;
     END;
 
     LOCAL PROCEDURE TestServLinePostingDate@11(ServHeaderDocType@1000 : Integer;ServHeaderNo@1001 : Code[20]);

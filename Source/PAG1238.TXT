@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=27.10.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00.00.18976;
   }
   PROPERTIES
   {
@@ -66,7 +66,9 @@
     { 6   ;3   ;Field     ;
                 ToolTipML=[DEU=Wird in der Tabelle "Transformationsregel" verwendet, um Regeln dafür anzugeben, wie aus einer externen Datei importierter Text in einen unterstützten Wert umgewandelt wird, der dem angegebenen Feld in Microsoft Dynamics NAV zugeordnet werden kann.;
                            ENU=Used in the Transformation Rule table to specify rules for how text that was imported from an external file is transformed to a supported value that can be mapped to the specified field in Microsoft Dynamics NAV.];
-                SourceExpr="Find Value" }
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Find Value";
+                ShowMandatory=FindValueVisibleExpr }
 
     { 20  ;2   ;Group     ;
                 Visible=ReplaceValueVisibleExpr;

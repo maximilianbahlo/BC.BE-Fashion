@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.05.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16996;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -158,7 +158,7 @@
                                  IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
                                    ERROR(CannotSetAppliesToIDErr);
 
-                                 SetCustApplId;
+                                 SetCustApplId(FALSE);
                                END;
                                 }
       { 9       ;2   ;Action    ;
@@ -305,11 +305,21 @@
                 GroupType=Repeater }
 
     { 22  ;2   ;Field     ;
+                Name=AppliesToID;
                 ToolTipML=[DEU=Gibt die ID der Posten an, die ausgeglichen werden, wenn Sie die Funktion "Posten ausgleichen" auswählen.;
                            ENU=Specifies the ID of entries that will be applied to when you choose the Apply Entries action.];
                 ApplicationArea=#All;
                 SourceExpr="Applies-to ID";
-                Visible=AppliesToIDVisible }
+                Visible=AppliesToIDVisible;
+                OnValidate=BEGIN
+                             IF (CalcType = CalcType::GenJnlLine) AND (ApplnType = ApplnType::"Applies-to Doc. No.") THEN
+                               ERROR(CannotSetAppliesToIDErr);
+
+                             SetCustApplId(TRUE);
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
 
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Zeigt das Buchungsdatum des Debitorenpostens an.;
@@ -396,13 +406,14 @@
                              IF (xRec."Amount to Apply" = 0) OR ("Amount to Apply" = 0) AND
                                 ((ApplnType = ApplnType::"Applies-to ID") OR (CalcType = CalcType::Direct))
                              THEN
-                               SetCustApplId;
+                               SetCustApplId(FALSE);
                              GET("Entry No.");
                              AmounttoApplyOnAfterValidate;
                            END;
                             }
 
     { 93  ;2   ;Field     ;
+                Name=ApplnAmountToApply;
                 CaptionML=[DEU=Ausgl. Ausgleichsbetrag;
                            ENU=Appln. Amount to Apply];
                 ToolTipML=[DEU=Gibt den auszugleichenden Betrag an.;
@@ -813,13 +824,13 @@
                 CustLedgEntry := ApplyingCustLedgEntry;
               CODEUNIT.RUN(CODEUNIT::"Cust. Entry-Edit",Rec);
               IF "Applies-to ID" = '' THEN
-                SetCustApplId;
+                SetCustApplId(FALSE);
               CALCFIELDS(Amount);
               ApplyingCustLedgEntry := Rec;
               IF CustLedgEntry."Entry No." <> 0 THEN BEGIN
                 Rec := CustLedgEntry;
                 "Applying Entry" := FALSE;
-                SetCustApplId;
+                SetCustApplId(FALSE);
               END;
               SETFILTER("Entry No.",'<> %1',ApplyingCustLedgEntry."Entry No.");
               ApplyingAmount := ApplyingCustLedgEntry."Remaining Amount";
@@ -850,7 +861,7 @@
       END;
     END;
 
-    PROCEDURE SetCustApplId@11();
+    PROCEDURE SetCustApplId@11(CurrentRec@1000 : Boolean);
     BEGIN
       IF (CalcType = CalcType::GenJnlLine) AND (ApplyingCustLedgEntry."Posting Date" < "Posting Date") THEN
         ERROR(
@@ -862,9 +873,13 @@
           ApplnCurrencyCode,"Currency Code",GenJnlLine."Account Type"::Customer,TRUE);
 
       CustLedgEntry.COPY(Rec);
-      CurrPage.SETSELECTIONFILTER(CustLedgEntry);
-
-      CustEntrySetApplID.SetApplId(CustLedgEntry,ApplyingCustLedgEntry,GetAppliesToID);
+      IF CurrentRec THEN BEGIN
+        CustLedgEntry.SETRECFILTER;
+        CustEntrySetApplID.SetApplId(CustLedgEntry,ApplyingCustLedgEntry,"Applies-to ID")
+      END ELSE BEGIN
+        CurrPage.SETSELECTIONFILTER(CustLedgEntry);
+        CustEntrySetApplID.SetApplId(CustLedgEntry,ApplyingCustLedgEntry,GetAppliesToID)
+      END;
 
       CalcApplnAmount;
     END;
@@ -1162,10 +1177,9 @@
               IF (ABS(CurrentAmount) = ABS(AppliedCustLedgEntryTemp."Remaining Amount" -
                     AppliedCustLedgEntryTemp."Remaining Pmt. Disc. Possible"))
               THEN BEGIN
-                PmtDiscAmount := PmtDiscAmount + AppliedCustLedgEntryTemp."Remaining Pmt. Disc. Possible" + PossiblePmtDisc;
+                PmtDiscAmount := PmtDiscAmount + AppliedCustLedgEntryTemp."Remaining Pmt. Disc. Possible";
                 CurrentAmount := CurrentAmount + AppliedCustLedgEntryTemp."Remaining Amount" -
-                  AppliedCustLedgEntryTemp."Remaining Pmt. Disc. Possible" - PossiblePmtDisc;
-                PossiblePmtDisc := 0;
+                  AppliedCustLedgEntryTemp."Remaining Pmt. Disc. Possible";
                 AppliedAmount := AppliedAmount + CorrectionAmount;
               END ELSE
                 IF FromZeroGenJnl THEN BEGIN
@@ -1185,7 +1199,7 @@
                     AppliedCustLedgEntryTemp."Remaining Pmt. Disc. Possible";
                 END;
           END ELSE BEGIN
-            IF ((CurrentAmount - PossiblePmtDisc + AppliedCustLedgEntryTemp."Amount to Apply") * CurrentAmount) <= 0 THEN
+            IF ((CurrentAmount + AppliedCustLedgEntryTemp."Amount to Apply") * CurrentAmount) <= 0 THEN
               AppliedAmount := AppliedAmount + CorrectionAmount;
             CurrentAmount := CurrentAmount + AppliedCustLedgEntryTemp."Amount to Apply";
           END;

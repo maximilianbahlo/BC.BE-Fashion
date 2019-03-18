@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.04;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -115,10 +115,6 @@
     { 14  ;2   ;Field     ;
                 SourceExpr="Sell-to Contact" }
 
-    { 5079200;2;Field     ;
-                SourceExpr="Deleted manually";
-                Editable=FALSE }
-
     { 16  ;2   ;Field     ;
                 SourceExpr="Posting Date" }
 
@@ -194,9 +190,6 @@
     { 52  ;2   ;Field     ;
                 SourceExpr="Payment Terms Code" }
 
-    { 5079201;2;Field     ;
-                SourceExpr="Payment Terms Description" }
-
     { 54  ;2   ;Field     ;
                 SourceExpr="Due Date" }
 
@@ -208,9 +201,6 @@
 
     { 60  ;2   ;Field     ;
                 SourceExpr="Payment Method Code" }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Payment Method Description" }
 
     { 62  ;2   ;Field     ;
                 SourceExpr="Prices Including VAT" }
@@ -248,9 +238,6 @@
 
     { 80  ;2   ;Field     ;
                 SourceExpr="Shipment Method Code" }
-
-    { 5079203;2;Field     ;
-                SourceExpr="Shipment Method Description" }
 
     { 82  ;2   ;Field     ;
                 SourceExpr="Shipping Agent Code" }

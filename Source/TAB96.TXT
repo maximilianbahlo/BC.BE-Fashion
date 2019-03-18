@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -299,10 +299,11 @@
 
     LOCAL PROCEDURE GetCaptionClass@7(BudgetDimType@1000 : Integer) : Text[250];
     BEGIN
-      IF GETFILTER("Budget Name") <> '' THEN
-        IF GLBudgetName.Name <> GETRANGEMIN("Budget Name") THEN
-          IF NOT GLBudgetName.GET(GETRANGEMIN("Budget Name")) THEN
-            CLEAR(GLBudgetName);
+      IF GETFILTER("Budget Name") <> '' THEN BEGIN
+        GLBudgetName.SETFILTER(Name,GETFILTER("Budget Name"));
+        IF NOT GLBudgetName.FINDFIRST THEN
+          CLEAR(GLBudgetName);
+      END;
       CASE BudgetDimType OF
         1:
           BEGIN

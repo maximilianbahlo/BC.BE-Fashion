@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.10.16;
+    Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,FN7.05;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -15,18 +15,12 @@
     LinksAllowed=No;
     SourceTable=Table99000772;
     DelayedInsert=Yes;
-    SourceTableView=WHERE(Base BOM=CONST(Yes));
     DataCaptionFields=Production BOM No.;
     PageType=ListPart;
     AutoSplitKey=Yes;
     OnNewRecord=BEGIN
                   Type := xRec.Type;
-                  "Base BOM" := TRUE;  // Fashion
                 END;
-
-    OnInsertRecord=BEGIN
-                     "Base BOM" := TRUE;  // Fashion
-                   END;
 
     ActionList=ACTIONS
     {
@@ -65,29 +59,12 @@
     { 2   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Typ der Fert.-Stücklistenzeile an.;
                            ENU=Specifies the type of production BOM line.];
-                SourceExpr=Type;
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Item Category Code";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
-
-    { 5079202;2;Field     ;
-                SourceExpr="Product Group";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
+                SourceExpr=Type }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer abhängig von der ausgewählten Option im Feld "Art" an.;
                            ENU=Specifies the number depending on the type selected in the Type field.];
-                SourceExpr="No.";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
-
-    { 5079201;2;Field     ;
-                SourceExpr="No. 2" }
+                SourceExpr="No." }
 
     { 38  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Variantencode an, falls die Komponente eine spezielle Artikelvariante ist.;
@@ -98,9 +75,7 @@
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung der Fert.-Stücklistenzeile an.;
                            ENU=Specifies a description of the production BOM line.];
-                SourceExpr=Description;
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
+                SourceExpr=Description }
 
     { 34  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, wie das Feld "Menge" berechnet wird.;
@@ -132,35 +107,20 @@
                 SourceExpr=Weight;
                 Visible=FALSE }
 
-    { 5079204;2;Field     ;
-                SourceExpr="Ingredient Vendor No.";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
-
-    { 5079206;2;Field     ;
-                SourceExpr="Ingredient Vendor Item No.";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
-
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die für den Montageartikel benötigte Menge an.;
                            ENU=Specifies the quantity required to make an assembly item.];
-                SourceExpr="Quantity per";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
+                SourceExpr="Quantity per" }
 
     { 10  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Einheit an, auf die sich die Fertigungsstücklistenzeile bezieht.;
                            ENU=Specifies the unit of measure that the production BOM line refers to.];
-                SourceExpr="Unit of Measure Code";
-                Style=Strong;
-                StyleExpr=ControlEmphasize_G }
+                SourceExpr="Unit of Measure Code" }
 
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Ausschuss der Fert.-Stücklistenzeile in Prozent an.;
                            ENU=Specifies the scrap percentage of the production BOM line.];
-                SourceExpr="Scrap %";
-                Visible=FALSE }
+                SourceExpr="Scrap %" }
 
     { 26  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Verbindungscode an.;
@@ -206,8 +166,6 @@
   }
   CODE
   {
-    VAR
-      ControlEmphasize_G@5079208 : Boolean INDATASET;
 
     LOCAL PROCEDURE ShowComment@1();
     VAR
@@ -243,11 +201,6 @@
       END;
       ProdBOMWhereUsed.RUNMODAL;
       CLEAR(ProdBOMWhereUsed);
-    END;
-
-    LOCAL PROCEDURE BaseBOMEmphasizeFormat_FN@5079200();
-    BEGIN
-      ControlEmphasize_G := "Base BOM"  // Fashion
     END;
 
     BEGIN

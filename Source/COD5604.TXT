@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=07.09.12;
     Time=12:00:00;
-    Version List=NAVW17.00,OPP10.00,FA;
+    Version List=NAVW17.00;
   }
   PROPERTIES
   {
@@ -14,9 +14,6 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5483220 : Integer;
-      OPplusTriggerManagement@5483221 : Codeunit 5158001;
 
     PROCEDURE CopyFromFAJnlLine@1(VAR FALedgEntry@1000 : Record 5601;VAR FAJnlLine@1001 : Record 5621);
     BEGIN
@@ -51,9 +48,6 @@
         "Journal Batch Name" := FAJnlLine."Journal Batch Name";
         "FA Posting Type" := FAJnlLine.ConvertToLedgEntry(FAJnlLine);
         "No. Series" := FAJnlLine."Posting No. Series";
-        // gbedv FA ------------------------------------------------- BEGIN
-        OPplusTriggerManagement.SetScrappingFromFAJLine(FALedgEntry,FAJnlLine);
-        // gbedv FA ------------------------------------------------- END
       END;
     END;
 
@@ -103,9 +97,6 @@
         "No. Series" := GenJnlLine."Posting No. Series";
         FAJnlLine."FA Posting Type" := GenJnlLine."FA Posting Type" - 1;
         "FA Posting Type" := FAJnlLine.ConvertToLedgEntry(FAJnlLine);
-        // gbedv FA ------------------------------------------------- BEGIN
-        OPplusTriggerManagement.SetScrappingFromGJLine(FALedgEntry,GenJnlLine);
-        // gbedv FA ------------------------------------------------- END
       END;
     END;
 
@@ -135,15 +126,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-      -----------------------------------------------------
-    }
     END.
   }
 }

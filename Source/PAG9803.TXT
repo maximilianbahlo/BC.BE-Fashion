@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.08.17;
+    Date=26.09.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972;
+    Version List=NAVW110.00.00.18609;
   }
   PROPERTIES
   {
@@ -16,9 +16,9 @@
     DataCaptionFields=Object Type,Object Name;
     PageType=Worksheet;
     SourceTableTemporary=Yes;
-    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Lesen,Einfügen,Ändern,Löschen,Ausführen;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Lesen,Einfügen,Ändern,Löschen,Ausführen;
                                 ENU=New,Process,Report,Read,Insert,Modify,Delete,Execute];
-    ShowFilter=Yes;
+    ShowFilter=No;
     OnOpenPage=VAR
                  PermissionSet@1000 : Record 2000000004;
                BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -417,6 +417,17 @@
         ServiceLine.Amount / ServiceLine."Qty. to Ship",-ServiceLine.Amount);
 
       TimeSheetMgt.CreateTSLineFromServiceLine(ServiceLine,GenJnlLineDocNo,TRUE);
+    END;
+
+    PROCEDURE PostResJnlLineUndoUsage@24(VAR ServiceLine@1002 : Record 5902;DocNo@1003 : Code[20];ExtDocNo@1004 : Code[20]);
+    VAR
+      ResJnlLine@1000 : Record 207;
+    BEGIN
+      PostResJnlLine(
+        ServiceHeader,ServiceLine,
+        DocNo,ExtDocNo,SrcCode,ServiceHeader."Posting No. Series",
+        ResJnlLine."Entry Type"::Usage,-ServiceLine."Qty. to Invoice",
+        ServiceLine.Amount / ServiceLine."Qty. to Invoice",-ServiceLine.Amount);
     END;
 
     PROCEDURE PostResJnlLineSale@66(VAR ServiceLine@1002 : Record 5902;DocNo@1003 : Code[20];ExtDocNo@1004 : Code[20]);

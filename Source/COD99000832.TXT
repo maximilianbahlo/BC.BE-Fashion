@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=30.06.17;
+    Date=23.11.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.19421;
   }
   PROPERTIES
   {
@@ -589,6 +589,8 @@
       TrackingSpecification@1005 : Record 336;
       ReservationEntry@1004 : Record 337;
     BEGIN
+      IF SalesLine.Reserve = SalesLine.Reserve::Never THEN
+        EXIT;
       SetBinding(ReservationEntry.Binding::"Order-to-Order");
       TrackingSpecification.InitTrackingSpecification(
         DATABASE::"Requisition Line",
