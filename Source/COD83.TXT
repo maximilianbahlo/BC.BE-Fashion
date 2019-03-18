@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=13.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN10.01;
   }
   PROPERTIES
   {
@@ -28,10 +28,12 @@
 
             IF GUIALLOWED THEN
               IF OfficeMgt.AttachAvailable THEN
-                PAGE.RUN(PAGE::"Sales Order",SalesHeader2)
+                // Fashion: PAGE.RUN(PAGE::"Sales Order",SalesHeader2)
+                PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader2)  // Fashion
               ELSE
                 IF CONFIRM(STRSUBSTNO(OpenNewInvoiceQst,SalesHeader2."No."),TRUE) THEN
-                  PAGE.RUN(PAGE::"Sales Order",SalesHeader2);
+                  // Fashion: PAGE.RUN(PAGE::"Sales Order",SalesHeader2);
+                  PAGE.RUN(PAGE::"Fashion Sales Order",SalesHeader2);  // Fashion
           END;
 
   }
@@ -44,6 +46,9 @@
       SalesQuoteToOrder@1003 : Codeunit 86;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

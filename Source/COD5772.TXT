@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN6.02;
   }
   PROPERTIES
   {
@@ -113,6 +113,9 @@
         WhseRqst."Destination Type" := WhseRqst."Destination Type"::Vendor;
         WhseRqst."Destination No." := PurchHeader."Buy-from Vendor No.";
         WhseRqst."External Document No." := PurchHeader."Vendor Shipment No.";
+
+        WhseRqst."Currency Code" := PurchHeader."Currency Code";   // Fashion
+
         IF WhseType = WhseType::Inbound THEN
           WhseRqst."Expected Receipt Date" := PurchHeader."Expected Receipt Date"
         ELSE

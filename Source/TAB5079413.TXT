@@ -1,0 +1,130 @@
+﻿OBJECT Table 5079413 Sales Orders To Ship Statisti
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aufträge zu Liefern Statistik;
+               ENU=Sales Orders To Ship Statistic;
+               ROM=Sales Orders To Ship Stat. RO];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenauftrag,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 2   ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.] }
+    { 3   ;   ;Document No.        ;Code20        ;TableRelation="Sales Header".No. WHERE (Document Type=FIELD(Document Type));
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 4   ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.];
+                                                   NotBlank=Yes }
+    { 5   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 100 ;   ;Order Quantity Total;Decimal       ;CaptionML=[DEU=Auftrag Menge Total;
+                                                              ENU=Order Quantity Total] }
+    { 101 ;   ;Order Amount Total  ;Decimal       ;CaptionML=[DEU=Auftrag Betrag Total;
+                                                              ENU=Order Amount Total] }
+    { 102 ;   ;Quantity in Whs.Shipm.;Decimal     ;CaptionML=[DEU=Zuget. Menge Packschein;
+                                                              ENU=Quantity in Whs.Shipm.] }
+    { 103 ;   ;Quantity in Whs.Shipm. Packed;Decimal;
+                                                   CaptionML=[DEU=Menge Packschein gepackt;
+                                                              ENU=Quantity in Whs.Shipm. Packed] }
+    { 104 ;   ;Quantity in Whs.Shipm. To Pack;Decimal;
+                                                   CaptionML=[DEU=Menge Packschein zu packen;
+                                                              ENU=Quantity in Whs.Shipm. To Pack] }
+    { 105 ;   ;Order Quantity not allocated;Decimal;
+                                                   CaptionML=[DEU=Nicht zugeteilte Auftragsmenge;
+                                                              ENU=Order Quantity not allocated] }
+    { 106 ;   ;Order Quantity Outstanding;Decimal ;CaptionML=[DEU=Auftrag Menge Rest;
+                                                              ENU=Order Quantity Outstanding] }
+    { 107 ;   ;Order Quantity shipped;Decimal     ;CaptionML=[DEU=Auftrag Menge geliefert;
+                                                              ENU=Order Quantity shipped];
+                                                   DecimalPlaces=0:5 }
+    { 108 ;   ;Order Quantity invoiced;Decimal    ;CaptionML=[DEU=Auftrag Menge fakturiert;
+                                                              ENU=Order Quantity invoiced];
+                                                   DecimalPlaces=0:5 }
+    { 150 ;   ;Sell-to Customer Name;Text50       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Sell-to Customer Name" WHERE (Document Type=CONST(Order),
+                                                                                                                    No.=FIELD(Document No.)));
+                                                   CaptionML=[DEU=Verk. an Deb.-Name;
+                                                              ENU=Sell-to Customer Name];
+                                                   Description=BEDAV USC 01.10.14 Text30 => Text50;
+                                                   Editable=No }
+    { 151 ;   ;Bill-to Customer Name;Text50       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Sales Header"."Bill-to Name" WHERE (Document Type=CONST(Order),
+                                                                                                           No.=FIELD(Document No.)));
+                                                   CaptionML=[DEU=Rech. an. Deb.-Name;
+                                                              ENU=Bill-to Customer Name];
+                                                   Description=BEDAV USC 01.10.14 Text30 => Text50;
+                                                   Editable=No }
+    { 152 ;   ;Order Type (variable);Code10       ;TableRelation="Order Type";
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)] }
+    { 157 ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
+                                                              ENU=Shipment Date] }
+    { 164 ;   ;Agent No.           ;Code20        ;TableRelation=Agent;
+                                                   CaptionML=[DEU=Vertreternr.;
+                                                              ENU=Agent No.] }
+    { 166 ;   ;Agent Name          ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Agent.Description WHERE (Code=FIELD(Agent No.)));
+                                                   CaptionML=[DEU=Vertretername;
+                                                              ENU=Agent Name];
+                                                   Editable=No }
+    { 170 ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben,Genehmigung ausstehend,Vorauszahlung ausstehend;
+                                                                    ENU=Open,Released,Pending Approval,Pending Prepayment];
+                                                   OptionString=Open,Released,Pending Approval,Pending Prepayment;
+                                                   Editable=No }
+    { 500 ;   ;Document No. Filter ;Text50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Belegnr.-Filter;
+                                                              ENU=Document No. Filter] }
+    { 501 ;   ;Sell-to Customer No. Filter;Code50 ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.-Filter;
+                                                              ENU=Sell-to Customer No.] }
+    { 502 ;   ;Bill-to Customer No. Filter;Code50 ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.-Filter;
+                                                              ENU=Bill-to Customer No.];
+                                                   NotBlank=Yes }
+    { 507 ;   ;Shipment Date Filter;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Warenausg.-Datumsfilter;
+                                                              ENU=Shipment Date] }
+    { 508 ;   ;Order Season Filter ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Auftragssaisonfilter;
+                                                              ENU=Order Season Filter] }
+    { 516 ;   ;Agent No. Filter    ;Code20        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Vertreterfilter;
+                                                              ENU=Agent No. Filter] }
+    { 517 ;   ;Order Type (variable) Filter;Code10;FieldClass=FlowFilter;
+                                                   TableRelation="Order Type";
+                                                   CaptionML=[DEU=Auftragsart (variabel) Filter;
+                                                              ENU=Order Type (variable) Filter] }
+  }
+  KEYS
+  {
+    {    ;Document Type,Document No.              ;Clustered=Yes }
+    {    ;Sell-to Customer No.                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

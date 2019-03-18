@@ -1,0 +1,117 @@
+﻿OBJECT Page 5407717 Weight - Shipment Attachments
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE,Weight;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Debitor - Externe Dokumente;
+               ENU=Customer - External Documents];
+    SourceTable=Table5232722;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 // Initial keine Zeilen anzeigen....
+                 SETRANGE("Source Table",DATABASE::Customer);
+                 SETRANGE("Source Field 1",'XXXXXXXX')
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079213 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079212 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Da&teianhang;
+                                 ENU=&Attachment] }
+      { 5079211 ;2   ;Action    ;
+                      ShortCutKey=Return;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Öffnen/Bearbeiten;
+                                 ENU=Open/Edit];
+                      Promoted=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@5079201 : Codeunit 5232724;
+                               BEGIN
+                                 FashionDocumentMgt_LC.OpenDocument(Rec);
+                               END;
+                                }
+      { 5079205 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+L;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=E&xportieren;
+                                 ENU=E&xport];
+                      Promoted=Yes;
+                      Visible=true;
+                      Image=Export;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 IF "Storage Type" = "Storage Type"::Embedded THEN BEGIN
+                                   CALCFIELDS(Attachment);
+                                   IF NOT Attachment.HASVALUE THEN
+                                     EXIT;
+                                 END;
+
+                                 FashionDocumentMgt_LC.ExportDocumentToClientFile(Rec,'','')
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079204;2;Field     ;
+                SourceExpr="File Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="File Extension";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    PROCEDURE FilterLines@1117300001(CustomerNo_P@1117300000 : Code[20]);
+    VAR
+      WhsShipLine_LT@1119402000 : Record 7321;
+      SalesHeader_LTT@1119402001 : TEMPORARY Record 36;
+      CodeBuffer_L@1119402002 : Code[1024];
+    BEGIN
+      RESET;
+      SETCURRENTKEY("Source Table","Source Field 1");
+      SETRANGE("Source Table",DATABASE::Customer);
+      IF CustomerNo_P = '' THEN
+        SETRANGE("Source Field 1",'XYZ')
+      ELSE
+        SETRANGE("Source Field 1",CustomerNo_P);
+
+      IF FIND('-') THEN;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE UpdatePage@1119402000();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

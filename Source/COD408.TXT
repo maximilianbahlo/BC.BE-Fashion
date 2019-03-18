@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.01;
   }
   PROPERTIES
   {
@@ -962,6 +962,7 @@
 
     PROCEDURE SetupObjectNoList@40(VAR TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058);
     BEGIN
+      // Fashion:  Erweiterung 31 Dimensionen Records
       InsertObject(TempAllObjWithCaption,DATABASE::"Salesperson/Purchaser");
       InsertObject(TempAllObjWithCaption,DATABASE::"G/L Account");
       InsertObject(TempAllObjWithCaption,DATABASE::Customer);
@@ -987,6 +988,13 @@
       InsertObject(TempAllObjWithCaption,DATABASE::"Service Item");
       InsertObject(TempAllObjWithCaption,DATABASE::"Cash Flow Manual Expense");
       InsertObject(TempAllObjWithCaption,DATABASE::"Cash Flow Manual Revenue");
+
+      // Fashion...
+      InsertObject(TempAllObjWithCaption,DATABASE::"Item Category");
+      InsertObject(TempAllObjWithCaption,DATABASE::Location);
+      InsertObject(TempAllObjWithCaption,DATABASE::Brand);
+      // ...Fashion
+
       OnAfterSetupObjectNoList(TempAllObjWithCaption);
     END;
 

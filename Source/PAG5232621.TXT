@@ -1,0 +1,91 @@
+﻿OBJECT Page 5232621 Posted Price Management List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01,PREV;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Preisverwaltung Übersicht;
+               ENU=Posted Price Management List];
+    SourceTable=Table5079256;
+    PageType=List;
+    CardPageID=Posted Price Management;
+    ActionList=ACTIONS
+    {
+      { 5079211 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079213 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Preisverwaltung;
+                                 ENU=Price Management] }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=Posten;
+                                 ENU=Entries];
+                      RunObject=Page 5232624;
+                      RunPageView=SORTING(Entry No.);
+                      RunPageLink=Document No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=Filalbenachrichtigungen;
+                                 ENU=Location Messages];
+                      RunObject=Page 5232628;
+                      RunPageLink=Document No.=FIELD(Source Document No.);
+                      Promoted=Yes;
+                      Image=ExportMessage;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Reduction Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Reduction Amount" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Inventory Sales Value" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+    }
+    END.
+  }
+}
+

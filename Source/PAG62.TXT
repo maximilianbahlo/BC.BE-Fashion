@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -174,6 +174,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Amount }
 
+    { 5157803;2;Field     ;
+                SourceExpr="Remaining Amount" }
+
     { 12  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Betrag an, mit dem der Posten endgültig ausgeglichen (d. h. geschlossen) wurde.;
                            ENU=Specifies the amount that the entry was finally applied to (closed) with.];
@@ -280,6 +283,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.09.15   Extended Application
+                      - New Field Remaining Amount
+      -----------------------------------------------------
+    }
     END.
   }
 }

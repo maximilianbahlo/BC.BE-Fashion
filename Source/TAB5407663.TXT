@@ -1,0 +1,84 @@
+﻿OBJECT Table 5407663 Results Net Sales Daily
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,OLAP1.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Ergebnisse Tagesumsatzstatistik;
+               ENU=Results Net Sales Daily];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Rec ID              ;Integer       ;CaptionML=[DEU=Rec ID;
+                                                              ENU=Rec ID] }
+    { 2   ;   ;Request ID          ;Integer       ;CaptionML=[DEU=Aufruf ID;
+                                                              ENU=Request ID] }
+    { 3   ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerort Code;
+                                                              ENU=Location Code] }
+    { 4   ;   ;Key Date            ;Date          ;CaptionML=[DEU=Stichtag;
+                                                              ENU=Key Date] }
+    { 10  ;   ;Inventory Quantity  ;Decimal       ;CaptionML=[DEU=Bestand Menge;
+                                                              ENU=Inventory Quantity] }
+    { 11  ;   ;Inventory Cost Amount;Decimal      ;CaptionML=[DEU=Bestand Wert EK;
+                                                              ENU=Inventory Cost Amount] }
+    { 12  ;   ;Key Date Sales Quantity CY;Decimal ;CaptionML=[DEU=Stichtag Verkauf Menge GJ;
+                                                              ENU=Key Date Sales Quantity CY] }
+    { 13  ;   ;Key Date Sales Quantity PY;Decimal ;CaptionML=[DEU=Stichtag Verkauf Menge VJ;
+                                                              ENU=Key Date Sales Quantity PY] }
+    { 14  ;   ;Key Date Net Sales Amount CY;Decimal;
+                                                   CaptionML=[DEU=Stichtag Nettoumsatz GJ;
+                                                              ENU=Key Date Net Sales Amount CY] }
+    { 15  ;   ;Key Date Net Sales Amount PY;Decimal;
+                                                   CaptionML=[DEU=Stichtag Nettoumsatz VJ;
+                                                              ENU=Key Date Net Sales Amount PY] }
+    { 16  ;   ;Key Date Gross Profit CY;Decimal   ;CaptionML=[DEU=Stichtag Rohertrag GJ;
+                                                              ENU=Key Date Gross Profit CY] }
+    { 17  ;   ;Key Date Gross Profit PY;Decimal   ;CaptionML=[DEU=Stichtag Rohertrag VJ;
+                                                              ENU=Key Date Gross Profit PY] }
+    { 18  ;   ;Month Sales Quantity CY;Decimal    ;CaptionML=[DEU=Monat Verkauf Menge GJ;
+                                                              ENU=Month Sales Quantity CY] }
+    { 19  ;   ;Month Sales Quantity PY;Decimal    ;CaptionML=[DEU=Monat Verkauf Menge VJ;
+                                                              ENU=Month Sales Quantity PY] }
+    { 20  ;   ;Month Net Sales Amount CY;Decimal  ;CaptionML=[DEU=Monat Nettoumsatz GJ;
+                                                              ENU=Month Net Sales Amount CY] }
+    { 21  ;   ;Month Net Sales Amount PY;Decimal  ;CaptionML=[DEU=Monat Nettoumsatz VJ;
+                                                              ENU=Month Net Sales Amount PY] }
+    { 22  ;   ;Month Gross Profit CY;Decimal      ;CaptionML=[DEU=Monat Rohertrag GJ;
+                                                              ENU=Month Gross Profit CY] }
+    { 23  ;   ;Month Gross Profit PY;Decimal      ;CaptionML=[DEU=Monat Rohertrag VJ;
+                                                              ENU=Month Gross Profit PY] }
+    { 24  ;   ;Year Sales Quantity CY;Decimal     ;CaptionML=[DEU=Jahr Verkauf Menge GJ;
+                                                              ENU=Year Sales Quantity CY] }
+    { 25  ;   ;Year Sales Quantity PY;Decimal     ;CaptionML=[DEU=Jahr Verkauf Menge VJ;
+                                                              ENU=Year Sales Quantity PY] }
+    { 26  ;   ;Year Net Sales Amount CY;Decimal   ;CaptionML=[DEU=Jahr Nettoumsatz GJ;
+                                                              ENU=Year Net Sales Amount CY] }
+    { 27  ;   ;Year Net Sales Amount PY;Decimal   ;CaptionML=[DEU=Jahr Nettoumsatz VJ;
+                                                              ENU=Year Net Sales Amount PY] }
+    { 28  ;   ;Year Gross Profit CY;Decimal       ;CaptionML=[DEU=Jahr Rohertrag GJ;
+                                                              ENU=Year Gross Profit CY] }
+    { 29  ;   ;Year Gross Profit PY;Decimal       ;CaptionML=[DEU=Jahr Rohertrag VJ;
+                                                              ENU=Year Gross Profit PY] }
+  }
+  KEYS
+  {
+    {    ;Rec ID                                  ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      FN CLI 23.02.16 Objekt angelegt
+    }
+    END.
+  }
+}
+

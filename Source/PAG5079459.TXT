@@ -1,0 +1,209 @@
+﻿OBJECT Page 5079459 IN ORDERS Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079457;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 5079205 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079209 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Fun&ktion;
+                                 ENU=Fun&ction] }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Setze ignoriere Zeile (Auswahl);
+                                 ENU=Set ignore Line (Selection)];
+                      Image=Approve;
+                      OnAction=VAR
+                                 INORDERSLine_LT@71000 : Record 5079457;
+                                 INORDERSMgt_LC@5079200 : Codeunit 5079458;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INORDERSLine_LT);
+                                 INORDERSMgt_LC.SetIgnoreLine(INORDERSLine_LT,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079207 ;2   ;Action    ;
+                      CaptionML=[DEU=Entferne ignoriere Zeile (Auswahl);
+                                 ENU=Reset ignore Line (Selection)];
+                      Image=UnApply;
+                      OnAction=VAR
+                                 INORDERSLine_LT@71000 : Record 5079457;
+                                 INORDERSMgt_LC@5079200 : Codeunit 5079458;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INORDERSLine_LT);
+                                 INORDERSMgt_LC.SetIgnoreLine(INORDERSLine_LT,FALSE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079206 ;2   ;Action    ;
+                      CaptionML=[DEU=EAN ändern;
+                                 ENU=Change EAN];
+                      Image=Edit;
+                      OnAction=VAR
+                                 INORDERSMgt_LC@5079200 : Codeunit 5079458;
+                               BEGIN
+                                 INORDERSMgt_LC.UpdateEAN(Rec);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Ignore Line" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Delivery Date (internal)" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Order Quantity (internal)" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Available Quantity" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Not Available Quantity" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Net Price (internal)" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Position No.";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Flag Main-/Sub Item";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300054;2;Field  ;
+                SourceExpr=EAN }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Origin EAN" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Vendor Item No.";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Customer Item No.";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300060;2;Field  ;
+                SourceExpr=Size;
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300062;2;Field  ;
+                SourceExpr=Colour;
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Colour Description";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Item Description";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Order Quantity" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Unit of Measure" }
+
+    { 1117300072;2;Field  ;
+                SourceExpr="Net Price" }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Suggested Retail Price";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Form-/Model Code";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Form-/Model Description";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Number of Packages";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Packing Type";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Stock No.";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="GLN Branch";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 08.04.2016 : Layout
+      BEDAV BL 11.04.2016 : Artikelnummer (intern),Variantcode (intern)
+      BEDAV BL 06.02.2016 : Aktionen zugefügt (EAN Aktualisieren, Ignore Line)
+    }
+    END.
+  }
+}
+

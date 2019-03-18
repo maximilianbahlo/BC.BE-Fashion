@@ -1,0 +1,386 @@
+﻿OBJECT Codeunit 5407680 Inventory MDE
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "----MISC--------"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE SetInventoryOnBinAndBinContents@5079204(VAR PickingLineMDETEMP_PT@5079202 : Record 5407673;LocationCode_P@5079201 : Code[10];Bin_P@5079200 : Code[20]);
+    VAR
+      BinContent_LT@1117300003 : Record 7302;
+      Bin_LT@1117300004 : Record 7354;
+    BEGIN
+      PickingLineMDETEMP_PT.RESET;
+      PickingLineMDETEMP_PT.SETRANGE("From Location Code",LocationCode_P);
+      PickingLineMDETEMP_PT.SETRANGE("From Bin Code",Bin_P);
+      IF PickingLineMDETEMP_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          // Bin Content Inventurdatum.....
+          BinContent_LT.SetInventoryDataOnBinContent_FN(PickingLineMDETEMP_PT."From Location Code",
+                                                     PickingLineMDETEMP_PT."From Bin Code",
+                                                     PickingLineMDETEMP_PT."Item No.",
+                                                     PickingLineMDETEMP_PT."Variant Code",
+                                                     WORKDATE,
+                                                     TIME,
+                                                     USERID);
+        UNTIL PickingLineMDETEMP_PT.NEXT = 0;
+
+        // Stellplatz Inventurdatum.....
+        Bin_LT.SetInventoryDataOnBin_FN(PickingLineMDETEMP_PT."From Location Code",
+                                     PickingLineMDETEMP_PT."From Bin Code",
+                                     WORKDATE,
+                                     TIME,
+                                     USERID);
+      END;
+    END;
+
+    PROCEDURE SetInventoryOnBinAndBinContent@1117300013(LocationCode_P@5079207 : Code[10];Bin_P@5079206 : Code[20];ItemNo_P@5079205 : Code[20];VariantCode_P@5079204 : Code[10]);
+    VAR
+      BinContent_LT@1117300003 : Record 7302;
+      Bin_LT@1117300004 : Record 7354;
+    BEGIN
+      BinContent_LT.SetInventoryDataOnBinContent_FN(LocationCode_P,
+                                                 Bin_P,
+                                                 ItemNo_P,
+                                                 VariantCode_P,
+                                                 WORKDATE,
+                                                 TIME,
+                                                 USERID);
+
+      Bin_LT.SetInventoryDataOnBin_FN(LocationCode_P,
+                                   Bin_P,
+                                   WORKDATE,
+                                   TIME,
+                                   USERID);
+    END;
+
+    [TryFunction]
+    PROCEDURE GetBin_Process@5079205(VAR Bin_PT@5079206 : Record 7354;VAR Input_P@5079200 : Text;VAR Location_P@5079228 : Code[10];VAR Bin_P@5079208 : Code[20];VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      GeneralScanMgt_LC@5079229 : Codeunit 5407507;
+      GeneralMDE_LC@5079203 : Codeunit 5407672;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      Bin_LT@5079202 : Record 7354;
+      EntryType_L@5079222 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079223 : Text;
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 %2 erfolgreich gescannt.;ENU=" %1 sucessfully inventored."';
+      TextSuccess2_L@5079204 : TextConst 'DEU=Kommissionierung starten!;ENU=Start Picking!';
+    BEGIN
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+        ScanType_L::"Bin Code":
+          BEGIN
+            GeneralMDE_LC.GetBin(Input_P,Location_P,Bin_P);
+
+            InfoText_P := GeneralMDE_LC.InitBinText(1,'');
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+      Further_L := (Location_P <> '') AND (Bin_P <> '');
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+      IF Further_L THEN BEGIN
+        Bin_LT.GET(Location_P,Bin_P);
+        Bin_PT := Bin_LT;
+        Bin_PT.CALCFIELDS("Zone Description","No. of Bin Contents");
+
+        // Text für erfolgreiche Verarbeitung...
+        //!!SuccessText_P := STRSUBSTNO(TextSuccess_L,Bin_LT.TABLECAPTION,GeneralMDE_LC.InitBinText(2,Bin_P));
+        SuccessText_P := STRSUBSTNO(TextSuccess2_L);
+        InfoText_P := GeneralMDE_LC.InitBinText(1,'');
+
+        // anschließend die gescannten Werte zurücksetzen...
+        //CLEAR(Bin_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE "---Inventur Einzelstellplatz-----"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE InitAllTextsShownInMDEPageInventorySingleBin@5079210(VAR InfoText_P@5079207 : Text;VAR BinText_P@5079206 : Text;VAR BarcodeText_P@5079203 : Text;VAR QuantityText_P@5079202 : Text;VAR SKUInfoText_P@5079201 : Text;Quantity_P@5079208 : Decimal);
+    VAR
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+    BEGIN
+      // Info was als erstes eingegeben werden muss...
+      InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+      BinText_P := GeneralMDE_LC.InitBinText(0,'');
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(0,'');
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(0,'');
+    END;
+
+    PROCEDURE SetStyleExpressionMDEPageInventorySingleBin@5079209(InfoText_P@5079207 : Text;Bin_P@5079206 : Code[20];Barcode_P@5079203 : Code[20];Quantity_P@5079202 : Decimal;VAR InfoTextStyleExpression_P@5079213 : Text;VAR BinStyleExpression_P@5079212 : Text;VAR BarcodeStyleExpression_P@5079209 : Text;VAR QuantityStyleExpression_P@5079208 : Text);
+    VAR
+      GeneralMDE_LC@5079214 : Codeunit 5407672;
+    BEGIN
+      InfoTextStyleExpression_P := GeneralMDE_LC.GetStyleExpressionNextInputInfoText;  //--> Der Infotext soll immer in fett blau dargestellt werden
+      BinStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Bin_P);
+      BarcodeStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForTextField(Barcode_P);
+      QuantityStyleExpression_P := GeneralMDE_LC.SetStyleExpressionForDecimalField(Quantity_P);
+    END;
+
+    PROCEDURE GetShownValuesInventorySingleBin@5079211(Bin_P@5079208 : Code[20];Barcode_P@5079205 : Code[20];Quantity_P@5079202 : Decimal;VAR BinText_P@5079214 : Text;VAR BarcodeText_P@5079211 : Text;VAR QuantityText_P@5079210 : Text;VAR SKUInfoText_P@5079203 : Text);
+    VAR
+      GeneralMDE_LC@5079215 : Codeunit 5407672;
+    BEGIN
+      BinText_P := GeneralMDE_LC.InitFromBinText(2,Bin_P);
+      BarcodeText_P := GeneralMDE_LC.InitBarcodeText(2,Barcode_P);
+      SKUInfoText_P := GeneralMDE_LC.InitItemText(2,Barcode_P);
+      QuantityText_P := GeneralMDE_LC.InitQuantityText(2,Quantity_P);
+    END;
+
+    PROCEDURE CheckCloseFormInventorySingleBin@1119402086(VAR Bin_PT@1119402000 : Record 7354;AskQuestion_P@1117300003 : Boolean);
+    VAR
+      WarehouseShipmentHeader_LT@1119402001 : Record 7320;
+      Text001_L@1119402004 : TextConst 'DEU=Ist der WA fertig gescannt und es werden KEINE weiteren Artikel zu diesem WA in ein PAKET gepackt???;ENU=Whse. Document finished and no Qty necessary?';
+      GeneralMDE_LC@5079200 : Codeunit 5407672;
+      Confirm_L@1117300001 : Boolean;
+      Text002_L@5079201 : TextConst 'DEU=Sind Sie sich wirklich sicher?;ENU=Are you shure?';
+    BEGIN
+      MESSAGE('Inhalt und Anforderung muss noch abgestimmt werden....');
+
+      {
+      IF AskQuestion_P THEN BEGIN
+        Confirm_L := GeneralMDE_LC.ConfirmMessageText(Text001_L,FALSE);
+        // Doppelte Nachfrage...
+        IF Confirm_L THEN
+          Confirm_L := GeneralMDE_LC.ConfirmMessageText(Text002_L,FALSE);
+      END ELSE
+        Confirm_L := TRUE;
+
+      IF Confirm_L THEN BEGIN
+        WarehouseShipmentHeader_LT.GET(WarehouseShipmentHeader_PT."No.");
+        WarehouseShipmentHeader_LT.VALIDATE("Scan Complete",TRUE);
+        WarehouseShipmentHeader_LT.MODIFY;
+      END;
+      }
+    END;
+
+    [TryFunction]
+    PROCEDURE InventorySingleBin_Process@5079214(VAR PickingLineMDETEMP_PT@5079206 : Record 5407673;VAR Input_P@5079200 : Text;VAR Location_P@5079228 : Code[10];VAR Bin_P@5079208 : Code[20];VAR Barcode_P@5079205 : Code[20];VAR ItemNo_P@5079213 : Code[20];VAR ItemVariant_P@5079214 : Code[10];VAR Quantity_P@5079204 : Decimal;VAR InfoText_P@5079201 : Text;VAR SuccessText_P@5079226 : Text);
+    VAR
+      "---Allg. Variablen für alle Fkt. der MDE Masken----"@5079221 : Integer;
+      ItemJournalLine_LTT@5079212 : TEMPORARY Record 83;
+      PackageHeader_LT@5079230 : Record 5079415;
+      GeneralMDE_LC@5079202 : Codeunit 5407672;
+      GeneralScanMgt_LC@5079229 : Codeunit 5407507;
+      ScanType_L@5079210 : ' ,Quantity,Location Code,Zone Code,Bin Code,Container No.,Transport Medium,Package No.,Barcode,Reason Code';
+      Further_L@5079220 : Boolean;
+      "--- spezielle Variablen für diese Fkt.---------"@5079209 : Integer;
+      Colour_L@5079215 : Code[10];
+      SizeRun_L@5079216 : Code[10];
+      Size_L@5079217 : Code[10];
+      SerialNo_L@5079218 : Code[20];
+      Text001_L@5079219 : TextConst 'DEU=Gescannter Wert nicht zulässig.;ENU=Scanned value not allowed.';
+      EntryType_L@5079222 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      ErrorText_L@5079223 : Text;
+      TextSuccess_L@5079227 : TextConst 'DEU=%1 erfolgreich inventiert (%2 / %3 /%4).;ENU=" %1 sucessfully inventored (%2 / %3 / %4)."';
+      xrecInput_L@5079224 : Text;
+    BEGIN
+      // MDE Kommissionierung Einstufig - Ein Warenausgang -------------------------------------------------------
+      CLEAR(SuccessText_P);
+
+      // Wenn der gescannte Wert leer ist, dann aus der Fkt. aussteigen...
+      IF Input_P = '' THEN
+        EXIT;
+
+      xrecInput_L := Input_P;
+
+      // Entscheidung was gescannt wurde.................
+      GeneralMDE_LC.GetScanType(ScanType_L,Input_P);
+
+      // Prüfung, das der gescannte Wert in der DB vorhanden ist......
+      CASE ScanType_L OF
+      // Der Stellplatz wird durch die vorherige Page (ID 5407721) bereits vorgegeben und soll nicht verändert werden können!!!
+      //!!  ScanType_L::"Bin Code":
+      //!!    BEGIN
+      //!!      GeneralMDE_LC.GetBin(Input_P,Location_P,Bin_P);
+      //!!
+      //!!      InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+      //!!    END;
+
+        ScanType_L::Barcode:
+          BEGIN
+            GeneralMDE_LC.GetBarcode(Input_P,Barcode_P,ItemNo_P,ItemVariant_P,Colour_L,SizeRun_L,Size_L,SerialNo_L);
+
+            InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+          END;
+        ELSE
+          ERROR(STRSUBSTNO(Text001_L,Input_P));
+      END;
+
+      // weitere ALLGEMEINE Prüfungen........
+
+      // Verarbeitung entweder wenn eine Artikelvariante vorhanden ist, oder ein Behälter (dann für alle Artikel des Behälters)
+      Further_L := (Bin_P <> '') AND (ItemNo_P <> '') AND (ItemVariant_P <> '') AND (Quantity_P > 0);
+
+
+      // Verarbeitung / Buchung / etc. wenn alle notwendigen Felder gefüllt sind
+      IF Further_L THEN BEGIN
+
+        // Inventurerfassung abspeichern....
+        PickingLineMDETEMP_PT.UpdateLinesForInventory(PickingLineMDETEMP_PT,Location_P,Bin_P,'',ItemNo_P,ItemVariant_P,Barcode_P,Quantity_P);
+
+        // Text für erfolgreiche Verarbeitung...
+        SuccessText_P := STRSUBSTNO(TextSuccess_L,GeneralMDE_LC.InitItemText(2,Barcode_P),
+                                                  PickingLineMDETEMP_PT."Qty. (Calculated)",
+                                                  PickingLineMDETEMP_PT."Qty. (Phys. Inventory)",
+                                                  PickingLineMDETEMP_PT."Qty. (Phys. Inventory)" - PickingLineMDETEMP_PT."Qty. (Calculated)");
+        InfoText_P := GeneralMDE_LC.InitBarcodeText(1,'');
+        PickingLineMDETEMP_PT.RESET;
+
+        // anschließend die gescannten Werte zurücksetzen...
+        CLEAR(Barcode_P);
+        CLEAR(ItemNo_P);
+        CLEAR(ItemVariant_P);
+        GeneralMDE_LC.SetInitQuantity(Quantity_P);
+      END;
+    END;
+
+    PROCEDURE "-----Buchung----"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE PostInventoryLines@5079203(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079201 : Code[10];Bin_P@5079202 : Code[20];ContainerNo_P@5079203 : Code[20];AskQuestion_P@5079217 : Boolean);
+    VAR
+      Text001_L@5079204 : TextConst 'DEU=Lagerort / Stellplatz nicht übergeben.;ENU=Locationcode and Bin not transfered.';
+      BEWarehouseSetup_LT@5079205 : Record 5232650;
+      Bin_LT@5079218 : Record 7354;
+      Location_LT@5079211 : Record 14;
+      NoSeriesManagement_LC@5079207 : Codeunit 396;
+      GeneralMDE_LC@5079209 : Codeunit 5407672;
+      InventoryPostingNo_L@5079206 : Code[20];
+      TempValue_L@5079208 : Code[20];
+      EntryType_L@5079210 : ',,Positive Adjmt.,Negative Adjmt.,Transfer';
+      InventoryQty_L@5079212 : Decimal;
+      FromLocationCode_L@5079213 : Code[10];
+      FromBinCode_L@5079215 : Code[20];
+      ToLocationCode_L@5079214 : Code[10];
+      ToBinCode_L@5079216 : Code[20];
+      Text002_L@5079219 : TextConst 'DEU=Inventur für Stellplatz %1 verbuchen. Fortfahren?;ENU=Post Inventory for bin %1. Continue?';
+      Text003_L@5079220 : TextConst 'DEU=Es wurde KEINE Inventur für Stellplatz %1 gebucht.;ENU=No Inventory was posted for bin %1.';
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF (LocationCode_P = '') OR (Bin_P = '') THEN BEGIN
+        GeneralMDE_LC.ShowErrorText(Text001_L);
+        EXIT;
+      END;
+
+      Bin_LT.GET(LocationCode_P,Bin_P);
+
+      IF AskQuestion_P THEN
+        IF NOT CONFIRM(Text002_L,FALSE,Bin_LT.Description) THEN BEGIN
+          GeneralMDE_LC.ShowMessageText(STRSUBSTNO(Text003_L,Bin_LT.Description));
+          EXIT;
+        END;
+
+      BEWarehouseSetup_LT.GET;
+      BEWarehouseSetup_LT.TESTFIELD("Inventory Posting - MDE Nos.");
+
+      PickingLineMDETEMP_PT.RESET;
+      PickingLineMDETEMP_PT.SETRANGE("From Location Code",LocationCode_P);
+      PickingLineMDETEMP_PT.SETRANGE("From Bin Code",Bin_P);
+      PickingLineMDETEMP_PT.SETRANGE("Container No.",ContainerNo_P);
+      IF PickingLineMDETEMP_PT.FINDSET(FALSE,FALSE) THEN BEGIN
+        NoSeriesManagement_LC.InitSeries(BEWarehouseSetup_LT."Inventory Posting - MDE Nos.",'',0D,InventoryPostingNo_L,TempValue_L);
+        REPEAT
+          InventoryQty_L := PickingLineMDETEMP_PT."Qty. (Calculated)" - PickingLineMDETEMP_PT."Qty. (Phys. Inventory)";
+          Location_LT.GET(PickingLineMDETEMP_PT."From Location Code");
+          Location_LT.TESTFIELD("Bin Mandatory");
+          Location_LT.TESTFIELD("Adjustment Bin Code");
+
+          IF InventoryQty_L > 0 THEN BEGIN
+            FromLocationCode_L := Location_LT.Code;
+            FromBinCode_L := PickingLineMDETEMP_PT."From Bin Code";
+
+            ToLocationCode_L := Location_LT.Code;
+            ToBinCode_L := Location_LT."Adjustment Bin Code";
+
+            //!!CreateLoadingLineActionType_L := CreateLoadingLineActionType_L::Delete;
+          END ELSE BEGIN
+            ToLocationCode_L := Location_LT.Code;
+            ToBinCode_L := PickingLineMDETEMP_PT."From Bin Code";
+
+            FromLocationCode_L := Location_LT.Code;
+            FromBinCode_L := Location_LT."Adjustment Bin Code";
+
+            //!!CreateLoadingLineActionType_L := CreateLoadingLineActionType_L::Insert;
+          END;
+
+          IF InventoryQty_L <> 0 THEN BEGIN
+            //Inventurbuchblattzeile aufbauen und buchen-----------------
+
+            EntryType_L := EntryType_L::Transfer;
+            GeneralMDE_LC.CreateAndPostStock(EntryType_L,                 // Postenart
+                               PickingLineMDETEMP_PT."Item No.",          // Artikel Nr.
+                               PickingLineMDETEMP_PT."Variant Code",      // Variantencode
+                               FromLocationCode_L,                        // von Lagerort
+                               FromBinCode_L,                             // von Stellplatz
+                               ToLocationCode_L,                          // an Lagerot
+                               ToBinCode_L,                               // an Stellplatz
+                               ABS(InventoryQty_L),                       // Menge
+                               DATABASE::"Warehouse Journal Line",        // Source Type
+                               0,                                         // Source Subtype
+                               InventoryPostingNo_L,                      // Soure No.
+                               0,                                         // Source Line No.
+                               InventoryPostingNo_L,                      // Document No.
+                               PickingLineMDETEMP_PT."Container No.",     // von Behälter
+                               PickingLineMDETEMP_PT."Container No.",     // an Behälter
+                               '',                                        // Ursachen Code
+                               3,                                         // Whse. Dokumententyp (Optionswert) --> Interne Umlagerung
+                               TRUE);                                     // Buchen der erstellen Zeile (ja/nein)
+
+
+
+
+
+            // ggf. Container / Containerzeilen anpassen....
+            IF PickingLineMDETEMP_PT."Container No." <> '' THEN BEGIN
+              MESSAGE('Dies ist noch zu entwickeln...');
+
+            END;
+          END;
+        UNTIL PickingLineMDETEMP_PT.NEXT = 0;
+      END;
+
+
+      // Inventurdatum auf BinContent und Bin pflegen...
+      SetInventoryOnBinAndBinContents(PickingLineMDETEMP_PT,LocationCode_P,Bin_P);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

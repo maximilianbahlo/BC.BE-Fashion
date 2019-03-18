@@ -1,0 +1,89 @@
+﻿OBJECT Page 5138700 Admeasurement Scale List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=10:14:46;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Maßtabellenübersicht;
+               ENU=Admeasurement Scale List];
+    SourceTable=Table5138689;
+    PageType=List;
+    CardPageID=Admeasurement Scale;
+    ActionList=ACTIONS
+    {
+      { 5079201 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079202 ;1   ;Action    ;
+                      Name=ExtDocs;
+                      CaptionML=[DEU=Externe Dokumente;
+                                 ENU=External Documents];
+                      Promoted=Yes;
+                      Image=ExternalDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079201 : RecordRef;
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 // Fashion FDOC ...
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Size Run" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5079200;1;Part      ;
+                SubPageView=SORTING(Source Table,Source Field 1,Source Field 2,Source Field 3,Source Field 4);
+                SubPageLink=Source Table=CONST(5138689),
+                            Source Field 1=FIELD(Item No.),
+                            Source Field 2=FIELD(Size Run),
+                            Show on Card=CONST(Yes);
+                PagePartID=Page5232588;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
+    }
+    END.
+  }
+}
+

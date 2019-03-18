@@ -1,0 +1,283 @@
+﻿OBJECT Codeunit 5079251 Post Price Managment
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00,PREV;
+  }
+  PROPERTIES
+  {
+    TableNo=5079251;
+    OnRun=BEGIN
+            PriceManagement_GT.COPY(Rec);
+            Code;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      PriceManagement_GT@5079200 : Record 5079251;
+
+    PROCEDURE Code@5079203();
+    BEGIN
+      PostPriceManagement(PriceManagement_GT);
+    END;
+
+    PROCEDURE PostPriceManagement@5079204(VAR PriceManagement_PT@5079201 : Record 5079251);
+    VAR
+      FashionSetup_LT@5079203 : Record 5079200;
+      PriceMgtDetailLine_LT@5079211 : Record 5079253;
+      PstdPriceManagement_LT@5079204 : Record 5079256;
+      Item_LT@5079212 : Record 27;
+      ItemLedgerEntry_LT@5079207 : Record 32;
+      VATPostingSetup_LT@5079205 : Record 325;
+      Cnt_L@5079213 : Integer;
+      Window_L@5079200 : Dialog;
+      Total_L@1117300006 : Integer;
+      Text5079200_L@5079210 : TextConst 'DEU=Es gibt nichts zu buchen.;ENU=Nothing to post.';
+      Text5079201_L@5079209 : TextConst 'DEU=Buche Bruttopreisabschrift\@1@@@@@@@@@@@@@@@@@@@@@@@@;ENU=Posting Document\@1@@@@@@@@@@@@@@@@@@@@@@@@';
+      Text5079203_L@5079206 : TextConst 'DEU=Die Bruttopreisabschrift wurde gebucht.;ENU=Document is posted.';
+    BEGIN
+      FashionSetup_LT.GET;
+      PriceManagement_PT.TESTFIELD(Status,PriceManagement_PT.Status::Released);
+
+      PriceManagement_PT.CALCFIELDS("Expected Reduction Amount");
+      IF PriceManagement_PT."Expected Reduction Amount" = 0 THEN BEGIN
+        IF GUIALLOWED THEN //BEDAV THK 27.03.14
+          MESSAGE(Text5079200_L);
+        EXIT;
+      END;
+
+      IF GUIALLOWED THEN
+        Window_L.OPEN(Text5079201_L);
+
+      Item_LT.RESET;
+      PriceMgtDetailLine_LT.RESET;
+      PriceMgtDetailLine_LT.SETCURRENTKEY("Document No.");
+      PriceMgtDetailLine_LT.SETRANGE("Document No.",PriceManagement_PT."No.");
+      ItemLedgerEntry_LT.RESET;
+      ItemLedgerEntry_LT.SETCURRENTKEY("Item No.",Open,"Variant Code",Positive,"Location Code","Posting Date");
+      ItemLedgerEntry_LT.SETRANGE(Open,TRUE);
+
+      // locking tables
+      Item_LT.LOCKTABLE;
+
+      Total_L := PriceManagement_PT.COUNT;
+      Cnt_L := 0;
+      IF PriceMgtDetailLine_LT.FIND('-') THEN BEGIN
+
+        CreatePostedDocument(PriceManagement_PT,PstdPriceManagement_LT);
+
+        REPEAT
+          ItemLedgerEntry_LT.SETRANGE("Item No.",PriceMgtDetailLine_LT."Item No.");
+          Item_LT.GET(PriceMgtDetailLine_LT."Item No.");
+
+          IF (PriceMgtDetailLine_LT."Change Item Cards") AND
+            ((Item_LT."Unit Price" <> PriceMgtDetailLine_LT."New Gross Sales Price (LCY)") OR
+            (Item_LT."Label Price (LCY)" <> PriceMgtDetailLine_LT."New Label Price (LCY)"))
+          THEN BEGIN
+            IF NOT Item_LT."Price Includes VAT" THEN BEGIN
+              VATPostingSetup_LT.GET(Item_LT."VAT Bus. Posting Gr. (Price)",Item_LT."VAT Prod. Posting Group");
+              IF VATPostingSetup_LT."VAT Calculation Type" = VATPostingSetup_LT."VAT Calculation Type"::"Normal VAT" THEN
+                Item_LT."Unit Price" := ROUND(PriceMgtDetailLine_LT."New Gross Sales Price (LCY)" / (1 + VATPostingSetup_LT."VAT %" / 100),0.00001);
+            END ELSE
+              Item_LT."Unit Price" := PriceMgtDetailLine_LT."New Gross Sales Price (LCY)";
+
+            IF PriceMgtDetailLine_LT."New Label Price (LCY)" <> 0 THEN
+              Item_LT."Label Price (LCY)" := PriceMgtDetailLine_LT."New Label Price (LCY)"
+            ELSE
+              Item_LT."Label Price (LCY)" := Item_LT."Unit Price";
+            Item_LT.MODIFY(TRUE);
+          END;
+
+          CASE PriceMgtDetailLine_LT."Ident Numbers Type" OF
+            PriceMgtDetailLine_LT."Ident Numbers Type":: "Single Ident" :
+              BEGIN
+                ItemLedgerEntry_LT.SETRANGE("Variant Code",PriceMgtDetailLine_LT."Variant Code");
+                ItemLedgerEntry_LT.SETRANGE("Serial No.",PriceMgtDetailLine_LT."Serial No.");
+              END;
+
+            PriceMgtDetailLine_LT."Ident Numbers Type":: "Group Ident" :
+              BEGIN
+                ItemLedgerEntry_LT.SETRANGE("Variant Code",PriceMgtDetailLine_LT."Variant Code");
+                ItemLedgerEntry_LT.SETRANGE("Lot No.",PriceMgtDetailLine_LT."Lot No.");
+              END;
+
+            PriceMgtDetailLine_LT."Ident Numbers Type":: Default,PriceMgtDetailLine_LT."Ident Numbers Type":: EAN :
+              BEGIN
+                ItemLedgerEntry_LT.SETRANGE("Variant Code",PriceMgtDetailLine_LT."Variant Code");
+              END;
+          END;
+
+          IF PriceMgtDetailLine_LT."Customer Price Group" = FashionSetup_LT."Retail Price Group" THEN BEGIN
+            IF NOT ItemLedgerEntry_LT.ISEMPTY THEN BEGIN
+              ItemLedgerEntry_LT.FINDSET;
+              REPEAT
+                InsertStockValueEntry(ItemLedgerEntry_LT,PriceMgtDetailLine_LT,PstdPriceManagement_LT);  // BEDAV USC 26.06.13 PstdPriceManagement_LT ergänzt
+                InsertPriceMgtEntries(ItemLedgerEntry_LT,PriceMgtDetailLine_LT,PstdPriceManagement_LT);
+              UNTIL ItemLedgerEntry_LT.NEXT = 0;
+            END;
+          END;
+
+          PriceMgtDetailLine_LT.MODIFY;
+
+          CreatePostedDetailLines(PstdPriceManagement_LT,PriceMgtDetailLine_LT);
+
+          Cnt_L := Cnt_L + 1;
+          IF GUIALLOWED THEN
+            Window_L.UPDATE(1,ROUND(Cnt_L / Total_L * 10000,1));
+        UNTIL PriceMgtDetailLine_LT.NEXT = 0;
+      END;
+
+      DeletePriceManagement(PriceManagement_PT);
+
+      IF GUIALLOWED THEN BEGIN
+        Window_L.CLOSE;
+        MESSAGE(Text5079203_L);
+      END;
+    END;
+
+    PROCEDURE InsertPriceMgtEntries@5079220(ItemLedgerEntry_PT@5079202 : Record 32;PriceMgtDetailLine_PT@5079201 : Record 5079253;PostedPriceManagement_PT@5079200 : Record 5079256);
+    VAR
+      PriceManagementEntry_LT@5079204 : Record 5079276;
+      NextEntryNo_L@5079203 : Integer;
+    BEGIN
+      NextEntryNo_L := 1;
+      WITH PriceManagementEntry_LT DO BEGIN
+        RESET;
+        LOCKTABLE;
+        IF FINDLAST THEN
+          NextEntryNo_L := "Entry No." + 1;
+
+        INIT;
+        "Entry No." := NextEntryNo_L;
+        "Item No." := PriceMgtDetailLine_PT."Item No.";
+        "Variant Code" := PriceMgtDetailLine_PT."Variant Code";
+        "Document No." := PostedPriceManagement_PT."No.";
+        "Line No." := PriceMgtDetailLine_PT."Line No.";
+        "Posting Date" := PostedPriceManagement_PT."Posting Date";
+        "Item Ledger Entry No." := ItemLedgerEntry_PT."Entry No.";
+        "Item Ledger Entry Type" := ItemLedgerEntry_PT."Entry Type";
+        "Curr. Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)";
+        "New Gross Sales Price (LCY)" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)";
+        "Remaining Quantity" := ItemLedgerEntry_PT."Remaining Quantity";
+        "New Inventory Sales Value" := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" * ItemLedgerEntry_PT."Remaining Quantity";
+        "Reduction Amount" := (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" - PriceMgtDetailLine_PT."Curr. Gross Sales Price (LCY)")
+                               * ItemLedgerEntry_PT."Remaining Quantity";
+        "Location Code" := ItemLedgerEntry_PT."Location Code";
+        "Equation Location Code" := ItemLedgerEntry_PT."Equation Location Code";
+        INSERT;
+      END;
+    END;
+
+    PROCEDURE CreatePostedDocument@1117300011(VAR PriceManagement_PT@5079201 : Record 5079251;VAR PostedPriceManagement_PT@5079200 : Record 5079256);
+    VAR
+      PriceManagementLine_LT@5079206 : Record 5079252;
+      PostedPriceManagementLine_LT@5079203 : Record 5079258;
+    BEGIN
+      PostedPriceManagement_PT.INIT;
+      PostedPriceManagement_PT.TRANSFERFIELDS(PriceManagement_PT);
+      PostedPriceManagement_PT."No." := '';
+      PostedPriceManagement_PT."No. Series" := '';
+      PostedPriceManagement_PT."Source Document No." := PriceManagement_PT."No.";
+      PostedPriceManagement_PT.INSERT(TRUE);
+
+      PriceManagementLine_LT.RESET;
+      PriceManagementLine_LT.SETRANGE("Document No.",PriceManagement_PT."No.");
+      IF PriceManagementLine_LT.FINDSET THEN BEGIN
+        REPEAT
+          PostedPriceManagementLine_LT.INIT;
+          PostedPriceManagementLine_LT.TRANSFERFIELDS(PriceManagementLine_LT);
+          PostedPriceManagementLine_LT."Document No." := PostedPriceManagement_PT."No.";
+          PostedPriceManagementLine_LT."Source Document No." := PriceManagement_PT."No.";
+          PostedPriceManagementLine_LT."Source Line No." := PriceManagementLine_LT."Line No.";
+          PostedPriceManagementLine_LT."Posting Date" := PostedPriceManagement_PT."Posting Date";
+          PostedPriceManagementLine_LT.INSERT;
+        UNTIL PriceManagementLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CreatePostedDetailLines@1117300004(VAR PostedPriceManagement_PT@5079201 : Record 5079256;VAR PriceMgtDetailLine_PT@5079200 : Record 5079253);
+    VAR
+      PstdPriceMgtDetailLine_LT@5079203 : Record 5079259;
+    BEGIN
+      PstdPriceMgtDetailLine_LT.INIT;
+      PstdPriceMgtDetailLine_LT.TRANSFERFIELDS(PriceMgtDetailLine_PT);
+      PstdPriceMgtDetailLine_LT."Document No." := PostedPriceManagement_PT."No.";
+      PstdPriceMgtDetailLine_LT."Line No." := PriceMgtDetailLine_PT."Line No.";
+      PstdPriceMgtDetailLine_LT."Source Document No." := PriceMgtDetailLine_PT."Document No.";
+      PstdPriceMgtDetailLine_LT."Source Line No." := PriceMgtDetailLine_PT."Line No.";
+      PstdPriceMgtDetailLine_LT."Posting Date" := WORKDATE;
+      PstdPriceMgtDetailLine_LT.INSERT;
+    END;
+
+    PROCEDURE InsertStockValueEntry@5079200(ItemLedgerEntry_PT@5079206 : Record 32;VAR PriceMgtDetailLine_PT@5079205 : Record 5079253;PstdPriceManagement_PT@5079209 : Record 5079256);
+    VAR
+      StockValueEntry_LT@5079204 : Record 5232589;
+      StockValueEntriesMgt_LC@5079203 : Codeunit 5232589;
+      OldValuationPrice_L@5079201 : Decimal;
+      NewValuationPrice_L@5079200 : Decimal;
+    BEGIN
+      // BEDAV USC 26.06.13 Parameter PstdPriceManagement_PT ergänzt
+      StockValueEntry_LT.RESET;
+
+      StockValueEntry_LT.SETCURRENTKEY("Item Ledger Entry No.");
+      StockValueEntry_LT.SETRANGE("Item Ledger Entry No.",ItemLedgerEntry_PT."Entry No.");
+      IF NOT StockValueEntry_LT.ISEMPTY THEN BEGIN
+        StockValueEntry_LT.CALCSUMS("Valuation Price");
+        OldValuationPrice_L := StockValueEntry_LT."Valuation Price";
+      END ELSE
+        CLEAR(OldValuationPrice_L);
+
+      NewValuationPrice_L := PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" - OldValuationPrice_L;
+
+      PriceMgtDetailLine_PT.Quantity := PriceMgtDetailLine_PT.Quantity + ItemLedgerEntry_PT."Remaining Quantity";
+
+      PriceMgtDetailLine_PT."Inventory Sales Value" := PriceMgtDetailLine_PT."Inventory Sales Value"
+                                                        + OldValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity";
+      PriceMgtDetailLine_PT."New Inventory Sales Value" := PriceMgtDetailLine_PT."New Inventory Sales Value"
+                                                            + (PriceMgtDetailLine_PT."New Gross Sales Price (LCY)" * ItemLedgerEntry_PT."Remaining Quantity");
+
+      PriceMgtDetailLine_PT."Reduction Amount" := PriceMgtDetailLine_PT."Reduction Amount"
+                                                  - (NewValuationPrice_L * ItemLedgerEntry_PT."Remaining Quantity");
+
+      IF NewValuationPrice_L <> 0 THEN
+        StockValueEntriesMgt_LC.InsertEntriesFromReduction(ItemLedgerEntry_PT,WORKDATE,NewValuationPrice_L,PstdPriceManagement_PT."No.");  // BEDAV USC 26.06.13 anstatt PriceMgtDetailLine_PT."Document No."
+    END;
+
+    PROCEDURE DeletePriceManagement@5079201(PriceManagement_PT@5079200 : Record 5079251);
+    VAR
+      PriceManagement_LT@5079201 : Record 5079251;
+      PriceManagementLine_LT@5079202 : Record 5079252;
+      PriceMgtDetailLine_LT@5079203 : Record 5079253;
+    BEGIN
+      PriceManagement_LT.RESET;
+      PriceManagement_LT.GET(PriceManagement_PT."No.");
+      IF PriceManagement_LT.HASLINKS THEN
+        PriceManagement_LT.DELETELINKS;
+      PriceManagement_LT.DELETE;
+
+      PriceManagementLine_LT.RESET;
+      PriceManagementLine_LT.SETRANGE("Document No.",PriceManagement_PT."No.");
+      IF NOT PriceManagementLine_LT.ISEMPTY THEN
+        PriceManagementLine_LT.DELETEALL;
+
+      PriceMgtDetailLine_LT.RESET;
+      PriceMgtDetailLine_LT.SETRANGE("Document No.",PriceManagement_PT."No.");
+      IF NOT PriceMgtDetailLine_LT.ISEMPTY THEN
+        PriceMgtDetailLine_LT.DELETEALL;
+    END;
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 11.06.13 Anpassung für Entwicklungs-DB vorgenommen
+      BEDAV USC 26.06.13 No. des gebuchten Belegs wird als Belegnr. in Posten geschrieben
+      BEDAV THK 27.03.14 - keine Nachrichten/Dialoge in Batchverarbeitungen
+    }
+    END.
+  }
+}
+

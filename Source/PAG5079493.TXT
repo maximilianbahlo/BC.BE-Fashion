@@ -1,0 +1,307 @@
+﻿OBJECT Page 5079493 IN DESADV
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN DESADV;
+               ENU=IN DESADV];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079481;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300038;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 5079200 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+1;
+                      CaptionML=[DEU=1 - Prüfe IN DESADV;
+                                 ENU=Check &IN DESADV];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INDESADVMgt_LC@1117300000 : Codeunit 5079467;
+                                 Text001_L@1117300001 : TextConst 'DEU=Wollen Sie %1 %2 prüfen?;ENU=Check %1 %2 and create possible conversions?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,TABLECAPTION,"No.") THEN
+                                   INDESADVMgt_LC.CheckINDESADV(Rec);
+                               END;
+                                }
+      { 5079201 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+2;
+                      CaptionML=[DEU=2 - Verarbeite IN DESADV;
+                                 ENU=&Verarbeite IN DESADV];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=New;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INDESADVMgt_LC@71500 : Codeunit 5079467;
+                                 Text001_L@71501 : TextConst 'DEU=Wollen Sie die %1 %2 verarbeiten?;ENU=Process %1 %2?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,TABLECAPTION,"No.") THEN
+                                   INDESADVMgt_LC.StartProcessInDESADV(Rec,FALSE);
+                               END;
+                                }
+      { 5079202 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+3;
+                      CaptionML=[DEU=3 - Erstelle man. EK-Bestellung;
+                                 ENU=Create manual Purchase Orders];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 INDESADVMgt_LC@71500 : Codeunit 5079467;
+                                 Text001_L@71501 : TextConst 'DEU=Sollen manuell die zugehörigen EK-Bestellzeilen angelegt werden?;ENU=Create manual Purchase Order Lines?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE) THEN
+                                   INDESADVMgt_LC.StartManualProcessInDESADVforPurchaseOrder(Rec);
+                               END;
+                                }
+      { 5079203 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+4;
+                      CaptionML=[DEU=4 - Öffne zugehörige Wareneingänge;
+                                 ENU=4 - Open Whse. Receipts Assigned];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OpenJournal;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WarehouseReceiptHeader_LT@71501 : Record 7316;
+                                 WarehouseReceipts_LP@71500 : Page 7332;
+                               BEGIN
+                                 WarehouseReceiptHeader_LT.RESET;
+                                 WarehouseReceiptHeader_LT.SETRANGE("Source Type",DATABASE::"IN DESADV Header"); //Statt: SETRANGE("Created from IN DESADV",TRUE); // BEDAV BL 27.05.2016
+                                 WarehouseReceiptHeader_LT.SETRANGE("Source No.","No."); // statt: SETRANGE("IN DESADV No.","No."); //BEDAV BL 27.05.2016
+
+                                 CLEAR(WarehouseReceipts_LP);
+                                 WarehouseReceipts_LP.SETTABLEVIEW(WarehouseReceiptHeader_LT);
+                                 WarehouseReceipts_LP.RUN;
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=DEU=&Beleg manuell archivieren;
+                      PromotedIsBig=Yes;
+                      Image=DeleteAllBreakpoints;
+                      OnAction=VAR
+                                 INDESADVHeader_LT@71502 : Record 5079481;
+                                 RecRef_LTR@71500 : RecordRef;
+                                 EDIMgt_LC@71501 : Codeunit 5079459;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(INDESADVHeader_LT);
+                                 RecRef_LTR.GETTABLE(INDESADVHeader_LT);
+                                 EDIMgt_LC.MoveEDIRecordManualToArchive(RecRef_LTR);
+                               END;
+                                }
+      { 5079206 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079205 ;1   ;Action    ;
+                      Name=VERPAC;
+                      CaptionML=[DEU=VERPAC;
+                                 ENU=VERPAC];
+                      RunObject=Page 5407787;
+                      RunPageLink=Document No.=FIELD(No.);
+                      Image=List }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079207;2;Group     ;
+                GroupType=Group }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="No." }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Has Error";
+                Editable=False }
+
+    { 1117300014;3;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079209;2;Group     ;
+                GroupType=Group }
+
+    { 5079214;3;Field     ;
+                SourceExpr="Document created" }
+
+    { 5079216;3;Field     ;
+                SourceExpr="Document Creation Date" }
+
+    { 5079217;3;Field     ;
+                SourceExpr="Document Creation Time" }
+
+    { 5079215;3;Field     ;
+                SourceExpr="Document No." }
+
+    { 5079218;3;Field     ;
+                SourceExpr="Posted Document No." }
+
+    { 5079208;2;Group     ;
+                GroupType=Group }
+
+    { 71511;3  ;Field     ;
+                SourceExpr="Record Key";
+                Editable=False }
+
+    { 71512;3  ;Field     ;
+                SourceExpr="Message Name";
+                Editable=False }
+
+    { 1117300030;3;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 71517;3  ;Field     ;
+                SourceExpr="Receiver Name" }
+
+    { 1117300032;3;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1000000042;1;Part   ;
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079494 }
+
+    { 5079211;1;Group     ;
+                CaptionML=[DEU=Interne Felder;
+                           ENU=Internal Fields] }
+
+    { 71509;2  ;Field     ;
+                SourceExpr="EDI Partner Code";
+                Editable=False }
+
+    { 71508;2  ;Field     ;
+                SourceExpr="EDI Partner Description" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="GLN Vendor (internal)" }
+
+    { 71520;2  ;Field     ;
+                SourceExpr="GLN Participant Name" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Delivery Receipt No. (int.)" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Delivery Receipt Date (int.)" }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Buy-from Vendor No.";
+                Editable=False }
+
+    { 5079210;1;Group     ;
+                CaptionML=[DEU=Verarbeitung;
+                           ENU=Processing];
+                GroupType=Group }
+
+    { 71518;1  ;Group     ;
+                CaptionML=DEU=Datei Informationen;
+                Editable=False;
+                GroupType=Group }
+
+    { 71513;2  ;Field     ;
+                SourceExpr="File Name";
+                Editable=False }
+
+    { 71515;2  ;Field     ;
+                SourceExpr="Import Date";
+                Editable=False }
+
+    { 71516;2  ;Field     ;
+                SourceExpr="Import Time";
+                Editable=False }
+
+    { 71514;2  ;Field     ;
+                SourceExpr="Event No.";
+                Editable=False }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 71502;1  ;Part      ;
+                CaptionML=[DEU=EDI Absender Informationen;
+                           ENU=EDI Sender Information];
+                SubPageLink=GLN=FIELD(GLN Vendor),
+                            Source Type=CONST(Vendor);
+                PagePartID=Page5407760;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 71519;1  ;Part      ;
+                CaptionML=[DEU=EDI Fehlercode Kopf Informationen;
+                           ENU=EDI Error Code Header FactBox];
+                SubPageLink=Source Type=CONST(5079481),
+                            Source No.=FIELD(No.);
+                PagePartID=Page5407756;
+                PartType=Page }
+
+    { 71503;1  ;Part      ;
+                CaptionML=[DEU=EDI Fehlercode Zeilen Informationen;
+                           ENU=EDI Error Code Line FactBox];
+                SubPageLink=Source Type=CONST(5079482),
+                            Source No.=FIELD(Document No.),
+                            Source Line No.=FIELD(Line No.);
+                PagePartID=Page5407756;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 71505;1  ;Part      ;
+                CaptionML=[DEU=Bisherige EDI Artikel Informationen;
+                           ENU=EDI Item Information];
+                SubPageLink=Code=FIELD("EAN (internal)");
+                PagePartID=Page5407762;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 71507;1  ;Part      ;
+                SubPageLink=No.=FIELD("Item No. (internal)"),
+                            Variant Filter=FIELD(FILTER("Variant Code (internal)")),
+                            Location Filter=FIELD(FILTER("Location Code (internal)"));
+                PagePartID=Page5232584;
+                ProviderID=1000000042;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 27.05.2016 : Aktion "Öffne zugehörige Wareneingänge" angepasst
+      BEDAV BL 02.02.2017 : Layout
+    }
+    END.
+  }
+}
+

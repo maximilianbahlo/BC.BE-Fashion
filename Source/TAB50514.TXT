@@ -1,0 +1,153 @@
+﻿OBJECT Table 50514 Compare Permission Sets
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.04.13;
+    Time=10:38:59;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugriffsrechte vergleichen;
+               ENU=Compare Permission Sets];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type];
+                                                   OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System;
+                                                                    ENU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
+                                                   OptionString=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System;
+                                                   Editable=No }
+    { 2   ;   ;Object ID           ;Integer       ;TableRelation=IF (Object Type=CONST(Table Data)) AllObj."Object ID" WHERE (Object Type=CONST(Table))
+                                                                 ELSE IF (Object Type=CONST(Table)) AllObj."Object ID" WHERE (Object Type=CONST(Table))
+                                                                 ELSE IF (Object Type=CONST(Report)) AllObj."Object ID" WHERE (Object Type=CONST(Report))
+                                                                 ELSE IF (Object Type=CONST(Codeunit)) AllObj."Object ID" WHERE (Object Type=CONST(Codeunit))
+                                                                 ELSE IF (Object Type=CONST(XMLport)) AllObj."Object ID" WHERE (Object Type=CONST(XMLport))
+                                                                 ELSE IF (Object Type=CONST(MenuSuite)) AllObj."Object ID" WHERE (Object Type=CONST(MenuSuite))
+                                                                 ELSE IF (Object Type=CONST(Page)) AllObj."Object ID" WHERE (Object Type=CONST(Page))
+                                                                 ELSE IF (Object Type=CONST(Query)) AllObj."Object ID" WHERE (Object Type=CONST(Query))
+                                                                 ELSE IF (Object Type=CONST(System)) AllObj."Object ID" WHERE (Object Type=CONST(System));
+                                                   CaptionML=[DEU=Objekt-ID;
+                                                              ENU=Object ID];
+                                                   Editable=No }
+    { 5   ;   ;Object Name         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=FIELD(Object Type),
+                                                                                                                Object ID=FIELD(Object ID)));
+                                                   CaptionML=[DEU=Objektname;
+                                                              ENU=Object Name];
+                                                   Editable=No }
+    { 100 ;   ;Role ID 1           ;Code20        ;TableRelation="Permission Set"."Role ID";
+                                                   CaptionML=[DEU=Rollen-ID 1;
+                                                              ENU=Role ID 1];
+                                                   Editable=No }
+    { 101 ;   ;Role Name 1         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Permission Set".Name WHERE (Role ID=FIELD(Role ID 1)));
+                                                   CaptionML=[DEU=Rollenname 1;
+                                                              ENU=Role Name 1];
+                                                   Editable=No }
+    { 102 ;   ;Permission exists 1 ;Boolean       ;Editable=No }
+    { 106 ;   ;Read Permission 1   ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Lesen Zugriffsrecht 1;
+                                                              ENU=Read Permission 1];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 107 ;   ;Insert Permission 1 ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Einfügen Zugriffsrecht 1;
+                                                              ENU=Insert Permission 1];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 108 ;   ;Modify Permission 1 ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bearbeiten Zugriffsrecht 1;
+                                                              ENU=Modify Permission 1];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 109 ;   ;Delete Permission 1 ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Löschen Zugriffsrecht 1;
+                                                              ENU=Delete Permission 1];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 110 ;   ;Execute Permission 1;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Ausführen Zugriffsrecht 1;
+                                                              ENU=Execute Permission 1];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 111 ;   ;Security Filter 1   ;TableFilter   ;TableIDExpr="Object ID";
+                                                   CaptionML=[DEU=Sicherheitsfilter 1;
+                                                              ENU=Security Filter 1] }
+    { 200 ;   ;Role ID 2           ;Code20        ;TableRelation="Permission Set"."Role ID";
+                                                   CaptionML=[DEU=Rollen-ID 2;
+                                                              ENU=Role ID 2];
+                                                   Editable=No }
+    { 201 ;   ;Role Name 2         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Permission Set".Name WHERE (Role ID=FIELD(Role ID 2)));
+                                                   CaptionML=[DEU=Rollenname 2;
+                                                              ENU=Role Name 2];
+                                                   Editable=No }
+    { 202 ;   ;Permission exists 2 ;Boolean       ;Editable=No }
+    { 206 ;   ;Read Permission 2   ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Lesen Zugriffsrecht 2;
+                                                              ENU=Read Permission 2];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 207 ;   ;Insert Permission 2 ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Einfügen Zugriffsrecht 2;
+                                                              ENU=Insert Permission 2];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 208 ;   ;Modify Permission 2 ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Bearbeiten Zugriffsrecht 2;
+                                                              ENU=Modify Permission 2];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 209 ;   ;Delete Permission 2 ;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Löschen Zugriffsrecht 2;
+                                                              ENU=Delete Permission 2];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 210 ;   ;Execute Permission 2;Option        ;InitValue=Yes;
+                                                   CaptionML=[DEU=Ausführen Zugriffsrecht 2;
+                                                              ENU=Execute Permission 2];
+                                                   OptionCaptionML=[DEU=" ,Ja,Indirekt";
+                                                                    ENU=" ,Yes,Indirect"];
+                                                   OptionString=[ ,Yes,Indirect];
+                                                   Editable=No }
+    { 211 ;   ;Security Filter 2   ;TableFilter   ;TableIDExpr="Object ID";
+                                                   CaptionML=[DEU=Sicherheitsfilter 2;
+                                                              ENU=Security Filter 2] }
+    { 300 ;   ;Different           ;Boolean       ;Editable=No }
+  }
+  KEYS
+  {
+    {    ;Object Type,Object ID                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Object Type,Object ID                    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

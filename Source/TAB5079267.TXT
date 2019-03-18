@@ -1,0 +1,44 @@
+﻿OBJECT Table 5079267 Customer Group
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text5079210_G);
+             END;
+
+    CaptionML=[DEU=Kundengruppe;
+               ENU=Customer Group];
+    LookupPageID=Page5079267;
+    DrillDownPageID=Page5079267;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079210_G@1117300000 : TextConst 'DEU=Sie können nur den Datensatz löschen, und einen neuen anlegen.;ENU=You can only delete this record and insert a new.';
+
+    BEGIN
+    END.
+  }
+}
+

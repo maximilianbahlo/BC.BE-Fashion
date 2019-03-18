@@ -1,0 +1,91 @@
+﻿OBJECT Table 5079352 Stockt. Depr. Item Category
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnDelete=BEGIN
+               "Stocktaking%ItemCat/Season_GT".SETRANGE("No.","No.");
+               "Stocktaking%ItemCat/Season_GT".SETRANGE("Item Category Code","Item Category Code");
+               "Stocktaking%ItemCat/Season_GT".DELETEALL();
+             END;
+
+    CaptionML=[DEU=Inv.-Abschr. Artikelkategorie;
+               ENU=Stockt. Depr. Item Category];
+    LookupPageID=Page5079357;
+    DrillDownPageID=Page5079357;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Stocktaking Date    ;Date          ;CaptionML=[DEU=Inventurdatum;
+                                                              ENU=Stocktaking Date] }
+    { 3   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 4   ;   ;Description         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 5   ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Divison Code] }
+    { 7   ;   ;Quantity            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory".Quantity WHERE (No.=FIELD(No.),
+                                                                                                             Item Category Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 8   ;   ;Value before Depreciation;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Value before Depreciation" WHERE (No.=FIELD(No.),
+                                                                                                                                Item Category Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Wert vor Abschreibung;
+                                                              ENU=Value before Stocktaking];
+                                                   Editable=No }
+    { 9   ;   ;Value after Depreciation;Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Value after Depreciation" WHERE (No.=FIELD(No.),
+                                                                                                                               Item Category Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Wert nach Abschreibung;
+                                                              ENU=Value after Stocktaking];
+                                                   Editable=No }
+    { 10  ;   ;Depreciation Amount ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Depreciation Amount" WHERE (No.=FIELD(No.),
+                                                                                                                          Item Category Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Abschreibungsbetrag;
+                                                              ENU=Depreciation Amount];
+                                                   Editable=No }
+    { 13  ;   ;Comparison Stocktaking;Code20      ;TableRelation="Stocktaking Depreciation";
+                                                   CaptionML=[DEU=Vergleichsinventur;
+                                                              ENU=Comparison Stocktaking];
+                                                   Editable=No }
+    { 16  ;   ;Depreciation Type   ;Option        ;CaptionML=[DEU=Abschreibungstyp;
+                                                              ENU=Depreciation Type];
+                                                   OptionCaptionML=[DEU=Saison,Altersgruppe;
+                                                                    ENU=Season,Age Group];
+                                                   OptionString=Season,Age Group }
+  }
+  KEYS
+  {
+    {    ;No.,Stocktaking Date,Item Category Code ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      "Stocktaking%ItemCat/Season_GT"@1117300000 : Record 5079351;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,78 @@
+﻿OBJECT Table 5407716 Customer Block Reason
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.03.17;
+    Time=16:52:49;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               Cust_LT@5079200 : Record 18;
+             BEGIN
+               Cust_LT.RESET;
+               Cust_LT.SETCURRENTKEY("Customer Block Reason Code");
+               Cust_LT.SETRANGE("Customer Block Reason Code",Code);
+               IF NOT Cust_LT.ISEMPTY THEN
+                 ERROR(Text002_G,Cust_LT.COUNT);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Debitorensperrgrund;
+               ENU=Customer Block Reason];
+    LookupPageID=Page5407776;
+    DrillDownPageID=Page5407776;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Disabled            ;Boolean       ;CaptionML=[DEU=Deaktiviert;
+                                                              ENU=Disabled] }
+    { 4   ;   ;Default             ;Boolean       ;CaptionML=[DEU=Vorgabe;
+                                                              ENU=Default] }
+    { 5   ;   ;Block Order         ;Boolean       ;CaptionML=[DEU=Auftragssperre;
+                                                              ENU=Block Order] }
+    { 6   ;   ;Block Allocation    ;Boolean       ;CaptionML=[DEU=Zuteilungssperre;
+                                                              ENU=Block Allocation] }
+    { 7   ;   ;Block Shipment      ;Boolean       ;CaptionML=[DEU=Liefersperre;
+                                                              ENU=Block Shipment] }
+    { 99  ;   ;Customer Block      ;Option        ;CaptionML=[DEU=Debitorensperre;
+                                                              ENU=Customer Block];
+                                                   OptionCaptionML=[DEU=" ,Liefern,Fakturieren,Alle";
+                                                                    ENU=" ,Ship,Invoice,All"];
+                                                   OptionString=[ ,Ship,Invoice,All] }
+    { 100 ;   ;No. of Customers    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count(Customer WHERE (Customer Block Reason Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl Debitoren;
+                                                              ENU=No. of Customers];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+      Text002_G@5079201 : TextConst 'DEU=Löschen nicht möglich, da bei mind. %1 Debitoren in Verwendung.;ENU=Delete not possible, %1 customers found with this code.';
+
+    BEGIN
+    {
+      BEDAV FD 26.01.17  New Object
+    }
+    END.
+  }
+}
+

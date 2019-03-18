@@ -1,0 +1,49 @@
+﻿OBJECT Table 5232605 IC Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=11:01:04;
+    Version List=FN7.02,IC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=IC Einrichtung;
+               ENU=IC Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 7   ;   ;Post Whse. Receipts ;Boolean       ;CaptionML=[DEU=Wareneingänge buchen;
+                                                              ENU=Post Whse. Receipts] }
+    { 8   ;   ;Post Purchase Invoice;Boolean      ;CaptionML=[DEU=Einkaufsrechnung buchen;
+                                                              ENU=Post Purchase Invoice] }
+    { 9   ;   ;Allow SalesInv no prev. Shipm.;Boolean;
+                                                   CaptionML=[DEU=Erlaube VK Rechnung ohne vorherige geb. Lieferung;
+                                                              ENU=Allow SalesInv no prev. Shipm.] }
+    { 10  ;   ;Allow SalesCM no prev. RetRec;Boolean;
+                                                   CaptionML=[DEU=Erlaube VK Gutschrift ohne vorherige geb. Rücksendung;
+                                                              ENU=Allow SalesCM no prev. RetRec] }
+    { 11  ;   ;Post Purchase Credit Memo;Boolean  ;CaptionML=[DEU=Einkaufsgutschrift buchen;
+                                                              ENU=Post Purchase Credit Memo];
+                                                   Description=BEDAV THK 28.02.17 }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV THK 28.02.17 - Feld 11
+    }
+    END.
+  }
+}
+

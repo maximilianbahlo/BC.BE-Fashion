@@ -1,0 +1,72 @@
+﻿OBJECT Page 5407792 Agencies Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.17;
+    Time=14:46:55;
+    Version List=FN;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Agenturen zugeordnet;
+               ENU=Agencies Assigned];
+    SourceTable=Table5407727;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE(NOT CurrPage.LOOKUPMODE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Vendor No.";
+                Visible=FALSE }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Vendor Name";
+                Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Agency No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Agency Name" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Default }
+
+    { 5079207;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079208;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079209;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna FD 09.03.17  - #867 New object
+    }
+    END.
+  }
+}
+

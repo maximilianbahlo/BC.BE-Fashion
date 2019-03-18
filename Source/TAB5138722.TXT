@@ -1,0 +1,75 @@
+﻿OBJECT Table 5138722 Customer Block Changelog Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               CustomerBlockChangelogEntry_LT@5079200 : Record 5138722;
+             BEGIN
+               IF "Entry No." = 0 THEN BEGIN
+                 CustomerBlockChangelogEntry_LT.RESET;
+                 CustomerBlockChangelogEntry_LT.LOCKTABLE;
+                 IF CustomerBlockChangelogEntry_LT.FINDLAST THEN
+                   "Entry No." := CustomerBlockChangelogEntry_LT."Entry No." + 1
+                 ELSE
+                   "Entry No." := 1;
+               END;
+             END;
+
+    CaptionML=[DEU=Debitorensperrgrund Änderungsprotokoll;
+               ENU=Customer Block Changelog Entry];
+    LookupPageID=Page5232580;
+    DrillDownPageID=Page5232580;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.];
+                                                   NotBlank=No }
+    { 2   ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type] }
+    { 3   ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10 }
+    { 4   ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.] }
+    { 6   ;   ;Old Value           ;Code10        ;TableRelation="Customer Block Reason";
+                                                   CaptionML=[DEU=Alter Wert;
+                                                              ENU=Old Value] }
+    { 7   ;   ;New Value           ;Code10        ;TableRelation="Customer Block Reason";
+                                                   CaptionML=[DEU=Neuer Wert;
+                                                              ENU=New Value] }
+    { 8   ;   ;Changed By User     ;Code50        ;CaptionML=[DEU=Geändert von Benutzer;
+                                                              ENU=Changed By User] }
+    { 9   ;   ;Changed At Datetime ;DateTime      ;CaptionML=[DEU=Geändert am/um;
+                                                              ENU=Changed At Datetime] }
+    { 10  ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitornr.;
+                                                              ENU=Sell-To Customer No.] }
+    { 11  ;   ;Bill-To Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech.-an Debitornr.;
+                                                              ENU=Bill-To Customer No.] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Customer No.                            ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

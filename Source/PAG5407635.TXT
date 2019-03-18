@@ -1,0 +1,279 @@
+﻿OBJECT Page 5407635 Master Data Substitutions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenersetzungen;
+               ENU=Master Data Substitutions];
+    SourceTable=Table5407624;
+    DelayedInsert=Yes;
+    SourceTableView=SORTING(Destination Field No.,Sequence No.);
+    PageType=List;
+    CardPageID=Master Data Substitution;
+    OnOpenPage=BEGIN
+                 MasterDataToolkit_GC.TestCompany();
+               END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                       Field_LT@1117300000 : Record 2000000041;
+                     BEGIN
+                       //BEDAV-GH 07.09.15..
+                       TableCaption_G := '';
+                       //..BEDAV-GH 07.09.15
+
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                          Object_LT.CALCFIELDS(Object_LT.Caption);
+                          TableCaption_G := Object_LT.Caption;
+                       END;
+
+                       //BEDAV-GH 29.09.15..
+                       SrcFieldCaption_G := '';
+                       DstFieldCaption_G := '';
+                       IF ("Table No." <> 0) AND ("Source Field No." <> 0) THEN
+                         IF Field_LT.GET("Table No.","Source Field No.") THEN
+                           SrcFieldCaption_G := Field_LT."Field Caption";
+                       IF ("Table No." <> 0) AND ("Destination Field No." <> 0) THEN
+                         IF Field_LT.GET("Table No.","Destination Field No.") THEN
+                           DstFieldCaption_G := Field_LT."Field Caption";
+                       //..BEDAV-GH 29.09.15
+                     END;
+
+    OnNewRecord=BEGIN
+                  //BEDAV-GH 29.09.15..
+                  TableCaption_G := '';
+                  SrcFieldCaption_G := '';
+                  DstFieldCaption_G := '';
+                  //..BEDAV-GH 29.09.15
+                END;
+
+    OnDeleteRecord=BEGIN
+                     //BEDAV-GH 10.08.2015..
+                     IF NOT (Status IN [Status::New,Status::Delete]) THEN BEGIN
+                       VALIDATE(Status,Status::Delete);
+                       MODIFY;
+                       MasterDataToolkit_GC.SubmitSubstitutionChanges(FALSE);
+                       EXIT(FALSE);
+                     END;
+                     //..BEDAV-GH 10.08.2015
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5407638 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5407637 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Ersetzungen;
+                                 ENU=Substitutions] }
+      { 5407636 ;2   ;Action    ;
+                      ShortCutKey=F9;
+                      CaptionML=[DEU=Änderungen ausführen;
+                                 ENU=Set Substitutions Changes];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Approve;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MasterDataToolkit_GC.SubmitSubstitutionChanges(TRUE);
+                               END;
+                                }
+      { 1117300004;2 ;Action    ;
+                      ShortCutKey=Ctrl+Up;
+                      CaptionML=[DEU=Nach oben;
+                                 ENU=Move Up];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MoveUp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 01.10.15..
+                                 MoveUp;
+                                 //..BEDAV-GH 01.10.15
+                               END;
+                                }
+      { 1117300005;2 ;Action    ;
+                      ShortCutKey=Ctrl+Down;
+                      CaptionML=[DEU=Nach unten;
+                                 ENU=Move Down];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=MoveDown;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 01.10.15..
+                                 MoveDown;
+                                 //..BEDAV-GH 01.10.15
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5407635;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407634;1;Group     ;
+                GroupType=Repeater }
+
+    { 5407633;2;Field     ;
+                SourceExpr=Database }
+
+    { 5407629;2;Field     ;
+                SourceExpr="Destination Company" }
+
+    { 5407632;2;Field     ;
+                SourceExpr="Table No.";
+                LookupPageID=Objects }
+
+    { 5407631;2;Field     ;
+                SourceExpr="Table Name";
+                Visible=FALSE }
+
+    { 5407630;2;Field     ;
+                Name=Table Caption;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE }
+
+    { 5407628;2;Field     ;
+                SourceExpr="Source Field No.";
+                OnLookup=BEGIN
+                           //BEDAV-GH 10.08.2015..
+                           EXIT(FieldLookUp(Text,FORMAT("Source Field No.")));
+                           //..BEDAV-GH 10.08.2015
+                         END;
+                          }
+
+    { 5407627;2;Field     ;
+                SourceExpr="Source Field Name";
+                Visible=FALSE }
+
+    { 1117300000;2;Field  ;
+                CaptionML=[DEU=Quellfeldbezeichnung;
+                           ENU=Source Field Description];
+                SourceExpr=SrcFieldCaption_G;
+                Editable=FALSE }
+
+    { 5407626;2;Field     ;
+                SourceExpr="Source Data Type" }
+
+    { 5407625;2;Field     ;
+                SourceExpr="Destination Field No.";
+                OnLookup=BEGIN
+                           //BEDAV-GH 10.08.2015..
+                           EXIT(FieldLookUp(Text,FORMAT("Destination Field No.")));
+                           //..BEDAV-GH 10.08.2015
+                         END;
+                          }
+
+    { 5407624;2;Field     ;
+                SourceExpr="Destination Field Name";
+                Visible=FALSE }
+
+    { 1117300001;2;Field  ;
+                CaptionML=[DEU=Zielfeldbezeichnung;
+                           ENU=Destination Field Description];
+                SourceExpr=DstFieldCaption_G;
+                Editable=FALSE }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Substitution Data Type" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Partial Replacement" }
+
+    { 5407622;2;Field     ;
+                SourceExpr=Source }
+
+    { 5407621;2;Field     ;
+                SourceExpr=Substitution }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Substitution Type" }
+
+    { 5407620;2;Field     ;
+                SourceExpr=Status }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Sequence No." }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      TableCaption_G@5407621 : Text[80] INDATASET;
+      SrcFieldCaption_G@1117300000 : Text[80];
+      DstFieldCaption_G@1117300001 : Text[80];
+
+    LOCAL PROCEDURE FieldLookUp@1117300004(VAR Text_P@1117300000 : Text;OldValue_P@1117300002 : Text) : Boolean;
+    VAR
+      Field_LT@1117300001 : Record 2000000041;
+    BEGIN
+      //BEDAV-GH 10.08.2015..
+      Field_LT.RESET;
+      Field_LT.FILTERGROUP(9);
+      Field_LT.SETRANGE(Enabled,TRUE);
+      Field_LT.SETRANGE(Class,Field_LT.Class::Normal);
+      //BEDAV-GH 04.09.15..
+      //Field_LT.SETFILTER(Type,'%1|%2',Field_LT.Type::Code,Field_LT.Type::Text);
+      Field_LT.SETFILTER(Type,'%1|%2|%3|%4|%5',Field_LT.Type::Code,Field_LT.Type::Text,Field_LT.Type::Integer,Field_LT.Type::BigInteger,Field_LT.Type::Option,Field_LT.Type::Decimal);
+      //..BEDAV-GH 04.09.15
+      Field_LT.SETRANGE(TableNo,"Table No.");
+      Field_LT.FILTERGROUP(0);
+      Field_LT.TableNo := "Table No.";
+      IF (Text_P = '') OR NOT EVALUATE(Field_LT."No.",Text_P) THEN
+        IF EVALUATE(Field_LT."No.",OldValue_P) THEN;
+      IF PAGE.RUNMODAL(PAGE::"Extended Field List",Field_LT) = ACTION::LookupOK THEN BEGIN
+        Text_P := FORMAT(Field_LT."No.");
+        EXIT(TRUE);
+      END;
+      //..BEDAV-GH 10.08.2015
+    END;
+
+    PROCEDURE MoveUp@1117300000();
+    VAR
+      MasterDataSubstitution_LT@1117300000 : Record 5407624;
+    BEGIN
+      //BEDAV-GH 01.10.15..
+      MasterDataSubstitution_LT.RESET;
+      MasterDataSubstitution_LT.COPY(Rec);
+      IF MasterDataSubstitution_LT.FIND('<') THEN BEGIN
+        "Sequence No." := MasterDataSubstitution_LT."Sequence No." - 1;
+        MODIFY(TRUE);
+        CurrPage.UPDATE(FALSE);
+      END;
+      //..BEDAV-GH 01.10.15
+    END;
+
+    PROCEDURE MoveDown@1117300001();
+    VAR
+      MasterDataSubstitution_LT@1117300000 : Record 5407624;
+    BEGIN
+      //BEDAV-GH 01.10.15..
+      MasterDataSubstitution_LT.RESET;
+      MasterDataSubstitution_LT.COPY(Rec);
+      IF MasterDataSubstitution_LT.FIND('>') THEN BEGIN
+        "Sequence No." := MasterDataSubstitution_LT."Sequence No." + 1;
+        MODIFY(TRUE);
+        CurrPage.UPDATE(FALSE);
+      END;
+      //..BEDAV-GH 01.10.15
+    END;
+
+    BEGIN
+    {
+      BEDAV 25.04.2012 : Änderung am "Copy Field(s) to..." und "Set Substitution Changes"-Button
+      BEDAV 01.10.2012 : Funktionalität von "Copy Field(s) to..." und "Set Substitution Changes"-Buttons nach Master Data Toolkit ausgelagert
+      BEDAV 15.10.2013 : "Copy Field(s) to..." entfernt
+    }
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=28.01.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15140;
+    Version List=NAVW110.00.00.15140,OPP10.00;
   }
   PROPERTIES
   {
@@ -388,6 +388,14 @@
                 PartType=System;
                 SystemPartID=Notes }
 
+    { 5157804;1;Part      ;
+                SubPageView=SORTING(Table Name,No.,Entry No.,Line No.)
+                            WHERE(Table Name=CONST(Customer));
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5157881;
+                ProviderID=29;
+                PartType=Page }
+
   }
   CODE
   {
@@ -407,6 +415,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  04.07.16   Views and Lists
+                      - New FactBox added
+      -----------------------------------------------------
+    }
     END.
   }
 }

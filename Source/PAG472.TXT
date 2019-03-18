@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,12 @@
     DataCaptionFields=VAT Bus. Posting Group,VAT Prod. Posting Group;
     PageType=List;
     CardPageID=VAT Posting Setup Card;
+    OnOpenPage=BEGIN
+                 // gbedv TAX ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv TAX ------------------------------------------------- END
+               END;
+
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -119,6 +125,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Reverse Chrg. VAT Acc." }
 
+    { 5157802;2;Field     ;
+                SourceExpr="Income Date VAT Post. Grp.";
+                Visible=OPplusTaxEnabled;
+                Enabled=OPplusTaxEnabled }
+
     { 45  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, in das die Beträge der unrealisierten Erwerbsbesteuerung gebucht werden sollen.;
                            ENU=Specifies the number of the general ledger account to post amounts for unrealized reverse charge VAT to.];
@@ -183,8 +194,33 @@
   {
     VAR
       CopyVATPostingSetup@1001 : Report 85;
+      "+++OPplus+++"@5157805 : Integer;
+      OPplusTAXEnabled@5157804 : Boolean INDATASET;
+
+    PROCEDURE "++++OPplus++++"@5157802();
+    BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+    END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

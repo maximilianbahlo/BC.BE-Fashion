@@ -2,33 +2,47 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.02,WHS;
   }
   PROPERTIES
   {
     DataCaptionFields=Location Code,Zone Code,Code;
-    OnInsert=BEGIN
-               GetLocation("Location Code");
-               IF Location."Directed Put-away and Pick" THEN BEGIN
-                 TESTFIELD("Zone Code");
-                 TESTFIELD("Bin Type Code");
-               END ELSE BEGIN
-                 TESTFIELD("Zone Code",'');
-                 TESTFIELD("Bin Type Code",'');
-               END;
+    OnInsert=VAR
+               "-----FN WHS-----"@5232651 : Integer;
+               WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
+             BEGIN
+               // Fashion WHS...
+               TESTFIELD("Location Code");
+               TESTFIELD(Code);
+
+               // !!Auskommentierung, da Zonen auch ohne gesteuerte Ein- & Umlagerung verwendet werden sollen
+               // GetLocation("Location Code");
+               // IF Location."Directed Put-away and Pick" THEN BEGIN
+                 // TESTFIELD("Zone Code");
+                 // TESTFIELD("Bin Type Code");
+               // END ELSE BEGIN
+                 // TESTFIELD("Zone Code",'');
+                 // TESTFIELD("Bin Type Code",'');
+               // END;
+
+               WHSGoodDataMgt_LC.CheckBinCodeUnique(Rec);
+               // ...Fashion WHS
              END;
 
     OnModify=BEGIN
-               GetLocation("Location Code");
-               IF Location."Directed Put-away and Pick" THEN BEGIN
-                 TESTFIELD("Zone Code");
-                 TESTFIELD("Bin Type Code");
-               END ELSE BEGIN
-                 TESTFIELD("Zone Code",'');
-                 TESTFIELD("Bin Type Code",'');
-               END;
+               // Fashion WHS...
+               // !!Auskommentierung, da Zonen auch ohne gesteuerte Ein- & Umlagerung verwendet werden sollen
+               // GetLocation("Location Code");
+               // IF Location."Directed Put-away and Pick" THEN BEGIN
+                 // TESTFIELD("Zone Code");
+                 // TESTFIELD("Bin Type Code");
+               // END ELSE BEGIN
+                 // TESTFIELD("Zone Code",'');
+                 // TESTFIELD("Bin Type Code",'');
+               // END;
+               // ...Fashion WHS
              END;
 
     OnDelete=VAR
@@ -68,22 +82,39 @@
                                                               ENU=Location Code];
                                                    NotBlank=Yes;
                                                    Editable=No }
-    { 2   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+    { 2   ;   ;Code                ;Code20        ;OnValidate=VAR
+                                                                "-----FN WHS-----"@5232651 : Integer;
+                                                                WHSGoodDataMgt_LC@5232650 : Codeunit 5232650;
+                                                              BEGIN
+                                                                // Fashion WHS...
+                                                                WHSGoodDataMgt_LC.CreateBinDescription(Rec);
+                                                                // ...Fashion WHS
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 3   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 4   ;   ;Zone Code           ;Code10        ;TableRelation=Zone.Code WHERE (Location Code=FIELD(Location Code));
                                                    OnValidate=BEGIN
-                                                                IF "Zone Code" <> xRec."Zone Code" THEN BEGIN
-                                                                  CheckEmptyBin(Text007);
-                                                                  IF Code = '' THEN
-                                                                    SetUpNewLine;
-                                                                  BinContent.RESET;
-                                                                  BinContent.SETRANGE("Location Code","Location Code");
-                                                                  BinContent.SETRANGE("Bin Code",Code);
-                                                                  BinContent.MODIFYALL("Zone Code","Zone Code");
+                                                                // Fashion WHS...
+                                                                IF Code <> '' THEN BEGIN
+                                                                // ...Fashion WHS
+
+                                                                  IF "Zone Code" <> xRec."Zone Code" THEN BEGIN
+                                                                    CheckEmptyBin(Text007);
+                                                                    IF Code = '' THEN
+                                                                      SetUpNewLine;
+                                                                    BinContent.RESET;
+                                                                    BinContent.SETRANGE("Location Code","Location Code");
+                                                                    BinContent.SETRANGE("Bin Code",Code);
+                                                                    BinContent.MODIFYALL("Zone Code","Zone Code");
+                                                                  END;
+
+                                                                // Fashion WHS...
                                                                 END;
+                                                                // ...Fashion WHS
                                                               END;
 
                                                    CaptionML=[DEU=Zonencode;
@@ -98,7 +129,13 @@
     { 10  ;   ;Bin Type Code       ;Code10        ;TableRelation="Bin Type";
                                                    OnValidate=BEGIN
                                                                 IF "Bin Type Code" <> xRec."Bin Type Code" THEN BEGIN
-                                                                  CheckEmptyBin(Text007);
+
+                                                                  // Fashion WHS...
+                                                                  IF ("Location Code" <> '') AND (Code <> '') THEN
+                                                                  // ...Fashion WHS
+
+                                                                    CheckEmptyBin(Text007);
+
                                                                   BinContent.RESET;
                                                                   BinContent.SETRANGE("Location Code","Location Code");
                                                                   BinContent.SETRANGE("Bin Code",Code);
@@ -111,7 +148,12 @@
     { 11  ;   ;Warehouse Class Code;Code10        ;TableRelation="Warehouse Class";
                                                    OnValidate=BEGIN
                                                                 IF "Warehouse Class Code" <> xRec."Warehouse Class Code" THEN BEGIN
-                                                                  CheckEmptyBin(Text007);
+
+                                                                  // Fashion WHS...
+                                                                  IF ("Location Code" <> '') AND (Code <> '') THEN
+                                                                  // ...Fashion WHS
+
+                                                                    CheckEmptyBin(Text007);
                                                                   BinContent.RESET;
                                                                   BinContent.SETRANGE("Location Code","Location Code");
                                                                   BinContent.SETRANGE("Bin Code",Code);
@@ -219,6 +261,64 @@
 
                                                    CaptionML=[DEU=Dediziert;
                                                               ENU=Dedicated] }
+    { 5232650;;Bin Level 1         ;Code10        ;CaptionML=[DEU=Stellplatz Gruppierung 1 (Bezirk);
+                                                              ENU=Bin Level 1 (Area)];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232651;;Bin Level 2         ;Code10        ;CaptionML=[DEU=Stellplatz Gruppierung 2 (Gasse);
+                                                              ENU=Level 2 (Street)];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232652;;Bin Level 3         ;Code10        ;CaptionML=[DEU=Stellplatz Gruppierung 3 (Zeile);
+                                                              ENU=Level 3 (House)];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232653;;Bin Level 4         ;Code10        ;CaptionML=[DEU=Stellplatz Gruppierung 4 (Ebene);
+                                                              ENU=Level 4 (Floor)];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232654;;Bin Level 5         ;Code10        ;CaptionML=[DEU=Stellplatz Gruppierung 5 (Wohnung);
+                                                              ENU=Level 5 (Flat)];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232655;;Bin Level 6         ;Code10        ;CaptionML=[DEU=Stellplatz Gruppierung 6;
+                                                              ENU=Level 6];
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232660;;Zone Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Zone.Description WHERE (Location Code=FIELD(Location Code),
+                                                                                              Code=FIELD(Zone Code)));
+                                                   CaptionML=[DEU=Zone Beschreibung;
+                                                              ENU=Zone Description];
+                                                   Description=FN WHS, BEDAV USC 22.09.15 Text30 => Text50;
+                                                   Editable=No }
+    { 5232670;;Last Phys. Inv. Date;Date          ;CaptionML=[DEU=Letztes Inventurdatum;
+                                                              ENU=Last Phys. Inv. Date];
+                                                   Description=FN WHS }
+    { 5232671;;Last Phys. Inv. User;Code50        ;TableRelation="Warehouse Employee"."User ID";
+                                                   CaptionML=[DEU=Letzte Inventur durch;
+                                                              ENU=Last Phys. Inv. User];
+                                                   Description=FN WHS }
+    { 5232672;;Last Phys. Inv. Time;Time          ;CaptionML=[DEU=Letztes Inventurzeit;
+                                                              ENU=Last Phys. Inv. Time];
+                                                   Description=FN WHS }
+    { 5232673;;No. of Bin Contents ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Bin Content" WHERE (Location Code=FIELD(Location Code),
+                                                                                          Bin Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl SKUs auf dem Stellplatz;
+                                                              ENU=No. of Bin Contents];
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
+    { 5232674;;No. of Whse. Shpt. Doc. ass.;Integer;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Count("Warehouse Shipment Header" WHERE (Location Code=FIELD(Location Code),
+                                                                                                        2 Step Multip. Pick From Bin=FIELD(Code)));
+                                                   CaptionML=[DEU=Anzahl WA's 2 Stufiges Multipicking zugeordnet;
+                                                              ENU=No. of Whse. Shpt. Doc. ass.];
+                                                   BlankZero=Yes;
+                                                   Description=FN WHS;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -251,7 +351,11 @@
     PROCEDURE SetUpNewLine@8();
     BEGIN
       GetLocation("Location Code");
-      IF Location."Directed Put-away and Pick" THEN
+
+      // Fashion WHS...
+      // IF Location."Directed Put-away and Pick" THEN
+      // ...Fashion WHS
+
         IF GetZone("Location Code","Zone Code") THEN BEGIN
           "Bin Type Code" := Zone."Bin Type Code";
           "Warehouse Class Code" := Zone."Warehouse Class Code";
@@ -552,7 +656,35 @@
         Location.GET(LocationCode);
     END;
 
+    LOCAL PROCEDURE "###FASHION###"@5079201();
     BEGIN
+    END;
+
+    LOCAL PROCEDURE "----WHS-----"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE SetInventoryDataOnBin_FN@1117300006(LocationCode_P@1117300000 : Code[10];BinCode_P@1117300001 : Code[20];InventoryDate_P@1117300002 : Date;InventoryTime_P@1117300003 : Time;InventoryUser_P@1117300004 : Text[30]);
+    VAR
+      Bin_LT@1117300005 : Record 7354;
+    BEGIN
+      // Fashion FL 05.04.16...
+      IF NOT Bin_LT.GET(LocationCode_P,BinCode_P) THEN
+        EXIT;
+
+      Bin_LT.VALIDATE("Last Phys. Inv. Date",InventoryDate_P);
+      Bin_LT.VALIDATE("Last Phys. Inv. Time",InventoryTime_P);
+      Bin_LT.VALIDATE("Last Phys. Inv. User",InventoryUser_P);
+      Bin_LT.MODIFY;
+      // ...Fashion FL 05.04.16
+    END;
+
+    BEGIN
+    {
+      Fashion WHS
+
+      Fashion FL 05.04.16 Fkt. SetInventoryDataOnBin
+    }
     END.
   }
 }

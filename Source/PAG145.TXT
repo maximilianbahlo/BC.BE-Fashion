@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.02;
   }
   PROPERTIES
   {
@@ -125,14 +125,12 @@
     { 25  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
                            ENU=Specifies the postal code of the address.];
-                SourceExpr="Buy-from Post Code";
-                Visible=FALSE }
+                SourceExpr="Buy-from Post Code" }
 
     { 21  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
                            ENU=Specifies the country/region code of the address.];
-                SourceExpr="Buy-from Country/Region Code";
-                Visible=FALSE }
+                SourceExpr="Buy-from Country/Region Code" }
 
     { 33  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Kontaktperson beim Kreditor an, der die Artikel geliefert hat.;
@@ -249,8 +247,37 @@
     { 1102601003;2;Field  ;
                 ToolTipML=[DEU=Gibt den Lieferbedingungscode für diesen Wareneingang an.;
                            ENU=Specifies the code used to find the shipment method for this receipt.];
-                SourceExpr="Shipment Method Code";
-                Visible=FALSE }
+                SourceExpr="Shipment Method Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Payment Terms Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Payment Terms Description" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Payment Method Description" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Payment Discount %" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Received Not Invoiced" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Currency Factor" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Amount }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -272,6 +299,11 @@
       IsOfficeAddin@1000 : Boolean;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+    }
     END.
   }
 }

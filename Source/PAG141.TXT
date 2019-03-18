@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN7.04,PROV;
   }
   PROPERTIES
   {
@@ -91,6 +91,16 @@
                                  ShowDocumentLineTracking;
                                END;
                                 }
+      { 5079201 ;2   ;Action    ;
+                      Name=DocCommissionLines;
+                      CaptionML=[DEU=Provisionszeilen;
+                                 ENU=Commission Lines];
+                      Description=FN PROV;
+                      RunObject=Page 5232632;
+                      RunPageLink=Type=CONST(Purchase),
+                                  Posted Document No.=FIELD(Document No.),
+                                  Posted Document Line No.=FIELD(Line No.);
+                      RunPageMode=View }
     }
   }
   CONTROLS
@@ -112,6 +122,10 @@
                            ENU=Specifies an item number that identifies the item or a general ledger account number that identifies the general ledger account used when posting the line.];
                 ApplicationArea=#All;
                 SourceExpr="No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="No. 2";
+                Visible=FALSE }
 
     { 66  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die verbundene Artikelnummer an. Wenn Sie einen Querverweis zwischen Ihrer Artikelnummer und der Ihres Kreditors oder Debitors angeben, ersetzt diese Nummer die Standardartikelnummer, wenn Sie die Nummer des Querverweises auf einem Verkaufs- oder Einkaufsbeleg angeben.;
@@ -141,6 +155,18 @@
                 ToolTipML=[DEU=Gibt einen Code an, der erklärt, warum der Artikel zurückgesendet wird.;
                            ENU=Specifies a code that explains why the item is returned.];
                 SourceExpr="Return Reason Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikels in der Gutschriftzeile an.;
@@ -371,6 +397,9 @@
     END;
 
     BEGIN
+    {
+      Fashion PROV
+    }
     END.
   }
 }

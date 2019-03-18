@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=28.12.14;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW18.00,FN7.00;
   }
   PROPERTIES
   {
@@ -41,9 +41,10 @@
                                                    Editable=No }
     { 4   ;   ;Source Document     ;Option        ;CaptionML=[DEU=Herkunftsbeleg;
                                                               ENU=Source Document];
-                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,FA-Istmeldung,Serviceauftrag,,,,,,,Verbrauch für Montage,Montageauftrag;
-                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order];
-                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order;
+                                                   OptionCaptionML=[DEU=,Auftrag,,,Verkaufsreklamation,Bestellung,,,Einkaufsreklamation,Eingeh. Umlagerung,Ausgeh. Umlagerung,FA-Verbrauch,FA-Istmeldung,Serviceauftrag,,,,,,,Verbrauch für Montage,Montageauftrag,,,,,Avis;
+                                                                    ENU=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice];
+                                                   OptionString=,Sales Order,,,Sales Return Order,Purchase Order,,,Purchase Return Order,Inbound Transfer,Outbound Transfer,Prod. Consumption,Prod. Output,Service Order,,,,,,,Assembly Consumption,Assembly Order,,,,,Advice;
+                                                   Description=FN Option "Advice" added;
                                                    Editable=No }
     { 5   ;   ;Document Status     ;Option        ;CaptionML=[DEU=Belegstatus;
                                                               ENU=Document Status];
@@ -105,6 +106,10 @@
                                                    Editable=No }
     { 41  ;   ;Completely Handled  ;Boolean       ;CaptionML=[DEU=Vollständig durchgeführt;
                                                               ENU=Completely Handled] }
+    { 5079294;;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code];
+                                                   Description=FN }
   }
   KEYS
   {

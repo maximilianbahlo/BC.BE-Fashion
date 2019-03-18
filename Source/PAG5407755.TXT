@@ -1,0 +1,203 @@
+﻿OBJECT Page 5407755 EDI Error Codes Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Fehlercode Einrichtung;
+               ENU=EDI Error Codes Setup];
+    SourceTable=Table5407704;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71521;1  ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 71508;2  ;Field     ;
+                SourceExpr="Default Error Code" }
+
+    { 71511;2  ;Field     ;
+                SourceExpr="No Process" }
+
+    { 71522;2  ;Field     ;
+                SourceExpr="EAN not Valid" }
+
+    { 71523;2  ;Field     ;
+                SourceExpr="No Internal Participant" }
+
+    { 71512;2  ;Field     ;
+                SourceExpr="No EDI Partner" }
+
+    { 71524;2  ;Field     ;
+                SourceExpr="Error in Lines" }
+
+    { 71509;2  ;Field     ;
+                SourceExpr="EAN Not Existing" }
+
+    { 71510;2  ;Field     ;
+                SourceExpr="Order Quantity not Valid" }
+
+    { 71529;2  ;Field     ;
+                SourceExpr="No Process EDI Partner" }
+
+    { 71538;2  ;Field     ;
+                SourceExpr="Model Status" }
+
+    { 71553;2  ;Field     ;
+                SourceExpr="Document Copy" }
+
+    { 71501;1  ;Group     ;
+                Name=IN PRICAT;
+                GroupType=Group }
+
+    { 71526;2  ;Field     ;
+                SourceExpr="IN PRICAT No Colours" }
+
+    { 71527;2  ;Field     ;
+                SourceExpr="IN PRICAT No Vendor Item Descr" }
+
+    { 71528;2  ;Field     ;
+                SourceExpr="IN PRICAT No Vendor Item No." }
+
+    { 71513;2  ;Field     ;
+                SourceExpr="IN PRICAT No Colour Conversion" }
+
+    { 71514;2  ;Field     ;
+                SourceExpr="IN PRICAT No Item C Conversion" }
+
+    { 71515;2  ;Field     ;
+                SourceExpr="IN PRICAT No Size Conversion" }
+
+    { 71516;2  ;Field     ;
+                SourceExpr="IN PRICAT No Season Conversion" }
+
+    { 71517;2  ;Field     ;
+                SourceExpr="IN PRICAT No Brand Conversion" }
+
+    { 71518;2  ;Field     ;
+                SourceExpr="IN PRICAT EAN Diff. V. Item No" }
+
+    { 71519;2  ;Field     ;
+                SourceExpr="IN PRICAT No Purchase Price" }
+
+    { 71520;2  ;Field     ;
+                SourceExpr="IN PRICAT No Gr. Sales Price" }
+
+    { 71536;2  ;Field     ;
+                SourceExpr="IN PRICAT No Tariff Number" }
+
+    { 71537;2  ;Field     ;
+                SourceExpr="IN PRICAT Item Variant Exist." }
+
+    { 71502;1  ;Group     ;
+                Name=IN ORDRSP;
+                GroupType=Group }
+
+    { 71506;2  ;Field     ;
+                SourceExpr="IN ORDRSP Currency Not Valid" }
+
+    { 71507;2  ;Field     ;
+                SourceExpr="IN ORDRSP Date not valid" }
+
+    { 71525;2  ;Field     ;
+                SourceExpr="IN ORDRSP Ship. Date not Valid" }
+
+    { 71534;2  ;Field     ;
+                SourceExpr="IN ORDRSP Net Price not valid" }
+
+    { 71535;2  ;Field     ;
+                SourceExpr="IN ORDRSP Sug. Ret. Pri. nVali" }
+
+    { 71503;1  ;Group     ;
+                Name=IN DESADV;
+                GroupType=Group }
+
+    { 71530;2  ;Field     ;
+                SourceExpr="IN DESADV Del. Rcpt. Date nVal" }
+
+    { 71531;2  ;Field     ;
+                SourceExpr="IN DESADV Existing Whse. Rcpt." }
+
+    { 71532;2  ;Field     ;
+                SourceExpr="IN DESADV Existing Po.Wh.Rcpt." }
+
+    { 71533;2  ;Field     ;
+                SourceExpr="IN DESADV Order Date nVali" }
+
+    { 71504;1  ;Group     ;
+                Name=IN SLSRPT;
+                GroupType=Group }
+
+    { 71546;2  ;Field     ;
+                SourceExpr="IN SLSRPT S. Pd. Start n. val." }
+
+    { 71549;2  ;Field     ;
+                SourceExpr="IN SLSRPT S. Pd. End n. val." }
+
+    { 71550;2  ;Field     ;
+                SourceExpr="IN SLSRPT Curr. Code n. val." }
+
+    { 71551;2  ;Field     ;
+                SourceExpr="IN SLSRPT Sales Quty n. val." }
+
+    { 71552;2  ;Field     ;
+                SourceExpr="IN SLSRPT R. Gr. S. Pr n. val." }
+
+    { 71505;1  ;Group     ;
+                Name=IN INVRPT;
+                GroupType=Group }
+
+    { 71539;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid ID Receiver" }
+
+    { 71540;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Doc. Type" }
+
+    { 71541;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Ph. In. Dat" }
+
+    { 71542;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Ph. In. Loc" }
+
+    { 71548;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Ph. In. Qty" }
+
+    { 71543;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Tr. Se. Loc" }
+
+    { 71544;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Tr. Re. Loc" }
+
+    { 71545;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Tr. Date" }
+
+    { 71547;2  ;Field     ;
+                SourceExpr="IN INVRPT No Valid Tr. Qty" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

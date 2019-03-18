@@ -1,0 +1,128 @@
+﻿OBJECT Table 5079395 Keep in Stock Quantities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,NOS;
+  }
+  PROPERTIES
+  {
+    OnInsert=VAR
+               Item_LT@5079201 : Record 27;
+               ItemVariant_LT@5079200 : Record 5401;
+             BEGIN
+               TESTFIELD("Item No.");
+               Item_LT.GET("Item No.");
+
+               TESTFIELD("Location Code");
+
+               IF Item_LT."Ident Numbers Type" <> Item_LT."Ident Numbers Type"::Default THEN BEGIN
+                 TESTFIELD("Variant Code");
+                 IF ItemVariant_LT.GET("Item No.","Variant Code") THEN BEGIN
+                   Colour := ItemVariant_LT.Colour;
+                   Size := ItemVariant_LT.Size;
+                   "Size Run" := ItemVariant_LT."Size Run";
+                 END;
+               END;
+             END;
+
+    OnModify=VAR
+               Item_LT@5079200 : Record 27;
+             BEGIN
+               TESTFIELD("Item No.");
+               Item_LT.GET("Item No.");
+               TESTFIELD("Variant Code");
+               TESTFIELD("Location Code");
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Sollbestand;
+               ENU=Keep in Stock Quantities];
+    LookupPageID=Page5079409;
+    DrillDownPageID=Page5079409;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@5079200 : Record 27;
+                                                              BEGIN
+                                                                // BEDAV USC 18.06.14..
+                                                                IF Item_LT.GET("Item No.") THEN
+                                                                  VALIDATE("Unit of Measure",Item_LT."Base Unit of Measure");
+                                                                // ..BEDAV USC 18.06.14
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=VAR
+                                                                ItemVariant_LT@5079200 : Record 5401;
+                                                              BEGIN
+                                                                // BEDAV USC 18.06.14..
+                                                                IF ItemVariant_LT.GET("Item No.","Variant Code") THEN BEGIN
+                                                                  VALIDATE("Size Run",ItemVariant_LT."Size Run");
+                                                                  VALIDATE(Size,ItemVariant_LT.Size);
+                                                                  VALIDATE(Colour,ItemVariant_LT.Colour);
+                                                                END;
+                                                                // ..BEDAV USC 18.06.14
+                                                              END;
+
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 3   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 4   ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 5   ;   ;Ending Date         ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date] }
+    { 10  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 11  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 12  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 29.10.15 Code10 => Code35 }
+    { 50  ;   ;Keep in Stock Quantity;Decimal     ;CaptionML=[DEU=Sollmenge;
+                                                              ENU=Keep in Stock Quantity];
+                                                   DecimalPlaces=0:3;
+                                                   BlankZero=Yes }
+    { 59  ;   ;Unit of Measure     ;Code10        ;CaptionML=[DEU=Mengeneinheit;
+                                                              ENU=Unit of Measure] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Variant Code,Location Code,Starting Date;
+                                                   Clustered=Yes }
+    {    ;Item No.,Colour,Location Code            }
+    {    ;Variant Code,Item No.                    }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300001 : TextConst 'DEU=Umbenennen ist nicht möglich.;ENU=Rename is not allowed.';
+
+    BEGIN
+    {
+      Fashion NOS
+
+      BEDAV USC 18.06.14 OnValidate-Trigger von Item No. und Variant Code
+      BEDAV USC 05.03.14 globale Variablen auf lokal geändert
+                         OnInsert-Trigger überarbeitet
+      BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

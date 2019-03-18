@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00,FN7.05,INV;
   }
   PROPERTIES
   {
@@ -76,6 +76,9 @@
                 ToolTipML=[DEU=Enthält die Artikelnummer der Tabelle "Inventurauftragszeile".;
                            ENU=Contains the Item No. of the table physical inventory order line.];
                 SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Enthält den Variantencode der Tabelle "Inventurauftragszeile".;
@@ -227,6 +230,9 @@
     END;
 
     BEGIN
+    {
+        Fashion INV
+    }
     END.
   }
 }

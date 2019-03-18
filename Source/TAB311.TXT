@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN7.05;
   }
   PROPERTIES
   {
@@ -213,7 +213,8 @@
                                                               ENU=Block ship. when neg. invent.] }
     { 5005130;;Arch. Orders and Ret. Orders;Boolean;
                                                    CaptionML=[DEU=Arch. Aufträge und Reklamationen;
-                                                              ENU=Arch. Orders and Ret. Orders] }
+                                                              ENU=Arch. Orders and Ret. Orders];
+                                                   Description=FN BEDAV USC Caption Orders = Aufträge }
     { 5005132;;Archiving Sales Quote;Option       ;CaptionML=[DEU=Angebot archivieren;
                                                               ENU=Archiving Sales Quote];
                                                    OptionCaptionML=[DEU=Niemals,Auf Nachfrage,Immer;

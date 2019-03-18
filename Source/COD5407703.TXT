@@ -1,0 +1,28 @@
+﻿OBJECT Codeunit 5407703 CZ 3
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@71500 : TextConst 'DEU=Nachrichtentyp nicht erlaubt.;ENU=Message Type not allowed.';
+            EDISetup_LT@71501 : Record 5079440;
+            EDIMgt_LC@71502 : Codeunit 5079459;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SourceType_G@71503 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

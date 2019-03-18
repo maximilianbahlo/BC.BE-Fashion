@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN9.02,NOT;
   }
   PROPERTIES
   {
@@ -324,6 +324,29 @@
                 Importance=Promoted;
                 Editable="Recurring Job" = TRUE }
 
+    { 5079208;2;Field     ;
+                SourceExpr="No. of Seconds between Runs" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Next Start Calculation" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Delete Date Formular Job Q. L." }
+
+    { 5079206;1;Group     ;
+                CaptionML=[DEU=Benachrichtigung;
+                           ENU=Notification];
+                GroupType=Group }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Error Notification" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Notify On Success" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Success Notification" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -349,6 +372,9 @@
     END;
 
     BEGIN
+    {
+      Fashion NOT Benachrichtigung
+    }
     END.
   }
 }

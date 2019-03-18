@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN7.00;
   }
   PROPERTIES
   {
@@ -15,6 +15,9 @@
                   SalesSetup.GET;
                   CopyDocMgt.SetProperties(
                     IncludeHeader,RecalculateLines,FALSE,FALSE,FALSE,SalesSetup."Exact Cost Reversing Mandatory",FALSE);
+
+                  CopyDocMgt.SetCopyOnlyHeader_FN(CopyOnlyHeader_G);  // Fashion
+
                   CopyDocMgt.SetArchDocVal(DocNoOccurrence,DocVersionNo);
                   CopyDocMgt.CopySalesDoc(DocType,DocNo,SalesHeader)
                 END;
@@ -180,6 +183,19 @@
                              END;
                               }
 
+      { 5079200;2;Field     ;
+                  Name=OnlyDocHeader;
+                  CaptionML=[DEU=Nur Belegkopf;
+                             ENU=Only Document Header];
+                  SourceExpr=CopyOnlyHeader_G;
+                  OnValidate=BEGIN
+                               // Fashion...
+                               IF CopyOnlyHeader_G THEN
+                                 IncludeHeader := TRUE;
+                               // ...Fashion
+                             END;
+                              }
+
     }
   }
   LABELS
@@ -207,6 +223,7 @@
       FromArchSalesHeader@1140000 : Record 5107;
       DocNoOccurrence@1140001 : Integer;
       DocVersionNo@1140002 : Integer;
+      CopyOnlyHeader_G@1119402000 : Boolean;
 
     PROCEDURE SetSalesHeader@2(VAR NewSalesHeader@1000 : Record 36);
     BEGIN
@@ -289,6 +306,11 @@
           [SalesHeader."Document Type"::"Return Order",SalesHeader."Document Type"::"Credit Memo"])) AND
         (SalesHeader."Bill-to Customer No." IN [FromSalesHeader."Bill-to Customer No.",'']);
       ValidateIncludeHeader;
+
+      // Fashion...
+      IF CopyOnlyHeader_G THEN
+        IncludeHeader := TRUE;
+      // ...Fashion
     END;
 
     LOCAL PROCEDURE LookupDocNo@3();

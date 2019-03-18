@@ -1,0 +1,289 @@
+﻿OBJECT Report 5079351 Calculate Stockt. Depreciation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Berechne Inv.-Abschreibung;
+               ENU=Calculate Stockt. Depreciation];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 1648;    ;DataItem;StocktakingDepreciation;
+               DataItemTable=Table5079350;
+               DataItemTableView=SORTING(No.);
+               OnAfterGetRecord=BEGIN
+                                  TESTFIELD("Stocktaking Date");
+                                  TESTFIELD(Status,Status::Prepared);
+
+                                  Status := Status::Calculated;
+                                  MODIFY;
+                                END;
+
+               ReqFilterFields=No. }
+
+    { 7702;1   ;DataItem;StocktDeprItemCategory;
+               DataItemTable=Table5079352;
+               DataItemTableView=SORTING(No.,Stocktaking Date,Item Category Code);
+               OnPreDataItem=BEGIN
+                               Window_G.OPEN(Text5079200_G);
+
+                               Total_G := COUNT;
+                               CLEAR(Total_i_G);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  ItemCat_GT.GET("Item Category Code");
+                                END;
+
+               DataItemLink=No.=FIELD(No.),
+                            Stocktaking Date=FIELD(Stocktaking Date) }
+
+    { 9590;2   ;DataItem;ItemLedgerEntryTab  ;
+               DataItemTable=Table32;
+               DataItemTableView=SORTING(Entry No.);
+               OnPreDataItem=BEGIN
+                               IF StocktakingDepreciation."Calculation Base" = StocktakingDepreciation."Calculation Base" :: "Phys. Inventory Ledger Entry"
+                               THEN
+                                 CurrReport.BREAK;
+
+                               Total_i_G := Total_i_G+ 1;
+                               Window_G.UPDATE(12,ROUND(Total_i_G / Total_G * 10000,1));
+
+                               CASE StocktakingDepreciation."Calculation Base" OF
+                                 StocktakingDepreciation."Calculation Base" :: "Current Inventory": BEGIN
+                                   RESET;
+                                   SETCURRENTKEY("Entry Type","Item Category Code",Open,"Location Code");
+                                   SETRANGE("Item Category Code",StocktDeprItemCategory."Item Category Code");
+                                   SETRANGE(Open,TRUE);
+                                   TotalLines_G := COUNT;
+                                 END;
+                                 StocktakingDepreciation."Calculation Base" :: "Inventory at Stocktaking Date": BEGIN
+                                   RESET;
+                                   SETCURRENTKEY("Item Category Code","Posting Date");
+                                   SETRANGE("Item Category Code",StocktDeprItemCategory."Item Category Code");
+                                   SETFILTER("Posting Date",'..%1',CALCDATE(Text5079201_G,StocktakingDepreciation."Stocktaking Date"));
+                                   TotalLines_G := COUNT;
+                                 END;
+                               END;
+                               CLEAR(Count_G);
+                               IF TotalLines_G = 0 THEN
+                                 TotalLines_G := 1;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  QuantBuffer_L@1117300006 : Decimal;
+                                  AgeGroup_LT@1117300001 : Record 5079346;
+                                  AgeGroupOrSeason_L@1117300002 : Code[10];
+                                  Reduction_L@1117300003 : Decimal;
+                                  Item_LT@1117300007 : Record 27;
+                                BEGIN
+                                  Count_G := Count_G + 1;
+                                  Window_G.UPDATE(1,Season);
+                                  Window_G.UPDATE(2,"Item Category Code");
+                                  Window_G.UPDATE(3,"Item No.");
+                                  Window_G.UPDATE(5,Colour);
+                                  Window_G.UPDATE(6,"Size Run");
+                                  Window_G.UPDATE(7,Size);
+                                  Window_G.UPDATE(8,"Location Code");
+                                  IF "Lot No." <> '0' THEN
+                                    Window_G.UPDATE(10,"Lot No.")
+                                  ELSE
+                                    Window_G.UPDATE(10,"EAN-Code");
+                                  Window_G.UPDATE(11,ROUND(Count_G / TotalLines_G * 10000,1));
+
+                                  QuantBuffer_L := 0;
+                                  ActualPrice_G := 0;
+                                  CALCFIELDS("Cost Amount (Actual)");
+                                  CASE StocktakingDepreciation."Calculation Base" OF
+                                    StocktakingDepreciation."Calculation Base" :: "Current Inventory": BEGIN
+                                      QuantBuffer_L := "Remaining Quantity";
+                                    END;
+                                    StocktakingDepreciation."Calculation Base" :: "Inventory at Stocktaking Date": BEGIN
+                                      QuantBuffer_L := Quantity;
+                                    END;
+                                  END;
+                                  IF Quantity <> 0 THEN
+                                    ActualPrice_G := "Cost Amount (Actual)" / Quantity;
+
+                                  AgeGroupOrSeason_L := '';
+                                  Reduction_L := 0;
+                                  IF StocktakingDepreciation."Depreciation Type" = StocktakingDepreciation."Depreciation Type"::"Age Group" THEN BEGIN
+                                    AgeGroup_LT.RESET;
+                                    AgeGroup_LT.SETFILTER("Start Date",'..%1',"Source Purchase Date");
+                                    AgeGroup_LT.SETFILTER("End Date",'%1..',"Source Purchase Date");
+                                    IF AgeGroup_LT.FIND('-') THEN
+                                      AgeGroupOrSeason_L := AgeGroup_LT.Code;
+
+                                    IF StocktakingItemCatSeason_GT.GET(StocktakingDepreciation."No.",StocktakingDepreciation."Stocktaking Date",
+                                      "Item Category Code",AgeGroup_LT.Code)
+                                    THEN
+                                      Reduction_L := StocktakingItemCatSeason_GT."Depreciation %";
+
+                                  END ELSE BEGIN
+                                    AgeGroupOrSeason_L := Season;
+                                    IF StocktakingItemCatSeason_GT.GET(StocktakingDepreciation."No.",StocktakingDepreciation."Stocktaking Date",
+                                      "Item Category Code",Season)
+                                    THEN
+                                      Reduction_L := StocktakingItemCatSeason_GT."Depreciation %";
+                                  END;
+
+                                  IF NOT StocktakingInventory_GT.GET(StocktakingDepreciation."No.",
+                                                     StocktakingDepreciation."Stocktaking Date",
+                                                     "Item No.",AgeGroupOrSeason_L)
+                                  THEN BEGIN
+                                    StocktakingInventory_GT.INIT;
+                                    StocktakingInventory_GT."No." := StocktakingDepreciation."No.";
+                                    StocktakingInventory_GT."Stocktaking Date" := StocktakingDepreciation."Stocktaking Date";
+                                    Item_LT.GET("Item No.");
+                                    StocktakingInventory_GT.Division := Item_LT.Division;
+                                    StocktakingInventory_GT."Item Category Code" := "Item Category Code";
+                                    StocktakingInventory_GT."Comparison Stocktaking" := StocktakingDepreciation."Comparison Stocktaking";
+                                    StocktakingInventory_GT."Item No." := "Item No.";
+
+                                    StocktakingInventory_GT."Valuation Price" := ActualPrice_G;
+                                    StocktakingInventory_GT.Quantity := QuantBuffer_L;
+                                    StocktakingInventory_GT."Season Age Group" := AgeGroupOrSeason_L;
+
+                                    StocktakingInventory_GT."Item Category Depreciation %" := Reduction_L;
+
+                                    StocktakingInventory_GT."Value before Depreciation" :=
+                                      StocktakingInventory_GT.Quantity * StocktakingInventory_GT."Valuation Price";
+                                    StocktakingInventory_GT.INSERT;
+                                  END ELSE BEGIN
+                                    StocktakingInventory_GT.Quantity := StocktakingInventory_GT.Quantity + QuantBuffer_L;
+                                    StocktakingInventory_GT."Value before Depreciation" :=
+                                       StocktakingInventory_GT."Value before Depreciation" + (ActualPrice_G * QuantBuffer_L);
+                                    IF StocktakingInventory_GT.Quantity <> 0 THEN
+                                      StocktakingInventory_GT."Valuation Price" :=
+                                        ROUND(StocktakingInventory_GT."Value before Depreciation" / StocktakingInventory_GT.Quantity)
+                                    ELSE
+                                      StocktakingInventory_GT."Valuation Price" := 0;
+                                  END;
+                                  StocktakingInventory_GT."Previous Stocktaking" := LastStockTaking_G;
+                                  StocktakingInventory_GT.VALIDATE(Quantity);
+                                  StocktakingInventory_GT.VALIDATE("Item Category Depreciation %");
+                                  StocktakingInventory_GT.VALIDATE("Fashion Risk %");
+                                  StocktakingInventory_GT.MODIFY;
+                                END;
+
+               DataItemLink=Item Category Code=FIELD(Item Category Code) }
+
+    { 3360;2   ;DataItem;                    ;
+               DataItemTable=Table281;
+               DataItemTableView=SORTING(Entry No.);
+               OnPreDataItem=BEGIN
+                               IF StocktakingDepreciation."Calculation Base" <> StocktakingDepreciation."Calculation Base" :: "Phys. Inventory Ledger Entry"
+                               THEN
+                                 CurrReport.BREAK;
+                               Total_i_G := Total_i_G+ 1;
+                               Window_G.UPDATE(12,ROUND(Total_i_G / Total_G * 10000,1));
+                               SETCURRENTKEY("Posting Date","Item Category Code");
+                               SETRANGE("Posting Date",StocktakingDepreciation."Stocktaking Date");
+                               SETRANGE("Item Category Code",StocktDeprItemCategory."Item Category Code");
+                               TotalLines_G := COUNT;
+                               CLEAR(Count_G);
+                               IF TotalLines_G = 0 THEN
+                                 TotalLines_G := 1;
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Count_G := Count_G + 1;
+                                  Window_G.UPDATE(1,Season);
+                                  Window_G.UPDATE(2,"Item Category Code");
+                                  Window_G.UPDATE(3,"Item No.");
+                                  Window_G.UPDATE(5,Colour);
+                                  Window_G.UPDATE(6,"Size Run");
+                                  Window_G.UPDATE(7,Size);
+                                  Window_G.UPDATE(8,"Location Code");
+                                  Window_G.UPDATE(10,"EAN-Code");
+                                  Window_G.UPDATE(11,ROUND(Count_G / TotalLines_G * 10000,1));
+
+                                  ActualPrice_G := "Unit Cost";
+
+                                  IF NOT StocktakingInventory_GT.GET(StocktakingDepreciation."No.",
+                                                     StocktakingDepreciation."Stocktaking Date",
+                                                     "Item No.",Season)
+                                  THEN BEGIN
+                                    StocktakingInventory_GT.INIT;
+                                    StocktakingInventory_GT."No." := StocktakingDepreciation."No.";
+                                    StocktakingInventory_GT."Stocktaking Date" := StocktakingDepreciation."Stocktaking Date";
+                                    StocktakingInventory_GT.Division := ItemCat_GT.Division;
+                                    StocktakingInventory_GT."Item Category Code" := StocktDeprItemCategory."Item Category Code";
+                                    StocktakingInventory_GT."Comparison Stocktaking" := StocktakingDepreciation."Comparison Stocktaking";
+                                    StocktakingInventory_GT."Item No." := "Item No.";
+                                    StocktakingInventory_GT.Quantity := "Qty. (Phys. Inventory)";
+                                    StocktakingInventory_GT."Valuation Price" := ActualPrice_G;
+                                    StocktakingInventory_GT."Season Age Group" := Season;
+                                    IF StocktakingItemCatSeason_GT.GET(StocktakingDepreciation."No.",StocktakingDepreciation."Stocktaking Date",
+                                      "Item Category Code",Season)
+                                    THEN
+                                      StocktakingInventory_GT."Item Category Depreciation %" := StocktakingItemCatSeason_GT."Depreciation %"
+                                    ELSE
+                                      StocktakingInventory_GT."Item Category Depreciation %" := 0;
+                                    StocktakingInventory_GT."Value before Depreciation" :=
+                                      StocktakingInventory_GT.Quantity * StocktakingInventory_GT."Valuation Price";
+                                    StocktakingInventory_GT.INSERT;
+                                  END ELSE BEGIN
+                                    StocktakingInventory_GT.Quantity := StocktakingInventory_GT.Quantity + "Qty. (Phys. Inventory)";
+                                    StocktakingInventory_GT."Value before Depreciation" :=
+                                       StocktakingInventory_GT."Value before Depreciation" + (ActualPrice_G * "Qty. (Phys. Inventory)");
+                                    IF StocktakingInventory_GT.Quantity <> 0 THEN
+                                      StocktakingInventory_GT."Valuation Price" :=
+                                        ROUND(StocktakingInventory_GT."Value before Depreciation" / StocktakingInventory_GT.Quantity)
+                                    ELSE
+                                      StocktakingInventory_GT."Valuation Price" := 0;
+                                  END;
+                                  StocktakingInventory_GT."Previous Stocktaking" := LastStockTaking_G;
+                                  StocktakingInventory_GT.VALIDATE(Quantity);
+                                  StocktakingInventory_GT.VALIDATE("Item Category Depreciation %");
+                                  StocktakingInventory_GT.VALIDATE("Fashion Risk %");
+                                  StocktakingInventory_GT.MODIFY;
+                                END;
+
+               DataItemLink=Item Category Code=FIELD(Item Category Code) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ItemCat_GT@1117300007 : Record 5722;
+      StocktakingItemCatSeason_GT@1000 : Record 5079351;
+      StocktakingInventory_GT@1001 : Record 5079353;
+      Window_G@1117300004 : Dialog;
+      LastStockTaking_G@1117300003 : Code[20];
+      ActualPrice_G@1003 : Decimal;
+      TotalLines_G@1006 : Decimal;
+      Total_G@1117300005 : Integer;
+      Total_i_G@1117300006 : Integer;
+      Count_G@1008 : Integer;
+      Text5079200_G@1117300000 : TextConst
+        'DEU=Errichte Inventur-Abschriften\            Warengruppe      #2########\             Filiale          #8########\            Saison           #1########\            Artikelnummer    #3########\             Material         #4########\             Farbe            #5########\             Größengang       #6########\             Größe            #7########\             Identnummer      #10##################\            @11@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\             @12@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@',
+        'ENU=Create Stockt. Depreciation\               Item Category    #2########\             Location      #8########\            Season          #1########\            Item No.            #3########\             Material         #4########\             Colour            #5########\             Size Run         #6########\             Size             #7########\             Identno.          #10##################\            @11@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\             @12@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@';
+      Text5079201_G@1117300008 : TextConst 'DEU=+1T;ENU=+1D';
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=02.12.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,FN9.02,SAL;
   }
   PROPERTIES
   {
@@ -12,6 +12,30 @@
                ENU=Payment Methods];
     SourceTable=Table289;
     PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157802 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157803 ;1   ;Action    ;
+                      Name=OPplus;
+                      ShortCutKey=Ctrl+S;
+                      CaptionML=[DEU=OPplu&s;
+                                 ENU=OPplu&s];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ExtendedDataEntry;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 OPPTriggerMgt@5157804 : Codeunit 5158001;
+                                 RecRef@5157805 : RecordRef;
+                               BEGIN
+                                 // gbedv OPP ------------------------------------------------- BEGIN
+                                 RecRef.GETTABLE(Rec);
+                                 OPPTriggerMgt.OnOpenOPplusPage(RecRef);
+                                 // gbedv OPP ------------------------------------------------- END
+                               END;
+                                }
+    }
   }
   CONTROLS
   {
@@ -44,6 +68,12 @@
                            ENU=Specifies the number of the balancing account that will be used in connection with this payment method.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Bal. Account No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Is COD" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="COD Bank Account" }
 
     { 3   ;2   ;Field     ;
                 ToolTipML=[DEU=Legt fest, ob die Zahlungsform für Lastschriften verwendet wird.;
@@ -87,6 +117,19 @@
   {
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+                      - New Action added
+      -----------------------------------------------------
+      Fashion SAL
+
+      BEDAV FL 01.04.16 Feld 5079201 "COD Bank Account"   --> Verwendung im Modul SAL --> Druck Paketetlabel mit Nachnahme
+    }
     END.
   }
 }

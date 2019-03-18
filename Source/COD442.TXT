@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,FN9.02;
   }
   PROPERTIES
   {
@@ -89,6 +89,12 @@
       LineCount@1000000004 : Integer;
       PostedDocTabNo@1025 : Integer;
       LineNo@1026 : Integer;
+      WindowsLanguage_L@5079202 : Integer;
+      Text001_1031_L@5079204 : TextConst 'DEU=Auftragsnr.: %1 (%2);ENU=Order No. %1 (%2):';
+      Text001_1033_L@5079203 : TextConst 'DEU=Order No.: %1 (%2)';
+      SalesInvLine_LT@5079200 : Record 113;
+      SalesCrMemoLine_LT@5079205 : Record 115;
+      Language_LT@5079201 : Record 8;
     BEGIN
       SalesHeader := SalesHeader2;
       GLSetup.GET;
@@ -266,7 +272,7 @@
                 TESTFIELD("Prepayment No. Series");
                 "Prepayment No." := NoSeriesMgt.GetNextNo("Prepayment No. Series","Posting Date",TRUE);
                 MODIFY;
-                COMMIT;
+                // COMMIT;  => Fashion BEDAV LT 17.03.16
               END;
               DocNo := "Prepayment No.";
               NoSeriesCode := "Prepayment No. Series";
@@ -278,7 +284,7 @@
                 TESTFIELD("Prepmt. Cr. Memo No. Series");
                 "Prepmt. Cr. Memo No." := NoSeriesMgt.GetNextNo("Prepmt. Cr. Memo No. Series","Posting Date",TRUE);
                 MODIFY;
-                COMMIT;
+                // COMMIT;  => Fashion BEDAV LT 17.03.16
               END;
               DocNo := "Prepmt. Cr. Memo No.";
               NoSeriesCode := "Prepmt. Cr. Memo No. Series";
@@ -557,6 +563,10 @@
         IF NOT SalesHeader."Compress Prepayment" THEN BEGIN
           "Line No." := SalesLine."Line No.";
           Description := SalesLine.Description;
+          // Fashion BEDAV SF 15.03.16...
+          "Source Document No." := SalesLine."Document No.";
+          "Source Document Line No." := SalesLine."Line No.";
+          // ...Fashion BEDAV SF 15.03.16
         END;
 
         CopyFromSalesLine(SalesLine);
@@ -1050,6 +1060,8 @@
     LOCAL PROCEDURE PostCustomerEntry@33(SalesHeader@1000 : Record 36;TotalPrepmtInvLineBuffer@1008 : Record 461;TotalPrepmtInvLineBufferLCY@1009 : Record 461;DocumentType@1010 : 'Invoice,Credit Memo';PostingDescription@1002 : Text[50];DocType@1003 : Option;DocNo@1004 : Code[20];ExtDocNo@1005 : Text[35];SrcCode@1006 : Code[10];PostingNoSeriesCode@1007 : Code[10];CalcPmtDisc@1011 : Boolean);
     VAR
       GenJnlLine@1001 : Record 81;
+      "+++OPplus+++"@1000000001 : Integer;
+      OPPTriggerMgt@1000000000 : Codeunit 5158001;
     BEGIN
       WITH GenJnlLine DO BEGIN
         InitNewLine(
@@ -1068,6 +1080,9 @@
         "Profit (LCY)" := -TotalPrepmtInvLineBufferLCY.Amount;
 
         Correction := (DocumentType = DocumentType::"Credit Memo") AND GLSetup."Mark Cr. Memos as Corrections";
+        // gbedv OPP -------------------------------------------------- BEGIN
+        OPPTriggerMgt.SalesPostPrePmt(SalesHeader,GenJnlLine);
+        // gbedv OPP -------------------------------------------------- END
 
         GenJnlPostLine.RunWithCheck(GenJnlLine);
       END;
@@ -1296,6 +1311,7 @@
     LOCAL PROCEDURE InsertSalesInvLine@18(SalesInvHeader@1001 : Record 112;LineNo@1004 : Integer;PrepmtInvLineBuffer@1000 : Record 461);
     VAR
       SalesInvLine@1002 : Record 113;
+      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesInvLine.INIT;
@@ -1329,6 +1345,23 @@
         SalesInvLine."VAT Calculation Type" := "VAT Calculation Type";
         SalesInvLine."VAT Base Amount" := "VAT Base Amount";
         SalesInvLine."VAT Identifier" := "VAT Identifier";
+
+        // Fashion BEDAV SF 15.03.16... Nur zuweisen, optisch für den Kunden besser
+        IF SalesLine_LT.GET(SalesLine_LT."Document Type"::Order,"Source Document No.","Source Document Line No.") THEN BEGIN
+          SalesInvLine."No. 2" := SalesLine_LT."No. 2";
+          SalesInvLine."Variant Code" := SalesLine_LT."Variant Code";
+          SalesInvLine."Size Run" := SalesLine_LT."Size Run";
+          SalesInvLine.Size := SalesLine_LT.Size;
+          SalesInvLine.Colour := SalesLine_LT.Colour;
+          SalesInvLine."Colour Description" := SalesLine_LT."Colour Description";
+          IF SalesLine_LT."Prepayment %" = 100 THEN BEGIN
+            SalesInvLine.Quantity := SalesLine_LT."Outstanding Quantity";
+            SalesInvLine."Unit Price" := SalesLine_LT."Unit Price";
+            SalesInvLine."Line Discount %" := SalesLine_LT."Line Discount %";
+          END;
+        END;
+        // ...Fashion BEDAV SF 15.03.16
+
         SalesInvLine.INSERT;
       END;
     END;
@@ -1363,6 +1396,7 @@
     LOCAL PROCEDURE InsertSalesCrMemoLine@32(SalesCrMemoHeader@1001 : Record 114;LineNo@1002 : Integer;PrepmtInvLineBuffer@1003 : Record 461);
     VAR
       SalesCrMemoLine@1000 : Record 115;
+      SalesLine_LT@5079200 : Record 37;
     BEGIN
       WITH PrepmtInvLineBuffer DO BEGIN
         SalesCrMemoLine.INIT;
@@ -1396,6 +1430,21 @@
         SalesCrMemoLine."VAT Calculation Type" := "VAT Calculation Type";
         SalesCrMemoLine."VAT Base Amount" := "VAT Base Amount";
         SalesCrMemoLine."VAT Identifier" := "VAT Identifier";
+        // Fashion BEDAV SF 15.03.16... Nur zuweisen, optisch für den Kunden besser
+        IF SalesLine_LT.GET(SalesLine_LT."Document Type"::Order,"Source Document No.","Source Document Line No.") THEN BEGIN
+          SalesCrMemoLine."No. 2" := SalesLine_LT."No. 2";
+          SalesCrMemoLine."Variant Code" := SalesLine_LT."Variant Code";
+          SalesCrMemoLine."Size Run" := SalesLine_LT."Size Run";
+          SalesCrMemoLine.Size := SalesLine_LT.Size;
+          SalesCrMemoLine.Colour := SalesLine_LT.Colour;
+          SalesCrMemoLine."Colour Description" := SalesLine_LT."Colour Description";
+          IF SalesLine_LT."Prepayment %" = 100 THEN BEGIN
+            SalesCrMemoLine.Quantity := SalesLine_LT."Outstanding Quantity";
+            SalesCrMemoLine."Unit Price" := SalesLine_LT."Unit Price";
+            SalesCrMemoLine."Line Discount %" := SalesLine_LT."Line Discount %";
+          END;
+        END;
+        // ...Fashion BEDAV SF 15.03.16
         SalesCrMemoLine.INSERT;
       END;
     END;
@@ -1411,6 +1460,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  14.04.11   OPplus Payment
+      -----------------------------------------------------
+      Fashion
+
+      BEDAV SF 15.03.16 + 16.03.16 Vorauszahlung
+      BEDAV LT 17.03.16 Commit auskommentiert
+    }
     END.
   }
 }

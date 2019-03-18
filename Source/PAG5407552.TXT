@@ -1,0 +1,309 @@
+﻿OBJECT Page 5407552 Job Queue Entries Changecompan
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,IT;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Aufgabenwarteschlangenposten;
+               ENU=Job Queue Entries];
+    SaveValues=No;
+    MultipleNewLines=No;
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table472;
+    DataCaptionExpr=ThisCompany_G;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    AutoSplitKey=No;
+    RefreshOnActivate=No;
+  }
+  CONTROLS
+  {
+    { 5079242;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079241;1;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                CaptionML=[DEU=Mandant;
+                           ENU=Company];
+                SourceExpr=ThisCompany_G;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE }
+
+    { 5079240;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079239;2;Field     ;
+                SourceExpr=ID;
+                Visible=FALSE }
+
+    { 5079238;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="User ID" }
+
+    { 5079237;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr=XML }
+
+    { 5079236;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Last Ready State" }
+
+    { 5079235;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Expiration Date/Time" }
+
+    { 5079234;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Earliest Start Date/Time" }
+
+    { 5079233;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Object Type to Run" }
+
+    { 5079232;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Object ID to Run" }
+
+    { 5079231;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Object Caption to Run" }
+
+    { 5079230;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Maximum No. of Attempts to Run" }
+
+    { 5079229;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr=Status }
+
+    { 5079228;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr=Priority }
+
+    { 5079227;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Record ID to Process" }
+
+    { 5079226;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Parameter String" }
+
+    { 5079225;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Recurring Job" }
+
+    { 5079224;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="No. of Minutes between Runs" }
+
+    { 5079223;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Mondays" }
+
+    { 5079222;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Tuesdays" }
+
+    { 5079221;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Wednesdays" }
+
+    { 5079220;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Thursdays" }
+
+    { 5079219;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Fridays" }
+
+    { 5079218;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Saturdays" }
+
+    { 5079217;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run on Sundays" }
+
+    { 5079216;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Starting Time" }
+
+    { 5079215;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Ending Time" }
+
+    { 5079214;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr=Description }
+
+    { 5079213;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Run in User Session" }
+
+    { 5079212;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="User Session ID" }
+
+    { 5079211;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Job Queue Category Code" }
+
+    { 5079210;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Error Message" }
+
+    { 5079209;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Error Message 2" }
+
+    { 5079208;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Error Message 3" }
+
+    { 5079207;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Error Message 4" }
+
+    { 5079206;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="User Service Instance ID" }
+
+    { 5079205;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="User Session Started" }
+
+    { 5079204;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Timeout (sec.)" }
+
+    { 5079203;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Notify On Success" }
+
+    { 5079202;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Error Notification" }
+
+    { 5079201;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Success Notification" }
+
+    { 5079200;2;Field     ;
+                Lookup=No;
+                DrillDown=No;
+                AssistEdit=No;
+                SourceExpr="Next Start Calculation" }
+
+  }
+  CODE
+  {
+    VAR
+      ThisCompany_G@5079200 : Text;
+
+    PROCEDURE SetCompany@5079201(ThisCompany_P@5079200 : Text);
+    BEGIN
+      ThisCompany_G := ThisCompany_P;
+    END;
+
+    PROCEDURE SetRec@5079200(VAR JobQueueEntry_PT@5079200 : Record 472);
+    BEGIN
+      DELETEALL;
+      IF JobQueueEntry_PT.FINDSET THEN REPEAT
+        INIT;
+        Rec := JobQueueEntry_PT;
+        INSERT;
+      UNTIL JobQueueEntry_PT.NEXT=0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

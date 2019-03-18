@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=02.12.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,FN8.02,FDOC,MDE,MDM;
   }
   PROPERTIES
   {
@@ -31,6 +31,9 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="User ID" }
 
+    { 5079205;2;Field     ;
+                SourceExpr="E-Mail" }
+
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das früheste Datum an, ab dem der Benutzer Buchungen für das Unternehmen vornehmen darf.;
                            ENU=Specifies the earliest date on which the user is allowed to post to the company.];
@@ -42,6 +45,9 @@
                            ENU=Specifies the last date on which the user is allowed to post to the company.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Allow Posting To" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Unlimited Purchase Approval" }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, ob die Arbeitszeit des Benutzers protokolliert wird, d. h. die Zeit zwischen Anmeldung und Abmeldung des Benutzers.;
@@ -70,6 +76,30 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Time Sheet Admin." }
 
+    { 5079204;2;Field     ;
+                SourceExpr="Hide Fashion Documents" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Photo Camera Path" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Finish Advice" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Start Item Correction" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Use Master Data Setup" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Whse. Pos. & Neg. Adj. allowed" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Allow Post Log. Correction" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Payment Release allowed" }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -88,6 +118,22 @@
   {
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  12.05.12   OPplus Payment
+                      - New Field added
+      -----------------------------------------------------
+       Fashion FDOC,MDE,MDM
+
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+      BEDAV USC 01.07.2015 Feld "Use Master Data Setup" eingebaut
+      MDE BEDAV FL 09.02.16 Feld "Whse. Pos. & Neg. Adj. allowed"
+      BEDAV ASH 151026 Feld "Erlaube Buchung Korrekturbeleg"
+    }
     END.
   }
 }

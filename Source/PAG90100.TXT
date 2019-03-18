@@ -1,0 +1,565 @@
+﻿OBJECT Page 90100 Check Fields for Transferfield
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.02.14;
+    Time=13:27:20;
+    Version List=Feldvergleich;
+  }
+  PROPERTIES
+  {
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table90007;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=BEGIN
+                 FromField_G := 50000;
+                 ToField_G := 99999;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 62300;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 62327;1  ;Group     ;
+                Name=Allgemein;
+                CaptionML=DEU=General;
+                GroupType=Group }
+
+    { 62356;2  ;Group     ;
+                GroupType=Group }
+
+    { 62328;3  ;Field     ;
+                Name=Preset;
+                CaptionML=DEU=Preset;
+                SourceExpr=Preset_G;
+                OnValidate=BEGIN
+                             SetPreset;
+                           END;
+                            }
+
+    { 62329;3  ;Field     ;
+                CaptionML=DEU=From Field No.;
+                SourceExpr=FromField_G;
+                OnValidate=BEGIN
+                             GetFields;
+                           END;
+                            }
+
+    { 62330;3  ;Field     ;
+                CaptionML=DEU=To Field No.;
+                SourceExpr=ToField_G;
+                OnValidate=BEGIN
+                             GetFields;
+                           END;
+                            }
+
+    { 62369;2  ;Group     ;
+                GroupType=Group }
+
+    { 62374;3  ;Field     ;
+                CaptionML=DEU=Table ID 1;
+                SourceExpr=TableID_G[1];
+                Editable=TRUE;
+                OnValidate=BEGIN
+                             SetTabelName;
+                             Preset_G := Preset_G::Custom;
+                           END;
+                            }
+
+    { 62373;3  ;Field     ;
+                CaptionML=DEU=Table ID 2;
+                SourceExpr=TableID_G[2];
+                Editable=TRUE;
+                OnValidate=BEGIN
+                             SetTabelName;
+                             Preset_G := Preset_G::Custom;
+                           END;
+                            }
+
+    { 62372;3  ;Field     ;
+                CaptionML=DEU=Table ID 3;
+                SourceExpr=TableID_G[3];
+                Editable=TRUE;
+                OnValidate=BEGIN
+                             SetTabelName;
+                             Preset_G := Preset_G::Custom;
+                           END;
+                            }
+
+    { 62371;3  ;Field     ;
+                CaptionML=DEU=Table ID 4;
+                SourceExpr=TableID_G[4];
+                Editable=TRUE;
+                OnValidate=BEGIN
+                             SetTabelName;
+                             Preset_G := Preset_G::Custom;
+                           END;
+                            }
+
+    { 62370;3  ;Field     ;
+                CaptionML=DEU=Table ID 5;
+                SourceExpr=TableID_G[5];
+                Editable=TRUE;
+                OnValidate=BEGIN
+                             SetTabelName;
+                             Preset_G := Preset_G::Custom;
+                           END;
+                            }
+
+    { 62357;2  ;Group     ;
+                GroupType=Group }
+
+    { 62331;3  ;Field     ;
+                CaptionML=DEU=Free Count;
+                BlankZero=Yes;
+                SourceExpr=FreeCount_G;
+                Editable=FALSE }
+
+    { 62332;3  ;Field     ;
+                Name=OKCount;
+                CaptionML=DEU=OK Count;
+                BlankZero=Yes;
+                SourceExpr=OkCount_G;
+                Editable=FALSE }
+
+    { 62334;3  ;Field     ;
+                CaptionML=DEU=Attention Count;
+                BlankZero=Yes;
+                SourceExpr=AttentionCount_G;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 62333;3  ;Field     ;
+                CaptionML=DEU=Problem Count;
+                BlankZero=Yes;
+                SourceExpr=ProblemCount_G;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 62335;1  ;Group     ;
+                CaptionML=DEU=Information;
+                GroupType=Group }
+
+    { 62358;2  ;Group     ;
+                GroupType=FixedLayout }
+
+    { 62351;3  ;Group     ;
+                Name=Table 1;
+                CaptionML=DEU=Table 1;
+                GroupType=Group }
+
+    { 62359;4  ;Field     ;
+                CaptionML=DEU=Table ID;
+                SourceExpr=TableID_G[1];
+                Editable=TRUE }
+
+    { 62360;4  ;Field     ;
+                CaptionML=DEU=Table Name;
+                SourceExpr=TableName_G[1] }
+
+    { 62336;4  ;Field     ;
+                Name=FieldName1;
+                SourceExpr="Field Name 1" }
+
+    { 62337;4  ;Field     ;
+                Name=FieldType1;
+                SourceExpr="Field Type 1" }
+
+    { 62338;4  ;Field     ;
+                Name=FieldLen1;
+                BlankZero=Yes;
+                SourceExpr="Field Len 1" }
+
+    { 62352;3  ;Group     ;
+                Name=Table 2;
+                CaptionML=DEU=Table 2;
+                GroupType=Group }
+
+    { 62362;4  ;Field     ;
+                SourceExpr=TableID_G[2];
+                Editable=TRUE }
+
+    { 62361;4  ;Field     ;
+                SourceExpr=TableName_G[2] }
+
+    { 62339;4  ;Field     ;
+                Name=Field Name2;
+                SourceExpr="Field Name 2" }
+
+    { 62340;4  ;Field     ;
+                Name=Field Type2;
+                SourceExpr="Field Type 2" }
+
+    { 62341;4  ;Field     ;
+                Name=Field Len2;
+                BlankZero=Yes;
+                SourceExpr="Field Len 2" }
+
+    { 62353;3  ;Group     ;
+                Name=Table 3;
+                CaptionML=DEU=Table 3;
+                GroupType=Group }
+
+    { 62364;4  ;Field     ;
+                SourceExpr=TableID_G[3];
+                Editable=TRUE }
+
+    { 62363;4  ;Field     ;
+                SourceExpr=TableName_G[3] }
+
+    { 62342;4  ;Field     ;
+                Name=Field Name3;
+                SourceExpr="Field Name 3" }
+
+    { 62343;4  ;Field     ;
+                Name=Field Type3;
+                SourceExpr="Field Type 3" }
+
+    { 62344;4  ;Field     ;
+                Name=Field Len3;
+                BlankZero=Yes;
+                SourceExpr="Field Len 3" }
+
+    { 62354;3  ;Group     ;
+                Name=Table 4;
+                CaptionML=DEU=Table 4;
+                GroupType=Group }
+
+    { 62366;4  ;Field     ;
+                SourceExpr=TableID_G[4];
+                Editable=TRUE }
+
+    { 62365;4  ;Field     ;
+                SourceExpr=TableName_G[4] }
+
+    { 62345;4  ;Field     ;
+                Name=Field Name4;
+                SourceExpr="Field Name 4" }
+
+    { 62346;4  ;Field     ;
+                Name=Field Type4;
+                SourceExpr="Field Type 4" }
+
+    { 62347;4  ;Field     ;
+                Name=Field Len4;
+                BlankZero=Yes;
+                SourceExpr="Field Len 4" }
+
+    { 62355;3  ;Group     ;
+                Name=Table 5;
+                CaptionML=DEU=Table 5;
+                GroupType=Group }
+
+    { 62368;4  ;Field     ;
+                SourceExpr=TableID_G[5];
+                Editable=TRUE }
+
+    { 62367;4  ;Field     ;
+                SourceExpr=TableName_G[5] }
+
+    { 62348;4  ;Field     ;
+                Name=Field Name5;
+                SourceExpr="Field Name 5" }
+
+    { 62349;4  ;Field     ;
+                Name=Field Type5;
+                SourceExpr="Field Type 5" }
+
+    { 62350;4  ;Field     ;
+                Name=Field Len5;
+                BlankZero=Yes;
+                SourceExpr="Field Len 5" }
+
+    { 62301;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 62302;2  ;Field     ;
+                SourceExpr="Field No." }
+
+    { 62303;2  ;Field     ;
+                SourceExpr=Status }
+
+    { 62304;2  ;Field     ;
+                SourceExpr="This Name";
+                Visible=FALSE }
+
+    { 62305;2  ;Field     ;
+                SourceExpr="This Type";
+                Visible=FALSE }
+
+    { 62306;2  ;Field     ;
+                SourceExpr="This Len";
+                Visible=FALSE }
+
+    { 62307;2  ;Field     ;
+                SourceExpr="Table ID 1" }
+
+    { 62308;2  ;Field     ;
+                SourceExpr="Field Name 1" }
+
+    { 62309;2  ;Field     ;
+                SourceExpr="Field Type 1" }
+
+    { 62310;2  ;Field     ;
+                SourceExpr="Field Len 1" }
+
+    { 62311;2  ;Field     ;
+                SourceExpr="Table ID 2" }
+
+    { 62312;2  ;Field     ;
+                SourceExpr="Field Name 2" }
+
+    { 62313;2  ;Field     ;
+                SourceExpr="Field Type 2" }
+
+    { 62314;2  ;Field     ;
+                SourceExpr="Field Len 2" }
+
+    { 62315;2  ;Field     ;
+                SourceExpr="Table ID 3" }
+
+    { 62316;2  ;Field     ;
+                SourceExpr="Field Name 3" }
+
+    { 62317;2  ;Field     ;
+                SourceExpr="Field Type 3" }
+
+    { 62318;2  ;Field     ;
+                SourceExpr="Field Len 3" }
+
+    { 62319;2  ;Field     ;
+                SourceExpr="Table ID 4" }
+
+    { 62320;2  ;Field     ;
+                SourceExpr="Field Name 4" }
+
+    { 62321;2  ;Field     ;
+                SourceExpr="Field Type 4" }
+
+    { 62322;2  ;Field     ;
+                SourceExpr="Field Len 4" }
+
+    { 62323;2  ;Field     ;
+                SourceExpr="Table ID 5" }
+
+    { 62324;2  ;Field     ;
+                SourceExpr="Field Name 5" }
+
+    { 62325;2  ;Field     ;
+                SourceExpr="Field Type 5" }
+
+    { 62326;2  ;Field     ;
+                SourceExpr="Field Len 5" }
+
+  }
+  CODE
+  {
+    VAR
+      Preset_G@62308 : 'Custom,Sales Header,Sales Line,Purch. Header,Purch. Line';
+      TableID_G@62307 : ARRAY [5] OF Integer;
+      TableName_G@62306 : ARRAY [5] OF Text[30];
+      FromField_G@62305 : Integer;
+      ToField_G@62304 : Integer;
+      FreeCount_G@62303 : Integer;
+      OkCount_G@62302 : Integer;
+      ProblemCount_G@62301 : Integer;
+      AttentionCount_G@62300 : Integer;
+      Text001@62309 : TextConst 'DEU=Check Fields...\#1##########';
+
+    PROCEDURE SetPreset@1117300003();
+    BEGIN
+      CASE Preset_G OF
+        Preset_G::Custom :
+          BEGIN
+            CLEAR(TableID_G);
+          END;
+        Preset_G::"Sales Header" :
+          BEGIN
+            TableID_G[1] := 36;
+            TableID_G[2] := 110;
+            TableID_G[3] := 112;
+            TableID_G[4] := 114;
+            TableID_G[5] := 6660;
+          END;
+        Preset_G::"Sales Line" :
+          BEGIN
+            TableID_G[1] := 37;
+            TableID_G[2] := 111;
+            TableID_G[3] := 113;
+            TableID_G[4] := 115;
+            TableID_G[5] := 6661;
+          END;
+        Preset_G::"Purch. Header" :
+          BEGIN
+            TableID_G[1] := 38;
+            TableID_G[2] := 120;
+            TableID_G[3] := 122;
+            TableID_G[4] := 124;
+            TableID_G[5] := 6650;
+          END;
+        Preset_G::"Purch. Line" :
+          BEGIN
+            TableID_G[1] := 39;
+            TableID_G[2] := 121;
+            TableID_G[3] := 123;
+            TableID_G[4] := 125;
+            TableID_G[5] := 6651;
+          END;
+      END;
+      SetTabelName;
+    END;
+
+    PROCEDURE SetTabelName@1117300007();
+    VAR
+      Object_LT@1117300000 : Record 2000000001;
+      i@1117300001 : Integer;
+    BEGIN
+      CLEAR(TableName_G);
+      FOR i:=1 TO ARRAYLEN(TableID_G) DO
+        IF TableID_G[i] > 0 THEN
+          IF Object_LT.GET(Object_LT.Type::Table,'',TableID_G[i]) THEN
+            TableName_G[i] := Object_LT.Name;
+      GetFields;
+    END;
+
+    PROCEDURE GetFields@1117300012();
+    VAR
+      Field_LT@1117300000 : ARRAY [5] OF Record 2000000041;
+      Integer_LT@1117300002 : Record 2000000026;
+      i@1117300001 : Integer;
+      Count_L@62300 : Integer;
+      dia@1117300003 : Dialog;
+    BEGIN
+      FOR i:=1 TO ARRAYLEN(TableID_G) DO
+        Count_L += TableID_G[i];
+      IF Count_L = 0 THEN
+        EXIT;
+      dia.OPEN(Text001);
+      FreeCount_G      := 0;
+      OkCount_G        := 0;
+      ProblemCount_G   := 0;
+      AttentionCount_G := 0;
+      RESET;
+      DELETEALL;
+      Integer_LT.SETRANGE(Number,FromField_G,ToField_G);
+      IF Integer_LT.FINDSET THEN REPEAT
+        IF (Integer_LT.Number MOD 10) =0 THEN
+          dia.UPDATE(1,FORMAT(Integer_LT.Number)+' / '+FORMAT(ToField_G));
+        FOR i:=1 TO ARRAYLEN(TableID_G) DO
+          IF NOT Field_LT[i].GET(TableID_G[i],Integer_LT.Number) THEN
+            CLEAR(Field_LT[i]);
+        INIT;
+        "Field No."    := Integer_LT.Number;
+        "Table ID 1"   := TableID_G[1];
+        "Field Name 1" := Field_LT[1].FieldName;
+        "Field Type 1" := FORMAT(Field_LT[1].Type);
+        "Field Len 1"  := Field_LT[1].Len;
+        "Table ID 2"   := TableID_G[2];
+        "Field Name 2" := Field_LT[2].FieldName;
+        "Field Type 2" := FORMAT(Field_LT[2].Type);
+        "Field Len 2"  := Field_LT[2].Len;
+        "Table ID 3"   := TableID_G[3];
+        "Field Name 3" := Field_LT[3].FieldName;
+        "Field Type 3" := FORMAT(Field_LT[3].Type);
+        "Field Len 3"  := Field_LT[3].Len;
+        "Table ID 4"   := TableID_G[4];
+        "Field Name 4" := Field_LT[4].FieldName;
+        "Field Type 4" := FORMAT(Field_LT[4].Type);
+        "Field Len 4"  := Field_LT[4].Len;
+        "Table ID 5"   := TableID_G[5];
+        "Field Name 5" := Field_LT[5].FieldName;
+        "Field Type 5" := FORMAT(Field_LT[5].Type);
+        "Field Len 5"  := Field_LT[5].Len;
+        IF "Field Type 1" = '0' THEN
+          "Field Type 1" := '';
+        IF "Field Type 2" = '0' THEN
+          "Field Type 2" := '';
+        IF "Field Type 3" = '0' THEN
+          "Field Type 3" := '';
+        IF "Field Type 4" = '0' THEN
+          "Field Type 4" := '';
+        IF "Field Type 5" = '0' THEN
+          "Field Type 5" := '';
+        "This Type" := '0';
+        FOR i:=1 TO ARRAYLEN(Field_LT) DO BEGIN
+          IF (Field_LT[i].FieldName <> '') AND ("This Name" = '') THEN
+            "This Name" := Field_LT[i].FieldName;
+          IF (Field_LT[i].Type <> 0) AND ("This Type" = '0') THEN
+            "This Type" := FORMAT(Field_LT[i].Type);
+          IF (Field_LT[i].Len <> 0) AND ("This Len" = 0) THEN
+            "This Len" := Field_LT[i].Len;
+        END;
+        IF "This Type" = '0' THEN
+          "This Type" := '';
+        CASE TRUE OF
+          IsFree(Field_LT) : Status := Status::FREE;
+          IsOK             : Status := Status::OK;
+          IsAttention      : Status := Status::ATTENTION;
+        ELSE
+          Status := Status::PROBLEM;
+        END;
+        INSERT;
+        CASE Status OF
+          Status::FREE      : FreeCount_G      += 1;
+          Status::OK        : OkCount_G        += 1;
+          Status::PROBLEM   : ProblemCount_G   += 1;
+          Status::ATTENTION : AttentionCount_G += 1;
+        END;
+      UNTIL Integer_LT.NEXT=0;
+      dia.CLOSE;
+    END;
+
+    PROCEDURE IsAttention@1117300006() : Boolean;
+    BEGIN
+      EXIT((("Field Type 1" = "This Type") OR ("Field Type 1" = '')) AND
+           (("Field Type 2" = "This Type") OR ("Field Type 2" = '')) AND
+           (("Field Type 3" = "This Type") OR ("Field Type 3" = '')) AND
+           (("Field Type 4" = "This Type") OR ("Field Type 4" = '')) AND
+           (("Field Type 5" = "This Type") OR ("Field Type 5" = '')) AND
+           (("Field Len 1" = "This Len") OR ("Field Len 1" = 0)) AND
+           (("Field Len 2" = "This Len") OR ("Field Len 2" = 0)) AND
+           (("Field Len 3" = "This Len") OR ("Field Len 3" = 0)) AND
+           (("Field Len 4" = "This Len") OR ("Field Len 4" = 0)) AND
+           (("Field Len 5" = "This Len") OR ("Field Len 5" = 0)));
+    END;
+
+    PROCEDURE IsOK@1117300001() : Boolean;
+    BEGIN
+      EXIT((("Field Type 1" = "This Type") OR ("Field Type 1" = '')) AND
+           (("Field Type 2" = "This Type") OR ("Field Type 2" = '')) AND
+           (("Field Type 3" = "This Type") OR ("Field Type 3" = '')) AND
+           (("Field Type 4" = "This Type") OR ("Field Type 4" = '')) AND
+           (("Field Type 5" = "This Type") OR ("Field Type 5" = '')) AND
+           (("Field Len 1" = "This Len") OR ("Field Len 1" = 0)) AND
+           (("Field Len 2" = "This Len") OR ("Field Len 2" = 0)) AND
+           (("Field Len 3" = "This Len") OR ("Field Len 3" = 0)) AND
+           (("Field Len 4" = "This Len") OR ("Field Len 4" = 0)) AND
+           (("Field Len 5" = "This Len") OR ("Field Len 5" = 0)) AND
+           (("Field Name 1" = '') OR ("Field Name 1" = "This Name")) AND
+           (("Field Name 2" = '') OR ("Field Name 2" = "This Name")) AND
+           (("Field Name 3" = '') OR ("Field Name 3" = "This Name")) AND
+           (("Field Name 4" = '') OR ("Field Name 4" = "This Name")) AND
+           (("Field Name 5" = '') OR ("Field Name 5" = "This Name")));
+    END;
+
+    PROCEDURE IsFree@1117300004(VAR Field_PT@1117300000 : ARRAY [5] OF Record 2000000041) : Boolean;
+    BEGIN
+      EXIT((Field_PT[1]."No." = 0) AND
+           (Field_PT[2]."No." = 0) AND
+           (Field_PT[3]."No." = 0) AND
+           (Field_PT[4]."No." = 0) AND
+           (Field_PT[5]."No." = 0));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

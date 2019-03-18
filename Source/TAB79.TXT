@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN7.04;
   }
   PROPERTIES
   {
@@ -322,6 +322,10 @@
     { 11103;  ;Tax Office Number   ;Code4         ;CaptionML=[DEU=Finanzamtsnr.;
                                                               ENU=Tax Office Number];
                                                    Numeric=Yes }
+    { 5079200;;Start Sign No Series Doc. No.;Code10;
+                                                   CaptionML=[DEU=Kürzel für Nr. Serien Belegnummern (Mandantenkürzel);
+                                                              ENU=Start Sign No Series Doc. No.];
+                                                   Description=FN }
   }
   KEYS
   {

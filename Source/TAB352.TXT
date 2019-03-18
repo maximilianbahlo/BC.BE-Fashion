@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN8.02;
   }
   PROPERTIES
   {
@@ -221,6 +221,10 @@
           UpdateNeutrPayGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
         DATABASE::"Cash Flow Manual Revenue":
           UpdateNeutrRevGLobalDimCode(GlobalDimCodeNo,AccNo,NewDimValue);
+        // Fashion BEDAV CLI 05.10.15 ..
+        DATABASE::Location:
+          UpdateLocationGLobalDimCode_FN(GlobalDimCodeNo,AccNo,NewDimValue);
+        // ..Fashion BEDAV CLI 05.10.15
       END;
     END;
 
@@ -494,7 +498,28 @@
       END;
     END;
 
+    LOCAL PROCEDURE UpdateLocationGLobalDimCode_FN@5079200(GlobalDimCodeNo_P@5079203 : Integer;LocationCode_P@5079202 : Code[20];NewDimValue_P@5079201 : Code[20]);
+    VAR
+      Location_LT@5079200 : Record 14;
     BEGIN
+      // Fashion BEDAV CLI 05.10.15 ..
+      IF Location_LT.GET(LocationCode_P) THEN BEGIN
+        CASE GlobalDimCodeNo_P OF
+          1:
+            Location_LT."Global Dimension 1 Code" := NewDimValue_P;
+          2:
+            Location_LT."Global Dimension 2 Code" := NewDimValue_P;
+        END;
+        Location_LT.MODIFY;
+      END;
+      // ..Fashion BEDAV CLI 05.10.15
+    END;
+
+    BEGIN
+    {
+      Fashion
+      BEDAV CLI 30.09.15 Ticket #551: Fkt. UpdateGlobalDimCode erweitert, Fkt. UpdateLocationGLobalDimCode eingefügt
+    }
     END.
   }
 }

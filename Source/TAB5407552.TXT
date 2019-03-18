@@ -1,0 +1,98 @@
+﻿OBJECT Table 5407552 Free Text Attribute
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Code;
+    OnInsert=BEGIN
+               WebshopMgt_GC.SetUpdateFreeTextAttribute(Code);
+             END;
+
+    OnModify=BEGIN
+               WebshopMgt_GC.SetUpdateFreeTextAttribute(Code);
+             END;
+
+    OnDelete=VAR
+               FreeTextAttributeAssigned_LT@1117300000 : Record 5407553;
+               TableTranslation_LT@1117300001 : Record 5407544;
+               Text001_L@50000 : TextConst 'DEU=Das Freitextattribute ist an %1 Artikeln hinterlegt. Möchten Sie das Freitextattribut inkl. aller Zuordungen löschen?;ENU=Assigned to %1 Items. Really delete incl. all Asigns?';
+               Text002_L@50001 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by user.';
+               WebshopTextMgt_LC@50002 : Codeunit 5407544;
+             BEGIN
+               FreeTextAttributeAssigned_LT.RESET;
+               FreeTextAttributeAssigned_LT.SETRANGE("Free Text Attribute Code",Code);
+
+               IF NOT FreeTextAttributeAssigned_LT.ISEMPTY THEN BEGIN
+                 IF NOT CONFIRM(STRSUBSTNO(Text001_L,FORMAT(FreeTextAttributeAssigned_LT.COUNT))) THEN
+                   ERROR(Text002_L);
+                 FreeTextAttributeAssigned_LT.DELETEALL(TRUE);
+               END;
+
+               WebshopTextMgt_LC.DeleteWebshopDescriptions(DATABASE::"Free Text Attribute",
+                                                           Code,
+                                                           '',
+                                                           '',
+                                                           '');
+
+               WebshopMgt_GC.SetUpdateFreeTextAttribute(Code);
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Freitextattribut;
+               ENU=Free Text Attribute];
+    LookupPageID=Page5407569;
+    DrillDownPageID=Page5407569;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Sort Order          ;Integer       ;CaptionML=[DEU=Sortierreihenfolge;
+                                                              ENU=Sort Order];
+                                                   BlankZero=Yes }
+    { 5   ;   ;Description         ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Table Translation".Text WHERE (Table ID=CONST(5407552),
+                                                                                                      Code=FIELD(Code),
+                                                                                                      Language Code=FIELD(Language Filter),
+                                                                                                      Line Type=CONST(Table ID),
+                                                                                                      Field No.=CONST(5)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 6   ;   ;Language Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Language.Code;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Sprachfilter;
+                                                              ENU=Language Filter] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@50000 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+      WebshopMgt_GC@50001 : Codeunit 5407541;
+
+    BEGIN
+    {
+      BE.Commerce
+      BEDAV SF 16.02.16 FF angepasst Description --> Fieldno
+    }
+    END.
+  }
+}
+

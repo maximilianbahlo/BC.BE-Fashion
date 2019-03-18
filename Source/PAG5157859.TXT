@@ -1,0 +1,114 @@
+﻿OBJECT Page 5157859 G/L Open Entries Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Offene Sachposten Einrichtung;
+               ENU=G/L Open Entries Setup];
+    InsertAllowed=No;
+    SourceTable=Table5157853;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157810 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Create Open Entries";
+                RowSpan=1;
+                ColumnSpan=3 }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Balance Account Application";
+                TableRelation="G/L Account".No.;
+                Importance=Additional }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Appln. between Currencies" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Hyperlink Color" }
+
+    { 5157807;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt ist, dürfen im Erw. Ausgleich keine 2 OP-führenden Sachkonten als Konto und Gegenkonto verwendet werden.;
+                           ENU=If this box is checked,account and balance account cannot both be Open Entry G/L Account.];
+                SourceExpr="OP-Acc vs. OP-Acc. not allowed" }
+
+    { 1907733601;1;Group  ;
+                CaptionML=[DEU=Herkunftscode;
+                           ENU=Source Code] }
+
+    { 5157803;2;Field     ;
+                SourceExpr="G/L Entry Application" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Unapplied G/L Entry Appln." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

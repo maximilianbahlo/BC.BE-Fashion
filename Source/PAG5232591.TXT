@@ -1,0 +1,664 @@
+﻿OBJECT Page 5232591 Edit User Defined Shortcuts
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 2000000001=r;
+    CaptionML=[DEU=Benutzerdefinierte Verknüpfungen;
+               ENU=User Defined Shortcuts];
+    SourceTable=Table5232590;
+    DataCaptionExpr=FORMAT(Type) + '  ' + Name;
+    SourceTableView=SORTING(Sorting);
+    PageType=Card;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             IsGroup := FALSE;
+             IsLink := NOT IsGroup;
+             ObjectIDEditable := FALSE;
+             TypeEditable := TRUE;
+             NameEditable := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 FILTERGROUP := 9;
+                 SETFILTER("User ID",'%1|%2','',USERID);
+                 SETFILTER(Company,'%1|%2','',COMPANYNAME);
+                 FILTERGROUP := 0;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IsGroup := Type = Type::Group;
+                       IsLink := NOT IsGroup;
+                       ObjectIDEditable := Type IN [Type::Page,Type::Report,Type::XMLPort,Type::Codeunit];
+                       IF "Entry No." <> 0 THEN
+                         Name := GetName;
+                       //TypeEditable := Name = '';
+                       //NameEditable := "Object ID" = 0;
+                     END;
+
+    OnNewRecord=BEGIN
+                  Name := '';
+                  ClearRec(TRUE);
+                  IsLink := TRUE;
+                END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300023;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300014;1 ;Action    ;
+                      CaptionML=[DEU=Datei-Link;
+                                 ENU=File Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      Image=BinContent;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChooseFile;
+                               END;
+                                }
+      { 1117300012;1 ;Action    ;
+                      CaptionML=[DEU=Verzeichnis-Link;
+                                 ENU=Folder Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      Image=Bins;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChooseFolder;
+                               END;
+                                }
+      { 1117300013;1 ;Action    ;
+                      CaptionML=[DEU=Page-Link;
+                                 ENU=Page Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      Image=ListPage;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChoosePage;
+                               END;
+                                }
+      { 1117300011;1 ;Action    ;
+                      CaptionML=[DEU=Report-Link;
+                                 ENU=Report Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      Image=Report;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChooseReport;
+                               END;
+                                }
+      { 1117300010;1 ;Action    ;
+                      CaptionML=[DEU=XMLPort-Link;
+                                 ENU=XMLPort Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      Image=ElectronicDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChooseXMLPort;
+                               END;
+                                }
+      { 1117300009;1 ;Action    ;
+                      CaptionML=[DEU=Codeunit-Link;
+                                 ENU=Codeunit Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 ChooseCodeunit;
+                               END;
+                                }
+      { 1117300008;1 ;Separator  }
+      { 1117300007;1 ;Action    ;
+                      CaptionML=[DEU=Ausführen;
+                                 ENU=Run Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      PromotedIsBig=Yes;
+                      Image=Start;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RunLink;
+                               END;
+                                }
+      { 1117300016;1 ;Action    ;
+                      CaptionML=[DEU=Verknüpfung bearbeiten;
+                                 ENU=Edit Link];
+                      Promoted=Yes;
+                      Enabled=IsLink;
+                      PromotedIsBig=Yes;
+                      Image=Edit;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 EditLink;
+                               END;
+                                }
+      { 1117300034;1 ;Separator  }
+      { 1117300036;1 ;Action    ;
+                      CaptionML=[DEU=Einrücken;
+                                 ENU=Indent];
+                      Promoted=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300001 : Record 5232590;
+                               BEGIN
+                                 CurrPage.SAVERECORD;
+                                 CurrPage.SETSELECTIONFILTER(UserDefinedShortcut);
+                                 IF UserDefinedShortcut.FINDSET THEN BEGIN
+                                   REPEAT
+                                     UserDefinedShortcut.Level := UserDefinedShortcut.Level + 1;
+                                     UserDefinedShortcut.MODIFY;
+                                   UNTIL UserDefinedShortcut.NEXT = 0;
+                                 END ELSE
+                                   Level := Level + 1;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300035;1 ;Action    ;
+                      CaptionML=[DEU=Ausrücken;
+                                 ENU=Outdent];
+                      Promoted=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300001 : Record 5232590;
+                               BEGIN
+                                 CurrPage.SAVERECORD;
+                                 CurrPage.SETSELECTIONFILTER(UserDefinedShortcut);
+                                 IF UserDefinedShortcut.FINDSET THEN BEGIN
+                                   REPEAT
+                                     UserDefinedShortcut.Level := UserDefinedShortcut.Level - 1;
+                                     IF UserDefinedShortcut.Level < 0 THEN
+                                       UserDefinedShortcut.Level := 0;
+                                     UserDefinedShortcut.MODIFY;
+                                   UNTIL UserDefinedShortcut.NEXT = 0;
+                                 END ELSE BEGIN
+                                   Level := Level - 1;
+                                   IF Level < 0 THEN
+                                     Level := 0;
+                                 END;
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300032;1 ;Action    ;
+                      CaptionML=[DEU=Nach oben;
+                                 ENU=Move Up];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=MoveUp;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300000 : Record 5232590;
+                               BEGIN
+                                 UserDefinedShortcut.COPY(Rec);
+                                 UserDefinedShortcut.SETCURRENTKEY(Sorting);
+                                 IF UserDefinedShortcut.FIND('<') THEN BEGIN
+                                   IF Sorting = UserDefinedShortcut.Sorting THEN
+                                     Sorting := UserDefinedShortcut.Sorting - 1
+                                   ELSE
+                                     Sorting := UserDefinedShortcut.Sorting;
+
+                                   UserDefinedShortcut.SETFILTER(Sorting,'<%1',UserDefinedShortcut.Sorting);
+                                   UserDefinedShortcut := Rec;
+                                   IF UserDefinedShortcut.FIND('<') THEN
+                                     Sorting := Sorting - ((Sorting - UserDefinedShortcut.Sorting) DIV 2)
+                                   ELSE
+                                     Sorting := Sorting - (Sorting DIV 2);
+
+                                   MODIFY;
+                                   xRec := Rec;
+                                   CurrPage.UPDATE;
+                                 END;
+                               END;
+                                }
+      { 1117300022;1 ;Action    ;
+                      CaptionML=[DEU=Nach unten;
+                                 ENU=Move Down];
+                      Promoted=Yes;
+                      PromotedIsBig=No;
+                      Image=MoveDown;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300000 : Record 5232590;
+                               BEGIN
+                                 UserDefinedShortcut.COPY(Rec);
+                                 IF UserDefinedShortcut.FIND('>') THEN BEGIN
+                                   IF Sorting = UserDefinedShortcut.Sorting THEN
+                                     Sorting := UserDefinedShortcut.Sorting + 1
+                                   ELSE
+                                     Sorting := UserDefinedShortcut.Sorting;
+
+                                   UserDefinedShortcut.SETFILTER(Sorting,'>%1',UserDefinedShortcut.Sorting);
+                                   UserDefinedShortcut := Rec;
+                                   IF UserDefinedShortcut.FIND('>') THEN
+                                     Sorting := Sorting + ((UserDefinedShortcut.Sorting - Sorting) DIV 2)
+                                   ELSE
+                                     Sorting := Sorting + (Sorting DIV 2);
+
+                                   MODIFY;
+                                   xRec := Rec;
+                                   CurrPage.UPDATE;
+                                 END;
+                               END;
+                                }
+      { 1117300019;1 ;Separator  }
+      { 1117300031;1 ;Action    ;
+                      CaptionML=[DEU=Standard-Symbole;
+                                 ENU=Default Icons];
+                      Image=NewSparkle;
+                      OnAction=BEGIN
+                                 DefaultIcons;
+                               END;
+                                }
+      { 1117300030;1 ;Action    ;
+                      CaptionML=[DEU=Für alle Benutzer bereitstellen;
+                                 ENU=Provide for all users];
+                      Image=Delegate;
+                      OnAction=VAR
+                                 UserDefinedShortcut@1117300000 : Record 5232590;
+                               BEGIN
+                                 IF ("User ID" = '') OR ("Entry No." = 0) THEN
+                                   EXIT;
+                                 IF CONFIRM(Text002,FALSE) THEN BEGIN
+                                   UserDefinedShortcut := Rec;
+                                   UserDefinedShortcut."User ID" := '';
+                                   IF UserDefinedShortcut.INSERT THEN
+                                     DELETE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                GroupType=Group }
+
+    { 1117300024;2;Group  ;
+                GroupType=Group }
+
+    { 1117300002;3;Field  ;
+                SourceExpr=Type;
+                Importance=Additional;
+                Editable=TypeEditable;
+                OnValidate=BEGIN
+                             VALIDATE(Type);
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300003;3;Field  ;
+                Lookup=No;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                OnValidate=BEGIN
+                             NameOnValidate(Name);
+                           END;
+
+                OnAssistEdit=BEGIN
+                               IF Type <> Type::Group THEN
+                                 IF Name = '' THEN
+                                   EditLink
+                                 ELSE
+                                   RunLink;
+                             END;
+                              }
+
+    { 1117300018;3;Field  ;
+                SourceExpr="Object ID";
+                Importance=Additional;
+                Editable=ObjectIDEditable;
+                OnValidate=BEGIN
+                             VALIDATE("Object ID");
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300025;2;Group  ;
+                GroupType=Group }
+
+    { 1117300015;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300021;3;Field  ;
+                SourceExpr=Level;
+                Importance=Additional }
+
+    { 1117300033;3;Field  ;
+                SourceExpr="User ID";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 1117300037;3;Field  ;
+                SourceExpr=Company;
+                Importance=Additional }
+
+    { 1117300029;1;Group  ;
+                GroupType=Group }
+
+    { 1117300017;2;Group  ;
+                IndentationColumnName=Level;
+                IndentationControls=Name_1;
+                GroupType=Repeater }
+
+    { 1117300020;3;Field  ;
+                SourceExpr=Icon }
+
+    { 1117300027;3;Field  ;
+                Name=Type_1;
+                SourceExpr=Type }
+
+    { 1117300026;3;Field  ;
+                Name=Name_1;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Name;
+                Style=Strong;
+                StyleExpr=IsGroup;
+                OnValidate=BEGIN
+                             NameOnValidate(Name);
+                           END;
+
+                OnLookup=BEGIN
+                           IF Type <> Type::Group THEN
+                             IF Name = '' THEN
+                               EditLink
+                             ELSE
+                               RunLink;
+                         END;
+                          }
+
+    { 1117300028;3;Field  ;
+                Name=Description_1;
+                SourceExpr=Description }
+
+    { 1117300004;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300005;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 1117300006;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+    VAR
+      DotNetDialogFunctions@1117300000 : Codeunit 5232532;
+      DotNetFunctions@1117300007 : Codeunit 5232533;
+      Name@1117300001 : Text[1024];
+      IsGroup@1117300003 : Boolean INDATASET;
+      IsLink@1117300006 : Boolean INDATASET;
+      TypeEditable@1117300002 : Boolean INDATASET;
+      ObjectIDEditable@1117300004 : Boolean INDATASET;
+      NameEditable@1117300005 : Boolean INDATASET;
+      Text001@1117300008 : TextConst 'DEU=Sollen %1 erzeugt werden?;ENU=Do You want to create %1?';
+      Text002@1117300009 : TextConst 'DEU=Für alle Benutzer bereitstellen?;ENU=Provide for all users?';
+
+    LOCAL PROCEDURE ChooseFile@1117300002();
+    VAR
+      FilePath@1117300001 : Text[1024];
+      OutStream@1117300000 : OutStream;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      FilePath := DotNetDialogFunctions.FileSelectionDialog(Name,0);
+      IF FilePath <> '' THEN BEGIN
+        Name := FilePath;
+        SetBigText(Name);
+        Type := Type::External;
+        "Object ID" := 0;
+        IF Description = '' THEN
+          Description := COPYSTR(DotNetFunctions.GetFilenameFromName(FilePath),1,MAXSTRLEN(Description));
+        CLEAR(Icon);
+        Icon.CREATEOUTSTREAM(OutStream);
+        DotNetFunctions.ExtractAssociatedIconClient(FilePath,OutStream);
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChooseFolder@1117300004();
+    VAR
+      DefaultNavIcon@1117300002 : Record 51001;
+      FilePath@1117300001 : Text[1024];
+      OutStream@1117300000 : OutStream;
+      NoIcon@1117300003 : Boolean;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      NoIcon := TRUE;
+      FilePath := DotNetDialogFunctions.FolderSelectionDialog('',Name);
+      IF FilePath <> '' THEN BEGIN
+        Name := FilePath;
+        SetBigText(Name);
+        Type := Type::External;
+        "Object ID" := 0;
+        IF Description = '' THEN
+          Description := COPYSTR(DotNetFunctions.GetBaseNameFromName(FilePath),1,MAXSTRLEN(Description));
+        IF DefaultNavIcon.GET(DefaultNavIcon.Area::"External Icons",DefaultNavIcon.Type::Folder) THEN BEGIN
+          DefaultNavIcon.CALCFIELDS(Icon);
+          IF DefaultNavIcon.Icon.HASVALUE THEN BEGIN
+            Icon := DefaultNavIcon.Icon;
+            NoIcon := FALSE;
+          END;
+        END;
+        IF NoIcon THEN BEGIN
+          CLEAR(Icon);
+          Icon.CREATEOUTSTREAM(OutStream);
+          DotNetFunctions.ExtractAssociatedIconClient(FilePath,OutStream);
+        END;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChoosePage@1117300003();
+    VAR
+      Object@1117300000 : Record 2000000001;
+      AllObjWithCaption@1117300001 : Record 2000000058;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      IF AllObjWithCaption.READPERMISSION THEN BEGIN
+        AllObjWithCaption.FILTERGROUP := 9;
+        AllObjWithCaption.SETRANGE("Object Type",AllObjWithCaption."Object Type"::Page);
+        AllObjWithCaption.FILTERGROUP := 0;
+        IF PAGE.RUNMODAL(PAGE::"All Objects with Caption",AllObjWithCaption) = ACTION::LookupOK THEN BEGIN
+          Name := 'DynamicsNAV://///RunPage?Page='+FORMAT(AllObjWithCaption."Object ID")+'&mode=edit';
+          SetBigText(Name);
+          Type := Type::Page;
+          "Object ID" := AllObjWithCaption."Object ID";
+          IF Description = '' THEN
+            Description :=
+              COPYSTR(AllObjWithCaption."Object Subtype" + ': ' + AllObjWithCaption."Object Caption",1,MAXSTRLEN(Description));
+          SetDefaultIcon;
+          CurrPage.UPDATE;
+        END;
+      END ELSE BEGIN
+        Object.FILTERGROUP := 9;
+        Object.SETRANGE(Type,Object.Type::Page);
+        Object.FILTERGROUP := 0;
+        IF PAGE.RUNMODAL(PAGE::Objects,Object) = ACTION::LookupOK THEN BEGIN
+          Name := 'DynamicsNAV://///RunPage?Page='+FORMAT(Object.ID)+'&mode=edit';
+          SetBigText(Name);
+          Type := Type::Page;
+          "Object ID" := Object.ID;
+          IF Description = '' THEN
+            Description := COPYSTR(FORMAT(Object.Type) + ': ' + Object.Caption,1,MAXSTRLEN(Description));
+          SetDefaultIcon;
+          CurrPage.UPDATE;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChooseReport@1117300008();
+    VAR
+      Object@1117300000 : Record 2000000001;
+      ReportType@1117300001 : TextConst 'DEU=Stapelverarbeitung;ENU=Batch';
+      AllObjWithCaption_LT@5079201 : Record 2000000058;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      //BEDAV CLI 16.12.15 ...
+      //statt:  Object.FILTERGROUP := 9;
+      //statt:  Object.SETRANGE(Type,Object.Type::Report);
+      //statt:  Object.FILTERGROUP := 0;
+      AllObjWithCaption_LT.FILTERGROUP := 9;
+      AllObjWithCaption_LT.SETRANGE("Object Type",AllObjWithCaption_LT."Object Type"::Report);
+      AllObjWithCaption_LT.FILTERGROUP := 0;
+
+      //statt:  IF PAGE.RUNMODAL(PAGE::Objects,Object) = ACTION::LookupOK THEN BEGIN
+      IF PAGE.RUNMODAL(PAGE::Objects,AllObjWithCaption_LT) = ACTION::LookupOK THEN BEGIN
+      //... BEDAV CLI 16.12.15
+
+        Name := 'DynamicsNAV://///RunReport?Report='+FORMAT(Object.ID);
+        SetBigText(Name);
+        Type := Type::Report;
+        "Object ID" := Object.ID;
+        SetDefaultIcon;
+        IF Description = '' THEN
+          IF IsBatch THEN
+            Description := COPYSTR(ReportType + ': ' + Object.Caption,1,MAXSTRLEN(Description))
+          ELSE
+            Description := COPYSTR(FORMAT(Object.Type) + ': ' + Object.Caption,1,MAXSTRLEN(Description));
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChooseXMLPort@1117300012();
+    VAR
+      Object@5079200 : Record 2000000001;
+      AllObjWithCaption_LT@1117300000 : Record 2000000058;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      //BEDAV CLI 16.12.15 ...
+      //statt:  Object.FILTERGROUP := 9;
+      //statt:  Object.SETRANGE(Type,Object.Type::XMLport);
+      //statt:  Object.FILTERGROUP := 0;
+      AllObjWithCaption_LT.FILTERGROUP := 9;
+      AllObjWithCaption_LT.SETRANGE("Object Type",AllObjWithCaption_LT."Object Type"::XMLport);
+      AllObjWithCaption_LT.FILTERGROUP := 0;
+
+      //statt:  IF PAGE.RUNMODAL(PAGE::Objects,Object) = ACTION::LookupOK THEN BEGIN
+      IF PAGE.RUNMODAL(PAGE::Objects,AllObjWithCaption_LT) = ACTION::LookupOK THEN BEGIN
+      //... BEDAV CLI 16.12.15
+
+        "Object ID" := Object.ID;
+        Object.CALCFIELDS(Caption);
+        Name := Object.Caption;
+        IF Name = '' THEN
+          Name := Object.Name;
+        Type := Type::XMLPort;
+        IF Description = '' THEN
+          Description := COPYSTR(FORMAT(Object.Type) + ': ' + Object.Caption,1,MAXSTRLEN(Description));
+        SetDefaultIcon;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE ChooseCodeunit@1117300013();
+    VAR
+      Object@1117300000 : Record 2000000001;
+      AllObjWithCaption_LT@5079200 : Record 2000000058;
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      //BEDAV CLI 16.12.15 ...
+      //statt:  Object.FILTERGROUP := 9;
+      //statt:  Object.SETRANGE(Type,Object.Type::Codeunit);
+      //statt:  Object.FILTERGROUP := 0;
+      AllObjWithCaption_LT.FILTERGROUP := 9;
+      AllObjWithCaption_LT.SETRANGE("Object Type",AllObjWithCaption_LT."Object Type"::Codeunit);
+      AllObjWithCaption_LT.FILTERGROUP := 0;
+
+      //statt:  IF PAGE.RUNMODAL(PAGE::Objects,Object) = ACTION::LookupOK THEN BEGIN
+      IF PAGE.RUNMODAL(PAGE::Objects,AllObjWithCaption_LT) = ACTION::LookupOK THEN BEGIN
+      //... BEDAV CLI 16.12.15
+
+        "Object ID" := Object.ID;
+        Object.CALCFIELDS(Caption);
+        Name := Object.Caption;
+        IF Name = '' THEN
+          Name := Object.Name;
+        Type := Type::Codeunit;
+        IF Description = '' THEN
+          Description := COPYSTR(FORMAT(Object.Type) + ': ' + Object.Caption,1,MAXSTRLEN(Description));
+        SetDefaultIcon;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    LOCAL PROCEDURE EditLink@1117300000();
+    BEGIN
+      IF Type = Type::Group THEN
+        EXIT;
+
+      CASE Type OF
+        Type::External :
+          BEGIN
+            IF Name = '' THEN
+              ChooseFile
+            ELSE
+              IF DotNetFunctions.DirectoryExistsClient(Name) THEN
+                ChooseFolder
+              ELSE
+                ChooseFile;
+          END;
+        Type::Page :
+          ChoosePage;
+        Type::Report :
+          ChooseReport;
+        Type::XMLPort :
+          ChooseXMLPort;
+        Type::Codeunit :
+          ChooseCodeunit;
+      END;
+    END;
+
+    LOCAL PROCEDURE DefaultIcons@1117300001();
+    VAR
+      DefaultNavIcon@1117300000 : Record 51001;
+    BEGIN
+      DefaultNavIcon.RESET;
+      IF DefaultNavIcon.ISEMPTY THEN BEGIN
+        IF NOT CONFIRM(Text001,TRUE,DefaultNavIcon.TABLECAPTION) THEN
+          EXIT;
+        DefaultNavIcon.GetDefaultNavIcons;
+      END;
+
+      PAGE.RUN(0,DefaultNavIcon);
+    END;
+
+    BEGIN
+    {
+      BEDAV CLI 16.12.15 Fkt. "ChooseReport", "ChooseXMLport" und "ChooseCodeunit" angepasst
+    }
+    END.
+  }
+}
+

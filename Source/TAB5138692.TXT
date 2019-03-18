@@ -1,0 +1,346 @@
+﻿OBJECT Table 5138692 Admeas. Prod. Development
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.00;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               AdmScaleProdDevLine_LT@1119402001 : Record 5138693;
+               AdmScaleProdText_LT@1119402000 : Record 5138694;
+             BEGIN
+               AdmScaleProdDevLine_LT.RESET;
+               AdmScaleProdDevLine_LT.SETRANGE("Item No.","Item No.");
+               AdmScaleProdDevLine_LT.SETRANGE("Size Run","Size Run");
+               IF AdmScaleProdDevLine_LT.FIND('-') THEN
+                 AdmScaleProdDevLine_LT.DELETEALL;
+
+               AdmScaleProdText_LT.RESET;
+               AdmScaleProdText_LT.SETRANGE("Item No.","Item No.");
+               AdmScaleProdText_LT.SETRANGE("Size Run","Size Run");
+               IF AdmScaleProdText_LT.FIND('-') THEN
+                 AdmScaleProdText_LT.DELETEALL;
+             END;
+
+    OnRename=VAR
+               Text001_L@1119402000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Maßtabelle Produktentwicklung;
+               ENU=Admeas. Prod. Development];
+    LookupPageID=Page5138694;
+    DrillDownPageID=Page5138694;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@1119402000 : Record 27;
+                                                              BEGIN
+                                                                IF Item_LT.GET("Item No.") THEN
+                                                                  Description := Item_LT.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Modellnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Template Name       ;Code10        ;TableRelation="Admeasurement Template"."Template Name" WHERE (Gradin Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                TransferTemplate(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Maßtabellenvorlage;
+                                                              ENU=Template Name];
+                                                   Editable=No }
+    { 5   ;   ;Template Description;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template".Description WHERE (Template Name=FIELD(Template Name)));
+                                                   CaptionML=[DEU=Vorlage Beschreibung;
+                                                              ENU=Template Description];
+                                                   Editable=No }
+    { 6   ;   ;Gradin Size Run     ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template"."Gradin Size Run" WHERE (Template Name=FIELD(Template Name)));
+                                                   TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Graduierung Größengang;
+                                                              ENU=Gradin Size Run];
+                                                   Editable=No }
+    { 7   ;   ;Gradin Reference Size;Code10       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template"."Gradin Reference Size" WHERE (Template Name=FIELD(Template Name)));
+                                                   TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Gradin Size Run));
+                                                   CaptionML=[DEU=Graduierung Referenzgröße;
+                                                              ENU=Gradin Reference Size];
+                                                   Editable=No }
+    { 8   ;   ;Template Column Header;Code10      ;TableRelation="Admeas. Column Template".Code;
+                                                   OnValidate=BEGIN
+                                                                SetTemplateColumn(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Spaltenüberschriftenvorlage;
+                                                              ENU=Template Column Header];
+                                                   Editable=No }
+    { 9   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Item No.,Size Run                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Es gibt schon Maßtabellenzeilen. Wollen Sie die bestehenden löschen und durch die Vorlage ersetzen?;ENU=Admeasurement Scale Lines already exist. Do you want to delete and replace them by the template?';
+
+    PROCEDURE CreateAdmeasurement@1117300000(Item_LP@1117300000 : Record 27);
+    VAR
+      AdmeasProdDev_LT@1117300001 : Record 5138692;
+      SizeRunsAssi_LT@1117300008 : Record 5079206;
+      AdmScale_LT@1119402000 : Record 5138689;
+      AdmTempl_LT@1119402001 : Record 5138697;
+      AdmTemplColumnHead_LT@1119402002 : Record 5138695;
+    BEGIN
+      Item_LP.TESTFIELD("No.");
+      SizeRunsAssi_LT.RESET;
+      SizeRunsAssi_LT.SETRANGE("Item No.",Item_LP."No.");
+      IF SizeRunsAssi_LT.FIND('-') THEN REPEAT
+        IF NOT AdmeasProdDev_LT.GET(SizeRunsAssi_LT."Item No.",SizeRunsAssi_LT."Size Run") THEN BEGIN
+          AdmeasProdDev_LT.RESET;
+          AdmeasProdDev_LT.VALIDATE("Item No.",SizeRunsAssi_LT."Item No.");
+          AdmeasProdDev_LT.VALIDATE("Size Run",SizeRunsAssi_LT."Size Run");
+          // Holen der Spaltenvorlage aus dem Template...
+          AdmScale_LT.GET(SizeRunsAssi_LT."Item No.",SizeRunsAssi_LT."Size Run");
+          AdmScale_LT.TESTFIELD(AdmScale_LT."Template Name");
+          AdmTempl_LT.GET(AdmScale_LT."Template Name");
+          AdmTempl_LT.TESTFIELD(AdmTempl_LT."Template Column Header");
+          AdmTemplColumnHead_LT.GET(AdmTempl_LT."Template Column Header");
+          AdmeasProdDev_LT.VALIDATE("Template Column Header",AdmTempl_LT."Template Column Header");
+          AdmeasProdDev_LT.VALIDATE("Template Name",AdmScale_LT."Template Name");
+          AdmeasProdDev_LT.INSERT(TRUE);
+        END;
+      UNTIL SizeRunsAssi_LT.NEXT = 0;
+    END;
+
+    PROCEDURE TransferTemplate@1117300001(VAR AdmeasProdDev_PT@1117300000 : Record 5138692);
+    VAR
+      AdmeasProdDevLine_LT@1117300001 : Record 5138693;
+      AdmeasTempl_LT@1117300004 : Record 5138697;
+      AdmeasTemplLine_LT@1117300002 : Record 5138698;
+      i@1117300005 : Integer;
+      L_NextCounter@1117300003 : Integer;
+      AdmeasScaleLine_LT@1140002 : Record 5138690;
+      RecordRef_L@1140003 : RecordRef;
+      FieldRef_L@1140004 : FieldRef;
+      ColumNo_L@1140006 : Integer;
+      value_l@1140007 : Code[20];
+    BEGIN
+      IF AdmeasProdDev_PT."Template Name" = '' THEN
+        EXIT;
+
+      ColumNo_L := 0;
+      AdmeasScaleLine_LT.RESET;
+      AdmeasScaleLine_LT.SETRANGE("Item No.",AdmeasProdDev_PT."Item No.");
+      AdmeasScaleLine_LT.SETRANGE("Size Run",AdmeasProdDev_PT."Size Run");
+      AdmeasScaleLine_LT.SETRANGE("Line Type",AdmeasScaleLine_LT."Line Type"::Size);
+      IF AdmeasScaleLine_LT.FIND('-') THEN BEGIN
+        CLEAR(RecordRef_L);
+        RecordRef_L.GETTABLE(AdmeasScaleLine_LT);
+        AdmeasProdDev_PT.CALCFIELDS("Gradin Reference Size");
+        FOR i:= AdmeasScaleLine_LT.FIELDNO("1") TO AdmeasScaleLine_LT.FIELDNO("20") DO BEGIN
+          FieldRef_L := RecordRef_L.FIELD(i);
+          value_l := FieldRef_L.VALUE;
+          IF UPPERCASE(value_l) = UPPERCASE(AdmeasProdDev_PT."Gradin Reference Size") THEN BEGIN
+            ColumNo_L := i;
+            i := AdmeasScaleLine_LT.FIELDNO("20")
+          END;
+        END;
+      END;
+
+      IF AdmeasTempl_LT.GET(AdmeasProdDev_PT."Template Name") THEN BEGIN
+        IF (AdmeasTempl_LT."Template Column Header" <> '') AND
+         (AdmeasProdDev_PT."Template Column Header" <> AdmeasTempl_LT."Template Column Header") THEN
+          AdmeasProdDev_PT.VALIDATE("Template Column Header",AdmeasTempl_LT."Template Column Header");
+
+        AdmeasTemplLine_LT.RESET;
+        AdmeasTemplLine_LT.SETRANGE("Template Name",AdmeasProdDev_PT."Template Name");
+        IF NOT AdmeasTemplLine_LT.FIND('-') THEN
+          EXIT;
+
+        AdmeasProdDevLine_LT.RESET;
+        AdmeasProdDevLine_LT.SETRANGE("Item No.",AdmeasProdDev_PT."Item No.");
+        AdmeasProdDevLine_LT.SETRANGE("Size Run",AdmeasProdDev_PT."Size Run");
+        AdmeasProdDevLine_LT.SETRANGE("Line Type",AdmeasProdDevLine_LT."Line Type"::Admeasurement);
+        IF NOT AdmeasProdDevLine_LT.ISEMPTY THEN
+          IF CONFIRM(Text001_G) THEN
+            AdmeasProdDevLine_LT.DELETEALL
+          ELSE
+            EXIT;
+
+        L_NextCounter := 10000;
+
+        REPEAT
+          CLEAR(AdmeasProdDevLine_LT);
+          AdmeasProdDevLine_LT.RESET;
+          AdmeasProdDevLine_LT.VALIDATE("Item No.",AdmeasProdDev_PT."Item No.");
+          AdmeasProdDevLine_LT.VALIDATE("Size Run",AdmeasProdDev_PT."Size Run");
+          AdmeasProdDevLine_LT.VALIDATE("Line Type",AdmeasProdDevLine_LT."Line Type"::Admeasurement);
+          AdmeasProdDevLine_LT."Line No." := L_NextCounter;
+          L_NextCounter += 10000;
+          AdmeasProdDevLine_LT."Admeasurement Code" := AdmeasTemplLine_LT."Admeasurement Code";
+          AdmeasProdDevLine_LT.Description := AdmeasTemplLine_LT."Admeasurement Description";
+          AdmeasProdDevLine_LT."Template Name" := AdmeasTemplLine_LT."Template Name";
+          AdmeasProdDevLine_LT."Template Line No." := AdmeasTemplLine_LT."Line No.";
+
+          AdmeasScaleLine_LT.RESET;
+          AdmeasScaleLine_LT.SETRANGE("Item No.",AdmeasProdDev_PT."Item No.");
+          AdmeasScaleLine_LT.SETRANGE("Size Run",AdmeasProdDev_PT."Size Run");
+          AdmeasScaleLine_LT.SETRANGE("Line Type",AdmeasScaleLine_LT."Line Type"::Admeasurement);
+          AdmeasScaleLine_LT.SETRANGE("Template Name",AdmeasTemplLine_LT."Template Name");
+          AdmeasScaleLine_LT.SETRANGE("Template Line No.",AdmeasTemplLine_LT."Line No.");
+          IF AdmeasScaleLine_LT.FIND('-') THEN BEGIN
+            CLEAR(RecordRef_L);
+            RecordRef_L.GETTABLE(AdmeasScaleLine_LT);
+            FieldRef_L := RecordRef_L.FIELD(ColumNo_L);
+            value_l := FieldRef_L.VALUE;
+            IF EVALUATE(AdmeasProdDevLine_LT."Default Value",value_l) THEN;
+          END;
+
+          AdmeasProdDevLine_LT.INSERT;
+        UNTIL AdmeasTemplLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetTemplateColumn@1117300004(VAR AdmeasProdDev_PT@1117300000 : Record 5138692);
+    VAR
+      AdmeasProdDevLine_LT@1117300005 : Record 5138693;
+      AdmeasTemplColLine_LT@1117300004 : Record 5138696;
+      LT_RecRef@1117300003 : RecordRef;
+      LT_FieldRef@1117300002 : FieldRef;
+      i@1117300001 : Integer;
+    BEGIN
+      WITH AdmeasProdDev_PT DO BEGIN
+        IF AdmeasProdDevLine_LT.GET("Item No.","Size Run",AdmeasProdDevLine_LT."Line Type"::Size,10000) THEN
+          AdmeasProdDevLine_LT.DELETE;
+
+        IF AdmeasProdDev_PT."Template Column Header" = '' THEN
+          EXIT;
+
+        AdmeasTemplColLine_LT.RESET;
+        AdmeasTemplColLine_LT.SETRANGE("Admeas. Template Column Header",AdmeasProdDev_PT."Template Column Header");
+        IF AdmeasTemplColLine_LT.ISEMPTY THEN
+          EXIT;
+
+        AdmeasProdDevLine_LT.RESET;
+        AdmeasProdDevLine_LT.VALIDATE("Item No.","Item No.");
+        AdmeasProdDevLine_LT.VALIDATE("Size Run","Size Run");
+        AdmeasProdDevLine_LT."Line Type" := AdmeasProdDevLine_LT."Line Type"::Size;
+        AdmeasProdDevLine_LT."Line No." := 10000;
+        AdmeasProdDevLine_LT.INSERT(TRUE);
+
+        CLEAR(LT_RecRef);
+        AdmeasProdDevLine_LT.SETRECFILTER;
+        LT_RecRef.GETTABLE(AdmeasProdDevLine_LT);
+        i := 100;
+
+        AdmeasTemplColLine_LT.RESET;
+        AdmeasTemplColLine_LT.SETCURRENTKEY("Admeas. Template Column Header",Sequence);
+        AdmeasTemplColLine_LT.SETRANGE("Admeas. Template Column Header","Template Column Header");
+        IF AdmeasTemplColLine_LT.FIND('-') THEN REPEAT
+          i += 1;
+          LT_FieldRef := LT_RecRef.FIELD(i);
+          IF AdmeasTemplColLine_LT.Caption <> '' THEN
+            LT_FieldRef.VALUE := AdmeasTemplColLine_LT.Caption;
+        UNTIL (AdmeasTemplColLine_LT.NEXT = 0) OR (i > 221);
+
+        LT_RecRef.MODIFY;
+      END;
+    END;
+
+    PROCEDURE SetStastus@1117300011(VAR LP_AdmeasurementScale@1117300000 : Record 5138692;P_Status@1117300001 : 'Open,Released');
+    BEGIN
+      LP_AdmeasurementScale.VALIDATE(Status,P_Status);
+    END;
+
+    PROCEDURE CopyValuesOnSameRecord@1117300002(AdmeasProdDevelop_LP@1117300000 : Record 5138692);
+    VAR
+      AdmeasScaleProdDevLine_LT@1117300001 : Record 5138693;
+      AdmeasScaleProdDevLine2_LT@1117300002 : Record 5138693;
+      CopyValues_LP@1117300005 : Page 5138704;
+      RecRef_L@1117300003 : RecordRef;
+      FieldRef_L@1117300004 : FieldRef;
+      FromColumn_L@1117300006 : Code[20];
+      ToColumn_L@1117300007 : Code[20];
+      i@1117300008 : Integer;
+      j@1117300009 : Integer;
+      k@1117300010 : Integer;
+      Value_L@1117300011 : Code[20];
+    BEGIN
+      WITH AdmeasProdDevelop_LP DO BEGIN
+        IF "Template Column Header" = '' THEN
+          EXIT;
+
+        CLEAR(CopyValues_LP);
+        CopyValues_LP.LOOKUPMODE(TRUE);
+        CopyValues_LP.TransferTemplateColumnHeader("Template Column Header");
+        IF CopyValues_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          CopyValues_LP.GetTemplateColumnLines(FromColumn_L,ToColumn_L);
+          IF (FromColumn_L = '') OR (ToColumn_L = '') THEN
+            EXIT;
+        END ELSE
+          EXIT;
+
+        IF NOT AdmeasScaleProdDevLine_LT.GET("Item No.","Size Run",AdmeasScaleProdDevLine_LT."Line Type"::Size,10000) THEN
+          EXIT;
+
+        j := 0;
+        k := 0;
+        CLEAR(RecRef_L);
+        RecRef_L.GETTABLE(AdmeasScaleProdDevLine_LT);
+        FOR i := 101 TO 120 DO BEGIN
+          FieldRef_L := RecRef_L.FIELD(i);
+          Value_L := FieldRef_L.VALUE;
+          IF Value_L = FromColumn_L THEN
+            j := i;
+          IF Value_L = ToColumn_L THEN
+            k := i;
+        END;
+
+        IF (j = 0) OR (k = 0) THEN
+          EXIT;
+
+        AdmeasScaleProdDevLine2_LT.RESET;
+        AdmeasScaleProdDevLine2_LT.SETRANGE("Item No.","Item No.");
+        AdmeasScaleProdDevLine2_LT.SETRANGE("Size Run","Size Run");
+        AdmeasScaleProdDevLine2_LT.SETRANGE("Line Type",AdmeasScaleProdDevLine2_LT."Line Type"::Admeasurement);
+        IF AdmeasScaleProdDevLine2_LT.FIND('-') THEN REPEAT
+          CLEAR(RecRef_L);
+          RecRef_L.GETTABLE(AdmeasScaleProdDevLine2_LT);
+          FieldRef_L := RecRef_L.FIELD(j);
+          Value_L := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(k);
+          FieldRef_L.VALIDATE(Value_L);
+
+          RecRef_L.MODIFY;
+        UNTIL AdmeasScaleProdDevLine2_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

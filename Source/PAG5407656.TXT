@@ -1,0 +1,71 @@
+﻿OBJECT Page 5407656 Vendor Colours Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zugeordnete Kreditorenfarben;
+               ENU=Assigned Vendor Colours];
+    SourceTable=Table5079217;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Statistic Colour Code";
+                Visible=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Vendor Colour Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Vendor Colour Description" }
+
+    { 5079210;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079209;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079208;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 14.10.15
+    }
+    END.
+  }
+}
+

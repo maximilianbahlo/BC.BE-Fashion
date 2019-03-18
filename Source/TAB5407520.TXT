@@ -1,0 +1,142 @@
+﻿OBJECT Table 5407520 Item Search
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,Search;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelsuche;
+               ENU=Item Search];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;No. 2               ;Code20        ;CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 4   ;   ;Vendor Item No.     ;Text35        ;CaptionML=[DEU=Kred.-Artikelnr.;
+                                                              ENU=Vendor Item No.] }
+    { 5   ;   ;Brand               ;Text30        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 6   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 7   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 9   ;   ;Main Waregroup Code ;Code10        ;TableRelation="Main Waregroup";
+                                                   CaptionML=[DEU=Hauptwarengruppencode;
+                                                              ENU=Main Waregroup Code] }
+    { 10  ;   ;Division Code       ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Division Code] }
+    { 100 ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 101 ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditorname;
+                                                              ENU=Vendor Name];
+                                                   Editable=No }
+    { 102 ;   ;Item Category Description;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Artikelkategorie Beschreibung;
+                                                              ENU=Item Category Description];
+                                                   Editable=No }
+    { 1001;   ;Item No. Filter     ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr. Filter;
+                                                              ENU=Item No. Filter] }
+    { 1002;   ;Item No. 2 Filter   ;Code50        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikelnr. 2 Filter;
+                                                              ENU=Item No. 2 Filter] }
+    { 1004;   ;Vendor Item No. Filter;Code50      ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Kred.-Artikelnr. Filter;
+                                                              ENU=Vendor Item No. Filter] }
+    { 1005;   ;Brand Filter        ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke Filter;
+                                                              ENU=Brand Filter] }
+    { 1006;   ;Item Category Filter;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategorie Filter;
+                                                              ENU=Item Category Filter] }
+    { 1007;   ;Vendor No. Filter   ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr. Filter;
+                                                              ENU=Vendor No. Filter] }
+    { 1008;   ;Item Description Filter;Text100    ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Artikelbeschreibung Filter;
+                                                              ENU=Item Description Filter] }
+    { 1009;   ;Location Filter     ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort Filter;
+                                                              ENU=Location Filter] }
+    { 1010;   ;Sales Price Filter  ;Decimal       ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=VK-Preis Filter;
+                                                              ENU=Sales Price Filter] }
+    { 1011;   ;Colour Filter       ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Colour;
+                                                   CaptionML=[DEU=Farbfilter;
+                                                              ENU=Colour Filter] }
+    { 1012;   ;Size Run Filter     ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengang Filter;
+                                                              ENU=Size Run Filter] }
+    { 1013;   ;Size Filter         ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation="Sizes Total";
+                                                   CaptionML=[DEU=Größe Filter;
+                                                              ENU=Size Filter] }
+    { 1014;   ;Customer No. Filter ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitornr. Filter;
+                                                              ENU=Customer No. Filter] }
+    { 1015;   ;Colour Season Filter;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Season;
+                                                   CaptionML=[DEU=Farbsaison Filter;
+                                                              ENU=Colour Season Filter] }
+    { 1016;   ;Main Collection Filter;Code50      ;FieldClass=FlowFilter;
+                                                   TableRelation="Collection Themes";
+                                                   CaptionML=[DEU=Kollektionsthema Filter;
+                                                              ENU=Main Collection Filter] }
+    { 1017;   ;Main Waregroup Filter;Code50       ;FieldClass=FlowFilter;
+                                                   TableRelation="Main Waregroup";
+                                                   CaptionML=[DEU=Hauptwarengruppe Filter;
+                                                              ENU=Main Waregroup Filter] }
+    { 1018;   ;Division Filter     ;Code50        ;FieldClass=FlowFilter;
+                                                   TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilung Filter;
+                                                              ENU=Division Filter] }
+    { 1020;   ;Purchase Order No. Filter;Code50   ;FieldClass=FlowFilter;
+                                                   TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Bestellnr. Filter;
+                                                              ENU=Purchase Order No. Filter] }
+    { 1021;   ;Sales Order No. Filter;Code50      ;TableRelation="Sales Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Auftragsnr. Filter;
+                                                              ENU=Sales Order No. Filter] }
+  }
+  KEYS
+  {
+    {    ;Item No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 17.07.14
+    }
+    END.
+  }
+}
+

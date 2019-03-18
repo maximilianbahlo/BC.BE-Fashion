@@ -1,0 +1,128 @@
+﻿OBJECT Page 99001 New Version List Comparison
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.10.16;
+    Time=14:27:19;
+    Version List=FN;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table99001;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5079221 ;    ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 5079222 ;1   ;Action    ;
+                      Name=GetVersionList;
+                      CaptionML=[DEU=Hole Versionsübersicht;
+                                 ENU=Get Version List];
+                      Image=GetLines;
+                      OnAction=BEGIN
+                                 CLEAR(NewVersionListComparison_GC);
+                                 NewVersionListComparison_GC.FillTable99001;
+                               END;
+                                }
+      { 5079223 ;1   ;Action    ;
+                      Name=CompareVersionList;
+                      CaptionML=[DEU=Vergleiche Versionsübersicht;
+                                 ENU=Compare Version List];
+                      Image=ViewDetails;
+                      OnAction=BEGIN
+                                 CLEAR(NewVersionListComparison_GC);
+                                 NewVersionListComparison_GC.CompareFields;
+                               END;
+                                }
+      { 5079225 ;1   ;Action    ;
+                      Name=UpdateVersionList;
+                      CaptionML=[DEU=Aktualisiere Versionsübersicht;
+                                 ENU=Update Version List];
+                      Image=UpdateDescription;
+                      OnAction=BEGIN
+                                 CLEAR(NewVersionListComparison_GC);
+                                 NewVersionListComparison_GC.UpdateVersionHistory;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Type }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Company Name" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=ID }
+
+    { 5079205;2;Field     ;
+                SourceExpr="CUSTOM Name" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="NEW Name" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="RESULT Name" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="CUSTOM Version List" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="NEW Version List" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="RESULT Version List" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="CUSTOM Date" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="NEW Date" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="RESULT Date" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="CUSTOM Time" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="NEW Time" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="RESULT Time" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Name changed" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Version List changed" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Date changed" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Time changed" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Object changed" }
+
+  }
+  CODE
+  {
+    VAR
+      NewVersionListComparison_GC@5079200 : Codeunit 99001;
+
+    BEGIN
+    END.
+  }
+}
+

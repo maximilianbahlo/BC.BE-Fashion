@@ -1,0 +1,45 @@
+﻿OBJECT Page 5232654 MDE Scan Field Expression
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,WHS,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=MDE Scanfelder Feldlängen und Ausdrücke;
+               ENU=MDE Scan Field Expression];
+    SourceTable=Table5232652;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5232650;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5232651;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5232652;2;Field     ;
+                SourceExpr="Barcode Type" }
+
+    { 5232654;2;Field     ;
+                SourceExpr="Barcode Type Description" }
+
+    { 5232653;2;Field     ;
+                SourceExpr="Barcode Length" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Altern. Barcode Length Text" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

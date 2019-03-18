@@ -1,0 +1,95 @@
+﻿OBJECT Page 5232611 Accountant Activities FN
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232580;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 16  ;1   ;Group     ;
+                CaptionML=[DEU=Forderungen;
+                           ENU=Receivables];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 24      ;0   ;Action    ;
+                                  CaptionML=[DEU=Zahlungseingangs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Cash Receipt Journal];
+                                  RunObject=Page 255 }
+                  { 25      ;0   ;Action    ;
+                                  CaptionML=[DEU=Navigate;
+                                             ENU=Navigate];
+                                  RunObject=Page 344;
+                                  Image=Navigate }
+                }
+                 }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr="Overdue Sales Invoices";
+                DrillDownPageID=Customer Ledger Entries }
+
+    { 20  ;2   ;Field     ;
+                SourceExpr="SOs Shipped Not Invoiced";
+                DrillDownPageID=Sales Order List }
+
+    { 22  ;2   ;Field     ;
+                SourceExpr="Customers - Blocked";
+                DrillDownPageID=Customer List }
+
+    { 26  ;1   ;Group     ;
+                CaptionML=[DEU=Verbindlichkeiten;
+                           ENU=Payables];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 32      ;0   ;Action    ;
+                                  CaptionML=[DEU=Zahlungsausgangs Buch.-Blatt bearbeiten;
+                                             ENU=Edit Payment Journal];
+                                  RunObject=Page 256 }
+                  { 33      ;0   ;Action    ;
+                                  CaptionML=[DEU=Bankkontoabstimmung bearbeiten;
+                                             ENU=Edit Bank Acc. Reconciliation];
+                                  RunObject=Page 379 }
+                }
+                 }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Purchase Invoices Due Today";
+                DrillDownPageID=Vendor Ledger Entries }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Vendors - Payment on Hold";
+                DrillDownPageID=Vendor List }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Form 9073
+    }
+    END.
+  }
+}
+

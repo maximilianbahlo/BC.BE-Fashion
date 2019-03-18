@@ -1,0 +1,58 @@
+﻿OBJECT Table 5407530 Item Inventory Built
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,INV;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text0001_G);
+             END;
+
+    CaptionML=[DEU=Artikel Inventur errichtet;
+               ENU=Item Inventory Built];
+    Description=FN,INV;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 4   ;   ;Journal Template Name;Code10       ;TableRelation="Item Journal Template";
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name] }
+    { 5   ;   ;Journal Batch Name  ;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+  }
+  KEYS
+  {
+    {    ;Item No.,Location Code,Posting Date     ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Item No.,Location Code,Journal Template Name,Journal Batch Name;
+                                                   MaintainSIFTIndex=No }
+    {    ;Journal Template Name,Journal Batch Name;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text0001_G@50000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+
+    BEGIN
+    END.
+  }
+}
+

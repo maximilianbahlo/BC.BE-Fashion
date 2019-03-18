@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.09.13;
+    Date=22.04.16;
     Time=12:00:00;
-    Version List=NAVW17.10;
+    Version List=NAVW17.10,OPP9.10;
   }
   PROPERTIES
   {
@@ -24,6 +24,7 @@
   KEYS
   {
     {    ;G/L Entry No.,VAT Entry No.             ;Clustered=Yes }
+    {    ;VAT Entry No.,G/L Entry No.              }
   }
   FIELDGROUPS
   {
@@ -42,6 +43,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  10.12.15   Tax and Balance
+                      - New Key added
+      -----------------------------------------------------
+    }
     END.
   }
 }

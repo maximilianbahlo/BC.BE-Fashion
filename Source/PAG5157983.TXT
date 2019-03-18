@@ -1,0 +1,107 @@
+﻿OBJECT Page 5157983 Bank Account Mandate History
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.11.13;
+    Time=12:00:00;
+    Version List=OPP7.03,PMT;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bankkonto Mandatshistorie;
+               ENU=Bank Account History];
+    SourceTable=Table5157915;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Mandate ID" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Version No." }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Account Type" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Account No." }
+
+    { 5157808;2;Field     ;
+                SourceExpr=IBAN }
+
+    { 5157809;2;Field     ;
+                SourceExpr="SWIFT Code" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Mandate Date" }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Mandate Type" }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Mandate Frequency" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Mandate On Behalf of Owner" }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Mandate Last Used" }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Mandate Status" }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Maximum Amount" }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Maximum Usage" }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Valid from Date" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Valid to Date" }
+
+    { 5157820;2;Field     ;
+                SourceExpr=Name }
+
+    { 5157821;2;Field     ;
+                SourceExpr=Identifier }
+
+    { 5157822;2;Field     ;
+                SourceExpr=Sender }
+
+    { 5157823;2;Field     ;
+                SourceExpr=Orderer }
+
+    { 5157824;2;Field     ;
+                SourceExpr=Owner }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

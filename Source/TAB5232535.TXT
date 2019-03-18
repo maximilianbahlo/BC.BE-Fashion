@@ -1,0 +1,89 @@
+﻿OBJECT Table 5232535 IN REMADV Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               RecRef_LTR@1117300000 : RecordRef;
+               EDIMgt_LC@1117300001 : Codeunit 5079459;
+             BEGIN
+               RecRef_LTR.GETTABLE(Rec);
+               EDIMgt_LC.MoveEDIRecordToArchive(RecRef_LTR);
+             END;
+
+    CaptionML=[DEU=IN REMADV Zeile Archiv;
+               ENU=IN REMADV Line Archive];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="IN REMADV Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 3   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 4   ;   ;Error Text          ;Text80        ;CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text] }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key];
+                                                   Description=#REMPOS }
+    { 1002;   ;REMADV Document Type;Text3         ;CaptionML=[DEU=Dokumentenart;
+                                                              ENU=REMADV Document Type] }
+    { 1003;   ;REMADV Document No. ;Text35        ;CaptionML=[DEU=Dokumentennummer;
+                                                              ENU=REMADV Document No.] }
+    { 1004;   ;Amount Due/Amount payable;Text18   ;CaptionML=[DEU=Fälliger Betrag/zahlbarer Betrag;
+                                                              ENU=Amount Due/Amount payable] }
+    { 1005;   ;Position Amount     ;Text18        ;CaptionML=[DEU=Positionsbetrag;
+                                                              ENU=Position Amount] }
+    { 1006;   ;Discount            ;Text18        ;CaptionML=[DEU=Skonto;
+                                                              ENU=Discount] }
+    { 1007;   ;Commission          ;Text18        ;CaptionML=[DEU=Provision (ZR Rabatt);
+                                                              ENU=Commission] }
+    { 1008;   ;REMADV Document Date;Text8         ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=REMADV Document Date] }
+    { 1009;   ;REMADV Valuta Date  ;Text8         ;CaptionML=[DEU=Valutadatum;
+                                                              ENU=REMADV Valuta Date] }
+    { 1010;   ;Payment Reference   ;Text35        ;CaptionML=[DEU=Zahlungsreferenz;
+                                                              ENU=Payment Reference] }
+    { 1011;   ;ILN Customer        ;Text13        ;CaptionML=[DEU=ILN Käufer;
+                                                              ENU=ILN Customer] }
+    { 1012;   ;ILN Invoice Recipient;Text13       ;CaptionML=[DEU=ILN Rechnungsempfänger;
+                                                              ENU=ILN Invoice Recipient] }
+    { 1013;   ;Customer No. Vendor ;Text35        ;CaptionML=[DEU=Kundennummer beim Lieferanten;
+                                                              ENU=Customer No. Vendor] }
+    { 1014;   ;Customer No. Association;Text35    ;CaptionML=[DEU=Kundennummer beim Verband;
+                                                              ENU=Customer No. Association] }
+    { 10001;  ;Time Archived       ;Time          ;CaptionML=[DEU=Archiviert um;
+                                                              ENU=Time Archived] }
+    { 10002;  ;Date Archived       ;Date          ;CaptionML=[DEU=Archiviert am;
+                                                              ENU=Date Archived] }
+    { 10003;  ;Archived By         ;Code20        ;CaptionML=[DEU=Archiviert von;
+                                                              ENU=Archived By] }
+    { 10004;  ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.,Version No.       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV FLB 29.03.11 Objekt angelegt
+      BEDAV USC 27.05.13 in NAV 2013 eingebaut
+    }
+    END.
+  }
+}
+

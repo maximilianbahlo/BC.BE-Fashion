@@ -1,0 +1,500 @@
+﻿OBJECT Table 5079211 Lot Header
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EKM;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Item No.,Lot Code;
+    OnInsert=VAR
+               LotLoc@1000 : Record 5079211;
+               LotCode@1001 : Code[10];
+             BEGIN
+               IF "Lot Code" = '' THEN BEGIN
+                 LotLoc.SETRANGE("Item No.","Item No.");
+                 IF LotLoc.FIND('+') THEN
+                   LotCode := LotLoc."Lot Code"
+                 ELSE
+                   LotCode := '000';  // BEDAV THK 14.04.16 statt '0'
+                 LotCode := INCSTR(LotCode);
+                 VALIDATE("Lot Code",LotCode);
+               END;
+             END;
+
+    OnModify=VAR
+               SalesLine@1000 : Record 39;
+               PurchLine@1001 : Record 37;
+               Text001@1117300000 : TextConst 'DEU=Lot %1 darf nicht modifiziert werden.\;ENU=Cange Lot No. %1 is not allowed';
+               Text002@1117300001 : TextConst 'DEU=Es gibt Bestellungen oder Aufträge für Artikel %2 im Lot %1;ENU=because Orders exists for item %1 Lot %2';
+             BEGIN
+               PurchLine.SETRANGE(Type,PurchLine.Type::Item);
+               PurchLine.SETRANGE("No.","Item No.");
+               PurchLine.SETRANGE("Lot Code","Lot Code");
+               SalesLine.SETRANGE(Type,SalesLine.Type::Item);
+               SalesLine.SETRANGE("No.","Item No.");
+               SalesLine.SETRANGE("Lot Code","Lot Code");
+               IF PurchLine.FIND('-') OR SalesLine.FIND('-') THEN
+                 ERROR(Text001 + Text002,"Lot Code","Item No.");
+             END;
+
+    OnDelete=VAR
+               LotLine@1000 : Record 5079212;
+               LotDetailLine_LT@5079200 : Record 5079210;
+             BEGIN
+               // BEDAV THK 14.04.16...
+               LotDetailLine_LT.RESET;
+               LotDetailLine_LT.SETRANGE("Item No.","Item No.");
+               LotDetailLine_LT.SETRANGE("Lot Code","Lot Code");
+               IF NOT LotDetailLine_LT.ISEMPTY THEN
+                 LotDetailLine_LT.DELETEALL(TRUE);
+               // ...BEDAV THK 14.04.16
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text5079200_G);
+             END;
+
+    CaptionML=[DEU=Lotkopf;
+               ENU=Lot Header];
+    LookupPageID=Page5079213;
+    DrillDownPageID=Page5079213;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Lot Code            ;Code10        ;OnValidate=VAR
+                                                                SizeRunAssi@1000 : Record 5079206;
+                                                              BEGIN
+                                                                IF ("Lot Code" <> '') AND ("Item No." <> '') THEN BEGIN
+                                                                  SizeRunAssi.SETRANGE("Item No.","Item No.");
+                                                                  IF SizeRunAssi.FIND('-') AND (SizeRunAssi.COUNT = 1) THEN
+                                                                    "Size Run" := SizeRunAssi."Size Run";
+                                                                    VALIDATE("Size Run");
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Lotcode;
+                                                              ENU=Lot Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   OnValidate=BEGIN
+                                                                CheckLotDetailLines(Rec); // BEDAV THK 14.04.16
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 4   ;   ;Packing Units       ;Integer       ;InitValue=1;
+                                                   CaptionML=[DEU=Packungseinheiten;
+                                                              ENU=Packing Units] }
+    { 5   ;   ;Lot Type            ;Option        ;CaptionML=[DEU=Lotart;
+                                                              ENU=Lot Type];
+                                                   OptionCaptionML=[DEU=Eine Farbe,Mehrere Farben;
+                                                                    ENU=Single Colour,Multi Colour];
+                                                   OptionString=Single Colour,Multi Colour;
+                                                   Description=Fashion EKM }
+    { 6   ;   ;Lot Description     ;Text50        ;CaptionML=[DEU=Lotbeschreibung;
+                                                              ENU=Lot Description];
+                                                   Description=BEDAV THK 14.04.16 }
+    { 10  ;   ;Quantity per Lot    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Lot Line"."Qty. per Lot Colour" WHERE (Item No.=FIELD(Item No.),
+                                                                                                           Lot Code=FIELD(Lot Code),
+                                                                                                           Line Type=CONST(Colour)));
+                                                   CaptionML=[DEU=Menge je Lot;
+                                                              ENU=Quantity per Lot];
+                                                   DecimalPlaces=0:3;
+                                                   Editable=No }
+    { 11  ;   ;No. of Colours      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Lot Detail Line"."Colour Counter" WHERE (Item No.=FIELD(Item No.),
+                                                                                                             Lot Code=FIELD(Lot Code)));
+                                                   CaptionML=[DEU=Anzahl Farben;
+                                                              ENU=Nos. of colours];
+                                                   Description=BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt;
+                                                   Editable=No }
+    { 12  ;   ;Total Quantity (Base);Decimal      ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Lot Detail Line".Quantity WHERE (Item No.=FIELD(Item No.),
+                                                                                                     Lot Code=FIELD(Lot Code)));
+                                                   CaptionML=[DEU=Gesamtmenge (Basis);
+                                                              ENU=Total Quantity (Base)];
+                                                   DecimalPlaces=0:3;
+                                                   Description=BEDAV THK 13.04.16 Berechnung auf Lot Detailzeilen umgestellt;
+                                                   Editable=No }
+    { 13  ;   ;Total Amount        ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Lot Line"."Sales Amount (Colour,Base)" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                  Lot Code=FIELD(Lot Code),
+                                                                                                                  Line Type=CONST(Colour)));
+                                                   CaptionML=[DEU=Gesamtbetrag;
+                                                              ENU=Total Amount];
+                                                   Editable=No }
+    { 14  ;   ;No. of Lots         ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Lot Header" WHERE (Item No.=FIELD(Item No.),
+                                                                                         Lot Code=FILTER(<>'')));
+                                                   CaptionML=[DEU=Anzahl Lots;
+                                                              ENU=Nos. of Lots];
+                                                   Editable=No }
+    { 15  ;   ;Colour Filter       ;Code35        ;FieldClass=FlowFilter;
+                                                   TableRelation=Colour;
+                                                   CaptionML=[DEU=Farbfilter;
+                                                              ENU=Colour Filter];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 17  ;   ;Size Filter         ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größenfilter;
+                                                              ENU=Size Filter] }
+    { 18  ;   ;Date Filter         ;Date          ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 19  ;   ;Location Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortfilter;
+                                                              ENU=Location Filter] }
+    { 20  ;   ;EAN-Code            ;Code20        ;TableRelation=EAN;
+                                                   OnValidate=BEGIN
+                                                                IF "EAN-Code" <> '' THEN BEGIN
+                                                                  Ean_GT.GET("EAN-Code");
+                                                                  Ean_GT.TESTFIELD("EAN Type",Ean_GT."EAN Type"::Lot);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN-Code] }
+    { 21  ;   ;Shop Class Code     ;Code10        ;TableRelation="Shop Class";
+                                                   CaptionML=[DEU=Filialklassencode;
+                                                              ENU=Shop Class Code];
+                                                   Description=BEDAV MTH 13.07.15 }
+    { 65200;  ;Size Run Group      ;Code10        ;TableRelation="Size Run Group";
+                                                   OnValidate=BEGIN
+                                                                CheckLotDetailLines(Rec);  // BEDAV THK 14.04.16
+                                                              END;
+
+                                                   CaptionML=[DEU=Größengang Gruppe;
+                                                              ENU=Size Run Group];
+                                                   Description=Fashion EKM }
+    { 65201;  ;Created From Order No.;Code20      ;TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Errichtet aus Ordernr.;
+                                                              ENU=Created From Order No.];
+                                                   Description=Fashion EKM }
+    { 65202;  ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=Fashion EKM }
+    { 65203;  ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=Fashion EKM }
+  }
+  KEYS
+  {
+    {    ;Item No.,Lot Code                       ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text5079200_G@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename does not allowed.';
+      Ean_GT@1117300001 : Record 5079220;
+
+    PROCEDURE ClearNoField@5079201(VAR Rec_PT@1000 : Record 5079212);
+    BEGIN
+      Rec_PT."Field 1" := '';
+      Rec_PT."Field 2" := '';
+      Rec_PT."Field 3" := '';
+      Rec_PT."Field 4" := '';
+      Rec_PT."Field 5" := '';
+      Rec_PT."Field 6" := '';
+      Rec_PT."Field 7" := '';
+      Rec_PT."Field 8" := '';
+      Rec_PT."Field 9" := '';
+      Rec_PT."Field 10" := '';
+      Rec_PT."Field 11" := '';
+      Rec_PT."Field 12" := '';
+      Rec_PT."Field 13" := '';
+      Rec_PT."Field 14" := '';
+      Rec_PT."Field 15" := '';
+      Rec_PT."Field 16" := '';
+      Rec_PT."Field 17" := '';
+      Rec_PT."Field 18" := '';
+      Rec_PT."Field 19" := '';
+      Rec_PT."Field 20" := '';
+    END;
+
+    PROCEDURE DescriptionCreate@5079202(LotHead_PT@1002 : Record 5079211) LotDescription@1001 : Text[200];
+    VAR
+      LotLine_LT@1000 : Record 5079212;
+      Text001_L@1117300000 : TextConst 'DEU=" Farben (";ENU=" Colours ("';
+      Text002_L@1117300001 : TextConst 'DEU=-er Lot;ENU=-th Lot';
+      Text003_L@1117300002 : TextConst 'DEU=" in ";ENU=" in "';
+    BEGIN
+      LotDescription := '';
+      WITH LotHead_PT DO BEGIN
+        IF ("Item No." <> '') AND ("Lot Code" <> '') THEN BEGIN
+          CALCFIELDS("Quantity per Lot","No. of Colours");
+          IF "Packing Units" > 1 THEN
+            LotDescription := COPYSTR(FORMAT("Packing Units") + ' x ',1,200);
+          LotDescription := COPYSTR(LotDescription + FORMAT("Quantity per Lot") + Text002_L,1,200);
+          LotLine_LT.SETRANGE("Item No.","Item No.");
+          LotLine_LT.SETRANGE("Lot Code","Lot Code");
+          LotLine_LT.SETRANGE("Line Type",LotLine_LT."Line Type"::Colour);
+
+          IF "No. of Colours" = 1 THEN BEGIN
+            IF LotLine_LT.FIND('-') THEN BEGIN
+              LotDescription := COPYSTR(LotDescription + Text003_L + DELCHR(LotLine_LT.Text,'>',' '),1,200);
+            END;
+          END ELSE BEGIN
+            IF LotLine_LT.FIND('-') THEN BEGIN
+              LotDescription := COPYSTR(LotDescription + Text003_L + FORMAT("No. of Colours") + Text001_L,1,200);
+              REPEAT
+                LotDescription := COPYSTR(LotDescription + DELCHR(LotLine_LT.Text,'>',' ') + '/',1,200);
+              UNTIL LotLine_LT.NEXT = 0;
+              LotDescription := DELCHR(LotDescription,'>','/');
+              LotDescription := COPYSTR(LotDescription+')',1,200);
+            END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE TestOfIncluding@5079203(LotHead_PT@1003 : Record 5079211;SizeRunCode_P@1000 : Code[10];SizeCode_P@1001 : Code[10];ColCode_P@1002 : Code[10]) Found@1009 : Boolean;
+    VAR
+      LotLine_LT@1004 : Record 5079212;
+      Size_L@1005 : ARRAY [20] OF Code[10];
+      i_L@1006 : Integer;
+      SizeCounter_L@1007 : Integer;
+      Qty_L@1008 : ARRAY [20] OF Decimal;
+    BEGIN
+      Found:=TRUE;
+
+      IF LotHead_PT."Size Run" <> SizeRunCode_P THEN
+        Found := FALSE
+      ELSE BEGIN
+        LotLine_LT.SETRANGE(LotLine_LT."Item No.",LotHead_PT."Item No.");
+        LotLine_LT.SETRANGE(LotLine_LT."Lot Code",LotHead_PT."Lot Code");
+        LotLine_LT.SETRANGE(LotLine_LT."Line Type",LotLine_LT."Line Type"::Size);
+        IF NOT LotLine_LT.FIND('-') THEN
+          Found := FALSE
+        ELSE BEGIN
+          CLEAR(Size_L);
+          Size_L[1] := LotLine_LT."Field 1";
+          Size_L[2] := LotLine_LT."Field 2";
+          Size_L[3] := LotLine_LT."Field 3";
+          Size_L[4] := LotLine_LT."Field 4";
+          Size_L[5] := LotLine_LT."Field 5";
+          Size_L[6] := LotLine_LT."Field 6";
+          Size_L[7] := LotLine_LT."Field 7";
+          Size_L[8] := LotLine_LT."Field 8";
+          Size_L[9] := LotLine_LT."Field 9";
+          Size_L[10] := LotLine_LT."Field 10";
+          Size_L[11] := LotLine_LT."Field 11";
+          Size_L[12] := LotLine_LT."Field 12";
+          Size_L[13] := LotLine_LT."Field 13";
+          Size_L[14] := LotLine_LT."Field 14";
+          Size_L[15] := LotLine_LT."Field 15";
+          Size_L[16] := LotLine_LT."Field 16";
+          Size_L[17] := LotLine_LT."Field 17";
+          Size_L[18] := LotLine_LT."Field 18";
+          Size_L[19] := LotLine_LT."Field 19";
+          Size_L[20] := LotLine_LT."Field 20";
+          SizeCounter_L := 0;
+          FOR i_L := 1 TO 20 DO
+            IF Size_L[i_L] = SizeCode_P THEN
+              SizeCounter_L := i_L;
+
+          IF SizeCounter_L = 0 THEN
+            EXIT(FALSE);
+
+          LotLine_LT.SETRANGE("Line Type",LotLine_LT."Line Type"::Colour);
+          LotLine_LT.SETRANGE(Colour,ColCode_P);
+          IF NOT LotLine_LT.FIND('-') THEN
+            Found := FALSE
+          ELSE BEGIN
+            CLEAR(Qty_L);
+            IF NOT EVALUATE(Qty_L[1],LotLine_LT."Field 1") THEN
+              Qty_L[1] := 0;
+            IF NOT EVALUATE(Qty_L[2],LotLine_LT."Field 2") THEN
+              Qty_L[2] := 0;
+            IF NOT EVALUATE(Qty_L[3],LotLine_LT."Field 3") THEN
+              Qty_L[3] := 0;
+            IF NOT EVALUATE(Qty_L[4],LotLine_LT."Field 4") THEN
+              Qty_L[4] := 0;
+            IF NOT EVALUATE(Qty_L[5],LotLine_LT."Field 5") THEN
+              Qty_L[5] := 0;
+            IF NOT EVALUATE(Qty_L[6],LotLine_LT."Field 6") THEN
+              Qty_L[6] := 0;
+            IF NOT EVALUATE(Qty_L[7],LotLine_LT."Field 7") THEN
+              Qty_L[7] := 0;
+            IF NOT EVALUATE(Qty_L[8],LotLine_LT."Field 8") THEN
+              Qty_L[8] := 0;
+            IF NOT EVALUATE(Qty_L[9],LotLine_LT."Field 9") THEN
+              Qty_L[9] := 0;
+            IF NOT EVALUATE(Qty_L[10],LotLine_LT."Field 10") THEN
+              Qty_L[10] := 0;
+            IF NOT EVALUATE(Qty_L[11],LotLine_LT."Field 11") THEN
+              Qty_L[11] := 0;
+            IF NOT EVALUATE(Qty_L[12],LotLine_LT."Field 12") THEN
+              Qty_L[12] := 0;
+            IF NOT EVALUATE(Qty_L[13],LotLine_LT."Field 13") THEN
+              Qty_L[13] := 0;
+            IF NOT EVALUATE(Qty_L[14],LotLine_LT."Field 14") THEN
+              Qty_L[14] := 0;
+            IF NOT EVALUATE(Qty_L[15],LotLine_LT."Field 15") THEN
+              Qty_L[15] := 0;
+            IF NOT EVALUATE(Qty_L[16],LotLine_LT."Field 16") THEN
+              Qty_L[16] := 0;
+            IF NOT EVALUATE(Qty_L[17],LotLine_LT."Field 17") THEN
+              Qty_L[17] := 0;
+            IF NOT EVALUATE(Qty_L[18],LotLine_LT."Field 18") THEN
+              Qty_L[18] := 0;
+            IF NOT EVALUATE(Qty_L[19],LotLine_LT."Field 19") THEN
+              Qty_L[19] := 0;
+            IF NOT EVALUATE(Qty_L[20],LotLine_LT."Field 20") THEN
+              Qty_L[20] := 0;
+            IF Qty_L[SizeCounter_L]=0 THEN
+              Found := FALSE;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE CreateEANCard@1117300001(LotHead_PT@1117300001 : Record 5079211);
+    VAR
+      Item_LT@1117300000 : Record 27;
+      EAN_LT@1117300002 : Record 5079220;
+      EAN2_LT@1117300004 : Record 5079220;
+      FashionSetup_LT@1117300005 : Record 5079200;
+      LotLine_LT@1117300007 : Record 5079212;
+      CreateVariants_LC@1117300003 : Codeunit 5079305;
+      NoSeriesMgt_LC@1117300008 : Codeunit 396;
+    BEGIN
+      Item_LT.GET(LotHead_PT."Item No.");
+      FashionSetup_LT.GET();
+      FashionSetup_LT.TESTFIELD("EAN Codes");
+      EAN2_LT.RESET;
+      EAN2_LT.SETCURRENTKEY("Item No.");
+      EAN2_LT.SETRANGE("Item No.",LotHead_PT."Item No.");
+      EAN2_LT.SETRANGE("EAN Type",EAN2_LT."EAN Type"::Lot);
+      EAN2_LT.SETRANGE("Size Run",LotHead_PT."Size Run");
+      EAN2_LT.SETRANGE("Lot Code",LotHead_PT."Lot Code");
+      IF EAN2_LT.ISEMPTY THEN BEGIN
+        EAN_LT.INIT;
+        EAN_LT.Code := NoSeriesMgt_LC.GetNextNo(FashionSetup_LT."EAN Codes",WORKDATE,TRUE);
+        EAN_LT.Code := CreateVariants_LC.CreateNewEAN(EAN_LT.Code);
+        EAN_LT."Size Run" := LotHead_PT."Size Run";
+        EAN_LT."EAN Type" := EAN_LT."EAN Type"::Lot;
+
+        EAN_LT."Lot Code" := LotHead_PT."Lot Code";
+
+        LotHead_PT.CALCFIELDS(LotHead_PT."No. of Colours");
+        IF LotHead_PT."No. of Colours" = 1 THEN BEGIN
+          LotLine_LT.RESET;
+          LotLine_LT.SETRANGE("Item No.",LotHead_PT."Item No.");
+          LotLine_LT.SETRANGE("Lot Code",LotHead_PT."Lot Code");
+          LotLine_LT.SETRANGE("Line Type",LotLine_LT."Line Type"::Colour);
+          LotLine_LT.FINDFIRST;
+          EAN_LT."Colour Code" := LotLine_LT.Colour;  // BEDAV USC 15.10.15
+        END;
+        EAN_LT."Item No." := Item_LT."No.";
+        EAN_LT."Vendor No." := Item_LT."Vendor No.";
+        EAN_LT."Vendor Item No."  := Item_LT."Vendor Item No.";
+
+        EAN_LT.Description  := Item_LT.Description;
+        EAN_LT.Season  := Item_LT.Season;
+        EAN_LT."Product Group Code"  := Item_LT."Product Group Code";
+        EAN_LT."Item Category Code"  := Item_LT."Item Category Code";
+        EAN_LT."Label Type"  := Item_LT."Label Type";
+        EAN_LT."No. Series" := FashionSetup_LT."EAN Codes";
+
+        EAN_LT.Description  := Item_LT.Description;
+        EAN_LT.Season  := Item_LT.Season;
+
+        EAN_LT.INSERT;
+        "EAN-Code" := EAN_LT.Code;
+        MODIFY;
+      END;
+    END;
+
+    PROCEDURE ShortDescriptionCreate@1119402000(ItemNo_P@1002 : Code[20];LotCode_P@1119402000 : Code[10]) LotDescription@1001 : Text[200];
+    VAR
+      LotHeader_LT@1119402001 : Record 5079211;
+      Text001_L@1117300001 : TextConst 'DEU=-er;ENU=-th Lot';
+      LotLine_LT@1119402002 : Record 5079212;
+      LotLine2_LT@1119402003 : Record 5079212;
+      xColour_L@1119402004 : Code[35];
+      ColoursTemp_L@1119402005 : Text[200];
+    BEGIN
+      // Fashion EKM
+      // BEDAV USC 27.10.15 xColour_L Code10 => Code35
+      LotDescription := '';
+      IF (LotCode_P = '') OR (ItemNo_P = '') THEN
+        EXIT;
+
+      IF LotHeader_LT.GET(ItemNo_P,LotCode_P) THEN BEGIN
+        WITH LotHeader_LT DO BEGIN
+          CALCFIELDS("Quantity per Lot");
+          IF "Packing Units" > 1 THEN
+            LotDescription := COPYSTR(FORMAT("Packing Units") + ' x ',1,200);
+          LotDescription := COPYSTR(LotDescription + FORMAT("Quantity per Lot") + Text001_L,1,200);
+
+          IF LotLine_LT.FIND('-') THEN BEGIN
+            LotLine2_LT.RESET;
+            LotLine2_LT.SETRANGE("Item No.","Item No.");
+            LotLine2_LT.SETRANGE("Lot Code","Lot Code");
+            LotLine2_LT.SETRANGE("Line Type",LotLine2_LT."Line Type"::Colour);
+            LotLine2_LT.SETFILTER(Colour,'<>%1',LotLine_LT.Colour);
+            IF LotLine2_LT.ISEMPTY THEN BEGIN
+              LotDescription := COPYSTR(LotDescription + DELCHR(LotLine_LT.Text,'>',' '),1,200);
+            END ELSE BEGIN
+              LotLine2_LT.SETRANGE(Colour);
+              LotLine2_LT.SETCURRENTKEY("Item No.","Line Type","Lot Code",Colour);
+              IF LotLine2_LT.FIND('-') THEN BEGIN
+                REPEAT
+                  IF LotLine2_LT.Colour <> xColour_L THEN BEGIN
+                    ColoursTemp_L := COPYSTR(ColoursTemp_L + DELCHR(LotLine2_LT.Text,'>',' ') + '/',1,200);
+                  END;
+                  xColour_L := LotLine2_LT.Colour;
+                UNTIL LotLine2_LT.NEXT = 0;
+
+                ColoursTemp_L := DELCHR(ColoursTemp_L,'>','/');
+                LotDescription := COPYSTR(LotDescription + ' ' + ColoursTemp_L,1,200);
+              END;
+            END;
+          END;
+        END;
+      END;
+
+      LotDescription := COPYSTR(LotDescription,1,23);  // Anzeige in Caption auf max 30 Zeichen begrenzt
+    END;
+
+    LOCAL PROCEDURE CheckLotDetailLines@5079205(LotHeader_PT@5079200 : Record 5079211);
+    VAR
+      LotDetailLine_LT@5079201 : Record 5079210;
+      Text001_L@5079202 : TextConst 'DEU=Größenvorgabe darf nicht entfernt werden! Es existieren noch Lotzeilen.;ENU=You can not delete the size range. Ther are still lot lines.';
+    BEGIN
+      // BEDAV THK 14.04.16
+      IF (LotHeader_PT."Size Run" = '') AND (LotHeader_PT."Size Run Group" = '') THEN BEGIN
+        LotDetailLine_LT.RESET;
+        LotDetailLine_LT.SETRANGE("Item No.",LotHeader_PT."Item No.");
+        LotDetailLine_LT.SETRANGE("Lot Code",LotHeader_PT."Lot Code");
+        IF NOT LotDetailLine_LT.ISEMPTY THEN
+          ERROR(Text001_L);
+      END;
+    END;
+
+    BEGIN
+    {
+      Fashion EKM
+
+      BEDAV MTH 13.07.15 Neues Feld "Shop Class Code" -> Filialverteiler
+      BEDAV USC 15.10.15 + 27.10.15 Anpassungen an neues Farbdatenmodell
+      BEDAV THK 14.12.15 - Größenganggruppe kein Pflichtfeld
+      BEDAV THK 14.04.16 - Ticket 665: Umstellung Lot-Datenmodell -> Loterstellung in CU "Lot Mgt."
+                         - Feld 6: "Lot Description"
+    }
+    END.
+  }
+}
+

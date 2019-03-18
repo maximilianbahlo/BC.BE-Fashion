@@ -1,0 +1,459 @@
+﻿OBJECT Page 5407749 Item Cost Tracing
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,CostTracing;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelkostenverfolgung;
+               ENU=Item Cost Tracing];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5847;
+    PageType=Worksheet;
+    SourceTableTemporary=Yes;
+    OnAfterGetRecord=BEGIN
+                       Item.GET("Item No.");
+                       UnitCost := 0;
+                       IF "Traced Quantity" <> 0 THEN
+                         UnitCost := ("Traced Cost Amount (Actual)" + "Traced Cost Amount (Expected)" + "Traced Ind. Cost Amt. (Act.)" + "Traced Ind. Cost Amt. (Exp.)") / "Traced Quantity";
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1000000009;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1000000015;1 ;ActionGroup;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries] }
+      { 1000000019;2 ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=Artikel&posten;
+                                 ENU=Item Ledger E&ntries];
+                      RunObject=Page 38;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Variant Code=FIELD(Variant Code);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ItemLedger;
+                      PromotedCategory=Process }
+      { 1000000018;2 ;Action    ;
+                      CaptionML=[DEU=&Wertposten;
+                                 ENU=&Value Entries];
+                      RunObject=Page 5802;
+                      RunPageView=SORTING(Item No.);
+                      RunPageLink=Item Ledger Entry No.=FIELD(Item Ledger Entry No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ValueLedger;
+                      PromotedCategory=Process }
+      { 1000000017;2 ;Action    ;
+                      CaptionML=[DEU=Einst.-Pr. (durchschn.)-Ber., Übersicht;
+                                 ENU=Average Cost Calc. Overview];
+                      Image=Cost;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Item@1000000000 : Record 27;
+                                 ShowAvgCalcItem@1000000001 : Codeunit 5803;
+                               BEGIN
+                                 Item.GET("Item No.");
+                                 ShowAvgCalcItem.DrillDownAvgCostAdjmtPoint(Item);
+                               END;
+                                }
+      { 1000000028;1 ;ActionGroup;
+                      CaptionML=[DEU=A&usgleich;
+                                 ENU=&Application];
+                      Image=Apply }
+      { 1000000027;2 ;Action    ;
+                      CaptionML=[DEU=&Ausgeglichene Posten;
+                                 ENU=Applied E&ntries];
+                      Image=Approve;
+                      OnAction=BEGIN
+                                 CODEUNIT.RUN(CODEUNIT::"Show Applied Entries",Rec);
+                               END;
+                                }
+      { 1000000025;2 ;Action    ;
+                      CaptionML=[DEU=Ausgleichsvorschlag;
+                                 ENU=Application Worksheet];
+                      Image=ApplicationWorksheet;
+                      OnAction=VAR
+                                 Worksheet@1000 : Page 521;
+                                 ItemLedgEntry@1000000000 : Record 32;
+                               BEGIN
+                                 CLEAR(Worksheet);
+                                 ItemLedgEntry.GET("Item Ledger Entry No.");
+                                 Worksheet.SetRecordToShow(ItemLedgEntry);
+                                 Worksheet.RUN;
+                               END;
+                                }
+      { 1000000020;1 ;ActionGroup;
+                      CaptionML=[DEU=Debug;
+                                 ENU=Debug] }
+      { 1000000022;1 ;Action    ;
+                      CaptionML=[DEU=&Navigate;
+                                 ENU=&Navigate];
+                      Promoted=Yes;
+                      Image=Navigate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Navigate@1000000000 : Page 344;
+                               BEGIN
+                                 Navigate.SetDoc("Posting Date","Document No.");
+                                 Navigate.RUN;
+                               END;
+                                }
+      { 1000000023;1 ;Action    ;
+                      Name=Statistics;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Statistik;
+                                 ENU=Statistics];
+                      Promoted=Yes;
+                      Image=Statistics;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ItemStatistics@1001 : Page 5827;
+                                 Item@1000000000 : Record 27;
+                               BEGIN
+                                 Item.GET("Item No.");
+                                 ItemStatistics.SetItem(Item);
+                                 ItemStatistics.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1000000000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000001;1;Group  ;
+                Name=Group;
+                Editable=FALSE;
+                IndentationColumnName=Level;
+                IndentationControls=Entry Type;
+                ShowAsTree=Yes;
+                GroupType=Repeater;
+                FreezeColumnID=Item Ledger Entry No. }
+
+    { 1000000016;2;Field  ;
+                SourceExpr="Entry Type" }
+
+    { 1000000003;2;Field  ;
+                SourceExpr="Item Ledger Entry No." }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1000000031;2;Field  ;
+                CaptionML=[DEU=Artikelbeschreibung;
+                           ENU=Item Description];
+                SourceExpr=Item.Description;
+                Visible=FALSE }
+
+    { 1000000008;2;Field  ;
+                SourceExpr="Posting Date" }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 1000000006;2;Field  ;
+                SourceExpr="Location Code" }
+
+    { 1000000007;2;Field  ;
+                SourceExpr=Quantity }
+
+    { 1000000014;2;Field  ;
+                SourceExpr="Cost Amount (Actual)" }
+
+    { 1000000013;2;Field  ;
+                SourceExpr="Cost Amount (Expected)";
+                Visible=FALSE }
+
+    { 1000000026;2;Field  ;
+                SourceExpr="Traced Quantity" }
+
+    { 1000000021;2;Field  ;
+                SourceExpr="Traced Cost Amount (Actual)" }
+
+    { 1000000024;2;Field  ;
+                SourceExpr="Traced Cost Amount (Expected)";
+                Visible=FALSE }
+
+    { 1000000029;2;Field  ;
+                SourceExpr="Traced Ind. Cost Amt. (Act.)";
+                Visible=FALSE }
+
+    { 1000000030;2;Field  ;
+                SourceExpr="Traced Ind. Cost Amt. (Exp.)";
+                Visible=FALSE }
+
+    { 1000000002;2;Field  ;
+                CaptionML=[DEU=Einstandspreis;
+                           ENU=Unit Cost];
+                SourceExpr=UnitCost;
+                Visible=FALSE }
+
+    { 1000000010;2;Field  ;
+                SourceExpr="Document Type";
+                Visible=FALSE }
+
+    { 1000000011;2;Field  ;
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 1000000012;2;Field  ;
+                SourceExpr="Document Line No.";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Item@1000000000 : Record 27;
+      UnitCost@1000000001 : Decimal;
+
+    PROCEDURE CreateCostingTree@1000000000(ItemLedgEntry@1000000000 : Record 32;Level@1000000002 : Integer);
+    VAR
+      TempPrevItemLedgEntry@1000000001 : TEMPORARY Record 32;
+    BEGIN
+      AddAvgCostCalcLine(ItemLedgEntry,Level,Rec);
+
+      IF CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) THEN BEGIN
+        IF TempPrevItemLedgEntry.FINDSET THEN
+          REPEAT
+            CreateCostingTree(TempPrevItemLedgEntry,Level + 1);
+          UNTIL TempPrevItemLedgEntry.NEXT = 0;
+
+        TempPrevItemLedgEntry.RESET;
+        TempPrevItemLedgEntry.DELETEALL;
+      END;
+    END;
+
+    PROCEDURE AddAvgCostCalcLine@1000000008(ItemLedgEntry@1000000000 : Record 32;NewLevel@1000000002 : Integer;VAR TempAvgCostCalcOverview@1000000001 : TEMPORARY Record 5847);
+    VAR
+      TempAvgCostCalcOverview2@1000000003 : TEMPORARY Record 5847;
+      TempPrevItemLedgEntry@1000000004 : TEMPORARY Record 32;
+      TotalCostAmountActual@1000000005 : Decimal;
+      TotalCostAmountExpected@1000000006 : Decimal;
+      TotalIndirCostAmountActual@1000000012 : Decimal;
+      TotalIndirCostAmountExpected@1000000011 : Decimal;
+      TotalQuantity@1000000007 : Decimal;
+      CostAmountActual@1000000009 : Decimal;
+      CostAmountExpected@1000000010 : Decimal;
+      IndirCostAmountActual@1000000014 : Decimal;
+      IndirCostAmountExpected@1000000013 : Decimal;
+      Dummy@1000000008 : Decimal;
+    BEGIN
+      WITH TempAvgCostCalcOverview DO BEGIN
+        TempAvgCostCalcOverview2.COPY(TempAvgCostCalcOverview,TRUE);
+
+        IF NOT TempAvgCostCalcOverview2.FINDLAST THEN
+          TempAvgCostCalcOverview2."Entry No." := 0;
+
+        INIT;
+        "Entry No." := TempAvgCostCalcOverview2."Entry No." + 10000;
+        Level := NewLevel;
+
+        "Item Ledger Entry No." := ItemLedgEntry."Entry No.";
+        "Item No." := ItemLedgEntry."Item No.";
+        "Location Code" := ItemLedgEntry."Location Code";
+        "Variant Code" := ItemLedgEntry."Variant Code";
+        "Posting Date" := ItemLedgEntry."Posting Date";
+
+        Quantity := ItemLedgEntry.Quantity;
+        "Traced Quantity" := ItemLedgEntry."Invoiced Quantity";
+
+        IF "Traced Quantity" = 0 THEN
+          "Traced Quantity" := ItemLedgEntry.Quantity;
+
+        ItemLedgEntry.CALCFIELDS("Cost Amount (Actual)","Cost Amount (Expected)");
+        "Cost Amount (Actual)" := ItemLedgEntry."Cost Amount (Actual)";
+        "Cost Amount (Expected)" := ItemLedgEntry."Cost Amount (Expected)";
+
+        //IF (Quantity <> "Traced Quantity") AND CollectItemLedgEntryInChain(ItemLedgEntry,TempPrevItemLedgEntry) THEN BEGIN
+        //  TotalCostAmountActual := 0;
+        //  TotalCostAmountExpected := 0;
+        //  TotalQuantity := 0;
+        //
+        //  IF TempPrevItemLedgEntry.FINDSET THEN
+        //    REPEAT
+        //      GetCostAmount(TempPrevItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
+        //      TotalQuantity := TotalQuantity + TempPrevItemLedgEntry.Quantity;
+        //      TotalCostAmountActual := TotalCostAmountActual + CostAmountActual;
+        //      TotalCostAmountExpected := TotalCostAmountExpected + CostAmountExpected;
+        //      TotalIndirCostAmountActual := TotalIndirCostAmountActual + IndirCostAmountActual;
+        //      TotalIndirCostAmountExpected := TotalIndirCostAmountExpected + IndirCostAmountExpected;
+        //    UNTIL TempPrevItemLedgEntry.NEXT = 0;
+        //
+        //  "Traced Cost Amount (Actual)" := TotalCostAmountActual / TotalQuantity * "Traced Quantity";
+        //  "Traced Cost Amount (Expected)" := TotalCostAmountExpected / TotalQuantity * "Traced Quantity";
+        //  "Traced Ind. Cost Amt. (Act.)" := TotalIndirCostAmountActual / TotalQuantity * "Traced Quantity";
+        //  "Traced Ind. Cost Amt. (Exp.)" := TotalIndirCostAmountExpected / TotalQuantity * "Traced Quantity";
+        //END ELSE BEGIN
+          GetCostAmount(ItemLedgEntry,CostAmountActual,CostAmountExpected,IndirCostAmountActual,IndirCostAmountExpected);
+          "Traced Cost Amount (Actual)" := CostAmountActual / ItemLedgEntry.Quantity * "Traced Quantity";
+          "Traced Cost Amount (Expected)" := CostAmountExpected / ItemLedgEntry.Quantity * "Traced Quantity";
+          "Traced Ind. Cost Amt. (Act.)" := IndirCostAmountActual / ItemLedgEntry.Quantity * "Traced Quantity";
+          "Traced Ind. Cost Amt. (Exp.)" := IndirCostAmountExpected / ItemLedgEntry.Quantity * "Traced Quantity";
+        //END;
+
+        "Entry Type" := ItemLedgEntry."Entry Type";
+        "Document Type" := ItemLedgEntry."Document Type";
+        "Document No." := ItemLedgEntry."Document No.";
+        "Document Line No." := ItemLedgEntry."Document Line No.";
+
+        INSERT;
+      END;
+    END;
+
+    PROCEDURE CollectItemLedgEntryInChain@1000000005(ItemLedgEntry@1000000000 : Record 32;VAR PrevItemLedgEntry@1000000001 : Record 32) : Boolean;
+    VAR
+      ItemApplnEntry@1000000002 : Record 339;
+      ItemLedgEntry2@1000000003 : Record 32;
+      ReturnValue@1000000004 : Boolean;
+    BEGIN
+      ReturnValue := FALSE;
+
+      CASE ItemLedgEntry."Entry Type" OF
+        ItemLedgEntry."Entry Type"::"Positive Adjmt.",ItemLedgEntry."Entry Type"::Purchase: BEGIN
+          EXIT(FALSE);
+        END;
+        ItemLedgEntry."Entry Type"::"Negative Adjmt.",ItemLedgEntry."Entry Type"::Sale,
+        ItemLedgEntry."Entry Type"::Consumption,ItemLedgEntry."Entry Type"::"Assembly Consumption": BEGIN
+          IF ItemLedgEntry.Positive THEN
+            EXIT(FALSE);
+
+          EXIT(AddItemLedgEntryInChain(ItemLedgEntry,PrevItemLedgEntry));
+        END;
+        ItemLedgEntry."Entry Type"::Transfer: BEGIN
+          EXIT(AddItemLedgEntryInChain(ItemLedgEntry,PrevItemLedgEntry));
+        END;
+        ItemLedgEntry."Entry Type"::Output: BEGIN
+          ItemLedgEntry2.SETCURRENTKEY("Order Type","Order No.","Order Line No.","Entry Type");
+          ItemLedgEntry2.SETRANGE("Order Type", ItemLedgEntry."Order Type");
+          ItemLedgEntry2.SETRANGE("Order No.", ItemLedgEntry."Order No.");
+          ItemLedgEntry2.SETRANGE("Entry Type", ItemLedgEntry2."Entry Type"::Consumption);
+
+          IF ItemLedgEntry2.FINDSET THEN BEGIN
+            REPEAT
+              PrevItemLedgEntry := ItemLedgEntry2;
+              PrevItemLedgEntry.INSERT;
+            UNTIL ItemLedgEntry2.NEXT = 0;
+
+            EXIT(TRUE);
+          END;
+
+        END;
+        ItemLedgEntry."Entry Type"::"Assembly Output": BEGIN
+          ItemLedgEntry2.SETCURRENTKEY("Order Type","Order No.","Order Line No.","Entry Type");
+          ItemLedgEntry2.SETRANGE("Order Type", ItemLedgEntry."Order Type");
+          ItemLedgEntry2.SETRANGE("Order No.", ItemLedgEntry."Order No.");
+          ItemLedgEntry2.SETRANGE("Entry Type", ItemLedgEntry2."Entry Type"::"Assembly Consumption");
+
+          IF ItemLedgEntry2.FINDSET THEN BEGIN
+            REPEAT
+              PrevItemLedgEntry := ItemLedgEntry2;
+              PrevItemLedgEntry.INSERT;
+            UNTIL ItemLedgEntry2.NEXT = 0;
+
+            EXIT(TRUE);
+          END;
+
+          EXIT(ReturnValue);
+        END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE AddItemLedgEntryInChain@20(ItemLedgEntry@1000 : Record 32;VAR ToItemLedgEntry@1000000000 : Record 32) : Boolean;
+    VAR
+      ItemApplnEntry@1002 : Record 339;
+      ReturnValue@1000000001 : Boolean;
+    BEGIN
+      WITH ItemLedgEntry DO BEGIN
+        ReturnValue := FALSE;
+
+        IF Positive THEN BEGIN
+          ItemApplnEntry.RESET;
+          ItemApplnEntry.SETCURRENTKEY("Inbound Item Entry No.","Outbound Item Entry No.","Cost Application");
+          ItemApplnEntry.SETRANGE("Inbound Item Entry No.","Entry No.");
+          ItemApplnEntry.SETFILTER("Outbound Item Entry No.",'<>%1&<>%2',"Entry No.",0);
+          ItemApplnEntry.SETRANGE("Item Ledger Entry No.","Entry No.");
+          IF ItemApplnEntry.FIND('-') THEN BEGIN
+            ReturnValue := TRUE;
+            REPEAT
+              ItemLedgEntry.GET(ItemApplnEntry."Outbound Item Entry No.");
+              ToItemLedgEntry := ItemLedgEntry;
+              ToItemLedgEntry."Invoiced Quantity" := -ItemApplnEntry.Quantity;
+              IF ItemApplnEntry."Transferred-from Entry No." <> 0 THEN
+                ToItemLedgEntry."Applies-to Entry" := ItemApplnEntry."Transferred-from Entry No.";
+              ToItemLedgEntry.INSERT;
+            UNTIL ItemApplnEntry.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          ItemApplnEntry.RESET;
+          ItemApplnEntry.SETCURRENTKEY("Outbound Item Entry No.","Item Ledger Entry No.","Cost Application");
+          ItemApplnEntry.SETRANGE("Outbound Item Entry No.","Entry No.");
+          ItemApplnEntry.SETRANGE("Item Ledger Entry No.","Entry No.");
+          IF "Applies-to Entry" <> 0 THEN
+            ItemApplnEntry.SETRANGE("Inbound Item Entry No.","Applies-to Entry");
+          IF ItemApplnEntry.FIND('-') THEN BEGIN
+            ReturnValue := TRUE;
+            REPEAT
+              ItemLedgEntry.GET(ItemApplnEntry."Inbound Item Entry No.");
+              ToItemLedgEntry := ItemLedgEntry;
+              ToItemLedgEntry."Invoiced Quantity" := -ItemApplnEntry.Quantity;
+              ToItemLedgEntry.INSERT;
+            UNTIL ItemApplnEntry.NEXT = 0;
+          END;
+        END;
+      END;
+
+      EXIT(ReturnValue);
+    END;
+
+    PROCEDURE GetCostAmount@1000000003(ItemLedgEntry@1000000000 : Record 32;VAR CostAmountActual@1000000001 : Decimal;VAR CostAmountExpected@1000000002 : Decimal;VAR IndirectCostAmountActual@1000000004 : Decimal;VAR IndirectCostAmountExpected@1000000003 : Decimal);
+    VAR
+      ValueEntry@1000000005 : Record 5802;
+    BEGIN
+      CostAmountActual := 0;
+      CostAmountExpected := 0;
+      IndirectCostAmountActual := 0;
+      IndirectCostAmountExpected := 0;
+
+      ValueEntry.SETCURRENTKEY("Item Ledger Entry No.","Entry Type");
+      ValueEntry.SETRANGE("Item Ledger Entry No.",ItemLedgEntry."Entry No.");
+      ValueEntry.SETFILTER("Entry Type",'<>%1', ValueEntry."Entry Type"::"Indirect Cost");
+
+      IF ValueEntry.FINDSET THEN
+        REPEAT
+          CostAmountActual := CostAmountActual + ValueEntry."Cost Amount (Actual)";
+          CostAmountExpected := CostAmountExpected + ValueEntry."Cost Amount (Expected)";
+        UNTIL ValueEntry.NEXT = 0;
+
+      ValueEntry.SETRANGE("Entry Type",ValueEntry."Entry Type"::"Indirect Cost");
+
+      IF ValueEntry.FINDSET THEN
+        REPEAT
+          IndirectCostAmountActual := IndirectCostAmountActual + ValueEntry."Cost Amount (Actual)";
+          IndirectCostAmountExpected := IndirectCostAmountExpected + ValueEntry."Cost Amount (Expected)";
+        UNTIL ValueEntry.NEXT = 0;
+    END;
+
+    PROCEDURE Initialize@1000000001(ItemLedgEntry@1000000000 : Record 32);
+    BEGIN
+      CreateCostingTree(ItemLedgEntry,0);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

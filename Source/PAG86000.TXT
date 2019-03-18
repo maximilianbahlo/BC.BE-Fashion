@@ -1,0 +1,260 @@
+﻿OBJECT Page 86000 Autom. No. Series Creation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.01.15;
+    Time=12:00:00;
+    Version List=No. Series Creation;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Automatische Nr. Serien Anlage;
+               ENU=Autom. No. Series Creation];
+    SourceTable=Table86000;
+    PageType=List;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Berichte,Sonstiges;
+                                ENU=New,Process,Report,Others];
+    ActionList=ACTIONS
+    {
+      { 5079228 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079227 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions];
+                      Image=Action }
+      { 71503   ;2   ;Action    ;
+                      CaptionML=[DEU=1. Black Liste definieren (wenn notwendig);
+                                 ENU=Define Black List];
+                      RunObject=Page 86002;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BlanketOrder;
+                      PromotedCategory=Process }
+      { 5079222 ;2   ;Action    ;
+                      CaptionML=[DEU=2. Alles Initialisieren (Alles);
+                                 ENU=1. Initalize All (All)];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Insert;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 NewInitialize(TRUE,FALSE);
+                               END;
+                                }
+      { 5079223 ;2   ;Action    ;
+                      CaptionML=[DEU=3. Standardwerte initialisieren;
+                                 ENU=2. Starting Parameter initialize];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=InsertFromCheckJournal;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 InitializeActualLines(TRUE);
+                               END;
+                                }
+      { 5079224 ;2   ;Action    ;
+                      CaptionML=[DEU=4. Nr. Serien anlegen & zuweisen (bestehende Nr. Serien löschen);
+                                 ENU=3. Create Nos. Series and Seting];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateForm;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+
+                                 CreateNoSeriesAndUpdateSetups(TRUE,TRUE);
+                               END;
+                                }
+      { 5079225 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Sonstiges;
+                                 ENU=Others] }
+      { 71502   ;2   ;Action    ;
+                      CaptionML=[DEU=1.b Alles Initialisieren (NUR neue Nr. Serien hinzufügen);
+                                 ENU=1. Initalize All (Only New No. Series)];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Insert;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 NewInitialize(TRUE,TRUE);
+                               END;
+                                }
+      { 71505   ;2   ;Action    ;
+                      CaptionML=[DEU=4.b Nr. Serien anlegen & zuweisen (bestehende Nr. Serien UPDATEN);
+                                 ENU=3. Create Nos. Series and Seting];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CreateForm;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateNoSeriesAndUpdateSetups(TRUE,FALSE);
+                               END;
+                                }
+      { 5079226 ;2   ;Action    ;
+                      CaptionML=[DEU="""Zu Verarbeiten"" setzen - JA";
+                                 ENU=Set "Process" - YES];
+                      Promoted=Yes;
+                      Image=ExecuteAndPostBatch;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 AutomNoSeriesCreation_LT@5079200 : Record 86000;
+                               BEGIN
+                                 CLEAR(AutomNoSeriesCreation_LT);
+                                 CurrPage.SETSELECTIONFILTER(AutomNoSeriesCreation_LT);
+                                 AutomNoSeriesCreation_LT.SetToProcess(AutomNoSeriesCreation_LT,TRUE);
+                               END;
+                                }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU="""Zu Verarbeiten"" setzten - NEIN";
+                                 ENU=Set "Process" - NO];
+                      Promoted=Yes;
+                      Image=ExecuteBatch;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 AutomNoSeriesCreation_LT@5079200 : Record 86000;
+                               BEGIN
+                                 CLEAR(AutomNoSeriesCreation_LT);
+                                 CurrPage.SETSELECTIONFILTER(AutomNoSeriesCreation_LT);
+                                 AutomNoSeriesCreation_LT.SetToProcess(AutomNoSeriesCreation_LT,FALSE);
+                               END;
+                                }
+      { 71506   ;2   ;Action    ;
+                      CaptionML=[DEU="""Verarbeitet"" setzten - NEIN";
+                                 ENU=Set "Process" - NO];
+                      Promoted=Yes;
+                      Image=ExecuteBatch;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 AutomNoSeriesCreation_LT@5079200 : Record 86000;
+                               BEGIN
+                                 CLEAR(AutomNoSeriesCreation_LT);
+                                 CurrPage.SETSELECTIONFILTER(AutomNoSeriesCreation_LT);
+                                 AutomNoSeriesCreation_LT.SetProcessed(AutomNoSeriesCreation_LT,FALSE);
+                               END;
+                                }
+      { 5079230 ;2   ;Action    ;
+                      CaptionML=[DEU=Zeilen von Mandant an Mandant kopieren;
+                                 ENU=Copy Lines form Company to antother Company];
+                      Promoted=Yes;
+                      Image=CopyWorksheet;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+
+                                 CopyLinesFromOneCompanyToAnoth;
+                               END;
+                                }
+      { 5079231 ;2   ;Action    ;
+                      CaptionML=[DEU=Export / Import Zeilen;
+                                 ENU=Export / Import Lines] }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079236;1;Group     ;
+                Name=Summe;
+                GroupType=Group }
+
+    { 5079235;2;Field     ;
+                SourceExpr=COUNT;
+                Editable=false }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079217;2;Field     ;
+                SourceExpr=Process }
+
+    { 5079218;2;Field     ;
+                SourceExpr=Processed }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Processed (User)";
+                Visible=false;
+                Editable=false }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Processed (Date)";
+                Visible=false;
+                Editable=false }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Processed (Time)";
+                Visible=false;
+                Editable=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Company Name" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Table No." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Field No." }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Table Name" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Field Name" }
+
+    { 71500;2  ;Field     ;
+                SourceExpr="Table Name DEU";
+                Editable=false }
+
+    { 71501;2  ;Field     ;
+                SourceExpr="Field Name DEU" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="No. Series Code" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="No. Series Description" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Starting Date" }
+
+    { 5079232;2;Field     ;
+                SourceExpr="No. Series Start Sign" }
+
+    { 5079233;2;Field     ;
+                SourceExpr="No. Series Company Sign" }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="Year Sign" }
+
+    { 5079234;2;Field     ;
+                SourceExpr="No. Series No. Length" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Starting No." }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Ending No." }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Warning No." }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Increment-by No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Default Nos." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Manual Nos." }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Date Order" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

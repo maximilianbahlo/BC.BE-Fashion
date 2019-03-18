@@ -1,0 +1,29 @@
+﻿OBJECT Page 5079464 FREE Page 3
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN Frei;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=FREE Page 3;
+               ENU=FREE Page 3];
+    PageType=Card;
+    TimerUpdate=1;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

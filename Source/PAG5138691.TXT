@@ -1,0 +1,189 @@
+﻿OBJECT Page 5138691 Admeasurement Scale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=10:13:01;
+    Version List=FN7.03,FDOC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Maßtabelle;
+               ENU=Admeasurement Scale];
+    InsertAllowed=No;
+    SourceTable=Table5138689;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=ListPlus;
+    RefreshOnActivate=Yes;
+    OnOpenPage=BEGIN
+                 PageEditable_G := TRUE;  // USC 15.07.11
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       PageEditable_G := (Status = Status::Open);  // USC 15.07.11
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1119402000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Maßtabelle;
+                                 ENU=&Admeasurement Scale] }
+      { 1119402002;2 ;Action    ;
+                      CaptionML=[DEU=&Text;
+                                 ENU=Text];
+                      RunObject=Page 5138693;
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Size Run=FIELD(Size Run);
+                      Image=Text }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=&Externe Dokumente;
+                                 ENU=&External Procedures];
+                      Promoted=Yes;
+                      Image=ExternalDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079200 : RecordRef;
+                                 FashionDocumentMgt_LC@5079201 : Codeunit 5232724;
+                               BEGIN
+                                 // Fashion FDOC ...
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300009;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300025;2 ;Action    ;
+                      CaptionML=[DEU=Freigeben;
+                                 ENU=Release];
+                      Promoted=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetStastus(Rec,Status::Released);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300026;2 ;Action    ;
+                      CaptionML=[DEU=Status zurücksetzen;
+                                 ENU=Reset Status];
+                      Promoted=Yes;
+                      Image=ReOpen;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CurrPage.EDITABLE(TRUE);
+                                 SetStastus(Rec,Status::Open);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 1117300013;1 ;Action    ;
+                      CaptionML=[DEU=D&rucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 REPORT.RUN(5138645,TRUE,TRUE,Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Editable=PageEditable_G }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300022;2;Field  ;
+                SourceExpr=Status;
+                Editable=FALSE }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Template Name";
+                OnValidate=BEGIN
+                             TemplateNameOnAfterValidate;
+                           END;
+                            }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Template Description" }
+
+    { 1117300020;2;Field  ;
+                Lookup=No;
+                SourceExpr="Gradin Size Run" }
+
+    { 1117300011;2;Field  ;
+                Lookup=No;
+                SourceExpr="Gradin Reference Size" }
+
+    { 1117300008;1;Part   ;
+                Name=SubForm;
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Size Run=FIELD(Size Run),
+                            Line Type=CONST(Admeasurement);
+                PagePartID=Page5138692;
+                Editable=PageEditable_G }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                SubPageView=SORTING(Source Table,Source Field 1,Source Field 2,Source Field 3,Source Field 4);
+                SubPageLink=Source Table=CONST(5138689),
+                            Source Field 1=FIELD(Item No.),
+                            Source Field 2=FIELD(Size Run),
+                            Show on Card=CONST(Yes);
+                PagePartID=Page5232588;
+                PartType=Page }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      PageEditable_G@50000 : Boolean INDATASET;
+
+    LOCAL PROCEDURE TemplateNameOnAfterValidate@19062792();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+      BEDAV DAN 28.02.2017 Attachment Preview Part eingefügt
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,44 @@
+﻿OBJECT Table 84100 FieldMapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.12;
+    Time=11:34:35;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Source Company      ;Text30        ;CaptionML=[DEU=Quellmandant;
+                                                              ENU=Source Company] }
+    { 2   ;   ;Source Table Name   ;Text30        ;CaptionML=[DEU=Quelltabellenname;
+                                                              ENU=Source Table Name] }
+    { 3   ;   ;Source Field Name   ;Text30        ;CaptionML=[DEU=Quellfeldname;
+                                                              ENU=Source Field Name] }
+    { 4   ;   ;Target Company      ;Text30        ;CaptionML=[DEU=Zielmandant;
+                                                              ENU=Target Company] }
+    { 5   ;   ;Target Table Name   ;Text30        ;CaptionML=[DEU=Zieltabellenname;
+                                                              ENU=Target Table Name] }
+    { 6   ;   ;Target Field Name   ;Text30        ;CaptionML=[DEU=Zielfeldname;
+                                                              ENU=Target Field Name] }
+  }
+  KEYS
+  {
+    {    ;Target Company,Target Table Name,Target Field Name;
+                                                   Clustered=Yes }
+    {    ;Source Company,Source Table Name,Source Field Name }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

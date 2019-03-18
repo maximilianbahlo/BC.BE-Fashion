@@ -1,0 +1,244 @@
+﻿OBJECT Table 5407719 IN INVRPT Header Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               ININVRPTLineArchive_LT@5079201 : Record 5407720;
+               EDIMgt_LC@5079200 : Codeunit 5079459;
+             BEGIN
+               // BEDAV FL 09.02.17...
+               ININVRPTLineArchive_LT.RESET;
+               ININVRPTLineArchive_LT.SETRANGE("Document No.","No.");
+               ININVRPTLineArchive_LT.SETRANGE("Version No.","Version No.");
+               IF NOT ININVRPTLineArchive_LT.ISEMPTY THEN
+                 ININVRPTLineArchive_LT.DELETEALL(TRUE);
+
+               EDIMgt_LC.ClearAssignedErrorCodes(DATABASE::"IN INVRPT Header","No.",0);
+               // ...BEDAV FL 09.02.17
+             END;
+
+    CaptionML=[DEU=IN INVRPT Kopf;
+               ENU=IN INVRPT Header];
+    LookupPageID=Page5407782;
+    DrillDownPageID=Page5407782;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Editable=No }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 4   ;   ;Has Error           ;Boolean       ;CaptionML=[DEU=Fehler;
+                                                              ENU=Has Error] }
+    { 5   ;   ;Error Text          ;Text250       ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("EDI Error Codes Assigned"."Error Description" WHERE (Source Type=CONST(5079465),
+                                                                                                                            Source No.=FIELD(No.),
+                                                                                                                            Source Line No.=CONST(0)));
+                                                   CaptionML=[DEU=Fehlertext;
+                                                              ENU=Error Text];
+                                                   Editable=No }
+    { 6   ;   ;Document created    ;Boolean       ;CaptionML=[DEU=Beleg errichtet;
+                                                              ENU=Document created] }
+    { 9   ;   ;Document Creation Date;Date        ;CaptionML=[DEU=Beleg Errichtungsdatum;
+                                                              ENU=Document Creation Date] }
+    { 10  ;   ;Import Date         ;Date          ;CaptionML=[DEU=Importdatum;
+                                                              ENU=Import Date] }
+    { 13  ;   ;File Name           ;Text250       ;CaptionML=[DEU=Datei Name;
+                                                              ENU=File Name] }
+    { 14  ;   ;Document Creation Time;Time        ;CaptionML=[DEU=Beleg Errichtungszeit;
+                                                              ENU=Document Creation Time] }
+    { 15  ;   ;Import Time         ;Time          ;CaptionML=[DEU=Importzeit;
+                                                              ENU=Import Time] }
+    { 16  ;   ;Event No.           ;Code20        ;TableRelation="EDI Event Journal"."Event No.";
+                                                   CaptionML=[DEU=Vorgangsnr.;
+                                                              ENU=Event No.] }
+    { 19  ;   ;Inventory Calculated;Boolean       ;CaptionML=[DEU=Bestand berechnet;
+                                                              ENU=Inventory Calculated] }
+    { 20  ;   ;Item Jnl. Templ.    ;Code10        ;CaptionML=[DEU=Buchblatt Vorlage;
+                                                              ENU=Item Jnl. Templ.] }
+    { 21  ;   ;Item Jnl. Name      ;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Item Jnl. Templ.));
+                                                   CaptionML=[DEU=Buchblatt Name;
+                                                              ENU=Item Jnl. Name] }
+    { 100 ;   ;Document Date (internal);Date      ;CaptionML=[DEU=Belegdatum (intern);
+                                                              ENU=Document Date (internal)] }
+    { 101 ;   ;Inventory Report Date (int.);Date  ;CaptionML=[DEU=Datum Inventurbericht (intern);
+                                                              ENU=Inventory Report Date (int.)] }
+    { 102 ;   ;Location Code (internal);Code10    ;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Lagerort (intern);
+                                                              ENU=Location Code (internal)];
+                                                   Description=BEDAV OL CZ 22.10.14 Caption geändert }
+    { 103 ;   ;Transfer-From Loc. Code (int.);Code10;
+                                                   TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Umlagerung von Code (intern);
+                                                              ENU=Transfer-From Loc. Code (int.)] }
+    { 104 ;   ;Transfer-To Loc. Code (int.);Code10;TableRelation=Location.Code;
+                                                   CaptionML=[DEU=Umlagerung an Code (intern);
+                                                              ENU=Transfer-To Loc. Code (int.)] }
+    { 105 ;   ;Transfer Date (internal);Date      ;CaptionML=[DEU=Umlagerungsdatum (intern);
+                                                              ENU=Transfer Date (internal)] }
+    { 106 ;   ;Sell-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Verk. an Deb.-Nr.;
+                                                              ENU=Sell-to Customer No.;
+                                                              FRA=N° donneur d'ordre];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 107 ;   ;Bill-to Customer No.;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Rech. an Deb.-Nr.;
+                                                              ENU=Bill-to Customer No.;
+                                                              FRA=N° client facturé];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 109 ;   ;Currency Code (internal);Code10    ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode (intern);
+                                                              ENU=Currency Code (internal)];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 110 ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner";
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 111 ;   ;Process Inventory   ;Boolean       ;CaptionML=[DEU=Inventurmeldung verarbeiten;
+                                                              ENU=Process Inventory];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 112 ;   ;Process Transfer    ;Boolean       ;CaptionML=[DEU=Umlagerung verarbeiten;
+                                                              ENU=Process Transfer];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 113 ;   ;Process Transit Transfer;Boolean   ;CaptionML=[DEU=Transitumlagerung verarbeiten;
+                                                              ENU=Process Transit Transfer];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 114 ;   ;Process Inventory Correction;Boolean;
+                                                   CaptionML=[DEU=Bestandskorrektur verarbeiten;
+                                                              ENU=Process Inventory Correction];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 115 ;   ;Process Returned Quantity;Boolean  ;CaptionML=[DEU=Retouren verarbeiten;
+                                                              ENU=Process Returned Quantity];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 116 ;   ;Process Inventory Withdraw;Boolean ;CaptionML=[DEU=Bestandsentnahme verarbeiten;
+                                                              ENU=Process Inventory Withdraw];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 118 ;   ;Post INVRPT Correction as Sale;Boolean;
+                                                   CaptionML=[DEU=Verarbeite INVRPT Bestandskorrektur als Verkauf;
+                                                              ENU=Post INVRPT Correction as Sale];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 119 ;   ;Transit Location Code Branch;Code10;CaptionML=[DEU=Transitlagerort Filialumlagerung;
+                                                              ENU=Transit Location Code Branch];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 120 ;   ;Transit Location Code Central;Code10;
+                                                   CaptionML=[DEU=Transitlagerort Zentrallager;
+                                                              ENU=Transit Location Central Warehouse];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 121 ;   ;Post INVRPT Returned Qty Imm.;Boolean;
+                                                   CaptionML=[DEU=INVRPT Retouren (an Lieferant) sofort buchen;
+                                                              ENU=Post INVRPT Returned Qty Immediately];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 122 ;   ;Post INVRPT Inventory Imm.;Boolean ;CaptionML=[DEU=INVRPT Inventuren sofort buchen;
+                                                              ENU=Post INVRPT Phys. Inventory Immediately];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 123 ;   ;Allow Lines without Phys. Inv;Boolean;
+                                                   CaptionML=[DEU=Erlaube Zeilen ohne Bestandsmeldung;
+                                                              ENU=Allow Lines without Phys. Inventory];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 124 ;   ;Return Order Mandatory;Boolean     ;CaptionML=[DEU=Verkaufsreklamation immer erstellen für Kundenrückgaben;
+                                                              ENU=Return Order Mandatory for Customer Returns];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 125 ;   ;Return Order for Invt. Withdr.;Boolean;
+                                                   CaptionML=[DEU=Verkaufsreklamation erstellen für negative Bestandsentnahmen;
+                                                              ENU=Create Return Order for neg. Inventory Withdraw];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 126 ;   ;Multiple INVRPTs allowed;Boolean   ;CaptionML=[DEU=Mehrere INVRPT Meldungen erlaubt;
+                                                              ENU=Multiple INVRPTs allowed];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 127 ;   ;Invoice No. is SLSRPT No.;Boolean  ;CaptionML=[DEU=IN INVOIC Rechnungsnr. ist INVRPT / SLSRPT Berichtsnr.;
+                                                              ENU=Invoice No. is INVRPT / SLSRPT No.];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 128 ;   ;New Posting Date    ;Date          ;CaptionML=[DEU=Abweichendes Buchungsdatum;
+                                                              ENU=New Posting Date];
+                                                   Description=BEDAV BL 01.02.2017 }
+    { 1001;   ;Record Key          ;Text6         ;CaptionML=[DEU=Satzschlüssel;
+                                                              ENU=Record Key] }
+    { 1002;   ;Message Name        ;Text6         ;CaptionML=[DEU=Nachrichtenname;
+                                                              ENU=Message Name] }
+    { 1003;   ;Message Version     ;Text3         ;CaptionML=[DEU=Nachrichtenversion;
+                                                              ENU=Message Version] }
+    { 1004;   ;Message Release     ;Text3         ;CaptionML=[DEU=Nachrichtenrelease;
+                                                              ENU=Message Release] }
+    { 1005;   ;ID Receiver         ;Text35        ;CaptionML=[DEU=Empfänger ID;
+                                                              ENU=ID Receiver] }
+    { 1006;   ;ID Sender           ;Text35        ;CaptionML=[DEU=Absender ID;
+                                                              ENU=ID Sender] }
+    { 2001;   ;Record Key 2        ;Text6         ;CaptionML=[DEU=Satzschlüssel 2;
+                                                              ENU=Record Key 2] }
+    { 2002;   ;Inventory Report No.;Text35        ;CaptionML=[DEU=Nummer des Lagerbestandsberichts;
+                                                              ENU=Inventory Report No.] }
+    { 2003;   ;Document Date       ;Text8         ;CaptionML=[DEU=Dokumentendatum;
+                                                              ENU=Document Date] }
+    { 2004;   ;Inventory Report Date;Text8        ;CaptionML=[DEU=Datum des Bestandsberichts;
+                                                              ENU=Inventory Report Date] }
+    { 2005;   ;Start Date          ;Text8         ;CaptionML=[DEU=Anfangsdatum;
+                                                              ENU=Start Date] }
+    { 2006;   ;End Date            ;Text8         ;CaptionML=[DEU=Endedatum;
+                                                              ENU=End Date] }
+    { 2007;   ;GLN Seller          ;Text13        ;CaptionML=[DEU=GLN Verkäufer;
+                                                              ENU=GLN Seller] }
+    { 2008;   ;GLN Supplier        ;Text13        ;CaptionML=[DEU=GLN Kreditor;
+                                                              ENU=GLN Supplier] }
+    { 2009;   ;GLN Reporter        ;Text13        ;CaptionML=[DEU=ILN Berichterstatter;
+                                                              ENU=ILN Reporter] }
+    { 2010;   ;Purchasing Department;Text17       ;CaptionML=[DEU=Einkaufsabteilung;
+                                                              ENU=Purchasing Department] }
+    { 2011;   ;GLN Location        ;Text13        ;CaptionML=[DEU=GLN Lagernummer/Filiale;
+                                                              ENU=GLN Location] }
+    { 2012;   ;Report Document Type;Text3         ;CaptionML=[DEU=Dokumentenart;
+                                                              ENU=Report Document Type] }
+    { 2013;   ;GLN Sender Location ;Text13        ;CaptionML=[DEU=GLN Versender Filiale (bei Umlagerung);
+                                                              ENU=GLN Sender Location] }
+    { 2014;   ;GLN Receiver Location;Text13       ;CaptionML=[DEU=GLN Empfänger Filiale (bei Umlagerung);
+                                                              ENU=GLN Receiver Location] }
+    { 2015;   ;Transfer Date       ;Text8         ;CaptionML=[DEU=Umlagerdatum;
+                                                              ENU=Transfer Date] }
+    { 2016;   ;Department of Branch Inv. Rep.;Text35;
+                                                   CaptionML=[DEU=Abteilung bestandsmeldende Filiale;
+                                                              ENU=Department of Branch Inv. Rep.] }
+    { 2017;   ;Department of Receiving Branch;Text35;
+                                                   CaptionML=[DEU=Abteilung empfangende Filiale;
+                                                              ENU=Department of Receiving Branch] }
+    { 10001;  ;Time Archived       ;Time          ;CaptionML=[DEU=Archiviert um;
+                                                              ENU=Time Archived] }
+    { 10002;  ;Date Archived       ;Date          ;CaptionML=[DEU=Archiviert am;
+                                                              ENU=Date Archived] }
+    { 10003;  ;Archived By         ;Code50        ;CaptionML=[DEU=Archiviert von;
+                                                              ENU=Archived By];
+                                                   Description=BEDAV USC 05.04.13 Code 20 => Code50 }
+    { 10004;  ;Version No.         ;Integer       ;CaptionML=[DEU=Versionsnr.;
+                                                              ENU=Version No.] }
+    { 10005;  ;Manual Archived     ;Boolean       ;CaptionML=[DEU=Manuell Archiviert;
+                                                              ENU=Manual Archived] }
+  }
+  KEYS
+  {
+    {    ;No.,Version No.                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 01.02.2017 : div. Felder eingefügt
+
+      BEDAV FL 09.02.17 - Zeilen löschen im Delete Trigger
+    }
+    END.
+  }
+}
+

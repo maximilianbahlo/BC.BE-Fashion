@@ -1,0 +1,87 @@
+﻿OBJECT Page 5232607 Store Manager Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232580;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000005;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1907131205;1 ;Action    ;
+                      CaptionML=[DEU=Neuer Verkäufer;
+                                 ENU=New Salesperson];
+                      RunObject=Page 14;
+                      Promoted=No;
+                      PromotedCategory=New;
+                      RunPageMode=Create }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                CaptionML=[DEU=Artikel;
+                           ENU=Items];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 1119402002;  ;Action    ;
+                                  CaptionML=[DEU=Neue Artikelaktion;
+                                             ENU=New Campaign];
+                                  RunObject=Page 5086 }
+                }
+                 }
+
+    { 1119402000;2;Field  ;
+                SourceExpr=Campaigns;
+                DrillDownPageID=Campaign List }
+
+    { 1119402003;1;Group  ;
+                CaptionML=[DEU=Verkäufer;
+                           ENU=Salesperson];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 1119402007;  ;Action    ;
+                                  CaptionML=[DEU=Neuer Verkäufer;
+                                             ENU=New Salesperson];
+                                  RunObject=Page 5116 }
+                }
+                 }
+
+    { 1119402008;2;Field  ;
+                SourceExpr=Salesperson;
+                DrillDownPageID=Salespersons/Purchasers }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Form 9073
+      BEDAV CLI 18.12.15 Drilldown-PageID für Verkäufer und Artikelaktionen hinzugefügt
+    }
+    END.
+  }
+}
+

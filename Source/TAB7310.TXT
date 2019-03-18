@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=01.05.16;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW17.00,FN9.02,WHS;
   }
   PROPERTIES
   {
@@ -129,24 +129,35 @@
       "No. Series" := WhseJnlTemplate."No. Series";
       "Registering No. Series" := WhseJnlTemplate."Registering No. Series";
       "Reason Code" := WhseJnlTemplate."Reason Code";
-      IF USERID <> '' THEN BEGIN
-        Location.GET(WMSMgt.GetDefaultLocation);
-        IF NOT Location."Directed Put-away and Pick" THEN BEGIN
-          WhseEmployee.SETRANGE("User ID",USERID);
-          WhseEmployee.FIND('-');
-          REPEAT
-            Location.GET(WhseEmployee."Location Code");
-            IF Location."Directed Put-away and Pick" THEN
-              FoundLocation := TRUE;
-          UNTIL (WhseEmployee.NEXT = 0) OR FoundLocation;
+      IF WMSMgt.CheckWhseEmployee_FN THEN BEGIN  // Fashion BEDAV CLI 06.04.16
+        IF USERID <> '' THEN BEGIN
+          Location.GET(WMSMgt.GetDefaultLocation);
+          IF NOT Location."Directed Put-away and Pick" THEN BEGIN
+            WhseEmployee.SETRANGE("User ID",USERID);
+            WhseEmployee.FIND('-');
+            REPEAT
+              Location.GET(WhseEmployee."Location Code");
+              IF Location."Directed Put-away and Pick" THEN
+                FoundLocation := TRUE;
+            UNTIL (WhseEmployee.NEXT = 0) OR FoundLocation;
+          END;
+          // Fashion WHS...
+          IF NOT Location."Bin Mandatory" THEN
+          // anstatt:
+          // IF NOT Location."Directed Put-away and Pick" THEN
+            // ...Fashion WHS
+            ERROR(Text001,USERID);
         END;
-        IF NOT Location."Directed Put-away and Pick" THEN
-          ERROR(Text001,USERID);
-      END;
-      "Location Code" := Location.Code;
+        "Location Code" := Location.Code;
+      END; // Fashion BEDAV CLI 06.04.16
     END;
 
     BEGIN
+    {
+      FN WHS
+
+      BEDAV CLI 06.04.16 Prüfung Lagermitarbeiter
+    }
     END.
   }
 }

@@ -1,0 +1,54 @@
+﻿OBJECT Page 99996 FIND = TEST
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.07.15;
+    Time=14:34:54;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    OnInit=VAR
+             Location_LT@5079200 : Record 14;
+           BEGIN
+           END;
+
+    OnOpenPage=VAR
+                 Bool1@5079200 : Boolean;
+                 Bool2@5079201 : Boolean;
+                 Location_LT@5079202 : Record 14;
+                 Bool3@5079203 : Boolean;
+                 Bool4@5079204 : Boolean;
+               BEGIN
+                 Location_LT.RESET;
+                 Location_LT.SETFILTER(Code,'%1|%2|%3','101','102','103');
+                 Location_LT.Code := '103';
+                 Bool1 := Location_LT.FIND('=');
+
+                 Location_LT.RESET;
+                 Location_LT.SETFILTER(Code,'%1|%2|%3|%4','101','102','103','TEST');
+                 Location_LT.Code := 'TEST';
+                 Bool2 := Location_LT.FIND('=');
+
+
+                 Location_LT.RESET;
+                 Location_LT.SETFILTER(Code,'%1|%2|%3','101','102','103');
+                 Location_LT.Code := 'XYZ0815';
+                 Bool3 := Location_LT.FIND('=');
+
+
+                 MESSAGE('%1 %2 %3',Bool1,Bool2,Bool3);
+               END;
+
+  }
+  CONTROLS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

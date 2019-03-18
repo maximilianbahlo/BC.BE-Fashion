@@ -1,0 +1,258 @@
+﻿OBJECT Page 5138703 Admeasurement Template Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5138698;
+    PopulateAllFields=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnInit=BEGIN
+             "Gradin Size 7Editable" := TRUE;
+             "Gradin Size 6Editable" := TRUE;
+             "Gradin Size 5Editable" := TRUE;
+             "Gradin Size 4Editable" := TRUE;
+             "Gradin Size 3Editable" := TRUE;
+             "Gradin Size 2Editable" := TRUE;
+             "Gradin Size 1Editable" := TRUE;
+           END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowCaption(Rec);
+                       GradinSize1OnFormat;
+                       GradinSize2OnFormat;
+                       GradinSize3OnFormat;
+                       GradinSize4OnFormat;
+                       GradinSize5OnFormat;
+                       GradinSize6OnFormat;
+                       GradinSize7OnFormat;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater;
+                FreezeColumnID=Admeasurement Description }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Template Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Template Description";
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 1119402000;2;Field  ;
+                SourceExpr="Admeasurement Code" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Admeasurement Description" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Gradin Size 1";
+                CaptionClass=Name[1];
+                Editable="Gradin Size 1Editable" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Gradin Size 2";
+                CaptionClass=Name[2];
+                Editable="Gradin Size 2Editable" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Gradin Size 3";
+                CaptionClass=Name[3];
+                Editable="Gradin Size 3Editable" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Gradin Size 4";
+                CaptionClass=Name[4];
+                Editable="Gradin Size 4Editable" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Gradin Size 5";
+                CaptionClass=Name[5];
+                Editable="Gradin Size 5Editable" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="Gradin Size 6";
+                CaptionClass=Name[6];
+                Editable="Gradin Size 6Editable" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Gradin Size 7";
+                CaptionClass=Name[7];
+                Editable="Gradin Size 7Editable" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Gradin Size 8";
+                CaptionClass=Name[8] }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Gradin Size 9";
+                CaptionClass=Name[9] }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="Gradin Size 10";
+                CaptionClass=Name[10] }
+
+    { 1117300029;2;Field  ;
+                SourceExpr="Gradin Size 11";
+                CaptionClass=Name[11] }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Gradin Size 12";
+                CaptionClass=Name[12] }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Gradin Size 13";
+                CaptionClass=Name[13] }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Gradin Size 14";
+                CaptionClass=Name[14] }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Gradin Size 15";
+                CaptionClass=Name[15] }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Gradin Size 16";
+                CaptionClass=Name[16] }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Gradin Size 17";
+                CaptionClass=Name[17] }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Gradin Size 18";
+                CaptionClass=Name[18] }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Gradin Size 19";
+                CaptionClass=Name[19] }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Gradin Size 20";
+                CaptionClass=Name[20] }
+
+  }
+  CODE
+  {
+    VAR
+      Name@1117300000 : ARRAY [20] OF Text[30];
+      "Gradin Size 1Editable"@19042642 : Boolean INDATASET;
+      "Gradin Size 2Editable"@19068242 : Boolean INDATASET;
+      "Gradin Size 3Editable"@19075986 : Boolean INDATASET;
+      "Gradin Size 4Editable"@19065298 : Boolean INDATASET;
+      "Gradin Size 5Editable"@19060242 : Boolean INDATASET;
+      "Gradin Size 6Editable"@19045842 : Boolean INDATASET;
+      "Gradin Size 7Editable"@19053586 : Boolean INDATASET;
+
+    PROCEDURE ShowCaption@1117300000(LP_AdmeasurementTemplateLine@1117300000 : Record 5138698);
+    VAR
+      LT_SizesAss@1117300002 : Record 5079208;
+      i@1117300001 : Integer;
+    BEGIN
+      CLEAR(Name);
+      IF (LP_AdmeasurementTemplateLine."Gradin Size Run" = '') THEN
+        EXIT;
+      i := 0;
+      LT_SizesAss.RESET;
+      LT_SizesAss.SETCURRENTKEY("Size Run",Sequence);
+      LT_SizesAss.SETRANGE("Size Run",LP_AdmeasurementTemplateLine."Gradin Size Run");
+      IF LT_SizesAss.FIND('-') THEN REPEAT
+        i += 1;
+        IF i < 21 THEN
+          Name[i] := '11,' + LT_SizesAss."Size Run" + ',' + FORMAT(i) + ',' + LT_SizesAss.Size
+        ELSE
+          LT_SizesAss.FIND('+');
+      UNTIL LT_SizesAss.NEXT = 0;
+    END;
+
+    PROCEDURE FieldEditable@1117300001(LP_AdmeasurementTemplateLine@1117300000 : Record 5138698;L_CurrFieldNo@1117300001 : Integer) : Boolean;
+    VAR
+      L_RecRef@1117300002 : RecordRef;
+      L_FieldRef@1117300003 : FieldRef;
+      L_Value@1117300004 : Code[10];
+      LT_SizesAssigned@1117300006 : Record 5079208;
+    BEGIN
+      IF (LP_AdmeasurementTemplateLine."Gradin Size Run" = '') OR
+       (LP_AdmeasurementTemplateLine."Gradin Reference Size" = '')
+      THEN
+         EXIT(TRUE);
+
+      LP_AdmeasurementTemplateLine.SETRECFILTER;
+      CLEAR(L_RecRef);
+      L_RecRef.GETTABLE(LP_AdmeasurementTemplateLine);
+      L_FieldRef := L_RecRef.FIELD(301);
+      L_Value := L_FieldRef.VALUE;
+
+      LT_SizesAssigned.RESET;
+      LT_SizesAssigned.SETCURRENTKEY("Size Run",Sequence);
+      LT_SizesAssigned.SETRANGE("Size Run",LP_AdmeasurementTemplateLine."Gradin Size Run");
+      LT_SizesAssigned.FIND('-');
+      IF L_CurrFieldNo - 100 > 0 THEN
+        LT_SizesAssigned.NEXT((L_CurrFieldNo - 100));
+      IF L_Value = LT_SizesAssigned.Size THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE GradinSize1OnFormat@19026608();
+    BEGIN
+      "Gradin Size 1Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 1"));
+    END;
+
+    LOCAL PROCEDURE GradinSize2OnFormat@19039475();
+    BEGIN
+      "Gradin Size 2Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 2"));
+    END;
+
+    LOCAL PROCEDURE GradinSize3OnFormat@19027662();
+    BEGIN
+      "Gradin Size 3Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 3"));
+    END;
+
+    LOCAL PROCEDURE GradinSize4OnFormat@19040689();
+    BEGIN
+      "Gradin Size 4Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 4"));
+    END;
+
+    LOCAL PROCEDURE GradinSize5OnFormat@19042604();
+    BEGIN
+      "Gradin Size 5Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 5"));
+    END;
+
+    LOCAL PROCEDURE GradinSize6OnFormat@19028895();
+    BEGIN
+      "Gradin Size 6Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 6"));
+    END;
+
+    LOCAL PROCEDURE GradinSize7OnFormat@19017082();
+    BEGIN
+      "Gradin Size 7Editable" := FieldEditable(Rec,FIELDNO("Gradin Size 7"));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

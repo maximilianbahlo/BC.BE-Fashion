@@ -1,0 +1,119 @@
+﻿OBJECT Table 5407632 Master Data Company
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               MasterDataMgt_GC.TestCompany;
+               TESTFIELD(Name);
+             END;
+
+    OnModify=BEGIN
+               MasterDataMgt_GC.TestCompany;
+               TESTFIELD(Name);
+             END;
+
+    OnDelete=VAR
+               Text001_L@5407620 : TextConst 'DEU=Es existieren Relationen für diesen Mandanten.;ENU=There exist relations for this company.';
+               MasterDataRelationHead_LT@5407621 : Record 5407625;
+             BEGIN
+               MasterDataMgt_GC.TestCompany;
+               //BEDAV-GH 28.08.15..
+               MasterDataRelationHead_LT.SETRANGE("Linked Server","Linked Server");
+               MasterDataRelationHead_LT.SETRANGE(Database,Database);
+               //..BEDAV-GH 28.08.15
+               MasterDataRelationHead_LT.SETRANGE(Company,Name);
+               IF NOT MasterDataRelationHead_LT.ISEMPTY THEN BEGIN
+                 ERROR(Text001_L);
+               END;
+
+               //BEDAV-GH 28.08.15..
+               IF ("Linked Server" = '') AND (Database = MasterDataMgt_GC.GetCurrDatabaseName) THEN BEGIN
+               //..BEDAV-GH 28.08.15
+                 MasterDataRelationHead_LT.RESET;
+                 MasterDataRelationHead_LT.SETRANGE("Source Company",Name);
+                 IF NOT MasterDataRelationHead_LT.ISEMPTY THEN BEGIN
+                   ERROR(Text001_L);
+                 END;
+               //BEDAV-GH 28.08.15..
+               END;
+               //..BEDAV-GH 28.08.15
+             END;
+
+    OnRename=VAR
+               Text001_L@5407620 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               MasterDataMgt_GC.TestCompany;
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Stammdaten Mandanten;
+               ENU=Master Data Companies];
+    LookupPageID=Page5407637;
+    DrillDownPageID=Page5407637;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Database            ;Text50        ;TableRelation="Master Data Database".Name;
+                                                   OnValidate=VAR
+                                                                MasterDataDatabase_LT@5407620 : Record 5407631;
+                                                              BEGIN
+                                                                IF MasterDataDatabase_LT.GET(Database) THEN
+                                                                  "Linked Server" := MasterDataDatabase_LT."Linked Server";
+                                                              END;
+
+                                                   CaptionML=[DEU=Datenbank;
+                                                              ENU=Database];
+                                                   NotBlank=Yes;
+                                                   Description=PK }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name];
+                                                   Description=PK }
+    { 3   ;   ;Alias               ;Option        ;CaptionML=[DEU=Alias;
+                                                              ENU=Alias];
+                                                   OptionString=[ ,Company_1,Company_2,Company_3,Company_4,Company_5,Company_6,Company_7,Company_8,Company_9,Company_10,Company_11,Company_12,Company_13,Company_14,Company_15,Company_16,Company_17,Company_18,Company_19,Company_20,Company_21,Company_22,Company_23,Company_24,Company_25,Company_26,Company_27,Company_28,Company_29,Company_30,Company_31,Company_32,Company_33,Company_34,Company_35,Company_36,Company_37,Company_38,Company_39,Company_40,Company_41,Company_42,Company_43,Company_44,Company_45,Company_46,Company_47,Company_48,Company_49,Company_50];
+                                                   Editable=No }
+    { 4   ;   ;Linked Server       ;Text50        ;CaptionML=[DEU=Verbindungsserver;
+                                                              ENU=Linked Server];
+                                                   Editable=No }
+    { 5   ;   ;Master Data Company ;Boolean       ;CaptionML=[DEU=Stammdatenmandant;
+                                                              ENU=Master Data Company];
+                                                   Editable=No }
+    { 50000;  ;Relation Count      ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Master Data Relation Head" WHERE (Linked Server=FIELD(Linked Server),
+                                                                                                        Database=FIELD(Database),
+                                                                                                        Company=FIELD(Name)));
+                                                   CaptionML=[DEU=Anzahl Relationen;
+                                                              ENU=Relation Count];
+                                                   Description=FF;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Database,Name                           ;Clustered=Yes }
+    {    ;Name                                     }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Name,Database                            }
+  }
+  CODE
+  {
+    VAR
+      MasterDataMgt_GC@5407620 : Codeunit 5407620;
+
+    BEGIN
+    {
+      BEDAV RK 08.01.2013 : Feld Master Data Company hinzugefügt
+      BEDAV RK 28.05.2014 : TestCompany
+      BEDAV-GH 22.07.2015 - PK: Name -> Database,Name
+    }
+    END.
+  }
+}
+

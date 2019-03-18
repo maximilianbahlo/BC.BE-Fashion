@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.02;
   }
   PROPERTIES
   {
@@ -672,8 +672,10 @@
                 ToolTipML=[DEU=Gibt die PLZ für den Kontakt an.;
                            ENU=Specifies the post code for the contact.];
                 ApplicationArea=#Basic,#Suite;
-                SourceExpr="Post Code";
-                Visible=FALSE }
+                SourceExpr="Post Code" }
+
+    { 5079200;2;Field     ;
+                SourceExpr=City }
 
     { 8   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode für den Kontakt an.;

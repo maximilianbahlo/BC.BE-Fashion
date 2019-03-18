@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH7.00,FN10.00;
   }
   PROPERTIES
   {
@@ -29,7 +29,9 @@
                TESTFIELD(Status,Status::Open);
              END;
 
-    OnDelete=BEGIN
+    OnDelete=VAR
+               PhysInventoryMgt_LC@5079200 : Codeunit 5407530;
+             BEGIN
                TESTFIELD(Status,Status::Open);
 
                TESTFIELD("No. Finished Recordings",0);
@@ -47,6 +49,10 @@
                PhysInvtRecordingHeader.RESET;
                PhysInvtRecordingHeader.SETRANGE("Order No.","No.");
                PhysInvtRecordingHeader.DELETEALL(TRUE);
+               // Fashion...
+               CLEAR(PhysInventoryMgt_LC);
+               PhysInventoryMgt_LC.DeletePhysInvtMgtByInvtOrder(Rec);
+               // ...Fashion
              END;
 
     OnRename=BEGIN
@@ -210,6 +216,41 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
+    { 5079200;;Created by Phys. Inv. Mgt.;Boolean ;CaptionML=[DEU=Erstellt aus Inventurterminverwaltung;
+                                                              ENU=Created by Phys. Inv. Mgt.];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079201;No;Blocked for pst. Doc 5079201;Decimal;
+                                                   CaptionML=[DEU=Differenzbetrag;
+                                                              ENU=Difference Amount];
+                                                   Description=FN }
+    { 5079202;No;Blocked for pst. Doc 5079202;Integer;
+                                                   FieldClass=FlowField;
+                                                   CaptionML=[DEU=Anzahl Rechnungen;
+                                                              ENU=No. of Invoices];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079203;No;Blocked for pst. Doc 5079203;Integer;
+                                                   FieldClass=FlowField;
+                                                   CaptionML=[DEU=Anzahl geb. Rechnungen;
+                                                              ENU=No. of Pst. Invoices];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079204;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type];
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079205;;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+                                                              ENU=Source Subtype];
+                                                   OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
+                                                                    ENU=0,1,2,3,4,5,6,7,8,9,10];
+                                                   OptionString=0,1,2,3,4,5,6,7,8,9,10;
+                                                   Description=FN;
+                                                   Editable=No }
+    { 5079206;;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Source No.];
+                                                   Description=FN;
+                                                   Editable=No }
   }
   KEYS
   {
@@ -238,6 +279,8 @@
       Text001@1140008 : TextConst 'DEU=Sie haben unter Umständen eine Dimension geändert.\\Möchten Sie die Zeilen aktualisieren?;ENU=You may have changed a dimension.\\Do you want to update the lines?';
 
     PROCEDURE InitRecord@1140000();
+    VAR
+      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
       IF ("No. Series" <> '') AND
          (InvtSetup."Phys. Inv. Order Nos." = InvtSetup."Posted Phys. Inv. Order Nos.")
@@ -248,6 +291,12 @@
 
       IF "Posting Date" = 0D THEN
         VALIDATE("Posting Date",WORKDATE);
+
+      // Fashion BEDAV CZ 22.04.15 ...
+      FashionSetup_LT.GET;
+      IF FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv." <> '' THEN
+        "Gen. Bus. Posting Group" := FashionSetup_LT."Gen. Bus. Posting Gr. P. Inv.";
+      // ...Fashion  BEDAV CZ 22.04.15
     END;
 
     PROCEDURE AssistEdit@1140001(OldPhysInvtOrderHeader@1140000 : Record 5005350) : Boolean;
@@ -314,6 +363,7 @@
       PhysInvtOrderLine2.SETRANGE("Variant Code",VariantCode);
       PhysInvtOrderLine2.SETRANGE("Location Code",LocationCode);
       PhysInvtOrderLine2.SETRANGE("Bin Code",BinCode);
+
       NoOfOrderLines := PhysInvtOrderLine2.COUNT;
 
       CASE NoOfOrderLines OF
@@ -321,14 +371,16 @@
           ErrorText :=
             STRSUBSTNO(
               Text1140007,
-              "No.",ItemNo,VariantCode,LocationCode,BinCode);
+              "No.", ItemNo, VariantCode, LocationCode, BinCode
+              );
         1:
           ErrorText := '';
         ELSE
           ErrorText :=
             STRSUBSTNO(
               Text1140006,
-              "No.",ItemNo,VariantCode,LocationCode,BinCode);
+              "No.", ItemNo, VariantCode, LocationCode, BinCode
+              );
       END;
 
       IF NoOfOrderLines > 0 THEN
@@ -387,7 +439,85 @@
         UNTIL PhysInvtOrderLine.NEXT = 0;
     END;
 
+    PROCEDURE FindFirstAllowedRec_FN@5079200(Which@5079200 : Text[1024]) : Boolean;
+    VAR
+      PhysInventoryOrderHeader_LT@5079201 : Record 5005350;
+      WMSManagement@5079202 : Codeunit 7302;
     BEGIN
+      // Fashion ... copy from Whse. Shipment Header
+      IF FIND(Which) THEN BEGIN
+        PhysInventoryOrderHeader_LT := Rec;
+        WHILE TRUE DO BEGIN
+          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
+            EXIT(TRUE);
+
+          IF NEXT(1) = 0 THEN BEGIN
+            Rec := PhysInventoryOrderHeader_LT;
+            IF FIND(Which) THEN
+              WHILE TRUE DO BEGIN
+                IF WMSManagement.LocationIsAllowedToView("Location Code") THEN
+                  EXIT(TRUE);
+
+                IF NEXT(-1) = 0 THEN
+                  EXIT(FALSE);
+              END;
+          END;
+        END;
+      END;
+      EXIT(FALSE);
+      // ...Fashion
+    END;
+
+    PROCEDURE FindNextAllowedRec_FN@5079201(Steps@5079200 : Integer) : Integer;
+    VAR
+      PhysInventoryOrderHeader_LT@5079201 : Record 5005350;
+      WMSManagement@5079202 : Codeunit 7302;
+      RealSteps@5079203 : Integer;
+      NextSteps@5079204 : Integer;
+    BEGIN
+      // Fashion... copy from Whse. Shipment Header
+      RealSteps := 0;
+      IF Steps <> 0 THEN BEGIN
+        PhysInventoryOrderHeader_LT := Rec;
+        REPEAT
+          NextSteps := NEXT(Steps / ABS(Steps));
+          IF WMSManagement.LocationIsAllowedToView("Location Code") THEN BEGIN
+            RealSteps := RealSteps + NextSteps;
+            PhysInventoryOrderHeader_LT := Rec;
+          END;
+        UNTIL (NextSteps = 0) OR (RealSteps = Steps);
+        Rec := PhysInventoryOrderHeader_LT;
+        IF NOT FIND THEN;
+      END;
+      EXIT(RealSteps);
+      // ...Fashion
+    END;
+
+    PROCEDURE ErrorIfUserIsNotWhseEmployee_FN@5079202();
+    VAR
+      WhseEmployee@5079200 : Record 7301;
+      Text001_L@5079201 : TextConst 'DEU=Sie müssen den Benutzer %1 erst als Lagermitarbeiter einrichten.;ENU=You must first set up user %1 as a warehouse employee.';
+      WMSManagement_LC@5079202 : Codeunit 7302;
+    BEGIN
+      // Fashion ..
+      IF WMSManagement_LC.CheckWhseEmployee_FN THEN BEGIN  // BEDAV CLI 07.04.16
+        // copy from Whse. Shipment Header
+        IF USERID <> '' THEN BEGIN
+          WhseEmployee.SETRANGE("User ID",USERID);
+          IF NOT WhseEmployee.FINDFIRST THEN
+            ERROR(Text001_L,USERID);
+        END;
+      END; // BEDAV CLI 07.04.16
+      // ...Fashion
+    END;
+
+    BEGIN
+    {
+      Fashion
+
+      BEDAV CZ 22.04.15 Geschäftsbuchungsgruppe holen
+      BEDAV CLI 07.04.16 Prüfung Lagermitarbeiter
+    }
     END.
   }
 }

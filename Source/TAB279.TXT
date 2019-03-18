@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN7.01;
   }
   PROPERTIES
   {
@@ -293,6 +293,168 @@
         EXIT(STRSUBSTNO('%1 %2 %3 %4',"No.",Descr,"Language Code",FORMAT("Text No.")));
       END;
       EXIT(UntitledMsg);
+    END;
+
+    PROCEDURE "###Fashion###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE EditTextLines_FN@5079201();
+    VAR
+      ExtendedTextLine_LT@5079208 : Record 280;
+      CommentLineTemp_LT@5079207 : TEMPORARY Record 97;
+      StandardText_LT@5079206 : Record 7;
+      GLAccount_LT@5079205 : Record 15;
+      Item_LT@5079204 : Record 27;
+      Resource_LT@5079203 : Record 156;
+      RecordRef_LTR@5079202 : RecordRef;
+      DotNetDialogFunctions_LC@5079201 : Codeunit 5232532;
+      LineDistance_L@5079200 : Integer;
+    BEGIN
+      // Fashion...
+      LineDistance_L := 10000;
+
+      CommentLineTemp_LT.RESET;
+      CommentLineTemp_LT.DELETEALL;
+
+      ExtendedTextLine_LT.SETRANGE("Table Name","Table Name");
+      ExtendedTextLine_LT.SETRANGE("No.","No.");
+      ExtendedTextLine_LT.SETRANGE("Language Code","Language Code");
+      ExtendedTextLine_LT.SETRANGE("Text No.","Text No.");
+      IF ExtendedTextLine_LT.FINDSET THEN
+        REPEAT
+          CommentLineTemp_LT."Line No." := CommentLineTemp_LT."Line No." + 1;
+          CommentLineTemp_LT.Comment := ExtendedTextLine_LT.Text;
+          CommentLineTemp_LT.INSERT;
+        UNTIL ExtendedTextLine_LT.NEXT = 0;
+
+      CASE "Table Name" OF
+        "Table Name"::"Standard Text":
+          IF StandardText_LT.GET("No.") THEN
+            RecordRef_LTR.GETTABLE(StandardText_LT);
+        "Table Name"::"G/L Account":
+          IF GLAccount_LT.GET("No.") THEN
+            RecordRef_LTR.GETTABLE(GLAccount_LT);
+        "Table Name"::Item:
+          IF Item_LT.GET("No.") THEN
+            RecordRef_LTR.GETTABLE(Item_LT);
+        "Table Name"::Resource:
+          IF Resource_LT.GET("No.") THEN
+            RecordRef_LTR.GETTABLE(Resource_LT);
+      END;
+      IF RecordRef_LTR.NUMBER <> 0 THEN
+        DotNetDialogFunctions_LC.SetDialogPageSourceRecRef(RecordRef_LTR);
+
+      DotNetDialogFunctions_LC.SetTxtLanguage(ExtendedTextLine_LT."Language Code");
+      IF DotNetDialogFunctions_LC.MultilineTextDialog(FALSE,MAXSTRLEN(ExtendedTextLine_LT.Text),CommentLineTemp_LT) THEN BEGIN
+        IF NOT ExtendedTextLine_LT.ISEMPTY THEN
+          ExtendedTextLine_LT.DELETEALL;
+        IF CommentLineTemp_LT.FIND('-') THEN
+          REPEAT
+            ExtendedTextLine_LT.INIT;
+            ExtendedTextLine_LT."Table Name" := "Table Name";
+            ExtendedTextLine_LT."No." := "No.";
+            ExtendedTextLine_LT."Language Code" := "Language Code";
+            ExtendedTextLine_LT."Text No." := "Text No.";
+            ExtendedTextLine_LT."Line No." := ExtendedTextLine_LT."Line No." + LineDistance_L;
+            ExtendedTextLine_LT.Text := CommentLineTemp_LT.Comment;
+            ExtendedTextLine_LT.INSERT(TRUE);
+          UNTIL CommentLineTemp_LT.NEXT = 0;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE TranslateTextLines_FN@5079200();
+    VAR
+      Text00001@1117300010 : TextConst 'DEU=Übersetzung in %1. Bitte prüfen.;ENU=Translation to %1. Please check.';
+      ExtendedTextHeader_LT@5079221 : Record 279;
+      ExtendedTextLine_LT@5079220 : Record 280;
+      WsTextTranslation_LC@5079219 : Codeunit 5232536;
+      DotNetDialogFunctions_LC@5079218 : Codeunit 5232532;
+      LineDistance_L@5079217 : Integer;
+      TextLines_L@5079216 : BigText;
+      CR_L@5079215 : Char;
+      LF_L@5079214 : Char;
+      IsOK_L@5079213 : Boolean;
+      NextLineStart_L@5079212 : Integer;
+      LineBuffer_L@5079211 : Text[1024];
+    BEGIN
+      // Fashion...
+      CLEAR(TextLines_L);
+      LineDistance_L := 10000;
+      CR_L := 13;
+      LF_L := 10;
+
+      ExtendedTextLine_LT.SETRANGE("Table Name","Table Name");
+      ExtendedTextLine_LT.SETRANGE("No.","No.");
+      ExtendedTextLine_LT.SETRANGE("Language Code","Language Code");
+      ExtendedTextLine_LT.SETRANGE("Text No.","Text No.");
+      IF ExtendedTextLine_LT.FIND('-') THEN BEGIN
+        TextLines_L.ADDTEXT(ExtendedTextLine_LT.Text);
+        IF ExtendedTextLine_LT.FIND('>') THEN
+          REPEAT
+            TextLines_L.ADDTEXT(FORMAT(CR_L)+FORMAT(LF_L)+ExtendedTextLine_LT.Text);
+          UNTIL ExtendedTextLine_LT.NEXT = 0;
+      END;
+
+      CLEAR(ExtendedTextLine_LT);
+
+      IsOK_L := WsTextTranslation_LC.TranslateBigText(TextLines_L,"Language Code",ExtendedTextLine_LT."Language Code");
+      IF IsOK_L AND ISSERVICETIER THEN BEGIN
+        DotNetDialogFunctions_LC.SetDefDialogCaption(STRSUBSTNO(Text00001,ExtendedTextLine_LT."Language Code"));
+        DotNetDialogFunctions_LC.SetTxtLanguage(ExtendedTextLine_LT."Language Code");
+        IsOK_L := DotNetDialogFunctions_LC.BigTextDialog(FALSE,MAXSTRLEN(ExtendedTextLine_LT.Text),TextLines_L);
+      END;
+      IF IsOK_L AND (TextLines_L.LENGTH > 0) THEN BEGIN
+        ExtendedTextHeader_LT := Rec;
+        ExtendedTextHeader_LT."Language Code" := ExtendedTextLine_LT."Language Code";
+        ExtendedTextHeader_LT."Text No." := 0;
+        ExtendedTextHeader_LT.INSERT(TRUE);
+        WHILE TextLines_L.LENGTH > 0 DO BEGIN
+          // Zeilenumbruch vorhanden?
+          NextLineStart_L := TextLines_L.TEXTPOS(FORMAT(LF_L));
+          IF NextLineStart_L = 0 THEN
+            NextLineStart_L := TextLines_L.TEXTPOS(FORMAT(CR_L));
+          IF NextLineStart_L > 0 THEN
+            NextLineStart_L := NextLineStart_L +1;
+
+          // sonst Zeile aus restl. Text bilden
+          IF (NextLineStart_L = 0) THEN
+            IF (TextLines_L.LENGTH > MAXSTRLEN(ExtendedTextLine_LT.Text)) THEN
+              NextLineStart_L := MAXSTRLEN(ExtendedTextLine_LT.Text)+1
+            ELSE
+              IF TextLines_L.LENGTH > 0 THEN
+                NextLineStart_L := TextLines_L.LENGTH + 1;
+
+          IF NextLineStart_L > 0 THEN BEGIN
+            TextLines_L.GETSUBTEXT(LineBuffer_L,1,NextLineStart_L-1);
+            IF NextLineStart_L >= TextLines_L.LENGTH THEN
+              CLEAR(TextLines_L)
+            ELSE
+              TextLines_L.GETSUBTEXT(TextLines_L,NextLineStart_L);
+            IF (TextLines_L.LENGTH = 0) AND (STRPOS(LineBuffer_L,FORMAT(LF_L)) = STRLEN(LineBuffer_L)) THEN
+              TextLines_L.ADDTEXT(' ');
+            REPEAT
+              LineBuffer_L := DELCHR(DELCHR(LineBuffer_L,'>',FORMAT(LF_L)),'>');
+              LineBuffer_L := DELCHR(DELCHR(LineBuffer_L,'>',FORMAT(CR_L)),'>');
+
+              ExtendedTextLine_LT.INIT;
+              ExtendedTextLine_LT."Table Name" := ExtendedTextHeader_LT."Table Name";
+              ExtendedTextLine_LT."No." := ExtendedTextHeader_LT."No.";
+              ExtendedTextLine_LT."Language Code" := ExtendedTextHeader_LT."Language Code";
+              ExtendedTextLine_LT."Text No." := ExtendedTextHeader_LT."Text No.";
+              ExtendedTextLine_LT."Line No." := ExtendedTextLine_LT."Line No." + LineDistance_L;
+              ExtendedTextLine_LT.Text := COPYSTR(LineBuffer_L,1,MAXSTRLEN(ExtendedTextLine_LT.Text));
+              ExtendedTextLine_LT.INSERT(TRUE);
+              IF STRLEN(LineBuffer_L) > MAXSTRLEN(ExtendedTextLine_LT.Text) THEN
+                LineBuffer_L := COPYSTR(LineBuffer_L,MAXSTRLEN(ExtendedTextLine_LT.Text)+1)
+              ELSE
+                LineBuffer_L := '';
+            UNTIL LineBuffer_L = '';
+          END;
+        END;
+      END;
+      // ...Fashion
     END;
 
     BEGIN

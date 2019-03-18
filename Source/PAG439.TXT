@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -96,11 +96,30 @@
                 SourceExpr="Applies-To Document No.";
                 Visible=FALSE }
 
+    { 5157805;2;Field     ;
+                SourceExpr="Entry Type" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Account No." }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Our Account No." }
+
   }
   CODE
   {
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  28.05.15   Extended Application (Extension)
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

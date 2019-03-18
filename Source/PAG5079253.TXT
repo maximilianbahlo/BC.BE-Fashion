@@ -1,0 +1,227 @@
+﻿OBJECT Page 5079253 Price Management Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,PREV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    MultipleNewLines=Yes;
+    SourceTable=Table5079252;
+    DelayedInsert=Yes;
+    SourceTableView=SORTING(Item Category Code)
+                    ORDER(Ascending);
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnOpenPage=BEGIN
+                 //BEDAV FD 18.12.15...
+                 FashionSetup_GT.GET;
+                 UseColour_G := FashionSetup_GT."Default Reduction Level" = FashionSetup_GT."Default Reduction Level"::"Item Colour";
+                 //...BEDAV FD 18.12.15
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5079229 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079228 ;1   ;Action    ;
+                      Name=Gross Sales Price Matrix;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Preisverwaltung Matrix;
+                                 ENU=Price Management Matrix];
+                      OnAction=VAR
+                                 PriceMgtMatrix_LP@5079200 : Page 5232625;
+                               BEGIN
+                                 CLEAR(PriceMgtMatrix_LP);
+                                 PriceMgtMatrix_LP.CallCalcFunction(Rec);
+                                 PriceMgtMatrix_LP.RUNMODAL;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079227 ;1   ;Action    ;
+                      CaptionML=[DEU=&Detailzeilen;
+                                 ENU=&Detail Lines];
+                      RunObject=Page 5079254;
+                      RunPageView=SORTING(Document No.,Line No.,Entry No.);
+                      RunPageLink=Document No.=FIELD(Document No.),
+                                  Line No.=FIELD(Line No.) }
+    }
+  }
+  CONTROLS
+  {
+    { 5079226;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079225;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Perform Reduction";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Item No. 2" }
+
+    { 5079222;2;Field     ;
+                SourceExpr=Description;
+                Editable=False }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079231;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079221;2;Field     ;
+                SourceExpr=Brand;
+                Editable=False }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Item Category Code";
+                Visible=True;
+                Editable=False }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Reduction Method" }
+
+    { 5079217;2;Field     ;
+                SourceExpr=Value;
+                OnValidate=BEGIN
+                             ValueOnAfterValidate;
+                           END;
+                            }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Variant Prices Exist";
+                Editable=False }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Curr. Gross Sales Price (LCY)";
+                Editable=False }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Last Reduction Date" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Exp. Reduction Amount" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Use Rounded Prices Table";
+                Visible=FALSE;
+                Editable=False }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Expected Quantity" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Exp. Inventory Sales Value" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Exp. New Inventory Sales Value";
+                Visible=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Change Gross Sales Prices";
+                Visible=FALSE;
+                Editable=False }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Change Sales Price Table";
+                Visible=FALSE;
+                Editable=False }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Change Item Cards";
+                Visible=FALSE;
+                Editable=False }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Change Label Prices";
+                Visible=false;
+                Editable=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Inventory Sales Value";
+                Visible=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Quantity;
+                Visible=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr="New Inventory Sales Value";
+                Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Reduction Amount";
+                Visible=false }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Default Customer Price Group";
+                Visible=false;
+                Enabled=false }
+
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@5079201 : Record 5079200;
+      UseColour_G@5079200 : Boolean;
+
+    LOCAL PROCEDURE ReductionMethodOnAfterValidate@19015953();
+    BEGIN
+      IF Value <> 0 THEN
+        CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ValueOnAfterValidate@19056024();
+    BEGIN
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE CallReductionLineLocations@1119402000();
+    VAR
+      PriceMgtLocation_LT@5079200 : Record 5079279;
+    BEGIN
+      PriceMgtLocation_LT.RESET;
+      PriceMgtLocation_LT.SETRANGE("Document No.","Document No.");
+      PriceMgtLocation_LT.SETRANGE("Item No.","Item No.");
+      IF "Colour Code" <> '' THEN
+        PriceMgtLocation_LT.SETRANGE("Colour Code","Colour Code");
+      PAGE.RUNMODAL(PAGE::"Price Management Locations",PriceMgtLocation_LT);
+    END;
+
+    PROCEDURE MeldeZeile@1119402001(VAR Zeile_P@1119402000 : Record 5079252);
+    BEGIN
+      Zeile_P := Rec;
+    END;
+
+    BEGIN
+    {
+      BEDAV CZ Mai 2013 komplett überarbeitet
+      BEDAV USC 13.06.13 Anpassung für Entwicklungs-DB vorgenommen
+      BEDAV FD 18.12.15 Abschriften auf Farbebene
+      BEDAV FD 31.01.17 Ticket #788 "Item No. 2"
+    }
+    END.
+  }
+}
+

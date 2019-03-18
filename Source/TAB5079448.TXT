@@ -1,0 +1,100 @@
+﻿OBJECT Table 5079448 Fashion Cloud Data
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.02.17;
+    Time=08:17:59;
+    Version List=FN,Fashion Cloud;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Cloud Daten;
+               ENU=Fashion Cloud Data];
+    LookupPageID=Page5232573;
+    DrillDownPageID=Page5232573;
+  }
+  FIELDS
+  {
+    { 1   ;   ;EAN                 ;Code20        ;TableRelation=EAN;
+                                                   OnValidate=VAR
+                                                                EAN_LT@72300 : Record 5079220;
+                                                              BEGIN
+                                                                IF EAN_LT.GET(EAN) THEN BEGIN
+                                                                  "Item No." := EAN_LT."Item No.";
+                                                                  "Variant Code" := EAN_LT."Variant Code";
+                                                                  Colour := EAN_LT."Vendor Colour";
+                                                                  "Size Run" := EAN_LT."Size Run";
+                                                                  Size := EAN_LT.Size;
+                                                                END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=EAN;
+                                                              ENU=EAN] }
+    { 2   ;   ;Vendor Location     ;Text30        ;CaptionML=[DEU=Lieferant Lagerort;
+                                                              ENU=Vendor Location] }
+    { 11  ;   ;Is Available        ;Boolean       ;CaptionML=[DEU=Ist verfügbar;
+                                                              ENU=Is available] }
+    { 12  ;   ;Available Quantity  ;Decimal       ;CaptionML=[DEU=Verfügbare Menge;
+                                                              ENU=Available Quantity] }
+    { 13  ;   ;Vendor Item No      ;Text100       ;CaptionML=[DEU=Lieferant Artikel Nr. (Name);
+                                                              ENU=Vendor Item No] }
+    { 14  ;   ;Vendor Item Description;Text250    ;CaptionML=[DEU=Lieferant Artikel Beschreibung;
+                                                              ENU=Vendor Item Description] }
+    { 15  ;   ;Vendor Material Description;Text250;CaptionML=[DEU=Lieferant Material Beschreibung;
+                                                              ENU=Vendor Material Description] }
+    { 16  ;   ;Vendor Colour Description;Text100  ;CaptionML=[DEU=Lieferant Farbe Beschreibung;
+                                                              ENU=Vendor Colour Description] }
+    { 17  ;   ;Vendor Size         ;Text50        ;CaptionML=[DEU=Lieferant Größe;
+                                                              ENU=Vendor Size] }
+    { 20  ;   ;Vendor Item Description 2;Text250  ;CaptionML=[DEU=Lieferant Artikel Beschreibung 2;
+                                                              ENU=Vendor Item Description 2] }
+    { 21  ;   ;Vendor Item Description 3;Text250  ;CaptionML=[DEU=Lieferant Artikel Beschreibung 3;
+                                                              ENU=Vendor Item Description 3] }
+    { 22  ;   ;Vendor Item Description 4;Text250  ;CaptionML=[DEU=Lieferant Artikel Beschreibung 4;
+                                                              ENU=Vendor Item Description 4] }
+    { 23  ;   ;Vendor Item Description 5;Text250  ;CaptionML=[DEU=Lieferant Artikel Beschreibung 5;
+                                                              ENU=Vendor Item Description 5] }
+    { 100 ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 101 ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 102 ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code] }
+    { 103 ;   ;Size Run            ;Code10        ;TableRelation=IF (Item No.=FILTER(<>'')) "Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.))
+                                                                 ELSE IF (Item No.=FILTER('')) "Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 104 ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 150 ;   ;No. of Colours assigned;Integer    ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Colours Assigned" WHERE (Item No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Anzahl zugeord. Farben;
+                                                              ENU=No. of Colours assigned];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;EAN,Vendor Location                     ;Clustered=Yes }
+    {    ;Item No.,Colour                          }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDADV YB 23.02.17 - Objekt NEU
+    }
+    END.
+  }
+}
+

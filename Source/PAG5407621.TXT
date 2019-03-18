@@ -1,0 +1,54 @@
+﻿OBJECT Page 5407621 Extended Table List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Tabellen;
+               ENU=Extended Tables];
+    SourceTable=Table2000000001;
+    SourceTableView=SORTING(Type,Company Name,ID)
+                    WHERE(Type=CONST(Table));
+    PageType=List;
+    OnInit=VAR
+             MasterDataToolkit_LC@5407620 : Codeunit 5407620;
+           BEGIN
+             MasterDataToolkit_LC.TestCompany();
+           END;
+
+  }
+  CONTROLS
+  {
+    { 5407624;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407623;1;Group     ;
+                GroupType=Repeater }
+
+    { 5407622;2;Field     ;
+                SourceExpr=ID }
+
+    { 5407621;2;Field     ;
+                CaptionML=[DEU=Table Name;
+                           ENU=Tabellenbezeichnung];
+                SourceExpr=Name }
+
+    { 5407620;2;Field     ;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=Caption;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,182 @@
+﻿OBJECT Table 5079353 Stockt. Depr. Inventory
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.;
+    CaptionML=[DEU=Inv.-Abschreibung Bestand;
+               ENU=Stockt. Depr. Inventory];
+    LookupPageID=Page5079353;
+    DrillDownPageID=Page5079353;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;TableRelation="Stocktaking Depreciation";
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Stocktaking Date    ;Date          ;CaptionML=[DEU=Inventurdatum;
+                                                              ENU=Stocktaking Date] }
+    { 3   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 6   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 27.10.15 Code10 => Code35 }
+    { 7   ;   ;Quantity            ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateValue();
+                                                              END;
+
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 8   ;   ;Valuation Price     ;Decimal       ;CaptionML=[DEU=Bewertungspreis;
+                                                              ENU=Valuation Price] }
+    { 9   ;   ;Season Age Group    ;Code10        ;OnLookup=VAR
+                                                              Season_LT@1117300001 : Record 5079230;
+                                                              AgeGroup_LT@1117300000 : Record 5079346;
+                                                            BEGIN
+                                                              IF "Depreciation Type" = "Depreciation Type"::Season THEN BEGIN
+                                                                Season_LT.RESET;
+                                                                IF PAGE.RUNMODAL(0,Season_LT) = ACTION::LookupOK THEN;
+                                                              END ELSE BEGIN
+                                                                AgeGroup_LT.RESET;
+                                                                IF PAGE.RUNMODAL(0,AgeGroup_LT) = ACTION::LookupOK THEN;
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=Saison Altersgruppe;
+                                                              ENU=Season Age Group] }
+    { 10  ;   ;Previous Stocktaking;Code20        ;TableRelation="Stocktaking Depreciation";
+                                                   CaptionML=[DEU=vorherige Inventur;
+                                                              ENU=Previous Stocktaking] }
+    { 13  ;   ;Comparison Stocktaking;Code20      ;TableRelation="Stocktaking Depreciation";
+                                                   CaptionML=[DEU=Vergleichsinventur;
+                                                              ENU=Comparison Stocktaking];
+                                                   Editable=No }
+    { 20  ;   ;Item Category Depreciation %;Decimal;
+                                                   OnValidate=BEGIN
+                                                                CalculateValue();
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelkategorie Abschrift %;
+                                                              ENU=Item Category Depreciation %];
+                                                   DecimalPlaces=1:1;
+                                                   Editable=No }
+    { 21  ;   ;Fashion Risk %      ;Decimal       ;OnValidate=BEGIN
+                                                                CalculateValue();
+                                                              END;
+
+                                                   CaptionML=[DEU=Fashion Risiko %;
+                                                              ENU=Fashion Risk %];
+                                                   DecimalPlaces=1:1 }
+    { 22  ;   ;Value before Depreciation;Decimal  ;CaptionML=[DEU=Wert vor Abschreibung;
+                                                              ENU=Value before Depreciation] }
+    { 23  ;   ;Value after Depreciation;Decimal   ;CaptionML=[DEU=Wert nach Abschreibung;
+                                                              ENU=Value after Depreciation] }
+    { 24  ;   ;Valuation Price after Depr.;Decimal;CaptionML=[DEU=Bewertungspreis nach Abschreibung;
+                                                              ENU=Valuation Price after Depr.] }
+    { 25  ;   ;Average Unit Cost   ;Decimal       ;CaptionML=[DEU=Durchschn. EK-Preis;
+                                                              ENU=Average Unit Cost];
+                                                   Editable=No }
+    { 26  ;   ;Description         ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Editable=No }
+    { 27  ;   ;Depreciation Amount ;Decimal       ;CaptionML=[DEU=Abschreibungsbetrag;
+                                                              ENU=Depreciation Amount] }
+    { 28  ;   ;Manual              ;Boolean       ;CaptionML=[DEU=Manuell;
+                                                              ENU=Manuel];
+                                                   Editable=No }
+    { 29  ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungscode;
+                                                              ENU=Division Code] }
+    { 30  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 31  ;   ;Fashion Risk Group  ;Code10        ;CaptionML=[DEU=Fashion Risikogruppe;
+                                                              ENU=Fashion Risk Group] }
+    { 40  ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditor Name;
+                                                              ENU=Vendor Text];
+                                                   Description=30->50;
+                                                   Editable=No }
+    { 42  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 27.10.15 Text30 => Text50;
+                                                   Editable=No }
+    { 43  ;   ;Item Category Text  ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Artikelkategorie Text;
+                                                              ENU=Item Category Text];
+                                                   Editable=No }
+    { 44  ;   ;Comparison Quantity ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory".Quantity WHERE (No.=FIELD(Comparison Stocktaking),
+                                                                                                             Item No.=FIELD(Item No.),
+                                                                                                             Season Age Group=FIELD(Season Age Group)));
+                                                   CaptionML=[DEU=Vergleichsmenge;
+                                                              ENU=Comparison Quantity];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 45  ;   ;Comparison Price    ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Value after Depreciation" WHERE (No.=FIELD(Comparison Stocktaking),
+                                                                                                                               Item No.=FIELD(Item No.),
+                                                                                                                               Season Age Group=FIELD(Season Age Group)));
+                                                   CaptionML=[DEU=Vergleichspreis;
+                                                              ENU=Comparison Price];
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 46  ;   ;Depreciation Type   ;Option        ;CaptionML=[DEU=Abschreibungstyp;
+                                                              ENU=Depreciation Type];
+                                                   OptionCaptionML=[DEU=Saison,Altersgruppe;
+                                                                    ENU=Season,Age Group];
+                                                   OptionString=Season,Age Group }
+  }
+  KEYS
+  {
+    {    ;No.,Stocktaking Date,Item No.,Season Age Group;
+                                                   SumIndexFields=Quantity,Value before Depreciation,Value after Depreciation,Depreciation Amount,Valuation Price after Depr.;
+                                                   Clustered=Yes }
+    {    ;No.,Stocktaking Date,Item Category Code,Item No.,Colour,Season Age Group;
+                                                   SumIndexFields=Quantity,Value before Depreciation,Value after Depreciation,Depreciation Amount,Valuation Price after Depr. }
+    {    ;Stocktaking Date,Season Age Group,Division,Item Category Code,Item No.,Colour;
+                                                   SumIndexFields=Quantity,Value before Depreciation,Value after Depreciation,Depreciation Amount,Valuation Price after Depr. }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE CalculateValue@5079200();
+    BEGIN
+      "Value after Depreciation" := (1 - "Item Category Depreciation %" / 100) * "Value before Depreciation";
+      IF "Fashion Risk %" <> 0 THEN
+        "Value after Depreciation" := (1 - "Fashion Risk %" / 100) * "Value after Depreciation";
+      IF Quantity <> 0 THEN
+        "Valuation Price after Depr." := ROUND("Value after Depreciation" / Quantity)
+      ELSE
+        "Valuation Price after Depr." := 0;
+      "Depreciation Amount" := "Value before Depreciation" - "Value after Depreciation";
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 27.10.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

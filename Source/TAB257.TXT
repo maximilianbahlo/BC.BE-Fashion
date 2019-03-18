@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW17.00,NAVDACH7.00;
+    Version List=NAVW17.00,NAVDACH7.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -49,6 +49,9 @@
 
                                                    CaptionML=[DEU=USt.-Voranmeldung;
                                                               ENU=Sales VAT Adv. Notification] }
+    { 5157882;;Affiliation         ;Boolean       ;CaptionML=[DEU=Organschaft;
+                                                              ENU=Affiliation];
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -81,6 +84,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,120 @@
+﻿OBJECT Table 5079399 NOS Correction Factor
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,NOS;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               TESTFIELD("Starting Date");
+             END;
+
+    OnModify=BEGIN
+               TESTFIELD("Correction Factor");
+             END;
+
+    OnRename=VAR
+               Text001_L@5079200 : TextConst 'DEU=Umbennen nicht erlaubt!;ENU=Rename not allowed!';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=NOS Korrekturfaktoren;
+               ENU=NOS Correction Factor];
+    LookupPageID=Page67223;
+    DrillDownPageID=Page67223;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilung;
+                                                              ENU=Division] }
+    { 2   ;   ;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup".Code WHERE (Division=FIELD(Division));
+                                                   CaptionML=[DEU=Hauptwarengruppe;
+                                                              ENU=Main Waregroup] }
+    { 3   ;   ;Item Category Code  ;Code10        ;TableRelation="Item Category".Code WHERE (Main Waregroup=FIELD(Main Waregroup));
+                                                   CaptionML=[DEU=Artikelkategoriencode;
+                                                              ENU=Item Category Code] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 5   ;   ;Colour Code         ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 29.10.15 Code10 => Code35 }
+    { 6   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 7   ;   ;Starting Date       ;Date          ;OnValidate=VAR
+                                                                ReplenishmentMgt_LC@5079200 : Codeunit 5079327;
+                                                              BEGIN
+                                                                ReplenishmentMgt_LC.CheckStartEndDate("Starting Date","Ending Date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 50  ;   ;Ending Date         ;Date          ;OnValidate=VAR
+                                                                ReplenishmentMgt_LC@5079200 : Codeunit 5079327;
+                                                              BEGIN
+                                                                ReplenishmentMgt_LC.CheckStartEndDate("Starting Date","Ending Date");
+                                                              END;
+
+                                                   CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date];
+                                                   NotBlank=Yes }
+    { 51  ;   ;Correction Factor   ;Decimal       ;CaptionML=[DEU=Korrekturfaktor;
+                                                              ENU=Correction Factor];
+                                                   MinValue=0 }
+    { 100 ;   ;Division Description;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Division.Description WHERE (Code=FIELD(Division)));
+                                                   CaptionML=[DEU=Abteilung Beschreibung;
+                                                              ENU=Division Description];
+                                                   Editable=No }
+    { 101 ;   ;Main Waregroup Decription;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Main Waregroup".Description WHERE (Code=FIELD(Main Waregroup)));
+                                                   CaptionML=[DEU=Hauptwarengruppe Beschreibung;
+                                                              ENU=Main Waregroup Decription];
+                                                   Editable=No }
+    { 102 ;   ;Item Category Description;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Category".Description WHERE (Code=FIELD(Item Category Code)));
+                                                   CaptionML=[DEU=Artikelkategorie Beschreibung;
+                                                              ENU=Item Category Description];
+                                                   Editable=No }
+    { 103 ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikel Beschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 104 ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour Code)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 29.10.15 Text30 => Text50;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Division,Main Waregroup,Item Category Code,Item No.,Colour Code,Location Code,Starting Date;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 29.10.15 Anpassung an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

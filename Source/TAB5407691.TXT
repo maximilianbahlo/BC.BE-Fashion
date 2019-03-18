@@ -1,0 +1,615 @@
+﻿OBJECT Table 5407691 Receipt Difference Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,LDIFF;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lieferdifferenz;
+               ENU=Receipt Difference];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+    { 3   ;   ;Buy-From Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Einkauf-von Kreditornr.;
+                                                              ENU=Buy-From Vendor No.] }
+    { 4   ;   ;Pay-To Vendor No.   ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Zahlg.-an Kreditornr.;
+                                                              ENU=Pay-To Vendor No.] }
+    { 5   ;   ;Order No.           ;Code20        ;TableRelation="Purchase Header".No.;
+                                                   CaptionML=[DEU=Bestellnr.;
+                                                              ENU=Order No.] }
+    { 6   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 7   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variante;
+                                                              ENU=Variant Code] }
+    { 8   ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 9   ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbe;
+                                                              ENU=Colour];
+                                                   Description=BEDAV USC 19.04.16 Code10 => Code35 }
+    { 10  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=BEDAV USC 19.04.16 Name und Caption geändert, Text30 => Text50;
+                                                   Editable=No }
+    { 11  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 12  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 13  ;   ;Qty. Overshipment   ;Decimal       ;CaptionML=[DEU=Menge Überlieferung;
+                                                              ENU=Qty. Overshipment];
+                                                   DecimalPlaces=0:5 }
+    { 14  ;   ;Qty. Undershipment  ;Decimal       ;CaptionML=[DEU=Menge Unterlieferung;
+                                                              ENU=Qty. Undershipment];
+                                                   DecimalPlaces=0:5 }
+    { 15  ;   ;Total Difference    ;Decimal       ;CaptionML=[DEU=Gesamtdifferenz;
+                                                              ENU=Total Difference];
+                                                   DecimalPlaces=0:5 }
+    { 16  ;   ;Cr. Memo Created    ;Boolean       ;CaptionML=[DEU=Gutschrift errichtet;
+                                                              ENU=Cr. Memo Created] }
+    { 17  ;   ;Finished            ;Boolean       ;CaptionML=[DEU=Abgeschlossen;
+                                                              ENU=Finished] }
+    { 18  ;   ;Create Cr. Memo     ;Boolean       ;CaptionML=[DEU=Errichte Gutschrift;
+                                                              ENU=Create Cr. Memo] }
+    { 19  ;   ;Diff. Entry No.     ;Integer       ;CaptionML=[DEU=Differenzpostennr.;
+                                                              ENU=Diff. Entry No.] }
+    { 20  ;   ;Invoiced            ;Boolean       ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Purch. Inv. Line" WHERE (Order No.=FIELD(Order No.),
+                                                                                               Type=CONST(Item),
+                                                                                               No.=FIELD(Item No.),
+                                                                                               Variant Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Fakturiert;
+                                                              ENU=Invoiced];
+                                                   Editable=No }
+    { 21  ;   ;Total Amount        ;Decimal       ;CaptionML=[DEU=Gesamtbetrag;
+                                                              ENU=Total Amount] }
+    { 22  ;   ;Currency Factor     ;Decimal       ;CaptionML=[DEU=Währungskurs;
+                                                              ENU=Currency Factor] }
+    { 23  ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 24  ;   ;Buy-From Vendor Name;Text50        ;CaptionML=[DEU=Einkauf-von Kreditorname;
+                                                              ENU=Buy-From Vendor Name] }
+    { 25  ;   ;Whse. Receipt Date  ;Date          ;CaptionML=[DEU=Wareneingangsdatum;
+                                                              ENU=Whse. Receipt Date] }
+    { 26  ;   ;Pay-To Vendor Name  ;Text50        ;CaptionML=[DEU=Zahlg.-an Kreditorname;
+                                                              ENU=Pay-To Vendor Name] }
+    { 27  ;   ;Item Ledger Entry No.;Integer      ;TableRelation="Item Ledger Entry";
+                                                   CaptionML=[DEU=Artikelposten Lfd. Nr.;
+                                                              ENU=Item Ledger Entry No.] }
+    { 28  ;   ;Cost Amount (Actual);Decimal       ;CaptionML=[DEU=Einstandsbetrag (tatsächl.);
+                                                              ENU=Cost Amount (Actual)];
+                                                   Editable=No;
+                                                   AutoFormatType=1 }
+    { 29  ;   ;Total Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Gesamtbetrag (MW);
+                                                              ENU=Total Amount (LCY)] }
+    { 30  ;   ;Comment             ;Text100       ;CaptionML=[DEU=Bemerkung;
+                                                              ENU=Comment] }
+    { 1000;   ;Order No. Filter    ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation="Purchase Header".No. WHERE (Document Type=CONST(Order));
+                                                   CaptionML=[DEU=Bestellnr. Filter;
+                                                              ENU=Order No. Filter] }
+    { 1001;   ;Buy-from Vendor No. Filter;Code20  ;FieldClass=FlowFilter;
+                                                   TableRelation=Vendor;
+                                                   CaptionML=[DEU=Eink.-von Kreditornr. Filter;
+                                                              ENU=Buy-from Vendor No. Filter] }
+    { 1002;   ;Pay-to Vendor No. Filter;Code20    ;FieldClass=FlowFilter;
+                                                   TableRelation=Vendor;
+                                                   CaptionML=[DEU=Zahlg.-an Kreditornr. Filter;
+                                                              ENU=Pay-to Vendor No. Filter] }
+    { 1003;   ;Item No. Filter     ;Code20        ;FieldClass=FlowFilter;
+                                                   TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr. Filter;
+                                                              ENU=Item No. Filter] }
+    { 1004;   ;Date Filter         ;Text30        ;FieldClass=FlowFilter;
+                                                   CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 1005;   ;Item No. 2          ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Buy-From Vendor No.,Pay-To Vendor No.,Currency Code,Currency Factor;
+                                                   MaintainSQLIndex=No;
+                                                   MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      ShowFinished_G@5079200 : Boolean;
+
+    PROCEDURE FillTempTable@5079202(VAR RcptDiffBuffer_PT@5079204 : Record 5407691);
+    VAR
+      RcptDifferences_LT@5079218 : Record 5407690;
+      RcptDifferences2_LT@5079217 : Record 5407690;
+      RcptDiffBuffer_LT@5079216 : Record 5407691;
+      PurchInvLine_LT@5079215 : Record 123;
+      ItemVariant_LT@5079214 : Record 5401;
+      Vendor_LT@5079213 : Record 23;
+      PostedWhseReceiptLine_LT@5079212 : Record 7319;
+      PostedWhseReceiptHeader_LT@5079211 : Record 7318;
+      PostedWhseReceiptHeader_LTT@5079210 : TEMPORARY Record 7318;
+      FashionSetup_LT@5079209 : Record 5079200;
+      DialogMgt_LC@5079208 : Codeunit 5232540;
+      ShowFinished_L@5079207 : Boolean;
+      Counter_L@5079206 : Integer;
+      NextEntryNo_L@5079205 : Integer;
+      xOrderNo_L@5079203 : Code[20];
+      BuyFromName_L@5079202 : Text;
+      PayToName_L@5079201 : Text;
+      WhseReceiptDate_L@5079200 : Date;
+      Text001_L@5079220 : TextConst 'DEU=Verarbeite Differenzbuchungen;ENU=Process Difference Postings';
+      Text002_L@5079219 : TextConst 'DEU=Bemerkung vorhanden.;ENU=Comment exists.';
+    BEGIN
+      FashionSetup_LT.GET;
+
+      ShowFinished_L := ShowFinished_G;
+
+      RcptDiffBuffer_LT.RESET;
+      RcptDiffBuffer_LT.COPYFILTERS(RcptDiffBuffer_PT);
+      RcptDiffBuffer_PT.RESET;
+      RcptDiffBuffer_PT.DELETEALL;
+      RcptDiffBuffer_PT.COPYFILTERS(RcptDiffBuffer_LT);
+
+      ShowFinished_G := ShowFinished_L;
+
+      NextEntryNo_L := 1;
+
+      RcptDifferences_LT.RESET;
+      RcptDifferences_LT.SETCURRENTKEY("Order No.","Item No.","Variant Code","Entry Type","Purch. Credit Memo No.");
+
+      // Flowfilters
+      RcptDifferences_LT.SETFILTER("Buy-From Vendor No.",RcptDiffBuffer_PT.GETFILTER("Buy-from Vendor No. Filter"));
+      RcptDifferences_LT.SETFILTER("Pay-To Vendor No.",RcptDiffBuffer_PT.GETFILTER("Pay-to Vendor No. Filter"));
+      RcptDifferences_LT.SETFILTER("Order No.",RcptDiffBuffer_PT.GETFILTER("Order No. Filter"));
+      RcptDifferences_LT.SETFILTER("Item No.",RcptDiffBuffer_PT.GETFILTER("Item No. Filter"));
+      RcptDifferences_LT.SETFILTER("Posting Date",RcptDiffBuffer_PT.GETFILTER("Date Filter"));
+
+      IF NOT ShowFinished_G THEN
+        RcptDifferences_LT.SETRANGE(Finished,FALSE);
+      IF RcptDifferences_LT.FINDSET THEN BEGIN
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(RcptDifferences_LT.COUNT,Text001_L);
+        Counter_L := 0;
+
+        REPEAT
+          Vendor_LT.GET(RcptDifferences_LT."Buy-From Vendor No.");
+          BuyFromName_L := Vendor_LT.Name;
+          Vendor_LT.GET(RcptDifferences_LT."Pay-To Vendor No.");
+          PayToName_L := Vendor_LT.Name;
+          // Letzte WE Datum merken , letzte?
+          PostedWhseReceiptLine_LT.RESET;
+          PostedWhseReceiptLine_LT.SETRANGE("Order No.",RcptDifferences_LT."Order No.");
+          IF PostedWhseReceiptLine_LT.FINDSET THEN BEGIN
+            REPEAT
+              IF NOT PostedWhseReceiptHeader_LTT.GET(PostedWhseReceiptLine_LT."No.") THEN BEGIN
+                PostedWhseReceiptHeader_LTT.INIT;
+                PostedWhseReceiptHeader_LTT."No." := PostedWhseReceiptLine_LT."No.";
+                PostedWhseReceiptHeader_LTT.INSERT;
+
+                PostedWhseReceiptHeader_LT.GET(PostedWhseReceiptHeader_LTT."No.");
+                IF (NOT PostedWhseReceiptHeader_LT."Advice Created") AND
+                   (WhseReceiptDate_L < PostedWhseReceiptHeader_LT."Posting Date")
+                THEN
+                  WhseReceiptDate_L := PostedWhseReceiptHeader_LT."Posting Date";
+              END;
+            UNTIL PostedWhseReceiptLine_LT.NEXT = 0;
+          END;
+
+          // Summenzeile (Indentation = 0)
+          IF xOrderNo_L <> RcptDifferences_LT."Order No." THEN BEGIN
+            RcptDiffBuffer_PT.INIT;
+            RcptDiffBuffer_PT."Entry No." := NextEntryNo_L;
+            NextEntryNo_L += 1;
+            RcptDiffBuffer_PT.Indentation := 0;
+            RcptDiffBuffer_PT."Buy-From Vendor No." := RcptDifferences_LT."Buy-From Vendor No.";
+            RcptDiffBuffer_PT."Buy-From Vendor Name" := BuyFromName_L;
+            RcptDiffBuffer_PT."Pay-To Vendor No." := RcptDifferences_LT."Pay-To Vendor No.";
+            RcptDiffBuffer_PT."Pay-To Vendor Name" := PayToName_L;
+            RcptDiffBuffer_PT."Order No." := RcptDifferences_LT."Order No.";
+            RcptDiffBuffer_PT."Whse. Receipt Date" := WhseReceiptDate_L;
+            // Summe überliefert
+            RcptDifferences2_LT.RESET;
+            RcptDifferences2_LT.SETCURRENTKEY("Order No.","Item No.","Variant Code","Entry Type","Purch. Credit Memo No.");
+            RcptDifferences2_LT.SETRANGE("Order No.",RcptDifferences_LT."Order No.");
+            CASE FashionSetup_LT."Advice Qty.Diff.Type" OF
+              FashionSetup_LT."Advice Qty.Diff.Type"::"Pos./Neg. Adj.":
+                RcptDifferences2_LT.SETRANGE("Entry Type",RcptDifferences2_LT."Entry Type"::"Positive Adjmt.");
+              FashionSetup_LT."Advice Qty.Diff.Type"::Purchase:
+                RcptDifferences2_LT.SETRANGE("Entry Type",RcptDifferences2_LT."Entry Type"::Purchase);
+            END;
+            RcptDifferences2_LT.SETFILTER("Correction Quantity",'>%1',0);
+
+            RcptDifferences2_LT.SETFILTER("Item No.",RcptDiffBuffer_PT.GETFILTER("Item No. Filter"));
+            RcptDifferences2_LT.SETFILTER("Posting Date",RcptDiffBuffer_PT.GETFILTER("Date Filter"));
+
+            IF NOT ShowFinished_G THEN
+              RcptDifferences2_LT.SETRANGE(Finished,FALSE);
+            IF RcptDifferences2_LT.FIND('-') THEN BEGIN
+              REPEAT
+                RcptDiffBuffer_PT."Qty. Overshipment" += RcptDifferences2_LT."Correction Quantity";
+                RcptDiffBuffer_PT."Cost Amount (Actual)" += RcptDifferences2_LT.GetCostAmountActual;
+
+                PurchInvLine_LT.RESET;
+                PurchInvLine_LT.SETCURRENTKEY("Order No.","No.","Variant Code",Type);
+                PurchInvLine_LT.SETRANGE("Order No.",RcptDifferences2_LT."Order No.");
+                PurchInvLine_LT.SETRANGE("No.",RcptDifferences2_LT."Item No.");
+                PurchInvLine_LT.SETRANGE("Variant Code",RcptDifferences2_LT."Variant Code");
+                PurchInvLine_LT.SETRANGE(Type,PurchInvLine_LT.Type::Item);
+                IF PurchInvLine_LT.FINDFIRST THEN
+                  RcptDiffBuffer_PT."Total Amount" += PurchInvLine_LT."Direct Unit Cost" * RcptDifferences2_LT."Correction Quantity";
+              UNTIL RcptDifferences2_LT.NEXT = 0;
+            END;
+
+            // Summe unterliefert
+            RcptDifferences2_LT.RESET;
+            RcptDifferences2_LT.SETCURRENTKEY("Order No.","Item No.","Variant Code","Entry Type","Purch. Credit Memo No.");
+            RcptDifferences2_LT.SETRANGE("Order No.",RcptDifferences_LT."Order No.");
+
+            CASE FashionSetup_LT."Advice Qty.Diff.Type" OF
+              FashionSetup_LT."Advice Qty.Diff.Type" :: "Pos./Neg. Adj.":RcptDifferences2_LT.SETRANGE("Entry Type",RcptDifferences2_LT."Entry Type"::"Positive Adjmt.");
+              FashionSetup_LT."Advice Qty.Diff.Type" :: Purchase:RcptDifferences2_LT.SETRANGE("Entry Type",RcptDifferences2_LT."Entry Type"::Purchase);
+            END;
+
+            RcptDifferences2_LT.SETFILTER("Correction Quantity",'<%1',0);
+
+            RcptDifferences2_LT.SETFILTER("Item No.",RcptDiffBuffer_PT.GETFILTER("Item No. Filter"));
+            RcptDifferences2_LT.SETFILTER("Posting Date",RcptDiffBuffer_PT.GETFILTER("Date Filter"));
+
+            IF NOT ShowFinished_G THEN
+              RcptDifferences2_LT.SETRANGE(Finished,FALSE);
+            IF RcptDifferences2_LT.FIND('-') THEN BEGIN
+              REPEAT
+                RcptDiffBuffer_PT."Qty. Undershipment" += RcptDifferences2_LT."Correction Quantity";
+                RcptDiffBuffer_PT."Cost Amount (Actual)" += RcptDifferences2_LT.GetCostAmountActual;
+
+                PurchInvLine_LT.RESET;
+                PurchInvLine_LT.SETCURRENTKEY("Order No.","No.","Variant Code",Type);
+                PurchInvLine_LT.SETRANGE("Order No.",RcptDifferences2_LT."Order No.");
+                PurchInvLine_LT.SETRANGE("No.",RcptDifferences2_LT."Item No.");
+                PurchInvLine_LT.SETRANGE("Variant Code",RcptDifferences2_LT."Variant Code");
+                PurchInvLine_LT.SETRANGE(Type,PurchInvLine_LT.Type::Item);
+                IF PurchInvLine_LT.FINDFIRST THEN
+                  RcptDiffBuffer_PT."Total Amount" += PurchInvLine_LT."Direct Unit Cost" * RcptDifferences2_LT."Correction Quantity";
+              UNTIL RcptDifferences2_LT.NEXT = 0;
+            END;
+
+            RcptDiffBuffer_PT."Total Difference" := RcptDiffBuffer_PT."Qty. Overshipment" + RcptDiffBuffer_PT."Qty. Undershipment";
+            IF RcptDiffBuffer_PT."Currency Factor" = 0 THEN
+              RcptDiffBuffer_PT."Total Amount (LCY)" := ROUND(RcptDiffBuffer_PT."Total Amount")
+            ELSE
+              RcptDiffBuffer_PT."Total Amount (LCY)" := ROUND(RcptDiffBuffer_PT."Total Amount" / RcptDiffBuffer_PT."Currency Factor");
+            RcptDiffBuffer_PT."Item Ledger Entry No." := 0;
+
+            RcptDifferences2_LT.RESET;
+            RcptDifferences2_LT.SETCURRENTKEY("Order No.","Item No.","Variant Code","Entry Type","Purch. Credit Memo No.");
+            RcptDifferences2_LT.SETRANGE("Order No.",RcptDifferences_LT."Order No.");
+            RcptDifferences2_LT.SETRANGE(Finished,TRUE);
+            RcptDiffBuffer_PT.Finished := NOT RcptDifferences2_LT.ISEMPTY;
+            RcptDifferences2_LT.SETRANGE("Purch. Credit Memo Created",TRUE);
+            RcptDiffBuffer_PT."Cr. Memo Created" := NOT RcptDifferences2_LT.ISEMPTY;
+
+            RcptDiffBuffer_PT.INSERT;
+
+            xOrderNo_L := RcptDifferences_LT."Order No.";
+          END;
+
+          // Zugehörige Einzelzeilen (Indentation = 1)
+          RcptDiffBuffer_PT.INIT;
+          RcptDiffBuffer_PT."Entry No." := NextEntryNo_L;
+          NextEntryNo_L += 1;
+          RcptDiffBuffer_PT."Diff. Entry No." := RcptDifferences_LT."Entry No.";
+          RcptDiffBuffer_PT.Indentation := 1;
+          RcptDiffBuffer_PT."Buy-From Vendor No." := RcptDifferences_LT."Buy-From Vendor No.";
+          RcptDiffBuffer_PT."Pay-To Vendor No." := RcptDifferences_LT."Pay-To Vendor No.";
+          RcptDiffBuffer_PT."Buy-From Vendor Name" := BuyFromName_L;
+          RcptDiffBuffer_PT."Pay-To Vendor Name" := PayToName_L;
+          RcptDiffBuffer_PT."Order No." := RcptDifferences_LT."Order No.";
+          RcptDiffBuffer_PT."Item No." := RcptDifferences_LT."Item No.";
+          RcptDiffBuffer_PT."Variant Code" := RcptDifferences_LT."Variant Code";
+          RcptDiffBuffer_PT."Whse. Receipt Date" := WhseReceiptDate_L;
+
+          ItemVariant_LT.GET(RcptDiffBuffer_PT."Item No.",RcptDiffBuffer_PT."Variant Code");
+          RcptDiffBuffer_PT.Colour := ItemVariant_LT.Colour;
+          RcptDiffBuffer_PT."Size Run" := ItemVariant_LT."Size Run";
+          RcptDiffBuffer_PT.Size := ItemVariant_LT.Size;
+
+          CASE RcptDifferences_LT."Entry Type" OF
+            RcptDifferences_LT."Entry Type"::"Positive Adjmt.": RcptDiffBuffer_PT."Qty. Overshipment" := RcptDifferences_LT."Correction Quantity";
+            RcptDifferences_LT."Entry Type"::"Negative Adjmt.": RcptDiffBuffer_PT."Qty. Undershipment" := RcptDifferences_LT."Correction Quantity";
+            RcptDifferences_LT."Entry Type"::Purchase:
+              BEGIN
+                IF RcptDifferences_LT."Correction Quantity" < 0 THEN
+                  RcptDiffBuffer_PT."Qty. Undershipment" := RcptDifferences_LT."Correction Quantity"
+                ELSE
+                  RcptDiffBuffer_PT."Qty. Overshipment" := RcptDifferences_LT."Correction Quantity";
+              END;
+          END;
+
+          RcptDiffBuffer_PT."Total Difference" := RcptDiffBuffer_PT."Qty. Overshipment" + RcptDiffBuffer_PT."Qty. Undershipment";
+
+          PurchInvLine_LT.RESET;
+          PurchInvLine_LT.SETCURRENTKEY("Order No.","No.","Variant Code",Type);
+          PurchInvLine_LT.SETRANGE("Order No.",RcptDifferences2_LT."Order No.");
+          PurchInvLine_LT.SETRANGE("No.",RcptDifferences2_LT."Item No.");
+          PurchInvLine_LT.SETRANGE("Variant Code",RcptDifferences2_LT."Variant Code");
+          PurchInvLine_LT.SETRANGE(Type,PurchInvLine_LT.Type::Item);
+          IF PurchInvLine_LT.FINDFIRST THEN
+            RcptDiffBuffer_PT."Total Amount" += PurchInvLine_LT."Direct Unit Cost" * RcptDiffBuffer_PT."Total Difference";
+
+          IF RcptDiffBuffer_PT."Currency Factor" = 0 THEN
+            RcptDiffBuffer_PT."Total Amount (LCY)" := ROUND(RcptDiffBuffer_PT."Total Amount")
+          ELSE
+            RcptDiffBuffer_PT."Total Amount (LCY)" := ROUND(RcptDiffBuffer_PT."Total Amount" / RcptDiffBuffer_PT."Currency Factor");
+          RcptDiffBuffer_PT."Item Ledger Entry No." := RcptDifferences_LT."Source Item Ledg. Entry No.";
+          RcptDiffBuffer_PT."Cost Amount (Actual)" := RcptDifferences_LT.GetCostAmountActual;
+          RcptDiffBuffer_PT."Cr. Memo Created" := RcptDifferences_LT."Purch. Credit Memo Created";
+          RcptDiffBuffer_PT.Finished := RcptDifferences_LT.Finished;
+          RcptDiffBuffer_PT.INSERT;
+
+          Counter_L += 1;
+          DialogMgt_LC.UpdateDialog(Counter_L);
+        UNTIL RcptDifferences_LT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+    END;
+
+    PROCEDURE SetShowFinished@5079201(Set_P@5079200 : Boolean);
+    BEGIN
+      ShowFinished_G := Set_P;
+    END;
+
+    PROCEDURE CreateCreditMemoFromRcptDiff@5079200(VAR RcptDiffBuffer_PT@5079200 : Record 5407691);
+    VAR
+      Vendor_LT@5079203 : Record 23;
+      Item_LT@5079202 : Record 27;
+      GenBusinessPostingGroup_LT@5079201 : Record 250;
+      RcptDifferences_LT@5079226 : Record 5407690;
+      PurchaseHeader_LT@5079225 : Record 38;
+      PurchaseLine_LT@5079224 : Record 39;
+      PurchInvLine_LT@5079223 : Record 123;
+      GeneralPostingSetup_LT@5079222 : Record 252;
+      RcptDiffBuffer_LTT@5079221 : TEMPORARY Record 5407691;
+      PurchInvHeader_LTT@5079220 : TEMPORARY Record 122;
+      PurchInvHeader_LT@5079219 : Record 122;
+      DialogMgt_LC@5079218 : Codeunit 5232540;
+      DotNetDiagFunctions_LC@5079217 : Codeunit 5232532;
+      ApplicationMgt_LC@5079216 : Codeunit 1;
+      Counter_L@5079215 : Integer;
+      NextLineNo_L@5079214 : Integer;
+      TotalAmount_L@5079213 : Decimal;
+      xBuyFrom_L@5079212 : Code[20];
+      xPayTo_L@5079211 : Code[20];
+      xOrderNo_L@5079210 : Code[20];
+      xCurrency_L@5079209 : Code[10];
+      xCurrFactor_L@5079208 : Decimal;
+      AssignedDocString_L@5079207 : Text[250];
+      CredMemoPostingDate_L@5079206 : Date;
+      Integer_L@5079205 : Integer;
+      Text001_L@5079231 : TextConst 'DEU=Errichte Gutschriften;ENU=Create Credit Memos';
+      Text002_L@5079230 : TextConst 'DEU=DIFF;ENU=DIFF';
+      Text003_L@5079229 : TextConst 'DEU=Diff. Artikel %1, Farbe %2-%3 Größe %4;ENU=Diff. Artikel %1, Farbe %2-%3 Größe %4';
+      Text004_L@5079228 : TextConst 'DEU=Diff. Item %1, Colour %2-%3 Size %4;ENU=Diff. Item %1, Colour %2-%3 Size %4';
+      Text005_L@5079227 : TextConst 'DEU=Bitte geben Sie das Gutschriften-Buchungsdatum ein:;ENU=Please enter the Credit Memo Posting Date:';
+      Text006_L@5079204 : TextConst 'DEU=Buchungsdatum %1 ist ungültig.;ENU=Posting Date %1 is invalid.';
+    BEGIN
+      RcptDiffBuffer_LTT.RESET;
+      RcptDiffBuffer_LTT.DELETEALL;
+      RcptDiffBuffer_LTT.COPY(RcptDiffBuffer_PT,TRUE);
+
+      RcptDiffBuffer_LTT.RESET;
+      RcptDiffBuffer_LTT.SETCURRENTKEY("Buy-From Vendor No.","Pay-To Vendor No.");
+      RcptDiffBuffer_LTT.SETRANGE("Create Cr. Memo",TRUE);
+      RcptDiffBuffer_LTT.SETFILTER("Item No.",'<>%1','');
+      IF RcptDiffBuffer_LTT.FINDSET THEN BEGIN
+        REPEAT
+          PurchInvLine_LT.RESET;
+          PurchInvLine_LT.SETCURRENTKEY("Order No.","No.","Variant Code",Type);
+          PurchInvLine_LT.SETRANGE("Order No.",RcptDiffBuffer_LTT."Order No.");
+          PurchInvLine_LT.SETRANGE(Type,PurchInvLine_LT.Type::Item);
+          PurchInvLine_LT.SETFILTER("No.",RcptDiffBuffer_LTT."Item No.");
+          PurchInvLine_LT.SETFILTER("Variant Code",RcptDiffBuffer_LTT."Variant Code");
+          IF PurchInvLine_LT.FINDFIRST THEN BEGIN
+            IF NOT PurchInvHeader_LTT.GET(PurchInvLine_LT."Document No.") THEN BEGIN
+              PurchInvHeader_LT.GET(PurchInvLine_LT."Document No.");
+              PurchInvHeader_LTT.INIT;
+              PurchInvHeader_LTT := PurchInvHeader_LT;
+              PurchInvHeader_LTT.INSERT;
+            END;
+
+            RcptDiffBuffer_PT.GET(RcptDiffBuffer_LTT."Entry No.");
+            RcptDiffBuffer_PT."Currency Code" := PurchInvHeader_LTT."Currency Code";
+            RcptDiffBuffer_PT."Currency Factor" := PurchInvHeader_LTT."Currency Factor";
+            RcptDiffBuffer_PT.MODIFY;
+          END;
+        UNTIL RcptDiffBuffer_LTT.NEXT = 0;
+      END;
+
+      CLEAR(DotNetDiagFunctions_LC);
+      AssignedDocString_L := DotNetDiagFunctions_LC.InputDialog(Text005_L);
+      CLEAR(ApplicationMgt_LC);
+      ApplicationMgt_LC.MakeDateFilter(AssignedDocString_L);
+      IF NOT EVALUATE(CredMemoPostingDate_L,AssignedDocString_L) OR
+         (CredMemoPostingDate_L = 0D)
+      THEN
+        ERROR(Text006_L,AssignedDocString_L);
+
+      RcptDiffBuffer_PT.RESET;
+      RcptDiffBuffer_PT.SETCURRENTKEY("Buy-From Vendor No.","Pay-To Vendor No.","Currency Code","Currency Factor");
+      RcptDiffBuffer_PT.SETRANGE("Create Cr. Memo",TRUE);
+      RcptDiffBuffer_PT.SETFILTER("Item No.",'<>%1','');
+      IF RcptDiffBuffer_PT.FIND('-') THEN BEGIN
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.COUNT,Text001_L);
+        Counter_L := 0;
+
+        REPEAT
+          RcptDiffBuffer_PT.CALCFIELDS(Invoiced);
+          IF RcptDiffBuffer_PT.Invoiced THEN BEGIN
+            IF (xPayTo_L <> RcptDiffBuffer_PT."Pay-To Vendor No.") OR
+               (xBuyFrom_L <> RcptDiffBuffer_PT."Buy-From Vendor No.") OR
+               (xCurrency_L <> RcptDiffBuffer_PT."Currency Code") OR
+               (xCurrFactor_L <> RcptDiffBuffer_PT."Currency Factor")
+            THEN BEGIN
+              PurchaseHeader_LT.RESET;
+              PurchaseHeader_LT.INIT;
+              PurchaseHeader_LT."Document Type" := PurchaseHeader_LT."Document Type"::"Credit Memo";
+              PurchaseHeader_LT."No." := '';
+              PurchaseHeader_LT."Source Type" := DATABASE::"Receipt Differences";
+              PurchaseHeader_LT."Source No." := '';
+
+              IF CredMemoPostingDate_L <> 0D THEN
+                PurchaseHeader_LT.VALIDATE("Posting Date",CredMemoPostingDate_L);
+
+              PurchaseHeader_LT.INSERT(TRUE);
+
+              PurchaseHeader_LT.VALIDATE("Buy-from Vendor No.",RcptDiffBuffer_PT."Buy-From Vendor No.");
+              PurchaseHeader_LT.VALIDATE("Pay-to Vendor No.",RcptDiffBuffer_PT."Pay-To Vendor No.");
+
+              IF RcptDiffBuffer_PT."Currency Code" <> '' THEN BEGIN
+                PurchaseHeader_LT.VALIDATE("Currency Code",RcptDiffBuffer_PT."Currency Code");
+                PurchaseHeader_LT.VALIDATE("Currency Factor",RcptDiffBuffer_PT."Currency Factor");
+              END;
+              PurchaseHeader_LT."Vendor Cr. Memo No." := Text002_L + '_' + RcptDiffBuffer_PT."Buy-From Vendor No." + '_' + FORMAT(WORKDATE,8,'<Year4><Month,2><Day,2>');
+              PurchaseHeader_LT.MODIFY;
+            END;
+
+            CLEAR(TotalAmount_L);
+
+            // Gutschriftzeilen
+            PurchaseLine_LT.INIT;
+            PurchaseLine_LT."Document Type" := PurchaseHeader_LT."Document Type";
+            PurchaseLine_LT."Document No." := PurchaseHeader_LT."No.";
+            NextLineNo_L += 10000;
+            PurchaseLine_LT."Line No." := NextLineNo_L;
+            PurchaseLine_LT.INSERT;
+
+            PurchaseLine_LT.VALIDATE(Type,PurchaseLine_LT.Type::"G/L Account");
+            RcptDifferences_LT.GET(RcptDiffBuffer_PT."Diff. Entry No.");
+
+            Vendor_LT.GET(RcptDiffBuffer_PT."Buy-From Vendor No.");
+            Item_LT.GET(RcptDiffBuffer_PT."Item No.");
+
+            GeneralPostingSetup_LT.GET(Vendor_LT."Gen. Bus. Posting Group",Item_LT."Gen. Prod. Posting Group");
+            GeneralPostingSetup_LT.TESTFIELD("Purch. Credit Memo Account");
+            PurchaseLine_LT.VALIDATE("No.",GeneralPostingSetup_LT."Purch. Credit Memo Account");
+
+            IF PurchaseHeader_LT."Language Code" IN['','DEU'] THEN
+              PurchaseLine_LT.Description := COPYSTR(STRSUBSTNO(Text003_L,RcptDiffBuffer_PT."Order No.",Item_LT."No. 2",RcptDiffBuffer_PT.Colour,RcptDiffBuffer_PT.Size),1,50)
+            ELSE
+              PurchaseLine_LT.Description := COPYSTR(STRSUBSTNO(Text004_L,RcptDiffBuffer_PT."Order No.",Item_LT."No. 2",RcptDiffBuffer_PT.Colour,RcptDiffBuffer_PT.Size),1,50);
+
+            RcptDiffBuffer_PT.CALCFIELDS("Colour Description");
+
+            IF PurchaseHeader_LT."Language Code" IN['','DE'] THEN BEGIN
+              PurchaseLine_LT.Description := COPYSTR(STRSUBSTNO(Text003_L,Item_LT."No. 2",RcptDiffBuffer_PT.Colour,RcptDiffBuffer_PT."Colour Description",RcptDiffBuffer_PT.Size),1,50);
+              PurchaseLine_LT."Description 2" := COPYSTR(STRSUBSTNO(Text003_L,Item_LT."No. 2",RcptDiffBuffer_PT.Colour,RcptDiffBuffer_PT."Colour Description",RcptDiffBuffer_PT.Size),51,100);
+
+            END ELSE BEGIN
+              PurchaseLine_LT.Description := COPYSTR(STRSUBSTNO(Text004_L,Item_LT."No. 2",RcptDiffBuffer_PT.Colour,RcptDiffBuffer_PT."Colour Description",RcptDiffBuffer_PT.Size),1,50);
+              PurchaseLine_LT."Description 2" := COPYSTR(STRSUBSTNO(Text004_L,Item_LT."No. 2",RcptDiffBuffer_PT.Colour,RcptDiffBuffer_PT."Colour Description",RcptDiffBuffer_PT.Size),51,100);
+            END;
+
+            IF xOrderNo_L <> RcptDiffBuffer_PT."Order No." THEN BEGIN
+              RcptDiffBuffer_LTT.RESET;
+              RcptDiffBuffer_LTT.COPYFILTERS(RcptDiffBuffer_PT);
+              RcptDiffBuffer_LTT.SETRANGE("Order No.",RcptDiffBuffer_PT."Order No.");
+              IF RcptDiffBuffer_LTT.FIND('-') THEN BEGIN
+                REPEAT
+                  // Rechnungszeile holen
+                  // TotalAmount_L += ROUND(-RcptDiffBuffer_LTT."Total Amount"); //ML THK 30.08.12
+
+                  RcptDifferences_LT.LOCKTABLE;
+                  RcptDifferences_LT.GET(RcptDiffBuffer_LTT."Diff. Entry No.");
+                  RcptDifferences_LT."Purch. Credit Memo Created" := TRUE;
+                  RcptDifferences_LT."Purch. Credit Memo No." := PurchaseHeader_LT."No.";
+
+                  RcptDifferences_LT.Finished := TRUE;
+                  RcptDifferences_LT.MODIFY;
+                UNTIL RcptDiffBuffer_LTT.NEXT = 0;
+              END;
+            END;
+
+            PurchaseLine_LT.VALIDATE(Quantity,-RcptDiffBuffer_PT."Total Difference");
+            PurchaseLine_LT.VALIDATE("Direct Unit Cost",ABS(ROUND(RcptDiffBuffer_PT."Total Amount" / RcptDiffBuffer_PT."Total Difference",0.01)));
+
+            // Artikelfelder füllen....
+            PurchaseLine_LT."No. 2" := Item_LT."No. 2";
+            PurchaseLine_LT."Description 2" := Item_LT.Description;
+            PurchaseLine_LT."Size Run" := RcptDiffBuffer_PT."Size Run";
+            PurchaseLine_LT.Size := RcptDiffBuffer_PT.Size;
+            PurchaseLine_LT.Colour := RcptDiffBuffer_PT.Colour;
+            PurchaseLine_LT."Colour Description" := RcptDiffBuffer_PT."Colour Description";
+
+            PurchaseLine_LT.MODIFY;
+
+            xOrderNo_L := RcptDiffBuffer_PT."Order No.";
+            xBuyFrom_L := RcptDiffBuffer_PT."Buy-From Vendor No.";
+            xPayTo_L := RcptDiffBuffer_PT."Pay-To Vendor No.";
+            xCurrency_L := RcptDiffBuffer_PT."Currency Code";
+            xCurrFactor_L := RcptDiffBuffer_PT."Currency Factor";
+          END;
+          Counter_L += 1;
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL RcptDiffBuffer_PT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      //Zeilen abschließen
+      RcptDiffBuffer_PT.RESET;
+      RcptDiffBuffer_PT.SETCURRENTKEY("Buy-From Vendor No.","Pay-To Vendor No.");
+      RcptDiffBuffer_PT.SETRANGE(Finished,TRUE);
+      RcptDiffBuffer_PT.SETRANGE("Cr. Memo Created",FALSE);
+      RcptDiffBuffer_PT.SETRANGE("Create Cr. Memo",FALSE);
+      RcptDiffBuffer_PT.SETFILTER("Item No.",'<>%1','');
+      IF RcptDiffBuffer_PT.FIND('-') THEN BEGIN
+        CLEAR(DialogMgt_LC);
+        DialogMgt_LC.OpenDialog(RcptDiffBuffer_PT.COUNT,Text001_L);
+        Counter_L := 0;
+
+        REPEAT
+          RcptDifferences_LT.LOCKTABLE;
+          RcptDifferences_LT.GET(RcptDiffBuffer_PT."Diff. Entry No.");
+          IF NOT RcptDifferences_LT.Finished THEN BEGIN
+            RcptDifferences_LT.Finished := TRUE;
+            RcptDifferences_LT.MODIFY;
+          END;
+
+          Counter_L += 1;
+          DialogMgt_LC.UpdateDialog(0);
+        UNTIL RcptDiffBuffer_PT.NEXT = 0;
+        DialogMgt_LC.CloseDialog;
+      END;
+
+      RcptDiffBuffer_PT.RESET;
+      IF RcptDiffBuffer_PT.FIND('-') THEN;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

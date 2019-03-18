@@ -1,0 +1,69 @@
+﻿OBJECT Page 5407783 EDI Partner IN ORDERS Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=EDI Partner zugeordnete Auftragsarten IN ORDERS;
+               ENU=EDI Partner assigned Order Types IN ORDERS];
+    SourceTable=Table5407721;
+    DelayedInsert=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="EDI Partner Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Order Type IN ORDERS" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Transfer Customer" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Preorder Order Type (variable)" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Preorder Date Calculation" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="No Sales Order Relase" }
+
+    { 5079209;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079210;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079211;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 05.04.2016 : erstellt
+    }
+    END.
+  }
+}
+

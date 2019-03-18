@@ -1,0 +1,271 @@
+﻿OBJECT Codeunit 5401521 BEM Transfer Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.02.16;
+    Time=15:09:55;
+    Version List=BEM2.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetTransfers@5079200(BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507;VAR "BEM Transfer Export_PX"@5079201 : XMLport 5401520);
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+      Text001_L@5079203 : TextConst 'DEU=Keine offenen Umlagerungen vorhanden;ENU=No open transfers found';
+    BEGIN
+      IF BEMGenericInput_PTT.DocumentNo <> '' THEN
+        TransferHeader_LT.SETRANGE("No.",BEMGenericInput_PTT.DocumentNo)
+      ELSE BEGIN
+        TransferHeader_LT.SETRANGE("Creation From User",USERID);
+        TransferHeader_LT.SETRANGE(Status,TransferHeader_LT.Status::Open);
+      END;
+
+      IF(TransferHeader_LT.ISEMPTY) THEN
+        ERROR(Text001_L);
+
+      "BEM Transfer Export_PX".SkipTransferLines(TRUE);
+      "BEM Transfer Export_PX".SETTABLEVIEW(TransferHeader_LT);
+    END;
+
+    PROCEDURE CreateTransfer@5079203(BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507;VAR "BEM Transfer Export_PX"@5079201 : XMLport 5401520);
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+    BEGIN
+      TransferHeader_LT.RESET;
+      TransferHeader_LT.LOCKTABLE;
+      TransferHeader_LT.INIT;
+      TransferHeader_LT."No." := '';
+      TransferHeader_LT.INSERT(TRUE);
+
+      TransferHeader_LT.VALIDATE("Transfer-from Code",BEMGenericInput_PTT.LocationCode);
+      TransferHeader_LT.VALIDATE("Transfer-to Code",BEMGenericInput_PTT.LocationCode2);
+
+      TransferHeader_LT.MODIFY;
+
+      TransferHeader_LT.SETRANGE("No.",TransferHeader_LT."No.");
+      "BEM Transfer Export_PX".SETTABLEVIEW(TransferHeader_LT);
+    END;
+
+    PROCEDURE CancelTransfer@5079206(BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507) : Boolean;
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+    BEGIN
+      TransferHeader_LT.GET(BEMGenericInput_PTT.DocumentNo);
+      TransferHeader_LT.DELETE(TRUE);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateTransferLine@5079201(VAR BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507;VAR "BEM Transfer Export_PX"@5079201 : XMLport 5401520;VAR BEMItemVariantExport_PX@5079207 : XMLport 5401512);
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+      TransferLine_LT@5079203 : Record 5741;
+      EAN_LT@5079204 : Record 5079220;
+      CancelMode_L@5079205 : Boolean;
+      LineNo_L@5079206 : Integer;
+    BEGIN
+      TransferHeader_LT.GET(BEMGenericInput_PTT.DocumentNo);
+      EAN_LT.GET(BEMGenericInput_PTT.Barcode);
+
+      CancelMode_L := BEMGenericInput_PTT.Property1;
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETCURRENTKEY("Document No.","Item No.","Variant Code");
+      TransferLine_LT.SETRANGE("Document No.",TransferHeader_LT."No.");
+      TransferLine_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+      TransferLine_LT.SETRANGE("Variant Code",EAN_LT."Variant Code");
+
+      IF NOT TransferLine_LT.ISEMPTY THEN BEGIN
+        TransferLine_LT.FINDFIRST;
+        IF NOT CancelMode_L THEN
+          TransferLine_LT.VALIDATE(Quantity,TransferLine_LT.Quantity + 1)
+        ELSE
+          TransferLine_LT.VALIDATE(Quantity,TransferLine_LT.Quantity - 1);
+
+        TransferLine_LT.MODIFY;
+        LineNo_L := TransferLine_LT."Line No.";
+      END ELSE BEGIN
+          IF NOT CancelMode_L THEN BEGIN
+          TransferLine_LT.RESET;
+          TransferLine_LT.SETRANGE("Document No.",TransferHeader_LT."No.");
+          IF TransferLine_LT.FINDLAST THEN;
+          LineNo_L := TransferLine_LT."Line No." + 10000;
+          TransferLine_LT.INIT;
+          TransferLine_LT."Document No." := TransferHeader_LT."No.";
+          TransferLine_LT."Line No." := LineNo_L;
+
+          TransferLine_LT.VALIDATE("EAN-Code",EAN_LT.Code);
+          TransferLine_LT.VALIDATE(Quantity,1);
+          TransferLine_LT.INSERT;
+          END;
+      END;
+
+      TransferHeader_LT.RESET;
+      TransferHeader_LT.SETRANGE("No.",BEMGenericInput_PTT.DocumentNo);
+      "BEM Transfer Export_PX".SETTABLEVIEW(TransferHeader_LT);
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETRANGE("Document No.",BEMGenericInput_PTT.DocumentNo);
+      TransferLine_LT.SETRANGE("Line No.",LineNo_L);  //Nur die aktuelle Zeile ausgeben
+      "BEM Transfer Export_PX".SETTABLEVIEW(TransferLine_LT);
+
+      BEMItemVariantExport_PX.SetItemVariants(BEMGenericInput_PTT);
+    END;
+
+    PROCEDURE ReleaseTransfer@5079202(BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507) : Boolean;
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+      TransferOrderPostShipment_LC@5079204 : Codeunit 5704;
+      TransferOrderWithoutTransfer_LC@5079203 : Codeunit 5079345;
+      GetSourceDocOutbound@5079201 : Codeunit 5752;
+    BEGIN
+      TransferHeader_LT.GET(BEMGenericInput_PTT.DocumentNo);
+      TransferHeader_LT.LOCKTABLE;
+
+      TransferHeader_LT.Status := TransferHeader_LT.Status::Released;
+      TransferHeader_LT.MODIFY;
+
+      IF (TransferHeader_LT."In-Transit Code" <> '') THEN BEGIN
+        TransferOrderPostShipment_LC.SetHideValidationDialog(TRUE);
+        TransferOrderPostShipment_LC.RUN(TransferHeader_LT);
+
+        //GetSourceDocOutbound.CreateFromOutbndTransferOrderHideDialog(TransferHeader_LT);
+      END ELSE BEGIN
+        TransferOrderWithoutTransfer_LC.SetHideValidationDialog(TRUE);
+        TransferOrderWithoutTransfer_LC.RUN(TransferHeader_LT);
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE GetContent@5079205(VAR BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507;VAR "BEM Transfer Export_PX"@5079201 : XMLport 5401520;VAR BEMItemVariantExport_PX@5079207 : XMLport 5401512);
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+      TransferLine_LT@5079203 : Record 5741;
+      BEMGenericInput_LTT@5079204 : TEMPORARY Record 5401507;
+      EntryNo_L@5079205 : Integer;
+    BEGIN
+      TransferHeader_LT.GET(BEMGenericInput_PTT.DocumentNo);
+
+      TransferHeader_LT.RESET;
+      TransferHeader_LT.SETRANGE("No.",BEMGenericInput_PTT.DocumentNo);
+      "BEM Transfer Export_PX".SETTABLEVIEW(TransferHeader_LT);
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETRANGE("Document No.",TransferHeader_LT."No.");
+      IF TransferLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          BEMGenericInput_LTT.RESET;
+          BEMGenericInput_LTT.SETRANGE(ItemNo, TransferLine_LT."Item No.");
+          BEMGenericInput_LTT.SETRANGE(VariantCode,TransferLine_LT."Variant Code");
+
+          IF BEMGenericInput_LTT.ISEMPTY THEN BEGIN
+            BEMGenericInput_LTT.INIT;
+            BEMGenericInput_LTT.ItemNo := TransferLine_LT."Item No.";
+            BEMGenericInput_LTT.VariantCode := TransferLine_LT."Variant Code";
+            BEMGenericInput_LTT.EntryNo := EntryNo_L;
+            BEMGenericInput_LTT.LocationCode := BEMGenericInput_PTT.LocationCode;
+            BEMGenericInput_LTT.INSERT;
+          END;
+
+          EntryNo_L := EntryNo_L+1;
+        UNTIL TransferLine_LT.NEXT = 0;
+
+        BEMItemVariantExport_PX.SetItemVariants(BEMGenericInput_LTT);
+      END;
+    END;
+
+    PROCEDURE GetConfirm@5079208(VAR BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507;VAR "BEM Transfer Export_PX"@5079201 : XMLport 5401520;VAR BEMItemVariantExport_PX@5079207 : XMLport 5401512);
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+      TransferLine_LT@5079203 : Record 5741;
+      BEMGenericInput_LTT@5079204 : TEMPORARY Record 5401507;
+      Location_LT@5079209 : Record 14;
+      EntryNo_L@5079205 : Integer;
+      Text001_L@5079206 : TextConst 'DEU=Beleg nicht im korrekten Status;ENU=Document has not the correct status';
+      Text002_L@5079208 : TextConst 'DEU=Umlagerung ist für Lagerort %1 bestimmt;ENU=Transfer is intended for location %1';
+    BEGIN
+      TransferHeader_LT.GET(BEMGenericInput_PTT.DocumentNo);
+
+      IF (TransferHeader_LT.Status <> TransferHeader_LT.Status::Released) OR
+          (TransferHeader_LT."In-Transit Code" = '') THEN
+        ERROR(Text001_L);
+
+      IF TransferHeader_LT."Transfer-to Code" <> BEMGenericInput_PTT.LocationCode THEN BEGIN
+        Location_LT.GET(TransferHeader_LT."Transfer-to Code");
+        ERROR(Text002_L,Location_LT.Name);
+      END;
+
+      TransferHeader_LT.RESET;
+      TransferHeader_LT.SETRANGE("No.",BEMGenericInput_PTT.DocumentNo);
+      "BEM Transfer Export_PX".SETTABLEVIEW(TransferHeader_LT);
+
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETRANGE("Document No.",TransferHeader_LT."No.");
+      IF TransferLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          BEMGenericInput_LTT.RESET;
+          BEMGenericInput_LTT.SETRANGE(ItemNo, TransferLine_LT."Item No.");
+          BEMGenericInput_LTT.SETRANGE(VariantCode,TransferLine_LT."Variant Code");
+
+          IF BEMGenericInput_LTT.ISEMPTY THEN BEGIN
+            BEMGenericInput_LTT.INIT;
+            BEMGenericInput_LTT.ItemNo := TransferLine_LT."Item No.";
+            BEMGenericInput_LTT.VariantCode := TransferLine_LT."Variant Code";
+            BEMGenericInput_LTT.EntryNo := EntryNo_L;
+            BEMGenericInput_LTT.LocationCode := BEMGenericInput_PTT.LocationCode;
+            BEMGenericInput_LTT.INSERT;
+          END;
+
+          EntryNo_L := EntryNo_L+1;
+        UNTIL TransferLine_LT.NEXT = 0;
+
+        BEMItemVariantExport_PX.SetItemVariants(BEMGenericInput_LTT);
+      END;
+    END;
+
+    PROCEDURE ReceiveTransfer@5079204(BEMGenericInput_PTT@5079200 : TEMPORARY Record 5401507) : Boolean;
+    VAR
+      TransferHeader_LT@5079202 : Record 5740;
+      TransferOrderPostReceipt_LC@5079201 : Codeunit 5705;
+      GetSourceDocInbound@5079203 : Codeunit 5751;
+    BEGIN
+      TransferHeader_LT.GET(BEMGenericInput_PTT.DocumentNo);
+      TransferHeader_LT.LOCKTABLE;
+
+      CheckTransferLine(TransferHeader_LT);
+
+      TransferOrderPostReceipt_LC.SetHideValidationDialog(TRUE);
+      TransferOrderPostReceipt_LC.RUN(TransferHeader_LT);
+
+      //GetSourceDocInbound.CreateFromInbndTransferOrderHideDialog(TransferHeader_LT);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckTransferLine@1117300001(VAR TransferHeader_PT@1117300000 : Record 5740);
+    VAR
+      TransferLine_LT@1117300001 : Record 5741;
+    BEGIN
+      TransferLine_LT.RESET;
+      TransferLine_LT.SETRANGE("Document No.",TransferHeader_PT."No.");
+      TransferLine_LT.SETRANGE("Derived From Line No.",0);
+      IF TransferLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          TransferLine_LT.VALIDATE("Qty. to Receive",TransferLine_LT."Quantity Shipped");
+          TransferLine_LT.MODIFY;
+        UNTIL TransferLine_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

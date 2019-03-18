@@ -1,0 +1,337 @@
+﻿OBJECT Codeunit 5079299 Active Directory Users Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00,ADSync;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            ActiveDirectoryUsersLine_LT@1117300000 : Record 5079301;
+          BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@5079202 : TextConst 'DEU=Das Konto ''%1'' ist kein gültiges Windows-Konto.;ENU=The account %1 is not a valid Windows account.';
+      Text002_G@5079201 : TextConst 'DEU=Das Konto ''%1'' ist bereits vorhanden.;ENU=The account %1 already exists.';
+      Text003_G@5079200 : TextConst 'DEU=Das Konto ''%1'' ist unzulässig.;ENU=The account %1 is not allowed.';
+
+    PROCEDURE UsersByGroup@5079211(GroupName_P@5079201 : Text[50];GroupSecuityID_P@5079200 : GUID) : Boolean;
+    VAR
+      ActiveDirectoryUsersLine_LT@5079217 : Record 5079301;
+      ActiveDirectoryUsersLine2_LT@5079216 : Record 5079301;
+      Users_L@5079215 : Record 2000000120;
+      IdentityManagement_LC@5079214 : Codeunit 9801;
+      ctx_L@5079213 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.PrincipalContext";
+      ContextType_L@5079212 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.ContextType";
+      Principal_L@5079211 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.UserPrincipal";
+      Group_L@5079210 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.GroupPrincipal";
+      PrincipalSearchResult_L@5079209 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.PrincipalSearchResult`1";
+      Enumerator_L@5079208 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.IEnumerator";
+      Index_L@5079207 : Integer;
+      Count_L@5079206 : Integer;
+      InUse_L@5079205 : Boolean;
+      ADSyncUserExists_L@5079204 : Boolean;
+      UserExists_L@5079203 : Boolean;
+      UsersLoaded_L@5079202 : Boolean;
+    BEGIN
+      ActiveDirectoryUsersLine_LT.RESET;
+      ActiveDirectoryUsersLine_LT.SETRANGE("Group Security ID",GroupSecuityID_P);
+      ActiveDirectoryUsersLine_LT.DELETEALL(TRUE);
+
+      ctx_L := ctx_L.PrincipalContext(ContextType_L.Domain);
+      Group_L := Group_L.FindByIdentity(ctx_L,GroupName_P);
+      IF NOT ISNULL(Group_L) THEN BEGIN
+        PrincipalSearchResult_L := Group_L.GetMembers(TRUE);
+        Enumerator_L := PrincipalSearchResult_L.GetEnumerator;
+        WHILE Enumerator_L.MoveNext DO BEGIN
+          Principal_L := Enumerator_L.Current;
+          IF NOT ISNULL(Principal_L) THEN BEGIN
+            ActiveDirectoryUsersLine_LT.INIT;
+            ActiveDirectoryUsersLine_LT."Group Security ID" := GroupSecuityID_P;
+            ActiveDirectoryUsersLine_LT."User Security ID" := CREATEGUID;
+            ActiveDirectoryUsersLine_LT."User Name" := IdentityManagement_LC.UserName(Principal_L.Sid.ToString());
+            ActiveDirectoryUsersLine_LT."Full Name" := Principal_L.Name;
+            ActiveDirectoryUsersLine_LT."Windows Security ID" := Principal_L.Sid.ToString();
+            UserExists_L := CheckUserExists(ActiveDirectoryUsersLine_LT."User Name");
+            ActiveDirectoryUsersLine_LT.VALIDATE(Transfer,NOT UserExists_L);
+
+            IF ISNULL(Principal_L.Enabled) THEN BEGIN
+              ActiveDirectoryUsersLine_LT.State := 1;
+            END ELSE BEGIN
+              IF Principal_L.Enabled.ToString() = 'True' THEN BEGIN
+                ActiveDirectoryUsersLine_LT.State := 0;
+              END ELSE BEGIN
+                ActiveDirectoryUsersLine_LT.State := 1;
+              END;
+            END;
+            IF NOT ISNULL(Principal_L.AccountExpirationDate) THEN BEGIN
+              EVALUATE(ActiveDirectoryUsersLine_LT."Expiry Date",Principal_L.AccountExpirationDate.ToString());
+            END;
+            ActiveDirectoryUsersLine_LT.INSERT(TRUE);
+            UsersLoaded_L := TRUE;
+          END;
+        END;
+      END;
+
+      EXIT(UsersLoaded_L);
+    END;
+
+    PROCEDURE WindowsUserAssistEdit@5079210(VAR SecurityID_P@5079202 : GUID;VAR WindowsSecurityID_P@5079201 : Text[119];VAR UserName_P@5079200 : Code[50]) : Boolean;
+    VAR
+      IdentityManagement_LC@5079208 : Codeunit 9801;
+      DSOP_LD@5079207 : DotNet "'Microsoft.Dynamics.Nav.Management.DSObjectPickerWrapper, Version=10.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35'.Microsoft.Dynamics.Nav.Management.DSObjectPicker.DSObjectPickerWrapper" RUNONCLIENT;
+      ctx_L@5079206 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.PrincipalContext";
+      ContextType_L@5079205 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.ContextType";
+      Principal_L@5079204 : DotNet "'System.DirectoryServices.AccountManagement, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.DirectoryServices.AccountManagement.UserPrincipal";
+      Result_L@5079203 : Text;
+    BEGIN
+      DSOP_LD := DSOP_LD.DSObjectPickerWrapper;
+      Result_L := DSOP_LD.InvokeDialogAndReturnSid;
+      IF Result_L <> '' THEN BEGIN
+        SecurityID_P :=  CREATEGUID;  // Principal_L.Name;
+        WindowsSecurityID_P := Result_L;  //:= result;
+        UserName_P := IdentityManagement_LC.UserName(Result_L);
+      END ELSE
+        EXIT(FALSE);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SetADSUsers@5079209() : Boolean;
+    VAR
+      ActiveDirectoryUsersLine_LT@5079203 : Record 5079301;
+      ActiveDirectoryUsersLine2_LT@5079202 : Record 5079301;
+      User_LT@5079201 : Record 2000000120;
+      ActiveDirectoryUsersMgt_LC@5079200 : Codeunit 5079299;
+      ERROR001_L@5079204 : TextConst 'DEU=Es sind keine Windowsgruppen vorhanden.;ENU=There are no windows groups to process.';
+    BEGIN
+      ActiveDirectoryUsersLine_LT.RESET;
+      IF ActiveDirectoryUsersLine_LT.FIND('-') THEN
+        ActiveDirectoryUsersLine_LT.DELETEALL(TRUE);
+      User_LT.RESET;
+      User_LT.SETFILTER("License Type",'Windows Group');
+      IF User_LT.FIND('-') THEN BEGIN
+        REPEAT
+          ActiveDirectoryUsersMgt_LC.UsersByGroup(User_LT."User Name",User_LT."User Security ID");
+          IF NOT SetADSGroup(User_LT) THEN;
+        UNTIL User_LT.NEXT = 0;
+        User_LT.RESET;
+        User_LT.SETRANGE("User Name",USERID);
+        IF User_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+          ActiveDirectoryUsersLine_LT.INIT;
+          ActiveDirectoryUsersLine_LT."Group Security ID" := User_LT."User Security ID";
+          ActiveDirectoryUsersLine_LT."User Security ID" := User_LT."User Security ID";
+          ActiveDirectoryUsersLine_LT."User Name" := User_LT."User Name";
+          ActiveDirectoryUsersLine_LT."Full Name" := User_LT."Full Name";
+          ActiveDirectoryUsersLine_LT.State := User_LT.State;
+          ActiveDirectoryUsersLine_LT."Expiry Date" := User_LT."Expiry Date";
+          ActiveDirectoryUsersLine_LT."Windows Security ID" := User_LT."Windows Security ID";
+          ActiveDirectoryUsersLine_LT."Change Password" := User_LT."Change Password";
+          ActiveDirectoryUsersLine2_LT.RESET;
+          ActiveDirectoryUsersLine2_LT.SETRANGE("User Name",User_LT."User Name");
+          IF ActiveDirectoryUsersLine2_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            ActiveDirectoryUsersLine_LT.Transfer := FALSE;
+            ActiveDirectoryUsersLine_LT.State := 1;
+          END ELSE
+            ActiveDirectoryUsersLine_LT.Transfer := TRUE;
+          ActiveDirectoryUsersLine_LT."License Type" := User_LT."License Type";
+          ActiveDirectoryUsersLine_LT.INSERT(FALSE);
+        END;
+      END ELSE BEGIN
+        ERROR(ERROR001_L);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SetAllUsers@5079208() : Boolean;
+    VAR
+      ActiveDirectoryUsersLine_LT@5079201 : Record 5079301;
+      User_LT@5079200 : Record 2000000120;
+      ERROR001_L@5079202 : TextConst 'DEU=Keine ADS Benutzer vorhanden.;ENU=No ADS users available.';
+    BEGIN
+      ActiveDirectoryUsersLine_LT.RESET;
+      ActiveDirectoryUsersLine_LT.SETRANGE(Transfer,TRUE);
+      IF ActiveDirectoryUsersLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF DeactivateDeletedUsers THEN BEGIN
+          REPEAT
+            IF ActiveDirectoryUsersLine_LT.Transfer = TRUE THEN
+              SetUsers(ActiveDirectoryUsersLine_LT);
+          UNTIL ActiveDirectoryUsersLine_LT.NEXT = 0;
+        END;
+      END ELSE BEGIN
+        ERROR(ERROR001_L);
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SetUsers@5079207(ActiveDirectoryUsersLine_PT@5079200 : Record 5079301) : Boolean;
+    VAR
+      User_LT@5079202 : Record 2000000120;
+      UserSetup_LT@5079201 : Record 91;
+      ERROR001_L@5079203 : TextConst 'DEU=Der Benutzer "%1" ist bereits vorhanden.;ENU=The User "%1" already exists.';
+    BEGIN
+      User_LT.RESET;
+      User_LT.SETRANGE("User Name",ActiveDirectoryUsersLine_PT."User Name");
+      IF NOT User_LT.FIND('-') THEN BEGIN
+        User_LT.INIT;
+        User_LT."User Security ID" := ActiveDirectoryUsersLine_PT."User Security ID";
+        User_LT."User Name" := ActiveDirectoryUsersLine_PT."User Name";
+        User_LT."Full Name" := ActiveDirectoryUsersLine_PT."Full Name";
+        User_LT.State := ActiveDirectoryUsersLine_PT.State;
+        User_LT."Expiry Date" := ActiveDirectoryUsersLine_PT."Expiry Date";
+        User_LT."Windows Security ID" := ActiveDirectoryUsersLine_PT."Windows Security ID";
+        User_LT."Change Password" := ActiveDirectoryUsersLine_PT."Change Password";
+        User_LT."License Type" := ActiveDirectoryUsersLine_PT."License Type";
+        User_LT.INSERT(TRUE);
+
+        UserSetup_LT.INIT;
+        UserSetup_LT."User ID" := ActiveDirectoryUsersLine_PT."User Name";
+        UserSetup_LT.INSERT(TRUE);
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateUsers@5079206(ActiveDirectoryUsersLine_PT@5079202 : Record 5079301) : Boolean;
+    VAR
+      User_LT@5079203 : Record 2000000120;
+      UserPersonalization_LT@5079200 : Record 2000000073;
+      ERROR001_L@5079204 : TextConst 'DEU=Der Benutzer "%1" ist bereits vorhanden.;ENU=The User "%1" already exists.';
+    BEGIN
+
+      User_LT.RESET;
+      User_LT.SETRANGE("User Name",ActiveDirectoryUsersLine_PT."User Name");
+      IF NOT User_LT.FIND('-') THEN BEGIN
+
+        IF UserPersonalization_LT.GET(UserPersonalization_LT."User SID") THEN BEGIN
+          UserPersonalization_LT."User SID" := ActiveDirectoryUsersLine_PT."User Security ID";
+          UserPersonalization_LT.MODIFY;
+        END;
+
+        User_LT."User Security ID" := ActiveDirectoryUsersLine_PT."User Security ID";
+        User_LT."User Name" := ActiveDirectoryUsersLine_PT."User Name";
+        User_LT."Full Name" := ActiveDirectoryUsersLine_PT."Full Name";
+        User_LT.State := ActiveDirectoryUsersLine_PT.State;
+        User_LT."Expiry Date" := ActiveDirectoryUsersLine_PT."Expiry Date";
+        User_LT."Windows Security ID" := ActiveDirectoryUsersLine_PT."Windows Security ID";
+        User_LT."Change Password" := ActiveDirectoryUsersLine_PT."Change Password";
+        User_LT."License Type" := ActiveDirectoryUsersLine_PT."License Type";
+        User_LT.MODIFY;
+      END ELSE BEGIN
+        EXIT(FALSE);
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SetUsersGroup@5079205(ActiveDirectoryUsers_PT@5079200 : Record 5079300) : Boolean;
+    VAR
+      User_LT@5079201 : Record 2000000120;
+    BEGIN
+      User_LT.RESET;
+      User_LT.SETRANGE("Windows Security ID",ActiveDirectoryUsers_PT."Windows Security ID");
+      IF NOT User_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        IF NOT User_LT.GET(ActiveDirectoryUsers_PT."Group Security ID") THEN BEGIN
+          User_LT.INIT;
+          User_LT."User Security ID" := ActiveDirectoryUsers_PT."Group Security ID";
+          User_LT."User Name" := ActiveDirectoryUsers_PT."Group Name";
+          User_LT."Full Name" := ActiveDirectoryUsers_PT."Full Name";
+          User_LT.State := ActiveDirectoryUsers_PT.State;
+          User_LT."Expiry Date" := ActiveDirectoryUsers_PT."Expiry Date";
+          User_LT."Windows Security ID" := ActiveDirectoryUsers_PT."Windows Security ID";
+          User_LT."Change Password" := ActiveDirectoryUsers_PT."Change Password";
+          User_LT."License Type" := ActiveDirectoryUsers_PT."License Type";
+          User_LT.INSERT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE DeactivateDeletedUsers@5079204() : Boolean;
+    VAR
+      User_LT@5079201 : Record 2000000120;
+      ActiveDirectoryUsersLine_LT@5079200 : Record 5079301;
+    BEGIN
+      IF User_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          ActiveDirectoryUsersLine_LT.RESET;
+          ActiveDirectoryUsersLine_LT.SETRANGE("User Name",User_LT."User Name");
+          IF NOT ActiveDirectoryUsersLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+            User_LT.State := 1;
+            User_LT.MODIFY;
+          END;
+        UNTIL User_LT.NEXT = 0;
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE SetADSGroup@5079203(User_PT@5079200 : Record 2000000120) : Boolean;
+    VAR
+      ActiveDirectoryUsers_LT@5079201 : Record 5079300;
+    BEGIN
+      IF NOT ActiveDirectoryUsers_LT.GET(User_PT."Windows Security ID") THEN BEGIN
+        ActiveDirectoryUsers_LT.INIT;
+        ActiveDirectoryUsers_LT."Group Security ID" := User_PT."User Security ID";
+        ActiveDirectoryUsers_LT."Group Name" := User_PT."User Name";
+        ActiveDirectoryUsers_LT."Full Name" := User_PT."Full Name";
+        ActiveDirectoryUsers_LT.State := User_PT.State;
+        ActiveDirectoryUsers_LT."Expiry Date" := User_PT."Expiry Date";
+        ActiveDirectoryUsers_LT."Windows Security ID" := User_PT."Windows Security ID";
+        ActiveDirectoryUsers_LT."Change Password" := User_PT."Change Password";
+        ActiveDirectoryUsers_LT.Transfer := TRUE;
+        ActiveDirectoryUsers_LT."License Type" := User_PT."License Type";
+        ActiveDirectoryUsers_LT.INSERT;
+      END ELSE
+        EXIT(FALSE);
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE TransferUsers@5079202(GroupSecurityID_P@5079200 : GUID) : Boolean;
+    VAR
+      ActiveDirectoryUsersLine_LT@5079201 : Record 5079301;
+    BEGIN
+      ActiveDirectoryUsersLine_LT.RESET;
+      ActiveDirectoryUsersLine_LT.SETRANGE("Group Security ID",GroupSecurityID_P);
+      ActiveDirectoryUsersLine_LT.SETRANGE(Transfer,TRUE);
+      IF ActiveDirectoryUsersLine_LT.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          SetUsers(ActiveDirectoryUsersLine_LT);
+        UNTIL ActiveDirectoryUsersLine_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CheckADSyncUserExists@5079201(GroupSecID_P@5079202 : GUID;User_P@5079201 : Code[50];VAR ADSyncUserExists_P@5079200 : Boolean) : Boolean;
+    VAR
+      ActiveDirectoryUsersLine_LT@5079204 : Record 5079301;
+      InitialGUID_L@5079203 : GUID;
+    BEGIN
+      ActiveDirectoryUsersLine_LT.RESET;
+      IF GroupSecID_P <> InitialGUID_L THEN
+        ActiveDirectoryUsersLine_LT.SETFILTER("Group Security ID",'<>%1',GroupSecID_P);
+      ActiveDirectoryUsersLine_LT.SETRANGE("User Name",User_P);
+      EXIT(NOT ActiveDirectoryUsersLine_LT.ISEMPTY);
+    END;
+
+    PROCEDURE CheckUserExists@5079200(User_P@5079200 : Code[50]) : Boolean;
+    VAR
+      User_LT@5079201 : Record 2000000120;
+    BEGIN
+      User_LT.RESET;
+      User_LT.SETRANGE("User Name",User_P);
+      EXIT(NOT User_LT.ISEMPTY);
+    END;
+
+    BEGIN
+    {
+      BEDAV CLI 29.08.16 Fkt. WindowsUserAssistEdit -> DotNet-Variable DSOP_LD angepasst
+    }
+    END.
+  }
+}
+

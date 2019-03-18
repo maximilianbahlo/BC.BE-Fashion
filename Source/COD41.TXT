@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.00;
   }
   PROPERTIES
   {
@@ -654,6 +654,21 @@
         FilterString := MyNo
       ELSE
         FilterString += '|' + MyNo;
+    END;
+
+    PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CreateDateFilter_FN@5079203(VAR DateFilterText_P@1140000 : Text[250]);
+    VAR
+      Item_LT@1140001 : Record 27;
+    BEGIN
+      // Fashion...
+      MakeDateFilter(DateFilterText_P);
+      Item_LT.SETFILTER("Date Filter",DateFilterText_P);
+      DateFilterText_P := Item_LT.GETFILTER("Date Filter");
+      // ...Fashion
     END;
 
     PROCEDURE RemoveMessageTrailingDots@24(Message@1000 : Text) : Text;

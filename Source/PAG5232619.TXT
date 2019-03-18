@@ -1,0 +1,116 @@
+﻿OBJECT Page 5232619 PDM Activities
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Aktivitäten;
+               ENU=Activities];
+    SourceTable=Table5232582;
+    PageType=CardPart;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT;
+                 END;
+
+                 SETFILTER("Overdue Date Filter",'<%1',WORKDATE);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 5079215;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079214;1;Group     ;
+                CaptionML=[DEU=Stammdaten;
+                           ENU=Master Datas];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079213 ;    ;Action    ;
+                                  CaptionML=[DEU=Neues Modell;
+                                             ENU=New Modell];
+                                  RunObject=Page 5138671;
+                                  Image=NewItem;
+                                  RunPageMode=Create }
+                  { 5079212 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Zutat;
+                                             ENU=New Ingredient];
+                                  RunObject=Page 5138672;
+                                  RunPageMode=Create }
+                  { 5079211 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Stückliste;
+                                             ENU=New BOM];
+                                  RunObject=Page 99000786;
+                                  RunPageMode=Create }
+                  { 5079210 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Kalkulation;
+                                             ENU=New Calculation];
+                                  RunObject=Page 5138673;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Models - All" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Ingredients - All" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Production BOM - All" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Calculations - All" }
+
+    { 5079205;1;Group     ;
+                CaptionML=[DEU=Aufgaben;
+                           ENU=Tasks];
+                GroupType=CueGroup }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Modell Procedure Tasks open" }
+
+    { 5079203;1;Group     ;
+                CaptionML=[DEU=Belege;
+                           ENU=Documents];
+                GroupType=CueGroup;
+                ActionList=ACTIONS
+                {
+                  { 5079216 ;    ;Action    ;
+                                  CaptionML=[DEU=Neue Bestellung;
+                                             ENU=New Order];
+                                  RunObject=Page 5079403;
+                                  RunPageMode=Create }
+                }
+                 }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Sample Orders";
+                LookupPageID=Purchase Order List;
+                DrillDownPageID=Purchase Order List }
+
+    { 5079200;2;Field     ;
+                SourceExpr="QS Documents";
+                LookupPageID=Quality Checks;
+                DrillDownPageID=Quality Checks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 13.07.16 AAktualisierung des Rollencenters auf Basis ENTW_FN_Demo_216 (Ticket 721)
+    }
+    END.
+  }
+}
+

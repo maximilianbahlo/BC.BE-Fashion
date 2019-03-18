@@ -1,0 +1,549 @@
+﻿OBJECT Page 5079260 Fashion Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Statistik;
+               ENU=Fashion Statistic];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079260;
+    DataCaptionFields=Primary Key;
+    PageType=Card;
+    OnInit=BEGIN
+             RESET;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF NOT GET() THEN BEGIN
+                   RESET;
+                   INIT;
+                   INSERT;
+                 END;
+                 RESET;
+
+                 IF DefaultItemFilter_G <> '' THEN
+                   SETRANGE(ItemFT,DefaultItemFilter_G);
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       ShowDim();
+                       CalculateValues();
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300087;1 ;Action    ;
+                      CaptionML=[DEU=&LUG berechnen;
+                                 ENU=Calc. &RIT];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CalculateLUG();
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Filter;
+                           ENU=General] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=DateFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=LocFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300081;2;Field  ;
+                SourceExpr=DivisFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300083;2;Field  ;
+                SourceExpr=MainWGFT;
+                OnValidate=BEGIN
+                              ResetLUG();
+                           END;
+                            }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr=ItemCatFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300085;2;Field  ;
+                SourceExpr=BrandFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr=VendorFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300026;2;Field  ;
+                SourceExpr=PurchFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300028;2;Field  ;
+                SourceExpr=SrcTypeFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300030;2;Field  ;
+                SourceExpr=SrcNoFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=ItemFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300071;2;Field  ;
+                SourceExpr=ColourFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1117300075;2;Field  ;
+                SourceExpr=SizeFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1119402003;2;Field  ;
+                SourceExpr=PurchTypFT }
+
+    { 1119402006;1;Group   }
+
+    { 1140000;2;Group     ;
+                CaptionML=[DEU=Einkauf;
+                           ENU=Purchase] }
+
+    { 1140005;3;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                SourceExpr="Purchase Quantity";
+                Editable=FALSE }
+
+    { 1140007;3;Field     ;
+                CaptionML=[DEU=Wert EK;
+                           ENU=Purchase Value (Cost)];
+                SourceExpr="Purchase Value (Cost)" }
+
+    { 1140001;3;Field     ;
+                SourceExpr="Purchase Value Net" }
+
+    { 1140004;2;Group     ;
+                CaptionML=[DEU=Verkauf;
+                           ENU=Sale] }
+
+    { 1140022;3;Field     ;
+                CaptionML=[DEU=Preisänderung;
+                           ENU=Change in Prices];
+                SourceExpr=ChangeInPrices_G;
+                Editable=FALSE }
+
+    { 1140020;3;Field     ;
+                CaptionML=[DEU=Wert VK;
+                           ENU=Gross Sale Value incl. VAT];
+                SourceExpr="Gross Sale Value incl. VAT" }
+
+    { 1140024;3;Field     ;
+                CaptionML=[DEU=Nachlass;
+                           ENU=Direct Discount];
+                SourceExpr=DirectDiscount_G;
+                Editable=FALSE }
+
+    { 1140012;3;Field     ;
+                CaptionML=[DEU=Rabattbetrag;
+                           ENU=Gross Discount];
+                SourceExpr="Gross Discount" }
+
+    { 1140016;3;Field     ;
+                SourceExpr="Sale Value incl. VAT" }
+
+    { 1140026;3;Field     ;
+                SourceExpr="Sale Value Net" }
+
+    { 1140010;3;Field     ;
+                SourceExpr="Sale Value (Cost)" }
+
+    { 1140014;3;Field     ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                SourceExpr="Sale Quantity" }
+
+    { 1119402000;2;Group  ;
+                CaptionML=[DEU=Verkaufsaufträge;
+                           ENU=Sales Orders] }
+
+    { 1119402007;3;Field  ;
+                SourceExpr="Outst. Quantity in Sales Order" }
+
+    { 1119402001;3;Field  ;
+                SourceExpr="NetOutst.Am.(LCY)inSalesOrder" }
+
+    { 1140035;2;Group     ;
+                CaptionML=[DEU=Bestellungen;
+                           ENU=Purchase Orders] }
+
+    { 1140040;3;Field     ;
+                DecimalPlaces=0:0;
+                SourceExpr="Outst. Qty. in Purch. Order" }
+
+    { 1140038;3;Field     ;
+                SourceExpr="NetOutst.Am.(LCY)inPurchOrder" }
+
+    { 1140036;3;Field     ;
+                SourceExpr="Out. Gross Am. in Purch. Order" }
+
+    { 1140042;2;Group     ;
+                CaptionML=[DEU=Bestand;
+                           ENU=Inventory] }
+
+    { 1140043;3;Field     ;
+                SourceExpr="Inventory Quantity" }
+
+    { 1140045;3;Field     ;
+                SourceExpr="Inventory Value (Cost)" }
+
+    { 1140047;3;Field     ;
+                SourceExpr="Pos Adjmt. Quantity" }
+
+    { 1140053;3;Field     ;
+                SourceExpr="Pos Adjmt. Value (Cost)" }
+
+    { 1140049;3;Field     ;
+                SourceExpr="Neg Adjmt. Quantity" }
+
+    { 1140057;3;Field     ;
+                SourceExpr="Neg Adjmt. Value (Cost)" }
+
+    { 1140051;3;Field     ;
+                SourceExpr="Transfer Quantity" }
+
+    { 1140061;3;Field     ;
+                SourceExpr="Transfer Adjmt. Value (Cost)" }
+
+    { 1140028;2;Group     ;
+                CaptionML=[DEU=Inventurdifferenzen;
+                           ENU=Phys. inventory Differnce] }
+
+    { 1140029;3;Field     ;
+                CaptionML=[DEU=Inventurdiff. Menge;
+                           ENU=Phys. Inv. Diff. Quantity];
+                SourceExpr="Phys. Inv. Diff. Quantity" }
+
+    { 1140031;3;Field     ;
+                CaptionML=[DEU=Inventurdiff. Wert EK;
+                           ENU=Phys. Inv. Diff. Value (Cost)];
+                SourceExpr="Phys. Inv. Diff. Value (Cost)" }
+
+    { 1140069;2;Group     ;
+                CaptionML=[DEU=LUG;
+                           ENU=RIT] }
+
+    { 1140088;3;Field     ;
+                CaptionML=[DEU=Auswertungszeitraum von;
+                           ENU=Analyse from];
+                SourceExpr=FirstPurchDate_G;
+                Editable=FALSE }
+
+    { 1140080;3;Field     ;
+                CaptionML=[DEU=bis;
+                           ENU=to];
+                SourceExpr=ToDate_G;
+                Editable=FALSE }
+
+    { 1140083;3;Field     ;
+                CaptionML=[DEU=Anzahl Tage;
+                           ENU=Nos. of Day's];
+                SourceExpr=NosDays_G;
+                Editable=FALSE }
+
+    { 1140085;3;Field     ;
+                CaptionML=[DEU=Durchschn. Bestand;
+                           ENU=Avarage Inventory];
+                SourceExpr=AverageInventory_G;
+                Editable=FALSE }
+
+    { 1140087;3;Field     ;
+                CaptionML=[DEU=LUG;
+                           ENU=RIT];
+                SourceExpr=LUG_G;
+                Editable=FALSE }
+
+    { 1140070;2;Group     ;
+                CaptionML=[DEU=Kennziffern;
+                           ENU=References] }
+
+    { 1140093;3;Field     ;
+                CaptionML=[DEU=Einkauf Spanne %;
+                           ENU=Purchase Margin %];
+                SourceExpr=ProfitPurch_G;
+                Editable=FALSE }
+
+    { 1140094;3;Field     ;
+                CaptionML=[DEU=Verkauf Spanne %;
+                           ENU=Sale Margin %];
+                SourceExpr=ProfitSales_G;
+                Editable=FALSE }
+
+    { 1140095;3;Field     ;
+                CaptionML=[DEU=Lager Spanne %;
+                           ENU=Inventory Margin %];
+                SourceExpr=ProfitInventory_G;
+                Editable=FALSE }
+
+    { 1901902601;1;Group  ;
+                CaptionML=[DEU=Weitere Filter;
+                           ENU=Details] }
+
+    { 1117300141;2;Field  ;
+                SourceExpr=FDim1FT;
+                CaptionClass=DimCaption_G[1] }
+
+    { 1117300143;2;Field  ;
+                SourceExpr=FDim2FT;
+                CaptionClass=DimCaption_G[2] }
+
+    { 1117300145;2;Field  ;
+                SourceExpr=FDim3FT;
+                CaptionClass=DimCaption_G[3] }
+
+    { 1117300147;2;Field  ;
+                SourceExpr=FDim4FT;
+                CaptionClass=DimCaption_G[4] }
+
+    { 1117300149;2;Field  ;
+                SourceExpr=FDim5FT;
+                CaptionClass=DimCaption_G[5] }
+
+    { 1117300151;2;Field  ;
+                SourceExpr=FDim6FT;
+                CaptionClass=DimCaption_G[6] }
+
+    { 1117300153;2;Field  ;
+                SourceExpr=FDim7FT;
+                CaptionClass=DimCaption_G[7] }
+
+    { 1117300155;2;Field  ;
+                SourceExpr=FDim8FT;
+                CaptionClass=DimCaption_G[8] }
+
+    { 1117300157;2;Field  ;
+                SourceExpr=FDim9FT;
+                CaptionClass=DimCaption_G[9] }
+
+    { 1117300159;2;Field  ;
+                SourceExpr=FDim10FT;
+                CaptionClass=DimCaption_G[10] }
+
+    { 1117300097;2;Field  ;
+                SourceExpr=GDim1FT }
+
+    { 1117300099;2;Field  ;
+                SourceExpr=GDim2FT }
+
+    { 1117300073;2;Field  ;
+                SourceExpr=SizeRunFT;
+                OnValidate=BEGIN
+                             ResetLUG();
+                           END;
+                            }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      DimCaption_G@1004 : ARRAY [10] OF Text[30];
+      LUG_G@1117300000 : Decimal;
+      ProfitInventory_G@1117300001 : Decimal;
+      ProfitPurch_G@1000 : Decimal;
+      ProfitSales_G@1002 : Decimal;
+      FashStat2_GT@1117300002 : Record 5079260;
+      ItemLedgerEntry_GT@1117300010 : Record 32;
+      FirstPurchDate_G@1117300009 : Date;
+      NosDays_G@1117300008 : Integer;
+      InventoryDate_G@1117300007 : Date;
+      InventoryTotal_G@1117300006 : Decimal;
+      AverageInventory_G@1117300005 : Decimal;
+      FromDate_G@1117300004 : Date;
+      ToDate_G@1117300003 : Date;
+      DefaultItemFilter_G@1117300011 : Code[20];
+      DialWindow_G@1117300012 : Dialog;
+      k_G@1117300013 : Integer;
+      ChangeInPrices_G@1140003 : Decimal;
+      DirectDiscount_G@1140002 : Decimal;
+      GSPRinInventory_G@1140000 : Decimal;
+
+    PROCEDURE SetItem@1117300001(ItemNo_P@1117300000 : Code[20]);
+    BEGIN
+      DefaultItemFilter_G := ItemNo_P;
+    END;
+
+    PROCEDURE CalculateValues@5079200();
+    BEGIN
+      {
+      // Lagerspanne
+      IF "Inventory Value Gross" = 0 THEN
+        ProfitInventory_G := 0
+      ELSE
+        ProfitInventory_G := ("Inventory Value Gross" - "Inventory Value (Cost)") / "Inventory Value Gross" * 100;
+
+      // Einkaufsspanne
+      IF "Purchase Value Gross" = 0 THEN
+        ProfitPurch_G := 0
+      ELSE
+        ProfitPurch_G := ("Purchase Value Gross" - "Purchase Value (Cost)") / "Purchase Value Gross" * 100;
+
+      // Verkaufsspanne
+      IF "Sale Value incl. VAT" = 0 THEN
+        ProfitSales_G := 0
+      ELSE
+        ProfitSales_G := ("Sale Value incl. VAT" - "Sale Value (Cost)") / "Sale Value incl. VAT" * 100;
+
+      ChangeInPrices_G := "Sales Inventory Value" - "Gross Sale Value incl. VAT";
+      DirectDiscount_G := "Gross Sale Value incl. VAT" - "Sale Value incl. VAT" - "Gross Discount";
+      GSPRinInventory_G := "GSPR Amount to-date" - "Realized GSPR Amount to-date";
+      }
+    END;
+
+    PROCEDURE ShowDim@5079201();
+    VAR
+      FashionDefDim_LT@1119402000 : Record 5079368;
+    BEGIN
+      FashionDefDim_LT.FashDimCaptions(DimCaption_G);
+    END;
+
+    PROCEDURE CalculateLUG@1117300000();
+    BEGIN
+      FirstPurchDate_G := 0D;
+      LUG_G := 0;
+      AverageInventory_G :=0;
+
+      FashStat2_GT.RESET;
+      FashStat2_GT.GET;
+      FashStat2_GT.COPYFILTERS(Rec);
+      FromDate_G := 0D;
+      ToDate_G := 0D;
+      IF FashStat2_GT.GETFILTER(DateFT) <> '' THEN BEGIN
+        FromDate_G := FashStat2_GT.GETRANGEMIN(DateFT);
+        ToDate_G := FashStat2_GT.GETRANGEMAX(DateFT);
+      END;
+
+      IF FashStat2_GT.GETFILTER(ItemFT) <> '' THEN BEGIN
+        ItemLedgerEntry_GT.RESET;
+        ItemLedgerEntry_GT.SETCURRENTKEY("Entry Type","Item No.","Variant Code","Drop Shipment","Location Code","Posting Date");
+        ItemLedgerEntry_GT.SETRANGE("Entry Type",ItemLedgerEntry_GT."Entry Type"::Purchase);
+        ItemLedgerEntry_GT.SETFILTER("Item No.",FashStat2_GT.GETFILTER(ItemFT));
+        ItemLedgerEntry_GT.SETRANGE("Drop Shipment",FALSE);
+        IF FashStat2_GT.GETFILTER(LocFT) <> '' THEN
+          ItemLedgerEntry_GT.SETRANGE("Location Code",FashStat2_GT.GETFILTER(LocFT));
+        ItemLedgerEntry_GT.SETRANGE(Positive,TRUE);
+        IF FashStat2_GT.GETFILTER(DateFT) <> '' THEN
+          ItemLedgerEntry_GT.SETRANGE("Posting Date",FromDate_G,ToDate_G);
+        IF ItemLedgerEntry_GT.FIND('-') THEN
+          FirstPurchDate_G := ItemLedgerEntry_GT."Posting Date";
+      END;
+
+      IF FirstPurchDate_G = 0D THEN
+        FirstPurchDate_G := FromDate_G;
+      IF FirstPurchDate_G < CALCDATE('<-CM-11M>',WORKDATE) THEN
+        FirstPurchDate_G := CALCDATE('<-CM-11M>',WORKDATE);
+      IF ToDate_G > WORKDATE THEN
+        ToDate_G := WORKDATE;
+      IF ToDate_G= 0D THEN
+        ToDate_G := WORKDATE;
+
+      NosDays_G := 0;
+      InventoryTotal_G := 0;
+      DialWindow_G.OPEN('@1@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@');
+      k_G := ToDate_G - FirstPurchDate_G;
+
+      FOR InventoryDate_G := FirstPurchDate_G TO ToDate_G DO BEGIN
+        DialWindow_G.UPDATE(1,ROUND(NosDays_G / k_G * 10000,1));
+        FashStat2_GT.SETRANGE(DateFT,InventoryDate_G);
+        FashStat2_GT.CALCFIELDS("Inventory Value (Cost)");
+        InventoryTotal_G := InventoryTotal_G + FashStat2_GT."Inventory Value (Cost)";
+        NosDays_G := NosDays_G +1;
+      END;
+      IF NosDays_G > 0 THEN BEGIN
+        AverageInventory_G := InventoryTotal_G / NosDays_G;
+        FashStat2_GT.SETRANGE(DateFT,FirstPurchDate_G,WORKDATE);
+        FashStat2_GT.CALCFIELDS("Sale Value (Cost)");
+        IF AverageInventory_G <> 0 THEN
+          LUG_G := FashStat2_GT."Sale Value (Cost)" / AverageInventory_G;
+      END;
+      DialWindow_G.CLOSE;
+    END;
+
+    PROCEDURE ResetLUG@1117300002();
+    BEGIN
+      FirstPurchDate_G := 0D;
+      ToDate_G := 0D;
+      NosDays_G := 0;
+      AverageInventory_G := 0;
+      LUG_G := 0;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,90 @@
+﻿OBJECT Page 5407771 EDI Export Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=EDI SLSRPT Export Subform];
+    InsertAllowed=No;
+    SourceTable=Table5407712;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 71500;0  ;Container ;
+                ContainerType=ContentArea }
+
+    { 71501;1  ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 71502;2  ;Field     ;
+                SourceExpr="Item No.";
+                Visible=False;
+                Editable=False }
+
+    { 71503;2  ;Field     ;
+                SourceExpr="Variant Code";
+                Visible=False;
+                Editable=False }
+
+    { 71504;2  ;Field     ;
+                SourceExpr="Vendor Item No.";
+                Editable=False }
+
+    { 71508;2  ;Field     ;
+                SourceExpr="Item Description";
+                Visible=False }
+
+    { 72300;2  ;Field     ;
+                SourceExpr=Brand }
+
+    { 71505;2  ;Field     ;
+                SourceExpr="Size Run";
+                Editable=False }
+
+    { 71506;2  ;Field     ;
+                SourceExpr=Size;
+                Editable=False }
+
+    { 71507;2  ;Field     ;
+                SourceExpr=Colour;
+                Editable=False }
+
+    { 71509;2  ;Field     ;
+                SourceExpr="Colour Description";
+                Visible=False }
+
+    { 71510;2  ;Field     ;
+                SourceExpr=EAN }
+
+    { 71514;2  ;Field     ;
+                SourceExpr=Quantity;
+                Editable=False }
+
+    { 71513;2  ;Field     ;
+                SourceExpr="Realized Gross Sales Price";
+                Editable=False }
+
+    { 71511;2  ;Field     ;
+                SourceExpr="Location Code";
+                Editable=False }
+
+    { 71512;2  ;Field     ;
+                SourceExpr="Location Name";
+                Visible=False }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

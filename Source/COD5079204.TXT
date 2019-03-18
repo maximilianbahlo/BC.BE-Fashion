@@ -1,0 +1,751 @@
+﻿OBJECT Codeunit 5079204 Whse. Freight Cost Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.02.17;
+    Time=14:09:00;
+    Version List=FN10.03,FK;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE "###Geb. WA Nebenkosten####"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CreatePostedWhseAdditionalCosts@5079210(WhseShipmentNo_P@5079202 : Code[20];PostedWhseShipmentNo_P@5079203 : Code[20]);
+    VAR
+      WhseAdditionalCosts_LT@5079201 : Record 5079269;
+      PostedWhseAdditionalCosts_LT@5079200 : Record 5407699;
+    BEGIN
+      WhseAdditionalCosts_LT.RESET;
+      WhseAdditionalCosts_LT.SETCURRENTKEY("Warehouse Shipment No.");
+      WhseAdditionalCosts_LT.SETRANGE("Warehouse Shipment No.",WhseShipmentNo_P);
+      IF WhseAdditionalCosts_LT.FIND('-') THEN BEGIN
+        REPEAT
+          CLEAR(PostedWhseAdditionalCosts_LT);
+          PostedWhseAdditionalCosts_LT.INIT;
+          PostedWhseAdditionalCosts_LT.TRANSFERFIELDS(WhseAdditionalCosts_LT);
+
+          PostedWhseAdditionalCosts_LT."Warehouse Shipment No." := WhseAdditionalCosts_LT."Warehouse Shipment No.";
+          PostedWhseAdditionalCosts_LT."Posted Warehouse Shipment No." := PostedWhseShipmentNo_P;
+          PostedWhseAdditionalCosts_LT.INSERT;
+
+          WhseAdditionalCosts_LT.DELETE(TRUE);
+        UNTIL WhseAdditionalCosts_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Frachtkostenzeilen schreiben 37###"@5079201();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SetFreightCostErrorOnSalesHeader@5079234(SalesHeader_PT@5079201 : Record 36);
+    VAR
+      ShipmentMethod_LT@5079200 : Record 10;
+    BEGIN
+      IF SalesHeader_PT."Shipment Method Code" = '' THEN
+        EXIT;
+
+      ShipmentMethod_LT.GET(SalesHeader_PT."Shipment Method Code");
+      IF ShipmentMethod_LT."Calculate Freight" THEN BEGIN
+        SalesHeader_PT."Need Freight Cost Check" := TRUE;
+        SalesHeader_PT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE FreightCostsCalculation@66002(SalesHeader_PT@66001 : Record 36;VAR PostWhsShipHeader_PTT@66000 : TEMPORARY Record 7322);
+    VAR
+      PostedWhsShipHeader_LT@66002 : Record 7322;
+    BEGIN
+      PostWhsShipHeader_PTT.RESET;
+      IF PostWhsShipHeader_PTT.FIND('-') THEN BEGIN
+        REPEAT
+          PostedWhsShipHeader_LT.GET(PostWhsShipHeader_PTT."No.");
+          PostedWhsShipHeader_LT.TESTFIELD("Currency Code",SalesHeader_PT."Currency Code"); //Muss gleich sein!!!!
+          IF CheckFreightCostExists(DATABASE::"Posted Whse. Shipment Header",PostedWhsShipHeader_LT."No.") THEN BEGIN
+            CreateFreightCostSalesOrderLines(SalesHeader_PT,PostedWhsShipHeader_LT);
+          END ELSE BEGIN
+            SetFreightCostErrorOnSalesHeader(SalesHeader_PT);
+          END;
+        UNTIL PostWhsShipHeader_PTT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateFreightCostSalesOrderLines@66017(SalesHeader_PT@66001 : Record 36;PostWhsShipHeader_PT@66000 : Record 7322);
+    VAR
+      SalesLine_LT@66008 : Record 37;
+      Language_LT@5079202 : Record 8;
+      PostedWhseAdditionalCosts_LT@5079203 : Record 5407699;
+      NextLineNo_L@66007 : Integer;
+      QtyOpenToInvoice_L@5079204 : Decimal;
+      Text001_L@5079205 : TextConst 'DEU="Menge zu fakturieren ist <= 0.";ENU="Quantity to Invoice is <=0."';
+      EmptyUnitPriceOrQty_L@5079206 : Boolean;
+    BEGIN
+      PostedWhseAdditionalCosts_LT.RESET;
+      PostedWhseAdditionalCosts_LT.SETRANGE("Posted Warehouse Shipment No.",PostWhsShipHeader_PT."No.");
+      PostedWhseAdditionalCosts_LT.SETRANGE("Complete in Invoice",FALSE);
+      IF PostedWhseAdditionalCosts_LT.ISEMPTY THEN
+        EXIT;
+
+      SalesLine_LT.RESET;
+      SalesLine_LT.SETCURRENTKEY("Document No.","Line No.","Document Type");
+      SalesLine_LT.SETRANGE("Document Type",SalesHeader_PT."Document Type");
+      SalesLine_LT.SETRANGE("Document No.",SalesHeader_PT."No.");
+      SalesLine_LT.SETRANGE("Posted Whse. Shipment No.",PostWhsShipHeader_PT."No.");//Damit Fracht pro Geb. WA bei Sammelrechnung in die Zeilen geschrieben wird (sonst alle Frachten am ENDE)
+      IF SalesLine_LT.FINDLAST THEN
+        NextLineNo_L := SalesLine_LT."Line No.";
+
+      CLEAR(EmptyUnitPriceOrQty_L);
+      PostedWhseAdditionalCosts_LT.FINDSET(TRUE,FALSE);
+      REPEAT
+        //Prüfung das Menge noch offen ist.
+        QtyOpenToInvoice_L := PostedWhseAdditionalCosts_LT.Quantity - PostedWhseAdditionalCosts_LT."Quantity in Invoice";
+        IF QtyOpenToInvoice_L <= 0 THEN
+          ERROR(Text001_L);
+
+        NextLineNo_L += 1;
+
+        SalesLine_LT.INIT;
+        SalesLine_LT."Document Type" := SalesHeader_PT."Document Type";
+        SalesLine_LT."Document No." := SalesHeader_PT."No.";
+        SalesLine_LT."Line No." := NextLineNo_L;
+        SalesLine_LT.VALIDATE(Type,SalesLine_LT.Type::Resource);
+        SalesLine_LT.INSERT(TRUE);
+
+        SalesLine_LT.VALIDATE("No.",PostedWhseAdditionalCosts_LT.Resource);
+        IF PostedWhseAdditionalCosts_LT."Resource Description" <> '' THEN
+          SalesLine_LT.Description := PostedWhseAdditionalCosts_LT."Resource Description";
+
+        SalesLine_LT.VALIDATE(Quantity,QtyOpenToInvoice_L);
+        SalesLine_LT.VALIDATE("Unit Price",PostedWhseAdditionalCosts_LT."Unit Price");
+        SalesLine_LT."Posted Whse. Shipment No." := PostWhsShipHeader_PT."No.";
+        SalesLine_LT."Post.Whs.Ship.FreightCostLine" := PostedWhseAdditionalCosts_LT."Line No.";
+        SalesLine_LT.MODIFY(TRUE);
+
+        PostedWhseAdditionalCosts_LT.VALIDATE("Quantity in Invoice",PostedWhseAdditionalCosts_LT."Quantity in Invoice" + QtyOpenToInvoice_L);
+        PostedWhseAdditionalCosts_LT.MODIFY;
+
+        IF NOT EmptyUnitPriceOrQty_L THEN
+          EmptyUnitPriceOrQty_L := (PostedWhseAdditionalCosts_LT.Quantity = 0) OR (PostedWhseAdditionalCosts_LT."Unit Price"=0);
+
+      UNTIL PostedWhseAdditionalCosts_LT.NEXT = 0;
+
+      //Wenn WA Frachtkosten existieren, prüfen, ob Menge und VK preis Vorhanden sind!  Sonst Fehler auf Kopf schreiben
+      IF EmptyUnitPriceOrQty_L THEN
+        SetFreightCostErrorOnSalesHeader(SalesHeader_PT);
+    END;
+
+    PROCEDURE "###Fakturierte Menge / Menge in Rechnung####"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE UpdateInvQtyInPostedWhseAdditionalCosts@5079213(SalesInvoiceLine_PT@5079200 : Record 113);
+    VAR
+      PostedWhseAdditionalCosts_LT@5079201 : Record 5407699;
+    BEGIN
+      //Aufruf C80
+      IF SalesInvoiceLine_PT.Type <> SalesInvoiceLine_PT.Type :: Resource THEN
+        EXIT;
+
+      IF SalesInvoiceLine_PT."Posted Whs. Shipm. No." = '' THEN
+        EXIT;
+
+      IF SalesInvoiceLine_PT."Post.Whs.Ship.FreightCostLine" = 0 THEN
+        EXIT;
+
+      IF NOT PostedWhseAdditionalCosts_LT.GET(SalesInvoiceLine_PT."Posted Whs. Shipm. No.",SalesInvoiceLine_PT."Post.Whs.Ship.FreightCostLine") THEN
+        EXIT;
+
+
+      PostedWhseAdditionalCosts_LT."Quantity Invoiced" := PostedWhseAdditionalCosts_LT."Quantity Invoiced" + SalesInvoiceLine_PT.Quantity;
+      PostedWhseAdditionalCosts_LT.MODIFY;
+    END;
+
+    PROCEDURE UpdateQtyInInvInPostedWhseAdditionalCostsDelete@5079204(SalesLine_PT@5079200 : Record 37);
+    VAR
+      PostedWhseAdditionalCosts_LT@5079201 : Record 5407699;
+    BEGIN
+      //Aufruf T37
+      //Menge in Rechnung auf Frachtkosten setzen
+      IF (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) AND (SalesLine_PT."Posted Whse. Shipment No." <> '') AND (SalesLine_PT."Post.Whs.Ship.FreightCostLine" <> 0) THEN BEGIN
+        PostedWhseAdditionalCosts_LT.LOCKTABLE;
+        IF PostedWhseAdditionalCosts_LT.GET(SalesLine_PT."Posted Whse. Shipment No.",SalesLine_PT."Post.Whs.Ship.FreightCostLine") THEN BEGIN
+          PostedWhseAdditionalCosts_LT.VALIDATE("Quantity in Invoice",PostedWhseAdditionalCosts_LT."Quantity in Invoice" - SalesLine_PT.Quantity);
+
+          IF PostedWhseAdditionalCosts_LT."Quantity in Invoice" < 0 THEN BEGIN
+            PostedWhseAdditionalCosts_LT.VALIDATE("Quantity in Invoice",0);
+          END;
+          PostedWhseAdditionalCosts_LT.MODIFY;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateQtyInInvInPostedWhseAdditionalCostsChange@5079206(SalesLine_PT@5079200 : Record 37;XRecSalesLine_PT@5079203 : Record 37);
+    VAR
+      PostedWhseAdditionalCosts_LT@5079201 : Record 5407699;
+      Text001_L@5079202 : TextConst 'DEU=muss negativ sein;ENU=must be negative';
+      Text002_L@5079205 : TextConst 'DEU=Sie können nicht mehr als %1 Einheiten berechnen.;ENU=You can''t charge more than %1 units.';
+      Text003_L@5079204 : TextConst 'DEU=Sie können nicht weniger als %1 Einheiten berechnen.;ENU=You can''t charge less than %1 units.';
+      Text004_L@5079206 : TextConst 'DEU=muss positiv sein;ENU=must be positive';
+    BEGIN
+      //Aufruf T37
+      //Prüfung Frachtkostenmenge (Menge in Rechnung ändern)
+      IF (SalesLine_PT."Document Type" = SalesLine_PT."Document Type"::Invoice) AND (SalesLine_PT."Posted Whse. Shipment No." <> '') AND (SalesLine_PT."Post.Whs.Ship.FreightCostLine" <> 0) AND
+        PostedWhseAdditionalCosts_LT.GET(SalesLine_PT."Posted Whse. Shipment No.",SalesLine_PT."Post.Whs.Ship.FreightCostLine") THEN BEGIN
+        IF PostedWhseAdditionalCosts_LT.Quantity < 0 THEN BEGIN
+          IF SalesLine_PT.Quantity > 0 THEN
+            SalesLine_PT.FIELDERROR(Quantity,Text001_L);
+          IF (PostedWhseAdditionalCosts_LT.Quantity + ABS(PostedWhseAdditionalCosts_LT."Quantity in Invoice" - XRecSalesLine_PT.Quantity + SalesLine_PT.Quantity)) > 0 THEN
+            ERROR(Text002_L,
+              PostedWhseAdditionalCosts_LT.Quantity + ABS(PostedWhseAdditionalCosts_LT."Quantity in Invoice" - XRecSalesLine_PT.Quantity));
+        END ELSE BEGIN
+          IF SalesLine_PT.Quantity < 0 THEN
+            SalesLine_PT.FIELDERROR(Quantity,Text004_L);
+          IF (PostedWhseAdditionalCosts_LT.Quantity - (PostedWhseAdditionalCosts_LT."Quantity in Invoice" - XRecSalesLine_PT.Quantity + SalesLine_PT.Quantity)) < 0 THEN
+            ERROR(Text002_L,
+              PostedWhseAdditionalCosts_LT.Quantity - (PostedWhseAdditionalCosts_LT."Quantity in Invoice" - XRecSalesLine_PT.Quantity));
+        END;
+        PostedWhseAdditionalCosts_LT.VALIDATE("Quantity in Invoice",PostedWhseAdditionalCosts_LT."Quantity in Invoice" - XRecSalesLine_PT.Quantity + SalesLine_PT.Quantity);
+        PostedWhseAdditionalCosts_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE "###Prüfung Fracht vorhanden###"@5079205();
+    BEGIN
+    END;
+
+    PROCEDURE CheckFreightCostExists@66008(Type_P@5079201 : Integer;WhseDocument_P@66000 : Code[20]) : Boolean;
+    VAR
+      ShippingAgent_LT@5079202 : Record 291;
+      PostedWhseShipmentHeader_LT@5079204 : Record 7322;
+      WarehouseShipmentHeader_LT@5079206 : Record 7320;
+      ShipmentMethod_LT@5079207 : Record 10;
+      FreightCostInSalesOrder_L@5079200 : Boolean;
+      FreightCostInWhseFreightCost_L@5079203 : Boolean;
+      Text001_L@5079205 : TextConst 'DEU=Art %1 nicht definiert.;ENU=Type %1 are not defined.';
+    BEGIN
+      //Existieren Frachtkosten
+      //Abfrage vom WA oder geb. WA
+      CASE Type_P OF
+        DATABASE::"Posted Whse. Shipment Header":
+          BEGIN
+            PostedWhseShipmentHeader_LT.GET(WhseDocument_P);
+            ShipmentMethod_LT.GET(PostedWhseShipmentHeader_LT."Shipment Method Code");
+            IF NOT ShipmentMethod_LT."Calculate Freight" THEN
+              EXIT(FALSE);
+            ShippingAgent_LT.GET(PostedWhseShipmentHeader_LT."Shipping Agent Code");
+            ShippingAgent_LT.TESTFIELD("Resource No.");
+          END;
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            WarehouseShipmentHeader_LT.GET(WhseDocument_P);
+            ShipmentMethod_LT.GET(WarehouseShipmentHeader_LT."Shipment Method Code");
+            IF NOT ShipmentMethod_LT."Calculate Freight" THEN
+              EXIT(FALSE);
+            ShippingAgent_LT.GET(WarehouseShipmentHeader_LT."Shipping Agent Code");
+            ShippingAgent_LT.TESTFIELD("Resource No.");
+          END;
+          ELSE
+            ERROR(Text001_L,Type_P);
+      END;
+
+      //Existiert Fracht im Auftrag? (Resource am Zusteller)
+      FreightCostInSalesOrder_L := CheckExistsResourceFromWhseDocumentInSalesOrder(Type_P,WhseDocument_P,ShippingAgent_LT."Resource No.");
+      IF FreightCostInSalesOrder_L THEN
+        EXIT(TRUE);
+
+      //Existiert Fracht im WA Frachtkosten (geb.?)?
+      FreightCostInWhseFreightCost_L := CheckExistsWhseFreightCosts(Type_P,WhseDocument_P);
+      IF FreightCostInWhseFreightCost_L THEN
+        EXIT(TRUE);
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckExistsResourceFromWhseDocumentInSalesOrder@5079207(Type_P@5079203 : Integer;WhseDocument_P@5079201 : Code[20];ResourceNo_P@5079200 : Code[20]) : Boolean;
+    VAR
+      SalesOrdersperPostWhsShip_LQ@5079202 : Query 5407548;
+      SalesOrdersperWhsShip_LQ@5079204 : Query 5407549;
+    BEGIN
+      CASE Type_P OF
+        DATABASE::"Posted Whse. Shipment Header":
+          BEGIN
+            CLEAR(SalesOrdersperPostWhsShip_LQ);
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_WhsShipmentNo,WhseDocument_P);
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_Source_Type,DATABASE::"Sales Line");
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_Type_SalesLine,SalesOrdersperPostWhsShip_LQ.Filter_Type_SalesLine::Resource);
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_No_SalesLine,ResourceNo_P);
+            IF SalesOrdersperPostWhsShip_LQ.OPEN THEN BEGIN
+              IF SalesOrdersperPostWhsShip_LQ.READ THEN BEGIN
+                SalesOrdersperPostWhsShip_LQ.CLOSE;
+                EXIT(TRUE);
+              END;
+            END;
+          END;
+
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            CLEAR(SalesOrdersperWhsShip_LQ);
+            SalesOrdersperWhsShip_LQ.SETRANGE(Filter_PostedWhsShipmentNo,WhseDocument_P);
+            SalesOrdersperWhsShip_LQ.SETRANGE(Filter_Source_Type,DATABASE::"Sales Line");
+            SalesOrdersperWhsShip_LQ.SETRANGE(Filter_Type_SalesLine,SalesOrdersperWhsShip_LQ.Filter_Type_SalesLine::Resource);
+            SalesOrdersperWhsShip_LQ.SETRANGE(Filter_No_SalesLine,ResourceNo_P);
+            IF SalesOrdersperWhsShip_LQ.OPEN THEN BEGIN
+              IF SalesOrdersperWhsShip_LQ.READ THEN BEGIN
+                SalesOrdersperWhsShip_LQ.CLOSE;
+                EXIT(TRUE);
+              END;
+            END;
+          END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckExistsWhseFreightCosts@5079214(Type_P@5079202 : Integer;WhseDocument_P@5079201 : Code[20]) : Boolean;
+    VAR
+      PostedWhseAdditionalCosts_LT@5079200 : Record 5407699;
+      WhseAdditionalCosts_LT@5079203 : Record 5079269;
+    BEGIN
+      CASE Type_P OF
+        DATABASE::"Posted Whse. Shipment Header":
+          BEGIN
+            PostedWhseAdditionalCosts_LT.RESET;
+            PostedWhseAdditionalCosts_LT.SETCURRENTKEY("Posted Warehouse Shipment No.","Line No.");
+            PostedWhseAdditionalCosts_LT.SETRANGE("Posted Warehouse Shipment No.",WhseDocument_P);
+            PostedWhseAdditionalCosts_LT.SETRANGE("Is Freight",TRUE);
+            IF NOT PostedWhseAdditionalCosts_LT.ISEMPTY THEN
+              EXIT(TRUE);
+          END;
+
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            WhseAdditionalCosts_LT.RESET;
+            WhseAdditionalCosts_LT.SETCURRENTKEY("Warehouse Shipment No.","Line No.");
+            WhseAdditionalCosts_LT.SETRANGE("Warehouse Shipment No.",WhseDocument_P);
+            WhseAdditionalCosts_LT.SETRANGE("Is Freight",TRUE);
+            IF NOT WhseAdditionalCosts_LT.ISEMPTY THEN
+              EXIT(TRUE);
+          END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE CheckFreightCostFromWebshop@5079211(Type_P@5079201 : Integer;WhseDocument_P@5079200 : Code[20]) : Boolean;
+    VAR
+      SalesHeader_LT@5079204 : Record 36;
+      SalesOrdersperPostWhsShip_LQ@5079202 : Query 5407548;
+      SalesOrdersperWhsShip_LQ@5079203 : Query 5407549;
+    BEGIN
+      //Fracht vom Webshop Kennzeichen prüfen
+      //Falls eine Aktion im Shop und keine Fracht, dann darf keine Fracht berechnet werden
+
+      CASE Type_P OF
+        DATABASE::"Posted Whse. Shipment Header":
+          BEGIN
+            CLEAR(SalesOrdersperPostWhsShip_LQ);
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_WhsShipmentNo,WhseDocument_P);
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_Source_Type,DATABASE::"Sales Line");
+            SalesOrdersperPostWhsShip_LQ.SETRANGE(Filter_Type_SalesLine,SalesOrdersperPostWhsShip_LQ.Filter_Type_SalesLine::Resource);
+            IF SalesOrdersperPostWhsShip_LQ.OPEN THEN BEGIN
+              WHILE SalesOrdersperPostWhsShip_LQ.READ DO BEGIN
+                IF SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,SalesOrdersperPostWhsShip_LQ.Source_No) AND SalesHeader_LT."Freight Cost From Shop" THEN BEGIN
+                  SalesOrdersperPostWhsShip_LQ.CLOSE;
+                  EXIT(TRUE);
+                END;
+              END;
+            END;
+          END;
+
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            CLEAR(SalesOrdersperWhsShip_LQ);
+            SalesOrdersperWhsShip_LQ.SETRANGE(Filter_PostedWhsShipmentNo,WhseDocument_P);
+            SalesOrdersperWhsShip_LQ.SETRANGE(Filter_Source_Type,DATABASE::"Sales Line");
+            IF SalesOrdersperWhsShip_LQ.OPEN THEN BEGIN
+              WHILE SalesOrdersperWhsShip_LQ.READ DO BEGIN
+                IF SalesHeader_LT.GET(SalesHeader_LT."Document Type"::Order,SalesOrdersperWhsShip_LQ.Source_No) AND SalesHeader_LT."Freight Cost From Shop" THEN BEGIN
+                  SalesOrdersperWhsShip_LQ.CLOSE;
+                  EXIT(TRUE);
+                END;
+              END;
+            END;
+          END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE "###Fracht aus Paketen berechnen####"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE CalculateFreightFromWhseDocument@5079208(Type_P@5079201 : Integer;WhseDocument_P@5079200 : Code[20]);
+    BEGIN
+      //Aufruf C5763
+      //Abfrage vom WA oder geb. WA möglich (aktuell WA)
+      CASE Type_P OF
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            IF ToCalculateFreightCosts(Type_P,WhseDocument_P) THEN BEGIN
+              StartCalculateFreightCosts(Type_P,WhseDocument_P);
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ToCalculateFreightCosts@5079212(Type_P@5079201 : Integer;WhseDocument_P@5079200 : Code[20]) : Boolean;
+    VAR
+      ShipmentMethod_LT@66002 : Record 10;
+      WarehouseShipmentHeader_LT@5079202 : Record 7320;
+      PostedWhseShipmentHeader_LT@5079203 : Record 7322;
+    BEGIN
+      CASE Type_P OF
+        DATABASE::"Posted Whse. Shipment Header":
+          BEGIN
+            PostedWhseShipmentHeader_LT.GET(WhseDocument_P);
+            IF PostedWhseShipmentHeader_LT."Shipment Method Code" = '' THEN
+              EXIT(FALSE);
+            ShipmentMethod_LT.GET(PostedWhseShipmentHeader_LT."Shipment Method Code");
+            IF NOT ShipmentMethod_LT."Calculate Freight" THEN
+              EXIT(FALSE);
+          END;
+
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+            WarehouseShipmentHeader_LT.GET(WhseDocument_P);
+            IF WarehouseShipmentHeader_LT."Shipment Method Code" = '' THEN
+              EXIT(FALSE);
+            ShipmentMethod_LT.GET(WarehouseShipmentHeader_LT."Shipment Method Code");
+            IF NOT ShipmentMethod_LT."Calculate Freight" THEN
+              EXIT(FALSE);
+          END;
+      END;
+
+      //Prüfen, ob Frachtkosten vom Shop kommen
+      IF CheckFreightCostFromWebshop(Type_P,WhseDocument_P) THEN
+        EXIT(FALSE);
+
+      //Prüfung ob Frachtkostentabelle gefüllt ist oder eine Resource (Fracht) im Auftrag vorhanden ist
+      IF CheckFreightCostExists(Type_P,WhseDocument_P) THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE StartCalculateFreightCosts@5079209(Type_P@5079205 : Integer;WhseDocument_P@5079204 : Code[20]);
+    VAR
+      WarehouseShipmentHeader_LT@5079206 : Record 7320;
+      ShippingAgent_LT@5079211 : Record 291;
+      Customer_LT@5079212 : Record 18;
+      WhseAdditionalCosts_LT@5079213 : Record 5079269;
+      GetShipmentperCalcTypes_LQ@5079200 : Query 5407551;
+      GetShipmentperShippingUnits_LQ@5079209 : Query 5407552;
+      NextLineNo_L@5079210 : Integer;
+      Description_L@5079214 : Text[50];
+      NoOfPackages_L@5079208 : Integer;
+      TotalWeight_L@5079207 : Decimal;
+      TotalVolume_L@5079202 : Decimal;
+      TotalFreightCost_L@5079203 : Decimal;
+      FindShippingCosts_L@5079201 : Boolean;
+    BEGIN
+      //Aktuell wird beim Warenausgang die Frachttabelle zusätzlich von den Paketen gefüllt. Im Projekt kann das auch geb. WA umgestellt werden
+      CASE Type_P OF
+        DATABASE::"Warehouse Shipment Header":
+          BEGIN
+
+            WarehouseShipmentHeader_LT.GET(WhseDocument_P);
+            ShippingAgent_LT.GET(WarehouseShipmentHeader_LT."Shipping Agent Code");
+            ShippingAgent_LT.TESTFIELD("Resource No.");
+            Customer_LT.GET(WarehouseShipmentHeader_LT."Destination No.");
+
+            WhseAdditionalCosts_LT.RESET;
+            WhseAdditionalCosts_LT.SETRANGE("Warehouse Shipment No.",WarehouseShipmentHeader_LT."No.");
+            IF WhseAdditionalCosts_LT.FINDLAST THEN
+              NextLineNo_L := WhseAdditionalCosts_LT."Line No.";
+
+
+            //Pro Lieferung Calc. Basis and Calc Type holen --> nach dieser Gruppieren --> wird dann die WA Frachtkostentabelle geschrieben
+            CLEAR(GetShipmentperCalcTypes_LQ);
+            GetShipmentperCalcTypes_LQ.SETRANGE(FilterShipment_No,WhseDocument_P);
+            IF GetShipmentperCalcTypes_LQ.OPEN THEN BEGIN
+              WHILE GetShipmentperCalcTypes_LQ.READ DO BEGIN
+                CASE GetShipmentperCalcTypes_LQ.Type_of_Calculation OF
+                  //Gewicht und Volumen verhalten sich gleich
+                  GetShipmentperCalcTypes_LQ.Type_of_Calculation :: Weight,GetShipmentperCalcTypes_LQ.Type_of_Calculation :: Volume:
+                    BEGIN
+                      GetFreightCosts(GetShipmentperCalcTypes_LQ,
+                                      WarehouseShipmentHeader_LT."Shipping Agent Code",
+                                      WarehouseShipmentHeader_LT."Shipping Agent Service Code",
+                                      WarehouseShipmentHeader_LT."Currency Code",
+                                      '',//Shipping Unit wird hier nicht verwendet
+                                      NoOfPackages_L,
+                                      TotalWeight_L,
+                                      TotalVolume_L,
+                                      TotalFreightCost_L,
+                                      FindShippingCosts_L
+                                      );
+
+
+                      //Fracht auch mit 0 eintragen, falls kein Wert in der Einrichtung gefunden
+                      NextLineNo_L+=10000;
+
+                      CASE GetShipmentperCalcTypes_LQ.Type_of_Calculation OF
+                        GetShipmentperCalcTypes_LQ.Type_of_Calculation :: Weight: GetDescriptions(Customer_LT."Language Code",FORMAT(NoOfPackages_L),FORMAT(TotalWeight_L),GetShipmentperCalcTypes_LQ,Description_L);
+                        GetShipmentperCalcTypes_LQ.Type_of_Calculation :: Volume: GetDescriptions(Customer_LT."Language Code",FORMAT(NoOfPackages_L),FORMAT(TotalVolume_L),GetShipmentperCalcTypes_LQ,Description_L);
+                      END;
+
+                      InsertWhseFreightCost(GetShipmentperCalcTypes_LQ.Shipment_No,       //WA Nr.
+                                            NextLineNo_L,                                 //Zeilennr.
+                                            ShippingAgent_LT."Resource No.",              //Ressource
+                                            Description_L,                                //Beschreibungtext
+                                            1,                                            //Menge
+                                            TotalFreightCost_L                            //VK Preis
+                                            );
+                    END;
+                  //nach Versandeinheit gruppieren
+                  GetShipmentperCalcTypes_LQ.Type_of_Calculation ::"No. of Shipping Units":
+                    BEGIN
+                      CLEAR(GetShipmentperShippingUnits_LQ);
+                      GetShipmentperShippingUnits_LQ.SETRANGE(FilterShipment_No,GetShipmentperCalcTypes_LQ.Shipment_No);
+                      GetShipmentperShippingUnits_LQ.SETRANGE(FilteType_of_Calculation,GetShipmentperCalcTypes_LQ.Type_of_Calculation);
+                      GetShipmentperShippingUnits_LQ.SETRANGE(FilterBasis_of_Calculation,GetShipmentperCalcTypes_LQ.Basis_of_Calculation);
+
+                      GetShipmentperShippingUnits_LQ.OPEN;
+                      WHILE GetShipmentperShippingUnits_LQ.READ DO BEGIN
+                        GetFreightCosts(GetShipmentperCalcTypes_LQ,
+                                        WarehouseShipmentHeader_LT."Shipping Agent Code",
+                                        WarehouseShipmentHeader_LT."Shipping Agent Service Code",
+                                        WarehouseShipmentHeader_LT."Currency Code",
+                                        GetShipmentperShippingUnits_LQ.Shipping_Unit,
+                                        NoOfPackages_L,
+                                        TotalWeight_L,
+                                        TotalVolume_L,
+                                        TotalFreightCost_L,
+                                        FindShippingCosts_L
+                                        );
+
+
+                        //Fracht auch mit 0 eintragen, falls kein Wert in der Einrichtung gefunden
+                        NextLineNo_L+=10000;
+
+                        CASE GetShipmentperCalcTypes_LQ.Type_of_Calculation OF
+                          GetShipmentperCalcTypes_LQ.Type_of_Calculation :: "No. of Shipping Units": GetDescriptions(Customer_LT."Language Code",GetShipmentperShippingUnits_LQ.Shipping_Unit,FORMAT(TotalWeight_L),GetShipmentperCalcTypes_LQ,Description_L
+      );
+                        END;
+
+                        InsertWhseFreightCost(GetShipmentperCalcTypes_LQ.Shipment_No,       //WA Nr.
+                                              NextLineNo_L,                                 //Zeilennr.
+                                              ShippingAgent_LT."Resource No.",              //Ressource
+                                              Description_L,                                //Beschreibungtext
+                                              1,                                            //Menge
+                                              TotalFreightCost_L                            //VK Preis
+                                              );
+
+                        END;
+                    END;
+                END;
+              END;
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE GetFreightCosts@5079235(GetShipmentperCalcTypes_PQ@5079200 : Query 5407551;ShippingAgentCode_P@5079207 : Code[10];ShippingAgentServiceCode_P@5079208 : Code[10];CurrencyCode_P@5079209 : Code[10];ShippingUnit_P@5079214 : Code[10];VAR NoOfPackages_P@5079205 : Integer;VAR TotalWeight_P@5079204 : Decimal;VAR TotalVolume_P@5079210 : Decimal;VAR TotalFreightCost_P@5079203 : Decimal;VAR FindShippingCosts_P@5079202 : Boolean);
+    VAR
+      ShippingCost_LT@5079206 : Record 5079268;
+      GetPackagesperShipment_LQ@5079201 : Query 5407550;
+      GetShipmentperShippingUnits_LQ@5079213 : Query 5407552;
+      FindShippingCosts_L@5079211 : Boolean;
+      Text001_L@5079212 : TextConst 'DEU=Diese Kombination wird nicht verwendet.';
+    BEGIN
+      CLEAR(TotalFreightCost_P);
+      CASE GetShipmentperCalcTypes_PQ.Basis_of_Calculation OF
+        //Pro Paket
+        GetShipmentperCalcTypes_PQ.Basis_of_Calculation :: "Per Shipping Unit":
+          BEGIN
+            CASE GetShipmentperCalcTypes_PQ.Type_of_Calculation OF
+              //Volume und Paket verhalten sich gleich
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Weight, GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Volume:
+                BEGIN
+                  CLEAR(GetPackagesperShipment_LQ);
+                  GetPackagesperShipment_LQ.SETRANGE(FilterShipment_No,GetShipmentperCalcTypes_PQ.Shipment_No);
+                  GetPackagesperShipment_LQ.SETRANGE(FilteType_of_Calculation,GetShipmentperCalcTypes_PQ.Type_of_Calculation);
+                  GetPackagesperShipment_LQ.SETRANGE(FilterBasis_of_Calculation,GetShipmentperCalcTypes_PQ.Basis_of_Calculation);
+
+                  GetPackagesperShipment_LQ.OPEN;
+                  CLEAR(TotalWeight_P);
+                  CLEAR(NoOfPackages_P);
+                  CLEAR(TotalVolume_P);
+                  WHILE GetPackagesperShipment_LQ.READ DO BEGIN
+                    TotalWeight_P := TotalWeight_P + GetPackagesperShipment_LQ.Sum_Weight;
+                    TotalVolume_P := TotalVolume_P + GetPackagesperShipment_LQ.Sum_Volume;
+                    NoOfPackages_P := NoOfPackages_P + 1;
+
+                    ShippingCost_LT.RESET;
+                    ShippingCost_LT.SETRANGE("Type of Calculation",GetPackagesperShipment_LQ.Type_of_Calculation);
+                    ShippingCost_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_P);
+                    ShippingCost_LT.SETRANGE("Shipping Agent Service Code",ShippingAgentServiceCode_P);
+                    ShippingCost_LT.SETRANGE("Country Code",GetPackagesperShipment_LQ.Ship_to_Country_Region_Code);
+                    CASE GetPackagesperShipment_LQ.Type_of_Calculation OF
+                      GetPackagesperShipment_LQ.Type_of_Calculation :: Weight:                   ShippingCost_LT.SETFILTER("Weightto/Volumeto/No.ofShUnit" , '>=%1',GetPackagesperShipment_LQ.Sum_Weight);
+                      GetPackagesperShipment_LQ.Type_of_Calculation :: Volume:                   ShippingCost_LT.SETFILTER("Weightto/Volumeto/No.ofShUnit" , '>=%1',GetPackagesperShipment_LQ.Sum_Volume);
+                    END;
+                    ShippingCost_LT.SETRANGE("Currency Code",CurrencyCode_P);
+
+                    FindShippingCosts_L := ShippingCost_LT.FINDFIRST;
+                    IF FindShippingCosts_L THEN BEGIN
+                      FindShippingCosts_P := FindShippingCosts_L;
+                      TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
+                    END;
+                  END;
+                END;
+
+              //Nach Versandeinheit gruppieren
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: "No. of Shipping Units":
+                BEGIN
+                  CLEAR(GetShipmentperShippingUnits_LQ);
+                  GetShipmentperShippingUnits_LQ.SETRANGE(FilterShipment_No,GetShipmentperCalcTypes_PQ.Shipment_No);
+                  GetShipmentperShippingUnits_LQ.SETRANGE(FilteType_of_Calculation,GetShipmentperCalcTypes_PQ.Type_of_Calculation);
+                  GetShipmentperShippingUnits_LQ.SETRANGE(FilterBasis_of_Calculation,GetShipmentperCalcTypes_PQ.Basis_of_Calculation);
+                  GetShipmentperShippingUnits_LQ.SETRANGE(FilterShipping_Unit,ShippingUnit_P);
+                  GetShipmentperShippingUnits_LQ.OPEN;
+                  CLEAR(TotalWeight_P);
+                  CLEAR(NoOfPackages_P);
+                  CLEAR(TotalVolume_P);
+
+                  WHILE GetShipmentperShippingUnits_LQ.READ DO BEGIN
+                    TotalWeight_P := TotalWeight_P + GetShipmentperShippingUnits_LQ.Sum_Weight;
+                    TotalVolume_P := TotalVolume_P + GetShipmentperShippingUnits_LQ.Sum_Volume;
+                    NoOfPackages_P := NoOfPackages_P + 1;
+
+                    ShippingCost_LT.RESET;
+                    ShippingCost_LT.SETRANGE("Type of Calculation",GetShipmentperShippingUnits_LQ.Type_of_Calculation);
+                    ShippingCost_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_P);
+                    ShippingCost_LT.SETRANGE("Shipping Agent Service Code",ShippingAgentServiceCode_P);
+                    ShippingCost_LT.SETRANGE("Country Code",GetShipmentperShippingUnits_LQ.Ship_to_Country_Region_Code);
+                    ShippingCost_LT.SETFILTER("Weightto/Volumeto/No.ofShUnit" , '>=%1',GetShipmentperShippingUnits_LQ.Count_); // BEDAV FD 31.01.17 Weight --> Count_
+                    ShippingCost_LT.SETRANGE("Currency Code",CurrencyCode_P);
+
+                    FindShippingCosts_L := ShippingCost_LT.FINDFIRST;
+                    IF FindShippingCosts_L THEN BEGIN
+                      FindShippingCosts_P := FindShippingCosts_L;
+                      TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
+                    END;
+                  END;
+                END;
+            END;
+          END;
+
+        //Pro Sendung
+        GetShipmentperCalcTypes_PQ.Basis_of_Calculation :: "Per Shipping":
+          BEGIN
+            CLEAR(TotalWeight_P);
+            CLEAR(NoOfPackages_P);
+            CLEAR(TotalVolume_P);
+
+            TotalWeight_P := TotalWeight_P + GetShipmentperCalcTypes_PQ.Sum_Weight;
+            TotalVolume_P := TotalVolume_P + GetShipmentperCalcTypes_PQ.Sum_Volume;
+            NoOfPackages_P := GetShipmentperCalcTypes_PQ.Count_;
+
+            ShippingCost_LT.RESET;
+            ShippingCost_LT.SETRANGE("Type of Calculation",GetShipmentperCalcTypes_PQ.Type_of_Calculation);
+            ShippingCost_LT.SETRANGE("Shipping Agent Code",ShippingAgentCode_P);
+            ShippingCost_LT.SETRANGE("Shipping Agent Service Code",ShippingAgentServiceCode_P);
+            ShippingCost_LT.SETRANGE("Country Code",GetShipmentperCalcTypes_PQ.Ship_to_Country_Region_Code);
+            CASE GetShipmentperCalcTypes_PQ.Type_of_Calculation OF
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Weight:                   ShippingCost_LT.SETFILTER("Weightto/Volumeto/No.ofShUnit" , '>=%1',GetShipmentperCalcTypes_PQ.Sum_Weight);
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Volume:                   ShippingCost_LT.SETFILTER("Weightto/Volumeto/No.ofShUnit" , '>=%1',GetShipmentperCalcTypes_PQ.Sum_Volume);
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: "No. of Shipping Units":  ERROR(Text001_L);
+            END;
+            ShippingCost_LT.SETRANGE("Currency Code",CurrencyCode_P);
+            FindShippingCosts_L := ShippingCost_LT.FINDFIRST;
+            IF FindShippingCosts_L THEN BEGIN
+              FindShippingCosts_P := FindShippingCosts_L;
+              TotalFreightCost_P := TotalFreightCost_P + ShippingCost_LT.Costs;
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE InsertWhseFreightCost@5079225(WarehouseShipmentNo_P@5079201 : Code[20];NextLineNo_P@5079202 : Integer;Resource_P@5079203 : Code[20];ResourceDescription_P@5079204 : Text[50];Quantity_P@5079205 : Decimal;UnitPrice_P@5079206 : Decimal);
+    VAR
+      WhseAdditionalCosts_LT@5079200 : Record 5079269;
+    BEGIN
+      WhseAdditionalCosts_LT.INIT;
+      WhseAdditionalCosts_LT."Warehouse Shipment No." := WarehouseShipmentNo_P;
+      WhseAdditionalCosts_LT."Line No." := NextLineNo_P;
+      WhseAdditionalCosts_LT.VALIDATE(Resource,Resource_P);
+      IF ResourceDescription_P <> '' THEN
+        WhseAdditionalCosts_LT."Resource Description":= ResourceDescription_P;
+      WhseAdditionalCosts_LT.VALIDATE(Quantity,Quantity_P);
+      WhseAdditionalCosts_LT.VALIDATE("Unit Price",UnitPrice_P);
+      WhseAdditionalCosts_LT."Source Type" := WhseAdditionalCosts_LT."Source Type" ::"From Freight Cost Calculation";
+      WhseAdditionalCosts_LT.INSERT;
+    END;
+
+    LOCAL PROCEDURE GetDescriptions@5079215(LanguageCode_P@5079200 : Code[10];TextParameter1_P@5079210 : Text;TextParameter2_P@5079211 : Text;GetShipmentperCalcTypes_PQ@5079202 : Query 5407551;VAR Description_P@5079203 : Text[50]);
+    VAR
+      Language_LT@5079201 : Record 8;
+      Text001_L@5079209 : TextConst 'DEU=Kosten f. %1 Paket(e) m. Ges.gew. v. %2 kg.';
+      Text002_L@5079208 : TextConst 'DEU=Costs f. %1 pack. with total weight of %2 kg.';
+      Text003_L@5079207 : TextConst 'DEU=Kosten f. %1 Paket(e) m. Ges.Vol. v. %2 mⁿ.';
+      Text004_L@5079206 : TextConst 'DEU=Costs f. %1 pack. with total volum of %2 mⁿ.';
+      Text005_L@5079205 : TextConst 'DEU=Kosten f. %1 Versandeinheit Ges.gew. v. %2 kg.';
+      Text006_L@5079204 : TextConst 'DEU=Costs f. %1 shipping unit with total weight of %2 mⁿ.';
+    BEGIN
+      CASE Language_LT.GetLanguageID(LanguageCode_P) OF
+          1031 :
+            CASE GetShipmentperCalcTypes_PQ.Type_of_Calculation OF
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Weight                      :Description_P := COPYSTR(STRSUBSTNO(Text001_L,TextParameter1_P,TextParameter2_P),1,MAXSTRLEN(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Volume                      :Description_P := COPYSTR(STRSUBSTNO(Text003_L,TextParameter1_P,TextParameter2_P),1,MAXSTRLEN(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: "No. of Shipping Units"     :Description_P := COPYSTR(STRSUBSTNO(Text005_L,TextParameter1_P,TextParameter2_P),1,MAXSTRLEN(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+            END;
+          ELSE BEGIN
+            CASE GetShipmentperCalcTypes_PQ.Type_of_Calculation OF
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Weight                      :Description_P:= COPYSTR(STRSUBSTNO(Text002_L,TextParameter1_P,TextParameter2_P),1,MAXSTRLEN(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: Volume                      :Description_P:= COPYSTR(STRSUBSTNO(Text004_L,TextParameter1_P,TextParameter2_P),1,MAXSTRLEN(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+              GetShipmentperCalcTypes_PQ.Type_of_Calculation :: "No. of Shipping Units"     :Description_P := COPYSTR(STRSUBSTNO(Text006_L,TextParameter1_P,TextParameter2_P),1,MAXSTRLEN(Description_P)); //BEDAV SF 20.02.17 ADD COPYSTR
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE "####other####"@5079217();
+    BEGIN
+    END;
+
+    PROCEDURE IsResourceFreight@5079216(Resource_P@5079200 : Code[20]) : Boolean;
+    VAR
+      Resource_LT@5079201 : Record 156;
+      ShippingAgent_LT@5079202 : Record 291;
+    BEGIN
+      IF NOT Resource_LT.GET(Resource_P) THEN
+        EXIT(FALSE);
+
+      ShippingAgent_LT.RESET;
+      ShippingAgent_LT.SETRANGE("Resource No.",Resource_LT."No.");
+      IF ShippingAgent_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    BEGIN
+    {
+      BEDAV SF 26.02.16 Angelegt
+      BEDAV FD 31.01.17 Ticket #768 Weight --> Count_
+      BEDAV SF 20.02.17 Anp. Fkt. GetDescriptions --> ADD CopyStr
+    }
+    END.
+  }
+}
+

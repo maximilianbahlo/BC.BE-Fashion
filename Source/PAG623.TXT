@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -43,6 +43,9 @@
                                  IF NOT CONFIRM(Text011,FALSE) THEN
                                    EXIT;
 
+                                 // gbedv EA -------------------------------------------------- BEGIN
+                                 CustEntryApplyPostedEntries.SetUnApplySpecificPayment(UnapplySpecificPayment);
+                                 // gbedv EA -------------------------------------------------- END
                                  CustEntryApplyPostedEntries.PostUnApplyCustomer(DtldCustLedgEntry2,DocNo,PostingDate);
                                  PostingDate := 0D;
                                  DocNo := '';
@@ -228,6 +231,8 @@
       Text009@1008 : TextConst 'DEU=Der Ausgleich für diese Posten wurde erfolgreich aufgehoben.;ENU=The entries were successfully unapplied.';
       Text010@1003 : TextConst 'DEU=Es ist kein Ausgleich zum Aufheben vorhanden.;ENU=There is nothing to unapply.';
       Text011@1006 : TextConst 'DEU=Zum Aufheben des Ausgleichs für diese Posten werden Korrekturposten gebucht.\Möchten Sie den Ausgleich der Posten aufheben?;ENU=To unapply these entries, correcting entries will be posted.\Do you want to unapply the entries?';
+      "+++OPplus+++"@5157803 : Integer;
+      UnapplySpecificPayment@5157802 : Boolean;
 
     PROCEDURE SetDtldCustLedgEntry@4(EntryNo@1001 : Integer);
     BEGIN
@@ -250,6 +255,11 @@
         DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
       END;
       DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
+      // gbedv EA -------------------------------------------------- BEGIN
+      DtldCustLedgEntry.SETRANGE("Unapply this Block");
+      IF UnapplySpecificPayment THEN
+        DtldCustLedgEntry.SETRANGE("Unapply this Block",UnapplySpecificPayment);
+      // gbedv EA -------------------------------------------------- END
       DELETEALL;
       IF DtldCustLedgEntry.FINDSET THEN
         REPEAT
@@ -282,7 +292,28 @@
           CustLedgEntryNo));
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetUnapplySpecificPayment@5157803(NewSpecificPayment@5157802 : Boolean);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      UnapplySpecificPayment := NewSpecificPayment;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   14.01.15   Extended Application
+                      - New Function
+      -----------------------------------------------------
+    }
     END.
   }
 }

@@ -1,0 +1,63 @@
+﻿OBJECT Page 99504 Job Profile List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.01.13;
+    Time=10:24:04;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    SourceTable=Table99502;
+    PageType=List;
+    CardPageID=Job Profile Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="No." }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                Width=11;
+                SourceExpr="Parameter I";
+                Visible=FALSE }
+
+    { 10  ;2   ;Field     ;
+                Width=11;
+                SourceExpr="Parameter II";
+                Visible=FALSE }
+
+    { 12  ;2   ;Field     ;
+                Width=11;
+                SourceExpr="Parameter III";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                Width=11;
+                SourceExpr="Parameter IV";
+                Visible=FALSE }
+
+    { 16  ;2   ;Field     ;
+                Width=11;
+                SourceExpr="Parameter V";
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

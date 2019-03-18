@@ -2,16 +2,24 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN10.03,SAL;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Name;
     OnDelete=VAR
                ShippingAgentServices@1000 : Record 5790;
+               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
+               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
+               // Fashion...
+               // BEDAV THK 10.02.16...
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+               // ...BEDAV THK 10.02.16
+               // ...Fashion
                ShippingAgentServices.SETRANGE("Shipping Agent Code",Code);
                ShippingAgentServices.DELETEALL;
              END;
@@ -33,6 +41,16 @@
                                                               ENU=Internet Address] }
     { 4   ;   ;Account No.         ;Text30        ;CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
+    { 5079206;;Resource No.        ;Code10        ;TableRelation=Resource;
+                                                   CaptionML=[DEU=Resourcennr.;
+                                                              ENU=Resource No.];
+                                                   Description=FN }
+    { 5079207;;Interface Type      ;Option        ;CaptionML=[DEU=Schnittstellenart;
+                                                              ENU=Interface Type];
+                                                   OptionCaptionML=[DEU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD";
+                                                                    ENU=" ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD"];
+                                                   OptionString=[ ,DHL Intraship,DPD Cloud,UPS,GLS,Core DPD];
+                                                   Description=FN SAL }
   }
   KEYS
   {
@@ -45,6 +63,12 @@
   {
 
     BEGIN
+    {
+      Fashion SAL
+
+      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
+      BEDAV BSF 31.03.16 - neues Feld "Interface Type"
+    }
     END.
   }
 }

@@ -1,0 +1,310 @@
+﻿OBJECT Page 5232600 Store Manager Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.02.17;
+    Time=09:29:19;
+    Version List=FN10.03;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Filialleiter Rollencenter;
+               ENU=Store Manager Role Center];
+    PageType=RoleCenter;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300018;1 ;ActionGroup;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New] }
+      { 1117300022;2 ;Action    ;
+                      CaptionML=[DEU=Nachsortierbeleg;
+                                 ENU=Replenishment Document];
+                      RunObject=Page 5079363;
+                      Image=NewDocument;
+                      RunPageMode=Create }
+      { 1117300019;2 ;Action    ;
+                      CaptionML=[DEU=Umlagerung;
+                                 ENU=Transfer Order];
+                      RunObject=Page 5740;
+                      Image=NewTransferOrder;
+                      RunPageMode=Create }
+      { 1117300020;2 ;Action    ;
+                      CaptionML=[DEU=Umschichtung;
+                                 ENU=Redistribution Document];
+                      RunObject=Page 5079270;
+                      Image=NewTransferOrder;
+                      RunPageMode=Create }
+      { 1117300021;2 ;Action    ;
+                      CaptionML=[DEU=Preisverwaltung;
+                                 ENU=Price Management];
+                      RunObject=Page 5079252;
+                      Image=NewDocument;
+                      RunPageMode=Create }
+      { 1117300005;1 ;ActionGroup;
+                      CaptionML=[DEU=Aufgaben;
+                                 ENU=Tasks] }
+      { 1117300025;2 ;Action    ;
+                      CaptionML=[DEU=Umschichtung vorbereiten;
+                                 ENU=Prepare Redistribution];
+                      RunObject=Report 5079270;
+                      Image=CalculateShipment }
+      { 1900000006;0 ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 1117300027;1 ;Action    ;
+                      CaptionML=[DEU=Filialbestand und -umsatz;
+                                 ENU=Location Inventory and Sales];
+                      RunObject=Report 5079367 }
+      { 1117300028;1 ;Action    ;
+                      CaptionML=[DEU=Bestand nach Saison und Filiale;
+                                 ENU=Inventory by Season and Location];
+                      RunObject=Report 5079374;
+                      Image=Report }
+      { 1117300029;1 ;Action    ;
+                      CaptionML=[DEU=Renner / Penner (Artikel);
+                                 ENU=Item Flow List];
+                      RunObject=Report 5079361;
+                      Image=Report }
+      { 1117300030;1 ;Action    ;
+                      CaptionML=[DEU=KER nach Lieferant;
+                                 ENU=Vendor KER];
+                      RunObject=Report 5079364 }
+      { 1117300031;1 ;Action    ;
+                      CaptionML=[DEU=KER nach Hauptwarengruppen;
+                                 ENU=KER Main Waregroup];
+                      RunObject=Report 5079363 }
+      { 1900000011;0 ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 5079202 ;1   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen WWS;
+                                 ENU=Control Lines WWS];
+                      RunObject=Page 5232706 }
+      { 1119402005;1 ;Action    ;
+                      CaptionML=[DEU=Filialen;
+                                 ENU=Stores];
+                      RunObject=Page 15 }
+      { 1119402006;1 ;Action    ;
+                      CaptionML=[DEU=Bestellungen;
+                                 ENU=Purchase Orders];
+                      RunObject=Page 9307 }
+      { 1117300002;1 ;Action    ;
+                      CaptionML=[DEU=Nachsortierbelege;
+                                 ENU=Replacement Documents];
+                      RunObject=Page 5079303 }
+      { 1119402008;1 ;Action    ;
+                      CaptionML=[DEU=Umlagerungen;
+                                 ENU=Transfers];
+                      RunObject=Page 5742 }
+      { 1119402011;1 ;Action    ;
+                      CaptionML=[DEU=Umschichtungen;
+                                 ENU=Redistributions];
+                      RunObject=Page 5079276 }
+      { 5079201 ;1   ;Action    ;
+                      CaptionML=[DEU=Filialbenachrichtigungen;
+                                 ENU=Price Management Locations];
+                      RunObject=Page 5232628 }
+      { 1119402009;1 ;Action    ;
+                      CaptionML=[DEU=Druckaufträge;
+                                 ENU=Print Jobs];
+                      RunObject=Page 5079320 }
+      { 1119402010;1 ;Action    ;
+                      CaptionML=[DEU=Preisverwaltung;
+                                 ENU=Price Management];
+                      RunObject=Page 5079251 }
+      { 1117300001;1 ;Action    ;
+                      CaptionML=[DEU=Kampagnen;
+                                 ENU=Campaigns];
+                      RunObject=Page 5087 }
+      { 1117300000;1 ;Action    ;
+                      CaptionML=[DEU=Segmente;
+                                 ENU=Segments];
+                      RunObject=Page 5093;
+                      Image=Segment }
+      { 1117300059;1 ;Action    ;
+                      CaptionML=[DEU=Verkäufer;
+                                 ENU=Salespeople];
+                      RunObject=Page 14;
+                      Image=ExportSalesPerson }
+      { 1900000012;0 ;ActionContainer;
+                      ActionContainerType=ActivityButtons }
+      { 1119402066;1 ;ActionGroup;
+                      CaptionML=[DEU=Stammdaten;
+                                 ENU=Master Datas];
+                      Image=ReferenceData }
+      { 1119402067;2 ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Items];
+                      RunObject=Page 31 }
+      { 1119402069;2 ;Action    ;
+                      CaptionML=[DEU=EANs;
+                                 ENU=EAN List];
+                      RunObject=Page 5079221 }
+      { 1119402070;2 ;Action    ;
+                      CaptionML=[DEU=Abteilungen;
+                                 ENU=Division];
+                      RunObject=Page 5079243 }
+      { 1119402071;2 ;Action    ;
+                      CaptionML=[DEU=Hauptwarengruppen;
+                                 ENU=Main Waregroup];
+                      RunObject=Page 5079282 }
+      { 1119402072;2 ;Action    ;
+                      CaptionML=[DEU=Artikelkategorien;
+                                 ENU=Item Categories];
+                      RunObject=Page 5730 }
+      { 1119402073;2 ;Action    ;
+                      CaptionML=[DEU=Marken;
+                                 ENU=Brands List];
+                      RunObject=Page 5079226 }
+      { 1119402074;2 ;Action    ;
+                      CaptionML=[DEU=Größengänge;
+                                 ENU=Size Runs List];
+                      RunObject=Page 5079205 }
+      { 1119402075;2 ;Action    ;
+                      CaptionML=[DEU=Größen;
+                                 ENU=Size List];
+                      RunObject=Page 5079204 }
+      { 1119402076;2 ;Action    ;
+                      CaptionML=[DEU=Farben;
+                                 ENU=Colours];
+                      RunObject=Page 5079215 }
+      { 1119402077;2 ;Action    ;
+                      CaptionML=[DEU=Preislagen;
+                                 ENU=Price Class];
+                      RunObject=Page 5079240 }
+      { 1119402078;2 ;Action    ;
+                      CaptionML=[DEU=Währung Eckpreise;
+                                 ENU=Rounded Prices List];
+                      RunObject=Page 5079237 }
+      { 1119402079;2 ;Action    ;
+                      CaptionML=[DEU=Verkaufsprämien;
+                                 ENU=Sales Bonus Codes];
+                      RunObject=Page 5079347 }
+      { 1119402080;2 ;Action    ;
+                      CaptionML=[DEU=Etikettentypen;
+                                 ENU=Label Type];
+                      RunObject=Page 5079245 }
+      { 1119402081;2 ;Action    ;
+                      CaptionML=[DEU=Fashion Eigenschaften;
+                                 ENU=Fashion Dimensions];
+                      RunObject=Page 5079387 }
+      { 1119402082;2 ;Action    ;
+                      CaptionML=[DEU=Saisons;
+                                 ENU=Seasons];
+                      RunObject=Page 5079230 }
+      { 1119402083;2 ;Action    ;
+                      CaptionML=[DEU=Lagerorte;
+                                 ENU=Location List];
+                      RunObject=Page 15 }
+      { 1119402084;2 ;Action    ;
+                      CaptionML=[DEU=Lagerortgruppen;
+                                 ENU=Location Group];
+                      RunObject=Page 5232546 }
+      { 1119402085;2 ;Action    ;
+                      CaptionML=[DEU=Verkaufszonen;
+                                 ENU=Sales Zone];
+                      RunObject=Page 5079388 }
+      { 1119402086;2 ;Action    ;
+                      CaptionML=[DEU=Filialgewichtungen;
+                                 ENU=Branch Ranking];
+                      RunObject=Page 5079277 }
+      { 1119402087;2 ;Action    ;
+                      CaptionML=[DEU=Kreditoren;
+                                 ENU=Vendors];
+                      RunObject=Page 27 }
+      { 1119402088;2 ;Action    ;
+                      CaptionML=[DEU=Debitoren;
+                                 ENU=Customers];
+                      RunObject=Page 22 }
+      { 1117300032;1 ;ActionGroup;
+                      CaptionML=[DEU=Gebuchte Belege;
+                                 ENU=Posted Documents];
+                      Image=FiledPosted }
+      { 1117300055;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Wareneingänge;
+                                 ENU=Posted Whse. Receipts];
+                      RunObject=Page 7333;
+                      Image=PostedReceipts }
+      { 1117300056;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Umlag.-Ausgänge;
+                                 ENU=Posted Transfer Shipments];
+                      RunObject=Page 5752 }
+      { 1117300057;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Umlag.-Eingänge;
+                                 ENU=Posted Transfer Receipts];
+                      RunObject=Page 5753 }
+      { 1117300058;2 ;Action    ;
+                      CaptionML=[DEU=Geb. Preisverwaltung;
+                                 ENU=Posted Price Management];
+                      RunObject=Page 5232621 }
+      { 5079209 ;1   ;ActionGroup;
+                      Name=Control Lines;
+                      CaptionML=[DEU=Kontrollzeilen;
+                                 ENU=Control Lines] }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen WWS;
+                                 ENU=Control Lines WWS];
+                      RunObject=Page 5232706 }
+      { 5079207 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen EDI;
+                                 ENU=Control Lines EDI];
+                      RunObject=Page 5232707 }
+      { 5079206 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen POS;
+                                 ENU=Control Lines POS];
+                      RunObject=Page 5232708 }
+      { 5079205 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen IC;
+                                 ENU=Control Lines IC];
+                      RunObject=Page 5232709 }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Kontrollzeilen NAS;
+                                 ENU=Control Lines NAS];
+                      RunObject=Page 5232705 }
+      { 5079203 ;2   ;Action    ;
+                      Name=<Page Control Line Company Setup>;
+                      CaptionML=[DEU=Kontrollzeilen Mandanteneinrichtung;
+                                 ENU=Controll Line Company Setup];
+                      RunObject=Page 5232704;
+                      Image=SetupList }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000008;0;Container;
+                ContainerType=RoleCenterArea }
+
+    { 1900724808;1;Group   }
+
+    { 5079200;2;Part      ;
+                PagePartID=Page5232607;
+                PartType=Page }
+
+    { 1901420308;2;Part   ;
+                PartType=System;
+                SystemPartID=Outlook }
+
+    { 1900724708;1;Group   }
+
+    { 1905989608;2;Part   ;
+                PagePartID=Page9152;
+                PartType=Page }
+
+    { 1901377608;2;Part   ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      #347 BEDAV FL 01.12.16 - Kontrollzeilen
+
+      BEDAV YB 22.02.2017 Ticket  874 - eigene Menügruppe "Kontrollzeilen" eingefügt
+    }
+    END.
+  }
+}
+

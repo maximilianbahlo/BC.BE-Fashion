@@ -1,0 +1,77 @@
+﻿OBJECT Page 5407622 Extended Field List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,MDM4.0.4;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Erweiterte Felder;
+               ENU=Extended Fields];
+    SourceTable=Table2000000041;
+    DataCaptionExpr=TableCaption_G;
+    PageType=List;
+    OnInit=VAR
+             MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+           BEGIN
+             MasterDataToolkit_GC.TestCompany();
+           END;
+
+    OnAfterGetCurrRecord=VAR
+                           AllObjWithCaption_LT@1117300000 : Record 2000000058;
+                         BEGIN
+                           //BEDAV-GH 21.08.15..
+                           TableCaption_G := '';
+                           IF AllObjWithCaption_LT.GET(AllObjWithCaption_LT."Object Type"::Table,TableNo) THEN
+                             TableCaption_G := AllObjWithCaption_LT."Object Caption";
+                           //..BEDAV-GH 21.08.15
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5407625;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407624;1;Group     ;
+                GroupType=Repeater }
+
+    { 5407623;2;Field     ;
+                CaptionML=[DEU=Feldnr.;
+                           ENU=Field No.];
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 5407622;2;Field     ;
+                CaptionML=[DEU=Feldname;
+                           ENU=Field Name];
+                SourceExpr=FieldName;
+                Editable=FALSE }
+
+    { 5407621;2;Field     ;
+                CaptionML=[DEU=Feldbezeichnung;
+                           ENU=Field Caption];
+                SourceExpr="Field Caption" }
+
+    { 5407620;2;Field     ;
+                CaptionML=[DEU=Datentyp;
+                           ENU=Datatype];
+                SourceExpr=Type;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      TableCaption_G@1117300000 : Text;
+
+    BEGIN
+    {
+      WIP SM ,Schulze Sven 2007
+    }
+    END.
+  }
+}
+

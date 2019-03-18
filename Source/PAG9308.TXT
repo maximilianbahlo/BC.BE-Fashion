@@ -2,20 +2,21 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.15052,FN8.02;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Einkaufsrechnungen;
                ENU=Purchase Invoices];
+    Description=FN CardPageID changed;
     SourceTable=Table38;
     SourceTableView=WHERE(Document Type=CONST(Invoice));
     DataCaptionFields=Buy-from Vendor No.;
     PageType=List;
-    CardPageID=Purchase Invoice;
+    CardPageID=Fashion Purchase Invoice;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Rechnung,Buchen,Genehmigung anfordern;
                                 ENU=New,Process,Report,Invoice,Posting,Request Approval];
@@ -318,6 +319,9 @@
                 SourceExpr="Vendor Authorization No.";
                 Visible=FALSE }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Vendor Shipment No." }
+
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
                            ENU=Specifies the postal code of the address.];
@@ -433,8 +437,7 @@
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Einkaufszeilen an.;
                            ENU=Specifies the code of the currency of the amounts on the purchase lines.];
-                SourceExpr="Currency Code";
-                Visible=FALSE }
+                SourceExpr="Currency Code" }
 
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum der Rechnung des Kreditors an.;
@@ -445,44 +448,37 @@
     { 1102601003;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
-                SourceExpr=Status;
-                Visible=FALSE }
+                SourceExpr=Status }
 
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
-                SourceExpr="Payment Terms Code";
-                Visible=FALSE }
+                SourceExpr="Payment Terms Code" }
 
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wann die Rechnung fällig ist.;
                            ENU=Specifies when the invoice is due.];
-                SourceExpr="Due Date";
-                Visible=FALSE }
+                SourceExpr="Due Date" }
 
     { 1102601009;2;Field  ;
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
                            ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
-                SourceExpr="Payment Discount %";
-                Visible=FALSE }
+                SourceExpr="Payment Discount %" }
 
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt an, wie die Zahlung für den Einkaufsbeleg übermittelt werden muss.;
                            ENU=Specifies how payment for the purchase document must be submitted.];
-                SourceExpr="Payment Method Code";
-                Visible=FALSE }
+                SourceExpr="Payment Method Code" }
 
     { 1102601020;2;Field  ;
                 ToolTipML=[DEU=Gibt den Code der Lieferbedingung für diesen Einkauf an.;
                            ENU=Specifies the code that represents the shipment method for this purchase.];
-                SourceExpr="Shipment Method Code";
-                Visible=FALSE }
+                SourceExpr="Shipment Method Code" }
 
     { 1102601025;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der Kreditor die Lieferung der Bestellung an die Lieferadresse vornehmen soll.;
                            ENU=Specifies the date to have the vendor deliver your order to the ship-to address.];
-                SourceExpr="Requested Receipt Date";
-                Visible=FALSE }
+                SourceExpr="Requested Receipt Date" }
 
     { 5   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status von Aufgabenwarteschlangenposten an, die die Buchung von Bestellungen verarbeiten.;
@@ -572,6 +568,9 @@
     END;
 
     BEGIN
+    {
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+    }
     END.
   }
 }

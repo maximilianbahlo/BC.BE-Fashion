@@ -1,0 +1,130 @@
+﻿OBJECT Page 5138679 Colour Position
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Farbposition;
+               ENU=Colour Position];
+    SourceTable=Table5138671;
+    DelayedInsert=Yes;
+    PopulateAllFields=Yes;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1000000000;1 ;ActionGroup;
+                      CaptionML=[DEU=&Position;
+                                 ENU=&Position] }
+      { 1000000001;2 ;Action    ;
+                      CaptionML=[DEU=&Text;
+                                 ENU=&Text];
+                      RunObject=Page 5138681;
+                      RunPageView=SORTING(Item No.,Colour Position,Line No.);
+                      RunPageLink=Item No.=FIELD(Item No.),
+                                  Colour Position=FIELD(Colour Position);
+                      Promoted=Yes;
+                      Image=Text;
+                      PromotedCategory=Process }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300010;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300011;2 ;Action    ;
+                      ShortCutKey=Ctrl+K;
+                      CaptionML=[DEU=Farbpositionen von Model kopieren;
+                                 ENU=Copy colour positions from model];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CopyFromTask;
+                      PromotedCategory=New;
+                      OnAction=VAR
+                                 ColourPos_LT@1117300000 : Record 5138671;
+                                 ColourPos2_LT@1117300001 : Record 5138671;
+                                 ColourPosText_LT@1117300002 : Record 5138673;
+                                 ColourPosText2_LT@1117300003 : Record 5138673;
+                                 Item_LT@1117300005 : Record 27;
+                               BEGIN
+                                 Item_LT.RESET;
+                                 IF PAGE.RUNMODAL(0,Item_LT) = ACTION::LookupOK THEN BEGIN
+                                   IF Item_LT."No." = "Item No." THEN
+                                     ERROR(Text002);
+
+                                   ColourPos_LT.RESET;
+                                   ColourPos_LT.SETRANGE("Item No.",Item_LT."No.");
+                                   IF ColourPos_LT.FIND('-') THEN REPEAT
+                                     ColourPos2_LT := ColourPos_LT;
+                                     ColourPos2_LT."Item No." := "Item No.";
+                                     IF NOT ColourPos2_LT.INSERT THEN
+                                       ColourPos2_LT.MODIFY;
+
+                                     ColourPosText_LT.RESET;
+                                     ColourPosText_LT.SETRANGE("Item No.",ColourPos_LT."Item No.");
+                                     ColourPosText_LT.SETRANGE("Colour Position",ColourPos_LT."Colour Position");
+                                     IF ColourPosText_LT.FIND('-') THEN REPEAT
+                                       ColourPosText2_LT := ColourPosText_LT;
+                                       ColourPosText2_LT."Item No." := ColourPos2_LT."Item No.";
+                                       IF NOT ColourPosText2_LT.INSERT THEN
+                                         ColourPosText2_LT.MODIFY;
+                                     UNTIL ColourPosText_LT.NEXT = 0;
+                                   UNTIL ColourPos_LT.NEXT = 0;
+                                 END ELSE
+                                   ERROR(Text001);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Colour Position" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1140000;2;Field     ;
+                SourceExpr=Material }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="No. of Textlines" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Text001@1117300001 : TextConst 'DEU=Abbruch auf Benutzerwunsch.;ENU=Canceled by user.';
+      Text002@1117300000 : TextConst 'DEU=Sie können nicht die Farbpositionen des Artikels in sich selbst kopieren.;ENU=You can not copy colour positions from item to itsself.';
+
+    BEGIN
+    {
+      BEDAV FD 17.03.16 Actions überarbeitet
+    }
+    END.
+  }
+}
+

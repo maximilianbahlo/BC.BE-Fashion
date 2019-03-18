@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -31,6 +31,13 @@
     { 4   ;   ;Analysis View Name  ;Code10        ;TableRelation="Analysis View";
                                                    CaptionML=[DEU=Analyseansichtsname;
                                                               ENU=Analysis View Name] }
+    { 5157882;;Assets/Liab. Calc. Type;Option     ;CaptionML=[DEU=Aktiv/Passiv Berechnungsart;
+                                                              ENU=Assets/Liab. Calc. Type];
+                                                   OptionCaptionML=[DEU=" ,Ende Geschäftsjahr,Max. Datum,Wert";
+                                                                    ENU=" ,End of fiscal year,Max. date,Value"];
+                                                   OptionString=[ ,EOFY,MaxDate,Value];
+                                                   BlankZero=Yes;
+                                                   Description=TAX }
   }
   KEYS
   {
@@ -54,6 +61,16 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - New Field added
+      -----------------------------------------------------
+    }
     END.
   }
 }

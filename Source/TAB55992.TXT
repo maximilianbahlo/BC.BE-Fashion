@@ -1,0 +1,52 @@
+﻿OBJECT Table 55992 Standardmodule
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.01.09;
+    Time=20:18:35;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page55992;
+    DrillDownPageID=Page55992;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Unternummer         ;Integer       ;Editable=No }
+    { 2   ;   ;Funktionsbereich    ;Text50        ;Editable=No }
+    { 3   ;   ;Modul               ;Text50        ;Editable=No }
+    { 4   ;   ;Filial              ;Boolean        }
+    { 5   ;   ;Preis               ;Decimal       ;OnValidate=BEGIN
+                                                                Betrag:=Preis*Anzahl;
+                                                                MODIFY;
+                                                              END;
+                                                               }
+    { 6   ;   ;Benötigt            ;Boolean        }
+    { 7   ;   ;Anzahl              ;Decimal       ;OnValidate=BEGIN
+                                                                Betrag:=Anzahl*Preis;
+                                                                MODIFY;
+                                                              END;
+                                                               }
+    { 8   ;   ;Betrag              ;Decimal       ;DecimalPlaces=2:2;
+                                                   Editable=No }
+    { 9   ;   ;Projekt             ;Code20        ;Editable=No }
+    { 10  ;   ;Granulenummer       ;Integer       ;Editable=No }
+    { 11  ;   ;Lizenziert          ;Boolean        }
+  }
+  KEYS
+  {
+    {    ;Projekt,Granulenummer,Unternummer       ;Clustered=Yes }
+    {    ;Benötigt                                ;SumIndexFields=Betrag }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

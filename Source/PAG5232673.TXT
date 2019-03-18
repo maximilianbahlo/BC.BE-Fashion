@@ -1,0 +1,56 @@
+﻿OBJECT Page 5232673 Quality Check Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Qualitätskontrolleinrichtung;
+               ENU=Quality Check Setup];
+    SourceTable=Table5407592;
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 5079205;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079207;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Create QS Document by Whs.Rece" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Quality Check Document Nos." }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Quality Check Doc.PostingGroup" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Disable Quality CheckDoc.Appr." }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

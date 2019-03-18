@@ -1,0 +1,75 @@
+﻿OBJECT Table 5407728 Factories Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.17;
+    Time=15:21:10;
+    Version List=FN;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Werke zugeordnet;
+               ENU=Factories assigned];
+    LookupPageID=Page5407793;
+    DrillDownPageID=Page5407793;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Factory No.         ;Code20        ;TableRelation=Vendor WHERE (Vendor Type=CONST(Factory));
+                                                   OnValidate=VAR
+                                                                Factory_LT@5079200 : Record 23;
+                                                              BEGIN
+                                                                Certified := FALSE;
+                                                                IF Factory_LT.GET("Factory No.") THEN
+                                                                  Certified := Factory_LT."Factory Certified";
+                                                              END;
+
+                                                   CaptionML=[DEU=Werknr.;
+                                                              ENU=Factory No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Factory Name        ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Factory No.)));
+                                                   CaptionML=[DEU=Werkname;
+                                                              ENU=Factory Name];
+                                                   Editable=No }
+    { 4   ;   ;Certified           ;Boolean       ;CaptionML=[DEU=Zertifiziert;
+                                                              ENU=Certified] }
+    { 5   ;   ;Vendor Name         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Vendor.Name WHERE (No.=FIELD(Vendor No.)));
+                                                   CaptionML=[DEU=Kreditorenname;
+                                                              ENU=Vendor Name];
+                                                   Editable=No }
+    { 6   ;   ;Default             ;Boolean       ;CaptionML=[DEU=Standard;
+                                                              ENU=Default] }
+  }
+  KEYS
+  {
+    {    ;Vendor No.,Factory No.                  ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Factory No.                             ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;DropDown            ;Factory No.,Factory Name,Vendor No.      }
+  }
+  CODE
+  {
+    VAR
+      Text001_G@5079200 : TextConst 'DEU=Umbenennen nicht erlaubt!;ENU=Rename not allowed!';
+
+    BEGIN
+    {
+      beterna FD 09.03.17  - #867 New object
+    }
+    END.
+  }
+}
+

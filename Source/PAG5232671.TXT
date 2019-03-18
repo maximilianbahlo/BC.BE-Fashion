@@ -1,0 +1,424 @@
+﻿OBJECT Page 5232671 Quality Check
+{
+  OBJECT-PROPERTIES
+  {
+    Date=09.03.17;
+    Time=15:48:16;
+    Version List=FN9.03,QS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Qualitätskontrolle;
+               ENU=Quality Check];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407590;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 5079224 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079266 ;1   ;Action    ;
+                      CaptionML=[DEU=Be&merkungen;
+                                 ENU=Co&mments];
+                      RunObject=Page 5232680;
+                      RunPageLink=No.=FIELD(No.),
+                                  Document Line No.=CONST(0);
+                      Promoted=Yes;
+                      Image=ViewComments;
+                      PromotedCategory=Process }
+      { 5079219 ;1   ;Action    ;
+                      CaptionML=[DEU=QS Freigeben;
+                                 ENU=Release];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseShipment;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 WhseReceiptQualityMgt_LC@5079200 : Codeunit 5079235;
+                                 Text001_L@5079201 : TextConst 'DEU=Wollen Sie wirklich die Freigabe für Qualitätskontrolle %1 erteilen?;ENU=Do you really want to release quality check %1?';
+                               BEGIN
+                                 CLEAR(WhseReceiptQualityMgt_LC);
+                                 IF CONFIRM(Text001_L,FALSE,"No.") THEN
+                                   WhseReceiptQualityMgt_LC.ReleaseQualityCheckDocument(Rec);
+                               END;
+                                }
+      { 5079218 ;1   ;Action    ;
+                      CaptionML=[DEU=QS Beenden;
+                                 ENU=Finish];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ReleaseDoc;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@5079200 : TextConst 'DEU=Wollen Sie Qualitätskontrolle %1 wirklich abschließen?;ENU=Do you really want to finish Quality Control %1?';
+                                 WhseReceiptQualityMgt_LC@5079201 : Codeunit 5079235;
+                               BEGIN
+                                 CLEAR(WhseReceiptQualityMgt_LC);
+                                 IF CONFIRM(Text001_L,FALSE,"No.") THEN
+                                   WhseReceiptQualityMgt_LC.FinishQualityCheckDocument(Rec);
+                               END;
+                                }
+      { 5079213 ;1   ;Action    ;
+                      Name=ResetStatus;
+                      CaptionML=[DEU=Status zurücksetzen;
+                                 ENU=Reset Status];
+                      Image=ResetStatus;
+                      OnAction=VAR
+                                 Text001_L@5079200 : TextConst 'DEU=Wollen Sie wirklich die Freigabe für Qualitätskontrolle %1 erteilen?;ENU=Do you really want to release quality check %1?';
+                                 WhseReceiptQualityMgt_LC@5079201 : Codeunit 5079235;
+                               BEGIN
+                                 VALIDATE(Finished,FALSE);
+                                 MODIFY;
+
+                                 CLEAR(WhseReceiptQualityMgt_LC);
+                                 WhseReceiptQualityMgt_LC.ResetQualityCheckDocument(Rec);
+
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5079247 ;1   ;ActionGroup;
+                      Name=Umlagerung }
+      { 5079244 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=Restmengen (QS) umlagern;
+                                 ENU=Transfer Outstanding Qty (QM)];
+                      Image=TransferOrder;
+                      OnAction=VAR
+                                 WhseReceiptQualityMgt_LC@5079200 : Codeunit 5079235;
+                               BEGIN
+                                 CLEAR(WhseReceiptQualityMgt_LC);
+                                 WhseReceiptQualityMgt_LC.CallCreateTransferOrderFromQC(Rec);
+                               END;
+                                }
+      { 5079237 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079233 ;1   ;Action    ;
+                      CaptionML=[DEU=&Externe Dokumente;
+                                 ENU=&External Documents];
+                      Promoted=Yes;
+                      Image=ExternalDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecordRef_LRR@5079201 : RecordRef;
+                                 FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+                               BEGIN
+                                 // Fashion FDOC ...
+                                 RecordRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecordRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+      { 5079234 ;1   ;Action    ;
+                      CaptionML=[DEU=Wertposten;
+                                 ENU=Value Entries];
+                      RunObject=Page 5802;
+                      RunPageLink=Document No.=FIELD(No.);
+                      Image=History }
+      { 5079226 ;1   ;Action    ;
+                      CaptionML=[DEU=Modell Karte;
+                                 ENU=Model Card];
+                      RunObject=Page 5138671;
+                      RunPageLink=No.=FIELD(Item No.);
+                      Image=Item }
+      { 5079259 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Belege;
+                                 ENU=Documents];
+                      Image=Documents }
+      { 5079258 ;2   ;Action    ;
+                      CaptionML=[DEU=Umlagerungsaufträge;
+                                 ENU=Transfer Orders];
+                      RunObject=Page 5742;
+                      RunPageLink=Source Type=CONST(5407591),
+                                  Source No.=FIELD(No.);
+                      Image=TransferOrder }
+      { 5079256 ;2   ;Action    ;
+                      CaptionML=[DEU=&Geb. Umlag.-Ausgänge;
+                                 ENU=S&hipments];
+                      RunObject=Page 5752;
+                      RunPageLink=Source Type=CONST(5407591),
+                                  Source No.=FIELD(No.);
+                      Image=Shipment }
+      { 5079257 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. &Umlag.-Eingänge;
+                                 ENU=Re&ceipts];
+                      RunObject=Page 5753;
+                      RunPageLink=Source Type=CONST(5407591),
+                                  Source No.=FIELD(No.);
+                      Image=PostedReceipts }
+      { 5079260 ;2   ;Action    ;
+                      CaptionML=[DEU=Geb. Wareneingang;
+                                 ENU=Posted Whse. Receipt];
+                      RunObject=Page 7333;
+                      RunPageLink=No.=FIELD(Posted Whse. Receipt No.);
+                      Image=PostedReceipts }
+      { 5079239 ;0   ;ActionContainer;
+                      ActionContainerType=Reports }
+      { 5079238 ;1   ;Action    ;
+                      Name=QSReport;
+                      CaptionML=[DEU=QS Bericht;
+                                 ENU=QS Report];
+                      Image=PrintReport;
+                      OnAction=VAR
+                                 QualityCheckLine_LT@5079200 : Record 5407591;
+                                 QualityCheckReport_LR@5079201 : Report 5079301;
+                               BEGIN
+                                 QualityCheckLine_LT.RESET;
+                                 QualityCheckLine_LT.SETRANGE("Document No.","No.");
+                                 CLEAR(QualityCheckReport_LR);
+                                 QualityCheckReport_LR.SETTABLEVIEW(QualityCheckLine_LT);
+                                 QualityCheckReport_LR.RUNMODAL;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079255;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079254;1;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079253;2;Group     ;
+                GroupType=Group }
+
+    { 5079252;3;Field     ;
+                SourceExpr="No.";
+                Importance=Promoted;
+                OnAssistEdit=BEGIN
+                               IF AssistEdit() THEN
+                                 CurrPage.UPDATE;
+                             END;
+                              }
+
+    { 5079251;3;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 5079250;3;Field     ;
+                SourceExpr="Item Description";
+                Importance=Promoted }
+
+    { 5079249;3;Field     ;
+                SourceExpr="First Shipment Date";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079246;3;Field     ;
+                SourceExpr="Pre Measured";
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 5079245;3;Field     ;
+                SourceExpr="Pre Measured by Code";
+                Importance=Additional;
+                Visible=FALSE }
+
+    { 5079243;2;Group     ;
+                GroupType=Group }
+
+    { 5079242;3;Field     ;
+                SourceExpr="Creation Date";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079241;3;Field     ;
+                SourceExpr="Creation Time";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079240;3;Field     ;
+                SourceExpr="Created By User";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079236;3;Field     ;
+                Name=QM Released (Yes/No)2;
+                SourceExpr="QM Released (Yes/No)";
+                Importance=Promoted;
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079248;3;Field     ;
+                SourceExpr="Transfer Order QM Qty. Created";
+                Editable=false }
+
+    { 5079235;3;Field     ;
+                SourceExpr=Finished;
+                Editable=FALSE }
+
+    { 5079232;3;Field     ;
+                SourceExpr="Tech. Status Comment" }
+
+    { 5079262;3;Field     ;
+                SourceExpr="Quality Check Rating" }
+
+    { 5079264;3;Field     ;
+                SourceExpr="Quality Check Rating Descr." }
+
+    { 5079267;3;Field     ;
+                SourceExpr="Comments Exists" }
+
+    { 5079231;1;Part      ;
+                Name=QualityCheckSubpage;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5232672;
+                PartType=Page }
+
+    { 5079202;1;Part      ;
+                CaptionML=DEU=Zeilenkritieren;
+                SubPageLink=Source Type=CONST(5407591),
+                            Source No.=FIELD(Document No.),
+                            Source Line No.=FIELD(Line No.);
+                PagePartID=Page5232677;
+                ProviderID=5079231;
+                PartType=Page }
+
+    { 5079230;1;Group     ;
+                CaptionML=[DEU=Bestellung;
+                           ENU=Order];
+                GroupType=Group }
+
+    { 5079229;2;Group     ;
+                GroupType=Group }
+
+    { 5079228;3;Field     ;
+                SourceExpr="Order No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5079227;3;Field     ;
+                SourceExpr="Whse. Receipt No.";
+                Editable=FALSE }
+
+    { 5079225;3;Field     ;
+                SourceExpr="QM Location Code";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079223;3;Field     ;
+                SourceExpr="Target Location";
+                Editable=false }
+
+    { 5079222;2;Group     ;
+                GroupType=Group }
+
+    { 5079221;3;Field     ;
+                SourceExpr="Buy-from Vendor No.";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079220;3;Field     ;
+                SourceExpr="Vendor Name";
+                Importance=Promoted }
+
+    { 5079268;3;Field     ;
+                SourceExpr="Agency No.";
+                Editable=FALSE }
+
+    { 5079269;3;Field     ;
+                SourceExpr="Agency Name" }
+
+    { 5079217;3;Field     ;
+                SourceExpr="Factory No.";
+                Importance=Additional;
+                Editable=FALSE }
+
+    { 5079216;3;Field     ;
+                SourceExpr="Factory Name";
+                Importance=Promoted }
+
+    { 5079215;1;Group     ;
+                Name=Status;
+                CaptionML=[DEU=Status;
+                           ENU=Status];
+                GroupType=Group }
+
+    { 5079214;2;Field     ;
+                SourceExpr="At least one piece is blocked";
+                Visible=FALSE }
+
+    { 5079212;2;Field     ;
+                SourceExpr="QM Released (Yes/No)";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr="QM Released Date";
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="QM Released User";
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Finishing Date";
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Finishing Time";
+                Editable=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Finished by User";
+                Editable=FALSE }
+
+    { 5079206;2;Field     ;
+                Name=Finished2;
+                SourceExpr=Finished;
+                Editable=FALSE }
+
+    { 5079265;2;Field     ;
+                SourceExpr="Total Qty. Received" }
+
+    { 5079263;2;Field     ;
+                SourceExpr="Quality Check Qty." }
+
+    { 5079205;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079204;1;Part      ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079203;1;Part      ;
+                CaptionML=DEU=Artikelfarben;
+                SubPageLink=Item No.=FIELD(Item No.);
+                PagePartID=Page5232579;
+                PartType=Page }
+
+    { 5079261;1;Part      ;
+                SubPageLink=Item No.=FIELD(Item No.);
+                PagePartID=Page5232581;
+                Editable=FALSE;
+                PartType=Page }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      TExt001_L@5079200 : Text;
+
+    BEGIN
+    {
+      beterna FD 09.03.17  - #867 Agenturverwaltung
+    }
+    END.
+  }
+}
+

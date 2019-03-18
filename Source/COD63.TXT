@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.15052,FN8.02;
   }
   PROPERTIES
   {
@@ -15,6 +15,7 @@
             TESTFIELD("Return Qty. Received",0);
             CALCFIELDS("Reserved Qty. (Base)");
             TESTFIELD("Reserved Qty. (Base)",0);
+            TESTFIELD("Variant Code");  // Fashion BEDAV USC 27.07.15
             IF "Purch. Order Line No." <> 0 THEN
               ERROR(
                 Text000,
@@ -26,13 +27,18 @@
             SalesHeader.GET("Document Type","Document No.");
             SalesHeader.TESTFIELD(Status,SalesHeader.Status::Open);
             FromBOMComp.SETRANGE("Parent Item No.","No.");
+            FromBOMComp.SETRANGE("Parent Variant Code","Variant Code");  // BEDAV USC 13.07.16
             NoOfBOMComp := FromBOMComp.COUNT;
             IF NoOfBOMComp = 0 THEN
               ERROR(
                 Text001,
                 "No.");
 
-            Selection := STRMENU(Text004,2);
+            // Fashion BEDAV USC 27.07.15... nur Stückliste erlauben und keine Abfrage
+            Selection :=1;
+            //STATT:
+            //Selection := STRMENU(Text004,2);
+            // ...Fashion BEDAV USC 27.07.15
             IF Selection = 0 THEN
               EXIT;
 
@@ -40,9 +46,12 @@
               ToSalesLine := Rec;
               FromBOMComp.SETRANGE(Type,FromBOMComp.Type::Item);
               FromBOMComp.SETFILTER("No.",'<>%1','');
+              FromBOMComp.SETRANGE("Parent Variant Code","Variant Code");  // Fashion BEDAV USC 27.07.15
               IF FromBOMComp.FINDSET THEN
                 REPEAT
                   FromBOMComp.TESTFIELD(Type,FromBOMComp.Type::Item);
+                  FromBOMComp.TESTFIELD("Variant Code");  // Fashion BEDAV USC 27.07.15 Komponente muss Varianten genau gepflegt sein!
+
                   Item.GET(FromBOMComp."No.");
                   ToSalesLine."Line No." := 0;
                   ToSalesLine."No." := FromBOMComp."No.";
@@ -72,6 +81,11 @@
               TransferExtendedText.InsertSalesExtText(ToSalesLine);
 
             ExplodeBOMCompLines(Rec);
+
+            // Fashion BEDAV USC 27.07.15...Am Ende angelegte Zeile löschen, da diese nur die "Vorlage" war
+            GET("Document Type","Document No.","Line No.");
+            DELETE(TRUE);
+            // ...Fashion BEDAV USC 27.07.15
           END;
 
   }
@@ -126,6 +140,7 @@
 
         FromBOMComp.RESET;
         FromBOMComp.SETRANGE("Parent Item No.","No.");
+        FromBOMComp.SETRANGE("Parent Variant Code","Variant Code");  // BEDAV USC 13.07.16
         FromBOMComp.FINDSET;
         REPEAT
           ToSalesLine.INIT;
@@ -169,6 +184,10 @@
             IF NOT ItemTranslation.GET(FromBOMComp."No.",FromBOMComp."Variant Code",SalesHeader."Language Code") THEN
               ToSalesLine.Description := FromBOMComp.Description;
 
+          // Fashion BEDAV USC 27.07.15...
+          IF SalesLine."Line Discount %" <> 0 THEN
+            ToSalesLine.VALIDATE("Line Discount %",SalesLine."Line Discount %");
+          // ...Fashion BEDAV USC 27.07.15
           ToSalesLine."BOM Item No." := BOMItemNo;
           ToSalesLine.INSERT;
 
@@ -195,6 +214,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 27.07.15 diverse Anpassungen für Fashion-Felder (aus BrandsFashion ⁿbernommen)
+      BEDAV USC 13.07.16 fehlenden Variantenfilter eingebaut (Ticket 722)
+    }
     END.
   }
 }

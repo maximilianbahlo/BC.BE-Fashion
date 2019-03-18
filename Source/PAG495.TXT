@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -275,6 +275,9 @@
                            ENU=Specifies the maximum allowed amount that the payment or refund can differ from the amount on the invoice or credit memo.];
                 ApplicationArea=#Suite;
                 SourceExpr="Max. Payment Tolerance Amount" }
+
+    { 1000000000;2;Field  ;
+                SourceExpr="ECB Import" }
 
     { 1907140501;1;Group  ;
                 CaptionML=[DEU=Rundung;

@@ -1,0 +1,128 @@
+﻿OBJECT Page 5407515 Scanpage Pack. Statistic Det.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,Scan;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Scanpage Paket Statistik Details;
+               ENU=Scanpage Pack. Statistic Det.];
+    SourceTable=Table5079416;
+    PageType=Worksheet;
+    OnFindRecord=VAR
+                   Found_L@1119402000 : Boolean;
+                 BEGIN
+                   PackageLine_GTT.COPY(Rec);
+                   Found_L := PackageLine_GTT.FIND(Which);
+                   Rec := PackageLine_GTT;
+                   EXIT(Found_L);
+                 END;
+
+    OnNextRecord=VAR
+                   ResultSteps_L@1119402000 : Integer;
+                 BEGIN
+                   PackageLine_GTT.COPY(Rec);
+                   ResultSteps_L := PackageLine_GTT.NEXT(Steps);
+                   Rec := PackageLine_GTT;
+                   EXIT(ResultSteps_L);
+                 END;
+
+    OnAfterGetRecord=BEGIN
+                       CALCFIELDS("Colour Description");
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                GroupType=Group }
+
+    { 1119402012;2;Field  ;
+                Name=InputWS_N;
+                CaptionML=[DEU=Paketnr.;
+                           ENU=Package No.];
+                SourceExpr=PackageHeader_GT."No.";
+                TableRelation="Package Header";
+                Editable=FALSE }
+
+    { 1119402001;1;Group  ;
+                GroupType=Repeater }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item No." }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Item No. 2" }
+
+    { 1119402015;2;Field  ;
+                Name=Colour;
+                CaptionML=[DEU=Farbe;
+                           ENU=Colour];
+                SourceExpr=Colour + '  ' + "Colour Description" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Size Run";
+                Visible=FALSE }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Size }
+
+    { 1119402004;2;Field  ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 1119402010;2;Field  ;
+                CaptionML=[DEU=Menge;
+                           ENU=Quantity];
+                DecimalPlaces=0:2;
+                SourceExpr=Quantity }
+
+  }
+  CODE
+  {
+    VAR
+      PackageHeader_GT@5079201 : Record 5079415;
+      PackageLine_GTT@5079200 : TEMPORARY Record 5079416;
+
+    PROCEDURE SetPackageHeader@1119402000(PackageHeader_PT@1119402000 : Record 5079415);
+    BEGIN
+      PackageHeader_GT := PackageHeader_PT;
+    END;
+
+    PROCEDURE CreateLines@1119402002(PackageHeader_PT@1119402000 : Record 5079415);
+    VAR
+      PackageLine_LT@1119402001 : Record 5079416;
+    BEGIN
+      //Menge pro EAN addieren
+      PackageLine_LT.RESET;
+      PackageLine_LT.SETRANGE("Document No.",PackageHeader_PT."No.");
+      IF PackageLine_LT.FIND('-') THEN BEGIN
+        REPEAT
+          PackageLine_GTT.RESET;
+          PackageLine_GTT.SETRANGE("Document No.",PackageLine_LT."Document No.");
+          PackageLine_GTT.SETRANGE("EAN-Code",PackageLine_LT."EAN-Code");
+          IF NOT PackageLine_GTT.FINDFIRST THEN BEGIN
+            PackageLine_GTT.INIT;
+            PackageLine_GTT.TRANSFERFIELDS(PackageLine_LT);
+            PackageLine_GTT.Quantity := 0;
+            PackageLine_GTT.INSERT;
+          END;
+
+          PackageLine_GTT.Quantity := PackageLine_GTT.Quantity + PackageLine_LT.Quantity;
+          PackageLine_GTT.MODIFY;
+        UNTIL PackageLine_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+
