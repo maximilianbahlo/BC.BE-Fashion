@@ -1,0 +1,619 @@
+﻿OBJECT Table 5138692 Admeas. Prod. Development
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               // beterna FD 21.06.17...
+               IF "No." = '' THEN
+                 NoSeriesMgt_GC.InitSeries(GetNoSeriesCode,xRec."No. Series",0D,"No.","No. Series");
+
+               "Creation Date/Time" := CURRENTDATETIME;
+               "Created by User" := USERID;
+               // ...beterna FD 21.06.17
+             END;
+
+    OnModify=BEGIN
+               // beterna FD 21.06.17...
+               "Last Date/Time Modified" := CURRENTDATETIME;
+               "Last Modified by User" := USERID;
+               // ...beterna FD 21.06.17
+             END;
+
+    OnDelete=VAR
+               AdmScaleProdDevLine_LT@1119402001 : Record 5138693;
+               AdmScaleProdText_LT@1119402000 : Record 5138694;
+               AdmScaleProdRecHeader_LT@5079200 : Record 5407729;
+             BEGIN
+               AdmScaleProdDevLine_LT.RESET;
+               AdmScaleProdDevLine_LT.SETRANGE("Document No.","No.");  // beterna FD 21.06.17
+               IF NOT AdmScaleProdDevLine_LT.ISEMPTY THEN  // beterna FD 21.06.17
+                 AdmScaleProdDevLine_LT.DELETEALL;
+
+               AdmScaleProdText_LT.RESET;
+               AdmScaleProdText_LT.SETRANGE("Document No.","No.");  // beterna FD 21.06.17
+               IF NOT AdmScaleProdText_LT.ISEMPTY THEN  // beterna FD 21.06.17
+                 AdmScaleProdText_LT.DELETEALL;
+
+               // beterna FD 21.06.17...
+               AdmScaleProdRecHeader_LT.RESET;
+               AdmScaleProdRecHeader_LT.SETRANGE("Admeas. Prod. Dev. Doc. No.","No.");
+               IF NOT AdmScaleProdRecHeader_LT.ISEMPTY THEN
+                 AdmScaleProdRecHeader_LT.DELETEALL(TRUE);
+               // ...beterna FD 21.06.17
+             END;
+
+    OnRename=VAR
+               Text001_L@1119402000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Maßtabelle Produktentwicklung;
+               ENU=Admeas. Prod. Development];
+    LookupPageID=Page5138694;
+    DrillDownPageID=Page5138694;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                Item_LT@1119402000 : Record 27;
+                                                              BEGIN
+                                                                IF Item_LT.GET("Item No.") THEN
+                                                                  Description := Item_LT.Description;
+                                                              END;
+
+                                                   CaptionML=[DEU=Modellnr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengang;
+                                                              ENU=Size Run] }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Template Name       ;Code10        ;TableRelation="Admeasurement Template"."Template Name" WHERE (Gradin Size Run=FIELD(Size Run));
+                                                   OnValidate=BEGIN
+                                                                TransferTemplate(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Maßtabellenvorlage;
+                                                              ENU=Template Name];
+                                                   Editable=No }
+    { 5   ;   ;Template Description;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template".Description WHERE (Template Name=FIELD(Template Name)));
+                                                   CaptionML=[DEU=Vorlage Beschreibung;
+                                                              ENU=Template Description];
+                                                   Editable=No }
+    { 6   ;   ;Gradin Size Run     ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Admeasurement Template"."Gradin Size Run" WHERE (Template Name=FIELD(Template Name)));
+                                                   TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Graduierung Größengang;
+                                                              ENU=Gradin Size Run];
+                                                   Editable=No }
+    { 7   ;   ;Gradin Reference Size;Code10       ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Gradin Size Run));
+                                                   OnValidate=BEGIN
+                                                                // beterna FD 21.06.17...
+                                                                TESTFIELD("Gradin Reference Size");
+                                                                UpdateOverwatch(Rec);
+                                                                // ...beterna FD 21.06.17
+                                                              END;
+
+                                                   CaptionML=[DEU=Graduierung Referenzgröße;
+                                                              ENU=Gradin Reference Size] }
+    { 8   ;   ;Template Column Header;Code10      ;TableRelation="Admeas. Column Template".Code;
+                                                   OnValidate=BEGIN
+                                                                SetTemplateColumn(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Spaltenüberschriftenvorlage;
+                                                              ENU=Template Column Header];
+                                                   Editable=No }
+    { 9   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Offen,Freigegeben;
+                                                                    ENU=Open,Released];
+                                                   OptionString=Open,Released;
+                                                   Editable=No }
+    { 10  ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                // beterna FD 21.06.17...
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  NoSeriesMgt_GC.TestManual(GetNoSeriesCode);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                                // ...beterna FD 21.06.17
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Description=beterna FD 21.06.17 }
+    { 11  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Description=beterna FD 21.06.17 }
+    { 12  ;   ;Admeasurement Scale No.;Code20     ;TableRelation="Admeasurement Scale".No. WHERE (Item No.=FIELD(Item No.),
+                                                                                                  Size Run=FIELD(Size Run));
+                                                   OnValidate=VAR
+                                                                AdmScale_LT@73100 : Record 5138689;
+                                                                AdmTempl_LT@73102 : Record 5138697;
+                                                                AdmTemplColumnHead_LT@73101 : Record 5138695;
+                                                                Text001_L@73103 : TextConst 'DEU=%1 %2 ist bereits mit %3 verknüpft.\Bitte legen Sie eine neue %4 an.';
+                                                              BEGIN
+                                                                // beterna FD 21.06.17...
+                                                                IF ("Admeasurement Scale No." <> xRec."Admeasurement Scale No.") AND
+                                                                   (xRec."Admeasurement Scale No." <> '')
+                                                                THEN
+                                                                  ERROR(Text001_L,TABLECAPTION,"No.",xRec."Admeasurement Scale No.",TABLECAPTION);
+
+                                                                AdmScale_LT.GET("Admeasurement Scale No.");
+                                                                AdmScale_LT.TESTFIELD("Template Name");
+                                                                AdmTempl_LT.GET(AdmScale_LT."Template Name");
+                                                                //AdmTempl_LT.TESTFIELD(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                                                                //AdmTemplColumnHead_LT.GET(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+                                                                "Gradin Reference Size" := AdmTempl_LT."Gradin Reference Size";
+                                                                VALIDATE("Template Column Header",AdmTempl_LT."Template Column Header");
+                                                                VALIDATE("Template Name",AdmScale_LT."Template Name");
+                                                                // ...beterna FD 21.06.17
+                                                              END;
+
+                                                   CaptionML=[DEU=Maßtabellennr.;
+                                                              ENU=Admeasurement Scale No.];
+                                                   Description=beterna FD 21.06.17 }
+    { 13  ;   ;Last Date/Time Modified;DateTime   ;CaptionML=[DEU=Letzte Änderung am/um;
+                                                              ENU=Last Date/Time Modified];
+                                                   Description=beterna FD 21.06.17 }
+    { 14  ;   ;Last Modified by User;Code50       ;CaptionML=[DEU=Letzte Änderung durch Benutzer;
+                                                              ENU=Last Modified by User];
+                                                   Description=beterna FD 21.06.17 }
+    { 15  ;   ;Creation Date/Time  ;DateTime      ;CaptionML=[DEU=Errichtet am/um;
+                                                              ENU=Creation Date/Time];
+                                                   Description=beterna FD 21.06.17 }
+    { 16  ;   ;Created by User     ;Code50        ;CaptionML=[DEU=Errichtet durch Benutzer;
+                                                              ENU=Created by User];
+                                                   Description=beterna FD 21.06.17 }
+    { 17  ;   ;No. of Recordings   ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Admeas. Prod. Recording Header" WHERE (Admeas. Prod. Dev. Doc. No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Erfassungen;
+                                                              ENU=No. of Recordings];
+                                                   Description=beterna FD 22.06.17;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Item No.,Size Run                       ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Es gibt schon Maßtabellenzeilen. Wollen Sie die bestehenden löschen und durch die Vorlage ersetzen?;ENU=Admeasurement Scale Lines already exist. Do you want to delete and replace them by the template?';
+      PDMSetup_GT@5079200 : Record 5138661;
+      NoSeriesMgt_GC@5079201 : Codeunit 396;
+      Text002_G@5079202 : TextConst 'DEU=%1 %2 kann nicht freigegeben werden, da noch offene Erfassungen bestehen.;ENU=%1 %2 cannot be released, because of existing open recordings.';
+
+    PROCEDURE AssistEdit@2() : Boolean;
+    BEGIN
+      // beterna FD 21.06.17
+      IF NoSeriesMgt_GC.SelectSeries(GetNoSeriesCode,xRec."No. Series","No. Series") THEN BEGIN
+        NoSeriesMgt_GC.SetSeries("No.");
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE TestNoSeries@73100();
+    BEGIN
+      // beterna FD 21.06.17
+      PDMSetup_GT.GET;
+      PDMSetup_GT.TESTFIELD("Prod. Admeasurement Scale Nos.");
+    END;
+
+    PROCEDURE GetNoSeriesCode@1117300008() : Code[20];
+    BEGIN
+      // beterna FD 21.06.17
+      TestNoSeries;
+      EXIT(PDMSetup_GT."Prod. Admeasurement Scale Nos.");
+    END;
+
+    PROCEDURE CreateAdmeasurement@1117300000(Item_LP@1117300000 : Record 27);
+    VAR
+      AdmeasProdDev_LT@1117300001 : Record 5138692;
+      SizeRunsAssi_LT@1117300008 : Record 5079206;
+      AdmScale_LT@1119402000 : Record 5138689;
+      AdmTempl_LT@1119402001 : Record 5138697;
+      AdmTemplColumnHead_LT@1119402002 : Record 5138695;
+    BEGIN
+      Item_LP.TESTFIELD("No.");
+      SizeRunsAssi_LT.RESET;
+      SizeRunsAssi_LT.SETRANGE("Item No.",Item_LP."No.");
+      IF SizeRunsAssi_LT.FIND('-') THEN REPEAT
+        AdmeasProdDev_LT.RESET;
+        AdmeasProdDev_LT.SETCURRENTKEY("Item No.","Size Run");
+        AdmeasProdDev_LT.SETRANGE("Item No.",SizeRunsAssi_LT."Item No.");
+        AdmeasProdDev_LT.SETRANGE("Size Run",SizeRunsAssi_LT."Size Run");
+        IF NOT AdmeasProdDev_LT.FINDSET(TRUE,FALSE) THEN BEGIN  // beterna FD 21.06.17
+          AdmeasProdDev_LT.RESET;
+          AdmeasProdDev_LT.INIT;  // beterna FD 21.08.17
+          AdmeasProdDev_LT."No." := '';  // beterna FD 21.06.17
+          AdmeasProdDev_LT.VALIDATE("Item No.",SizeRunsAssi_LT."Item No.");
+          AdmeasProdDev_LT.VALIDATE("Size Run",SizeRunsAssi_LT."Size Run");
+          // Holen der Spaltenvorlage aus dem Template...
+          // beterna FD 21.06.17...
+          AdmScale_LT.RESET;
+          AdmScale_LT.SETCURRENTKEY("Item No.","Size Run");
+          AdmScale_LT.SETRANGE("Item No.",SizeRunsAssi_LT."Item No.");
+          AdmScale_LT.SETRANGE("Size Run",SizeRunsAssi_LT."Size Run");
+          AdmScale_LT.SETRANGE("Active Version",TRUE);
+          IF AdmScale_LT.FINDFIRST THEN BEGIN  // beterna FD 21.08.17
+            AdmeasProdDev_LT."Admeasurement Scale No." := AdmScale_LT."No.";
+            // ...beterna FD 21.06.17
+            AdmScale_LT.TESTFIELD(AdmScale_LT."Template Name");
+            AdmTempl_LT.GET(AdmScale_LT."Template Name");
+            //AdmTempl_LT.TESTFIELD(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+            AdmeasProdDev_LT."Gradin Reference Size" := AdmTempl_LT."Gradin Reference Size";  // beterna FD 21.06.17
+            AdmeasProdDev_LT.INSERT(TRUE);  // beterna FD 21.06.17
+            //AdmTemplColumnHead_LT.GET(AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+            //AdmeasProdDev_LT.VALIDATE("Template Column Header",AdmTempl_LT."Template Column Header");  // beterna FD 25.07.17
+            AdmeasProdDev_LT.VALIDATE("Template Name",AdmScale_LT."Template Name");
+            AdmeasProdDev_LT.MODIFY;
+          END;  // beterna FD 21.08.17
+        END;
+      UNTIL SizeRunsAssi_LT.NEXT = 0;
+    END;
+
+    PROCEDURE CreateNewAdmeasurement@73101(ItemNo_P@73100 : Code[20];SizeRun_P@73101 : Code[10]) : Code[20];
+    VAR
+      AdmeasProdDev_LT@73102 : Record 5138692;
+    BEGIN
+      // beterna FD 21.06.17
+      IF (ItemNo_P = '') OR
+         (SizeRun_P = '')
+      THEN
+        EXIT;
+
+      AdmeasProdDev_LT.INIT;
+      AdmeasProdDev_LT."No." := '';
+      AdmeasProdDev_LT.VALIDATE("Item No.",ItemNo_P);
+      AdmeasProdDev_LT.VALIDATE("Size Run",SizeRun_P);
+      AdmeasProdDev_LT.INSERT(TRUE);
+
+      EXIT(AdmeasProdDev_LT."No.");
+    END;
+
+    PROCEDURE CreateNewRecording@5079200(AdmeasProdDev_PT@5079200 : Record 5138692;Confirm_P@5079202 : Boolean);
+    VAR
+      AdmeasProdRecordingHeader_LT@5079201 : Record 5407729;
+    BEGIN
+      // beterna FD 22.06.17
+      IF AdmeasProdRecordingHeader_LT.CreateNewRecording(AdmeasProdDev_PT,AdmeasProdRecordingHeader_LT,Confirm_P) THEN BEGIN
+        IF Confirm_P THEN BEGIN
+          AdmeasProdRecordingHeader_LT.SETRECFILTER;
+          PAGE.RUN(PAGE::"Admeas. Prod. Recording",AdmeasProdRecordingHeader_LT);
+        END;
+      END;
+    END;
+
+    PROCEDURE TransferTemplate@1117300001(VAR AdmeasProdDev_PT@1117300000 : Record 5138692);
+    VAR
+      AdmeasProdDevLine_LT@1117300001 : Record 5138693;
+      AdmeasScaleLine_LT@1140002 : Record 5138690;
+      RecordRef_L@1140003 : RecordRef;
+      FieldRef_L@1140004 : FieldRef;
+      value_l@1140007 : Code[20];
+      i@5079201 : Integer;
+      L_NextCounter@5079200 : Integer;
+      ColumNo_L@5079202 : Integer;
+    BEGIN
+      AdmeasProdDev_PT.TESTFIELD("Admeasurement Scale No.");  // beterna FD 21.06.17
+
+      ColumNo_L := 0;
+      AdmeasScaleLine_LT.RESET;
+      AdmeasScaleLine_LT.SETRANGE("Document No.",AdmeasProdDev_PT."Admeasurement Scale No.");  // beterna FD 21.06.17
+      AdmeasScaleLine_LT.SETRANGE("Item No.",AdmeasProdDev_PT."Item No.");
+      AdmeasScaleLine_LT.SETRANGE("Size Run",AdmeasProdDev_PT."Size Run");
+      AdmeasScaleLine_LT.SETRANGE("Line Type",AdmeasScaleLine_LT."Line Type"::Size);
+      IF AdmeasScaleLine_LT.FIND('-') THEN BEGIN
+        CLEAR(RecordRef_L);
+        RecordRef_L.GETTABLE(AdmeasScaleLine_LT);
+        FOR i:= AdmeasScaleLine_LT.FIELDNO("1") TO AdmeasScaleLine_LT.FIELDNO("20") DO BEGIN
+          FieldRef_L := RecordRef_L.FIELD(i);
+          value_l := FieldRef_L.VALUE;
+          IF UPPERCASE(value_l) = UPPERCASE(AdmeasProdDev_PT."Gradin Reference Size") THEN BEGIN
+            ColumNo_L := i;
+            i := AdmeasScaleLine_LT.FIELDNO("20")
+          END;
+        END;
+      END;
+
+      // beterna FD 22.06.17...
+      AdmeasScaleLine_LT.SETRANGE("Line Type",AdmeasScaleLine_LT."Line Type"::Admeasurement);
+      IF NOT AdmeasScaleLine_LT.FIND('-')
+        OR (ColumNo_L = 0)  // beterna FD 21.08.17
+      THEN
+        EXIT;
+
+      AdmeasProdDevLine_LT.RESET;
+      AdmeasProdDevLine_LT.SETRANGE("Document No.",AdmeasProdDev_PT."No.");
+      AdmeasProdDevLine_LT.SETRANGE("Item No.",AdmeasProdDev_PT."Item No.");
+      AdmeasProdDevLine_LT.SETRANGE("Size Run",AdmeasProdDev_PT."Size Run");
+      AdmeasProdDevLine_LT.SETRANGE("Line Type",AdmeasProdDevLine_LT."Line Type"::Admeasurement);
+      AdmeasProdDevLine_LT.DELETEALL;
+
+      L_NextCounter := 10000;
+
+      REPEAT
+        AdmeasProdDevLine_LT.INIT;
+        AdmeasProdDevLine_LT."Document No." := AdmeasProdDev_PT."No.";
+        AdmeasProdDevLine_LT.VALIDATE("Item No.",AdmeasProdDev_PT."Item No.");
+        AdmeasProdDevLine_LT.VALIDATE("Size Run",AdmeasProdDev_PT."Size Run");
+        AdmeasProdDevLine_LT.VALIDATE("Line Type",AdmeasProdDevLine_LT."Line Type"::Admeasurement);
+        AdmeasProdDevLine_LT."Line No." := L_NextCounter;
+        L_NextCounter += 10000;
+        AdmeasProdDevLine_LT."Admeasurement Code" := AdmeasScaleLine_LT."Admeasurement Code";
+        AdmeasProdDevLine_LT.Description := AdmeasScaleLine_LT.Description;
+        AdmeasProdDevLine_LT."Template Name" := AdmeasScaleLine_LT."Template Name";
+        AdmeasProdDevLine_LT."Template Line No." := AdmeasScaleLine_LT."Template Line No.";
+        AdmeasProdDevLine_LT.Tolerance := AdmeasScaleLine_LT.Tolerance;  // beterna FD 25.07.17
+
+        CLEAR(RecordRef_L);
+        RecordRef_L.GETTABLE(AdmeasScaleLine_LT);
+        FieldRef_L := RecordRef_L.FIELD(ColumNo_L);
+        value_l := FieldRef_L.VALUE;
+        IF EVALUATE(AdmeasProdDevLine_LT."Default Value",value_l) THEN;
+
+        AdmeasProdDevLine_LT."Admeas. Scale No." := AdmeasScaleLine_LT."Document No.";
+        AdmeasProdDevLine_LT."Admeas. Scale Line No." := AdmeasScaleLine_LT."Line No.";
+        AdmeasProdDevLine_LT.INSERT;
+      UNTIL AdmeasScaleLine_LT.NEXT = 0;
+      // ...beterna FD 22.06.17
+    END;
+
+    PROCEDURE SetTemplateColumn@1117300004(VAR AdmeasProdDev_PT@1117300000 : Record 5138692);
+    VAR
+      AdmeasProdDevLine_LT@1117300005 : Record 5138693;
+      AdmeasTemplColLine_LT@1117300004 : Record 5138696;
+      AdmeasProdRecordingHeader_LT@5079200 : Record 5407729;
+      LT_RecRef@1117300003 : RecordRef;
+      LT_FieldRef@1117300002 : FieldRef;
+      i@1117300001 : Integer;
+    BEGIN
+      WITH AdmeasProdDev_PT DO BEGIN
+        IF AdmeasProdDevLine_LT.GET("No.",AdmeasProdDevLine_LT."Line Type"::Size,10000) THEN  // beterna FD 21.06.17
+          AdmeasProdDevLine_LT.DELETE;
+
+        // beterna FD 22.06.17...
+        AdmeasProdRecordingHeader_LT.RESET;
+        AdmeasProdRecordingHeader_LT.SETRANGE("Admeas. Prod. Dev. Doc. No.",AdmeasProdDev_PT."No.");
+        AdmeasProdRecordingHeader_LT.SETRANGE(Status,AdmeasProdRecordingHeader_LT.Status::Finished);  // beterna FD 26.06.17
+        IF NOT AdmeasProdRecordingHeader_LT.FIND('-') THEN
+          EXIT;
+
+        AdmeasProdDevLine_LT.RESET;
+        AdmeasProdDevLine_LT."Document No." := "No.";
+        AdmeasProdDevLine_LT.VALIDATE("Item No.","Item No.");
+        AdmeasProdDevLine_LT.VALIDATE("Size Run","Size Run");
+        AdmeasProdDevLine_LT."Line Type" := AdmeasProdDevLine_LT."Line Type"::Size;
+        AdmeasProdDevLine_LT."Line No." := 10000;
+        AdmeasProdDevLine_LT.INSERT(TRUE);
+
+        CLEAR(LT_RecRef);
+        AdmeasProdDevLine_LT.SETRECFILTER;
+        LT_RecRef.GETTABLE(AdmeasProdDevLine_LT);
+        i := 100;
+
+        REPEAT
+          i += 1;
+          LT_FieldRef := LT_RecRef.FIELD(i);
+          LT_FieldRef.VALUE := FORMAT(AdmeasProdRecordingHeader_LT."Recording No.");
+        UNTIL (AdmeasProdRecordingHeader_LT.NEXT = 0) OR (i > 221);
+
+        LT_RecRef.MODIFY;
+        // ...beterna FD 22.06.17
+      END;
+    END;
+
+    PROCEDURE SetStatus@1117300011(VAR LP_AdmeasurementScale@1117300000 : Record 5138692;P_Status@1117300001 : 'Open,Released');
+    BEGIN
+      // beterna FD 22.06.17...
+      IF P_Status = P_Status::Released THEN BEGIN
+        IF NOT CheckOpenRecordings(LP_AdmeasurementScale) THEN
+          ERROR(Text002_G,TABLECAPTION,LP_AdmeasurementScale."No.");
+      END;
+      // ...beterna FD 22.06.17
+
+      LP_AdmeasurementScale.VALIDATE(Status,P_Status)
+    END;
+
+    PROCEDURE CopyValuesOnSameRecord@1117300002(AdmeasProdDevelop_LP@1117300000 : Record 5138692);
+    VAR
+      AdmeasScaleProdDevLine_LT@1117300001 : Record 5138693;
+      AdmeasScaleProdDevLine2_LT@1117300002 : Record 5138693;
+      CopyValues_LP@1117300005 : Page 5138704;
+      RecRef_L@1117300003 : RecordRef;
+      FieldRef_L@1117300004 : FieldRef;
+      FromColumn_L@1117300006 : Code[20];
+      ToColumn_L@1117300007 : Code[20];
+      i@1117300008 : Integer;
+      j@1117300009 : Integer;
+      k@1117300010 : Integer;
+      Value_L@1117300011 : Code[20];
+    BEGIN
+      WITH AdmeasProdDevelop_LP DO BEGIN
+        IF "Template Column Header" = '' THEN
+          EXIT;
+
+        CLEAR(CopyValues_LP);
+        CopyValues_LP.LOOKUPMODE(TRUE);
+        CopyValues_LP.TransferTemplateColumnHeader("Template Column Header");
+        IF CopyValues_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+          CopyValues_LP.GetTemplateColumnLines(FromColumn_L,ToColumn_L);
+          IF (FromColumn_L = '') OR (ToColumn_L = '') THEN
+            EXIT;
+        END ELSE
+          EXIT;
+
+        IF NOT AdmeasScaleProdDevLine_LT.GET("No.",AdmeasScaleProdDevLine_LT."Line Type"::Size,10000) THEN  // beterna FD 21.06.17
+          EXIT;
+
+        j := 0;
+        k := 0;
+        CLEAR(RecRef_L);
+        RecRef_L.GETTABLE(AdmeasScaleProdDevLine_LT);
+        FOR i := 101 TO 120 DO BEGIN
+          FieldRef_L := RecRef_L.FIELD(i);
+          Value_L := FieldRef_L.VALUE;
+          IF Value_L = FromColumn_L THEN
+            j := i;
+          IF Value_L = ToColumn_L THEN
+            k := i;
+        END;
+
+        IF (j = 0) OR (k = 0) THEN
+          EXIT;
+
+        AdmeasScaleProdDevLine2_LT.RESET;
+        AdmeasScaleProdDevLine2_LT.SETRANGE("Document No.","No.");  // beterna FD 21.06.17
+        AdmeasScaleProdDevLine2_LT.SETRANGE("Line Type",AdmeasScaleProdDevLine2_LT."Line Type"::Admeasurement);
+        IF AdmeasScaleProdDevLine2_LT.FIND('-') THEN REPEAT
+          CLEAR(RecRef_L);
+          RecRef_L.GETTABLE(AdmeasScaleProdDevLine2_LT);
+          FieldRef_L := RecRef_L.FIELD(j);
+          Value_L := FieldRef_L.VALUE;
+
+          FieldRef_L := RecRef_L.FIELD(k);
+          FieldRef_L.VALIDATE(Value_L);
+
+          RecRef_L.MODIFY;
+        UNTIL AdmeasScaleProdDevLine2_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckOpenRecordings@5079201(AdmeasProdDevelopment_PT@5079200 : Record 5138692) : Boolean;
+    VAR
+      AdmeasProdRecordingHeader_LT@5079201 : Record 5407729;
+    BEGIN
+      AdmeasProdRecordingHeader_LT.RESET;
+      AdmeasProdRecordingHeader_LT.SETRANGE("Admeas. Prod. Dev. Doc. No.",AdmeasProdDevelopment_PT."No.");
+      AdmeasProdRecordingHeader_LT.SETRANGE(Status,AdmeasProdRecordingHeader_LT.Status::Open);
+      IF NOT AdmeasProdRecordingHeader_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE UpdateOverwatch@5079202(VAR AdmeasProdDevelopment_PT@5079200 : Record 5138692);
+    BEGIN
+      // beterna FD 22.06.17
+      TransferTemplate(AdmeasProdDevelopment_PT);
+      SetTemplateColumn(AdmeasProdDevelopment_PT);
+      GetValues(AdmeasProdDevelopment_PT);
+    END;
+
+    LOCAL PROCEDURE GetValues@5079203(VAR AdmeasProdDevelopment_PT@5079200 : Record 5138692);
+    VAR
+      SizeLine_LT@5079201 : Record 5138693;
+      MeasureLine_LT@5079206 : Record 5138693;
+      AdmeasProdRecordingHeader_LT@5079202 : Record 5407729;
+      AdmeasProdRecordingLine_LT@5079203 : Record 5407730;
+      RecRefSize_LRR@5079204 : RecordRef;
+      RecRefMeasure_LRR@5079207 : RecordRef;
+      RecRefRecValue_LRR@5079211 : RecordRef;
+      FieldRef_LFR@5079205 : FieldRef;
+      FieldNo_L@5079208 : Integer;
+      SizeIndex_L@5079209 : Integer;
+      IntBuffer_L@5079210 : Integer;
+      ColumnNo_L@5079212 : Integer;
+      DecBuffer_L@5079213 : Decimal;
+    BEGIN
+      // beterna FD 22.06.17
+      AdmeasProdDevelopment_PT.TESTFIELD("Gradin Reference Size");
+
+      SizeLine_LT.RESET;
+      SizeLine_LT.SETRANGE("Document No.",AdmeasProdDevelopment_PT."No.");
+      SizeLine_LT.SETRANGE("Line Type",SizeLine_LT."Line Type"::Size);
+      IF NOT SizeLine_LT.FINDFIRST THEN
+        EXIT;
+
+      RecRefSize_LRR.GETTABLE(SizeLine_LT);
+
+      MeasureLine_LT.RESET;
+      MeasureLine_LT.SETRANGE("Document No.",AdmeasProdDevelopment_PT."No.");
+      MeasureLine_LT.SETRANGE("Line Type",MeasureLine_LT."Line Type"::Admeasurement);
+      IF MeasureLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          RecRefMeasure_LRR.GETTABLE(MeasureLine_LT);
+          CLEAR(FieldNo_L);
+          FOR FieldNo_L := MeasureLine_LT.FIELDNO("1") TO MeasureLine_LT.FIELDNO("20") DO BEGIN
+            CLEAR(IntBuffer_L);
+            IF NOT EVALUATE(IntBuffer_L,FORMAT(RecRefSize_LRR.FIELD(FieldNo_L))) THEN
+              IntBuffer_L := 0;
+
+            CLEAR(ColumnNo_L);
+            AdmeasProdRecordingLine_LT.RESET;
+            AdmeasProdRecordingLine_LT.SETRANGE("Admeas. Prod. Dev. Doc. No.",AdmeasProdDevelopment_PT."No.");
+            AdmeasProdRecordingLine_LT.SETRANGE("Recording No.",IntBuffer_L);
+            AdmeasProdRecordingLine_LT.SETRANGE("Line Type",AdmeasProdRecordingLine_LT."Line Type"::Size);
+            IF AdmeasProdRecordingLine_LT.FINDFIRST THEN BEGIN
+              CLEAR(RecRefRecValue_LRR);
+              RecRefRecValue_LRR.GETTABLE(AdmeasProdRecordingLine_LT);
+              CLEAR(SizeIndex_L);
+              FOR SizeIndex_L := AdmeasProdRecordingLine_LT.FIELDNO("Size 1") TO AdmeasProdRecordingLine_LT.FIELDNO("Size 20") DO BEGIN
+                IF FORMAT(RecRefRecValue_LRR.FIELD(SizeIndex_L)) = AdmeasProdDevelopment_PT."Gradin Reference Size" THEN BEGIN
+                  ColumnNo_L := SizeIndex_L;
+                  SizeIndex_L := AdmeasProdRecordingLine_LT.FIELDNO("Size 20")
+                END;
+              END;
+            END;
+
+            IF ColumnNo_L <> 0 THEN BEGIN
+              AdmeasProdRecordingLine_LT.RESET;
+              AdmeasProdRecordingLine_LT.SETRANGE("Admeas. Prod. Dev. Doc. No.",AdmeasProdDevelopment_PT."No.");
+              AdmeasProdRecordingLine_LT.SETRANGE("Recording No.",IntBuffer_L);
+              AdmeasProdRecordingLine_LT.SETRANGE("Line Type",AdmeasProdRecordingLine_LT."Line Type"::Admeasurement);
+              AdmeasProdRecordingLine_LT.SETRANGE("Admeas. Scale No.",MeasureLine_LT."Admeas. Scale No.");
+              AdmeasProdRecordingLine_LT.SETRANGE("Admeas. Scale Line No.",MeasureLine_LT."Admeas. Scale Line No.");
+              IF AdmeasProdRecordingLine_LT.FINDFIRST THEN BEGIN
+                CLEAR(RecRefRecValue_LRR);
+                RecRefRecValue_LRR.GETTABLE(AdmeasProdRecordingLine_LT);
+
+                //Gemessener Wert
+                FieldRef_LFR := RecRefMeasure_LRR.FIELD(FieldNo_L);
+                FieldRef_LFR.VALUE := FORMAT(RecRefRecValue_LRR.FIELD(ColumnNo_L));
+
+                //Differenz
+                FieldRef_LFR := RecRefMeasure_LRR.FIELD(FieldNo_L + 100);
+                IF NOT EVALUATE(DecBuffer_L,FORMAT(RecRefRecValue_LRR.FIELD(ColumnNo_L + 100))) THEN
+                  DecBuffer_L := 0;
+                FieldRef_LFR.VALUE := DecBuffer_L;
+              END;
+            END;
+          END;
+
+          RecRefMeasure_LRR.SETTABLE(MeasureLine_LT);
+          MeasureLine_LT.MODIFY;
+        UNTIL MeasureLine_LT.NEXT = 0;
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna FD 21.06.17  - #859 Umstellung Primärschlüssel
+      beterna FD 22.06.17  - #859 Neue Erfassung
+                           - TransferTemplate aus Maßtabellenzeile, da ggf. abweichende Maßtabelle von Template (manuelle Änderungen)
+                           - Freigabe nur bei vollständig beendeten Erfassungen
+                           - SetTemplateColumn auf Erfassungen geändert, sodass mehrere Messungen z.B. für Vorproduktionsmuster möglich
+      beterna FD 26.06.17  - Übertragung nur der abgeschlossenen Erfassungen
+      beterna FD 25.07.17  - Toleranz aus Vorlage übertragen
+                           - Deaktivierung Prüfung auf Spaltenüberschriftenvorlage
+      beterna FD 21.08.17  - Prüfung beim Holen des Templates
+    }
+    END.
+  }
+}
+

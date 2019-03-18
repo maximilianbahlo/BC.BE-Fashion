@@ -1,0 +1,92 @@
+﻿OBJECT Table 5138681 Material
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,FDOC;
+  }
+  PROPERTIES
+  {
+    OnDelete=VAR
+               RecRef_LRR@5079201 : RecordRef;
+               MaterialDescription_LT@5079202 : Record 5138703;
+               FashionDocumentMgt_LC@5079200 : Codeunit 5232724;
+             BEGIN
+               // PDM
+               // Fashion FDOC ...
+               RecRef_LRR.GETTABLE(Rec);
+               FashionDocumentMgt_LC.RemoveDocumentsforRec(RecRef_LRR,FALSE);
+               // ...Fashion FDOC
+
+               //BEDAV FD 01.02.17...
+               MaterialDescription_LT.RESET;
+               MaterialDescription_LT.SETRANGE("Source Code",Code);
+               MaterialDescription_LT.SETRANGE(Type,MaterialDescription_LT.Type::Material);
+               MaterialDescription_LT.DELETEALL;
+               //...BEDAV FD 01.02.17
+             END;
+
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Material;
+               ENU=Material];
+    LookupPageID=Page5138712;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes;
+                                                   Description=BEDAV USC 30.04.2013 Property NotBlank YES }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Bezeichnung;
+                                                              ENU=Description];
+                                                   Description=BEDAV USC 22.07.15 Text30 => Text50 }
+    { 3   ;   ;Function            ;Text80        ;CaptionML=[DEU=Funktion;
+                                                              ENU=Function] }
+    { 4   ;   ;Date of Change      ;Date          ;CaptionML=[DEU=Datum Änderung;
+                                                              ENU=Date of Change] }
+    { 5   ;   ;Class of Material   ;Code10        ;TableRelation="Material Class";
+                                                   CaptionML=[DEU=Materialklasse;
+                                                              ENU=Class of Material] }
+    { 12  ;   ;Ingredient Content  ;Code10        ;TableRelation="Ingredient Content";
+                                                   CaptionML=[DEU=Zusammensetzung;
+                                                              ENU=Ingredient Content] }
+    { 13  ;   ;Nos. Description Lines;Integer     ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Material Description" WHERE (Source Code=FIELD(Code),
+                                                                                                   Type=CONST(Material)));
+                                                   CaptionML=[DEU=Anzahl Beschreibungszeilen;
+                                                              ENU=Nos. Description Lines];
+                                                   Editable=No }
+    { 20  ;   ;Picture             ;BLOB          ;CaptionML=[DEU=Bild;
+                                                              ENU=Picture];
+                                                   SubType=Bitmap }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+    {    ;Class of Material                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Renaming not allowed.';
+
+    BEGIN
+    {
+      BEDAV USC 30.04.2013 beim PrimaryKey-Feld Property NotBlank auf YES gesetzt
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+      BEDAV USC 27.05.2014 Feld Picture und Funktion GetAttachment eingebaut
+      BEDAV USC 22.07.15 Description: Text30 => Text50
+      BEDAV USC 14.09.16 Fkt. GetAttachment enfernt, stattdessen ist zentrale Fkt. GetPictureForRecord in CU Fashion Document Mgt. zu verwenden
+      BEDAV FD 01.02.17 Löschen der Beschreibungszeilen
+    }
+    END.
+  }
+}
+

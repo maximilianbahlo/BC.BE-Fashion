@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.02.17;
+    Date=31.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15601;
+    Version List=NAVW110.00.00.15601,FN10.04;
   }
   PROPERTIES
   {
@@ -531,11 +531,20 @@
                 SourceExpr="Payment Discount %";
                 Visible=FALSE }
 
+    { 5079204;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Payment Method Description" }
+
     { 1102601011;2;Field  ;
                 ToolTipML=[DEU=Gibt den Code zum Auffinden der Lieferbedingungen für die Rechnung an.;
                            ENU=Specifies the code that represents the shipment method for the invoice.];
                 SourceExpr="Shipment Method Code";
                 Visible=FALSE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Shipment Method Description" }
 
     { 39  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
@@ -581,6 +590,9 @@
                            ENU=Copies the date for this field from the Shipment Date field on the sales header, which is used for planning purposes.];
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Prices Including VAT" }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Status des Belegs an, wenn Sie einen Belegaustauschdienst verwenden, um den Beleg als elektronischen Beleg zu senden. Die Statuswerte werden vom Belegaustauschdienst gemeldet.;
@@ -632,8 +644,14 @@
       CRMIsCoupledToRecord@1001 : Boolean;
       DocExchStatusVisible@1000 : Boolean;
       IsOfficeAddin@1002 : Boolean;
+      SalesInvoiceHeaderExtended_GT@5079200 : Record 5232542;
 
     BEGIN
+    {
+      Fashion
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+      beterna USC 05.05.2017 SalesInvoiceHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

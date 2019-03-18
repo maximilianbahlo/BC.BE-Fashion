@@ -1,0 +1,137 @@
+﻿OBJECT Table 5053290 Voucher Card Data Transfer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;OnValidate=VAR
+                                                                Location_LT@70200 : Record 14;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Ser. No.            ;Integer       ;CaptionML=[DEU=Lfd.-Nr.;
+                                                              ENU=Ser. No.;
+                                                              ESP=Nº Serv.;
+                                                              FRA=Nº de série;
+                                                              ITA=Num. di serie;
+                                                              DES=Lfd.-Nr.;
+                                                              DEA=Lfd.-Nr.] }
+    { 6   ;   ;Voucher Card No.    ;Code20        ;CaptionML=[DEU=Gutscheinkartennummer;
+                                                              ENU=Voucher Card No.;
+                                                              ESP=Número de tarjeta de regalo;
+                                                              FRA=numéro de carte-cadeau;
+                                                              ITA=numero di Gift Card;
+                                                              DES=Gutscheinkartennummer;
+                                                              DEA=Gutscheinkartennummer] }
+    { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount;
+                                                              ESP=Importe;
+                                                              FRA=Montant;
+                                                              ITA=Importo;
+                                                              DES=Betrag;
+                                                              DEA=Betrag];
+                                                   DecimalPlaces=2:2 }
+    { 8   ;   ;Receipt Date        ;Date          ;CaptionML=[DEU=Datum;
+                                                              ENU=Receipt Date;
+                                                              ESP=Fecha recibo;
+                                                              FRA=Date bon;
+                                                              ITA=Data scontrino;
+                                                              DES=Datum;
+                                                              DEA=Datum] }
+    { 9   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode] }
+    { 10  ;   ;Salesperson Code    ;Code10        ;CaptionML=[DEU=Verkäufercode;
+                                                              ENU=Salesperson Code;
+                                                              ESP=Código vendedor;
+                                                              FRA=Code vendeur;
+                                                              ITA=Codice addetto alle vendite;
+                                                              DES=Verkäufercode;
+                                                              DEA=Verkäufercode] }
+    { 20  ;   ;Action Type         ;Option        ;CaptionML=[DEU=Vorgang;
+                                                              ENU=Action Type;
+                                                              ESP=Proceso;
+                                                              FRA=Processus;
+                                                              ITA=Processo;
+                                                              DES=Vorgang;
+                                                              DEA=Vorgang];
+                                                   OptionCaptionML=[DEU=Verkauf,Zahlung;
+                                                                    ENU=Sale,Payment;
+                                                                    ESP=Venta, el pago;
+                                                                    FRA=Vente, paiement;
+                                                                    ITA=Sale, il pagamento;
+                                                                    DES=Verkauf,Zahlung;
+                                                                    DEA=Verkauf,Zahlung];
+                                                   OptionString=Sale,Payment }
+    { 21  ;   ;State               ;Option        ;CaptionML=[DEU=Zustand;
+                                                              ENU=State;
+                                                              ESP=Estado;
+                                                              FRA=État;
+                                                              ITA=Stato;
+                                                              DES=Zustand;
+                                                              DEA=Zustand];
+                                                   OptionCaptionML=[DEU=offen,geschlossen;
+                                                                    ENU=open,closed;
+                                                                    ESP=abierto, cerrado;
+                                                                    FRA=ouvert, fermé;
+                                                                    ITA=aperto, chiuso;
+                                                                    DES=offen,geschlossen;
+                                                                    DEA=offen,geschlossen];
+                                                   OptionString=open,closed }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.,Ser. No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,49 @@
+﻿OBJECT Table 5053725 Transfer Table SQL Query Queue
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    OnInsert=VAR
+               Text001_L@1117300000 : TextConst 'DEU=Das Einfügen ist verboten!;ENU=Insert not allowed!;ESP=Inserción no permitida.;FRA=Insertion non autorisée !;ITA=Inserimento non consentito!;DES=Das Einfügen ist verboten!;DEA=Das Einfügen ist verboten!';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10         }
+    { 2   ;   ;Query Part 1        ;Text250       ;Editable=No }
+    { 3   ;   ;Query Part 2        ;Text250       ;Editable=No }
+    { 4   ;   ;Query Part 3        ;Text250       ;Editable=No }
+    { 5   ;   ;Query Part 4        ;Text250       ;Editable=No }
+    { 6   ;   ;Query Part 5        ;Text250       ;Editable=No }
+    { 7   ;   ;Query Part 6        ;Text250       ;Editable=No }
+    { 8   ;   ;Query Part 7        ;Text250       ;Editable=No }
+    { 9   ;   ;Query Part 8        ;Text250       ;Editable=No }
+    { 10  ;   ;Query Part 9        ;Text250       ;Editable=No }
+    { 11  ;   ;Query Part 10       ;Text250       ;Editable=No }
+    { 12  ;   ;Query Part 11       ;Text250       ;Editable=No }
+    { 13  ;   ;Query Part 12       ;Text250       ;Editable=No }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

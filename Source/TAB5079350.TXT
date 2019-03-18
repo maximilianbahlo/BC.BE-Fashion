@@ -1,0 +1,200 @@
+﻿OBJECT Table 5079350 Stocktaking Depreciation
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=No.,Description;
+    OnInsert=BEGIN
+               FashionSetup_GT.GET;
+               IF "No." = '' THEN BEGIN
+                 FashionSetup_GT.TESTFIELD(Stocktakings);
+                 NoSeriesMgmt_GC.InitSeries(FashionSetup_GT.Stocktakings,xRec."No. Series",0D,"No.","No. Series");
+               END;
+             END;
+
+    OnDelete=BEGIN
+               StocktakingItemCategory_GT.SETRANGE("No.","No.");
+               StocktakingItemCategory_GT.DELETEALL;
+
+               StocktakingInvPostingGroup_GT.SETRANGE("No.","No.");
+               StocktakingInvPostingGroup_GT.DELETEALL;
+
+               "Stocktaking%InvPost/Season_GT".SETRANGE("No.","No.");
+               "Stocktaking%InvPost/Season_GT".DELETEALL;
+
+               "Stocktaking%ItemCat/Season_GT".SETRANGE("No.","No.");
+               "Stocktaking%ItemCat/Season_GT".DELETEALL;
+
+               StocktakingInventory_GT.SETRANGE("No.","No.");
+               StocktakingInventory_GT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Inv.-Abschreibung;
+               ENU=Stocktaking  Depreciation];
+    LookupPageID=Page5079350;
+    DrillDownPageID=Page5079350;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Code20        ;OnValidate=BEGIN
+                                                                IF "No." <> xRec."No." THEN BEGIN
+                                                                  FashionSetup_GT.GET;
+                                                                  NoSeriesMgmt_GC.TestManual(FashionSetup_GT.Stocktakings);
+                                                                  "No. Series" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 2   ;   ;Stocktaking Date    ;Date          ;OnValidate=BEGIN
+                                                                CALCFIELDS("Number of Item Categories");
+                                                                TESTFIELD("Number of Item Categories",0);
+                                                              END;
+
+                                                   CaptionML=[DEU=Inventurdatum;
+                                                              ENU=Stocktaking Date] }
+    { 3   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 4   ;   ;Division Filter     ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilungsfilter;
+                                                              ENU=Division Filter] }
+    { 5   ;   ;Item Category Filter;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Item Category".Code WHERE (Division=FIELD(Division Filter));
+                                                   CaptionML=[DEU=Artikelkategorienfilter;
+                                                              ENU=Item Category Filter] }
+    { 6   ;   ;Number of Item Categories;Integer  ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Stockt. Depr. Item Category" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Artikelkategorien;
+                                                              ENU=Number of Item Categories];
+                                                   Editable=No }
+    { 7   ;   ;Quantity            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory".Quantity WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:0;
+                                                   Editable=No }
+    { 8   ;   ;Value before Depreciation;Decimal  ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Value before Depreciation" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Wert vor Abschreibung;
+                                                              ENU=Value before Depreciation];
+                                                   Editable=No }
+    { 9   ;   ;Value after Depreciation;Decimal   ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Value after Depreciation" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Wert nach Abschreibung;
+                                                              ENU=Value after Depreciation];
+                                                   Editable=No }
+    { 10  ;   ;Depreciation Amount ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Depr. Inventory"."Depreciation Amount" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Abschreibungsbetrag;
+                                                              ENU=Depreciation Amount];
+                                                   Editable=No }
+    { 11  ;   ;Status              ;Option        ;OnValidate=BEGIN
+                                                                IF Status < xRec.Status THEN
+                                                                  ERROR(Text001_G,xRec.Status,Status);
+                                                              END;
+
+                                                   CaptionML=[DEU=Status;
+                                                              ENU=State];
+                                                   OptionCaptionML=[DEU=Offen,Vorbereitet,Berechnet,Abgeschlossen;
+                                                                    ENU=Open,Prepared,Calculated,Closed];
+                                                   OptionString=Open,Prepared,Calculated,Closed;
+                                                   Editable=No }
+    { 12  ;   ;No. of Divisions    ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Stockt. Depr. Division" WHERE (No.=FIELD(No.)));
+                                                   CaptionML=[DEU=Anzahl Abteilungen;
+                                                              ENU=No. of Divisions];
+                                                   Editable=No }
+    { 13  ;   ;Comparison Stocktaking;Code20      ;TableRelation="Item Category";
+                                                   OnValidate=BEGIN
+                                                                IF "Comparison Stocktaking" <> '' THEN BEGIN
+                                                                  StocktakingAmortise_GT.GET("Comparison Stocktaking");
+                                                                  StocktakingAmortise_GT.TESTFIELD(Status,StocktakingAmortise_GT.Status::Prepared);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Vergleichsinventur;
+                                                              ENU=Comparison Stocktaking] }
+    { 15  ;   ;Season Filter       ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation=Season;
+                                                   CaptionML=[DEU=Saisonfilter;
+                                                              ENU=Season Filter] }
+    { 16  ;   ;No. Series          ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Nummernserie;
+                                                              ENU=No. Series];
+                                                   Editable=No }
+    { 17  ;   ;Calculation Base    ;Option        ;CaptionML=[DEU=Berechnungsgrundlage;
+                                                              ENU=Calculation Base];
+                                                   OptionCaptionML=[DEU=Aktueller Bestand,Bestand zum Inventurdatum,Inventurposten;
+                                                                    ENU=Current Inventory,Inventory at Stocktaking Date,Phys. Inventory Ledger Entry];
+                                                   OptionString=Current Inventory,Inventory at Stocktaking Date,Phys. Inventory Ledger Entry }
+    { 18  ;   ;Depreciation Type   ;Option        ;CaptionML=[DEU=Abschreibungstyp;
+                                                              ENU=Depreciation Type];
+                                                   OptionCaptionML=[DEU=Saison,Altersgruppe;
+                                                                    ENU=Season,Age Group];
+                                                   OptionString=Season,Age Group }
+    { 19  ;   ;Age Group Filter    ;Code10        ;FieldClass=FlowFilter;
+                                                   TableRelation="Stockt. Depr. Age Group";
+                                                   CaptionML=[DEU=Altersgruppenfilter;
+                                                              ENU=Age Group Filter] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FashionSetup_GT@1117300003 : Record 5079200;
+      "Stocktaking%InvPost/Season_GT"@1117300000 : Record 5079354;
+      "Stocktaking%ItemCat/Season_GT"@1117300001 : Record 5079351;
+      StocktakingAmortise_GT@1000 : Record 5079350;
+      StocktakingInventory_GT@1117300002 : Record 5079353;
+      StocktakingInvPostingGroup_GT@1001 : Record 5079355;
+      StocktakingItemCategory_GT@1003 : Record 5079352;
+      Text001_G@1006 : TextConst 'DEU=Status darf nicht von %1 auf %2 gestellt werden.;ENU=Status cannot be modified from %1 to %2.';
+      NoSeriesMgmt_GC@1117300004 : Codeunit 396;
+
+    PROCEDURE AssistEdit@5079200(OldStockTaking_PT@1000 : Record 5079350) : Boolean;
+    BEGIN
+      WITH StocktakingAmortise_GT DO BEGIN
+        StocktakingAmortise_GT := Rec;
+        FashionSetup_GT.GET;
+        FashionSetup_GT.TESTFIELD(Stocktakings);
+        IF NoSeriesMgmt_GC.SelectSeries(FashionSetup_GT.Stocktakings,OldStockTaking_PT."No. Series",
+           "No. Series")
+        THEN BEGIN
+          FashionSetup_GT.GET;
+          FashionSetup_GT.TESTFIELD(Stocktakings);
+          NoSeriesMgmt_GC.SetSeries("No.");
+          Rec := StocktakingAmortise_GT;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CloseDoc@1140000(VAR StockDepr_PT@1140000 : Record 5079350);
+    VAR
+      Text001_L@1140002 : TextConst 'DEU=Um den Beleg abzuschließen, muss Status "Berechnet" sein.;ENU=To close document, status have to be "Calculated".';
+    BEGIN
+      IF StockDepr_PT.Status = StockDepr_PT.Status::Closed THEN
+        EXIT;
+      IF StockDepr_PT.Status <> StockDepr_PT.Status::Calculated THEN
+        ERROR(Text001_L);
+      StockDepr_PT.Status := StockDepr_PT.Status::Closed;
+      StockDepr_PT.MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

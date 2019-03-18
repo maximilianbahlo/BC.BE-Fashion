@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -45,6 +45,8 @@
       RunOptionPreview@1007 : 'Apply,Unapply';
       RunOptionPreviewContext@1009 : 'Apply,Unapply';
       PreviewMode@1002 : Boolean;
+      "+++OPplus+++"@5157803 : Integer;
+      UnApplySpecificPayment@5157802 : Boolean;
 
     PROCEDURE Apply@17(CustLedgEntry@1000 : Record 21;DocumentNo@1001 : Code[20];ApplicationDate@1002 : Date);
     VAR
@@ -155,6 +157,10 @@
         SETRANGE("Cust. Ledger Entry No.",CustLedgEntryNo);
         SETRANGE("Entry Type","Entry Type"::Application);
         SETRANGE(Unapplied,FALSE);
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF UnApplySpecificPayment THEN
+          SETRANGE("Unapply this Block",UnApplySpecificPayment);
+        // gbedv EA -------------------------------------------------- END
         ApplicationEntryNo := 0;
         IF FIND('-') THEN
           REPEAT
@@ -203,7 +209,14 @@
     VAR
       DtldCustLedgEntry@1002 : Record 379;
       ApplicationEntryNo@1001 : Integer;
+      "+++OPP+++"@5157802 : Integer;
+      OPPLicInfo@5157804 : Codeunit 5158000;
+      InstallmentTools@5157803 : Codeunit 5483207;
     BEGIN
+      // gbedv INS -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsINS THEN
+        InstallmentTools.CheckUnapplyCustEntry(CustLedgEntryNo);
+      // gbedv INS -------------------------------------------------- END
       CheckReversal(CustLedgEntryNo);
       ApplicationEntryNo := FindLastApplEntry(CustLedgEntryNo);
       IF ApplicationEntryNo = 0 THEN
@@ -219,6 +232,10 @@
       WITH DtldCustLedgEntry DO BEGIN
         TESTFIELD("Entry Type","Entry Type"::Application);
         TESTFIELD(Unapplied,FALSE);
+        // gbedv EA -------------------------------------------------- BEGIN
+        IF UnApplySpecificPayment THEN
+          UnapplyCustEntries.SetUnapplySpecificPayment(UnApplySpecificPayment);
+        // gbedv EA -------------------------------------------------- END
         UnapplyCustEntries.SetDtldCustLedgEntry("Entry No.");
         UnapplyCustEntries.LOOKUPMODE(TRUE);
         UnapplyCustEntries.RUNMODAL;
@@ -263,6 +280,10 @@
       DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
       DtldCustLedgEntry.SETFILTER("Entry Type",'<>%1',DtldCustLedgEntry."Entry Type"::"Initial Entry");
       DtldCustLedgEntry.SETRANGE(Unapplied,FALSE);
+      // gbedv EA -------------------------------------------------- BEGIN
+      IF UnApplySpecificPayment THEN
+        DtldCustLedgEntry.SETRANGE("Unapply this Block",UnApplySpecificPayment);
+      // gbedv EA -------------------------------------------------- END
       IF DtldCustLedgEntry.FIND('-') THEN
         REPEAT
           IF NOT AddCurrChecked THEN BEGIN
@@ -298,6 +319,9 @@
         GenJnlLine."Source Currency Code" := "Currency Code";
         GenJnlLine."System-Created Entry" := TRUE;
         Window.OPEN(UnapplyingMsg);
+        // gbedv EA -------------------------------------------------- BEGIN
+        GenJnlPostLine.SetUnApplySpecificPayment(UnApplySpecificPayment);
+        // gbedv EA -------------------------------------------------- END
         GenJnlPostLine.UnapplyCustLedgEntry(GenJnlLine,DtldCustLedgEntry2);
 
         IF PreviewMode THEN
@@ -443,7 +467,100 @@
       Result := CustEntryApplyPostedEntries.RUN(RecVar);
     END;
 
+    PROCEDURE "++++OPplus++++"@5157803();
     BEGIN
+    END;
+
+    PROCEDURE PostUnApplyCustomerBatch@5157802(DtldCustLedgEntry2@1007 : Record 379;DocNo@1000 : Code[20];PostingDate@1001 : Date);
+    VAR
+      GLEntry@1019 : Record 17;
+      CustLedgEntry@1018 : Record 21;
+      SourceCodeSetup@1017 : Record 242;
+      GenJnlLine@1016 : Record 81;
+      DtldCustLedgEntry@1014 : Record 379;
+      GenJnlPostLine@1002 : Codeunit 12;
+      DateComprReg@1005 : Record 87;
+      ApplicationEntryNo@1010 : Integer;
+      LastTransactionNo@1003 : Integer;
+      PostingDateChecked@1004 : Boolean;
+      MaxPostingDate@5157802 : Date;
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      MaxPostingDate := 0D;
+      GLEntry.LOCKTABLE;
+      DtldCustLedgEntry.LOCKTABLE;
+      CustLedgEntry.LOCKTABLE;
+      CustLedgEntry.GET(DtldCustLedgEntry2."Cust. Ledger Entry No.");
+      CheckPostingDate(PostingDate,MaxPostingDate);
+      DtldCustLedgEntry.SETCURRENTKEY("Transaction No.","Customer No.","Entry Type");
+      DtldCustLedgEntry.SETRANGE("Transaction No.",DtldCustLedgEntry2."Transaction No.");
+      DtldCustLedgEntry.SETRANGE("Customer No.",DtldCustLedgEntry2."Customer No.");
+      DtldCustLedgEntry.SETRANGE("Unapply this Block",TRUE);
+      IF DtldCustLedgEntry.FIND('-') THEN
+        REPEAT
+          IF (DtldCustLedgEntry."Entry Type" <> DtldCustLedgEntry."Entry Type"::"Initial Entry") AND
+             NOT DtldCustLedgEntry.Unapplied
+          THEN BEGIN
+            CheckReversal(DtldCustLedgEntry."Cust. Ledger Entry No.");
+            IF DtldCustLedgEntry."Entry Type" = DtldCustLedgEntry."Entry Type"::Application THEN BEGIN
+              LastTransactionNo :=
+                FindLastApplTransactionEntry(DtldCustLedgEntry."Cust. Ledger Entry No.");
+              IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldCustLedgEntry."Transaction No.") THEN
+                ERROR(UnapplyAllPostedAfterThisEntryErr,CustLedgEntry.TABLECAPTION,DtldCustLedgEntry."Cust. Ledger Entry No.");
+            END;
+            LastTransactionNo := FindLastTransactionNo(DtldCustLedgEntry."Cust. Ledger Entry No.");
+            IF (LastTransactionNo <> 0) AND (LastTransactionNo <> DtldCustLedgEntry."Transaction No.") THEN
+              ERROR(UnapplyAllPostedAfterThisEntryErr,DtldCustLedgEntry."Cust. Ledger Entry No.");
+          END;
+        UNTIL DtldCustLedgEntry.NEXT = 0;
+
+      DateComprReg.CheckMaxDateCompressed(MaxPostingDate,0);
+
+      WITH DtldCustLedgEntry2 DO BEGIN
+        SourceCodeSetup.GET;
+        CustLedgEntry.GET("Cust. Ledger Entry No.");
+        GenJnlLine."Document No." := DocNo;
+        GenJnlLine."Posting Date" := PostingDate;
+        GenJnlLine."Account Type" := GenJnlLine."Account Type"::Customer;
+        GenJnlLine."Account No." := "Customer No.";
+        GenJnlLine.Correction := TRUE;
+        GenJnlLine."Document Type" := GenJnlLine."Document Type"::" ";
+        GenJnlLine.Description := CustLedgEntry.Description;
+        GenJnlLine."Shortcut Dimension 1 Code" := CustLedgEntry."Global Dimension 1 Code";
+        GenJnlLine."Shortcut Dimension 2 Code" := CustLedgEntry."Global Dimension 2 Code";
+        GenJnlLine."Posting Group" := CustLedgEntry."Customer Posting Group";
+        GenJnlLine."Source Type" := GenJnlLine."Source Type"::Customer;
+        GenJnlLine."Source No." := "Customer No.";
+        GenJnlLine."Source Code" := SourceCodeSetup."Unapplied Sales Entry Appln.";
+        GenJnlLine."System-Created Entry" := TRUE;
+        GenJnlLine.Payback := TRUE;
+        GenJnlPostLine.SetUnApplySpecificPayment(TRUE);
+        GenJnlPostLine.UnapplyCustLedgEntry(GenJnlLine,DtldCustLedgEntry2);
+        DocNo := '';
+        PostingDate := 0D;
+      END;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    PROCEDURE SetUnApplySpecificPayment@5157804(NewUnApplySpecificPayment@5157802 : Boolean);
+    BEGIN
+      // gbedv EA -------------------------------------------------- BEGIN
+      UnApplySpecificPayment := NewUnApplySpecificPayment;
+      // gbedv EA -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   29.04.10   Extended Application
+                      - New Function
+      INS  24.11.16       OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

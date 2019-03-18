@@ -1,0 +1,53 @@
+﻿OBJECT Page 5407601 HTTP Request Commands
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=HTTP Request Befehle;
+               ENU=HTTP Request Commands];
+    SourceTable=Table5407571;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079206;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079205;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Request }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Request Command" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+    }
+    END.
+  }
+}
+

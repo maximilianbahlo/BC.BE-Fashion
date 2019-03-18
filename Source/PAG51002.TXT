@@ -1,0 +1,159 @@
+﻿OBJECT Page 51002 Nav Icons
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.05.12;
+    Time=12:00:00;
+    Version List=NAV Icons;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Symbole (Nav);
+               ENU=Nav Icons];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table51002;
+    SourceTableView=SORTING(Type,Size Text,Short Name);
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SETFILTER(Type,'@Action|NavigationGroup');
+                 SETFILTER("Size Text",'@32x32');
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       Marked := MARK;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300007;  ;ActionContainer;
+                      ActionContainerType=NewDocumentItems }
+      { 1117300009;1 ;Action    ;
+                      CaptionML=[DEU=Symbole erzeugen;
+                                 ENU=Create Icons];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NewSparkle;
+                      OnAction=BEGIN
+                                 DotNetFunctions.GetNavImages;
+                               END;
+                                }
+      { 1117300018;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300012;1 ;Action    ;
+                      CaptionML=[DEU=Ausgewählte markieren;
+                                 ENU=Mark Selected Records];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckRulesSyntax;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 NavIcon@1117300002 : Record 51002;
+                                 NavIconOld@1117300001 : Record 51002;
+                               BEGIN
+                                 NavIconOld.COPY(Rec);
+                                 CurrPage.SETSELECTIONFILTER(NavIcon);
+                                 IF NavIcon.FINDSET THEN
+                                   REPEAT
+                                     Rec := NavIcon;
+                                     MARK := TRUE;
+                                   UNTIL NavIcon.NEXT = 0;
+                                 Rec := NavIconOld;
+                               END;
+                                }
+      { 1117300013;1 ;Action    ;
+                      Name=<Action1117300013>;
+                      CaptionML=[DEU=Markierte Filtern (Umschalten);
+                                 ENU=Toggle Filter Marked Records];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MARKEDONLY := NOT MARKEDONLY;
+                               END;
+                                }
+      { 1117300016;1 ;Separator  }
+      { 1117300014;1 ;Action    ;
+                      Name=<Action1117300014>;
+                      CaptionML=[DEU=Filtere Action-Symbole;
+                                 ENU=Filter Action Images];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UseFilters;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SETFILTER(Type,'@Action');
+                                 SETFILTER("Size Text",'@32x32');
+                               END;
+                                }
+      { 1117300015;1 ;Action    ;
+                      Name=<Action1117300015>;
+                      CaptionML=[DEU=Filtere Menü-Symbole;
+                                 ENU=Filter Menu Button Images];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=UseFilters;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SETRANGE("Size Text");
+                                 SETFILTER(Type,'NavigationGroup');
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300017;2;Field  ;
+                CaptionML=[DEU=Markiert;
+                           ENU=Marked];
+                SourceExpr=Marked;
+                OnValidate=BEGIN
+                             MARK := Marked;
+                           END;
+                            }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Short Name" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Name;
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Icon;
+                Editable=FALSE }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Size Text" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Version }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Comment;
+                Style=Unfavorable;
+                StyleExpr=TRUE }
+
+  }
+  CODE
+  {
+    VAR
+      DotNetFunctions@1117300000 : Codeunit 5232533;
+      Marked@1117300001 : Boolean;
+
+    BEGIN
+    END.
+  }
+}
+

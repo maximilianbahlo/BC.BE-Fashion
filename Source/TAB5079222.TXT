@@ -1,0 +1,45 @@
+﻿OBJECT Table 5079222 Vendor Oversizes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Vendor No.,Size Run;
+    CaptionML=[DEU=Kreditor Übergrößen;
+               ENU=Vendor Oversizes];
+    LookupPageID=Page5079222;
+    DrillDownPageID=Page5079222;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditorennr.;
+                                                              ENU=Vendor No.] }
+    { 2   ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 3   ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 4   ;   ;Oversize Charge %   ;Decimal       ;CaptionML=[DEU=Übergrößenzuschlag %;
+                                                              ENU=Oversize Charge %] }
+  }
+  KEYS
+  {
+    {    ;Vendor No.,Size Run,Size                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

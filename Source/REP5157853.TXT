@@ -1,0 +1,803 @@
+﻿OBJECT Report 5157853 G/L Acc. Application
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 17=rm;
+    CaptionML=[DEU=Automatischer Ausgleich OP-führender Sachkonten;
+               ENU=Automatic Application G/L Account];
+    ProcessingOnly=Yes;
+  }
+  DATASET
+  {
+    { 5157802; ;DataItem;                    ;
+               DataItemTable=Table15;
+               DataItemTableView=WHERE(Build Open Entries=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               IF GETRANGEMIN("No.") <> GETRANGEMAX("No.") THEN
+                                 ERROR(ChooseAccount);
+                               Window.OPEN(Line1 +
+                                           Line2 +
+                                           Line3);
+
+                               PurchRcpt.SETCURRENTKEY("Order No.");
+                               PurchRcptLine.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+                               PurchInv.SETCURRENTKEY("Order No.");
+                               PurchInvLine.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+
+                               SalesShpmt.SETCURRENTKEY("Order No.");
+                               SalesShpmtLine.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+                               SalesInv.SETCURRENTKEY("Order No.");
+                               SalesInvLine.SETCURRENTKEY("Order No.","Order Line No.","Posting Date");
+
+                               GLEntryInv.SETCURRENTKEY("Document No.","Document Type","G/L Account No.");
+                               GLEntryRcpt.SETCURRENTKEY("Document No.","Document Type","G/L Account No.");
+                               GLEntryExtDoc.SETCURRENTKEY("G/L Account No.",Open,"Posting Date");
+
+                               ValueEntry.SETCURRENTKEY("Document No.");
+                               GLEntry2.SETCURRENTKEY("G/L Account No.","Applies-to ID",Open,Positive)
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Window.UPDATE(1,"No.");
+                                END;
+
+               OnPostDataItem=BEGIN
+                                Window.CLOSE;
+                                IF Counter > 0 THEN
+                                  MESSAGE(EntriesApplied,Counter)
+                                ELSE
+                                  MESSAGE(NoEntriesApplied);
+                              END;
+                               }
+
+    { 5157803;1;DataItem;                    ;
+               DataItemTable=Table17;
+               DataItemTableView=SORTING(G/L Account No.,Open,Posting Date)
+                                 WHERE(Open=CONST(Yes));
+               OnPreDataItem=BEGIN
+                               IF PostingDate = 0D THEN
+                                 ERROR(EnterPostingDate);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  Window.UPDATE(2,"Document No.");
+                                  IF NOT Open THEN
+                                    CurrReport.SKIP;
+
+                                  // First and simple case: same document no.
+                                  RcptAmt := 0;
+                                  Total := 0;
+                                  Done := FALSE;
+                                  GLEntryTmp.RESET;
+                                  GLEntryTmp.DELETEALL;
+                                  GLEntryTmpOrders.RESET;
+                                  GLEntryTmpOrders.DELETEALL;
+                                  EntryNo := "Entry No.";
+
+                                  // Find all entries and cumulate
+                                  GLEntryRcpt.SETRANGE("Document No.","Document No.");
+                                  GLEntryRcpt.SETRANGE("G/L Account No.","G/L Account No.");
+                                  GLEntryRcpt.SETRANGE(Open,TRUE);
+                                  IF GLEntryRcpt.FINDSET THEN
+                                    REPEAT
+                                      RcptAmt := RcptAmt + GLEntryRcpt.Amount;
+                                      Total := Total + 1;
+                                      // Collect entries
+                                      IF NOT GLEntryTmp.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                        GLEntryTmp := GLEntryRcpt;
+                                        GLEntryTmp.INSERT;
+                                      END;
+                                    UNTIL GLEntryRcpt.NEXT = 0;
+
+                                  // Do they apply?
+                                  IF (RcptAmt = 0) AND (Total > 1) THEN BEGIN
+                                    // Delete existing Applies-to ID (if necessary)
+                                    GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                    GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                    GLEntry2.SETRANGE(Open,TRUE);
+                                    IF GLEntry2.FINDSET THEN
+                                      GLEntry2.MODIFYALL("Applies-to ID",'');
+
+                                    IF GLEntryRcpt.FINDSET THEN
+                                      REPEAT
+                                        GLEntryRcpt."Applies-to ID" := "Document No.";
+                                        GLEntryRcpt.MODIFY;
+                                      UNTIL GLEntryRcpt.NEXT = 0;
+                                    GLEntryRcpt.FINDSET;
+                                    OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryRcpt,PostingDate);
+                                    Counter += 1;
+                                    Done := TRUE;
+                                  END;
+
+                                  // Purchase
+                                  IF NOT Done THEN BEGIN
+                                    // 2nd case: find receipt and invoice via document
+                                    // Find order no. of receipt
+                                    OrderNo := '';
+                                    RcptAmt := 0;
+                                    InvAmt := 0;
+                                    Total := 0;
+                                    PurchRcpt.SETRANGE("Order No.");
+                                    IF PurchRcpt.GET("Document No.") THEN
+                                      OrderNo := PurchRcpt."Order No.";
+
+                                    IF OrderNo <> '' THEN BEGIN
+                                      // all receipts for order
+                                      PurchRcptLine.SETRANGE("Order No.",OrderNo);
+                                      PurchRcptLine.SETRANGE(Type,PurchRcptLine.Type::Item);
+                                      PurchRcptLine.SETFILTER(Quantity,'<>0');
+                                      IF PurchRcptLine.FINDSET THEN BEGIN
+                                        REPEAT
+                                          // collect g/l entries of receipt
+                                          GLEntryRcpt.SETRANGE("Document No.",PurchRcptLine."Document No.");
+                                          GLEntryRcpt.SETRANGE("Posting Date",PurchRcptLine."Posting Date");
+                                          GLEntryRcpt.SETRANGE("Document Type",GLEntryRcpt."Document Type"::" ");
+                                          GLEntryRcpt.SETRANGE("G/L Account No.","G/L Account No.");
+                                          GLEntryRcpt.SETRANGE(Open,TRUE);
+
+                                          IF GLEntryRcpt.FINDSET THEN
+                                            REPEAT
+                                              // Collect entries
+                                              IF NOT GLEntryTmp.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                                GLEntryTmp := GLEntryRcpt;
+                                                GLEntryTmp.INSERT;
+                                              END;
+                                              IF NOT GLEntryTmpOrders.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                                Total := Total + 1;
+                                                RcptAmt := RcptAmt + GLEntryRcpt.Amount;
+                                                GLEntryTmpOrders := GLEntryRcpt;
+                                                GLEntryTmpOrders.INSERT;
+                                              END;
+                                            UNTIL GLEntryRcpt.NEXT = 0;
+                                        UNTIL PurchRcptLine.NEXT = 0;
+
+                                        // collect invoices (if necessary)
+                                        PurchInvLine.SETRANGE("Order No.",OrderNo);
+                                        PurchInvLine.SETRANGE(Type,PurchInvLine.Type::Item);
+                                        PurchInvLine.SETFILTER(Quantity,'<>0');
+                                        IF PurchInvLine.FINDSET THEN
+                                          REPEAT
+                                            // collect g/l entries of invoice
+                                            GLEntryInv.SETRANGE("Document No.",PurchInvLine."Document No.");
+                                            GLEntryInv.SETRANGE("Document Type",GLEntryInv."Document Type"::" ");
+                                            GLEntryInv.SETRANGE("G/L Account No.","G/L Account No.");
+                                            GLEntryInv.SETRANGE("Posting Date",PurchInvLine."Posting Date");
+                                            GLEntryInv.SETRANGE(Open,TRUE);
+                                            IF GLEntryInv.FINDSET THEN
+                                              REPEAT
+                                                // Collect entries
+                                                IF NOT GLEntryTmp.GET(GLEntryInv."Entry No.") THEN BEGIN
+                                                  GLEntryTmp := GLEntryInv;
+                                                  GLEntryTmp.INSERT;
+                                                END;
+                                                IF NOT GLEntryTmpOrders.GET(GLEntryInv."Entry No.") THEN BEGIN
+                                                  Total := Total + 1;
+                                                  InvAmt := InvAmt + GLEntryInv.Amount;
+                                                  GLEntryTmpOrders := GLEntryInv;
+                                                  GLEntryTmpOrders.INSERT;
+                                                END;
+                                              UNTIL GLEntryInv.NEXT = 0;
+                                          UNTIL PurchInvLine.NEXT = 0;
+
+                                        // Do they apply?
+                                        IF (RcptAmt + InvAmt = 0) AND (Total > 1) THEN BEGIN
+                                          // Delete existing Applies-to ID (if necessary)
+                                          GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                          GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                          GLEntry2.SETRANGE(Open,TRUE);
+                                          IF GLEntry2.FINDSET THEN
+                                            GLEntry2.MODIFYALL("Applies-to ID",'');
+
+                                          // Set Applies-to ID
+                                          GLEntryRcpt.SETRANGE("Document No.");
+                                          IF GLEntryTmpOrders.FINDSET THEN
+                                            REPEAT
+                                              GLEntryRcpt.GET(GLEntryTmpOrders."Entry No.");
+                                              GLEntryRcpt."Applies-to ID" := "Document No.";
+                                              GLEntryRcpt.MODIFY;
+                                            UNTIL GLEntryTmpOrders.NEXT = 0;
+                                          GLEntryRcpt.GET(EntryNo);
+                                          OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryRcpt,PostingDate);
+                                          Counter += 1;
+                                          Done := TRUE;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+
+                                  IF NOT Done THEN BEGIN
+                                    // 3rd case: receipt and invoice via value entries
+                                    // search order no of receipt
+                                    OrderNo := '';
+                                    RcptAmt := 0;
+                                    InvAmt := 0;
+                                    Total := 0;
+                                    PurchRcpt.SETRANGE("Order No.");
+                                    IF PurchRcpt.GET("Document No.") THEN
+                                      OrderNo := PurchRcpt."Order No.";
+
+                                    IF OrderNo <> '' THEN BEGIN
+                                      // collect all receipts for order
+                                      PurchRcptLine.SETRANGE("Order No.",OrderNo);
+                                      PurchRcptLine.SETRANGE(Type,PurchRcptLine.Type::Item);
+                                      PurchRcptLine.SETFILTER(Quantity,'<>0');
+                                      IF PurchRcptLine.FINDSET THEN
+                                        REPEAT
+
+                                          // collect all value entries for receipt
+                                          ValueEntry.SETRANGE("Document No.",PurchRcptLine."Document No.");
+                                          ValueEntry.SETRANGE("Posting Date",PurchRcptLine."Posting Date");
+
+                                          IF ValueEntry.FINDSET THEN
+                                            REPEAT
+                                              // collect all g/l entries for value entries
+                                              GLItemLedgerRelation.SETRANGE("Value Entry No.",ValueEntry."Entry No.");
+                                              IF GLItemLedgerRelation.FINDSET THEN
+                                                REPEAT
+                                                  IF GLEntry.GET(GLItemLedgerRelation."G/L Entry No.") THEN BEGIN
+                                                    IF (GLEntry."G/L Account No." = "G/L Account No.") AND GLEntry.Open THEN BEGIN
+                                                      // Collect entries
+                                                      IF NOT GLEntryTmp.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        GLEntryTmp := GLEntry;
+                                                        GLEntryTmp.INSERT;
+                                                      END;
+                                                      IF NOT GLEntryTmpOrders.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        Total := Total + 1;
+                                                        RcptAmt := RcptAmt + GLEntry.Amount;
+                                                        GLEntryTmpOrders := GLEntry;
+                                                        GLEntryTmpOrders.INSERT;
+                                                      END;
+                                                    END;
+                                                  END;
+                                                UNTIL GLItemLedgerRelation.NEXT = 0;
+
+                                            UNTIL ValueEntry.NEXT = 0;
+
+                                        UNTIL PurchRcptLine.NEXT = 0;
+
+                                      // collect all invoices
+                                      PurchInvLine.SETRANGE("Order No.",OrderNo);
+                                      PurchInvLine.SETRANGE(Type,PurchInvLine.Type::Item);
+                                      PurchInvLine.SETFILTER(Quantity,'<>0');
+                                      IF PurchInvLine.FINDSET THEN BEGIN
+                                        REPEAT
+                                          // collect value entries of invoices
+                                          ValueEntry.SETRANGE("Document No.",PurchInvLine."Document No.");
+                                          ValueEntry.SETRANGE("Posting Date",PurchInvLine."Posting Date");
+                                          ValueEntry.SETRANGE("Item No.",PurchInvLine."No.");
+
+                                          IF ValueEntry.FINDSET THEN
+                                            REPEAT
+                                              // collect all g/l entries for value entries
+                                              GLItemLedgerRelation.SETRANGE("Value Entry No.",ValueEntry."Entry No.");
+                                              IF GLItemLedgerRelation.FINDSET THEN
+                                                REPEAT
+                                                  IF GLEntry.GET(GLItemLedgerRelation."G/L Entry No.") THEN BEGIN
+                                                    IF (GLEntry."G/L Account No." = "G/L Account No.") AND GLEntry.Open THEN BEGIN
+                                                      // Collect entries
+                                                      IF NOT GLEntryTmp.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        GLEntryTmp := GLEntry;
+                                                        GLEntryTmp.INSERT;
+                                                      END;
+                                                      IF NOT GLEntryTmpOrders.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        Total := Total + 1;
+                                                        RcptAmt := RcptAmt + GLEntry.Amount;
+                                                        GLEntryTmpOrders := GLEntry;
+                                                        GLEntryTmpOrders.INSERT;
+                                                      END;
+                                                    END;
+                                                  END;
+                                                UNTIL GLItemLedgerRelation.NEXT = 0;
+                                            UNTIL ValueEntry.NEXT = 0;
+
+                                        UNTIL PurchInvLine.NEXT = 0;
+
+                                        // Do they apply?
+                                        IF (RcptAmt + InvAmt = 0) AND (Total > 1) THEN BEGIN
+                                          // Delete existing Applies-to ID (if necessary)
+                                          GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                          GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                          GLEntry2.SETRANGE(Open,TRUE);
+                                          IF GLEntry2.FINDSET THEN
+                                            GLEntry2.MODIFYALL("Applies-to ID",'');
+
+                                          // Set Applies-to ID
+                                          GLEntryRcpt.SETRANGE("Document No.");
+                                          IF GLEntryTmpOrders.FINDSET THEN
+                                            REPEAT
+                                              GLEntryRcpt.GET(GLEntryTmpOrders."Entry No.");
+                                              GLEntryRcpt."Applies-to ID" := "Document No.";
+                                              GLEntryRcpt.MODIFY;
+                                            UNTIL GLEntryTmpOrders.NEXT = 0;
+                                          GLEntryRcpt.GET(EntryNo);
+                                          OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryRcpt,PostingDate);
+                                          Counter += 1;
+                                          Done := TRUE;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+
+                                  // Sales
+                                  IF NOT Done THEN BEGIN
+                                    // 4th case: collect shipment and invoice via document
+                                    // get orderno of shipment
+                                    OrderNo := '';
+                                    RcptAmt := 0;
+                                    InvAmt := 0;
+                                    Total := 0;
+                                    SalesShpmt.SETRANGE("Order No.");
+                                    IF SalesShpmt.GET("Document No.") THEN
+                                      OrderNo := SalesShpmt."Order No.";
+
+                                    IF OrderNo <> '' THEN BEGIN
+                                      // collect all shipments for order
+                                      SalesShpmtLine.SETRANGE("Order No.",OrderNo);
+                                      SalesShpmtLine.SETRANGE(Type,SalesShpmtLine.Type::Item);
+                                      SalesShpmtLine.SETFILTER(Quantity,'<>0');
+                                      IF SalesShpmtLine.FINDSET THEN BEGIN
+                                        REPEAT
+                                          // collect g/l entries for shipment
+                                          GLEntryRcpt.SETRANGE("Document No.",SalesShpmtLine."Document No.");
+                                          GLEntryRcpt.SETRANGE("Posting Date",SalesShpmtLine."Posting Date");
+                                          GLEntryRcpt.SETRANGE("Document Type",GLEntryRcpt."Document Type"::" ");
+                                          GLEntryRcpt.SETRANGE("G/L Account No.","G/L Account No.");
+                                          GLEntryRcpt.SETRANGE(Open,TRUE);
+
+                                          IF GLEntryRcpt.FINDSET THEN
+                                            REPEAT
+                                              // Collect entries
+                                              IF NOT GLEntryTmp.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                                GLEntryTmp := GLEntryRcpt;
+                                                GLEntryTmp.INSERT;
+                                              END;
+                                              IF NOT GLEntryTmpOrders.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                                Total := Total + 1;
+                                                RcptAmt := RcptAmt + GLEntryRcpt.Amount;
+                                                GLEntryTmpOrders := GLEntryRcpt;
+                                                GLEntryTmpOrders.INSERT;
+                                              END;
+                                            UNTIL GLEntryRcpt.NEXT = 0;
+                                        UNTIL SalesShpmtLine.NEXT = 0;
+
+                                        // collect invoices
+                                        SalesInvLine.SETRANGE("Order No.",OrderNo);
+                                        SalesInvLine.SETRANGE(Type,SalesInvLine.Type::Item);
+                                        SalesInvLine.SETFILTER(Quantity,'<>0');
+                                        IF SalesInvLine.FINDSET THEN
+                                          REPEAT
+                                            // collect g/l entries for invoices
+                                            GLEntryInv.SETRANGE("Document No.",SalesInvLine."Document No.");
+                                            GLEntryInv.SETRANGE("Posting Date",SalesInvLine."Posting Date");
+                                            GLEntryInv.SETRANGE("Document Type",GLEntryInv."Document Type"::" ");
+                                            GLEntryInv.SETRANGE("G/L Account No.","G/L Account No.");
+                                            GLEntryInv.SETRANGE(Open,TRUE);
+                                            IF GLEntryInv.FINDSET THEN
+                                              REPEAT
+                                                // Collect entries
+                                                IF NOT GLEntryTmp.GET(GLEntryInv."Entry No.") THEN BEGIN
+                                                  GLEntryTmp := GLEntryInv;
+                                                  GLEntryTmp.INSERT;
+                                                END;
+                                                IF NOT GLEntryTmpOrders.GET(GLEntryInv."Entry No.") THEN BEGIN
+                                                  Total := Total + 1;
+                                                  InvAmt := InvAmt + GLEntryInv.Amount;
+                                                  GLEntryTmpOrders := GLEntryInv;
+                                                  GLEntryTmpOrders.INSERT;
+                                                END;
+                                              UNTIL GLEntryInv.NEXT = 0;
+                                          UNTIL SalesInvLine.NEXT = 0;
+
+                                        // Do they apply?
+                                        IF (RcptAmt + InvAmt = 0) AND (Total > 1) THEN BEGIN
+                                          // Delete existing Applies-to ID (if necessary)
+                                          GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                          GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                          GLEntry2.SETRANGE(Open,TRUE);
+                                          IF GLEntry2.FINDSET THEN
+                                            GLEntry2.MODIFYALL("Applies-to ID",'');
+
+                                          // Set Applies-to ID
+                                          GLEntryRcpt.SETRANGE("Document No.");
+                                          IF GLEntryTmpOrders.FINDSET THEN
+                                            REPEAT
+                                              GLEntryRcpt.GET(GLEntryTmpOrders."Entry No.");
+                                              GLEntryRcpt."Applies-to ID" := "Document No.";
+                                              GLEntryRcpt.MODIFY;
+                                            UNTIL GLEntryTmpOrders.NEXT = 0;
+                                          GLEntryRcpt.GET(EntryNo);
+                                          OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryRcpt,PostingDate);
+                                          Counter += 1;
+                                          Done := TRUE;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+
+                                  IF NOT Done THEN BEGIN
+                                    // 5th case: collect shipment and invoice via value entries
+                                    // get order no. of shipment
+                                    OrderNo := '';
+                                    RcptAmt := 0;
+                                    InvAmt := 0;
+                                    Total := 0;
+                                    SalesShpmt.SETRANGE("Order No.");
+                                    IF SalesShpmt.GET("Document No.") THEN
+                                      OrderNo := SalesShpmt."Order No.";
+
+                                    IF OrderNo <> '' THEN BEGIN
+                                      // collect all shipments for order
+                                      SalesShpmtLine.SETRANGE("Order No.",OrderNo);
+                                      SalesShpmtLine.SETRANGE(Type,SalesShpmtLine.Type::Item);
+                                      SalesShpmtLine.SETFILTER(Quantity,'<>0');
+                                      IF SalesShpmtLine.FINDSET THEN
+                                        REPEAT
+
+                                          // collect all value entries for shipment
+                                          ValueEntry.SETRANGE("Document No.",SalesShpmtLine."Document No.");
+                                          ValueEntry.SETRANGE("Posting Date",SalesShpmtLine."Posting Date");
+                                          ValueEntry.SETRANGE("Item No.",SalesShpmtLine."No.");
+
+                                          IF ValueEntry.FINDSET THEN
+                                            REPEAT
+                                              // collect all g/l entries for value entries
+                                              GLItemLedgerRelation.SETRANGE("Value Entry No.",ValueEntry."Entry No.");
+                                              IF GLItemLedgerRelation.FINDSET THEN
+                                                REPEAT
+                                                  IF GLEntry.GET(GLItemLedgerRelation."G/L Entry No.") THEN BEGIN
+                                                    IF (GLEntry."G/L Account No." = "G/L Account No.") AND GLEntry.Open THEN BEGIN
+                                                      // Collect entries
+                                                      IF NOT GLEntryTmp.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        GLEntryTmp := GLEntry;
+                                                        GLEntryTmp.INSERT;
+                                                      END;
+                                                      IF NOT GLEntryTmpOrders.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        Total := Total + 1;
+                                                        RcptAmt := RcptAmt + GLEntry.Amount;
+                                                        GLEntryTmpOrders := GLEntry;
+                                                        GLEntryTmpOrders.INSERT;
+                                                      END;
+                                                    END;
+                                                  END;
+                                                UNTIL GLItemLedgerRelation.NEXT = 0;
+
+                                            UNTIL ValueEntry.NEXT = 0;
+
+                                        UNTIL SalesShpmtLine.NEXT = 0;
+
+                                      // collect all invoices
+                                      SalesInvLine.SETRANGE("Order No.",OrderNo);
+                                      SalesInvLine.SETRANGE(Type,SalesInvLine.Type::Item);
+                                      SalesInvLine.SETFILTER(Quantity,'<>0');
+                                      IF SalesInvLine.FINDSET THEN BEGIN
+                                        REPEAT
+                                          // collect all value entries of invoices
+                                          ValueEntry.SETRANGE("Document No.",SalesInvLine."Document No.");
+                                          ValueEntry.SETRANGE("Posting Date",SalesInvLine."Posting Date");
+                                          ValueEntry.SETRANGE("Item No.",SalesInvLine."No.");
+
+                                          IF ValueEntry.FINDSET THEN
+                                            REPEAT
+                                              // collect all g/l entries for value entries
+                                              GLItemLedgerRelation.SETRANGE("Value Entry No.",ValueEntry."Entry No.");
+                                              IF GLItemLedgerRelation.FINDSET THEN
+                                                REPEAT
+                                                  IF GLEntry.GET(GLItemLedgerRelation."G/L Entry No.") THEN BEGIN
+                                                    IF (GLEntry."G/L Account No." = "G/L Account No.") AND GLEntry.Open THEN BEGIN
+                                                      // Collect entries
+                                                      IF NOT GLEntryTmp.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        GLEntryTmp := GLEntry;
+                                                        GLEntryTmp.INSERT;
+                                                      END;
+                                                      IF NOT GLEntryTmpOrders.GET(GLEntry."Entry No.") THEN BEGIN
+                                                        Total := Total + 1;
+                                                        RcptAmt := RcptAmt + GLEntry.Amount;
+                                                        GLEntryTmpOrders := GLEntry;
+                                                        GLEntryTmpOrders.INSERT;
+                                                      END;
+                                                    END;
+                                                  END;
+                                                UNTIL GLItemLedgerRelation.NEXT = 0;
+                                            UNTIL ValueEntry.NEXT = 0;
+
+                                        UNTIL SalesInvLine.NEXT = 0;
+
+                                        // Do they apply?
+                                        IF (RcptAmt + InvAmt = 0) AND (Total > 1) THEN BEGIN
+                                          // Delete existing Applies-to ID (if necessary)
+                                          GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                          GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                          GLEntry2.SETRANGE(Open,TRUE);
+                                          IF GLEntry2.FINDSET THEN
+                                            GLEntry2.MODIFYALL("Applies-to ID",'');
+
+                                          // Set Applies-to ID
+                                          GLEntryRcpt.SETRANGE("Document No.");
+                                          IF GLEntryTmpOrders.FINDSET THEN
+                                            REPEAT
+                                              GLEntryRcpt.GET(GLEntryTmpOrders."Entry No.");
+                                              GLEntryRcpt."Applies-to ID" := "Document No.";
+                                              GLEntryRcpt.MODIFY;
+                                            UNTIL GLEntryTmpOrders.NEXT = 0;
+                                          GLEntryRcpt.GET(EntryNo);
+                                          OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryRcpt,PostingDate);
+                                          Counter += 1;
+                                          Done := TRUE;
+                                        END;
+                                      END;
+                                    END;
+                                  END;
+
+                                  IF NOT Done THEN BEGIN
+                                    // Delete existing Applies-to ID (if necessary)
+                                    GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                    GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                    GLEntry2.SETRANGE(Open,TRUE);
+                                    IF GLEntry2.FINDSET THEN
+                                      GLEntry2.MODIFYALL("Applies-to ID",'');
+                                  END;
+
+
+                                  IF NOT Done AND (Amount <> 0) THEN BEGIN
+                                    // 6th case: there is an applying entry 1:1
+                                    GLEntryTmp.SETFILTER(Amount,'%1',-Amount);
+                                    IF GLEntryTmp.FINDSET THEN
+                                      REPEAT
+                                        // balance entry Set Applies-to ID
+                                        GLEntryInv.GET(GLEntryTmp."Entry No.");
+                                        IF GLEntryInv.Open THEN BEGIN
+                                          GLEntryInv."Applies-to ID" := "Document No.";
+                                          GLEntryInv.MODIFY;
+
+                                          // orgininal entry Set Applies-to ID
+                                          GLEntryInv.GET("Entry No.");
+                                          GLEntryInv."Applies-to ID" := "Document No.";
+                                          GLEntryInv.MODIFY;
+
+                                          GLEntryInv.GET("Entry No.");
+                                          OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryInv,PostingDate);
+                                          Counter += 1;
+                                          Done := TRUE;
+                                        END;
+                                      UNTIL (GLEntryTmp.NEXT = 0) OR Done
+                                  END;
+
+                                  IF NOT Done THEN BEGIN
+                                    // Delete existing Applies-to ID (if necessary)
+                                    GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                    GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                    GLEntry2.SETRANGE(Open,TRUE);
+                                    IF GLEntry2.FINDSET THEN
+                                      GLEntry2.MODIFYALL("Applies-to ID",'');
+                                  END;
+
+                                  Total := 0;
+                                  IF NOT Done AND ("External Document No." <> '') AND AnalyzeExtDoc THEN BEGIN
+                                    // collect all entries
+                                    GLEntryExtDoc.SETRANGE("G/L Account No.","G/L Account No.");
+                                    GLEntryExtDoc.SETRANGE(Open,TRUE);
+                                    GLEntryExtDoc.SETRANGE("External Document No.","External Document No.");
+                                    IF GLEntryExtDoc.FINDSET THEN
+                                      REPEAT
+                                        RcptAmt := RcptAmt + GLEntryExtDoc.Amount;
+                                        Total := Total + 1;
+                                      UNTIL GLEntryExtDoc.NEXT = 0;
+
+                                    // Do they apply?
+                                    IF (RcptAmt = 0) AND (Total > 1) THEN BEGIN
+                                      IF GLEntryExtDoc.FINDSET THEN
+                                        REPEAT
+                                          GLEntryExtDoc."Applies-to ID" := "Document No.";
+                                          GLEntryExtDoc.MODIFY;
+                                        UNTIL GLEntryExtDoc.NEXT = 0;
+                                      GLEntryExtDoc.FINDSET;
+                                      OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryExtDoc,PostingDate);
+                                      Counter += 1;
+                                      Done := TRUE;
+                                    END;
+                                  END;
+
+
+                                  // Sales monthly invoice
+                                  IF NOT Done THEN BEGIN
+                                    // 7th case: shipment and invoice via invoice document
+                                    // (batch invoice)
+
+                                    // Get invoice no.
+                                    InvNo := '';
+                                    RcptAmt := 0;
+                                    InvAmt := 0;
+                                    Total := 0;
+
+                                    SalesInv.SETRANGE("No.");
+                                    IF SalesInv.GET("Document No.") THEN
+                                      InvNo := SalesInv."No.";
+
+                                    IF InvNo <> '' THEN BEGIN
+
+                                      // Collect all g/l entries for invoice
+                                      GLEntryInv.SETRANGE("Document No.",InvNo);
+                                      GLEntryInv.SETRANGE("Posting Date",SalesInv."Posting Date");
+                                      GLEntryInv.SETRANGE("Document Type",GLEntryInv."Document Type"::" ");
+                                      GLEntryInv.SETRANGE("G/L Account No.","G/L Account No.");
+                                      GLEntryInv.SETRANGE(Open,TRUE);
+                                      IF GLEntryInv.FINDSET THEN
+                                        REPEAT
+                                          // Collect entries
+                                          IF NOT GLEntryTmp.GET(GLEntryInv."Entry No.") THEN BEGIN
+                                            GLEntryTmp := GLEntryInv;
+                                            GLEntryTmp.INSERT;
+                                          END;
+                                          IF NOT GLEntryTmpOrders.GET(GLEntryInv."Entry No.") THEN BEGIN
+                                            Total := Total + 1;
+                                            InvAmt := InvAmt + GLEntryInv.Amount;
+                                            GLEntryTmpOrders := GLEntryInv;
+                                            GLEntryTmpOrders.INSERT;
+                                          END;
+                                        UNTIL GLEntryInv.NEXT = 0;
+
+
+                                      // collect all invoice lines
+                                      SalesInvLine.SETRANGE("Document No.",InvNo);
+                                      SalesInvLine.SETRANGE(Type,SalesInvLine.Type::Item);
+                                      SalesInvLine.SETFILTER(Quantity,'<>0');
+                                      SalesInvLine.SETFILTER("Order No.",'<>%1','');
+                                      IF SalesInvLine.FINDSET THEN
+                                        REPEAT
+                                          // collect shipments for invoice line
+                                          SalesShpmtLine.SETRANGE("Order No.",SalesInvLine."Order No.");
+                                          SalesShpmtLine.SETRANGE(Type,SalesShpmtLine.Type::Item);
+                                          SalesShpmtLine.SETFILTER(Quantity,'<>0');
+
+                                          IF SalesShpmtLine.FINDSET THEN
+                                            REPEAT
+                                              // collect g/l entries for shipment
+                                              GLEntryRcpt.SETRANGE("Document No.",SalesShpmtLine."Document No.");
+                                              GLEntryRcpt.SETRANGE("Posting Date",SalesShpmtLine."Posting Date");
+                                              GLEntryRcpt.SETRANGE("Document Type",GLEntryRcpt."Document Type"::" ");
+                                              GLEntryRcpt.SETRANGE("G/L Account No.","G/L Account No.");
+                                              GLEntryRcpt.SETRANGE(Open,TRUE);
+
+                                              IF GLEntryRcpt.FINDSET THEN
+                                                REPEAT
+                                                  // Collect entries
+                                                  IF NOT GLEntryTmp.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                                    GLEntryTmp := GLEntryRcpt;
+                                                    GLEntryTmp.INSERT;
+                                                  END;
+                                                  IF NOT GLEntryTmpOrders.GET(GLEntryRcpt."Entry No.") THEN BEGIN
+                                                    Total := Total + 1;
+                                                    RcptAmt := RcptAmt + GLEntryRcpt.Amount;
+                                                    GLEntryTmpOrders := GLEntryRcpt;
+                                                    GLEntryTmpOrders.INSERT;
+                                                  END;
+                                                UNTIL GLEntryRcpt.NEXT = 0;
+                                            UNTIL SalesShpmtLine.NEXT = 0;
+                                        UNTIL SalesInvLine.NEXT = 0;
+
+                                      // Do they apply?
+                                      IF (RcptAmt + InvAmt = 0) AND (Total > 1) THEN BEGIN
+                                        // Delete existing Applies-to ID (if necessary)
+                                        GLEntry2.SETRANGE("G/L Account No.","G/L Account No.");
+                                        GLEntry2.SETRANGE("Applies-to ID","Document No.");
+                                        GLEntry2.SETRANGE(Open,TRUE);
+                                        IF GLEntry2.FINDSET THEN
+                                          GLEntry2.MODIFYALL("Applies-to ID",'');
+
+                                        // Set Applies-to ID
+                                        GLEntryRcpt.SETRANGE("Document No.");
+                                        IF GLEntryTmpOrders.FINDSET THEN
+                                          REPEAT
+                                            GLEntryRcpt.GET(GLEntryTmpOrders."Entry No.");
+                                            GLEntryRcpt."Applies-to ID" := "Document No.";
+                                            GLEntryRcpt.MODIFY;
+                                          UNTIL GLEntryTmpOrders.NEXT = 0;
+                                        GLEntryRcpt.GET(EntryNo);
+                                        OK := GLOpenEntryTools.GLEntryApplyPostedEntryBatch(GLEntryRcpt,PostingDate);
+                                        Counter += 1;
+                                        Done := TRUE;
+                                      END;
+
+                                    END;
+                                  END;
+                                END;
+
+               DataItemLink=G/L Account No.=FIELD(No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 5157802; ;Container ;
+                  ContainerType=ContentArea }
+
+      { 5157803;1;Group     ;
+                  CaptionML=[DEU=Optionen;
+                             ENU=Options];
+                  GroupType=Group }
+
+      { 5157804;2;Field     ;
+                  CaptionML=[DEU=Ext. Belegnummer analysieren;
+                             ENU=Analyze external document no.];
+                  SourceExpr=AnalyzeExtDoc }
+
+      { 5157805;2;Field     ;
+                  CaptionML=[DEU=Buchungsdatum;
+                             ENU=Posting Date];
+                  SourceExpr=PostingDate }
+
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Window@5157832 : Dialog;
+      Counter@5157831 : Integer;
+      GLEntry@5157830 : Record 17;
+      GLEntry2@5157829 : Record 17;
+      GLEntryRcpt@5157828 : Record 17;
+      GLEntryInv@5157827 : Record 17;
+      GLEntryExtDoc@5157826 : Record 17;
+      PurchRcpt@5157825 : Record 120;
+      PurchRcptLine@5157824 : Record 121;
+      PurchInv@5157823 : Record 122;
+      PurchInvLine@5157822 : Record 123;
+      SalesShpmt@5157821 : Record 110;
+      SalesShpmtLine@5157820 : Record 111;
+      SalesInv@5157819 : Record 112;
+      SalesInvLine@5157818 : Record 113;
+      ValueEntry@5157817 : Record 5802;
+      OrderNo@5157816 : Code[20];
+      GLOpenEntryTools@5157815 : Codeunit 5157852;
+      RcptAmt@5157814 : Decimal;
+      InvAmt@5157813 : Decimal;
+      Total@5157812 : Integer;
+      GLEntryTmp@5157811 : TEMPORARY Record 17;
+      GLEntryTmpOrders@5157810 : TEMPORARY Record 17;
+      Done@5157809 : Boolean;
+      OK@5157808 : Boolean;
+      EntryNo@5157807 : Integer;
+      AnalyzeExtDoc@5157805 : Boolean;
+      PostingDate@5157804 : Date;
+      GLItemLedgerRelation@5157803 : Record 5823;
+      InvNo@5157802 : Code[20];
+      ChooseAccount@5157834 : TextConst 'DEU=Sie müssen ein Sachkonto wählen.;ENU=You have to choose a G/L Account.';
+      EnterPostingDate@5157833 : TextConst 'DEU=Bitte geben Sie unter <Options> ein Buchungsdatum ein.;ENU=Please enter a posting date in <Options> first.';
+      Line1@5157835 : TextConst 'DEU=Offene Posten werden bearbeitet: \;ENU=Open entries analyzed:           \';
+      Line2@5157836 : TextConst 'DEU=Konto Nr.     #1#################\;ENU=Account No.   #1#################\';
+      Line3@5157837 : TextConst 'DEU=Beleg Nr.     #2#################;ENU=Document No.  #2#################';
+      EntriesApplied@5157838 : TextConst 'DEU=Es wurden %1 Posten ausgeglichen.;ENU=%1 entries have been applied.';
+      NoEntriesApplied@5157839 : TextConst 'DEU=Es wurden keine Posten ausgeglichen.;ENU=No entries have been applied.';
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.15   Open Entries
+                      - this reports applies open entries on interim g/l accounts
+                        created by receipts and shipments
+      -----------------------------------------------------
+    }
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

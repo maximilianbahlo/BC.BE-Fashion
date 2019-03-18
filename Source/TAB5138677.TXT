@@ -1,0 +1,101 @@
+﻿OBJECT Table 5138677 Model Procedure Tasks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PK;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR(Text001_G);
+             END;
+
+    CaptionML=[DEU=Modellvorgangsaufgaben;
+               ENU=Model Procedur Taks];
+    LookupPageID=Page5138685;
+    DrillDownPageID=Page5138685;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 5   ;   ;Description 2       ;Text30        ;CaptionML=[DEU=Beschreibung 2;
+                                                              ENU=Description 2] }
+    { 11  ;   ;Responsibility      ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verantwortlich;
+                                                              ENU=Responsibility] }
+    { 42  ;   ;Duration            ;DateFormula   ;CaptionML=[DEU=Zeitdauer;
+                                                              ENU=Duration] }
+    { 47  ;   ;Sample Type         ;Code10        ;TableRelation="Sample Type";
+                                                   CaptionML=[DEU=Musterart;
+                                                              ENU=Sample Type] }
+    { 65201;  ;Table ID            ;Integer       ;TableRelation=AllObj."Object ID" WHERE (Object Type=CONST(Table));
+                                                   CaptionML=[DEU=Tabellennr.;
+                                                              ENU=Table ID];
+                                                   Description=Fashion PK }
+    { 65202;  ;Field ID            ;Integer       ;TableRelation=Field.No. WHERE (TableNo=FIELD(Table ID));
+                                                   CaptionML=[DEU=Feldnr.;
+                                                              ENU=Field ID];
+                                                   Description=Fashion PK }
+    { 65203;  ;Calculation Condition;Option       ;CaptionML=[DEU=Kalkulationsbedingung;
+                                                              ENU=Calculation Condition];
+                                                   OptionCaptionML=[DEU=<>,>,<;
+                                                                    ENU=<>,>,<];
+                                                   OptionString=0,1,2;
+                                                   Description=Fashion PK }
+    { 65204;  ;Affects Ending Date ;Boolean       ;CaptionML=[DEU=Beeinflusst Enddatum;
+                                                              ENU=Affects Ending Date];
+                                                   Description=Fashion PK }
+    { 65205;  ;Table Name          ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(AllObj."Object Name" WHERE (Object Type=CONST(Table),
+                                                                                                  Object ID=FIELD(Table ID)));
+                                                   CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name];
+                                                   Description=Fashion PK;
+                                                   Editable=No }
+    { 65206;  ;Field Name          ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Field.FieldName WHERE (TableNo=FIELD(Table ID),
+                                                                                             No.=FIELD(Field ID)));
+                                                   CaptionML=[DEU=Feldname;
+                                                              ENU=Field Name];
+                                                   Description=Fashion PK;
+                                                   Editable=No }
+    { 65209;  ;Linked To var. Order Status;Code10 ;CaptionML=[DEU=Verknüpft mit var. Auftragsstatus;
+                                                              ENU=Linked To var. Order Status];
+                                                   Description=Fashion PK }
+    { 65210;  ;Linked To Order Status Text;Text50 ;CaptionML=[DEU=Verknüpft mit Auftragsstatus Text;
+                                                              ENU=Linked To Order Status Text];
+                                                   Description=Fashion PK;
+                                                   Editable=No }
+    { 65211;  ;Variable Shipping Time;Boolean     ;CaptionML=[DEU=Variable Transportzeit;
+                                                              ENU=Variable Shipping Time];
+                                                   Description=Fashion PK }
+    { 65212;  ;Inbound Update Only ;Boolean       ;CaptionML=[DEU=Nur eingehende Änderungen;
+                                                              ENU=Inbound Update Only];
+                                                   Description=Fashion PK }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Umbenennen nicht erlaubt.;ENU=Rename not allowed.';
+
+    BEGIN
+    {
+      //BEDAV FL 22.01.2009 Felder 61700..61704
+      ML FD 20.04.12 Fields 65201..65206
+    }
+    END.
+  }
+}
+

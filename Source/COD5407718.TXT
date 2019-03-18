@@ -1,0 +1,278 @@
+﻿OBJECT Codeunit 5407718 Vendor Type Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###Vendor Handling###"@5079203();
+    BEGIN
+    END;
+
+    PROCEDURE OnAfterValidateVendorType@5079200(VAR Rec@5079200 : Record 23;VAR xRec@5079201 : Record 23;CurrFieldNo@5079202 : Integer);
+    VAR
+      AgenciesAssigned_LT@5079203 : Record 5407727;
+      FactoriesAssigned_LT@5079204 : Record 5407728;
+      Text001_L@5079205 : TextConst 'DEU=%1 kann nicht geändert werden. Es wurde mindestens ein abhängiger Eintrag in der Tabelle "%2" gefunden.;ENU=%1 cannot be changed. Found at least one relating entry in table %2.';
+    BEGIN
+      //Aufruf über CU 5407810 T_23_Vendor_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF ("Vendor Type" <> xRec."Vendor Type") AND
+           (xRec."Vendor Type" <> xRec."Vendor Type"::Vendor)
+        THEN BEGIN
+          CASE xRec."Vendor Type" OF
+            xRec."Vendor Type"::Agency:
+              BEGIN
+                AgenciesAssigned_LT.RESET;
+                AgenciesAssigned_LT.SETCURRENTKEY("Agency No.");
+                AgenciesAssigned_LT.SETRANGE("Agency No.","No.");
+                IF NOT AgenciesAssigned_LT.ISEMPTY THEN
+                  ERROR(Text001_L,FIELDCAPTION("Vendor Type"),AgenciesAssigned_LT.TABLECAPTION);
+              END;
+            xRec."Vendor Type"::Factory:
+              BEGIN
+                FactoriesAssigned_LT.RESET;
+                FactoriesAssigned_LT.SETCURRENTKEY("Factory No.");
+                FactoriesAssigned_LT.SETRANGE("Factory No.","No.");
+                IF NOT FactoriesAssigned_LT.ISEMPTY THEN
+                  ERROR(Text001_L,FIELDCAPTION("Vendor Type"),FactoriesAssigned_LT.TABLECAPTION);
+              END;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateFactoryCertified@5079213(VAR Rec@5079200 : Record 23;VAR xRec@5079201 : Record 23;CurrFieldNo@5079202 : Integer);
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Es können nur Kreditoren vom Type Werk zertifiziert werden.;ENU=Only vendors of type factory can be certified.';
+      FactoriesAssigned_LT@5079204 : Record 5407728;
+    BEGIN
+      //Aufruf über CU 5407810 T_23_Vendor_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF "Factory Certified" AND
+           ("Factory Certified" <> xRec."Factory Certified") AND
+           (CurrFieldNo = FIELDNO("Factory Certified"))
+        THEN BEGIN
+          IF "Vendor Type" <> "Vendor Type"::Factory THEN
+            ERROR(Text001_L);
+        END;
+
+        FactoriesAssigned_LT.RESET;
+        FactoriesAssigned_LT.SETCURRENTKEY("Factory No.");
+        FactoriesAssigned_LT.SETRANGE("Factory No.","No.");
+        IF NOT FactoriesAssigned_LT.ISEMPTY THEN
+          FactoriesAssigned_LT.MODIFYALL(Certified,"Factory Certified");
+      END;
+    END;
+
+    LOCAL PROCEDURE "###PurchHeader Handling###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE OnAfterValidateBuyFromVendor@5079204(VAR Rec@5079200 : Record 38;VAR xRec@5079201 : Record 38;CurrFieldNo@5079202 : Integer);
+    BEGIN
+      //Aufruf über CU 5407811 T_38_PurchHeader_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF "Document Type" <> "Document Type"::Order THEN
+          EXIT;
+
+        IF xRec."Buy-from Vendor No." <> "Buy-from Vendor No." THEN BEGIN
+          VALIDATE("Agency No.",'');
+          VALIDATE("Factory No.",'');
+        END;
+
+        VALIDATE("Agency No.",GetDefaultAgencyByVendorNo("Buy-from Vendor No."));
+        VALIDATE("Factory No.",GetDefaultFactoryByVendorNo("Buy-from Vendor No."));
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateAgencyNo@5079201(VAR Rec@5079200 : Record 38;VAR xRec@5079201 : Record 38;CurrFieldNo@5079202 : Integer);
+    VAR
+      Vendor_LT@5079203 : Record 23;
+      PurchHeaderExt_LT@5079204 : Record 5232545;
+    BEGIN
+      //Aufruf über CU 5407811 T_38_PurchHeader_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF "Agency No." <> xRec."Agency No." THEN
+          TESTFIELD(Status,Status::Open);
+
+        PurchHeaderExt_LT.LOCKTABLE;
+        PurchHeaderExt_LT.GET("Document Type","No.");
+
+        IF Vendor_LT.GET("Agency No.") THEN BEGIN
+          Vendor_LT.TESTFIELD("Vendor Type",Vendor_LT."Vendor Type"::Agency);
+
+          PurchHeaderExt_LT."Agency Name" := Vendor_LT.Name;
+          PurchHeaderExt_LT."Agency Name 2" := Vendor_LT."Name 2";
+          PurchHeaderExt_LT."Agency Address" := Vendor_LT.Address;
+          PurchHeaderExt_LT."Agency Address 2" := Vendor_LT."Address 2";
+          PurchHeaderExt_LT."Agency City" := Vendor_LT.City;
+          PurchHeaderExt_LT."Agency Post Code" := Vendor_LT."Post Code";
+          PurchHeaderExt_LT."Agency County" := Vendor_LT.County;
+          PurchHeaderExt_LT."Agency Country/Region Code" := Vendor_LT."Country/Region Code";
+        END ELSE BEGIN
+          PurchHeaderExt_LT."Agency Name" := '';
+          PurchHeaderExt_LT."Agency Name 2" := '';
+          PurchHeaderExt_LT."Agency Address" := '';
+          PurchHeaderExt_LT."Agency Address 2" := '';
+          PurchHeaderExt_LT."Agency City" := '';
+          PurchHeaderExt_LT."Agency Post Code" := '';
+          PurchHeaderExt_LT."Agency County" := '';
+          PurchHeaderExt_LT."Agency Country/Region Code" := '';
+        END;
+
+        PurchHeaderExt_LT.MODIFY;
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateAgencyCity@5079206(VAR Rec@5079200 : Record 5232545;VAR xRec@5079201 : Record 5232545;CurrFieldNo@5079202 : Integer);
+    VAR
+      PostCode_LT@5079203 : Record 225;
+    BEGIN
+      //Aufruf über CU 5407811 T_38_PurchHeader_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        PostCode_LT.ValidateCity("Agency City","Agency Post Code","Agency County","Agency Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateAgencyPostCode@5079207(VAR Rec@5079200 : Record 5232545;VAR xRec@5079201 : Record 5232545;CurrFieldNo@5079202 : Integer);
+    VAR
+      PostCode_LT@5079203 : Record 225;
+    BEGIN
+      //Aufruf über CU 5407811 T_38_PurchHeader_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        PostCode_LT.ValidatePostCode("Agency City","Agency Post Code","Agency County","Agency Country/Region Code",(CurrFieldNo <> 0) AND GUIALLOWED);
+      END;
+    END;
+
+    PROCEDURE OnAfterValidateFactoryNo@5079211(VAR Rec@5079200 : Record 38;VAR xRec@5079201 : Record 38;CurrFieldNo@5079202 : Integer);
+    VAR
+      Vendor_LT@5079203 : Record 23;
+      PurchHeaderExt_LT@5079204 : Record 5232545;
+    BEGIN
+      //Aufruf über CU 5407811 T_38_PurchHeader_EH
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
+      WITH Rec DO BEGIN
+        IF "Factory No." <> xRec."Factory No." THEN
+          TESTFIELD(Status,Status::Open);
+
+        PurchHeaderExt_LT.LOCKTABLE;
+        PurchHeaderExt_LT.GET("Document Type","No.");
+
+        IF Vendor_LT.GET("Factory No.") THEN BEGIN
+          Vendor_LT.TESTFIELD("Vendor Type",Vendor_LT."Vendor Type"::Factory);
+
+          PurchHeaderExt_LT."Factory Name" := Vendor_LT.Name;
+        END ELSE
+          PurchHeaderExt_LT."Factory Name" := '';
+
+        PurchHeaderExt_LT.MODIFY;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Functions###"@5079212();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetDefaultAgencyByVendorNo@5079205(BuyFromVendorNo_P@5079200 : Code[20]) : Code[20];
+    VAR
+      AgenciesAssigned_LT@5079201 : Record 5407727;
+    BEGIN
+      AgenciesAssigned_LT.RESET;
+      AgenciesAssigned_LT.SETRANGE("Vendor No.",BuyFromVendorNo_P);
+      AgenciesAssigned_LT.SETRANGE(Default,TRUE);
+      IF AgenciesAssigned_LT.ISEMPTY THEN
+        AgenciesAssigned_LT.SETRANGE(Default);
+      IF AgenciesAssigned_LT.FINDFIRST THEN
+        EXIT(AgenciesAssigned_LT."Agency No.");
+    END;
+
+    LOCAL PROCEDURE GetDefaultFactoryByVendorNo@5079208(BuyFromVendorNo_P@5079200 : Code[20]) : Code[20];
+    VAR
+      FactoriesAssigned_LT@5079201 : Record 5407728;
+    BEGIN
+      FactoriesAssigned_LT.RESET;
+      FactoriesAssigned_LT.SETRANGE("Vendor No.",BuyFromVendorNo_P);
+      FactoriesAssigned_LT.SETRANGE(Default,TRUE);
+      IF FactoriesAssigned_LT.ISEMPTY THEN
+        FactoriesAssigned_LT.SETRANGE(Default);
+      IF FactoriesAssigned_LT.FINDFIRST THEN
+        EXIT(FactoriesAssigned_LT."Factory No.");
+    END;
+
+    PROCEDURE FromPurchHeaderExt2PurchRcptHeaderExt@5079210(VAR PurchRcptHeaderExt_PT@5079200 : Record 5232546;PurchRcptHeader_PT@5079201 : Record 120);
+    VAR
+      PurchHeaderExt_LT@5079202 : Record 5232545;
+    BEGIN
+      // beterna FD 23.05.17
+      IF PurchHeaderExt_LT.GET(PurchHeaderExt_LT."Document Type"::Order,PurchRcptHeader_PT."Order No.") THEN BEGIN
+        PurchRcptHeaderExt_PT."Agency Name" := PurchHeaderExt_LT."Agency Name";
+        PurchRcptHeaderExt_PT."Agency Name 2" := PurchHeaderExt_LT."Agency Name 2";
+        PurchRcptHeaderExt_PT."Agency Address" := PurchHeaderExt_LT."Agency Address";
+        PurchRcptHeaderExt_PT."Agency Address 2" := PurchHeaderExt_LT."Agency Address 2";
+        PurchRcptHeaderExt_PT."Agency City" := PurchHeaderExt_LT."Agency City";
+        PurchRcptHeaderExt_PT."Agency Post Code" := PurchHeaderExt_LT."Agency Post Code";
+        PurchRcptHeaderExt_PT."Agency County" := PurchHeaderExt_LT."Agency County";
+        PurchRcptHeaderExt_PT."Agency Country/Region Code" := PurchHeaderExt_LT."Agency Country/Region Code";
+        PurchRcptHeaderExt_PT."Factory Name" := PurchHeaderExt_LT."Factory Name";
+      END;
+    END;
+
+    PROCEDURE FromPurchHeaderExt2PurchHeaderArchiveExt@5079220(VAR PurchHeaderArchiveExt_PT@5079200 : Record 5232549;PurchHeaderArchive_PT@5079201 : Record 5109);
+    VAR
+      PurchHeaderExt_LT@5079202 : Record 5232545;
+    BEGIN
+      // beterna FD 23.05.17
+      IF PurchHeaderExt_LT.GET(PurchHeaderArchive_PT."Document Type",PurchHeaderArchive_PT."No.") THEN BEGIN
+        PurchHeaderArchiveExt_PT."Agency Name" := PurchHeaderExt_LT."Agency Name";
+        PurchHeaderArchiveExt_PT."Agency Name 2" := PurchHeaderExt_LT."Agency Name 2";
+        PurchHeaderArchiveExt_PT."Agency Address" := PurchHeaderExt_LT."Agency Address";
+        PurchHeaderArchiveExt_PT."Agency Address 2" := PurchHeaderExt_LT."Agency Address 2";
+        PurchHeaderArchiveExt_PT."Agency City" := PurchHeaderExt_LT."Agency City";
+        PurchHeaderArchiveExt_PT."Agency Post Code" := PurchHeaderExt_LT."Agency Post Code";
+        PurchHeaderArchiveExt_PT."Agency County" := PurchHeaderExt_LT."Agency County";
+        PurchHeaderArchiveExt_PT."Agency Country/Region Code" := PurchHeaderExt_LT."Agency Country/Region Code";
+        PurchHeaderArchiveExt_PT."Factory Name" := PurchHeaderExt_LT."Factory Name";
+      END;
+    END;
+
+    BEGIN
+    {
+      beterna FD 09.03.17  - #867 New object
+      beterna FD 10.03.17  - temporary
+      beterna FD 23.05.17  - Umstellung auf extended Tabellen
+    }
+    END.
+  }
+}
+

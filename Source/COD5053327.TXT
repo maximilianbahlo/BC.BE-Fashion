@@ -1,0 +1,81 @@
+﻿OBJECT Codeunit 5053327 POS Change Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE LogActivate@1117300001();
+    VAR
+      ChangeLogSetup_LT@1117300000 : Record 402;
+    BEGIN
+      //Tabelle 402
+      IF ChangeLogSetup_LT.GET() THEN BEGIN
+        ChangeLogSetup_LT."Change Log Activated" := TRUE;
+        ChangeLogSetup_LT.MODIFY();
+      END ELSE BEGIN
+        ChangeLogSetup_LT.INIT;
+        ChangeLogSetup_LT."Change Log Activated" := TRUE;
+        ChangeLogSetup_LT.INSERT;
+      END;
+
+      AddTableActivation(5053250); // Cash Register Setup
+      AddTableActivation(5053256); // Tender
+      AddTableActivation(5053258); // Discount Reason
+      AddTableActivation(5053260); // POS Setup
+      AddTableActivation(5053261); // Cash Register Setup II
+      AddTableActivation(5053262); // Voucher Setup
+      AddTableActivation(5053267); // POS Service
+      AddTableActivation(5053268); // EFT-Cash Register Setup
+      AddTableActivation(5053278); // Tender Button Setup
+      AddTableActivation(5053280); // POS Barcode Prefix
+      AddTableActivation(5053282); // POS Sale Campaign
+      AddTableActivation(5053303); // Cash Account Book Accounts
+      AddTableActivation(5053305); // Salesperson/Cashier POS
+      AddTableActivation(5053307); // POS Item Cross Selling
+      AddTableActivation(5053316); // Demoscopic Queries
+      AddTableActivation(5053317); // Demoscopic Answers
+      AddTableActivation(5053381); // Action Quick Discount Reason
+      AddTableActivation(5053395); // POS Sale Activity
+      AddTableActivation(5053397); // POS Campaign
+    END;
+
+    PROCEDURE LogDeactivate@1117300002();
+    VAR
+      ChangeLogSetupTable_LT@1117300000 : Record 403;
+    BEGIN
+
+      ChangeLogSetupTable_LT.RESET;
+      ChangeLogSetupTable_LT.SETRANGE("Table No.",5053250,5053750);
+      ChangeLogSetupTable_LT.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE AddTableActivation@1117300004(TableNo_P@1117300000 : Integer);
+    VAR
+      ChangeLogSetupTable_LT@1117300001 : Record 403;
+    BEGIN
+      // @AddTableActivation()
+
+      ChangeLogSetupTable_LT."Table No." := TableNo_P;
+      ChangeLogSetupTable_LT."Log Insertion" := ChangeLogSetupTable_LT."Log Insertion"::"All Fields";
+      ChangeLogSetupTable_LT."Log Modification" := ChangeLogSetupTable_LT."Log Modification"::"All Fields";
+      ChangeLogSetupTable_LT."Log Deletion" := ChangeLogSetupTable_LT."Log Deletion"::"All Fields";
+      IF NOT ChangeLogSetupTable_LT.INSERT() THEN
+        ChangeLogSetupTable_LT.MODIFY();
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

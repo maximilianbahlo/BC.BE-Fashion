@@ -1,0 +1,653 @@
+﻿OBJECT Page 71322 Purchase Order Split Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,Order Split,HB BM;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5407651;
+    DataCaptionFields=Document No.,Line No.;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    ShowFilter=No;
+    OnAfterGetRecord=BEGIN
+                       OrderSplitMgt_GC.CalculateMatrixValues(Rec,ValueSet_G);
+                       SetHideValue;
+                       SetGeneralStyle;
+                       SetSizeStyle;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           SetEditable;
+                           TotalQuantityOrderSplit_G := CalculateTotalSplitQuantity(Rec);
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 71037;1  ;Group     ;
+                GroupType=Group }
+
+    { 71036;2  ;Field     ;
+                Name=TotalQuantityOrderSplit;
+                CaptionML=[DEU=Gesamtmenge Order Split;
+                           ENU=Total Quantity Order Split];
+                DecimalPlaces=0:0;
+                SourceExpr=TotalQuantityOrderSplit_G;
+                Editable=FALSE }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Value21 }
+
+    { 71003;2  ;Field     ;
+                SourceExpr="Document No.";
+                Visible=FALSE;
+                StyleExpr=GeneralStyle_G }
+
+    { 71002;2  ;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE;
+                StyleExpr=GeneralStyle_G }
+
+    { 71006;2  ;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE;
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71030;2  ;Field     ;
+                SourceExpr="Item Descritption";
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71005;2  ;Field     ;
+                SourceExpr=Colour;
+                Editable=FALSE;
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71031;2  ;Field     ;
+                SourceExpr="Colour Description";
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71004;2  ;Field     ;
+                SourceExpr="Size Run";
+                Editable=FALSE;
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71007;2  ;Field     ;
+                SourceExpr="Planned Shipment Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71008;2  ;Field     ;
+                SourceExpr="Realized Shipment Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71009;2  ;Field     ;
+                SourceExpr="Expected Receipt Date";
+                Visible=FALSE;
+                Editable=FALSE;
+                HideValue=HideValue_G;
+                StyleExpr=GeneralStyle_G }
+
+    { 71001;2  ;Field     ;
+                SourceExpr="Line Type";
+                Editable=FALSE;
+                StyleExpr=GeneralStyle_G }
+
+    { 71034;2  ;Field     ;
+                Name=Value21;
+                CaptionML=[DEU=Summe;
+                           ENU=Total;
+                           FRA=Total];
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[21];
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE;
+                OnValidate=BEGIN
+                             //PostValue(Rec,"Variant 1",ValueSet_G[1]);
+                           END;
+                            }
+
+    { 71021;2  ;Field     ;
+                Name=Value1;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[1];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 1");
+                Editable=Editable1_G;
+                StyleExpr=Style1_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 1",ValueSet_G[1]);
+                           END;
+                            }
+
+    { 71020;2  ;Field     ;
+                Name=Value2;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[2];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 2");
+                Editable=Editable2_G;
+                StyleExpr=Style2_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 2",ValueSet_G[2]);
+                           END;
+                            }
+
+    { 71019;2  ;Field     ;
+                Name=Value3;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[3];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 3");
+                Editable=Editable3_G;
+                StyleExpr=Style3_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 3",ValueSet_G[3]);
+                           END;
+                            }
+
+    { 71018;2  ;Field     ;
+                Name=Value4;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[4];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 4");
+                Editable=Editable4_G;
+                StyleExpr=Style4_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 4",ValueSet_G[4]);
+                           END;
+                            }
+
+    { 71017;2  ;Field     ;
+                Name=Value5;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[5];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 5");
+                Editable=Editable5_G;
+                StyleExpr=Style5_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 5",ValueSet_G[5]);
+                           END;
+                            }
+
+    { 71016;2  ;Field     ;
+                Name=Value6;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[6];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 6");
+                Editable=Editable6_G;
+                StyleExpr=Style6_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 6",ValueSet_G[6]);
+                           END;
+                            }
+
+    { 71015;2  ;Field     ;
+                Name=Value7;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[7];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 7");
+                Editable=Editable7_G;
+                StyleExpr=Style7_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 7",ValueSet_G[7]);
+                           END;
+                            }
+
+    { 71014;2  ;Field     ;
+                Name=Value8;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[8];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 8");
+                Editable=Editable8_G;
+                StyleExpr=Style8_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 8",ValueSet_G[8]);
+                           END;
+                            }
+
+    { 71013;2  ;Field     ;
+                Name=Value9;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[9];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 9");
+                Editable=Editable9_G;
+                StyleExpr=Style9_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 9",ValueSet_G[9]);
+                           END;
+                            }
+
+    { 71012;2  ;Field     ;
+                Name=Value10;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[10];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 10");
+                Editable=Editable10_G;
+                StyleExpr=Style10_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 10",ValueSet_G[10]);
+                           END;
+                            }
+
+    { 71011;2  ;Field     ;
+                Name=Value11;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[11];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 11");
+                Editable=Editable11_G;
+                StyleExpr=Style11_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 11",ValueSet_G[11]);
+                           END;
+                            }
+
+    { 71010;2  ;Field     ;
+                Name=Value12;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[12];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 12");
+                Editable=Editable12_G;
+                StyleExpr=Style12_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 12",ValueSet_G[12]);
+                           END;
+                            }
+
+    { 71029;2  ;Field     ;
+                Name=Value13;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[13];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 13");
+                Editable=Editable13_G;
+                StyleExpr=Style13_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 13",ValueSet_G[13]);
+                           END;
+                            }
+
+    { 71028;2  ;Field     ;
+                Name=Value14;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[14];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 14");
+                Editable=Editable14_G;
+                StyleExpr=Style14_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 14",ValueSet_G[14]);
+                           END;
+                            }
+
+    { 71027;2  ;Field     ;
+                Name=Value15;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[15];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 15");
+                Editable=Editable15_G;
+                StyleExpr=Style15_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 15",ValueSet_G[15]);
+                           END;
+                            }
+
+    { 71026;2  ;Field     ;
+                Name=Value16;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[16];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 16");
+                Editable=Editable16_G;
+                StyleExpr=Style16_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 16",ValueSet_G[16]);
+                           END;
+                            }
+
+    { 71025;2  ;Field     ;
+                Name=Value17;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[17];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 17");
+                Editable=Editable17_G;
+                StyleExpr=Style17_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 17",ValueSet_G[17]);
+                           END;
+                            }
+
+    { 71024;2  ;Field     ;
+                Name=Value18;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[18];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 18");
+                Editable=Editable18_G;
+                StyleExpr=Style18_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 18",ValueSet_G[18]);
+                           END;
+                            }
+
+    { 71023;2  ;Field     ;
+                Name=Value19;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[19];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 19");
+                Editable=Editable19_G;
+                StyleExpr=Style19_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 19",ValueSet_G[19]);
+                           END;
+                            }
+
+    { 71022;2  ;Field     ;
+                Name=Value20;
+                DecimalPlaces=0:0;
+                BlankZero=Yes;
+                SourceExpr=ValueSet_G[20];
+                CaptionClass=GetCaptionClassValue("Item No.","Variant 20");
+                Editable=Editable20_G;
+                StyleExpr=Style20_G;
+                OnValidate=BEGIN
+                             PostValue(Rec,"Variant 20",ValueSet_G[20]);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      OrderSplitMgt_GC@71043 : Codeunit 5079253;
+      ValueSet_G@71000 : ARRAY [21] OF Decimal;
+      HideValue_G@71001 : Boolean;
+      GeneralStyle_G@71042 : Text;
+      TotalQuantityOrderSplit_G@71044 : Decimal;
+      Style1_G@71022 : Text;
+      Style2_G@71041 : Text;
+      Style3_G@71040 : Text;
+      Style4_G@71039 : Text;
+      Style5_G@71038 : Text;
+      Style6_G@71037 : Text;
+      Style7_G@71036 : Text;
+      Style8_G@71035 : Text;
+      Style9_G@71034 : Text;
+      Style10_G@71033 : Text;
+      Style11_G@71032 : Text;
+      Style12_G@71031 : Text;
+      Style13_G@71030 : Text;
+      Style14_G@71029 : Text;
+      Style15_G@71028 : Text;
+      Style16_G@71027 : Text;
+      Style17_G@71026 : Text;
+      Style18_G@71025 : Text;
+      Style19_G@71024 : Text;
+      Style20_G@71023 : Text;
+      Editable1_G@71002 : Boolean;
+      Editable2_G@71021 : Boolean;
+      Editable3_G@71020 : Boolean;
+      Editable4_G@71019 : Boolean;
+      Editable5_G@71018 : Boolean;
+      Editable6_G@71017 : Boolean;
+      Editable7_G@71016 : Boolean;
+      Editable8_G@71015 : Boolean;
+      Editable9_G@71014 : Boolean;
+      Editable10_G@71013 : Boolean;
+      Editable11_G@71012 : Boolean;
+      Editable12_G@71011 : Boolean;
+      Editable13_G@71010 : Boolean;
+      Editable14_G@71009 : Boolean;
+      Editable15_G@71008 : Boolean;
+      Editable16_G@71007 : Boolean;
+      Editable17_G@71006 : Boolean;
+      Editable18_G@71005 : Boolean;
+      Editable19_G@71004 : Boolean;
+      Editable20_G@71003 : Boolean;
+
+    PROCEDURE PostValue@5079203(PurchaseOrderSplitLine_PT@5079200 : Record 5407651;Variant_P@5079201 : Code[10];NewValue_P@5079202 : Decimal);
+    VAR
+      Text001_L@71000 : TextConst 'DEU=Negative Werte sind nicht zugelassen.;ENU=Negative values are not allowed.';
+    BEGIN
+      CASE "Line Type" OF
+        "Line Type"::"Quantity for Split Order",
+        "Line Type"::"Outst. Quantity in Source Purchase Order":
+          BEGIN
+            IF NewValue_P < 0 THEN
+              ERROR(Text001_L);
+
+            OrderSplitMgt_GC.SaveValueFromMatrix(PurchaseOrderSplitLine_PT,Variant_P,NewValue_P);
+            CurrPage.UPDATE;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetCaptionClassValue@1117300006(ItemNo_P@71000 : Code[20];VariantCode_P@71001 : Code[10]) : Text[50];
+    VAR
+      ItemVariant_LT@71002 : Record 5401;
+      SizeRunsTotal_LT@71003 : Record 5079205;
+    BEGIN
+      IF ItemVariant_LT.GET(ItemNo_P,VariantCode_P) THEN
+      //!!  EXIT('3,' + ItemVariant_LT.Size + OrderSplitMgt_GC.GetSizeRunCup(ItemVariant_LT."Size Run"));
+
+      EXIT(' ');
+    END;
+
+    PROCEDURE SetHideValue@71000();
+    BEGIN
+      HideValue_G := "Line Type" IN ["Line Type"::"Possible Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order","Line Type"::Separator]
+    END;
+
+    PROCEDURE SetEditable@71002();
+    VAR
+      ItemVariant_LT@71000 : Record 5401;
+    BEGIN
+      Editable1_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 1") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 1") AND
+                     (NOT Finished);
+
+      Editable2_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 2") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 2") AND
+                     (NOT Finished);
+
+      Editable3_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 3") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 3") AND
+                     (NOT Finished);
+
+      Editable4_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 4") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 4") AND
+                     (NOT Finished);
+
+      Editable5_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 5") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 5") AND
+                     (NOT Finished);
+
+      Editable6_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 6") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 6") AND
+                     (NOT Finished);
+
+      Editable7_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 7") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 7") AND
+                     (NOT Finished);
+
+      Editable8_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 8") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 8") AND
+                     (NOT Finished);
+
+      Editable9_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                     OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 9") AND
+                     OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 9") AND
+                     (NOT Finished);
+
+      Editable10_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 10") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 10") AND
+                      (NOT Finished);
+
+      Editable11_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 11") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 11") AND
+                      (NOT Finished);
+
+      Editable12_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 12") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 12") AND
+                      (NOT Finished);
+
+      Editable13_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 13") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 13") AND
+                      (NOT Finished);
+
+      Editable14_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 14") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 14") AND
+                      (NOT Finished);
+
+      Editable15_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 15") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 15") AND
+                      (NOT Finished);
+
+      Editable16_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 16") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 16") AND
+                      (NOT Finished);
+
+      Editable17_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 17") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 17") AND
+                      (NOT Finished);
+
+      Editable19_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 18") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 18") AND
+                      (NOT Finished);
+
+      Editable18_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 19") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 19") AND
+                      (NOT Finished);
+
+      Editable20_G := ("Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::"Outst. Quantity in Source Purchase Order"]) AND
+                      OrderSplitMgt_GC.CheckVariantExists("Item No.","Variant 20") AND
+                      OrderSplitMgt_GC.CheckIfVariantIsInPurchaseOrder("Source Document No.","Item No.","Variant 20") AND
+                      (NOT Finished);
+    END;
+
+    PROCEDURE SetGeneralStyle@5079200();
+    BEGIN
+      GeneralStyle_G := 'Standard';
+
+      IF "Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::Separator] THEN
+        GeneralStyle_G := 'Strong';
+    END;
+
+    PROCEDURE SetSizeStyle@71012();
+    BEGIN
+      Style1_G := 'Standard';
+      Style2_G := 'Standard';
+      Style3_G := 'Standard';
+      Style4_G := 'Standard';
+      Style5_G := 'Standard';
+      Style6_G := 'Standard';
+      Style7_G := 'Standard';
+      Style8_G := 'Standard';
+      Style9_G := 'Standard';
+      Style10_G := 'Standard';
+      Style11_G := 'Standard';
+      Style12_G := 'Standard';
+      Style13_G := 'Standard';
+      Style14_G := 'Standard';
+      Style15_G := 'Standard';
+      Style16_G := 'Standard';
+      Style17_G := 'Standard';
+      Style18_G := 'Standard';
+      Style19_G := 'Standard';
+      Style20_G := 'Standard';
+
+      IF "Line Type" IN ["Line Type"::"Quantity for Split Order","Line Type"::Separator] THEN BEGIN
+        Style1_G := 'Unfavorable';
+        Style2_G := 'Unfavorable';
+        Style3_G := 'Unfavorable';
+        Style4_G := 'Unfavorable';
+        Style5_G := 'Unfavorable';
+        Style6_G := 'Unfavorable';
+        Style7_G := 'Unfavorable';
+        Style8_G := 'Unfavorable';
+        Style9_G := 'Unfavorable';
+        Style10_G := 'Unfavorable';
+        Style11_G := 'Unfavorable';
+        Style12_G := 'Unfavorable';
+        Style13_G := 'Unfavorable';
+        Style14_G := 'Unfavorable';
+        Style15_G := 'Unfavorable';
+        Style16_G := 'Unfavorable';
+        Style17_G := 'Unfavorable';
+        Style18_G := 'Unfavorable';
+        Style19_G := 'Unfavorable';
+        Style20_G := 'Unfavorable';
+      END;
+    END;
+
+    PROCEDURE CalculateTotalSplitQuantity@71003(PurchaseOrderSplitLine_PT@71000 : Record 5407651) : Decimal;
+    VAR
+      PurchaseOrderSplitEntry_LT@71001 : Record 5407652;
+    BEGIN
+      PurchaseOrderSplitEntry_LT.RESET;
+      PurchaseOrderSplitEntry_LT.SETCURRENTKEY("Document No.","Item No.","Variant Code");
+      PurchaseOrderSplitEntry_LT.SETRANGE("Document No.",PurchaseOrderSplitLine_PT."Document No.");
+      IF NOT PurchaseOrderSplitEntry_LT.ISEMPTY THEN
+        PurchaseOrderSplitEntry_LT.CALCSUMS(Quantity);
+
+      EXIT(PurchaseOrderSplitEntry_LT.Quantity);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,45 @@
+﻿OBJECT Table 5079339 Commission Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,PROV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Provision Setup;
+               ENU=Commission Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Key] }
+    { 2   ;   ;Commission Nos.     ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Provision Nummernserie;
+                                                              ENU=Commission Nos.] }
+    { 3   ;   ;Sales Order Type (variable);Code10 ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Prov. Verkaufsgutschrift Auftragsart (variable);
+                                                              ENU=Comm. Sales Credit Memo Order Type (variable)] }
+    { 4   ;   ;Purch. Order Type (variable);Code10;TableRelation="Order Type".Code WHERE (Type=CONST(Purchase));
+                                                   CaptionML=[DEU=Prov. Einkaufsrechung Auftragsart (variable);
+                                                              ENU=Comm. Purchase Invoice Order Type (variable)] }
+    { 5   ;   ;Account Document Nos.;Code10       ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Prov. Abrechnungsbeleg Nummernserie;
+                                                              ENU=Comm. Account Document Nos.] }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

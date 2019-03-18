@@ -1,0 +1,128 @@
+﻿OBJECT Page 5079486 OUT ORDRSP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT ORDRSP;
+               ENU=OUT ORDRSP];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079473;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300026;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300027;2 ;Action    ;
+                      CaptionML=[DEU=&Exportiere in Datei;
+                                 ENU=&Export to file];
+                      Promoted=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OUTORDRSPMgt_LC@1117300000 : Codeunit 5079457;
+                                 Text001_L@1117300001 : TextConst 'DEU=Soll OUT ORDRSP %1 als Datei exportiert werden?;ENU=Should OUT ORDRSP %1 be exported to file?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE,"No.") THEN BEGIN
+                                   OUTORDRSPMgt_LC.AddORDRSPToGlobalTempRec(Rec);
+                                   OUTORDRSPMgt_LC.ExportGlobalTempRecToFile(TRUE);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1000000000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Creation Date" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Creation Time" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="File created" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="File Creation Date" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="File Creation Time" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Source Type" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Source Subtype" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Source No." }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1000000042;1;Part   ;
+                SubPageView=SORTING(Document No.,Line No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5079487;
+                Editable=FALSE }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

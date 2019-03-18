@@ -1,0 +1,33 @@
+﻿OBJECT Codeunit 5407800 T_17_G/L Entry_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,17,OnAfterCopyGLEntryFromGenJnlLine)]
+    LOCAL PROCEDURE OnAfterCopyGLEntryFromGenJnlLine@5079201(VAR GLEntry@5079200 : Record 17;VAR GenJournalLine@5079201 : Record 81);
+    BEGIN
+      CopyICFieldsFN(GLEntry,GenJournalLine);
+    END;
+
+    LOCAL PROCEDURE CopyICFieldsFN@5079202(VAR GLEntry@5079201 : Record 17;VAR GenJournalLine@5079200 : Record 81);
+    BEGIN
+      GLEntry."IC Transaction No." := GenJournalLine."IC Transaction No.";  // Fashion IC
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,182 @@
+﻿OBJECT Page 5157978 OPP Payment Methods
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Zahlungsformen;
+               ENU=OPplus Payment Methods];
+    SourceTable=Table289;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Description }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Bal. Account Type" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Bal. Account No." }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Default Payment Type Code";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Default Pmt. Bank Account No.";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Default Instruction Code" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Separate Pmt. Proposal Head";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Single Payment";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Vendor Purpose Text Header";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                OnAssistEdit=BEGIN
+                               // gbedv PMT -------------------------------------------------- BEGIN
+                               PaymentTools.ShowPurposeTextHead;
+                               // gbedv PMT -------------------------------------------------- END
+                             END;
+                              }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Vendor Purpose Text";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                OnAssistEdit=BEGIN
+                               // gbedv PMT -------------------------------------------------- BEGIN
+                               PaymentTools.ShowPurposeTextLine;
+                               // gbedv PTM -------------------------------------------------- END
+                             END;
+                              }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Customer Purpose Text Header";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                OnAssistEdit=BEGIN
+                               // gbedv PMT -------------------------------------------------- BEGIN
+                               PaymentTools.ShowPurposeTextHead;
+                               // gbedv PMT -------------------------------------------------- END
+                             END;
+                              }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Customer Purpose Text";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                OnAssistEdit=BEGIN
+                               // gbedv PMT -------------------------------------------------- BEGIN
+                               PaymentTools.ShowPurposeTextLine;
+                               // gbedv PTM -------------------------------------------------- END
+                             END;
+                              }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Payment Note Purpose Text";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled;
+                OnAssistEdit=BEGIN
+                               // gbedv PMT -------------------------------------------------- BEGIN
+                               PaymentTools.ShowPurposeTextHead;
+                               // gbedv PTM -------------------------------------------------- END
+                             END;
+                              }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Purpose Text Footer";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Limit Payment Amount (LCY)";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Limit Lines per Head";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Min. Pos. Payment Note";
+                Visible=OPplusPmtEnabled;
+                Enabled=OPplusPmtEnabled }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      OPPLicenseInfo@5157805 : Codeunit 5158000;
+      PaymentTools@5157802 : Codeunit 5157892;
+      OPplusPmtEnabled@5157804 : Boolean INDATASET;
+
+    LOCAL PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157804 : Codeunit 5158000;
+    BEGIN
+      OPplusPmtEnabled := FALSE;
+      IF OPPLicenseInfo.IsPmt THEN
+        OPplusPmtEnabled := TRUE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,75 @@
+﻿OBJECT Table 5407636 Master Data SQL Trigger
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Stammdaten-SQL-Trigger;
+               ENU=Master Data SQL Trigger];
+    LookupPageID=Page5407639;
+    DrillDownPageID=Page5407639;
+  }
+  FIELDS
+  {
+    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.];
+                                                   Description=PK }
+    { 2   ;   ;Database            ;Text50        ;CaptionML=[DEU=Datenbank;
+                                                              ENU=Database] }
+    { 4   ;   ;Company             ;Text50        ;TableRelation="Master Data Company".Name WHERE (Database=FIELD(Database));
+                                                   CaptionML=[DEU=Mandant;
+                                                              ENU=Company] }
+    { 5   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[DEU=Aktiv,Inaktiv,Fehlt;
+                                                                    ENU=Enabled,Disabled,Missing];
+                                                   OptionString=Enabled,Disabled,Missing }
+    { 6   ;   ;Create Date         ;DateTime      ;CaptionML=[DEU=Erstellt am;
+                                                              ENU=Create Date] }
+    { 7   ;   ;Modify Date         ;DateTime      ;CaptionML=[DEU=Geändert am;
+                                                              ENU=Modify Date] }
+    { 8   ;   ;Table Name          ;Text50        ;CaptionML=[DEU=Tabellenname;
+                                                              ENU=Table Name] }
+    { 9   ;   ;Object Type         ;Code5         ;CaptionML=[DEU=Objektart;
+                                                              ENU=Object Type] }
+    { 10  ;   ;Name                ;Text128       ;CaptionML=[DEU=Triggername;
+                                                              ENU=Trigger Name] }
+    { 11  ;   ;SQL Object ID       ;Integer       ;CaptionML=[DEU=SQL-Objekt-ID;
+                                                              ENU=SQL Object ID] }
+    { 12  ;   ;Linked Server       ;Text50        ;CaptionML=[DEU=Verbindungsserver;
+                                                              ENU=Linked Server] }
+    { 13  ;   ;SQL Table Name      ;Text128       ;CaptionML=[DEU=SQL-Tabellenname;
+                                                              ENU=SQL Table Name] }
+    { 14  ;   ;Create Type         ;Code10        ;CaptionML=[DEU=Erstellungsart;
+                                                              ENU=Create Type] }
+    { 15  ;   ;On Linked Server    ;Text50        ;CaptionML=[DEU=Auf Verbindungsserver;
+                                                              ENU=On Linked Server] }
+    { 16  ;   ;On Database         ;Text50        ;CaptionML=[DEU=Auf Datenbank;
+                                                              ENU=On Database] }
+    { 17  ;   ;On Company          ;Text50        ;CaptionML=[DEU=Auf Mandant;
+                                                              ENU=On Company] }
+  }
+  KEYS
+  {
+    {    ;No.                                     ;Clustered=Yes }
+    {    ;Create Date                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      16.01.2012 : Neukonzeptionierung
+    }
+    END.
+  }
+}
+

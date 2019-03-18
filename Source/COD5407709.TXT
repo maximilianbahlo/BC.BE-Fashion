@@ -1,0 +1,341 @@
+﻿OBJECT Codeunit 5407709 EDI Partner Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE "###CONVERSION###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE GetEDIPartnerSeason@71002(EDIPartnerCode_P@71000 : Code[10];SeasonCodeInternal_P@71001 : Code[10]) : Text[30];
+    VAR
+      EDIPartnerSeasonConversion_LT@71002 : Record 5407714;
+    BEGIN
+      //BEDAV BL 10.03.2016
+      IF EDIPartnerSeasonConversion_LT.GET(EDIPartnerCode_P,SeasonCodeInternal_P) THEN
+        EXIT(EDIPartnerSeasonConversion_LT."EDI Partner Season Code");
+
+      EXIT('');
+    END;
+
+    PROCEDURE GetEDIPartnerProductGroup@71003(EDIPartnerCode_P@71000 : Code[10];ItemNo_P@71001 : Code[20]) : Text[30];
+    VAR
+      EDIPartnerProductGroupConv_LT@71002 : Record 5407715;
+      Item_LT@71003 : Record 27;
+    BEGIN
+      //BEDAV BL 10.03.2016
+      IF EDIPartnerProductGroupConv_LT.GET(EDIPartnerCode_P,EDIPartnerProductGroupConv_LT."Allocation Type"::Item,ItemNo_P) THEN
+        EXIT(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT('');
+
+      IF EDIPartnerProductGroupConv_LT.GET(EDIPartnerCode_P,EDIPartnerProductGroupConv_LT."Allocation Type"::"Item Category",Item_LT."Item Category Code") THEN
+        EXIT(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+
+      IF EDIPartnerProductGroupConv_LT.GET(EDIPartnerCode_P,EDIPartnerProductGroupConv_LT."Allocation Type"::"Main Waregroup",Item_LT."Main Waregroup") THEN
+        EXIT(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+
+      IF EDIPartnerProductGroupConv_LT.GET(EDIPartnerCode_P,EDIPartnerProductGroupConv_LT."Allocation Type"::Division,Item_LT.Division) THEN
+        EXIT(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+
+      IF EDIPartnerProductGroupConv_LT.GET(EDIPartnerCode_P,EDIPartnerProductGroupConv_LT."Allocation Type"::"All Items",'') THEN
+        EXIT(EDIPartnerProductGroupConv_LT."EDI Partner Product Group");
+
+      EXIT('');
+    END;
+
+    PROCEDURE GetEDIPartnerItemHierarchy@71011(EDIPartnerCode_P@71000 : Code[10];ItemNo_P@71001 : Code[20]) : Text[30];
+    VAR
+      EDIPartnerItemHirarchyConv_LT@71002 : Record 5407713;
+      Item_LT@71003 : Record 27;
+    BEGIN
+      //BEDAV BL 10.03.2016
+      IF EDIPartnerItemHirarchyConv_LT.GET(EDIPartnerCode_P,EDIPartnerItemHirarchyConv_LT."Allocation Type"::Item,ItemNo_P) THEN
+        EXIT(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+
+      IF NOT Item_LT.GET(ItemNo_P) THEN
+        EXIT('');
+
+      IF EDIPartnerItemHirarchyConv_LT.GET(EDIPartnerCode_P,EDIPartnerItemHirarchyConv_LT."Allocation Type"::"Item Category",Item_LT."Item Category Code") THEN
+        EXIT(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+
+      IF EDIPartnerItemHirarchyConv_LT.GET(EDIPartnerCode_P,EDIPartnerItemHirarchyConv_LT."Allocation Type"::"Main Waregroup",Item_LT."Main Waregroup") THEN
+        EXIT(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+
+      IF EDIPartnerItemHirarchyConv_LT.GET(EDIPartnerCode_P,EDIPartnerItemHirarchyConv_LT."Allocation Type"::Division,Item_LT.Division) THEN
+        EXIT(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+
+      IF EDIPartnerItemHirarchyConv_LT.GET(EDIPartnerCode_P,EDIPartnerItemHirarchyConv_LT."Allocation Type"::"All Items",'') THEN
+        EXIT(EDIPartnerItemHirarchyConv_LT."EDI Partner Waregroup");
+
+      EXIT('');
+    END;
+
+    PROCEDURE GetEDIPartnerOrderTypeFromINOrderType@5079202(EDIPartnerCode_P@5079200 : Code[10];INORDERSOrderType_P@5079201 : Code[10];OrderDate_P@5079202 : Date;ShipmentDate_P@5079205 : Date;VAR TransferCustomer_P@5079207 : Boolean;VAR NoSalesOrderRelease_P@5079206 : Boolean) : Code[10];
+    VAR
+      EDIPartnerINORDERTypes_LT@5079203 : Record 5407721;
+      EDIPartner_LT@5079204 : Record 5407700;
+    BEGIN
+      //BEDAV BL 06.04.2016 (aus Huber angepasst)
+
+      IF NOT EDIPartner_LT.GET(EDIPartnerCode_P) THEN
+        EXIT('');
+
+      IF EDIPartnerINORDERTypes_LT.GET(EDIPartnerCode_P,INORDERSOrderType_P) THEN BEGIN
+        TransferCustomer_P := EDIPartnerINORDERTypes_LT."Transfer Customer";
+        NoSalesOrderRelease_P := EDIPartnerINORDERTypes_LT."No Sales Order Relase";
+        IF FORMAT(EDIPartnerINORDERTypes_LT."Preorder Date Calculation") <> '' THEN BEGIN
+          IF ShipmentDate_P >= CALCDATE(EDIPartnerINORDERTypes_LT."Preorder Date Calculation",OrderDate_P) THEN BEGIN
+            EXIT(EDIPartnerINORDERTypes_LT."Preorder Order Type (variable)");
+          END ELSE BEGIN
+            EXIT(EDIPartnerINORDERTypes_LT."Order Type (variable)");
+          END;
+        END ELSE BEGIN
+          EXIT(EDIPartnerINORDERTypes_LT."Order Type (variable)");
+        END;
+      END;
+      EXIT('');
+    END;
+
+    LOCAL PROCEDURE "###Default###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE CopyEDIPartner@71522(VAR EDIPartner_PT@71500 : Record 5407700);
+    VAR
+      EDIPartner_LT@71501 : Record 5407700;
+      Text001_L@71502 : TextConst 'DEU=Wählen Sie den EDI Partner aus, von den Sie kopieren wollen.;ENU=Choose EDI Partner.;ESP=Seleccione el socio EDI del cual desea copiar.;FRA=sélectionnez le partenaire EDI duquel vous souhaitez copier.;HUN=Válassza ki azt az EDI partnert, amelyr⌡l másolni akar.;ITA=Selezionare il partner EDI che si desidera copiare.;NLD=Kies de EDI-partner van wie u wilt kopiëren.';
+      EDIPartnerOUTORDERTypes_LT@71509 : Record 5407707;
+      EDIPartnerOUTPRICATSetup_LT@5079201 : Record 5407716;
+      EDIPartnerSeasonConversion_LT@5079202 : Record 5407714;
+      EDIPartnerItemHirarchyConv_LT@5079203 : Record 5407713;
+      EDIPartnerProductGroupConv_LT@5079204 : Record 5407715;
+      EDIPartnerINORDERTypes_LT@5079205 : Record 5407721;
+      CopyEDIPartnerOUTORDERTypes_LT@5079200 : Record 5407707;
+      CopyEDIPartnerSeasonConversion_LT@5079209 : Record 5407714;
+      CopyEDIPartnerItemHirarchyConv_LT@5079208 : Record 5407713;
+      CopyEDIPartnerProductGroupConv_LT@5079207 : Record 5407715;
+      CopyEDIPartnerINORDERTypes_LT@5079206 : Record 5407721;
+      EDIPartnerList_LP@71503 : Page 5407750;
+      Text002_L@71504 : TextConst 'DEU=Wollen Sie vom EDI Partner %1 - %2 die Daten kopieren?;ENU=Copy from EDI Partner %1 - %2?;ESP=¿Desea copiar los datos del socio EDI %1 - %2?;FRA=souhaitez-vous copier les données de partenaire EDI %1 - %2?;HUN=Másolni akarja %1 - %2 EDI-partnerr⌡l az adatokat?;ITA=Si desidera copiare i dati del partner EDI %1 - %2?;NLD=Wilt u de gegevens van EDI partner %1 - %2 kopiëren?';
+      Text003_L@71505 : TextConst 'DEU=Kopieren abgebrochen. Abbruch durch Benutzer.;ENU=No Copy created. Canceled by User.;ESP=Copiar interrumpido. Cancelación por parte del usuario.;FRA=Copie interrompue. Interruption par utilisateur.;HUN=Másolás megszakítva. Felhasználó által megszakítva.;ITA=Copia interrotta. Interruzione da parte dell''utente.;NLD=Kopiëren geannuleerd. Annulering door gebruiker.';
+      Text004_L@71506 : TextConst 'DEU=Kopieren erfolgreich abgeschlossen.;ENU=Copy successfull finished.;ESP=Copiar concluido con éxito.;FRA=copie terminée avec succès.;HUN=Másolás sikeresen lezárult.;ITA=Copia conclusa con successo.;NLD=Kopiëren succesvol voltooid.';
+    BEGIN
+      // Kopiert von einen bestehenden EDI Partner den EDI Partner, der per Auswahlliste ausgewählt wird...
+
+      EDIPartner_PT.TESTFIELD(Code);
+
+      MESSAGE(Text001_L);
+
+      EDIPartner_LT.RESET;
+      EDIPartner_LT.SETFILTER(Code,'<>%1',EDIPartner_PT.Code);
+
+      CLEAR(EDIPartnerList_LP);
+      EDIPartnerList_LP.SETTABLEVIEW(EDIPartner_LT);
+      EDIPartnerList_LP.LOOKUPMODE(TRUE);
+      IF EDIPartnerList_LP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        EDIPartnerList_LP.GETRECORD(EDIPartner_LT);
+        IF NOT CONFIRM(STRSUBSTNO(Text002_L,EDIPartner_LT.Code,EDIPartner_LT.Description)) THEN BEGIN
+          ERROR(Text003_L);
+        END;
+      END ELSE BEGIN
+        ERROR(Text003_L);
+      END;
+
+      EDIPartner_PT.TRANSFERFIELDS(EDIPartner_LT,FALSE);
+      EDIPartner_PT.MODIFY;
+
+      {
+      // IN INVRPT Verarbeitungsarten kopieren
+      EDIPartnerINVRPTDocType_LT.RESET;
+      EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVRPT);
+      IF EDIPartnerINVRPTDocType_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT CopyEDIPartnerINVRPTDocType_LT.GET(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") THEN BEGIN
+            CopyEDIPartnerINVRPTDocType_LT.INIT;
+            CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
+            CopyEDIPartnerINVRPTDocType_LT."EDI Partner Code" := EDIPartner_PT.Code;
+            CopyEDIPartnerINVRPTDocType_LT.INSERT;
+          END;
+        UNTIL EDIPartnerINVRPTDocType_LT.NEXT = 0;
+      END;
+
+      // IN INVOIC Verarbeitungsarten kopieren
+      EDIPartnerINVRPTDocType_LT.RESET;
+      EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      EDIPartnerINVRPTDocType_LT.SETRANGE("EDI Message Type",EDIPartnerINVRPTDocType_LT."EDI Message Type"::INVOIC);
+      IF EDIPartnerINVRPTDocType_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF NOT CopyEDIPartnerINVRPTDocType_LT.GET(EDIPartner_PT.Code,EDIPartnerINVRPTDocType_LT."EDI Document Type") THEN BEGIN
+            CopyEDIPartnerINVRPTDocType_LT.INIT;
+            CopyEDIPartnerINVRPTDocType_LT.TRANSFERFIELDS(EDIPartnerINVRPTDocType_LT);
+            CopyEDIPartnerINVRPTDocType_LT."EDI Partner Code" := EDIPartner_PT.Code;
+            CopyEDIPartnerINVRPTDocType_LT.INSERT;
+          END;
+        UNTIL EDIPartnerINVRPTDocType_LT.NEXT = 0;
+      END;
+      }
+
+      // OUT ORDERS Auftragsarten kopieren
+      EDIPartnerOUTORDERTypes_LT.RESET;
+      EDIPartnerOUTORDERTypes_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      IF EDIPartnerOUTORDERTypes_LT.FINDSET THEN BEGIN
+        REPEAT
+          CopyEDIPartnerOUTORDERTypes_LT.INIT;
+          CopyEDIPartnerOUTORDERTypes_LT.TRANSFERFIELDS(EDIPartnerOUTORDERTypes_LT);
+          CopyEDIPartnerOUTORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
+          CopyEDIPartnerOUTORDERTypes_LT.INSERT;
+        UNTIL EDIPartnerOUTORDERTypes_LT.NEXT = 0;
+      END;
+
+      ////Umschlüsselungen kopieren
+      //Artikelhirachie
+      EDIPartnerItemHirarchyConv_LT.RESET;
+      EDIPartnerItemHirarchyConv_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      IF EDIPartnerItemHirarchyConv_LT.FINDSET THEN BEGIN
+        REPEAT
+          CopyEDIPartnerItemHirarchyConv_LT.TRANSFERFIELDS(EDIPartnerItemHirarchyConv_LT);
+          CopyEDIPartnerItemHirarchyConv_LT."EDI Partner Code" := EDIPartner_PT.Code;
+          CopyEDIPartnerItemHirarchyConv_LT.INSERT;
+        UNTIL EDIPartnerItemHirarchyConv_LT.NEXT = 0;
+      END;
+
+      //Produktgruppe
+      EDIPartnerProductGroupConv_LT.RESET;
+      EDIPartnerProductGroupConv_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      IF EDIPartnerProductGroupConv_LT.FINDSET THEN BEGIN
+        REPEAT
+          CopyEDIPartnerProductGroupConv_LT.TRANSFERFIELDS(EDIPartnerProductGroupConv_LT);
+          CopyEDIPartnerProductGroupConv_LT."EDI Partner Code" := EDIPartner_PT.Code;
+          CopyEDIPartnerProductGroupConv_LT.INSERT;
+        UNTIL EDIPartnerProductGroupConv_LT.NEXT = 0;
+      END;
+
+      //Saison
+      EDIPartnerSeasonConversion_LT.RESET;
+      EDIPartnerSeasonConversion_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      IF EDIPartnerSeasonConversion_LT.FINDSET THEN BEGIN
+        REPEAT
+          CopyEDIPartnerSeasonConversion_LT.TRANSFERFIELDS(EDIPartnerSeasonConversion_LT);
+          CopyEDIPartnerSeasonConversion_LT."EDI Partner Code" := EDIPartner_PT.Code;
+          CopyEDIPartnerSeasonConversion_LT.INSERT;
+        UNTIL EDIPartnerSeasonConversion_LT.NEXT = 0;
+      END;
+
+      // Auftragsarten IN ORDERS
+      EDIPartnerINORDERTypes_LT.RESET;
+      EDIPartnerINORDERTypes_LT.SETRANGE("EDI Partner Code",EDIPartner_LT.Code);
+      IF EDIPartnerINORDERTypes_LT.FINDSET THEN BEGIN
+        REPEAT
+          CopyEDIPartnerINORDERTypes_LT.TRANSFERFIELDS(EDIPartnerINORDERTypes_LT);
+          CopyEDIPartnerINORDERTypes_LT."EDI Partner Code" := EDIPartner_PT.Code;
+          CopyEDIPartnerINORDERTypes_LT.INSERT;
+        UNTIL EDIPartnerINORDERTypes_LT.NEXT = 0;
+      END;
+      // ... BEDAV BL 08.04.2016
+
+      // Export Aktivitäten kopieren
+
+      MESSAGE(Text004_L);
+    END;
+
+    PROCEDURE GetEdiPartnerCode@71500(SourceNo_P@71501 : Code[20];SourceType_P@71500 : Integer) EdiParticipantCode_RP : Code[10];
+    VAR
+      Customer_LT@71504 : Record 18;
+      Vendor_LT@71505 : Record 23;
+      Location_LT@71502 : Record 14;
+      EDISetup_LT@71506 : Record 5079440;
+    BEGIN
+      // BEDAV CZ 10.02.16
+      //Holen des EDI Partner Codes
+      CLEAR(EdiParticipantCode_RP);
+      CASE SourceType_P OF
+        0:    //Customer
+          BEGIN
+            IF Customer_LT.GET(SourceNo_P) THEN BEGIN
+              EdiParticipantCode_RP := Customer_LT."EDI Partner Code";
+            END;
+          END;
+        1:    //Vendor
+          BEGIN
+            IF Vendor_LT.GET(SourceNo_P) THEN BEGIN
+              EdiParticipantCode_RP := Vendor_LT."EDI Partner Code";
+            END;
+          END;
+        2:    //Lagerort
+          BEGIN
+            IF Location_LT.GET(SourceNo_P) THEN BEGIN
+              Customer_LT.RESET;
+              Customer_LT.SETCURRENTKEY("Transfer Cust. Location Code");
+              Customer_LT.SETRANGE("Transfer Customer",TRUE);
+              Customer_LT.SETRANGE("Transfer Cust. Location Code",Location_LT.Code);
+              IF Customer_LT.FINDFIRST THEN
+                EdiParticipantCode_RP := Customer_LT."EDI Partner Code";
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE CheckEdiPartnerAdhocImport@71508(SourceType_P@71500 : Integer;EdiPartnerCode_P@71501 : Code[10]) : Boolean;
+    VAR
+      EDIPartner_LT@71502 : Record 5407700;
+    BEGIN
+      // BEDAV CZ 10.02.16
+      EDIPartner_LT.GET(EdiPartnerCode_P);
+
+      CASE SourceType_P OF
+        DATABASE::"IN PRICAT Line": EXIT(EDIPartner_LT."Process Type IN PRICAT" = EDIPartner_LT."Process Type IN PRICAT"::Automatic);
+        DATABASE::"IN ORDRSP Header": EXIT(EDIPartner_LT."Process Type IN ORDRSP" = EDIPartner_LT."Process Type IN ORDRSP"::Automatic);
+        DATABASE::"IN DESADV Header": EXIT(EDIPartner_LT."Process Type IN DESADV" = EDIPartner_LT."Process Type IN DESADV"::Automatic);
+        DATABASE::"IN SLSRPT Header": EXIT(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN DESADV"::Automatic);
+        DATABASE::"IN INVRPT Header": EXIT(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN DESADV"::Automatic);
+        DATABASE::"IN REMADV Header": ERROR('Verboten!');
+        DATABASE::"IN INVOIC Header": EXIT(EDIPartner_LT."Process Type IN INVOIC" = EDIPartner_LT."Process Type IN INVOIC"::Automatic);
+        DATABASE::"IN ORDERS Header": EXIT(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Automatic); //BEDAV BL 06.04.2016
+      END;
+    END;
+
+    PROCEDURE CheckEdiPartnerBlocked@71501(SourceType_P@71500 : Integer;EdiPartnerCode_P@71501 : Code[10]) : Boolean;
+    VAR
+      EDIPartner_LT@71502 : Record 5407700;
+    BEGIN
+      // BEDAV CZ 10.02.16
+      EDIPartner_LT.GET(EdiPartnerCode_P);
+
+      CASE SourceType_P OF
+        DATABASE::"IN PRICAT Line": EXIT(EDIPartner_LT."Process Type IN PRICAT" = EDIPartner_LT."Process Type IN PRICAT"::Blocked);
+        DATABASE::"IN ORDRSP Header": EXIT(EDIPartner_LT."Process Type IN ORDRSP" = EDIPartner_LT."Process Type IN ORDRSP"::Blocked);
+        DATABASE::"IN DESADV Header": EXIT(EDIPartner_LT."Process Type IN DESADV" = EDIPartner_LT."Process Type IN DESADV"::Blocked);
+        DATABASE::"IN SLSRPT Header": EXIT(EDIPartner_LT."Process Type IN SLSRPT" = EDIPartner_LT."Process Type IN DESADV"::Blocked);
+        DATABASE::"IN INVRPT Header": EXIT(EDIPartner_LT."Process Type IN INVRPT" = EDIPartner_LT."Process Type IN DESADV"::Blocked);
+        DATABASE::"IN REMADV Header": ERROR('Verboten!');
+        DATABASE::"IN INVOIC Header": EXIT(EDIPartner_LT."Process Type IN INVOIC" = EDIPartner_LT."Process Type IN INVOIC"::Blocked);
+        DATABASE::"IN ORDERS Header": EXIT(EDIPartner_LT."Process Type IN ORDERS" = EDIPartner_LT."Process Type IN ORDERS"::Blocked); //BEDAV BL 06.04.2016
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV BL 10.03.2016 : Get Funktionen für Konvertierungstabellen im EDI Partner eingefügt
+      BEDAV BL 06.04.2016 : GetEDIPartnerOrderTypeFromINOrderType, Anpassungen f. "IN ORDERS"
+      BEDAV BL 08.04.2016 : CopyEDIPartner - Umschlüsselungen und Auftragsarten mit kopieren
+      BEDAV BL 27.05.2016 : CopyEDIPartner angepasst an gelöschte Tabelle "EDI Partner OUT PRICAT Setup"
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.00;
   }
   PROPERTIES
   {
@@ -50,6 +50,10 @@
                        QuantityHideValue := FALSE;
                        DescriptionIndent := 0;
                        ShowShortcutDimCode(ShortcutDimCode);
+                       // Fashion...
+                       IF NOT Item_GT.GET("Item No.") THEN
+                         Item_GT.INIT;
+                       // ...Fashion
                        DescriptionOnFormat;
                        QuantityOnFormat;
                        SetupTimeOnFormat;
@@ -342,6 +346,18 @@
                 SourceExpr="Variant Code";
                 Visible=FALSE }
 
+    { 5079204;2;Field     ;
+                SourceExpr=Colour;
+                Editable=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=FALSE }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size;
+                Editable=FALSE }
+
     { 84  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Beschreibung des Artikels in der Buch.-Blattzeile an.;
                            ENU=Specifies a description of the item on the journal line.];
@@ -574,6 +590,21 @@
                 SourceExpr="External Document No.";
                 Visible=FALSE }
 
+    { 5079210;1;Group      }
+
+    { 5079211;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5079212;3;Group     ;
+                CaptionML=[DEU=Artikelbeschreibung:;
+                           ENU=Item Description:] }
+
+    { 5079213;4;Field     ;
+                SourceExpr=Item_GT.Description;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE }
+
     { 73  ;1   ;Group     ;
                 CaptionML=[DEU=Ist;
                            ENU=Actual] }
@@ -676,6 +707,7 @@
       ActualScrapQty@1020 : Decimal;
       ActualConsumpQty@1016 : Decimal;
       FlushingFilter@1003 : 'Manual,Forward,Backward,Pick + Forward,Pick + Backward,All Methods';
+      Item_GT@5079215 : Record 27;
       DescriptionIndent@19057867 : Integer INDATASET;
       QuantityHideValue@19060207 : Boolean INDATASET;
       SetupTimeHideValue@19037416 : Boolean INDATASET;
@@ -969,6 +1001,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

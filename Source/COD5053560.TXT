@@ -1,0 +1,264 @@
+﻿OBJECT Codeunit 5053560 Transfer Files Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.08.17;
+    Time=17:29:09;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            // Das Update wird im OnRun-Trigger ausgeführt. Wird die RUN-Funktion dieser Codeunit aufgerufen
+            // können dadurch die auftretenden Fehlermeldungen ignoriert werden.
+
+            //UpdateAddIn;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300001 : TextConst 'DEU=BEDAV;ENU=BEDAV;ESP=BEDAV;FRA=BEDAV;ITA=BEDAV;DES=BEDAV;DEA=BEDAV';
+      Text002_G@1117300002 : TextConst 'DEU=Add-ins;ENU=Add-ins;ESP=Add-ins;FRA=Add-ins;ITA=Add-ins;DES=Add-ins;DEA=Add-ins';
+      Text003_G@1117300004 : TextConst 'DEU=Extern;ENU=Extern;ESP=Extern;FRA=Extern;ITA=Extern;DES=Extern;DEA=Extern';
+      Text100_G@1117300000 : TextConst 'DEU=Das Verzeichnis ''%1'' existiert nicht.;ENU=The directory ''%1'' does not exist.;ESP=El directorio '' %1'' no existe.;FRA=Le répertoire « %1 » n''existe pas.;ITA=La directory '' %1'' non esiste.;DES=Das Verzeichnis ''%1'' existiert nicht.;DEA=Das Verzeichnis ''%1'' existiert nicht.';
+      Text101_G@1117300003 : TextConst 'DEU=Das Dynamics NAV Add-in-Verzeichnis ''%1'' wurde nicht gefunden.;ENU=The Dynamics NAV add-in-directory ''%1'' was not found.;ESP=El Dynamics NAV complemento en el directorio '' %1'' no se ha encontrado.;FRA=La Dynamics NAV add-dans le répertoire '' %1'' n''a pas été trouvé.;ITA=Il Dynamics NAV aggiuntivo nella directory '' %1'' non è stato trovato.;DES=Das Dynamics NAV Add-in-Verzeichnis ''%1'' wurde nicht gefunden.;DEA=Das Dynamics NAV Add-in-Verzeichnis ''%1'' wurde nicht gefunden.';
+
+    PROCEDURE SaveAddInDirectory@1117300002(DirectoryPath_P@1117300000 : Text);
+    VAR
+      FileInfo_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileInfo" RUNONCLIENT;
+      Directory_LD@1117300009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      DirectoryInfo_LD@1117300008 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.DirectoryInfo" RUNONCLIENT;
+      SearchOption_LD@1117300012 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.SearchOption" RUNONCLIENT;
+      IEnumerable_LD@1117300010 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.IEnumerable`1" RUNONCLIENT;
+      IEnumerator_LD@1117300011 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.IEnumerator`1" RUNONCLIENT;
+      AddInFiles_LT@1117300006 : Record 5053560;
+      OutStream_L@1117300005 : OutStream;
+      Base64String_L@1117300007 : BigText;
+      FileName_L@1117300001 : Text;
+      FullName_L@1117300013 : Text;
+      TargetSubfolder_L@1117300004 : Text;
+      LastWriteTime_L@1117300003 : DateTime;
+    BEGIN
+      IF NOT Directory_LD.Exists(DirectoryPath_P) THEN
+        ERROR(Text100_G,DirectoryPath_P);
+
+      AddInFiles_LT.DELETEALL;
+
+      DirectoryInfo_LD := DirectoryInfo_LD.DirectoryInfo(DirectoryPath_P);
+      IEnumerable_LD := DirectoryInfo_LD.EnumerateFiles('*',SearchOption_LD.AllDirectories);
+      IEnumerator_LD := IEnumerable_LD.GetEnumerator;
+
+      WHILE IEnumerator_LD.MoveNext DO BEGIN
+        FileInfo_LD := IEnumerator_LD.Current;
+
+        FileName_L := FileInfo_LD.Name;
+        FullName_L := FileInfo_LD.FullName;
+        LastWriteTime_L := ConvertDateTime(FileInfo_LD.LastWriteTime);
+
+        TargetSubfolder_L := DELSTR(FullName_L,1,STRLEN(DirectoryPath_P));
+        WHILE TargetSubfolder_L[1] = '\' DO
+          TargetSubfolder_L := DELSTR(TargetSubfolder_L,1,1);
+
+        IF TargetSubfolder_L = FileName_L THEN
+          TargetSubfolder_L := ''
+        ELSE
+          TargetSubfolder_L := DELSTR(TargetSubfolder_L,STRLEN(TargetSubfolder_L) - STRLEN(FileName_L));
+
+        CLEAR(Base64String_L);
+        AddInFiles_LT.RESET;
+        IF AddInFiles_LT.GET(FileName_L,TargetSubfolder_L) THEN BEGIN
+          IF AddInFiles_LT."Modification Date" < LastWriteTime_L THEN BEGIN
+            Base64String_L.ADDTEXT(EncodeFileToBase64String(FullName_L));
+
+            AddInFiles_LT."Modification Date" := LastWriteTime_L;
+            AddInFiles_LT."File Size" := FileInfo_LD.Length;
+
+            AddInFiles_LT.CALCFIELDS(Filedata);
+            AddInFiles_LT.Filedata.CREATEOUTSTREAM(OutStream_L);
+            Base64String_L.WRITE(OutStream_L);
+
+            AddInFiles_LT.MODIFY;
+          END;
+        END ELSE BEGIN
+          Base64String_L.ADDTEXT(EncodeFileToBase64String(FullName_L));
+
+          AddInFiles_LT.INIT;
+          AddInFiles_LT.Filename := FileName_L;
+          AddInFiles_LT."Target Subfolder" := TargetSubfolder_L;
+          AddInFiles_LT."Modification Date" := LastWriteTime_L;
+          AddInFiles_LT."File Size" := FileInfo_LD.Length;
+
+          AddInFiles_LT.CALCFIELDS(Filedata);
+          AddInFiles_LT.Filedata.CREATEOUTSTREAM(OutStream_L);
+          Base64String_L.WRITE(OutStream_L);
+
+          AddInFiles_LT.INSERT;
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateAddIn@1117300003();
+    VAR
+      Directory_LD@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      Path_LD@1117300006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+      File_LD@1117300009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      FileInfo_LD@1117300007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileInfo" RUNONCLIENT;
+      AddInFiles_LT@1117300000 : Record 5053560;
+      AddInFiles2_LT@1117300004 : Record 5053560;
+      InStream_L@1117300002 : InStream;
+      TargetBasePath_L@1117300001 : Text;
+      TargetFilePath_L@1117300008 : Text;
+      Base64String_L@1117300003 : BigText;
+    BEGIN
+      TargetBasePath_L := GetBedavAddInPath;
+      IF NOT Directory_LD.Exists(TargetBasePath_L) THEN
+        Directory_LD.CreateDirectory(TargetBasePath_L);
+
+      AddInFiles_LT.RESET;
+      IF AddInFiles_LT.FINDSET THEN BEGIN
+        REPEAT
+          CLEAR(Base64String_L);
+
+          AddInFiles_LT.CALCFIELDS(Filedata);
+          AddInFiles_LT.Filedata.CREATEINSTREAM(InStream_L);
+          Base64String_L.READ(InStream_L);
+
+          TargetFilePath_L := Path_LD.Combine(TargetBasePath_L,AddInFiles_LT."Target Subfolder",AddInFiles_LT.Filename);
+          IF File_LD.Exists(TargetFilePath_L) THEN BEGIN
+            FileInfo_LD := FileInfo_LD.FileInfo(TargetFilePath_L);
+            // Bestehende Datei nur dann aktualisieren, falls:
+            IF (AddInFiles_LT."Last Modification Date" = 0DT) OR                                // ... das letzte Änderungsdatum nicht gesetzt ist
+               (AddInFiles_LT."Last Modification Date" < AddInFiles_LT."Modification Date") OR  // ... das letzte Änderungsdatum vor dem aktuellen Änderungsdatum liegt
+               (ConvertDateTime(FileInfo_LD.LastWriteTime) < AddInFiles_LT."Modification Date") // ... das Änderungsdatum der physisch vorhandenen Datei vor dem aktuellen Änderungsdatum liegt
+            THEN BEGIN
+              CreateFileFromBase64String(TargetFilePath_L,Base64String_L,AddInFiles_LT."File Size");
+              // Letztes Änderungsdatum aktualisieren
+              IF AddInFiles2_LT.GET(AddInFiles_LT.Filename,AddInFiles_LT."Target Subfolder") THEN BEGIN
+                 AddInFiles2_LT."Last Modification Date" := AddInFiles_LT."Modification Date";
+                 AddInFiles2_LT.MODIFY;
+              END;
+            END;
+          END ELSE BEGIN
+            CreateFileFromBase64String(TargetFilePath_L,Base64String_L,AddInFiles_LT."File Size");
+            // Letztes Änderungsdatum aktualisieren
+            IF AddInFiles2_LT.GET(AddInFiles_LT.Filename,AddInFiles_LT."Target Subfolder") THEN BEGIN
+               AddInFiles2_LT."Last Modification Date" := AddInFiles_LT."Modification Date";
+               AddInFiles2_LT.MODIFY;
+            END;
+          END;
+        UNTIL AddInFiles_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetNavisionExecutionPath@1117300024() Path_R : Text;
+    VAR
+      Path_LD@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+      Assembly_LD@1117300001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Reflection.Assembly" RUNONCLIENT;
+      AssemblyName_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Reflection.AssemblyName" RUNONCLIENT;
+      Uri_LD@1117300004 : DotNet "'System, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Uri" RUNONCLIENT;
+      FilePath_L@1117300003 : Text;
+    BEGIN
+      Assembly_LD := Assembly_LD.GetExecutingAssembly;
+      AssemblyName_LD := Assembly_LD.GetName;
+
+      FilePath_L := AssemblyName_LD.CodeBase;
+      Uri_LD := Uri_LD.Uri(FilePath_L);
+      Path_R := Path_LD.GetDirectoryName(Uri_LD.LocalPath);
+    END;
+
+    PROCEDURE GetBedavAddInPath@66000() Path_R : Text;
+    VAR
+      Directory_LD@66003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      Path_LD@66002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+      NavisionExecutionPath_L@66001 : Text;
+      AddInDirectoryPath_L@66000 : Text;
+    BEGIN
+      NavisionExecutionPath_L := GetNavisionExecutionPath;
+      AddInDirectoryPath_L := Path_LD.Combine(NavisionExecutionPath_L,Text002_G);
+
+      IF NOT Directory_LD.Exists(AddInDirectoryPath_L) THEN
+        ERROR(Text101_G,AddInDirectoryPath_L);
+
+      Path_R := Path_LD.Combine(AddInDirectoryPath_L,Text001_G);
+    END;
+
+    PROCEDURE GetExternAddInPath@1117300004() : Text;
+    VAR
+      Path_LD@1117300000 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+    BEGIN
+
+      EXIT(Path_LD.Combine(GetBedavAddInPath(), Text003_G));
+    END;
+
+    LOCAL PROCEDURE ConvertDateTime@1117300005(DateTime_P@1117300000 : DateTime) : DateTime;
+    BEGIN
+      EXIT(ROUNDDATETIME(DateTime_P,1000,'<'));
+    END;
+
+    LOCAL PROCEDURE EncodeFileToBase64String@1117300000(FilePath_P@1117300000 : Text) Base64String_R : Text;
+    VAR
+      File_LD@1117300001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      FileMode_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileMode" RUNONCLIENT;
+      FileAccess_LD@1117300003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileAccess" RUNONCLIENT;
+      FileStream_LD@1117300004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.FileStream" RUNONCLIENT;
+      MemoryStream_LD@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream" RUNONCLIENT;
+      Convert_LD@1117300006 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert" RUNONCLIENT;
+    BEGIN
+      FileStream_LD := File_LD.Open(FilePath_P,FileMode_LD.OpenOrCreate,FileAccess_LD.Read);
+      MemoryStream_LD := MemoryStream_LD.MemoryStream;
+      MemoryStream_LD.SetLength(FileStream_LD.Length);
+      FileStream_LD.Read(MemoryStream_LD.GetBuffer,0,FileStream_LD.Length);
+
+      Base64String_R := Convert_LD.ToBase64String(MemoryStream_LD.GetBuffer);
+
+      MemoryStream_LD.Close;
+      MemoryStream_LD.Dispose;
+
+      FileStream_LD.Close;
+      FileStream_LD.Dispose;
+
+      EXIT(Base64String_R);
+    END;
+
+    LOCAL PROCEDURE CreateFileFromBase64String@1117300001(TargetFilePath_P@1117300000 : Text;Base64String_P@1117300001 : BigText;FileSize_P@1117300008 : Integer);
+    VAR
+      File_LD@1117300003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.File" RUNONCLIENT;
+      Path_LD@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Path" RUNONCLIENT;
+      Directory_LD@1117300004 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      Convert_LD@1117300002 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Convert" RUNONCLIENT;
+      ByteArray_LD@1117300007 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      ByteArray2_LD@1117300009 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Byte_LD@1117300010 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Type" RUNONCLIENT;
+      FileDirectory_L@1117300006 : Text;
+    BEGIN
+      FileDirectory_L := Path_LD.GetDirectoryName(TargetFilePath_P);
+
+      IF NOT Directory_LD.Exists(FileDirectory_L) THEN
+        Directory_LD.CreateDirectory(FileDirectory_L);
+
+      ByteArray_LD := Convert_LD.FromBase64String(Base64String_P);
+
+      IF EXISTS(TargetFilePath_P) THEN
+        ERASE(TargetFilePath_P);
+
+      // Während des Konvertierungsprozesses zum Schreiben ins BLOB werden bei Dateien mit einer Dateigröße von weniger als 256 Bytes
+      // solange NULL-Bytes hinzugefügt bis eine Größe von 256 Bytes erreicht wurde. Deshalb werden hier bei einer abweichenden Dateigröße
+      // die Bytes entsprechend angepasst.
+      IF ByteArray_LD.Length = FileSize_P THEN BEGIN
+        File_LD.WriteAllBytes(TargetFilePath_P,ByteArray_LD);
+      END ELSE BEGIN
+        Byte_LD := Byte_LD.GetType('System.Byte');
+        ByteArray2_LD := ByteArray2_LD.CreateInstance(Byte_LD,FileSize_P);
+        ByteArray_LD.Copy(ByteArray_LD,0,ByteArray2_LD,0,FileSize_P);
+
+        File_LD.WriteAllBytes(TargetFilePath_P,ByteArray2_LD);
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,101 @@
+﻿OBJECT Table 99500 Application Benchmark Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.02.16;
+    Time=14:42:25;
+    Version List=BenchMark1.00;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=ENU=Primary Key }
+    { 2   ;   ;Benchmark Tool Initialized;Boolean ;CaptionML=ENU=App. Benchmark Initialized;
+                                                   Editable=No }
+    { 3   ;   ;Random Profile      ;Code10        ;TableRelation="Random Profile";
+                                                   CaptionML=ENU=Random Profile }
+    { 4   ;   ;HTML Filename       ;Text50        ;CaptionML=ENU=HTML Filename }
+    { 5   ;   ;Only Weekdays       ;Boolean       ;CaptionML=ENU=Only Weekdays }
+    { 6   ;   ;Run Indefinitely    ;Boolean       ;CaptionML=ENU=Run Indefinitely;
+                                                   NotBlank=Yes }
+    { 7   ;   ;Change Workdate     ;Boolean       ;CaptionML=ENU=Change Workdate;
+                                                   NotBlank=Yes }
+    { 9   ;   ;Change Workdate Every (min);Integer;CaptionML=ENU=Change Workdate Every (min);
+                                                   MinValue=1;
+                                                   NotBlank=Yes }
+    { 10  ;   ;G/L Lines to Simulate;Integer      ;CaptionML=ENU=G/L Lines to Simulate }
+    { 11  ;   ;G/L Lines to Lookup ;Integer       ;CaptionML=ENU=G/L Lines to Lookup }
+    { 12  ;   ;G/L Journal Template Name;Code10   ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=ENU=G/L Journal Template Name }
+    { 13  ;   ;G/L Journal Batch Name;Code10      ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(G/L Journal Template Name));
+                                                   CaptionML=ENU=G/L Journal Batch Name }
+    { 14  ;   ;G/L Bal. Account No.;Code10        ;TableRelation="G/L Account";
+                                                   CaptionML=ENU=G/L Bal. Account No. }
+    { 15  ;   ;Max G/L Amount      ;Integer       ;CaptionML=ENU=Max G/L Amount }
+    { 20  ;   ;Number of Sales Lines;Integer      ;CaptionML=ENU=Number of Sales Lines;
+                                                   MinValue=1;
+                                                   MaxValue=20 }
+    { 21  ;   ;Sales Lines to Lookup;Integer      ;CaptionML=ENU=Sales Lines to Lookup }
+    { 22  ;   ;S&R Journal Template Name;Code10   ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=ENU=S&R Journal Template Name }
+    { 23  ;   ;S&R Journal Batch Name;Code10      ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(S&R Journal Template Name));
+                                                   CaptionML=ENU=S&R Journal Batch Name }
+    { 24  ;   ;Max Sales Amount    ;Integer       ;CaptionML=ENU=Max Sales Amount }
+    { 25  ;   ;Sales Line Allocation Method;Option;CaptionML=ENU=Sales Line Allocation Method;
+                                                   OptionString=Max,Fixed }
+    { 30  ;   ;Number of Purchases Lines;Integer  ;CaptionML=ENU=Number of Purchases Lines;
+                                                   MinValue=1;
+                                                   MaxValue=20 }
+    { 31  ;   ;Purchases Lines to Lookup;Integer  ;CaptionML=ENU=Purchases Lines to Lookup }
+    { 32  ;   ;P&P Journal Template Name;Code10   ;TableRelation="Gen. Journal Template";
+                                                   CaptionML=ENU=P&P Journal Template Name }
+    { 33  ;   ;P&P Journal Batch Name;Code10      ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(P&P Journal Template Name));
+                                                   CaptionML=ENU=P&P Journal Batch Name }
+    { 34  ;   ;Max Purchase Amount ;Integer       ;CaptionML=ENU=Max Purchase Amount }
+    { 35  ;   ;Purch. Line Allocation Method;Option;
+                                                   CaptionML=ENU=Purch. Line Allocation Method;
+                                                   OptionString=Max,Fixed }
+    { 40  ;   ;Items to Lookup     ;Integer       ;CaptionML=ENU=Items to Lookup }
+    { 41  ;   ;Item Jnl Template Name;Code10      ;TableRelation="Item Journal Template" }
+    { 42  ;   ;Item Jnl. Batch Name;Code10        ;TableRelation="Item Journal Batch".Name WHERE (Journal Template Name=FIELD(Item Jnl Template Name)) }
+    { 50  ;   ;Log Error Transactions Only;Boolean;CaptionML=ENU=Log Error Transactions Only }
+    { 60  ;   ;Warehouse Jnl. Template Name;Code10;TableRelation="Item Journal Template" }
+    { 61  ;   ;Warehouse Jnl. Batch Name;Code10   ;TableRelation="Item Journal Batch".Name }
+    { 70  ;   ;Item Tracking       ;Option        ;OptionString=None,From Sales&Purchase }
+    { 71  ;   ;Reservation         ;Option        ;OptionString=Do not use Reservation,Use Reservation }
+    { 100 ;   ;Test Profile Nos.   ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=ENU=Test Profile Nos. }
+    { 101 ;   ;Random Profile Nos. ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=ENU=Random Profile Nos. }
+    { 102 ;   ;User Profile Nos.   ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=ENU=User Profile Nos. }
+    { 110 ;   ;Client Login ID     ;Code10         }
+    { 50000;  ;Location Code       ;Code10        ;TableRelation=Location }
+    { 50001;  ;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   OnValidate=VAR
+                                                                OrderType_LT@5079200 : Record 5079204;
+                                                                Text001_L@5079201 : TextConst 'DEU=Die Änderung wurde verhindert, weil die Auftragsart %1 eine Bestandsprüfung voraussetzt.\\Änderungen in eine Auftragsart ohne Bestandsführung sind erlaubt.;ENU=The change was prevented because the order type %1 requires an inventory check.\\Changes in an order type without inventory check are allowed.';
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)];
+                                                   Description=FN }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

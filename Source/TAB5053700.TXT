@@ -1,0 +1,51 @@
+﻿OBJECT Table 5053700 POS Designer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.02.16;
+    Time=12:00:00;
+    Version List=BE.POS 9.00 GAZ;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassen-Designer;
+               ENU=POS Designer;
+               ESP=Diseñador TPV;
+               FRA=Concepteur caisse;
+               ITA=Designer POS;
+               DES=Kassen-Designer;
+               DEA=Kassen-Designer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code10        ;CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key;
+                                                              ESP=Clave;
+                                                              FRA=Clé;
+                                                              ITA=Chiave;
+                                                              DES=Schlüssel;
+                                                              DEA=Schlüssel];
+                                                   Editable=No }
+    { 2   ;   ;Show Designer       ;Boolean       ;CaptionML=[DEU=Zeige Designer;
+                                                              ENU=Show Designer;
+                                                              ESP=Mostrar diseñador;
+                                                              FRA=Afficher concepteur;
+                                                              ITA=Mostrare Designer;
+                                                              DES=Zeige Designer;
+                                                              DEA=Zeige Designer] }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

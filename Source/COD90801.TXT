@@ -1,0 +1,45 @@
+﻿OBJECT Codeunit 90801 EANs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.06.13;
+    Time=09:12:26;
+    Version List=STK1.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE GetEAN@50000(VAR EANs_PX@50000 : XMLport 90801;EAN_P@50001 : Text) : Boolean;
+    VAR
+      EAN_LT@50002 : Record 5079220;
+    BEGIN
+      IF (STRLEN(EAN_P) >= 13) THEN BEGIN
+        IF EAN_LT.GET(EAN_P) THEN BEGIN
+           EAN_LT.SETRECFILTER;
+           EANs_PX.SETTABLEVIEW(EAN_LT);
+           EANs_PX.EXPORT;
+           EXIT(TRUE);
+         END;
+       END ELSE BEGIN
+         EAN_LT.RESET;
+         EAN_LT.SETRANGE(EAN_LT.Code, '###');
+         EANs_PX.SETTABLEVIEW(EAN_LT);
+         EANs_PX.EXPORT;
+         EXIT(FALSE);
+       END;
+    END;
+
+    BEGIN
+    {
+      //BEDAV STK 31.05.2013 CREATE
+    }
+    END.
+  }
+}
+

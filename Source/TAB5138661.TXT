@@ -1,0 +1,107 @@
+﻿OBJECT Table 5138661 PDM Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=PDM Einrichtung;
+               ENU=PDM Setup];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Calculations        ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Kalkulationen;
+                                                              ENU=Calculation No. Serie] }
+    { 3   ;   ;Sample Orders       ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Musterbestellungen;
+                                                              ENU=Sample Orders No. Series] }
+    { 4   ;   ;Sample Location     ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Musterlager;
+                                                              ENU=Sample Location] }
+    { 6   ;   ;Collections         ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Kollektionen;
+                                                              ENU=Collections] }
+    { 7   ;   ;Transfer Location Code;Code10      ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerort Umlagerung FA;
+                                                              ENU=Transfer Location Prod. Order] }
+    { 9   ;   ;Photo Path          ;Text250       ;OnValidate=BEGIN
+                                                                EDISetup_GT.CheckPath("Photo Path");
+                                                              END;
+
+                                                   CaptionML=[DEU=Foto-Verzeichnis;
+                                                              ENU=Photo Path] }
+    { 12  ;   ;Use Style Card      ;Boolean       ;CaptionML=[DEU=Stylekarte benutzen;
+                                                              ENU=Use Style Card] }
+    { 16  ;   ;Default Item Procedure;Code10      ;TableRelation="Model Procedure Template";
+                                                   CaptionML=[DEU=Vorgabe Modell Workflow;
+                                                              ENU=Default Item Procedure] }
+    { 17  ;   ;Production BOM Template;Code20     ;TableRelation="Production BOM Header" WHERE (Is Template=CONST(Yes));
+                                                   CaptionML=[DEU=Stücklistennr. Vorlage;
+                                                              ENU=Production BOM Template];
+                                                   NotBlank=Yes }
+    { 22  ;   ;Ingredients         ;Code10        ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Zutaten;
+                                                              ENU=Ingredients] }
+    { 23  ;   ;Washing Labels Font ;Text100       ;OnValidate=VAR
+                                                                WashingLabels_LT@1117300000 : Record 5138713;
+                                                                Text5138661_L@1117300001 : TextConst 'DEU=Sie können die %1 nicht ändern. Es wurden bereits %2 angelegt.;ENU=You can not change %1. There are already %2.';
+                                                              BEGIN
+                                                                IF xRec."Washing Labels Font" <> '' THEN BEGIN
+                                                                  WashingLabels_LT.RESET;
+                                                                  WashingLabels_LT.SETFILTER("Picture Text",'<>%1','');
+                                                                  IF NOT WashingLabels_LT.ISEMPTY THEN
+                                                                    ERROR(Text5138661_L,"Washing Labels Font",WashingLabels_LT.TABLECAPTION);
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Pflegesymbole Schriftart;
+                                                              ENU=Washing Labels Font] }
+    { 24  ;   ;Show Details Page   ;Option        ;InitValue=Model Card;
+                                                   CaptionML=[DEU=Zeige Artikeldetails Page;
+                                                              ENU=Show Details Page];
+                                                   OptionCaptionML=[DEU=Fashion Artikelkarte,Modellkarte;
+                                                                    ENU=Fashion Item Card,Model Card];
+                                                   OptionString=Fashion Item Card,Model Card;
+                                                   Description=BEDAV USC 21.08.12 }
+    { 25  ;   ;Admeasurement Scale Nos.;Code10    ;TableRelation="No. Series";
+                                                   CaptionML=[DEU=Maßtabellennr.;
+                                                              ENU=Admeasurement Scale Nos.];
+                                                   Description=beterna FD 21.06.17 }
+    { 26  ;   ;Prod. Admeasurement Scale Nos.;Code10;
+                                                   TableRelation="No. Series";
+                                                   CaptionML=[DEU=Produktüberwachungmaßtabellennr.;
+                                                              ENU=Prod. Admeasurement Scale Nos.];
+                                                   Description=beterna FD 21.06.17 }
+    { 27  ;   ;Admeas. Scale Tolerance Factor;Decimal;
+                                                   CaptionML=[DEU=Maßtabellentoleranz (Faktor);
+                                                              ENU=Admeas. Scale Tolerance Factor];
+                                                   MinValue=0;
+                                                   Description=beterna FD 25.07.17 }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      EDISetup_GT@1119402000 : Record 5079440;
+
+    BEGIN
+    {
+      BEDAV DAN 22.11.2016 div. Felder für Bild-Pfade entfernt, da durch FDOC abgelöst
+      beterna FD 25.07.17  - Feld 27 - Toleranzfaktor bei Ma▀tabellen
+    }
+    END.
+  }
+}
+

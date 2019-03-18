@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -12,6 +12,12 @@
                ENU=Vendor Posting Groups];
     SourceTable=Table93;
     PageType=List;
+    OnOpenPage=BEGIN
+                 // gbedv OPP ------------------------------------------------- BEGIN
+                 INSEnabled := OPPLicenseInfo.IsINS;
+                 // gbedv OPP ------------------------------------------------- END
+               END;
+
   }
   CONTROLS
   {
@@ -93,6 +99,10 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Payment Tolerance Credit Acc." }
 
+    { 5157802;2;Field     ;
+                SourceExpr="Installment Account";
+                Enabled=INSEnabled }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -109,8 +119,21 @@
   }
   CODE
   {
+    VAR
+      "+++OPplus+++"@5157804 : Integer;
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+      INSEnabled@5157802 : Boolean INDATASET;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   Installment
+                      - Object created
+      -----------------------------------------------------
+    }
     END.
   }
 }

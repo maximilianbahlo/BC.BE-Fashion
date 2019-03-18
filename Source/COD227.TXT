@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,INS;
   }
   PROPERTIES
   {
@@ -210,7 +210,14 @@
     VAR
       DtldVendLedgEntry@1002 : Record 380;
       ApplicationEntryNo@1001 : Integer;
+      "+++OPP+++"@5157802 : Integer;
+      OPPLicInfo@5157804 : Codeunit 5158000;
+      InstallmentTools@5157803 : Codeunit 5483207;
     BEGIN
+      // gbedv INS -------------------------------------------------- BEGIN
+      IF OPPLicInfo.IsINS THEN
+        InstallmentTools.CheckUnapplyVendEntry(VendLedgEntryNo);
+      // gbedv INS -------------------------------------------------- END
       CheckReversal(VendLedgEntryNo);
       ApplicationEntryNo := FindLastApplEntry(VendLedgEntryNo);
       IF ApplicationEntryNo = 0 THEN
@@ -455,6 +462,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      INS  24.11.16   OPplus Installments
+      -----------------------------------------------------
+    }
     END.
   }
 }

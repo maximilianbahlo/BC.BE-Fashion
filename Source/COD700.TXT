@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN9.02;
   }
   PROPERTIES
   {
@@ -186,7 +186,10 @@
         SalesHeader."Document Type"::Quote:
           EXIT(PAGE::"Sales Quote");
         SalesHeader."Document Type"::Order:
-          EXIT(PAGE::"Sales Order");
+          // Fashion BEDAV USC 21.04.16 ..
+          // statt: EXIT(PAGE::"Sales Order");
+          EXIT(PAGE::"Fashion Sales Order");
+          // ...Fashion BEDAV USC 21.04.16
         SalesHeader."Document Type"::Invoice:
           EXIT(PAGE::"Sales Invoice");
         SalesHeader."Document Type"::"Credit Memo":
@@ -207,9 +210,15 @@
         PurchaseHeader."Document Type"::Quote:
           EXIT(PAGE::"Purchase Quote");
         PurchaseHeader."Document Type"::Order:
-          EXIT(PAGE::"Purchase Order");
+          // Fashion BEDAV USC 21.04.16 ..
+          // statt: EXIT(PAGE::"Purchase Order");
+          EXIT(PAGE::"Fashion Purchase Order");
+          // ...Fashion BEDAV USC 21.04.16
         PurchaseHeader."Document Type"::Invoice:
-          EXIT(PAGE::"Purchase Invoice");
+          // Fashion BEDAV USC 21.04.16 ..
+          // statt: EXIT(PAGE::"Purchase Invoice");
+          EXIT(PAGE::"Fashion Purchase Invoice");
+          // ...Fashion BEDAV USC 21.04.16
         PurchaseHeader."Document Type"::"Credit Memo":
           EXIT(PAGE::"Purchase Credit Memo");
         PurchaseHeader."Document Type"::"Blanket Order":
@@ -373,6 +382,10 @@
     END;
 
     BEGIN
+    {
+      Fashion
+      BEDAV USC 21.04.16 Fashion Pages aufrufen
+    }
     END.
   }
 }

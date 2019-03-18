@@ -1,0 +1,1138 @@
+﻿OBJECT Page 5232687 Item View Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.11.16;
+    Time=12:00:00;
+    Version List=FN10.01,TRACK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=ArtBeo;
+               ENU=Item View Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=Yes;
+    SourceTable=Table5407606;
+    PageType=List;
+    SourceTableTemporary=Yes;
+    ShowFilter=Yes;
+    OnInit=BEGIN
+             InSeasonControllingMatrix_GT."Compression Type":= InSeasonControllingMatrix_GT."Compression Type"::"Item Colour";
+             UpdateColumnsVisible;
+
+             ShowWeekNosAndMonthCaption;
+
+             EntriesModified_G := FALSE;
+             GrossSalesProfitCumulative_G := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 InSeasonControllingMatrix_GT."Compression Type":= InSeasonControllingMatrix_GT."Compression Type"::"Item Colour";
+                 UpdateColumnsVisible;
+
+                 ShowWeekNosAndMonthCaption;
+
+
+                 EntriesModified_G := FALSE;
+                 GrossSalesProfitCumulative_G := TRUE;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IF "No. of Branches with Inventory" <> 0 THEN
+                         AverageInventory_G := "Total Ending Inventory" / "No. of Branches with Inventory"
+                       ELSE
+                         CLEAR(AverageInventory_G);
+
+                       ShowWeekNosAndMonthCaption;
+                       CLEAR(TotalReduction_G);
+                       IF "New Gr. Sales Price" <> 0 THEN
+                         "Total Reduction Amount" := "Total Ending Inventory" * ("Current Gr. Sales Price" - "New Gr. Sales Price")
+                       ELSE
+                         "Total Reduction Amount" := 0;
+                     END;
+
+    OnQueryClosePage=BEGIN
+                       EXIT(SaveRecords);
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           EntryNo_G := "Entry No.";
+                           CurrPage.InSeasonSubpage.PAGE.GetCurrRec(Rec);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300038;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 1119402005;2 ;Action    ;
+                      Name=Calculate;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=&Berechnen;
+                                 ENU=&Calculate];
+                      Promoted=Yes;
+                      Image=CalculateLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CallMatrixCreation;
+                               END;
+                                }
+      { 1117300081;2 ;Action    ;
+                      Name=Create Reductions;
+                      CaptionML=DEU=&Neue Abschriften errichten;
+                      Promoted=Yes;
+                      Visible=false;
+                      Image=NewDocument;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 DialogMgt_LC@1117300004 : Codeunit 5232540;
+                                 ControllingMatrixMgt_LC@1117300000 : Codeunit 5079237;
+                                 ControllingMatrix_LTT@1117300001 : TEMPORARY Record 5407606;
+                                 Text001_L@1117300007 : TextConst 'DEU=Berechne;ENU=Calculate';
+                                 Text002_L@1117300006 : TextConst 'DEU=Es existieren %1 mit Wert 0. Wollen Sie fortfahren?;ENU=There are %1 with value 0. Continue?';
+                                 Text003_L@1117300005 : TextConst 'DEU=Es existieren %1 mit Wert 0. Vorgang abgegbrochen.;ENU=There are %1 with value 0. Canceled.';
+                                 ControllingMatrix2_LTT@1117300002 : TEMPORARY Record 5407606;
+                                 GrossSalesPriceRedLine_LT@1117300011 : Record 5079252;
+                                 ProposeGrossSalesPriceValue_L@1117300003 : Decimal;
+                                 Text004_L@1117300008 : TextConst 'DEU=Für den Artikel %1 mit der Farbe %2 existiert bereits eine Abschrift mit den Preis %3 Euro. Wollen Sie Ihn auf %4 Euro ändern?;ENU=There is already a reduction for item %1 in colour %2 with reduction value %3 Euro. Do you want to update them up to/down to %4 Euro?';
+                                 CreateReduction_L@1117300009 : Boolean;
+                                 UpdateReduction_L@1117300010 : Boolean;
+                               BEGIN
+
+                                 CLEAR(DialogMgt_LC);
+                                 CLEAR(ControllingMatrixMgt_LC);
+                                 ControllingMatrix_LTT.COPY(Rec,TRUE);
+                                 ControllingMatrix2_LTT.COPY(Rec,TRUE);
+
+                                 IF ControllingMatrixMgt_LC.CheckIfNewPriceIsZero(ControllingMatrix2_LTT) THEN BEGIN
+                                   ERROR(STRSUBSTNO(Text002_L,ControllingMatrix_LTT.FIELDCAPTION("New Gr. Sales Price")));
+                                 END;
+
+                                 ControllingMatrix_LTT.SETFILTER("New Gr. Sales Price",'>%1',0);
+
+                                 //ML CZ 28.12.12 ...
+                                 DialogMgt_LC.OpenDialog(ControllingMatrix_LTT.COUNT,Text001_L);
+                                 IF ControllingMatrix_LTT.FIND('-') THEN BEGIN
+                                   REPEAT
+                                     ControllingMatrix2_LTT.RESET;
+                                     ControllingMatrix2_LTT.GET(ControllingMatrix_LTT."Entry No.");
+                                     IF ControllingMatrixMgt_LC.CheckIfRedExist(ControllingMatrix2_LTT,ControllingMatrix2_LTT."Gr. Sales Price Red Doc. No.",
+                                                                                ControllingMatrix2_LTT."Gr. Sales Price Red Line No.",ProposeGrossSalesPriceValue_L)
+                                     THEN BEGIN
+
+                                       IF ProposeGrossSalesPriceValue_L <> ControllingMatrix2_LTT."New Gr. Sales Price" THEN BEGIN
+                                         IF CONFIRM(STRSUBSTNO(Text004_L,ControllingMatrix2_LTT."Item No.",ControllingMatrix2_LTT."Colour Code",
+                                                    ControllingMatrix2_LTT."New Gr. Sales Price",ProposeGrossSalesPriceValue_L),FALSE)
+                                         THEN BEGIN
+                                           UpdateReduction_L := TRUE;
+                                           CreateReduction_L := FALSE;
+                                         END ELSE BEGIN
+                                           UpdateReduction_L := FALSE;
+                                           CreateReduction_L := FALSE;
+                                           ControllingMatrix2_LTT."New Gr. Sales Price" := ProposeGrossSalesPriceValue_L;
+                                         END;
+                                       END ELSE BEGIN
+                                         UpdateReduction_L := FALSE;
+                                         CreateReduction_L := FALSE;
+                                       END;
+                                       ControllingMatrix2_LTT.MODIFY;
+
+                                     END ELSE BEGIN
+                                       UpdateReduction_L := FALSE;
+                                       CreateReduction_L := TRUE;
+                                     END;
+
+                                     IF CreateReduction_L THEN BEGIN
+                                       ControllingMatrixMgt_LC.CallCreateReduction(ControllingMatrix2_LTT,InSeasonControllingMatrix_GT."Compression Type",TRUE);
+                                     END ELSE IF UpdateReduction_L THEN BEGIN
+                                       ControllingMatrixMgt_LC.UpdateGrSalesPriceRedLine(ControllingMatrix2_LTT,GrossSalesPriceRedLine_LT,TRUE);
+                                       ControllingMatrix2_LTT."New Gr. Sales Price" := GrossSalesPriceRedLine_LT.Value;
+                                       ControllingMatrix2_LTT.MODIFY;
+                                     END;
+                                     DialogMgt_LC.UpdateDialog(0);
+                                   UNTIL ControllingMatrix_LTT.NEXT = 0;
+                                 END;
+                                 //... ML CZ 28.12.12
+                                 DialogMgt_LC.CloseDialog;
+
+                                 EntriesModified_G := FALSE;
+                               END;
+                                }
+      { 1117300080;2 ;Action    ;
+                      Name=Create Restack;
+                      ShortCutKey=Ctrl+U;
+                      CaptionML=DEU=&Umschichtung errichten;
+                      Promoted=Yes;
+                      Visible=false;
+                      Image=NewWarehouseShipment;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Text001_L@1117300001 : TextConst 'DEU=Für den Artikel %1 exisitiert eine nicht gebuchte Brutto-Preis-Abschrift. Keine Umlagerung möglich.;ENU=There is unposted gross sales price reduction for item %1.';
+                                 Text002_L@1117300000 : TextConst 'DEU=Möchte Sie die Artikel-Umschichtung öffnen?';
+                                 ControllingMatrix_LTT@1117300005 : TEMPORARY Record 5407606;
+                                 ProposeGrossSalesPrice_L@1117300004 : Decimal;
+                               BEGIN
+                                 //TODO
+                                 //
+                                 // CLEAR(ControllingMatrixMgt_GC);
+                                 // IF ControllingMatrixMgt_GC.CheckIfRedExist(Rec,
+                                 //                   "Gr. Sales Price Red Doc. No.","Gr. Sales Price Red Line No.",ProposeGrossSalesPrice_L) THEN BEGIN  //ML CZ 13.12.12
+                                 //  MESSAGE(Text001_L,"Item No.");
+                                 //  EXIT;
+                                 // END;
+                                 // //...ML CZ 30.08.12
+                                 // CLEAR(ControllingMatrixMgt_GC);
+                                 // ControllingMatrix_LTT.COPY(Rec,TRUE);
+                                 // ControllingMatrix_LTT.GET("Entry No.");
+                                 // ControllingMatrixMgt_GC.CallCreateRestacking(Rec,CompressionType_G);
+                                 //
+                                 // //ML CZ 11.09.12 ...
+                                 // IF CONFIRM(Text002_L,TRUE) THEN BEGIN
+                                 //  ItemRestackSelLine_LT.RESET;
+                                 //  ItemRestackSelLine_LT.SETRANGE("Item No.","Item No.");
+                                 //  ItemRestackSelLine_LT.SETRANGE("Colour Code","Colour Code");
+                                 //  IF ItemRestackSelLine_LT.FINDLAST THEN BEGIN
+                                 //    ItemRestackSelection_LT.RESET;
+                                 //    ItemRestackSelection_LT.SETRANGE("No.",ItemRestackSelLine_LT."Item Transfer Sel. No.");
+                                 //    IF ItemRestackSelection_LT.FINDLAST THEN
+                                 //      PAGE.RUN(PAGE::Page55381,ItemRestackSelection_LT);
+                                 //  END;
+                                 // END;
+                                 //... ML CZ 11.09.12
+                               END;
+                                }
+      { 1117300082;2 ;Action    ;
+                      Name=Update Reductions;
+                      CaptionML=[DEU=Akt&ualisiere Brutto-Preisabschriften;
+                                 ENU=&Update Gr. Sales Price Reductions];
+                      Visible=False;
+                      Enabled=False;
+                      Image=UpdateUnitCost;
+                      OnAction=VAR
+                                 ControllingMatrix_LTT@1117300005 : TEMPORARY Record 5407606;
+                                 GrossSalesPriceRedLine_LT@1117300001 : Record 5079252;
+                                 ControllingMatrixMgt_LC@1117300000 : Codeunit 5079237;
+                                 DialogMgt_LC@1117300003 : Codeunit 5232540;
+                                 MatrixEntryNo_L@1117300002 : Integer;
+                                 Text001_L@1117300004 : TextConst 'DEU=Aktualisiere;ENU=Update';
+                               BEGIN
+                                 ControllingMatrixMgt_LC.UpdateGrSalesPriceReductions(Rec)
+                               END;
+                                }
+      { 1117300088;2 ;Action    ;
+                      CaptionML=[DEU=&Brutto-Preis-Abschriften öffnen;
+                                 ENU=&Open Gr. Sales Price Reduction List];
+                      RunObject=Page 5079251;
+                      Visible=false;
+                      Image=Discount }
+      { 1117300087;2 ;Action    ;
+                      CaptionML=[DEU=&Artikelumschichtungen öffnen;
+                                 ENU=&Open Item Restack List];
+                      RunObject=Page 55384;
+                      Visible=false;
+                      Image=Shipment }
+      { 1117300083;  ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300084;1 ;ActionGroup;
+                      Visible=false }
+      { 1117300085;2 ;Action    ;
+                      CaptionML=[DEU=&Brutto-Preis-Abschriften öffnen;
+                                 ENU=&Open Gr. Sales Price Reduction List];
+                      RunObject=Page 5079251;
+                      Visible=false }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300102;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300113;2;Field  ;
+                CaptionML=[DEU=Verdichtungsart;
+                           ENU=Compression Type];
+                SourceExpr=InSeasonControllingMatrix_GT."Compression Type";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::CompressionType);
+                             UpdateColumnsVisible;
+                           END;
+                            }
+
+    { 1117300032;2;Field  ;
+                CaptionML=[DEU=Abgewählte Artikel (J/N);
+                           ENU=Ignored Items (Yes/No)];
+                SourceExpr=InSeasonControllingMatrix_GT."Show Ignored Items";
+                Visible=false }
+
+    { 1117300076;2;Field  ;
+                Name=SeasonTypeFilter_G;
+                CaptionML=[DEU=Saisonkennzeichenfilter;
+                           ENU=Saison Type];
+                SourceExpr=InSeasonControllingMatrix_GT."Season Type Filter";
+                Visible=false;
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::SeasonType);
+                           END;
+                            }
+
+    { 1117300091;2;Field  ;
+                Name=ReducedFilter_G;
+                CaptionML=[DEU=Reduzierungsfilter;
+                           ENU=Reduced Filter];
+                OptionCaptionML=[DEU=Alle Artikel,Reduziert,Nicht Reduziert;
+                                 ENU=All Items,Reduced,Not Reduced];
+                SourceExpr=InSeasonControllingMatrix_GT."Reduced Filter";
+                Visible=false;
+                OnValidate=BEGIN
+                             SETRANGE(Reduced);
+                             CASE InSeasonControllingMatrix_GT."Reduced Filter" OF
+                               InSeasonControllingMatrix_GT."Reduced Filter"::Reduced: SETRANGE(Reduced,TRUE);
+                               InSeasonControllingMatrix_GT."Reduced Filter"::"Not Reduced": SETRANGE(Reduced,FALSE);
+                             END;
+
+                             UpdateReductionAmount;
+
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                            }
+
+    { 5079201;2;Group     ;
+                GroupType=Group }
+
+    { 1117300069;3;Field  ;
+                CaptionML=[DEU=Artikelkategoriefilter;
+                           ENU=Item Category Filter];
+                SourceExpr=InSeasonControllingMatrix_GT."Item Category Filter";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::ItemCategory);
+                           END;
+
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(0,ItemCategory_GT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(InSeasonControllingMatrix_GT."Item Category Filter",'..') <> 0) OR
+                                (STRPOS(InSeasonControllingMatrix_GT."Item Category Filter",'|') <> 0) OR
+                                (STRPOS(InSeasonControllingMatrix_GT."Item Category Filter",'&') <> 0)
+                             THEN
+                               InSeasonControllingMatrix_GT."Item Category Filter":= InSeasonControllingMatrix_GT."Item Category Filter"+ ItemCategory_GT.Code
+                             ELSE
+                               InSeasonControllingMatrix_GT."Item Category Filter":= ItemCategory_GT.Code;
+
+                             GOnAfterValidate(VarType_G::ItemCategory);
+                           END;
+                         END;
+                          }
+
+    { 1117300067;3;Field  ;
+                CaptionML=[DEU=Artikelfilter;
+                           ENU=Item Filter];
+                SourceExpr=InSeasonControllingMatrix_GT."Item No. Filter";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::ItemNo);
+                           END;
+
+                OnLookup=BEGIN
+                           IF InSeasonControllingMatrix_GT."Item Category Filter" <> '' THEN BEGIN
+                             Item_GT.RESET;
+                             Item_GT.SETFILTER("Item Category Code",InSeasonControllingMatrix_GT."Item Category Filter");
+                           END ELSE
+                             Item_GT.RESET;
+
+                           IF PAGE.RUNMODAL(0,Item_GT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(InSeasonControllingMatrix_GT."Item No. Filter",'..') <> 0) OR
+                                (STRPOS(InSeasonControllingMatrix_GT."Item No. Filter",'|') <> 0) OR
+                                (STRPOS(InSeasonControllingMatrix_GT."Item No. Filter",'&') <> 0)
+                             THEN
+                               InSeasonControllingMatrix_GT."Item No. Filter":= InSeasonControllingMatrix_GT."Item No. Filter" + Item_GT."No."
+                             ELSE
+                               InSeasonControllingMatrix_GT."Item No. Filter":= Item_GT."No.";
+
+                             GOnAfterValidate(VarType_G::ItemNo);
+                           END;
+                         END;
+                          }
+
+    { 1117300029;3;Field  ;
+                CaptionML=[DEU=Farbfilter;
+                           ENU=Colour Filter];
+                SourceExpr=InSeasonControllingMatrix_GT."Colour Filter";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::Colour);
+                           END;
+
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(0,Colours_GT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(InSeasonControllingMatrix_GT."Colour Filter",'..') <> 0) OR
+                                (STRPOS(InSeasonControllingMatrix_GT."Colour Filter",'|') <> 0) OR
+                                (STRPOS(InSeasonControllingMatrix_GT."Colour Filter",'&') <> 0)
+                             THEN
+                               InSeasonControllingMatrix_GT."Colour Filter":= InSeasonControllingMatrix_GT."Colour Filter"+ Colours_GT.Code
+                             ELSE
+                               InSeasonControllingMatrix_GT."Colour Filter":= Colours_GT.Code;
+
+                             GOnAfterValidate(VarType_G::Colour);
+                           END;
+                         END;
+                          }
+
+    { 1117300028;3;Field  ;
+                CaptionML=[DEU=Saisonfilter;
+                           ENU=Season Filter];
+                SourceExpr=InSeasonControllingMatrix_GT."Season Filter";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::Season);
+                           END;
+
+                OnLookup=BEGIN
+                           Season_GT.FILTERGROUP(2);
+
+                           Season_GT.FILTERGROUP(0);
+                           IF PAGE.RUNMODAL(0,Season_GT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(SeasonFilter_G,'..') <> 0) OR
+                                (STRPOS(SeasonFilter_G,'|') <> 0) OR
+                                (STRPOS(SeasonFilter_G,'&') <> 0)
+                             THEN
+                               SeasonFilter_G := SeasonFilter_G + Season_GT.Code
+                             ELSE
+                               SeasonFilter_G := Season_GT.Code;
+                             GOnAfterValidate(VarType_G::Season);
+                           END;
+                         END;
+                          }
+
+    { 1117300010;3;Field  ;
+                CaptionML=[DEU=Kreditorenfilter;
+                           ENU=Vendor Filter];
+                SourceExpr=InSeasonControllingMatrix_GT."Vendor Filter";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::Vendor);
+                           END;
+
+                OnLookup=BEGIN
+                           IF PAGE.RUNMODAL(0,Vendor_GT) = ACTION::LookupOK THEN BEGIN
+                             IF (STRPOS(VendorFilter_G,'..') <> 0) OR
+                                (STRPOS(VendorFilter_G,'|') <> 0) OR
+                                (STRPOS(VendorFilter_G,'&') <> 0)
+                             THEN
+                               VendorFilter_G := VendorFilter_G + Vendor_GT."No."
+                             ELSE
+                               VendorFilter_G := Vendor_GT."No.";
+                             GOnAfterValidate(VarType_G::Vendor);
+                           END;
+                         END;
+                          }
+
+    { 1117300008;3;Field  ;
+                Name=LocationFilter;
+                CaptionML=DEU=Lagerortfilter;
+                SourceExpr=InSeasonControllingMatrix_GT."Location Filter";
+                OnValidate=BEGIN
+                             GOnAfterValidate(VarType_G::Location);
+                           END;
+
+                OnLookup=BEGIN
+                           CLEAR(LocationList_GP);
+                           IF LocationList_GP.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                             InSeasonControllingMatrix_GT."Location Filter":= LocationList_GP.GetSelectionFilter;
+                             GOnAfterValidate(VarType_G::Location);
+                           END;
+                         END;
+                          }
+
+    { 1117300006;3;Field  ;
+                Name=OnlyWithInventory;
+                CaptionML=DEU=Nur Artikel mit Bestand;
+                SourceExpr=InSeasonControllingMatrix_GT."Only With Inventory" }
+
+    { 1117300092;3;Field  ;
+                Name=ReductionSum_G;
+                CaptionML=[DEU=offene Reduzierungssumme;
+                           ENU=Open Reduction Amount];
+                SourceExpr=InSeasonControllingMatrix_GT."Total Reduction Amount";
+                Visible=false;
+                Editable=false }
+
+    { 1117300024;3;Field  ;
+                CaptionML=[DEU=Handelsspanne aufgelaufen;
+                           ENU=Gross Margin Cummulated];
+                SourceExpr=InSeasonControllingMatrix_GT."Gross Sales Profit Cumulative";
+                Visible=false }
+
+    { 1117300000;1;Group  ;
+                CaptionML=DEU=Zeilen;
+                GroupType=Repeater }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Main Waregroup" }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Item Category Code";
+                Editable=FALSE }
+
+    { 1117300064;2;Field  ;
+                SourceExpr="Last Order No." }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Item No." }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="No. 2";
+                Visible=false }
+
+    { 1117300061;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Vendor No.";
+                Visible=false;
+                Editable=FALSE }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="Vendor Name" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Vendor Country/Region Code" }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Vendor Item No.";
+                Visible=false;
+                Editable=FALSE }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Vendor Item Description";
+                Visible=false;
+                Editable=FALSE }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Colour Code" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Colour Text" }
+
+    { 1117300052;2;Field  ;
+                SourceExpr=Brand }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="Season Code";
+                Editable=FALSE }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Season Type";
+                Visible=false }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="From Date" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="To Date" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Total Stock Turnover" }
+
+    { 1117300041;2;Field  ;
+                BlankZero=Yes;
+                SourceExpr="Total Sales Rate";
+                Editable=FALSE }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Total Sales Quantity";
+                OnDrillDown=BEGIN
+                              DrillDownMovement(Rec,FIELDNO("Total Sales Quantity"));
+                            END;
+                             }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Purchase Amount Sales (LCY)";
+                Visible=FALSE }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Sales Amount (LCY)";
+                Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Sales Qty. Curr. Calendar Week";
+                CaptionClass=WeekCaption_G[100] }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Sales Qty. Last Calendar Week";
+                CaptionClass=WeekCaption_G[1] }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="2Sales Qty. Last Calendar Week";
+                CaptionClass=WeekCaption_G[2] }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="3Sales Qty. Last Calendar Week";
+                CaptionClass=WeekCaption_G[3] }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="4Sales Qty. Last Calendar Week";
+                CaptionClass=WeekCaption_G[4] }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Warehouse Ending Iventory" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Branch Ending Inventory" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Item Runtime Since" }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="First Gross Sales Price";
+                Editable=False }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Current Gr. Sales Price" }
+
+    { 1117300079;2;Field  ;
+                SourceExpr="Av. Gr. SalesPr. (all colours)" }
+
+    { 1117300019;2;Field  ;
+                SourceExpr="New Gr. Sales Price";
+                Editable=NOT NewGrSalesPriceEdit_G;
+                OnValidate=VAR
+                             ControllingMatrix_LTT@1117300000 : TEMPORARY Record 5407606;
+                             GrossSalesPriceRedLine_LT@1117300001 : Record 5079252;
+                             SetRecModified_L@1117300002 : Boolean;
+                           BEGIN
+                             IF (NOT CollectGrossSalesPrices_G) AND ("New Gr. Sales Price" <> xRec."New Gr. Sales Price") THEN BEGIN
+                               IF ("Gr. Sales Price Red Doc. No." <> '') AND ("Gr. Sales Price Red Line No." <> 0) THEN BEGIN
+                                 CLEAR(ControllingMatrix_LTT);
+                                 ControllingMatrix_LTT.INIT;
+                                 ControllingMatrix_LTT.TRANSFERFIELDS(Rec);
+                                 CLEAR(ControllingMatrixMgt_GC);
+                                 ControllingMatrixMgt_GC.UpdateGrSalesPriceRedLine(ControllingMatrix_LTT,GrossSalesPriceRedLine_LT,FALSE);
+                                 "New Gr. Sales Price" := ControllingMatrix_LTT."New Gr. Sales Price";
+                                 SetRecModified_L := FALSE;
+                               END ELSE BEGIN
+                                 SetRecModified_L := TRUE;
+                               END;
+
+                               "Record Modified" := SetRecModified_L;
+                               IF NOT EntriesModified_G THEN
+                                 EntriesModified_G := TRUE;
+
+                               ReductionSum_G := ReductionSum_G - "Total Reduction Amount";
+                               IF "New Gr. Sales Price" <> 0 THEN
+                                 "Total Reduction Amount" := "Total Ending Inventory" * ("Current Gr. Sales Price" - "New Gr. Sales Price")
+                               ELSE IF "New Gr. Sales Price" = 0 THEN
+                                 "Total Reduction Amount" := 0;
+                               ReductionSum_G := ReductionSum_G + "Total Reduction Amount";
+                             END;
+                           END;
+                            }
+
+    { 1117300017;2;Field  ;
+                DecimalPlaces=1:1;
+                SourceExpr="Current Rest Range in Weeks";
+                Editable=FALSE }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Last Receipt Date" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Last Receipt Quantity" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Exp. Shipment Cur. Month";
+                CaptionClass=MonthCaption_G[1] }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Exp. Shipment Next Month";
+                CaptionClass=MonthCaption_G[2] }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Exp. Shipment o.t.n. Month";
+                CaptionClass=MonthCaption_G[3] }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Exp. Shipment Foll. Month";
+                CaptionClass=MonthCaption_G[4] }
+
+    { 1117300089;2;Field  ;
+                SourceExpr="Total Reduction Amount";
+                Editable=false;
+                OnValidate=BEGIN
+                             IF xRec."Total Reduction Amount" <> "Total Reduction Amount" THEN
+                               ReductionSum_G := ReductionSum_G - xRec."Total Reduction Amount" + "Total Reduction Amount";
+                           END;
+                            }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Reference Price" }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Last Reduction Date" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Gross Sales Profit %" }
+
+    { 1117300104;1;Field  ;
+                CaptionML=[DEU=Zeilen errichtet;
+                           ENU=Lines Created];
+                SourceExpr=Created_G;
+                Editable=FALSE }
+
+    { 1117300002;;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300004;1;Part   ;
+                SubPageLink=No.=FIELD(Item No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 1117300022;1;Part   ;
+                Name=InSeasonSubpage;
+                SubPageLink=Entry No.=FIELD(Entry No.);
+                PagePartID=Page5232688;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      ItemCategory_GT@1117300014 : Record 5722;
+      Item_GT@1119402001 : Record 27;
+      Colours_GT@1119402002 : Record 5079215;
+      Season_GT@5079201 : Record 5079230;
+      Vendor_GT@5079202 : Record 23;
+      TempBlob_GTT@1117300019 : TEMPORARY Record 99008535;
+      InSeasonControllingMatrix_GT@5079200 : Record 5407606;
+      ControllingMatrixMgt_GC@1117300006 : Codeunit 5079237;
+      SizeRunFilter_G@1117300004 : Code[250];
+      SeasonFilter_G@1117300020 : Code[250];
+      VendorFilter_G@1119402005 : Code[250];
+      SizeCaption@1117300007 : ARRAY [30] OF Code[20];
+      Text001_G@1117300009 : TextConst 'DEU=Die Verdichtungsart hat sich geändert. Die Daten müssen neu berechnet werden.\\Fortfahren und Daten neu berechnen?;ENU=The compression type has been changed. The data has to recalculated.\\Continue and recalculate data?';
+      Created_G@1117300010 : Boolean;
+      Text002_G@1117300011 : TextConst 'DEU=Die Filterkriterien haben sich geändert. Die Daten müssen neu berechnet werden.\\Fortfahren und Daten neu berechnen?';
+      Text003_G@1117300013 : TextConst 'DEU=Die Ansicht hat sich geändert. Die Daten müssen neu berechnet werden.\\Fortfahren und Daten neu berechnen?';
+      PicPathName_G@1117300015 : Text[260];
+      xItemNo_G@1117300017 : Code[20];
+      ShowJpg_G@1119402004 : Boolean;
+      AverageInventory_G@1117300024 : Decimal;
+      YearVisible@19020357 : Boolean INDATASET;
+      "Calendar WeekVisible"@19009872 : Boolean INDATASET;
+      "Weekly Stock TurnoverVisible"@19009327 : Boolean INDATASET;
+      "Weekly Sales RateVisible"@19049624 : Boolean INDATASET;
+      "Cumulated Sales Qty.Visible"@19051983 : Boolean INDATASET;
+      "Branch Ending InventoryVisible"@19022414 : Boolean INDATASET;
+      NoofBrancheswithInventoryVisib@19079258 : Boolean INDATASET;
+      "Item Runtime SinceVisible"@19003661 : Boolean INDATASET;
+      "Ignore ItemVisible"@19024402 : Boolean INDATASET;
+      SalesQtyLastCalendarWeekVisibl@19054924 : Boolean INDATASET;
+      "Item No.Visible"@19079144 : Boolean INDATASET;
+      "No. 2Visible"@19048479 : Boolean INDATASET;
+      "Colour CodeVisible"@19056852 : Boolean INDATASET;
+      "Colour TextVisible"@19029225 : Boolean INDATASET;
+      "First Receipt DateVisible"@19079446 : Boolean INDATASET;
+      "First Gross Sales PriceVisible"@19041367 : Boolean INDATASET;
+      "First Reduction DateVisible"@19010764 : Boolean INDATASET;
+      GrSalesPrafterfirstRedVisible@19066239 : Boolean INDATASET;
+      "Second Reduction DateVisible"@19010016 : Boolean INDATASET;
+      GrSalesPraftersecRedVisible@19029045 : Boolean INDATASET;
+      "Total Sales QuantityVisible"@19008766 : Boolean INDATASET;
+      TotalStartingInventoryVisible@19062179 : Boolean INDATASET;
+      "Total Ending InventoryVisible"@19043016 : Boolean INDATASET;
+      RestackedVisible@19078283 : Boolean INDATASET;
+      OrderedVisible@19045111 : Boolean INDATASET;
+      ReducedVisible@19048153 : Boolean INDATASET;
+      NOSVisible@19070967 : Boolean INDATASET;
+      "Current Gr. Sales PriceVisible"@19054887 : Boolean INDATASET;
+      "Realized CalculationVisible"@19041318 : Boolean INDATASET;
+      "Ignore ItemEditable"@19024674 : Boolean INDATASET;
+      "###ML####"@1117300018 : Integer;
+      WeekCaption_G@1117300022 : ARRAY [100] OF Text;
+      TotalReduction_G@1117300023 : Decimal;
+      MonthCaption_G@1117300025 : ARRAY [4] OF Text;
+      EntryNo_G@1117300026 : Integer;
+      VarType_G@1117300027 : 'ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType,Location';
+      NewGrSalesPriceEdit_G@1117300028 : Boolean;
+      PurchaseAreaFilter_G@1117300029 : Code[250];
+      CollectGrossSalesPrices_G@1117300033 : Boolean;
+      ReductionSum_G@1117300005 : Decimal;
+      EntriesModified_G@1117300035 : Boolean;
+      LocationList_GP@1117300038 : Page 15;
+      GrossSalesProfitCumulative_G@1117300039 : Boolean;
+
+    LOCAL PROCEDURE CallMatrixCreation@1119402001();
+    BEGIN
+      CLEAR(ControllingMatrixMgt_GC);
+      CopyFiltersFromPage;
+      CopyValuesToRec;
+      Created_G := ControllingMatrixMgt_GC.CreateMatrix(Rec);
+
+      EntriesModified_G := FALSE;
+      RESET;
+      UpdateReductionAmount;
+
+
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE UpdateColumnsVisible@1117300010();
+    BEGIN
+      EXIT;
+
+      IF InSeasonControllingMatrix_GT.Summary THEN BEGIN
+        YearVisible := FALSE;
+        "Calendar WeekVisible" := FALSE;
+        "Weekly Stock TurnoverVisible" := FALSE;
+        "Weekly Sales RateVisible" := FALSE;
+        "Cumulated Sales Qty.Visible" := FALSE;
+        "Branch Ending InventoryVisible" := FALSE;
+        NoofBrancheswithInventoryVisib := FALSE;
+        "Item Runtime SinceVisible" := TRUE;
+        "Ignore ItemVisible" := TRUE;
+        "Ignore ItemEditable" := TRUE;
+        SalesQtyLastCalendarWeekVisibl := TRUE;
+      END ELSE BEGIN
+        YearVisible := TRUE;
+        "Calendar WeekVisible" := TRUE;
+        "Weekly Stock TurnoverVisible" := TRUE;
+        "Weekly Sales RateVisible" := TRUE;
+        "Cumulated Sales Qty.Visible" := TRUE;
+        "Branch Ending InventoryVisible" := TRUE;
+        NoofBrancheswithInventoryVisib := TRUE;
+        "Item Runtime SinceVisible" := FALSE;
+        "Ignore ItemVisible" := FALSE;
+        "Ignore ItemEditable" := FALSE;
+        SalesQtyLastCalendarWeekVisibl := FALSE;
+      END;
+
+      CASE  InSeasonControllingMatrix_GT."Compression Type" OF
+        InSeasonControllingMatrix_GT."Compression Type"::"Item Category":
+          BEGIN
+            "Item No.Visible" := FALSE;
+            "No. 2Visible" := FALSE;
+            "Colour CodeVisible" := FALSE;
+            "Colour TextVisible" := FALSE;
+            "Item Runtime SinceVisible" := FALSE;
+            "First Receipt DateVisible" := FALSE;
+            "First Gross Sales PriceVisible" := FALSE;
+            "First Reduction DateVisible" := FALSE;
+            GrSalesPrafterfirstRedVisible := FALSE;
+            "Second Reduction DateVisible" := FALSE;
+            GrSalesPraftersecRedVisible := FALSE;
+            NoofBrancheswithInventoryVisib := FALSE;
+            "Ignore ItemVisible" := FALSE;
+            "Ignore ItemEditable" := FALSE;
+            "Total Sales QuantityVisible" := TRUE;
+            TotalStartingInventoryVisible := TRUE;
+            "Total Ending InventoryVisible" := TRUE;
+            RestackedVisible := FALSE;
+            OrderedVisible := FALSE;
+            ReducedVisible := FALSE;
+            NOSVisible := FALSE;
+          END;
+        InSeasonControllingMatrix_GT."Compression Type"::Item:
+          BEGIN
+            "Item No.Visible" := TRUE;
+            "Colour CodeVisible" := FALSE;
+            "Colour TextVisible" := FALSE;
+            "First Receipt DateVisible" := TRUE;
+            "First Gross Sales PriceVisible" := FALSE;
+            "First Reduction DateVisible" := TRUE;
+            GrSalesPrafterfirstRedVisible := FALSE;
+            "Second Reduction DateVisible" := TRUE;
+            GrSalesPraftersecRedVisible := FALSE;
+            NoofBrancheswithInventoryVisib := FALSE;
+            "Total Sales QuantityVisible" := TRUE;
+            TotalStartingInventoryVisible := TRUE;
+            "Total Ending InventoryVisible" := TRUE;
+            RestackedVisible := TRUE;
+            OrderedVisible := TRUE;
+            ReducedVisible := TRUE;
+            NOSVisible := TRUE;
+            "Current Gr. Sales PriceVisible" := FALSE;
+            "Realized CalculationVisible" := FALSE;
+          END;
+        InSeasonControllingMatrix_GT."Compression Type"::"Item Colour":
+          BEGIN
+            "Item No.Visible" := TRUE;
+            "Colour CodeVisible" := TRUE;
+            "Colour TextVisible" := TRUE;
+            "First Receipt DateVisible" := TRUE;
+            "First Gross Sales PriceVisible" := TRUE;
+            "First Reduction DateVisible" := TRUE;
+            GrSalesPrafterfirstRedVisible := TRUE;
+            "Second Reduction DateVisible" := TRUE;
+            GrSalesPraftersecRedVisible := TRUE;
+            "Total Sales QuantityVisible" := TRUE;
+            TotalStartingInventoryVisible := TRUE;
+            "Total Ending InventoryVisible" := TRUE;
+            RestackedVisible := TRUE;
+            OrderedVisible := TRUE;
+            ReducedVisible := TRUE;
+            NOSVisible := TRUE;
+            "Current Gr. Sales PriceVisible" := TRUE;
+            "Realized CalculationVisible" := TRUE;
+          END;
+      END;
+    END;
+
+    PROCEDURE DrillDownMovement@1119402000(VAR ControllingMatrix_PT@1119402000 : Record 5407606;FieldNo_P@1119402003 : Integer);
+    VAR
+      ItemLedgerEntry_LT@1119402001 : Record 32;
+      ItemVariant_LT@1119402002 : Record 5401;
+    BEGIN
+      IF ControllingMatrix_PT."Line Type" IN [ControllingMatrix_PT."Line Type"::Spaceline,
+                                              ControllingMatrix_PT."Line Type"::Size]
+      THEN
+        EXIT;
+
+      CASE InSeasonControllingMatrix_GT."Compression Type"OF
+        InSeasonControllingMatrix_GT."Compression Type"::"Item Category":
+          BEGIN
+            ItemLedgerEntry_LT.SETCURRENTKEY("Item Category Code","Entry Type");
+            ItemLedgerEntry_LT.SETRANGE("Item Category Code",ControllingMatrix_PT."Item Category Code");
+            IF FieldNo_P <> ControllingMatrix_PT.FIELDNO("Total Sales Quantity") THEN
+              ItemLedgerEntry_LT.SETFILTER("Posting Date",'..%1',ControllingMatrix_PT."To Date")
+            ELSE
+              ItemLedgerEntry_LT.SETRANGE("Posting Date",ControllingMatrix_PT."From Date",ControllingMatrix_PT."To Date");
+            IF (FieldNo_P = ControllingMatrix_PT.FIELDNO("Cumulated Sales Qty.")) OR
+               (FieldNo_P = ControllingMatrix_PT.FIELDNO("Total Sales Quantity"))
+            THEN
+              ItemLedgerEntry_LT.SETRANGE("Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          END;
+        InSeasonControllingMatrix_GT."Compression Type"::Item:
+          BEGIN
+            ItemLedgerEntry_LT.SETCURRENTKEY("Item No.","Posting Date");
+            ItemLedgerEntry_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
+            IF FieldNo_P <> ControllingMatrix_PT.FIELDNO("Total Sales Quantity") THEN
+              ItemLedgerEntry_LT.SETFILTER("Posting Date",'..%1',ControllingMatrix_PT."To Date")
+            ELSE
+              ItemLedgerEntry_LT.SETRANGE("Posting Date",ControllingMatrix_PT."From Date",ControllingMatrix_PT."To Date");
+            IF (FieldNo_P = ControllingMatrix_PT.FIELDNO("Cumulated Sales Qty.")) OR
+               (FieldNo_P = ControllingMatrix_PT.FIELDNO("Total Sales Quantity"))
+            THEN
+              ItemLedgerEntry_LT.SETRANGE("Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          END;
+        InSeasonControllingMatrix_GT."Compression Type"::"Item Colour":
+          BEGIN
+            ItemLedgerEntry_LT.SETCURRENTKEY("Item No.","Posting Date");
+            ItemLedgerEntry_LT.SETRANGE("Item No.",ControllingMatrix_PT."Item No.");
+            ItemLedgerEntry_LT.SETRANGE(Colour,ControllingMatrix_PT."Colour Code");
+            IF FieldNo_P <> ControllingMatrix_PT.FIELDNO("Total Sales Quantity") THEN
+              ItemLedgerEntry_LT.SETFILTER("Posting Date",'..%1',ControllingMatrix_PT."To Date")
+            ELSE
+              ItemLedgerEntry_LT.SETRANGE("Posting Date",ControllingMatrix_PT."From Date",ControllingMatrix_PT."To Date");
+            IF (FieldNo_P = ControllingMatrix_PT.FIELDNO("Cumulated Sales Qty.")) OR
+               (FieldNo_P = ControllingMatrix_PT.FIELDNO("Total Sales Quantity"))
+            THEN
+              ItemLedgerEntry_LT.SETRANGE("Entry Type",ItemLedgerEntry_LT."Entry Type"::Sale);
+          END;
+      END;
+
+      PAGE.RUNMODAL(0,ItemLedgerEntry_LT);
+    END;
+
+    PROCEDURE GetCurrentSeason@1117300001() : Code[10];
+    VAR
+      Season_LT@1117300000 : Record 5079230;
+    BEGIN
+      Season_LT.RESET;
+      Season_LT.SETFILTER("Starting Date",'<=%1',WORKDATE);
+      Season_LT.SETFILTER("End Date",'>=%1',WORKDATE);
+      IF Season_LT.FINDFIRST THEN
+        EXIT(Season_LT.Code);
+    END;
+
+    LOCAL PROCEDURE IgnoreItemOnAfterValidate@19060189();
+    BEGIN
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    LOCAL PROCEDURE IgnoreItemOnPush@19017053();
+    BEGIN
+      VALIDATE("Ignore Item",NOT "Ignore Item");
+      MODIFY;
+    END;
+
+    PROCEDURE "###ML###"@1117300002();
+    BEGIN
+    END;
+
+    PROCEDURE ShowWeekNosAndMonthCaption@1117300003();
+    VAR
+      Text001_L@1117300000 : TextConst 'DEU=KW;ENU=CW';
+      Text002_L@1117300001 : TextConst 'DEU=Folgemonate;ENU=Following Months';
+    BEGIN
+
+      CLEAR(WeekCaption_G);
+      WeekCaption_G[100] := '11,' + '' + ',' + '0' + ',' + Text001_L + FORMAT(DATE2DWY(CALCDATE('<0W>',WORKDATE),2)); //Current
+      WeekCaption_G[1] := '11,' + '' + ',' + '1' + ',' + Text001_L + FORMAT(DATE2DWY(CALCDATE('<-1W>',WORKDATE),2));
+      WeekCaption_G[2] := '11,' + '' + ',' + '2' + ',' + Text001_L + FORMAT(DATE2DWY(CALCDATE('<-2W>',WORKDATE),2));
+      WeekCaption_G[3] := '11,' + '' + ',' + '3' + ',' + Text001_L + FORMAT(DATE2DWY(CALCDATE('<-3W>',WORKDATE),2));
+      WeekCaption_G[4] := '11,' + '' + ',' + '4' + ',' + Text001_L + FORMAT(DATE2DWY(CALCDATE('<-4W>',WORKDATE),2));
+
+      MonthCaption_G[1] := '11,' + '' + ',' + '1' + ',' + GetCurrMonthCaption(CALCDATE('<CM>',WORKDATE));
+      MonthCaption_G[2] := '11,' + '' + ',' + '2' + ',' + GetCurrMonthCaption(CALCDATE('<+1M>',WORKDATE));
+      MonthCaption_G[3] := '11,' + '' + ',' + '3' + ',' + GetCurrMonthCaption(CALCDATE('<+2M>',WORKDATE));
+      MonthCaption_G[4] := '11,' + '' + ',' + '3' + ',' + Text002_L;
+    END;
+
+    PROCEDURE GetCurrMonthCaption@1117300008(Date_L@1117300000 : Date) : Text;
+    VAR
+      Text001_L@1117300001 : TextConst 'DEU=Januar;ENU=January';
+      Text002_L@1117300002 : TextConst 'DEU=Februar;ENU=February';
+      Text003_L@1117300003 : TextConst 'DEU=März;ENU=March';
+      Text004_L@1117300004 : TextConst 'DEU=April;ENU=April';
+      Text005_L@1117300005 : TextConst 'DEU=Mai;ENU=May';
+      Text006_L@1117300006 : TextConst 'DEU=Juni;ENU=June';
+      Text007_L@1117300007 : TextConst 'DEU=Juli;ENU=July';
+      Text008_L@1117300008 : TextConst 'DEU=August;ENU=August';
+      Text009_L@1117300009 : TextConst 'DEU=September;ENU=September';
+      Text010_L@1117300010 : TextConst 'DEU=Oktober;ENU=October';
+      Text011_L@1117300011 : TextConst 'DEU=November;ENU=November';
+      Text012_L@1117300012 : TextConst 'DEU=Dezember;ENU=December';
+    BEGIN
+      CASE DATE2DMY(Date_L,2) OF
+        1: EXIT(Text001_L);
+        2: EXIT(Text002_L);
+        3: EXIT(Text003_L);
+        4: EXIT(Text004_L);
+        5: EXIT(Text005_L);
+        6: EXIT(Text006_L);
+        7: EXIT(Text007_L);
+        8: EXIT(Text008_L);
+        9: EXIT(Text009_L);
+        10: EXIT(Text010_L);
+        11: EXIT(Text011_L);
+        12: EXIT(Text012_L);
+      END;
+    END;
+
+    PROCEDURE SetCurrRec@1117300004();
+    BEGIN
+      RESET;
+      SETFILTER("Entry No.",'%1',EntryNo_G);
+      IF FIND THEN;
+    END;
+
+    PROCEDURE GOnAfterValidate@1117300011(VarType_L@1117300000 : 'ItemNo,Colour,CompressionType,Summary,Season,Vendor,ItemCategory,PurchaseArea,SeasonType');
+    VAR
+      ConfirmBoolean_L@1117300001 : Boolean;
+    BEGIN
+      CLEAR(ConfirmBoolean_L);
+      CASE VarType_L OF
+        VarType_L::CompressionType:
+          BEGIN
+            ConfirmBoolean_L := Created_G;
+          END;
+      ELSE
+        ConfirmBoolean_L := Created_G;
+      END;
+
+      IF ConfirmBoolean_L THEN BEGIN
+        IF CONFIRM(Text002_G,FALSE) THEN BEGIN
+          CLEAR(ControllingMatrixMgt_GC);
+
+          CallMatrixCreation;
+          //STATT:
+          {
+          IF Created_G THEN
+            SaveRecords;
+
+          Created_G := ControllingMatrixMgt_GC.CreateMatrix(Rec);
+
+          EntriesModified_G := FALSE;
+          RESET;
+          UpdateReductionAmount;
+
+          CurrPage.UPDATE(FALSE);
+          }
+        END;
+      END;
+    END;
+
+    PROCEDURE UpdateReductionAmount@1117300040();
+    BEGIN
+      CLEAR(ReductionSum_G);
+      IF NOT ISEMPTY THEN
+        CALCSUMS("Total Reduction Amount");
+      ReductionSum_G := "Total Reduction Amount";
+    END;
+
+    PROCEDURE SaveRecords@1117300005() : Boolean;
+    VAR
+      Text001_L@1117300003 : TextConst 'DEU=Es existieren Datensätze, mit geänderten Werten für %1. Wollen Sie die geänderten Werte in Bruttopreisabschriften übernehmen?';
+      InSeasonControllingMatrix_LTT@1117300001 : Record 5407606;
+      InSeasonControllingMgt_LC@1117300000 : Codeunit 5079237;
+    BEGIN
+      IF EntriesModified_G THEN BEGIN
+        RESET;
+        SETRANGE("Record Modified",TRUE);
+        SETFILTER("New Gr. Sales Price",'>%1',0);
+        IF FIND('-') THEN BEGIN
+          IF CONFIRM(STRSUBSTNO(Text001_L,FIELDCAPTION("New Gr. Sales Price")),FALSE) THEN BEGIN
+            REPEAT
+              CLEAR(InSeasonControllingMgt_LC);
+              CLEAR(InSeasonControllingMatrix_LTT);
+              InSeasonControllingMatrix_LTT.RESET;
+              InSeasonControllingMatrix_LTT.DELETEALL;
+              InSeasonControllingMatrix_LTT.INIT;
+              InSeasonControllingMatrix_LTT.TRANSFERFIELDS(Rec);
+              InSeasonControllingMatrix_LTT.INSERT;
+              InSeasonControllingMgt_LC.CallCreateReduction(InSeasonControllingMatrix_LTT,InSeasonControllingMatrix_GT."Compression Type",TRUE);
+            UNTIL NEXT = 0;
+          END;
+          EntriesModified_G := FALSE;
+        END;
+        EXIT(TRUE);
+      END ELSE
+        EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE "###new###"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CopyFiltersFromPage@5079203();
+    BEGIN
+      SetFlowFilters(FIELDNO("Item No. Filter"),InSeasonControllingMatrix_GT."Item No. Filter");
+      SetFlowFilters(FIELDNO("Item Category Filter"),InSeasonControllingMatrix_GT."Item Category Filter");
+      SetFlowFilters(FIELDNO("Colour Filter"),InSeasonControllingMatrix_GT."Colour Filter");
+      SetFlowFilters(FIELDNO("Season Filter"),InSeasonControllingMatrix_GT."Season Filter");
+      SetFlowFilters(FIELDNO("Vendor Filter"),InSeasonControllingMatrix_GT."Vendor Filter");
+      SetFlowFilters(FIELDNO("Location Filter"),InSeasonControllingMatrix_GT."Location Filter");
+    END;
+
+    LOCAL PROCEDURE CopyValuesToRec@5079202();
+    BEGIN
+
+      "Compression Type"                      := InSeasonControllingMatrix_GT."Compression Type";
+      "Show Ignored Items"                    := InSeasonControllingMatrix_GT."Show Ignored Items";
+      "Season Type Filter"                    := InSeasonControllingMatrix_GT."Season Type Filter";
+      "Reduced Filter"                        := InSeasonControllingMatrix_GT."Reduced Filter";
+      "Only With Inventory"                   := InSeasonControllingMatrix_GT."Only With Inventory";
+      "Reduction Sum"                         := InSeasonControllingMatrix_GT."Reduction Sum";
+      "Gross Sales Profit Cumulative"         := InSeasonControllingMatrix_GT."Gross Sales Profit Cumulative";
+      Summary                                 := InSeasonControllingMatrix_GT.Summary;
+    END;
+
+    LOCAL PROCEDURE SetFlowFilters@5079201(FieldNo_P@5079201 : Integer;FilterText_P@5079200 : Text);
+    VAR
+      RecRef_LRR@5079203 : RecordRef;
+      FieldRef_LFR@5079202 : FieldRef;
+    BEGIN
+      RecRef_LRR.GETTABLE(Rec);
+      FieldRef_LFR := RecRef_LRR.FIELD(FieldNo_P);
+      FieldRef_LFR.SETFILTER(FilterText_P);
+      RecRef_LRR.SETTABLE(Rec);
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 11.11.16 Bild umgestellt auf Page Item Picture Part
+    }
+    END.
+  }
+}
+

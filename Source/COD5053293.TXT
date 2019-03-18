@@ -1,0 +1,297 @@
+﻿OBJECT Codeunit 5053293 Page Control
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.08.17;
+    Time=16:13:54;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Receipt_LT@1117300003 : Record 5053252;
+            ReceiptPrint_LC@1117300000 : Codeunit 5053254;
+            FormFunction_LC@1117300001 : Codeunit 5053281;
+            TableInstanceMgt_LC@1117300002 : Codeunit 5053348;
+            EreceiptMgt_LC@1117300004 : Codeunit 5053331;
+            ButtonMgt_LC@1117300006 : Codeunit 5053284;
+            ProtocolFunction_LC@1117300007 : Codeunit 5053282;
+            ErrorMessage_L@1117300005 : Text;
+          BEGIN
+
+            CASE EventEnum_G OF
+              EventEnum_G::ButtonClick:
+              BEGIN
+                POSFormFunction_GC.CheckButton(CashRegisterSetup_GT, Button_G, ReceiptLine_G);
+              END;
+              EventEnum_G::InputChanged:
+              BEGIN
+                POSFormFunction_GC.CheckInputField(CashRegisterSetup_GT, Input_G, ReceiptLine_G);
+              END;
+              EventEnum_G::PasswordChanged:
+              BEGIN
+                POSFormFunction_GC.CheckPassword(CashRegisterSetup_GT, Salesperson_G, Password_G);
+              END;
+              EventEnum_G::ToolBar:
+              BEGIN
+                POSFormFunction_GC.CheckToolbar(CashRegisterSetup_GT, ToolBar_G);
+              END;
+              EventEnum_G::CashCounting:
+              BEGIN
+                POSFormFunction_GC.CheckOnCashCounting(CashRegisterSetup_GT, CashCounting_G);
+              END;
+              EventEnum_G::TenderCounting:
+              BEGIN
+                POSFormFunction_GC.CheckOnTenderCounting(CashRegisterSetup_GT, TenderCounting_G);
+              END;
+              EventEnum_G::ReceiptReturn:
+              BEGIN
+                POSFormFunction_GC.CheckReceiptReturn(CashRegisterSetup_GT, RetoureNo_G);
+              END;
+              EventEnum_G::SelectionSale:
+              BEGIN
+                POSFormFunction_GC.CheckSelectionSale(CashRegisterSetup_GT, SelectionNo_G);
+              END;
+              EventEnum_G::SigningDone:
+              BEGIN
+                POSFormFunction_GC.CheckSignPad(CashRegisterSetup_GT, SignResult_G);
+              END;
+              EventEnum_G::MainWareItem:
+              BEGIN
+                POSFormFunction_GC.CheckMainWareItem(CashRegisterSetup_GT, Item_G, ItemVariant_G, Location_G, SelectionNo_G);
+              END;
+              EventEnum_G::FakeCustomer:
+              BEGIN
+                POSFormFunction_GC.CheckNewCustomer(CashRegisterSetup_GT, FakeCustomer_G);
+              END;
+              EventEnum_G::DemoscopicDone:
+              BEGIN
+                POSFormFunction_GC.CheckDemoscopic(CashRegisterSetup_GT);
+              END;
+              EventEnum_G::FiltermaskClosed:
+              BEGIN
+                POSFormFunction_GC.CheckBreakEvent(CashRegisterSetup_GT);
+              END;
+              EventEnum_G::ReprintReceipt:
+              BEGIN
+                ReceiptPrint_LC.ReprintReceipt(Location_G, Pos_G, 0, Receipt_G);
+              END;
+              EventEnum_G::EReceipt:
+              BEGIN
+                TableInstanceMgt_LC.GetReceipt(Receipt_LT);
+                IF NOT EreceiptMgt_LC.LogEreceipt2(Receipt_LT.Location, Receipt_LT.POS, Receipt_LT."POS Process No.", Receipt_LT."Receipt No." - 1, Mail_G, ErrorMessage_L) THEN
+                  MESSAGE(ErrorMessage_L);
+                FormFunction_LC.POSActivate(CashRegisterSetup_GT);
+              END;
+              // TC100055 +++
+              EventEnum_G::Shortcut:
+              BEGIN
+                IF NOT ButtonMgt_LC.ProceedShortcut(Shortcut_G) THEN
+                  FormFunction_LC.POSActivate(CashRegisterSetup_GT);
+              END;
+              // TC100055 ---
+            END;
+
+            ResetParams();
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UpdateCounter_G@1117300001 : Integer;
+      POSFormFunction_GC@1117300004 : Codeunit 5053281;
+      CashRegisterSetup_GT@1117300003 : Record 5053250;
+      EventEnum_G@1117300002 : 'ButtonClick,InputChanged,PasswordChanged,ToolBar,CashCounting,TenderCounting,ReceiptReturn,SelectionSale,SigningDone,MainWareItem,FakeCustomer,DemoscopicDone,FiltermaskClosed,ReprintReceipt,EReceipt,SetToken,CustomerSale,Shortcut,OnlineReserve';
+      Button_G@1117300005 : Integer;
+      ReceiptLine_G@1117300006 : Integer;
+      Input_G@1117300007 : Text;
+      Salesperson_G@1117300008 : Text;
+      Password_G@1117300009 : Text;
+      ToolBar_G@1117300010 : Integer;
+      CashCounting_G@1117300011 : Boolean;
+      TenderCounting_G@1117300012 : Boolean;
+      RetoureNo_G@1117300013 : Integer;
+      SelectionNo_G@1117300014 : Integer;
+      SignResult_G@1117300015 : Boolean;
+      Item_G@1117300016 : Text;
+      ItemVariant_G@1117300017 : Text;
+      Location_G@1117300018 : Text;
+      FakeCustomer_G@1117300019 : Text;
+      Pos_G@1117300020 : Text;
+      Receipt_G@1117300021 : Integer;
+      Mail_G@1117300022 : Text;
+      Shortcut_G@1117300000 : Code[20];
+      TableInstanceMgt_GC@1117300023 : Codeunit 5053348;
+
+    PROCEDURE GetUpdateCounter@1117300003() : Boolean;
+    BEGIN
+      // @GetUpdateCounter()
+      EXIT(UpdateCounter_G < 3);
+    END;
+
+    PROCEDURE SetUpdateCounter@1117300002(Value_P@1117300000 : Boolean);
+    BEGIN
+      // @SetUpdateCounter()
+      IF Value_P THEN
+        UpdateCounter_G := 3
+      ELSE
+        UpdateCounter_G += 1;
+    END;
+
+    PROCEDURE ResetParams@1117300040();
+    BEGIN
+
+      CLEARALL();
+    END;
+
+    PROCEDURE SetPosFormFunc@1117300005(VAR POSFormFunction_PC@1117300000 : Codeunit 5053281);
+    BEGIN
+
+      POSFormFunction_GC := POSFormFunction_PC;
+    END;
+
+    PROCEDURE SetCashRegister@1117300004(CashRegisterSetup_PT@1117300000 : Record 5053250);
+    BEGIN
+
+      CashRegisterSetup_GT := CashRegisterSetup_PT;
+    END;
+
+    PROCEDURE SetEvent@1117300006(Event_P@1117300000 : Integer);
+    BEGIN
+
+      EventEnum_G := Event_P;
+    END;
+
+    PROCEDURE SetButton@1117300012(Button_P@1117300000 : Integer);
+    BEGIN
+
+      Button_G := Button_P;
+    END;
+
+    PROCEDURE SetReceiptLine@1117300013(ReceiptLine_P@1117300000 : Integer);
+    VAR
+      FormTextInfo_LT@1117300001 : Record 5053500;
+    BEGIN
+
+      ReceiptLine_G := ReceiptLine_P;
+
+      // TC100055 +++
+      TableInstanceMgt_GC.GetFormTextInfo(FormTextInfo_LT);
+      FormTextInfo_LT."Current Receipt Line No." := ReceiptLine_P;
+      FormTextInfo_LT.MODIFY;
+      // TC100055 ---
+    END;
+
+    PROCEDURE SetInput@1117300015(Input_P@1117300000 : Text);
+    BEGIN
+
+      Input_G := Input_P;
+    END;
+
+    PROCEDURE SetSalesperson@1117300018(Salesperson_P@1117300000 : Text);
+    BEGIN
+
+      Salesperson_G := Salesperson_P;
+    END;
+
+    PROCEDURE SetPassword@1117300019(Password_P@1117300000 : Text);
+    BEGIN
+
+      Password_G := Password_P;
+    END;
+
+    PROCEDURE SetToolBar@1117300023(ToolBar_P@1117300000 : Integer);
+    BEGIN
+
+      ToolBar_G := ToolBar_P;
+    END;
+
+    PROCEDURE SetCashCounting@1117300025(CashCounting_P@1117300000 : Boolean);
+    BEGIN
+
+      CashCounting_G := CashCounting_P;
+    END;
+
+    PROCEDURE SetTenderCounting@1117300029(TenderCounting_P@1117300000 : Boolean);
+    BEGIN
+
+      TenderCounting_G := TenderCounting_P;
+    END;
+
+    PROCEDURE SetRetoureNo@1117300033(RetoureNo_P@1117300000 : Integer);
+    BEGIN
+
+      RetoureNo_G := RetoureNo_P;
+    END;
+
+    PROCEDURE SetSelectionNo@1117300036(SelectionNo_P@1117300000 : Integer);
+    BEGIN
+
+      SelectionNo_G := SelectionNo_P;
+    END;
+
+    PROCEDURE SetSignResult@1117300044(SignResult_P@1117300000 : Boolean);
+    BEGIN
+
+      SignResult_G := SignResult_P;
+    END;
+
+    PROCEDURE SetItem@1117300046(Item_P@1117300000 : Text);
+    BEGIN
+
+      Item_G := Item_P;
+    END;
+
+    PROCEDURE SetItemVariant@1117300047(ItemVariant_P@1117300000 : Text);
+    BEGIN
+
+      ItemVariant_G := ItemVariant_P;
+    END;
+
+    PROCEDURE SetLocation@1117300048(Location_P@1117300000 : Text);
+    BEGIN
+
+      Location_G := Location_P;
+    END;
+
+    PROCEDURE SetFakeCustomer@1117300001(Customer_P@1117300000 : Text);
+    BEGIN
+
+      FakeCustomer_G := Customer_P;
+    END;
+
+    PROCEDURE SetPos@1117300007(Pos_P@1117300000 : Code[10]);
+    BEGIN
+
+      Pos_G := Pos_P;
+    END;
+
+    PROCEDURE SetReceipt@1117300008(Receipt_P@1117300000 : Integer);
+    BEGIN
+
+      Receipt_G := Receipt_P;
+    END;
+
+    PROCEDURE SetMail@1117300010(Mail_P@1117300000 : Text);
+    BEGIN
+
+      Mail_G := Mail_P;
+    END;
+
+    PROCEDURE SetShortcut@1117300000(Value_P@1117300000 : Code[20]);
+    BEGIN
+      // TC100055
+
+      Shortcut_G := Value_P;
+    END;
+
+    BEGIN
+    {
+
+      TC100055
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,203 @@
+﻿OBJECT Page 5079211 Lot Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.10.16;
+    Time=12:00:00;
+    Version List=FN10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Lot Karte;
+               ENU=Lot Card];
+    InsertAllowed=No;
+    SourceTable=Table5079211;
+    DataCaptionFields=Item No.,Lot Code;
+    PageType=Document;
+    OnAfterGetCurrRecord=BEGIN
+                           // BEDAV THK 14.04.16...
+                           IF ("Item No." <> ItemNo_G) OR ("Lot Code" <> LotCode_G) THEN BEGIN
+                             ItemNo_G := "Item No.";
+                             LotCode_G := "Lot Code";
+                             AllColours_G := FALSE;  //BEDAV DAN 21.10.16
+                             CurrPage.SubForm.PAGE.CallTempLotMatrix(Rec,FALSE);
+                           END;
+                           // ...BEDAV THK 14.04.16
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=[DEU=Generiere &EAN;
+                                 ENU=Create &EAN];
+                      Promoted=Yes;
+                      Image=BarCode;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF "EAN-Code" = '' THEN BEGIN
+                                   IF NOT CONFIRM(Text5079201_G,FALSE) THEN
+                                     EXIT;
+                                   CreateEANCard(Rec);
+                                 END;
+                               END;
+                                }
+      { 1117300005;2 ;Action    ;
+                      CaptionML=[DEU=Errichte &Sollmengen;
+                                 ENU=Create &Target Quantity];
+                      Promoted=Yes;
+                      Image=CreateDocument;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 LotHead_GT.SETRANGE("Item No.","Item No.");
+                                 LotHead_GT.SETRANGE("Lot Code","Lot Code");
+                                 REPORT.RUNMODAL(REPORT::"Transfer Receipt FN",TRUE,FALSE,LotHead_GT);
+                               END;
+                                }
+      { 5079204 ;2   ;Action    ;
+                      CaptionML=[DEU=Neue Farben zu Lot zufügen;
+                                 ENU=Add New Colours];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Add;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 AllColours_G := TRUE;
+                                 CurrPage.SubForm.PAGE.CallTempLotMatrix(Rec,AllColours_G);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300002;2;Group  ;
+                GroupType=Group }
+
+    { 2   ;3   ;Field     ;
+                SourceExpr="Item No.";
+                Editable=FALSE }
+
+    { 4   ;3   ;Field     ;
+                SourceExpr="Lot Code";
+                Editable=FALSE }
+
+    { 5079202;3;Field     ;
+                SourceExpr="Lot Description";
+                Editable=FALSE }
+
+    { 5079201;3;Field     ;
+                SourceExpr="Size Run Group";
+                OnValidate=BEGIN
+                             // BEDAV THK 14.04.16...
+                             IF ("Size Run Group" <> '') AND ("Size Run Group" <> xRec."Size Run Group") THEN
+                               CheckSizeRun("Item No.","Size Run Group","Size Run");
+                             // ...BEDAV THK 14.04.16
+                           END;
+                            }
+
+    { 12  ;3   ;Field     ;
+                SourceExpr="Size Run";
+                OnValidate=BEGIN
+                             // BEDAV THK 14.04.16...
+                             IF ("Size Run" <> '') AND ("Size Run" <> xRec."Size Run") THEN
+                               CheckSizeRun("Item No.","Size Run Group","Size Run");
+                             // ...BEDAV THK 14.04.16
+                           END;
+                            }
+
+    { 1117300004;2;Group  ;
+                GroupType=Group }
+
+    { 5079203;3;Field     ;
+                SourceExpr="Lot Type";
+                Editable=FALSE }
+
+    { 8   ;3   ;Field     ;
+                SourceExpr="No. of Colours" }
+
+    { 16  ;3   ;Field     ;
+                SourceExpr="Total Quantity (Base)" }
+
+    { 18  ;3   ;Field     ;
+                SourceExpr="Total Amount";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300003;3;Field  ;
+                SourceExpr="EAN-Code";
+                Editable=FALSE }
+
+    { 5079200;3;Field     ;
+                SourceExpr="Shop Class Code" }
+
+    { 22  ;3   ;Field     ;
+                SourceExpr="No. of Lots" }
+
+    { 11  ;1   ;Part      ;
+                Name=SubForm;
+                SubPageView=SORTING(Item No.,Lot Code);
+                SubPageLink=Item No.=FIELD(Item No.),
+                            Lot Code=FIELD(Lot Code);
+                PagePartID=Page5079212 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      LotHead_GT@1117300001 : Record 5079211;
+      Text5079201_G@1117300000 : TextConst 'DEU=EAN-Satz jetzt errichten?;ENU=Create EAN Card now?';
+      ItemNo_G@5079200 : Code[20];
+      LotCode_G@5079201 : Code[10];
+      AllColours_G@5079202 : Boolean;
+
+    LOCAL PROCEDURE CheckSizeRun@5079200(ItemNo_P@5079200 : Code[20];SizeRunGroup_P@5079201 : Code[10];SizeRun_P@5079202 : Code[10]);
+    VAR
+      SizeRunsAssigned_LT@5079203 : Record 5079206;
+      Text001_L@5079204 : TextConst 'DEU=Der Größengang muss am Artikel hinterlegt sein!;ENU=Size run must be assigned to item!';
+    BEGIN
+      // BEDAV THK 14.04.16
+      SizeRunsAssigned_LT.RESET;
+      SizeRunsAssigned_LT.SETRANGE("Item No.",ItemNo_P);
+      IF SizeRun_P <> '' THEN
+        SizeRunsAssigned_LT.SETRANGE("Size Run",SizeRun_P);
+      IF SizeRunGroup_P <> '' THEN
+        SizeRunsAssigned_LT.SETRANGE("Size Run Group",SizeRunGroup_P);
+      IF SizeRunsAssigned_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+      CurrPage.SubForm.PAGE.CallTempLotMatrix(Rec,AllColours_G);
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 15.07.15 InsertAllowed auf No gesetzt, da Funktionsaufruf "Errichte Lots" auf Artikelkarte verwendet werden soll
+      BEDAV THK 14.04.16 - Ticket 665: Überarbeitung Lot-Datenmodell
+      BEDAV DAN 21.10.16 Neue Farben zufügen in existierendes Lot
+    }
+    END.
+  }
+}
+

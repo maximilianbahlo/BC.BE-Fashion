@@ -1,0 +1,132 @@
+﻿OBJECT Page 5157960 AT Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00,AT;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsverkehr Einrichtung AT;
+               ENU=Payment Setup AT];
+    InsertAllowed=No;
+    SourceTable=Table5157960;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157818 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetupAT;
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140014;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Country Code" }
+
+    { 1140002;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Currency Code" }
+
+    { 5157808;2;Field     ;
+                ExtendedDatatype=URL;
+                AssistEdit=Yes;
+                SourceExpr="URL Homepage OENB" }
+
+    { 5157819;2;Field     ;
+                ExtendedDatatype=URL;
+                AssistEdit=Yes;
+                SourceExpr="URL BLZ-Download" }
+
+    { 1904569201;1;Group  ;
+                CaptionML=[DEU=Datei;
+                           ENU=File] }
+
+    { 5157802;2;Field     ;
+                SourceExpr="EDI no IBAN" }
+
+    { 1000000001;2;Field  ;
+                SourceExpr="New Line per Segment" }
+
+    { 1000000002;2;Field  ;
+                SourceExpr=Capitalize }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="EDI-TRF-DocType" }
+
+    { 1000000005;2;Field  ;
+                SourceExpr="Force Vendor Reference" }
+
+    { 1000000006;2;Field  ;
+                SourceExpr="Message ID Digits Only" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Split Payment From" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Split Payment To" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.09   OPplus Payment
+                      - Object created
+           28.08.11   Added Split Payment Fields
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

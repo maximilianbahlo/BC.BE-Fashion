@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,NAVDACH10.00;
+    Version List=NAVW110.00,NAVDACH10.00,FN7.00;
   }
   PROPERTIES
   {
@@ -89,6 +89,9 @@
     { 4   ;2   ;Field     ;
                 SourceExpr="No." }
 
+    { 5079208;2;Field     ;
+                SourceExpr="No. 2" }
+
     { 66  ;2   ;Field     ;
                 SourceExpr="Cross-Reference No.";
                 Visible=FALSE }
@@ -102,6 +105,18 @@
 
     { 16  ;2   ;Field     ;
                 SourceExpr="Return Reason Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
 
     { 40  ;2   ;Field     ;
                 SourceExpr="Location Code" }
@@ -188,6 +203,9 @@
     END;
 
     BEGIN
+    {
+      Fashion
+    }
     END.
   }
 }

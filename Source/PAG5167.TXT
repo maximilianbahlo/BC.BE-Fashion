@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN10.04;
   }
   PROPERTIES
   {
@@ -99,6 +99,9 @@
     { 14  ;2   ;Field     ;
                 SourceExpr="Buy-from Contact" }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Deleted manually" }
+
     { 16  ;2   ;Field     ;
                 SourceExpr="Posting Date" }
 
@@ -174,6 +177,9 @@
     { 52  ;2   ;Field     ;
                 SourceExpr="Payment Terms Code" }
 
+    { 5079201;2;Field     ;
+                SourceExpr="Payment Terms Description" }
+
     { 54  ;2   ;Field     ;
                 SourceExpr="Due Date" }
 
@@ -182,6 +188,9 @@
 
     { 58  ;2   ;Field     ;
                 SourceExpr="Payment Method Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Payment Method Description" }
 
     { 60  ;2   ;Field     ;
                 SourceExpr="On Hold" }
@@ -219,6 +228,9 @@
 
     { 78  ;2   ;Field     ;
                 SourceExpr="Shipment Method Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Shipment Method Description" }
 
     { 80  ;2   ;Field     ;
                 SourceExpr="Lead Time Calculation" }
@@ -297,8 +309,14 @@
   {
     VAR
       DocPrint@1000 : Codeunit 229;
+      PurchHeaderArchiveExtended_GT@5079200 : Record 5232549;
 
     BEGIN
+    {
+      Fashion
+
+      beterna USC 05.05.2017 PurchHeaderArchiveExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

@@ -2,16 +2,25 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW19.00,OPP10.00,MP,FN9.02;
   }
   PROPERTIES
   {
     DataCaptionFields=Code,Description;
     OnDelete=VAR
                PaymentTermsTranslation@1000 : Record 462;
+               FashionCheckMgt_LC@5079201 : Codeunit 5079310;
+               RecRefToCheck_LTR@5079200 : RecordRef;
              BEGIN
+               // Fashion...
+               // BEDAV THK 10.02.16...
+               RecRefToCheck_LTR.GETTABLE(Rec);
+               FashionCheckMgt_LC.CheckDelete(RecRefToCheck_LTR);
+               // ...BEDAV THK 10.02.16
+               // ...Fashion
+
                WITH PaymentTermsTranslation DO BEGIN
                  SETRANGE("Payment Term",Code);
                  DELETEALL
@@ -42,6 +51,53 @@
     { 6   ;   ;Calc. Pmt. Disc. on Cr. Memos;Boolean;
                                                    CaptionML=[DEU=Skonto auf Gutschrift berech.;
                                                               ENU=Calc. Pmt. Disc. on Cr. Memos] }
+    { 5157802;;Immediate Annuity Credit Disc.;Boolean;
+                                                   CaptionML=[DEU=Gutschrift/Erstattung auch bei Skonto sofort fällig;
+                                                              ENU=Immediate Annuity Credit Disc./Refund];
+                                                   Description=EA }
+    { 5483212;;Discount Date Calculation 2;DateFormula;
+                                                   CaptionML=[DEU=Skontoformel 2;
+                                                              ENU=Discount Date Calculation 2];
+                                                   Description=MP }
+    { 5483213;;Discount % 2        ;Decimal       ;CaptionML=[DEU=Skonto % 2;
+                                                              ENU=Discount % 2];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=MP }
+    { 5483214;;Discount Date Calculation 3;DateFormula;
+                                                   CaptionML=[DEU=Skontoformel 3;
+                                                              ENU=Discount Date Calculation 3];
+                                                   Description=MP }
+    { 5483215;;Discount % 3        ;Decimal       ;CaptionML=[DEU=Skonto % 3;
+                                                              ENU=Discount % 3];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=MP }
+    { 5483216;;Value Date Calculation;DateFormula ;CaptionML=[DEU=Valutaformel;
+                                                              ENU=Value Date Calculation];
+                                                   Description=MP }
+    { 5483217;;Discount Date Calculation 4;DateFormula;
+                                                   CaptionML=[DEU=Skontoformel 4;
+                                                              ENU=Discount Date Calculation 4];
+                                                   Description=MP }
+    { 5483218;;Discount % 4        ;Decimal       ;CaptionML=[DEU=Skonto % 4;
+                                                              ENU=Discount % 4];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=MP }
+    { 5483219;;Discount Date Calculation 5;DateFormula;
+                                                   CaptionML=[DEU=Skontoformel 5;
+                                                              ENU=Discount Date Calculation 5];
+                                                   Description=MP }
+    { 5483220;;Discount % 5        ;Decimal       ;CaptionML=[DEU=Skonto % 5;
+                                                              ENU=Discount % 5];
+                                                   DecimalPlaces=0:5;
+                                                   MinValue=0;
+                                                   MaxValue=100;
+                                                   Description=MP }
   }
   KEYS
   {
@@ -64,6 +120,21 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.05.12   - New Field added
+
+      MP   01.12.06   Multiple Payment Discount
+                      - New Fields added
+      -----------------------------------------------------
+
+      Fashion
+      BEDAV THK 10.02.16 - Verwendung prüfen vor dem Löschen
+    }
     END.
   }
 }

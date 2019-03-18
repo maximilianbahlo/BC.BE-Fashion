@@ -1,0 +1,51 @@
+﻿OBJECT Codeunit 5053347 Post POS Import Journal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            POSImportJournalonlinePOS_LT@71500 : Record 5053308;
+            POSGenJournalLine_LT@71501 : Record 5053340;
+            POSCheck_LC@71502 : Codeunit 5053345;
+            POSImportJournalonlinePOS2_LT@71503 : Record 5053308;
+            POSImportPosting_LC@71504 : Codeunit 5053344;
+            CashRegisterSetup_LT@1117300000 : Record 5053250;
+            POSSetup_LT@1117300003 : Record 5053260;
+            EndDate_L@1117300001 : Date;
+            Text001_L@1117300002 : TextConst 'DEU=-1T;ENU=-1D;ESP=-1T;FRA=-1T;ITA=-1T;DES=-1T;DEA=-1T';
+          BEGIN
+            POSImportJournalonlinePOS_LT.RESET;
+            POSImportJournalonlinePOS_LT.SETFILTER(Status,'%1 | %2',POSImportJournalonlinePOS_LT.Status::Postable,POSImportJournalonlinePOS_LT.Status::Open);
+            POSImportJournalonlinePOS_LT.SETRANGE("Posting Error",FALSE);
+            POSImportJournalonlinePOS_LT.SETRANGE("Reset Status",FALSE);
+
+            EndDate_L := CALCDATE(Text001_L,TODAY);
+            POSSetup_LT.GET();
+            IF POSSetup_LT."Block Today's Posting (GL)" THEN
+              POSImportJournalonlinePOS_LT.SETRANGE(Date,0D,EndDate_L);
+
+            IF POSImportJournalonlinePOS_LT.FINDSET THEN
+              REPEAT
+                CashRegisterSetup_LT.GET(POSImportJournalonlinePOS_LT.Location,POSImportJournalonlinePOS_LT.POS);
+                IF CashRegisterSetup_LT."G/L Journal automatic Posting" THEN BEGIN
+                  POSImportJournalonlinePOS2_LT.GET(POSImportJournalonlinePOS_LT.Location,POSImportJournalonlinePOS_LT.POS,POSImportJournalonlinePOS_LT.Date,
+                                                    POSImportJournalonlinePOS_LT."POS Document No.");
+                  POSImportPosting_LC.Posting(POSImportJournalonlinePOS2_LT);
+                END;
+              UNTIL POSImportJournalonlinePOS_LT.NEXT = 0;
+          END;
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

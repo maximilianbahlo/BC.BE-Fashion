@@ -1,0 +1,53 @@
+﻿OBJECT Codeunit 5407803 T_36_SalesHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,36,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079200(VAR Rec@5079200 : Record 36;RunTrigger@5079201 : Boolean);
+    VAR
+      SalesHeaderExtended_LT@5079202 : Record 5232540;
+    BEGIN
+      // beterna USC 25.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        SalesHeaderExtended_LT.InsertSalesHeaderExtFromSalesHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079201(VAR Rec@5079200 : Record 36;RunTrigger@5079201 : Boolean);
+    VAR
+      SalesHeaderExtended_LT@5079202 : Record 5232540;
+    BEGIN
+      // beterna USC 25.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        SalesHeaderExtended_LT.DeleteSalesHeaderExtFromSalesHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,36,OnAfterValidateEvent,"Customer Block Reason Code")]
+    LOCAL PROCEDURE OnAfterValidateBlockReason_FN@5079224(VAR Rec@5079200 : Record 36;VAR xRec@5079201 : Record 36;CurrFieldNo@5079202 : Integer);
+    VAR
+      CustomerBlockReasonMgt_LC@5079203 : Codeunit 5138653;
+    BEGIN
+      CustomerBlockReasonMgt_LC.OnAfterValidateSalesHeaderBlockReason_FN(Rec,xRec,CurrFieldNo);
+    END;
+
+    BEGIN
+    {
+      beterna USC 25.04.2017 Datensätze in Sales Header Extended-Tabelle mit anlegen und löschen (#901)
+    }
+    END.
+  }
+}
+

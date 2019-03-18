@@ -1,0 +1,405 @@
+﻿OBJECT Page 77202 HTML Help Files
+{
+  OBJECT-PROPERTIES
+  {
+    Date=06.05.16;
+    Time=12:01:04;
+    Version List=BEDAV HTMLHLP;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 2000000001=r;
+    CaptionML=[DEU=HTML-Hilfedateien;
+               ENU=HTML Help Files];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table77203;
+    DataCaptionExpr=[GETFILTER("Object Type") + ' ' + GETFILTER("Object ID") ];
+    PageType=List;
+    SourceTableTemporary=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Filter;
+                                ENU=New,Process,Report,Filter];
+    OnInit=BEGIN
+             CurrPage.EDITABLE := FALSE;
+             IsNotFieldListOnly_G := FALSE;
+             ShowFieldNo_G := FALSE;
+           END;
+
+    OnOpenPage=BEGIN
+                 CurrPage.EDITABLE := TRUE;
+
+                 IF GETFILTER(Path) <> '' THEN
+                   Path_G := GETFILTER(Path)
+                 ELSE BEGIN
+                   Path_G := HTMLHelpFunctions_GC.GetLastUsedFilePath;
+                   IF Path_G = '' THEN
+                     Path_G := HTMLHelpFunctions_GC.GetRecentPath;
+                 END;
+                 IF Path_G = '' THEN
+                   Path_G := DotNetDialogFunctions_GC.FolderSelectionDialog(Text001_G,'');
+                 IF Path_G <> '' THEN BEGIN
+                   IF (GETFILTER("Object Type") <> '') AND (GETFILTER("Object ID") <> '') AND
+                     EVALUATE("Object Type",GETFILTER("Object Type")) AND EVALUATE("Object ID",GETFILTER("Object ID"))
+                   THEN BEGIN
+                     IsNotFieldListOnly_G := FALSE;
+                     HTMLHelpFunctions_GC.GetData(Path_G,"Object Type","Object ID",Rec,TRUE,FALSE);
+                   END ELSE BEGIN
+                     IsNotFieldListOnly_G := TRUE;
+                     HTMLHelpFunctions_GC.GetData(Path_G,"Object Type"::" ",0,Rec,FALSE,FALSE);
+                   END;
+                 END;
+                 IF IsNotFieldListOnly_G AND (GETFILTERS = '') THEN
+                   SETRANGE("Object ID",50000,9999999);
+
+                 ShowFieldNo_G := NOT IsNotFieldListOnly_G;
+               END;
+
+    OnClosePage=BEGIN
+                  IF IsNotFieldListOnly_G THEN BEGIN
+                    HTMLHelpFunctions_GC.SaveLastUsedTableView := GETVIEW(FALSE);
+                    HTMLHelpFunctions_GC.SaveLastUsedRecPosition := GETPOSITION(FALSE);
+                  END;
+                END;
+
+    OnAfterGetRecord=BEGIN
+                       IF Path <> '' THEN
+                         Path_G := Path;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300016;  ;ActionContainer;
+                      Name=;
+                      ActionContainerType=NewDocumentItems }
+      { 1117300019;1 ;Action    ;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=New }
+      { 1117300017;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300029;1 ;Action    ;
+                      CaptionML=[DEU=Daten neu ermitteln;
+                                 ENU=Refresh];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=RefreshLines;
+                      OnAction=BEGIN
+                                 IF IsNotFieldListOnly_G THEN
+                                   HTMLHelpFunctions_GC.GetData(Path_G,"Object Type"::" ",0,Rec,FALSE,TRUE)
+                                 ELSE
+                                   HTMLHelpFunctions_GC.GetData(Path_G,"Object Type","Object ID",Rec,TRUE,TRUE);
+                               END;
+                                }
+      { 1117300018;1 ;Action    ;
+                      ShortCutKey=Return;
+                      CaptionML=[DEU=Hilfe bearbeiten;
+                                 ENU=Edit Help];
+                      Promoted=Yes;
+                      Enabled="Help File Found";
+                      PromotedIsBig=Yes;
+                      Image=DocumentEdit;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 HTMLHelpFile_LP@1117300000 : Page 77204;
+                                 File_LT@1117300001 : TEMPORARY Record 2000000022;
+                                 Text001_L@1117300002 : TextConst 'DEU=Hilfe existiert nicht für %1 "%2"\(in %3)\\Neu erstellen?;ENU=Help doesn''t exist for %1 "%2"\(in %3)\\Create new?';
+                               BEGIN
+                                 IF ("Object Type" = "Object Type"::Table) AND IsNotFieldListOnly_G THEN
+                                   RunFieldHelpList
+                                 ELSE BEGIN
+                                   IF NOT "Help File Found" THEN BEGIN
+                                     Path := Path_G;
+                                     IF NOT CONFIRM(Text001_L,FALSE,"Object Type",Caption,Path) THEN
+                                       EXIT;
+                                     IF HTMLHelpFunctions_GC.NewHelpFile("Object Type","Object ID","Field No. / Control ID",Path,"File Name") THEN BEGIN
+                                       "Help File Found" := TRUE;
+                                       MODIFY;
+                                     END ELSE
+                                       EXIT;
+                                   END;
+                                   IF "File Name" <> '' THEN BEGIN
+                                     CLEAR(File_LT);
+                                     File_LT.Path := Path;
+                                     File_LT."Is a file" := TRUE;
+                                     File_LT.Name := "File Name";
+                                     File_LT.SETRECFILTER;
+                                     HTMLHelpFile_LP.SetTitle(FORMAT("Object Type") + ': ' + Caption);
+                                     HTMLHelpFile_LP.SETTABLEVIEW(File_LT);
+                                     HTMLHelpFile_LP.EDITABLE := TRUE;
+                                     HTMLHelpFile_LP.RUN;
+                                   END;
+                                 END;
+                               END;
+                                }
+      { 1117300020;1 ;Action    ;
+                      ShortCutKey=Ctrl+F5;
+                      CaptionML=[DEU=Feldliste aufrufen;
+                                 ENU=Run Field Help];
+                      Promoted=Yes;
+                      Enabled="Object Type" = "Object Type"::"Table";
+                      PromotedIsBig=Yes;
+                      Image=EditList;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 RunFieldHelpList;
+                               END;
+                                }
+      { 1117300021;1 ;Action    ;
+                      CaptionML=[DEU=In Explorer anzeigen;
+                                 ENU=Show in Explorer];
+                      Promoted=Yes;
+                      Enabled="Help File Found";
+                      PromotedIsBig=Yes;
+                      Image=DocInBrowser;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF (Path <> '') AND ("File Name" <> '') THEN
+                                   ShowInExplorer(DotNetFunctions_GC.BuildPath(Path,"File Name"));
+                               END;
+                                }
+      { 1117300027;1 ;Action    ;
+                      CaptionML=DEU=Hilfe aufrufen;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 HYPERLINK(GetHlpUrl("File Name"));
+                               END;
+                                }
+      { 1117300022;1 ;ActionGroup;
+                      CaptionML=[DEU=Filter;
+                                 ENU=Filter];
+                      Visible=IsNotFieldListOnly_G }
+      { 1117300025;2 ;Action    ;
+                      CaptionML=[DEU=Table;
+                                 ENU=Table];
+                      Promoted=Yes;
+                      Enabled=IsNotFieldListOnly_G;
+                      PromotedIsBig=Yes;
+                      Image=Table;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETRANGE("Object Type","Object Type"::Table);
+                                 IF FINDFIRST THEN;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1117300024;2 ;Action    ;
+                      CaptionML=[DEU=Page;
+                                 ENU=Page];
+                      Promoted=Yes;
+                      Enabled=IsNotFieldListOnly_G;
+                      PromotedIsBig=Yes;
+                      Image=Form;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETRANGE("Object Type","Object Type"::Page);
+                                 IF FINDFIRST THEN;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1117300026;2 ;Action    ;
+                      CaptionML=[DEU=Report;
+                                 ENU=Report];
+                      Promoted=Yes;
+                      Enabled=IsNotFieldListOnly_G;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 SETRANGE("Object Type","Object Type"::Report);
+                                 IF FINDFIRST THEN;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1117300028;2 ;Action    ;
+                      CaptionML=[DEU=Standard-Objekte ausblenden;
+                                 ENU=Hide Standard Objects];
+                      Promoted=Yes;
+                      Enabled=IsNotFieldListOnly_G;
+                      PromotedIsBig=Yes;
+                      Image=FilterLines;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 RESET;
+                                 SETRANGE("Object ID",50000,9999999);
+                                 IF FINDFIRST THEN;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 1117300023;2 ;Action    ;
+                      CaptionML=[DEU=Alle;
+                                 ENU=All];
+                      Promoted=Yes;
+                      Visible=IsNotFieldListOnly_G;
+                      Enabled=IsNotFieldListOnly_G;
+                      PromotedIsBig=Yes;
+                      Image=RemoveFilterLines;
+                      PromotedCategory=Category4;
+                      OnAction=BEGIN
+                                 RESET;
+                                 IF FINDFIRST THEN;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300011;1;Group  ;
+                CaptionML=[DEU=Verzeichnis;
+                           ENU=Directory];
+                Editable=TRUE;
+                GroupType=Group }
+
+    { 1117300010;2;Group  ;
+                GroupType=GridLayout;
+                Layout=Rows }
+
+    { 1117300009;3;Group  ;
+                GroupType=Group }
+
+    { 1117300008;4;Field  ;
+                CaptionML=[DEU=Verzeichnis;
+                           ENU=Directory];
+                SourceExpr=Path_G;
+                Importance=Promoted;
+                Editable=TRUE;
+                ColumnSpan=3;
+                OnValidate=VAR
+                             Files_LTT@1117300000 : TEMPORARY Record 2000000022;
+                           BEGIN
+                             IF Path_G <> '' THEN
+                               IF DotNetFunctions_GC.DirectoryExistsClient(Path_G) THEN BEGIN
+                                 HTMLHelpFunctions_GC.GetData(Path_G,"Object Type"::" ",0,Rec,FALSE,TRUE);
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                           END;
+
+                OnLookup=VAR
+                           Path_L@1117300000 : Text;
+                         BEGIN
+                           Path_L := HTMLHelpFunctions_GC.LookUpRecentPath(Text);
+                           IF Path_L = '' THEN
+                             EXIT;
+                           IF Path_L <> '' THEN BEGIN
+                             HTMLHelpFunctions_GC.GetData(Path_L,"Object Type"::" ",0,Rec,FALSE,TRUE);
+                             Path_G := Path_L;
+                             CurrPage.UPDATE(FALSE);
+                           END;
+                         END;
+
+                OnAssistEdit=VAR
+                               Path_L@1117300000 : Text;
+                             BEGIN
+                               Path_L := DotNetDialogFunctions_GC.FolderSelectionDialog(Text001_G,Path_G);
+                               IF Path_L <> '' THEN BEGIN
+                                 HTMLHelpFunctions_GC.GetData(Path_L,"Object Type"::" ",0,Rec,FALSE,TRUE);
+                                 Path_G := Path_L;
+                                 CurrPage.UPDATE(FALSE);
+                               END;
+                             END;
+
+                ShowCaption=No }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Entry No.";
+                Visible=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Path;
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Object Type" }
+
+    { 1117300006;2;Field  ;
+                CaptionML=[DEU=Nr.;
+                           ENU=No.];
+                SourceExpr="Object ID" }
+
+    { 1117300007;2;Field  ;
+                CaptionML=[DEU=Feldnr.;
+                           ENU=Field No.];
+                BlankZero=Yes;
+                SourceExpr="Field No. / Control ID";
+                Visible=ShowFieldNo_G }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Object Name";
+                Visible=FALSE }
+
+    { 1117300013;2;Field  ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=Caption }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Version List" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Help File Found" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="File Name";
+                Visible=FALSE }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="File Creation Time";
+                Visible=FALSE }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Last File Write Time" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Field Help Exists" }
+
+  }
+  CODE
+  {
+    VAR
+      HTMLHelpFunctions_GC@1117300006 : Codeunit 77201;
+      DotNetFunctions_GC@1117300002 : Codeunit 5232533;
+      DotNetDialogFunctions_GC@1117300001 : Codeunit 5232532;
+      Path_G@1117300000 : Text;
+      IsNotFieldListOnly_G@1117300005 : Boolean;
+      Text001_G@1117300003 : TextConst 'DEU=Bitte wählen.;ENU=Please choose.';
+      ShowFieldNo_G@1117300004 : Boolean;
+
+    LOCAL PROCEDURE RunFieldHelpList@1117300000();
+    VAR
+      HTMLHelpFile_LT@1117300001 : Record 77203;
+      HTMLHelpFiles_LP@1117300000 : Page 77202;
+    BEGIN
+      IF "Object Type" = "Object Type"::Table THEN BEGIN
+        IF IsNotFieldListOnly_G THEN BEGIN
+          HTMLHelpFunctions_GC.SaveLastUsedTableView := GETVIEW(FALSE);
+          HTMLHelpFunctions_GC.SaveLastUsedRecPosition := GETPOSITION(FALSE);
+        END;
+
+        HTMLHelpFile_LT.RESET;
+        HTMLHelpFile_LT.SETRANGE(Path,Path_G);
+        HTMLHelpFile_LT.SETRANGE("Object Type","Object Type");
+        HTMLHelpFile_LT.SETRANGE("Object ID","Object ID");
+
+        HTMLHelpFiles_LP.SETTABLEVIEW(HTMLHelpFile_LT);
+        HTMLHelpFiles_LP.RUN;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

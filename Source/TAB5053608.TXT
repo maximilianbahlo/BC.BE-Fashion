@@ -1,0 +1,196 @@
+﻿OBJECT Table 5053608 POS Color
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code100        }
+    { 2   ;   ;ID                  ;Integer       ;Description=TC100006 }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE Initialize@1117300001();
+    BEGIN
+
+      DELETEALL;
+
+      AddColor('AliceBlue');
+      AddColor('AntiqueWhite');
+      AddColor('Aqua');
+      AddColor('Aquamarine');
+      AddColor('Azure');
+      AddColor('Beige');
+      AddColor('Bisque');
+      AddColor('Black');
+      AddColor('BlanchedAlmond');
+      AddColor('Blue');
+      AddColor('BlueViolet');
+      AddColor('Brown');
+      AddColor('BurlyWood');
+      AddColor('CadetBlue');
+      AddColor('Chartreuse');
+      AddColor('Chocolate');
+      AddColor('Coral');
+      AddColor('CornflowerBlue');
+      AddColor('Cornsilk');
+      AddColor('Crimson');
+      AddColor('Cyan');
+      AddColor('DarkBlue');
+      AddColor('DarkCyan');
+      AddColor('DarkGoldenrod');
+      AddColor('DarkGray');
+      AddColor('DarkGreen');
+      AddColor('DarkKhaki');
+      AddColor('DarkMagenta');
+      AddColor('DarkOliveGreen');
+      AddColor('DarkOrange');
+      AddColor('DarkOrchid');
+      AddColor('DarkRed');
+      AddColor('DarkSalmon');
+      AddColor('DarkSeaGreen');
+      AddColor('DarkSlateBlue');
+      AddColor('DarkSlateGray');
+      AddColor('DarkTurquoise');
+      AddColor('DarkViolet');
+      AddColor('DeepPink');
+      AddColor('DeepSkyBlue');
+      AddColor('DimGray');
+      AddColor('DodgerBlue');
+      AddColor('Firebrick');
+      AddColor('FloralWhite');
+      AddColor('ForestGreen');
+      AddColor('Fuchsia');
+      AddColor('Gainsboro');
+      AddColor('GhostWhite');
+      AddColor('Gold');
+      AddColor('Goldenrod');
+      AddColor('Gray');
+      AddColor('Green');
+      AddColor('GreenYellow');
+      AddColor('Honeydew');
+      AddColor('HotPink');
+      AddColor('IndianRed');
+      AddColor('Indigo');
+      AddColor('Ivory');
+      AddColor('Khaki');
+      AddColor('Lavender');
+      AddColor('LavenderBlush');
+      AddColor('LawnGreen');
+      AddColor('LemonChiffon');
+      AddColor('LightBlue');
+      AddColor('LightCoral');
+      AddColor('LightCyan');
+      AddColor('LightGoldenrodYellow');
+      AddColor('LightGreen');
+      AddColor('LightGray');
+      AddColor('LightPink');
+      AddColor('LightSalmon');
+      AddColor('LightSeaGreen');
+      AddColor('LightSkyBlue');
+      AddColor('LightSlateGray');
+      AddColor('LightSteelBlue');
+      AddColor('LightYellow');
+      AddColor('Lime');
+      AddColor('LimeGreen');
+      AddColor('Linen');
+      AddColor('Magenta');
+      AddColor('Maroon');
+      AddColor('MediumAquamarine');
+      AddColor('MediumBlue');
+      AddColor('MediumOrchid');
+      AddColor('MediumPurple');
+      AddColor('MediumSeaGreen');
+      AddColor('MediumSlateBlue');
+      AddColor('MediumSpringGreen');
+      AddColor('MediumTurquoise');
+      AddColor('MediumVioletRed');
+      AddColor('MidnightBlue');
+      AddColor('MintCream');
+      AddColor('MistyRose');
+      AddColor('Moccasin');
+      AddColor('NavajoWhite');
+      AddColor('Navy');
+      AddColor('OldLace');
+      AddColor('Olive');
+      AddColor('OliveDrab');
+      AddColor('Orange');
+      AddColor('OrangeRed');
+      AddColor('Orchid');
+      AddColor('PaleGoldenrod');
+      AddColor('PaleGreen');
+      AddColor('PaleTurquoise');
+      AddColor('PaleVioletRed');
+      AddColor('PapayaWhip');
+      AddColor('PeachPuff');
+      AddColor('Peru');
+      AddColor('Pink');
+      AddColor('Plum');
+      AddColor('PowderBlue');
+      AddColor('Purple');
+      AddColor('Red');
+      AddColor('RosyBrown');
+      AddColor('RoyalBlue');
+      AddColor('SaddleBrown');
+      AddColor('Salmon');
+      AddColor('SandyBrown');
+      AddColor('SeaGreen');
+      AddColor('SeaShell');
+      AddColor('Sienna');
+      AddColor('Silver');
+      AddColor('SkyBlue');
+      AddColor('SlateBlue');
+      AddColor('SlateGray');
+      AddColor('Snow');
+      AddColor('SpringGreen');
+      AddColor('SteelBlue');
+      AddColor('Tan');
+      AddColor('Teal');
+      AddColor('Thistle');
+      AddColor('Tomato');
+      AddColor('Transparent');
+      AddColor('Turquoise');
+      AddColor('Violet');
+      AddColor('Wheat');
+      AddColor('White');
+      AddColor('WhiteSmoke');
+      AddColor('Yellow');
+      AddColor('YellowGreen');
+    END;
+
+    LOCAL PROCEDURE AddColor@1117300000(Color_P@1117300000 : Text[100]);
+    VAR
+      Color_LT@1117300001 : Record 5053608;
+    BEGIN
+
+      Color_LT.INIT;
+      Color_LT.Code := Color_P;
+      // TC100006 +++
+      Color_LT.ID := Color_LT.COUNT + 1;
+      // TC100006 ---
+      Color_LT.INSERT;
+    END;
+
+    BEGIN
+    {
+
+      TC100006
+    }
+    END.
+  }
+}
+

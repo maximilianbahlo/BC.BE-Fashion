@@ -2,15 +2,16 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=23.01.17;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.15052;
+    Version List=NAVW110.00.00.15052,FN10.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufsgutschrift;
                ENU=Posted Purchase Credit Memo];
     InsertAllowed=No;
+    DeleteAllowed=No;
     ModifyAllowed=No;
     SourceTable=Table124;
     PageType=Document;
@@ -634,8 +635,15 @@
       ChangeExchangeRate@1001 : Page 511;
       HasIncomingDocument@1002 : Boolean;
       IsOfficeAddin@1003 : Boolean;
+      PurchCrMemoHdrExtended_GT@5079200 : Record 5232548;
 
     BEGIN
+    {
+      Fashion: Editable NO
+
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+      beterna USC 05.05.2017 PurchCrMemoHdrExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

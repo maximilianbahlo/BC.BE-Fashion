@@ -1,0 +1,190 @@
+﻿OBJECT Report 5079334 Freight DPD Label
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versandpapier DPD Aufkleber;
+               ENU=Freight DPD Label];
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  CharDefinitions;
+                END;
+
+    UseRequestPage=No;
+  }
+  DATASET
+  {
+    { 9862;    ;DataItem;FreightDocHeader    ;
+               DataItemTable=Table5079332;
+               DataItemTableView=SORTING(No.)
+                                 ORDER(Ascending) }
+
+    { 4972;1   ;DataItem;FreightDocLine      ;
+               DataItemTable=Table5079333;
+               DataItemTableView=SORTING(Document No.,Line No.)
+                                 ORDER(Ascending)
+                                 WHERE(DPD Label=CONST(Yes));
+               OnAfterGetRecord=BEGIN
+                                  WeightText_G := FORMAT("No. of DPD Label");
+                                END;
+
+               DataItemLink=Document No.=FIELD(No.) }
+
+    { 5444;2   ;DataItem;                    ;
+               DataItemTable=Table2000000026;
+               DataItemTableView=SORTING(Number)
+                                 ORDER(Ascending);
+               OnPreDataItem=BEGIN
+                               SETRANGE(Number,1,FreightDocLine."No. of DPD Label");
+                             END;
+                              }
+
+    { 6836;3   ;DataItem;                    ;
+               DataItemTable=Table18;
+               DataItemTableView=SORTING(No.);
+               OnPreDataItem=BEGIN
+                               NoOfRecords_G := COUNT;
+                               NoOfColumns_G := 1;
+
+                               IF CompanyInfo_GT.GET THEN BEGIN
+                                 CompInfoArr_G[1] := CompanyInfo_GT.Name;
+                                 CompInfoArr_G[2] := CompanyInfo_GT.Address;
+                                 CompInfoArr_G[3] := CompanyInfo_GT."Post Code" + ' ' + CompanyInfo_GT.City;
+                                 CompInfoArr_G[4] := 'Tel. ' + CompanyInfo_GT."Phone No.";
+                               END;
+                             END;
+
+               OnAfterGetRecord=VAR
+                                  ShipToAddr_LT@1000 : Record 222;
+                                  File_L@1001 : File;
+                                  i_L@1002 : Integer;
+                                  CommandProcessor_L@1003 : Text[250];
+                                  Argument_L@1004 : Text[250];
+                                  DOSCommand_L@1005 : Text[250];
+                                  ShippAgServ_LT@1006 : Record 5790;
+                                BEGIN
+                                  IF EXISTS('C:\DPD_drk.txt') THEN
+                                    ERASE('C:\DPD_drk.txt');
+                                  File_L.TEXTMODE(TRUE);
+                                  File_L.WRITEMODE(TRUE);
+                                  File_L.CREATE('C:\DPD_drk.txt');
+                                  {1}File_L.WRITE(CR_Char_G);
+                                  {2}File_L.WRITE(CR_Char_G);
+                                  {3}File_L.WRITE(CR_Char_G);
+                                  {4}File_L.WRITE(FreeSpace_G + FORMAT(FreightDocLine."Source Document No."));
+                                  {5}File_L.WRITE(CR_Char_G);
+                                  IF FreightDocLine."Ship-to Code" <> '' THEN BEGIN
+                                    ShipToAddr_LT.RESET;
+                                    ShipToAddr_LT.SETRANGE("Customer No.",FreightDocLine."Customer No.");
+                                    ShipToAddr_LT.SETRANGE(Code,FreightDocLine."Ship-to Code");
+                                    IF NOT ShipToAddr_LT.FIND('-') THEN
+                                      ShipToAddr_LT.INIT;
+                                    {6}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT.Name));
+                                    {7}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT."Name 2"));
+                                    {8}File_L.WRITE(FreeSpace_G + FORMAT(ShipToAddr_LT.Address));
+                                    {9}File_L.WRITE(CR_Char_G);
+                                    {10}File_L.WRITE(FreeSpace_G + FORMAT(DELCHR(ShipToAddr_LT."Country/Region Code" + '-' +
+                                    ShipToAddr_LT."Post Code" + ' ' + ShipToAddr_LT.City,'<','-')));
+                                  END ELSE BEGIN
+                                    {6}File_L.WRITE(FreeSpace_G + FORMAT(Name));
+                                    {7}File_L.WRITE(FreeSpace_G + FORMAT("Name 2"));
+                                    {8}File_L.WRITE(FreeSpace_G + FORMAT(Address));
+                                    {9}File_L.WRITE(CR_Char_G);
+                                    {10}File_L.WRITE(FreeSpace_G + FORMAT(DELCHR("Country/Region Code" + '-' + "Post Code" + ' ' +City,'<','-')));
+                                  END;
+                                  {11}File_L.WRITE(CR_Char_G);
+                                  {12}File_L.WRITE(CR_Char_G);
+                                  {13}File_L.WRITE(CR_Char_G);
+                                  {14}File_L.WRITE(FreeSpace2_G + FORMAT(FreightDocLine."No. of DPD Label"));
+                                  {15}File_L.WRITE(CR_Char_G);
+                                  {16}File_L.WRITE(FreeSpace3_G + FORMAT(CompanyInfo_GT.Name));
+                                  IF FreightDocHeader."Free of Charge" THEN BEGIN
+                                    IF ShippAgServ_LT.GET(FreightDocHeader."Shipping Agent Code",FreightDocHeader."Shipping Service") THEN BEGIN
+                                      IF ShippAgServ_LT."Our Account No." <> '' THEN
+                                        {17}File_L.WRITE(FreeSpace_G + ShippAgServ_LT."Our Account No.")
+                                      ELSE
+                                        {17}File_L.WRITE(CR_Char_G);
+                                    END ELSE
+                                      {17}File_L.WRITE(CR_Char_G);
+                                  END ELSE
+                                    {17}File_L.WRITE(CR_Char_G);
+                                  {18}File_L.WRITE(FreeSpace3_G + FORMAT(CompanyInfo_GT.Address));
+                                  {19}File_L.WRITE(CR_Char_G);
+                                  {20}File_L.WRITE(FreeSpace3_G + FORMAT(CompanyInfo_GT."Post Code" + ' ' + CompanyInfo_GT.City));
+                                  {21}File_L.WRITE(FreeSpace_G + FORMAT(FreightDocHeader."Sending Date") + FORMAT(' Tel. ' + CompanyInfo_GT."Phone No."));
+                                  FOR i_L := 22 TO 24 DO
+                                    {22..24}File_L.WRITE(CR_Char_G);
+                                  File_L.CLOSE;
+                                  CommandProcessor_L := 'command.com';
+                                  Argument_L := '/c';
+                                  DOSCommand_L := 'copy c:\DPD_drk.txt LPT1';
+                                END;
+
+               DataItemLinkReference=FreightDocLine;
+               DataItemLink=No.=FIELD(Customer No.) }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      Addr_G@1000 : ARRAY [1,5] OF Text[250];
+      NoOfRecords_G@1001 : Integer;
+      NoOfColumns_G@1003 : Integer;
+      WeightText_G@1006 : Text[30];
+      CompanyInfo_GT@1007 : Record 79;
+      CompInfoArr_G@1008 : ARRAY [4] OF Text[50];
+      CR_Char_G@1009 : Char;
+      LF_Char_G@1010 : Char;
+      ESC_Char_G@1011 : Char;
+      FreeSpace_G@1012 : Text[30];
+      FreeSpace2_G@1013 : Text[30];
+      FreeSpace3_G@1014 : Text[30];
+
+    PROCEDURE CharDefinitions@2();
+    BEGIN
+      CR_Char_G := 13;
+      LF_Char_G := 10;
+      ESC_Char_G := 27;
+      FreeSpace_G := '                   ';
+      FreeSpace2_G := '                          ';
+      FreeSpace3_G := '                            ';
+    END;
+
+    PROCEDURE FreeSpace_GGenerator@1(Qty_P@1000 : Integer) : Text[30];
+    VAR
+      i_L@1001 : Integer;
+      RetVal_L@1002 : Text[30];
+    BEGIN
+      RetVal_L := '';
+      IF Qty_P <= 30 THEN
+        FOR i_L := 1 TO Qty_P DO
+          RetVal_L := RetVal_L + ' ';
+
+      EXIT(RetVal_L);
+    END;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

@@ -1,0 +1,49 @@
+﻿OBJECT Page 5053479 POS Campaign Request
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053384;
+    PageType=StandardDialog;
+    OnOpenPage=BEGIN
+                 DELETEALL();
+                 PK := 1;
+                 INSERT;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;;Container;
+                Name=C;
+                ContainerType=ContentArea }
+
+    { 1117300005;1;Group  ;
+                GroupType=Group }
+
+    { 1117300001;1;Field  ;
+                SourceExpr="Valid From Date" }
+
+    { 1117300002;1;Field  ;
+                SourceExpr="Valid From Time" }
+
+    { 1117300003;1;Field  ;
+                SourceExpr="Valid To Date" }
+
+    { 1117300004;1;Field  ;
+                SourceExpr="Valid To Time" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

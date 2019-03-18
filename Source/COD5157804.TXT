@@ -1,0 +1,3791 @@
+﻿OBJECT Codeunit 5157804 CSV Port Procedures
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.04.17;
+    Time=12:00:00;
+    Version List=OPP10.00.03;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@5157817 : Record 98;
+      OPplusSetup@5157803 : Record 5157802;
+      PmtImportInterface@5157819 : Record 5157810;
+      PmtImportLine@5157822 : Record 5157809;
+      ImportJournal@5157831 : Record 5157808;
+      Port@1140009 : Record 5157805;
+      PortLine@1140008 : Record 5157806;
+      PortLineMapping@5157877 : Record 5157818;
+      All@1140007 : Record 2000000041;
+      Objects@5157804 : Record 2000000001;
+      CompanyTemp@5157805 : TEMPORARY Record 2000000006;
+      NoSeriesMgmt@5157806 : Codeunit 396;
+      FileMgt@5157835 : Codeunit 419;
+      FinanceTools@5157802 : Codeunit 5157802;
+      MyRec@1140003 : RecordRef;
+      ImportRegisterNo@5157821 : Code[20];
+      ImportFileName@5157833 : Text[255];
+      MessageFilename@5157841 : Text[255];
+      ServerFileName@5157840 : Text[1024];
+      TableCaptionText@5157844 : Text[50];
+      Delimiter@1140002 : Text[1];
+      Separator@5157842 : Text[10];
+      Counter@1140000 : Integer;
+      Text001@1140011 : TextConst 'DEU=Datei %1 nicht gefunden.;ENU=File %1 not found.';
+      Text002@1140010 : TextConst 'DEU=Keine Felder definiert oder alle unterdrückt.;ENU=No Fields defined or all Fields marked ''Processing only''.';
+      Text003@5157854 : TextConst 'DEU=OPplus-CSV-Port (*.oppc)|*.oppc|CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*;ENU=OPplus CSV Port (*.oppc)|*.oppc|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*';
+      Text004@1140031 : TextConst 'DEU=Für den Bankimport muss Feld %1 definiert und aktiv sein.;ENU=Field %1 has to be defined and active for importing pmt. entry files.';
+      Text005@1140012 : TextConst 'DEU=Alle bestehenden Datenspalten werden gelöscht.\Trotzdem fortfahren?;ENU=Existing Lines will be deleted.\Continue anyway?';
+      TAB@1140013 : Text[1];
+      COLON@5157818 : Text[1];
+      MyType@1140020 : 'Integer,Decimal,Date';
+      CRLF@1140014 : Text[2];
+      AccountsInserted@5157810 : Integer;
+      RecordsInserted@1140022 : Integer;
+      RecordsModified@1140023 : Integer;
+      RecordsSkipped@5157811 : Integer;
+      PmtEntryTableID@5157807 : Integer;
+      PrimaryKeyField@1140030 : Integer;
+      PrimaryKeyInt@1140028 : Integer;
+      StmtLineNo@5157857 : Integer;
+      PrimaryKeyCode@1140029 : Code[20];
+      Text006@5157808 : TextConst 'DEU=Zeile %1: Keine Angaben zum Konto.;ENU=Line %1: Account could not be identified.';
+      Text007@5157809 : TextConst 'DEU=Es sind nicht alle Schlüsselfelder vorhanden.;ENU=All Fields in the Key must be defined.';
+      Text008@5157812 : TextConst 'DEU=Wollen Sie %1 auf die Standardwerte zurücksetzen?;ENU=%1 already exists. Reset to defaults?';
+      Text009@5157813 : TextConst 'DEU=Schnittstelle nach %1-Muster;ENU=Interface conforming to %1';
+      Text010@5157814 : TextConst 'DEU=%1 Standardschnittstelle(n) definiert, %2 angelegt, %3 zurückgesetzt.;ENU=%1 Standard Interface(s) defined,\%2 created,\%3 set to defaults.';
+      Text011@5157855 : TextConst 'DEU=Kontoauszug / Avis öffnen;ENU=Open Bank Account Statement / Payment Memo';
+      Text012@5157816 : TextConst 'DEU=%1 %2 angelegt.;ENU=%1 %2 inserted.';
+      Text013@5157823 : TextConst 'DEU=%1 CSV-Port-Beschreibungen exportiert nach %2.;ENU=%1 CSV Port descriptions exported to %2.';
+      Text014@5157824 : TextConst 'DEU="%1 CSV-Port-Beschreibungen in Importdatei gefunden; %2 eingetragen, %3 übersprungen.";ENU="%1 CSV Port descriptions found in import file; %2 inserted, %3 skipped."';
+      Text015@5157826 : TextConst 'DEU=CSV-Port-Beschreibung(en) speichern unter.;ENU=Save CSV Port description(s).';
+      Text016@5157827 : TextConst 'DEU=CSV-Port-Beschreibung(en) öffnen.;ENU=Open CSV Port description(s).';
+      Text017@5157828 : TextConst 'DEU=Textdateien (*.txt)|*.txt|CSV-Dateien (*.csv)|*.csv|Alle Dateien (*.*)|*.*;ENU=Text Files (*.txt)|*.txt|CSV Files (*.csv)|*.csv|All Files (*.*)|*.*';
+      Text018@5157829 : TextConst 'DEU=Wollen Sie die Datei %1 löschen?;ENU=Do you want to delete file %1?';
+      Text019@5157830 : TextConst 'DEU="<Platzhalter: ";ENU="<Dummy: "';
+      Text020@5157834 : TextConst 'DEU=CSV/Text-Datei öffnen;ENU=Open CSV/Text File';
+      DecimalSeparator@5157836 : Text[1];
+      ThousandSeparator@5157837 : Text[1];
+      Text024@5157843 : TextConst 'DEU=Tabelle %1 existiert in dieser Datenbank nicht (mehr).;ENU=Table %1 (no longer) exists in this database.';
+      Text025@5157825 : TextConst 'DEU=Es sollen mehr Sätze ausgelassen werden, als in der %1 vorhanden sind.;ENU=You want do drop/skip more records than %1 contains.';
+      XmlDoc@5157832 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{F6D90F11-9C73-11D3-B32E-00C04F990BB4}:'Microsoft XML, v3.0'.DOMDocument";
+      XmlNode1@5157846 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{2933BF80-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v3.0'.IXMLDOMNode";
+      XmlNode2@5157848 : Automation "{F5078F18-C551-11D3-89B9-0000F81FE221} 3.0:{2933BF80-7B36-11D2-B20E-00C04F983E60}:'Microsoft XML, v3.0'.IXMLDOMNode";
+      XmlTool@5157847 : Codeunit 6224;
+      DEBUG@5157845 : Boolean;
+      DebugFile@5157820 : File;
+      XML@5157849 : Boolean;
+      Preview@5157852 : Boolean;
+      PreviewStartRecord@5157838 : Integer;
+      PreviewRecord@5157850 : Integer;
+      PreviewColumn@5157851 : Integer;
+      PreviewMax@5157853 : Integer;
+      Text026@5157856 : TextConst 'DEU=Fehler beim Öffnen von %1.;ENU=Could not open %1.';
+      Autocounter@5157858 : ARRAY [256] OF Integer;
+      SearchStr1@5157860 : Text[1];
+      SearchStr2@5157859 : Text[1];
+      MaxLenOldValue@5157861 : Integer;
+      PreCheckNeeded@5157863 : Boolean;
+      OPPLicenseInfo@5157862 : Codeunit 5158000;
+      CallLevel@5157865 : Integer;
+      FieldValidate@5157867 : Boolean;
+      OPPTriggerMgt@5157868 : Codeunit 5158001;
+      StoredValues@5157870 : ARRAY [1000,3] OF Text;
+      PmtImportLine_Temp@5157872 : TEMPORARY Record 5157809;
+      OldInterfaceCode@5157873 : Code[20];
+      NewInterfaceCode@5157874 : Boolean;
+      UseExtMapping@5157878 : Boolean;
+
+    PROCEDURE RunPreview@5157819(PortCode@5157802 : Code[20]);
+    BEGIN
+      Import(PortCode,'',TRUE);
+    END;
+
+    PROCEDURE Import@1140018(PortCode@1140000 : Code[20];Filename@5157814 : Text[1024];PreviewPara@5157808 : Boolean) : Integer;
+    VAR
+      Pmt@5157815 : Boolean;
+      Window@5157817 : Dialog;
+      ImportFile@5157804 : File;
+      ImportStream@5157805 : InStream;
+      FileLen@5157810 : Integer;
+      Indicator@5157809 : Integer;
+      LinesRead@5157806 : Integer;
+      MaxLine@5157807 : Integer;
+      Line@5157802 : Text[1024];
+      Serverfilename@5157803 : Text[1024];
+      BigLine@5157812 : BigText;
+      MaxLineLen@5157816 : Integer;
+      n@5157813 : Integer;
+      Text10000@5157818 : TextConst 'DEU=Import von: #1#################;ENU=Import of: #1#################';
+      Text20000@5157819 : TextConst 'DEU=\Eingelesen: @2@@@@@@@@@@;ENU=\Done: @2@@@@@@@@@@';
+      Text30000@5157820 : TextConst 'DEU=Die Datei hat weniger Zeilen, als übersprungen werden sollen (%1 | %2).;ENU=The File has less lines than lines to be skipped/dropped (%1 | %2).';
+      Big2@5157822 : BigText;
+      Continue@5157821 : Boolean;
+      PortLineTest@5157823 : Record 5157806;
+      ActCompany@5157824 : Text[30];
+    BEGIN
+      CLEARALL;
+
+      Preview := PreviewPara;
+      // Test CSV Port
+      Port.RESET;
+      Port.GET(PortCode);
+      Pmt := Port.BankImport;
+      TestTable;
+      IF Filename = '' THEN
+        Port.TESTFIELD("File Name");
+
+      PortLine.RESET;
+      PortLine.SETRANGE(Code,Port.Code);
+      PortLine.SETRANGE("Processing Only",FALSE);
+      IF NOT PortLine.FINDSET THEN
+        ERROR(Text002);
+      PortLine.SETCURRENTKEY(Code,"Table No.",Position);
+
+      // Test File
+      IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+        IF FinanceTools.fsExists(Filename) THEN
+          ImportFileName := Filename
+        ELSE IF FinanceTools.fsExists(Port."File Name") THEN
+          ImportFileName := Port."File Name"
+        ELSE BEGIN
+          ImportFileName := GetFileName(Port."File Name",'');
+          IF (ImportFileName <> Port."File Name") AND (STRPOS(Port."File Name",'*') = 0) THEN BEGIN
+            Port."File Name" := ImportFileName;
+            Port.MODIFY;
+          END;
+        END;
+        MessageFilename := SetGlobals(ImportFileName);
+        IF NOT FinanceTools.fsExists(ImportFileName) THEN
+          ERROR(Text001,MessageFilename);
+        Serverfilename := FileMgt.UploadFileSilent(ImportFileName);
+      END ELSE BEGIN
+        IF FinanceTools.fsExistsServer(Filename) THEN
+          ImportFileName := Filename
+        ELSE IF FinanceTools.fsExistsServer(Port."File Name") THEN
+          ImportFileName := Port."File Name"
+        ELSE BEGIN
+          ImportFileName := GetFileName(Port."File Name",'');
+          IF (ImportFileName <> Port."File Name") AND (STRPOS(Port."File Name",'*') = 0) THEN BEGIN
+            Port."File Name" := ImportFileName;
+            Port.MODIFY;
+          END;
+        END;
+        MessageFilename := SetGlobals(ImportFileName);
+        IF NOT FinanceTools.fsExistsServer(ImportFileName) THEN
+          ERROR(Text001,MessageFilename);
+        Serverfilename := ImportFileName;
+      END;
+
+      // Detailed Test CSV Port
+      MyRec.OPEN(Port."Table No.");
+      IF Pmt THEN
+        CheckPayment()
+      ELSE
+        CheckKeys();
+
+      IF Port."Delete LF without CR in File" THEN
+        ClearLFfromFile(Serverfilename);
+      IF Port."Delete CRLF within Delimiter" THEN
+        ClearCRLFinDeli(Serverfilename,PortCode);
+
+
+      ImportFile.WRITEMODE := FALSE;
+      IF NOT ImportFile.OPEN(Serverfilename) THEN
+        ERROR(Text026,MessageFilename);
+      ImportFile.CREATEINSTREAM(ImportStream);
+      FileLen := ImportFile.LEN;
+      MaxLineLen := MAXSTRLEN(Line);
+
+      // Count lines, get MaxLine
+      MaxLine := 0;
+      IF Port.SkipLines + Port.DropLines > 0 THEN BEGIN
+        REPEAT
+          n := ImportStream.READTEXT(Line,MaxLineLen);
+          IF n < MaxLineLen THEN
+            MaxLine += 1;
+        UNTIL ImportStream.EOS;
+        MaxLine := MaxLine - (Port.SkipLines + Port.DropLines);
+        IF MaxLine < 1 THEN
+          ERROR(Text30000,MaxLine,Port.SkipLines + Port.DropLines);
+        // Reset Stream
+        // existing code confuses lineno. and linecounter, so if next line is omitted
+        // skiplines will be counted twice
+        MaxLine += Port.SkipLines;
+        CLEAR(ImportStream);
+        ImportFile.CREATEINSTREAM(ImportStream);
+        WHILE LinesRead < Port.SkipLines DO BEGIN
+          n := ImportStream.READTEXT(Line,MaxLineLen);
+          IF n < MaxLineLen THEN
+            LinesRead += 1;
+        END;
+      END;
+
+      PortLine.RESET;
+      PortLine.SETCURRENTKEY(Code,"Table No.",Position);
+      PortLine.SETRANGE(Code,Port.Code);
+
+      IF Preview THEN
+        PreviewProcedures(1,'');
+
+      CLEAR(MyRec);
+      MyRec.OPEN(Port."Table No.");
+
+      PortLineTest.SETRANGE(Code,Port.Code);
+      PortLineTest.SETFILTER(Importfilter,'<>%1','');
+      IF PortLineTest.FINDFIRST THEN
+        PreCheckNeeded := TRUE
+      ELSE
+        PreCheckNeeded := FALSE;
+      PortLineTest.RESET;
+      PortLineTest.SETRANGE(Code,Port.Code);
+      PortLineTest.SETRANGE("Ext. Mapping",TRUE);
+      IF PortLineTest.FINDFIRST THEN
+        UseExtMapping := TRUE
+      ELSE
+        UseExtMapping := FALSE;
+      Indicator := 1;
+      Window.OPEN(Text10000 + Text20000,MessageFilename,Indicator);
+      CLEAR(Autocounter);
+      // FixCol
+      IF Port.LineLen > 0 THEN BEGIN
+        MaxLineLen := Port.LineLen;
+        REPEAT
+          Continue := TRUE;
+          IF (LinesRead MOD 20 = 0) THEN BEGIN
+            Indicator := ROUND(ImportFile.POS / FileLen * 10000,1);
+            Window.UPDATE(2,Indicator);
+          END;
+          n := ImportStream.READTEXT(Line,MaxLineLen);
+          LinesRead += 1;
+          BigLine.ADDTEXT(Line);
+          IF Port.FilterStr <> '' THEN
+            IF Port."Filter As Exclude" THEN
+              IF STRPOS(Line,Port.FilterStr) = 0 THEN
+                Continue := TRUE
+              ELSE
+                Continue := FALSE
+            ELSE
+              IF STRPOS(Line,Port.FilterStr) = 0 THEN
+                Continue := FALSE
+              ELSE
+                Continue := TRUE;
+          IF Continue THEN
+            IF PreCheckNeeded THEN
+              IF PreCheckFilter(BigLine) THEN
+                ProcessImportLine(BigLine,Big2)
+            ELSE
+              ProcessImportLine(BigLine,Big2);
+          CLEAR(BigLine);
+          CLEAR(Big2);
+        UNTIL n < MaxLineLen;
+      END ELSE BEGIN
+        // CSV
+        WHILE NOT ImportStream.EOS DO BEGIN
+          Continue := TRUE;
+          IF (LinesRead MOD 20 = 0) THEN BEGIN
+            Indicator := ROUND(ImportFile.POS / FileLen * 10000,1);
+            Window.UPDATE(2,Indicator);
+          END;
+          n := ImportStream.READTEXT(Line,MaxLineLen);
+          BigLine.ADDTEXT(Line);
+          IF n < MaxLineLen THEN BEGIN
+            IF Port.FilterStr <> '' THEN BEGIN
+              IF Port."Filter As Exclude" THEN
+                IF STRPOS(Line,Port.FilterStr) = 0 THEN
+                  Continue := TRUE
+                ELSE
+                  Continue := FALSE
+              ELSE
+                IF STRPOS(Line,Port.FilterStr) = 0 THEN
+                  Continue := FALSE
+                ELSE
+                  Continue := TRUE;
+            END;
+            LinesRead += 1;
+            IF Continue THEN BEGIN
+              IF BigLine.LENGTH > 0 THEN BEGIN
+                IF MaxLine = 0 THEN BEGIN
+                  IF PreCheckNeeded THEN BEGIN
+                    IF PreCheckFilter(BigLine) THEN
+                      ProcessImportLine(BigLine,Big2);
+                  END ELSE
+                    ProcessImportLine(BigLine,Big2);
+                END ELSE IF LinesRead <= MaxLine THEN BEGIN
+                  IF PreCheckNeeded THEN BEGIN
+                    IF PreCheckFilter(BigLine) THEN
+                      ProcessImportLine(BigLine,Big2);
+                  END ELSE
+                    ProcessImportLine(BigLine,Big2);
+                END;
+              END;
+            END;
+            CLEAR(BigLine);
+            CLEAR(Big2);
+          END;
+        END;
+      END;
+
+      ImportFile.CLOSE;
+      Window.CLOSE;
+      MyRec.CLOSE;
+      CLEAR(ImportStream);
+      CLEAR(ImportFile);
+      CLEAR(MyRec);
+
+      IF Preview THEN BEGIN
+        COMMIT;
+        PreviewProcedures(4,'');
+      END ELSE BEGIN
+        IF Pmt THEN BEGIN
+          IF CompanyTemp.ISEMPTY THEN BEGIN
+            CompanyTemp.Name := COMPANYNAME;
+            CompanyTemp.INSERT;
+          END;
+          IF CompanyTemp.FINDSET(FALSE,FALSE) THEN BEGIN
+            ActCompany := COMPANYNAME;
+            REPEAT
+              ImportJournal.CHANGECOMPANY(CompanyTemp.Name);
+                ImportJournal.SETRANGE("In Progress",TRUE);
+                IF ImportJournal.FINDSET THEN REPEAT
+                  ImportJournal.CALCFIELDS("No. of Entries");
+                  ImportJournal."Total No. of Entries" := ImportJournal."No. of Entries";
+                  ImportJournal."Data from Company" := ActCompany;
+                  ImportJournal.MODIFY;
+                UNTIL ImportJournal.NEXT = 0;
+              ImportJournal.MODIFYALL("In Progress",FALSE);
+            UNTIL CompanyTemp.NEXT = 0;
+          END;
+          IF (AccountsInserted > 0) THEN
+            MESSAGE(Text012,AccountsInserted,PmtImportInterface.TABLECAPTION);
+        END ELSE BEGIN
+          IF Port.Logfile THEN
+            LogFile(MessageFilename);
+        END;
+
+        IF Port."Delete Import File" = Port."Delete Import File"::Ask THEN BEGIN
+          IF CONFIRM(Text018,TRUE,MessageFilename) THEN
+            FinanceTools.fsErase(ImportFileName);
+        END ELSE IF Port."Delete Import File" = Port."Delete Import File"::Yes THEN
+          FinanceTools.fsErase(ImportFileName)
+        ELSE IF Port."Delete Import File" = Port."Delete Import File"::Backup THEN BEGIN
+          IF Port.BankImport THEN
+            FinanceTools.fsRename(ImportFileName,OPplusSetup."MT940 Backup Path" + MessageFilename);
+        END;
+
+      END;
+
+      IF DEBUG THEN
+        DebugFile.CLOSE;
+
+      EXIT(AccountsInserted);
+    END;
+
+    LOCAL PROCEDURE ProcessImportLine@1140003(VAR BigLine@1140000 : BigText;VAR BigLine2@5157807 : BigText) : Boolean;
+    VAR
+      TempText@1140002 : Text[1024];
+      Pos@1140001 : Integer;
+      myField@1140003 : FieldRef;
+      SkipValidate@5157805 : Boolean;
+      TempBool@1140004 : Boolean;
+      TempInt@1140005 : Integer;
+      TempDec@1140007 : Decimal;
+      TempTime@1140008 : Time;
+      TempDateTime@1140009 : DateTime;
+      TempCode@1140010 : Code[30];
+      HasDelimiter@1140015 : Boolean;
+      TempOptionStr@5157802 : Text[255];
+      k@5157803 : Integer;
+      OptionDone@5157804 : Boolean;
+      Negative@5157806 : Boolean;
+      LastLineNo@5157814 : Integer;
+      Temptext2@5157810 : Text[1024];
+      PortLineMapping_Temp@5157808 : TEMPORARY Record 5157818;
+      PortLineNo2@5157829 : Integer;
+    BEGIN
+      FieldValidate := FALSE;
+      IF Preview THEN BEGIN
+        PreviewRecord += 1;
+        PreviewProcedures(2,'');
+        PreviewColumn := 0;
+      END;
+
+      MyRec.INIT;
+      IF NOT Port.BankImport THEN BEGIN
+        IF PrimaryKeyField > 0 THEN BEGIN
+          myField := MyRec.FIELD(PrimaryKeyField);
+          IF PrimaryKeyInt > 0 THEN BEGIN
+            myField.VALUE := PrimaryKeyInt;
+            PrimaryKeyInt += 1;
+          END ELSE IF PrimaryKeyCode <> '' THEN BEGIN
+            myField.VALUE := PrimaryKeyCode;
+            PrimaryKeyCode := INCSTR(PrimaryKeyCode);
+          END;
+        END;
+      END;
+
+      PortLine.FINDSET;
+      PortLineMapping.RESET;
+      PortLineMapping.SETCURRENTKEY("CSV Port Code","CSV Port Line No.","Old Value");
+      MaxLenOldValue := MAXSTRLEN(PortLineMapping."Old Value");
+      IF UseExtMapping THEN
+        CLEAR(StoredValues);
+      REPEAT
+        CLEAR(TempText);
+        // Extract FieldText
+        IF Port.FixCol THEN BEGIN
+          IF PortLine.Colwidth > 0 THEN
+            BigLine.GETSUBTEXT(TempText,PortLine.StartPos,PortLine.Colwidth);
+        END ELSE BEGIN
+          Pos := BigLine.TEXTPOS(Separator);
+          IF Pos < 1 THEN BEGIN
+            BigLine.GETSUBTEXT(TempText,1);
+            IF Delimiter <> '' THEN
+              TempText := DELCHR(TempText,'<>',Delimiter);
+          END ELSE BEGIN
+            BigLine.GETSUBTEXT(TempText,1,1);
+            CLEAR(HasDelimiter);
+            IF TempText = Delimiter THEN BEGIN
+              HasDelimiter := TRUE;
+              Pos := BigLine.TEXTPOS(Delimiter + Separator);
+              IF Pos = 1 THEN BEGIN
+                BigLine.GETSUBTEXT(TempText,2,Pos - 1);
+                BigLine.GETSUBTEXT(BigLine2,Pos + 1);
+              END ELSE IF Pos > 1 THEN BEGIN
+                BigLine.GETSUBTEXT(TempText,2,Pos - 2);
+                BigLine.GETSUBTEXT(BigLine2,Pos + 2);
+              END ELSE BEGIN
+                BigLine.GETSUBTEXT(BigLine2,2);
+                Pos := BigLine2.TEXTPOS(Delimiter);
+                IF Pos > 0 THEN BEGIN
+                  BigLine2.GETSUBTEXT(TempText,1,Pos - 1);
+                  BigLine2.GETSUBTEXT(BigLine2,1,Pos + 1);
+                END ELSE BEGIN
+                  Pos := BigLine2.TEXTPOS(Separator);
+                  IF Pos > 0 THEN BEGIN
+                    BigLine2.GETSUBTEXT(TempText,1,Pos - 1);
+                    BigLine2.GETSUBTEXT(BigLine2,1,Pos + 1);
+                  END;
+                END;
+              END;
+            END ELSE BEGIN
+              Pos := BigLine.TEXTPOS(Separator);
+              IF Pos > 0 THEN BEGIN
+                BigLine.GETSUBTEXT(TempText,1,Pos - 1);
+                BigLine.GETSUBTEXT(BigLine2,Pos + 1);
+              END;
+            END;
+          END;
+          CLEAR(BigLine);
+          BigLine2.GETSUBTEXT(BigLine,1);
+          CLEAR(BigLine2);
+        END;
+
+        IF Preview THEN
+          SkipValidate := TRUE
+        ELSE
+          SkipValidate := PortLine.SkipTrigger;
+        // Preprocess FieldText, except Encoding (done when necessary)
+        TempText := DELCHR(TempText,'<>');
+        IF TempText <> '' THEN BEGIN
+          IF PortLine.LeftDrop > 0 THEN BEGIN
+            IF STRLEN(TempText) >= PortLine.LeftDrop THEN
+              TempText := COPYSTR(TempText,PortLine.LeftDrop + 1);
+          END;
+          IF PortLine.RightDrop > 0 THEN BEGIN
+            IF STRLEN(TempText) >= PortLine.RightDrop THEN
+              TempText := COPYSTR(TempText,1,STRLEN(TempText)-PortLine.RightDrop);
+          END;
+          IF PortLine.ContentLength > 0 THEN BEGIN
+            IF STRLEN(TempText) >= PortLine.ContentLength THEN
+              TempText := COPYSTR(TempText,1,PortLine.ContentLength);
+          END;
+        END;
+
+        IF PortLine.Formatstring <> '' THEN BEGIN
+          SearchStr1 := '%';
+          SearchStr2 := '#';
+          IF STRPOS(PortLine.Formatstring,SearchStr1) > 0 THEN BEGIN
+            TempText := COPYSTR(STRSUBSTNO(PortLine.Formatstring,
+                                   TODAY, // %1
+                                   WORKDATE, // %2
+                                   CALCDATE('<-CM-1D>',TODAY), // %3
+                                   CALCDATE('<CM>',TODAY)), // %4
+                                   1,MAXSTRLEN(TempText));
+          END ELSE IF (STRPOS(PortLine.Formatstring,SearchStr2) > 0) THEN BEGIN
+            IF NOT PortLine."Formula included" THEN
+              EvaluateFormatString(TempText,PortLineMapping_Temp)
+            ELSE IF PortLine."Formula included" THEN
+              EvaluateFormula(TempText,PortLineMapping_Temp);
+          END ELSE
+            TempText := PortLine.Formatstring;
+          IF PortLine."Formula included" THEN BEGIN
+            // CHG_001430 -
+            //Temptext2 := '(' + DELCHR(TempText,'=','.') + ')';
+            Temptext2 := '(' + DELCHR(TempText,'=',ThousandSeparator) + ')';
+            // CHG_001430 +
+            Temptext2 := FindDoubleNeg(Temptext2);
+            TempText := FORMAT(Calculate(TRUE,Temptext2));
+          END;
+
+        END;
+        IF UseExtMapping THEN
+          StoredValues[PortLine.Position][1] := TempText;
+
+        IF PortLine."Text before" <> '' THEN
+          TempText := PortLine."Text before" + TempText;
+        IF PortLine."Text after" <> '' THEN
+          TempText += PortLine."Text after";
+        // CHG_001496 -
+        IF PortLine.ContentLength > 0 THEN BEGIN
+          IF STRLEN(TempText) >= PortLine.ContentLength THEN
+            TempText := COPYSTR(TempText,1,PortLine.ContentLength);
+        END;
+        // CHG_001496 +
+        IF PortLine.Colwidth > 0 THEN
+          TempText := COPYSTR(TempText,1,PortLine.Colwidth);
+
+        IF PortLine.CustomProcID <> 0 THEN
+          TempText := CustomProcedure(PortLine.CustomProcID,TempText);
+
+        IF PortLine."Auto Increment" THEN BEGIN
+          Autocounter[PortLine.Position] += PortLine."Increment Value";
+          TempText := FORMAT(Autocounter[PortLine.Position]);
+        END;
+        IF PortLine."Field No." <> 0 THEN BEGIN
+          All.GET(PortLine."Table No.",PortLine."Field No.");
+          myField := MyRec.FIELD(PortLine."Field No.");
+          IF (All.Class=All.Class::Normal) AND (All.Type IN [All.Type::Code, All.Type::Option, All.Type::Text]) AND
+             (Port.Encoding = Port.Encoding::ANSI)
+          THEN
+            TempText := FinanceTools.Ansi2Ascii(TempText);
+        END;
+        IF (PortLine."Processing Only" = FALSE) AND
+          (PortLine."Table No." > 0)
+        THEN BEGIN
+          PortLineMapping.RESET;
+          PortLineMapping.SETRANGE("CSV Port Code",PortLine.Code);
+          PortLineMapping.SETRANGE("CSV Port Line No.",PortLine."Line No.");
+          IF PortLineMapping.FINDFIRST THEN BEGIN
+            IF TempText = '' THEN
+              PortLineMapping.SETFILTER("Old Value",'=%1','')
+            ELSE
+              PortLineMapping.SETRANGE("Old Value",COPYSTR(TempText,1,MaxLenOldValue));
+            IF PortLineMapping.FINDFIRST THEN BEGIN
+              TempText := PortLineMapping."New Value";
+              IF PortLineMapping.Fieldlinking THEN BEGIN
+                PortLine.Fieldlinking := TRUE;
+                PortLine.Formatstring := TempText;
+                TempText := '';
+                EvaluateFormatString(TempText,PortLineMapping_Temp)
+              END;
+            END;
+            IF UseExtMapping THEN BEGIN
+              StoredValues[PortLine.Position][2] := TempText;
+              IF PortLine."Ext. Mapping" THEN
+                FillExtendedMappings(TempText);
+            END;
+          END;
+
+          IF PortLine.Fieldlinking THEN BEGIN
+            PortLineMapping_Temp.RESET;
+            PortLineMapping_Temp.SETRANGE("CSV Port Code",PortLine.Code);
+            PortLineMapping_Temp.SETRANGE("CSV Port Line No.",PortLine."Line No.");
+            IF PortLineMapping_Temp.FINDLAST THEN
+              LastLineNo := PortLineMapping_Temp."Line No.";
+            PortLineMapping_Temp."CSV Port Code" := PortLine.Code;
+            PortLineMapping_Temp."CSV Port Line No." := PortLine."Line No.";
+            PortLineMapping_Temp."Line No." := LastLineNo + 10000;
+            PortLineMapping_Temp."New Value" := TempText;
+            PortLineMapping_Temp.INSERT;
+          END;
+        END;
+        // CHG_001496 -
+        IF PortLine.ContentLength > 0 THEN BEGIN
+          IF STRLEN(TempText) >= PortLine.ContentLength THEN
+            TempText := COPYSTR(TempText,1,PortLine.ContentLength);
+        END;
+        // CHG_001496 +
+
+        IF PortLine.Colwidth > 0 THEN BEGIN
+          IF STRLEN(TempText) > PortLine.Colwidth THEN
+            TempText := COPYSTR(TempText,1,PortLine.Colwidth)
+          ELSE IF STRLEN(TempText) < PortLine.Colwidth THEN BEGIN
+            IF PortLine.PadChar = '' THEN
+              PortLine.PadChar[1] := 32;
+            IF PortLine.Padding = PortLine.Padding::Left THEN BEGIN
+              WHILE STRLEN(TempText) < PortLine.Colwidth DO
+                TempText := PortLine.PadChar + TempText;
+            END ELSE
+              TempText := PADSTR(TempText,PortLine.Colwidth,PortLine.PadChar);
+          END;
+        END;
+        IF PortLine.ValidatePosition <> 0 THEN BEGIN
+          FieldValidate := TRUE;
+          SkipValidate := TRUE;
+        END;
+        // Process Field
+        IF UseExtMapping THEN
+          IF StoredValues[PortLine.Position,3] <> '' THEN
+            TempText := StoredValues[PortLine.Position,3];
+        IF (TempText <> '') AND
+          (PortLine."Processing Only" = FALSE) AND
+          (PortLine."Table No." > 0) AND (PortLine."Field No." > 0)
+        THEN BEGIN
+
+          All.GET(PortLine."Table No.",PortLine."Field No.");
+          myField := MyRec.FIELD(PortLine."Field No.");
+
+          IF (All.Class = All.Class::Normal) AND (All.Type <> All.Type::BLOB) THEN BEGIN
+
+            IF Port.Encoding = Port.Encoding::ANSI THEN BEGIN
+              IF All.Type IN [All.Type::Code, All.Type::Option, All.Type::Text] THEN
+                TempText := FinanceTools.Ansi2Ascii(TempText);
+            END;
+
+            IF All.Type IN [All.Type::Decimal,All.Type::Integer] THEN BEGIN
+              TempText := DELCHR(TempText,'<>');  // wichtig für "feste Spaltenbreiten" Sonst wird "-" nicht gefunden
+              TempText := DELCHR(TempText,'<>','+');
+              Negative := (STRPOS(TempText,'-') = 1) OR (STRPOS(TempText,'-') = STRLEN(TempText));
+              IF Negative THEN
+                TempText := DELCHR(TempText,'<>','-');
+            END;
+
+            CASE All.Type OF
+
+              All.Type::Boolean: BEGIN
+                IF EVALUATE(TempBool,TempText) THEN BEGIN
+                  IF NOT SkipValidate THEN
+                    myField.VALIDATE(TempBool)
+                  ELSE
+                    myField.VALUE := TempBool;
+                END ELSE BEGIN
+                  TempText := LOWERCASE(DELCHR(TempText));
+                  TempBool := TempText IN ['wahr','true','ja','yes','1'];
+                  IF TempBool THEN BEGIN
+                    IF NOT SkipValidate THEN
+                      myField.VALIDATE(TempBool)
+                    ELSE
+                      myField.VALUE := TempBool;
+                  END;
+                END;
+              END;
+
+              All.Type::Date: BEGIN
+                IF NOT SkipValidate THEN
+                  myField.VALIDATE(MakeDate(TempText))
+                ELSE
+                  myField.VALUE := MakeDate(TempText);
+              END;
+
+              All.Type::DateTime: BEGIN
+                IF EVALUATE(TempDateTime,TempText) THEN;
+                IF NOT SkipValidate THEN
+                  myField.VALIDATE(TempDateTime)
+                ELSE
+                  myField.VALUE := TempDateTime;
+              END;
+
+              All.Type::Decimal: BEGIN
+                TempText := COPYSTR(TempText,1,All.Len);
+                IF TempText <> '' THEN BEGIN
+                  IF Port.ThousandSep <> ThousandSeparator THEN
+                    TempText := CONVERTSTR(TempText,Port.ThousandSep,'@');
+                  IF Port.DecimalSep <> DecimalSeparator THEN
+                    TempText := CONVERTSTR(TempText,Port.DecimalSep,DecimalSeparator);
+                  TempText := CONVERTSTR(TempText,'@',ThousandSeparator);
+                  IF EVALUATE(TempDec,TempText) THEN;
+                  IF Negative THEN
+                    TempDec := TempDec * -1;
+                  IF PortLine.Amounts = PortLine.Amounts::Absolute THEN BEGIN
+                    IF TempDec < 0 THEN
+                      TempDec := TempDec * -1;
+                  END ELSE IF PortLine.Amounts = PortLine.Amounts::Invert THEN
+                    TempDec := TempDec * -1
+                  ELSE IF PortLine.Amounts = PortLine.Amounts::Default THEN BEGIN
+                    IF Port.Amounts = Port.Amounts::Absolute THEN BEGIN
+                      IF TempDec < 0 THEN
+                        TempDec := TempDec * -1;
+                    END ELSE IF Port.Amounts = Port.Amounts::Invert THEN
+                      TempDec := TempDec * -1;
+                  END;
+                  IF PortLine.Factor <> 0 THEN
+                    TempDec := TempDec * PortLine.Factor;
+                END ELSE
+                  TempDec := 0;
+                IF NOT SkipValidate THEN
+                  myField.VALIDATE(TempDec)
+                ELSE
+                  myField.VALUE := TempDec;
+              END;
+
+              All.Type::Code: BEGIN
+                TempText := COPYSTR(TempText,1,All.Len);
+                IF EVALUATE(TempCode,TempText) THEN BEGIN
+                  IF NOT SkipValidate THEN
+                    myField.VALIDATE(TempCode)
+                  ELSE
+                    myField.VALUE := TempCode;
+                END;
+              END;
+
+              All.Type::Integer: BEGIN
+                IF EVALUATE(TempInt,TempText) THEN;
+                IF Negative THEN
+                  TempDec := TempDec * -1;
+                IF PortLine.Amounts = PortLine.Amounts::Absolute THEN BEGIN
+                  IF TempInt < 0 THEN
+                    TempInt := TempInt * -1;
+                END ELSE IF PortLine.Amounts = PortLine.Amounts::Invert THEN
+                  TempInt := TempInt * -1
+                ELSE IF PortLine.Amounts = PortLine.Amounts::Default THEN BEGIN
+                  IF Port.Amounts = Port.Amounts::Absolute THEN BEGIN
+                    IF TempInt < 0 THEN
+                      TempInt := TempInt * -1;
+                  END ELSE IF Port.Amounts = Port.Amounts::Invert THEN
+                    TempInt := TempInt * -1;
+                END;
+                IF NOT SkipValidate THEN
+                  myField.VALIDATE(TempInt)
+                ELSE
+                  myField.VALUE := TempInt;
+              END;
+
+              All.Type::Option: BEGIN
+                IF EVALUATE(TempInt,TempText) THEN BEGIN
+                  IF NOT SkipValidate THEN
+                    myField.VALIDATE(TempInt)
+                  ELSE
+                    myField.VALUE := TempInt;
+                END ELSE BEGIN
+                  OptionDone := FALSE;
+                  TempText := DELCHR(LOWERCASE(TempText),'<>');
+                  TempOptionStr := LOWERCASE(myField.OPTIONSTRING);
+                  IF STRPOS(TempOptionStr,TempText) > 0 THEN BEGIN
+                    FOR k := 0 TO GetOption(TempOptionStr) DO BEGIN
+                      IF COPYSTR(SELECTSTR(k + 1,TempOptionStr),1,STRLEN(TempText)) = TempText THEN BEGIN
+                        IF NOT SkipValidate THEN
+                          myField.VALIDATE(k)
+                        ELSE
+                          myField.VALUE := k;
+                        OptionDone := TRUE;
+                      END;
+                    END;
+                  END;
+                  IF NOT OptionDone THEN BEGIN
+                    TempOptionStr := LOWERCASE(myField.OPTIONCAPTION);
+                    IF STRPOS(TempOptionStr,TempText) > 0 THEN BEGIN
+                      FOR k := 0 TO GetOption(TempOptionStr) DO BEGIN
+                        IF COPYSTR(SELECTSTR(k + 1,TempOptionStr),1,STRLEN(TempText)) = TempText THEN BEGIN
+                          IF NOT SkipValidate THEN
+                            myField.VALIDATE(k)
+                          ELSE
+                            myField.VALUE := k;
+                          OptionDone := TRUE;
+                        END;
+                      END;
+                    END;
+                  END;
+                  IF NOT OptionDone THEN BEGIN
+                    IF NOT SkipValidate THEN
+                      myField.VALIDATE(0)
+                    ELSE
+                      myField.VALUE := 0;
+                  END;
+                END;
+              END;
+
+              All.Type::Text: BEGIN
+                // special treatment of purpose row
+                IF (PortLine.CustomProcID = 999) AND (Port."Table No." = 5157809) AND
+                   (PortLine."Field No." > 18) AND (PortLine."Field No." < 32)
+                THEN BEGIN
+                  PortLineNo2 := PortLine."Field No.";
+                  WHILE (TempText <> '') AND (PortLineNo2 < 32) DO BEGIN
+                    myField := MyRec.FIELD(PortLineNo2);
+                    myField.VALUE := DELCHR(COPYSTR(TempText,1,35),'<>');
+                    TempText := COPYSTR(TempText,36);
+
+                    PortLineNo2 := PortLineNo2 + 1;
+                  END;
+                END ELSE BEGIN
+                  TempText := COPYSTR(TempText,1,All.Len);
+                  IF PortLine.TextCase = PortLine.TextCase::Lower THEN
+                    TempText := LOWERCASE(TempText)
+                  ELSE IF PortLine.TextCase = PortLine.TextCase::Upper THEN
+                    TempText := UPPERCASE(TempText)
+                  ELSE IF PortLine.TextCase = PortLine.TextCase::Default THEN BEGIN
+                    IF Port.TextCase = Port.TextCase::lower THEN
+                      TempText := LOWERCASE(TempText)
+                    ELSE IF Port.TextCase = Port.TextCase::upper THEN
+                      TempText := UPPERCASE(TempText);
+                  END;
+
+                  IF NOT SkipValidate THEN
+                    myField.VALIDATE(TempText)
+                  ELSE
+                    myField.VALUE := TempText;
+                END;
+
+              END;
+
+              All.Type::Time: BEGIN
+                IF EVALUATE(TempTime,TempText) THEN;
+                IF NOT SkipValidate THEN
+                  myField.VALIDATE(TempTime)
+                ELSE
+                  myField.VALUE := TempTime;
+              END;
+            END; // case
+          END; // Fieldclass Normal, Fieldtype <> BLOB
+        END; // empty, process, field defined
+
+        IF Preview THEN BEGIN
+          IF (PreviewColumn < PreviewMax + 1) AND
+             (PortLine."Field No." <> 0) AND
+             (PortLine."Processing Only" = FALSE) AND
+             (PortLine.Formatstring = '')
+          THEN BEGIN
+            PreviewColumn += 1;
+            PreviewProcedures(3,TempText);
+          END;
+        END;
+      UNTIL PortLine.NEXT = 0;
+
+      IF NOT Preview THEN BEGIN
+        IF Port.BankImport THEN BEGIN
+          InsertPmtImportLine(MyRec);
+        END ELSE BEGIN
+          IF FieldValidate THEN
+            ValidateFields(MyRec);
+          IF MyRec.INSERT(Port.Trigger) THEN
+            RecordsInserted += 1
+          ELSE BEGIN
+            IF Port.OnFoundSkip THEN
+              RecordsSkipped += 1
+            ELSE IF MyRec.MODIFY(Port.Trigger) THEN
+              RecordsModified += 1;
+          END;
+        END;
+      END;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE Export@1140013(PortCode@1140000 : Code[20]);
+    VAR
+      myField@1140001 : FieldRef;
+      Window@5157811 : Dialog;
+      exFile@5157803 : File;
+      oStream@5157804 : OutStream;
+      BigLine@5157805 : BigText;
+      MaxRec@5157809 : Integer;
+      MaxField@5157806 : Integer;
+      Exported@1140003 : Integer;
+      Text10000@5157807 : TextConst 'DEU=#1################# (Exporttabelle)\;ENU=#1################# (Export-Table)\';
+      Text20000@5157808 : TextConst 'DEU=#2################# (Ausgabedatei)\;ENU=#2################# (Output File)\';
+      Text30000@5157810 : TextConst 'DEU=#3##### Sätze bearbeitet.;ENU=#3##### Records processed.';
+      PortLineTest@5157802 : Record 5157806;
+    BEGIN
+      CLEARALL;
+
+
+      Port.GET(PortCode);
+      Port.TESTFIELD("File Name");
+      MessageFilename := SetGlobals(Port."File Name");
+      TableCaptionText := TestTable;
+
+      PortLine.SETRANGE(Code,Port.Code);
+      IF NOT PortLine.FINDSET(FALSE,FALSE) THEN
+        ERROR(Text002);
+
+      PortLineTest.SETRANGE(Code,Port.Code);
+      PortLineTest.SETFILTER(Importfilter,'<>%1','');
+      IF PortLineTest.FINDFIRST THEN
+        PreCheckNeeded := TRUE
+      ELSE
+        PreCheckNeeded := FALSE;
+
+      PortLine.SETCURRENTKEY(Code,"Table No.",Position);
+      MaxField := PortLine.COUNT;
+      IF OPPTriggerMgt.IsGUIAllowed THEN
+        ServerFileName := FileMgt.ServerTempFileName('txt')
+      ELSE
+        ServerFileName := Port."File Name";
+      exFile.WRITEMODE := TRUE;
+
+      XML := Port.XML;
+      IF XML THEN
+        ServerFileName += '.xml';
+
+      IF NOT exFile.CREATE(ServerFileName) THEN
+        exFile.OPEN(ServerFileName);
+      exFile.CREATEOUTSTREAM(oStream);
+
+      Window.OPEN(Text10000 + Text20000 + Text30000,TableCaptionText,MessageFilename,Exported);
+
+      IF Port.ExportFieldNames THEN BEGIN
+        ExportFieldNames(BigLine,MaxField);
+        BigLine.WRITE(oStream);
+      END;
+
+      MyRec.OPEN(Port."Table No.");
+
+      // Filter
+      PortLine.SETFILTER("Table No.",'<>%1',0);
+      PortLine.SETFILTER(Exportfilter,'<>%1','');
+      IF PortLine.FINDSET THEN REPEAT
+        myField := MyRec.FIELD(PortLine."Field No.");
+        myField.SETFILTER(PortLine.Exportfilter);
+      UNTIL PortLine.NEXT = 0;
+
+      PortLine.RESET;
+      PortLine.SETCURRENTKEY(Code,"Table No.",Position);
+      PortLine.SETRANGE(Code,Port.Code);
+      PortLine.SETRANGE("Processing Only",FALSE);
+      PortLine.SETFILTER("Table No.",'>%1',0);
+      PortLine.SETFILTER("Field No.",'>%1',0);
+
+      IF MyRec.FINDSET THEN BEGIN
+
+        MaxRec := MyRec.COUNT;
+        IF (Port.SkipLines + Port.DropLines >= MaxRec) AND NOT Port.ExportFieldNames THEN
+          MESSAGE(Text025,TableCaptionText)
+        ELSE IF (Port.SkipLines + Port.DropLines < MaxRec) THEN BEGIN
+          IF Port.SkipLines > 0 THEN BEGIN
+            REPEAT
+              Exported += 1;
+            UNTIL (Exported = Port.SkipLines) OR (MyRec.NEXT = 0);
+          END;
+          REPEAT
+            Exported += 1;
+            ExportDataLine(MyRec,BigLine,MaxField);
+            IF PreCheckNeeded THEN BEGIN
+              IF PreCheckFilter(BigLine) THEN BEGIN
+                BigLine.WRITE(oStream);
+              END;
+            END ELSE
+              BigLine.WRITE(oStream);
+            IF (Exported MOD 10 = 0) THEN
+              Window.UPDATE(3,Exported);
+          UNTIL (Exported + Port.DropLines = MaxRec) OR (MyRec.NEXT = 0);
+        END;
+      END;
+
+      MyRec.CLOSE;
+      exFile.CLOSE;
+      CLEAR(MyRec);
+      CLEAR(oStream);
+      CLEAR(exFile);
+
+
+      IF OPPTriggerMgt.IsGUIAllowed THEN
+        FileMgt.DownloadToFile(ServerFileName,Port."File Name");
+      IF Port.Logfile THEN
+        LogFile(MessageFilename);
+      Window.CLOSE;
+    END;
+
+    LOCAL PROCEDURE ExportFieldNames@1140009(VAR BigLine@5157805 : BigText;Max@5157806 : Integer);
+    VAR
+      i@5157804 : Integer;
+      Line@1140000 : Text[1024];
+    BEGIN
+      PortLine.FINDSET;
+      CLEAR(BigLine);
+      i := 0;
+      REPEAT
+        i += 1;
+        Line := Delimiter;
+        IF PortLine."Column Description" <> '' THEN
+          Line += PortLine."Column Description"
+        ELSE
+          Line += PortLine."Field Name";
+        Line += Delimiter;
+        IF i < Max THEN
+          Line += Separator;
+        IF Port.Encoding = Port.Encoding::ANSI THEN
+          Line := FinanceTools.Ascii2Ansi(Line);
+        BigLine.ADDTEXT(Line);
+      UNTIL PortLine.NEXT = 0;
+      BigLine.ADDTEXT(CRLF);
+    END;
+
+    LOCAL PROCEDURE ExportDataLine@1140000(myRecRef@5157805 : RecordRef;VAR BigLine@5157807 : BigText;Max@5157808 : Integer);
+    VAR
+      myField@1140001 : FieldRef;
+      myDec@1140006 : Decimal;
+      myBool@1140007 : Boolean;
+      i@5157804 : Integer;
+      myInt@1140008 : Integer;
+      myDate@1140009 : Date;
+      FieldText@1140000 : Text[255];
+      TempText@5157803 : Text[510];
+    BEGIN
+      PortLine.FINDSET;
+      CLEAR(BigLine);
+      i := 0;
+
+      REPEAT
+
+        All.GET(PortLine."Table No.",PortLine."Field No.");
+        myField := myRecRef.FIELD(PortLine."Field No.");
+        i += 1;
+
+        IF All.Class = All.Class::FlowField THEN
+          myField.CALCFIELD;
+
+        CASE All.Type OF
+
+          All.Type::Boolean: BEGIN
+            CLEAR(FieldText);
+            myBool := myField.VALUE;
+            CASE Port.BoolFormat OF
+              Port.BoolFormat::"Ja/Nein": IF myBool THEN FieldText := 'Ja' ELSE FieldText := 'Nein';
+              Port.BoolFormat::"Yes/No": IF myBool THEN FieldText := 'Yes' ELSE FieldText := 'No';
+              Port.BoolFormat::"Wahr/Falsch": IF myBool THEN FieldText := 'Wahr' ELSE FieldText := 'Falsch';
+              Port.BoolFormat::"True/False": IF myBool THEN FieldText := 'True' ELSE FieldText := 'False';
+              Port.BoolFormat::"0/1": IF myBool THEN FieldText := '1' ELSE FieldText := '0';
+            ELSE
+              FieldText := FORMAT(myField.VALUE);
+            END;
+            CASE Port.BoolCase OF
+              Port.BoolCase::Upper: FieldText := UPPERCASE(FieldText);
+              Port.BoolCase::Lower: FieldText := LOWERCASE(FieldText);
+            END;
+          END;
+
+          All.Type::Decimal:
+            BEGIN
+              MyType := MyType::Decimal;
+              IF EVALUATE(myDec,FORMAT(myField.VALUE)) THEN;
+              IF PortLine.Factor <> 0 THEN
+                myDec := myDec * PortLine.Factor;
+              IF PortLine."Inc/Dec" <> 0 THEN
+                myDec += PortLine."Inc/Dec";
+
+              IF PortLine.Amounts = PortLine.Amounts::Absolute THEN BEGIN
+                IF myDec < 0 THEN
+                  myDec := myDec * -1;
+              END ELSE IF PortLine.Amounts = PortLine.Amounts::Invert THEN
+                myDec := myDec * -1
+              ELSE IF PortLine.Amounts = PortLine.Amounts::Default THEN BEGIN
+                IF Port.Amounts = Port.Amounts::Absolute THEN BEGIN
+                  IF myDec < 0 THEN
+                    myDec := myDec * -1;
+                END ELSE IF Port.Amounts = Port.Amounts::Invert THEN
+                  myDec := myDec * -1;
+              END;
+
+              FieldText := myFormat(0D,myDec,0);
+            END;
+
+          All.Type::Integer:
+            BEGIN
+              MyType := MyType::Integer;
+              IF EVALUATE(myInt,FORMAT(myField.VALUE)) THEN;
+              IF PortLine."Inc/Dec" <> 0 THEN
+                myInt += PortLine."Inc/Dec";
+              IF PortLine.Amounts = PortLine.Amounts::Absolute THEN BEGIN
+                IF myInt < 0 THEN
+                  myInt := myInt * -1;
+              END ELSE IF PortLine.Amounts = PortLine.Amounts::Invert THEN
+                myInt := myInt * -1
+              ELSE IF PortLine.Amounts = PortLine.Amounts::Default THEN BEGIN
+                IF Port.Amounts = Port.Amounts::Absolute THEN BEGIN
+                  IF myInt < 0 THEN
+                    myInt := myInt * -1;
+                END ELSE IF Port.Amounts = Port.Amounts::Invert THEN
+                  myInt := myInt * -1;
+              END;
+              FieldText := myFormat(0D,0,myInt);
+            END;
+
+          All.Type::Date:
+            BEGIN
+              MyType := MyType::Date;
+              IF EVALUATE(myDate,FORMAT(myField.VALUE)) THEN;
+              IF PortLine."Inc/Dec" <> 0 THEN
+                myDate := CALCDATE(FORMAT(PortLine."Inc/Dec") + 'T',myDate);
+              FieldText := myFormat(myDate,0,0);
+            END;
+
+          ELSE BEGIN
+            FieldText := FORMAT(myField.VALUE);
+            IF PortLine.TextCase = PortLine.TextCase::Upper THEN
+              FieldText := UPPERCASE(FieldText)
+            ELSE IF PortLine.TextCase = PortLine.TextCase::Lower THEN
+              FieldText := UPPERCASE(FieldText)
+            ELSE IF PortLine.TextCase = PortLine.TextCase::Default THEN BEGIN
+              IF Port.TextCase = Port.TextCase::upper THEN
+                FieldText := UPPERCASE(FieldText)
+              ELSE IF Port.TextCase = Port.TextCase::lower THEN
+                FieldText := LOWERCASE(FieldText);
+            END;
+          END;
+
+        END; // case
+
+      // Postprocessing
+
+        TempText := FieldText;
+
+        IF PortLine.LeftDrop > 0 THEN BEGIN
+          IF STRLEN(TempText) > PortLine.LeftDrop THEN
+            TempText := COPYSTR(TempText,PortLine.LeftDrop + 1);
+        END;
+
+        IF PortLine.RightDrop > 0 THEN BEGIN
+          IF STRLEN(TempText) >= PortLine.RightDrop THEN
+            TempText := COPYSTR(TempText,1,STRLEN(TempText)-PortLine.RightDrop);
+        END;
+
+        IF PortLine.ContentLength > 0 THEN BEGIN
+          IF STRLEN(TempText) >= PortLine.ContentLength THEN
+            TempText := COPYSTR(TempText,1,PortLine.ContentLength);
+        END;
+
+        IF PortLine."Space before Field" THEN
+          TempText += ' ';
+
+        IF PortLine."Space after Field" THEN
+          TempText += ' ';
+
+        IF PortLine.Colwidth > 0 THEN BEGIN
+          IF STRLEN(TempText) > PortLine.Colwidth THEN
+            TempText := COPYSTR(TempText,1,PortLine.Colwidth)
+          ELSE IF STRLEN(TempText) < PortLine.Colwidth THEN BEGIN
+            IF PortLine.PadChar = '' THEN
+              PortLine.PadChar[1] := 32;
+            IF PortLine.Padding = PortLine.Padding::Left THEN BEGIN
+              WHILE STRLEN(TempText) < PortLine.Colwidth DO
+                TempText := PortLine.PadChar + TempText;
+            END ELSE
+              TempText := PADSTR(TempText,PortLine.Colwidth,PortLine.PadChar);
+          END;
+        END;
+
+        TempText := PortLine."Text before" + TempText + PortLine."Text after";
+
+        IF NOT Port.FixCol THEN BEGIN
+          IF Delimiter <> '' THEN
+            TempText := Delimiter + TempText + Delimiter
+          ELSE BEGIN
+            IF STRPOS(TempText,Separator) > 0 THEN
+              TempText := '"' + TempText + '"';
+          END;
+          IF i < Max THEN
+            TempText += Separator;
+        END;
+
+        IF Port.Encoding = Port.Encoding::ANSI THEN
+          TempText := FinanceTools.Ascii2Ansi(TempText);
+
+        IF Port.FixCol THEN BEGIN
+          WHILE BigLine.LENGTH < PortLine.StartPos DO
+            BigLine.ADDTEXT(' ');
+          BigLine.ADDTEXT(TempText,PortLine.StartPos);
+        END ELSE
+          BigLine.ADDTEXT(TempText);
+
+      UNTIL PortLine.NEXT = 0;
+
+      BigLine.ADDTEXT(CRLF);
+    END;
+
+    PROCEDURE CSVPortImpEx@5157805(CSVPort@5157803 : Record 5157805;CodeVar@5157816 : Code[20];Export@5157811 : Boolean) : Integer;
+    VAR
+      CSVHeader@5157802 : Record 5157805;
+      CSVLine@5157804 : Record 5157806;
+      RecRef@5157805 : RecordRef;
+      f@5157821 : File;
+      GoOn@5157819 : Boolean;
+      PortCode@5157817 : Code[20];
+      FRef@5157806 : FieldRef;
+      iStream@5157818 : InStream;
+      i@5157815 : Integer;
+      HeaderTableNo@5157809 : Integer;
+      LineTableNo@5157810 : Integer;
+      Pos@5157813 : Integer;
+      LocCounter@5157812 : Integer;
+      Line@5157814 : Text[1024];
+      TempStr@5157808 : Text[1024];
+      FilePath@5157807 : Text[250];
+      Field1@5157820 : FieldRef;
+      FieldType@5157822 : Text[30];
+      z@5157823 : Integer;
+      Mapping@5157824 : Record 5157818;
+      MappingLine@5157825 : Boolean;
+      MappingTableNo@5157826 : Integer;
+      TempFile@5157828 : File;
+    BEGIN
+      IF OPPTriggerMgt.IsGUIAllowed THEN BEGIN
+        IF Export THEN
+          FilePath := FileMgt.SaveFileDialog(Text015,FilePath,Text003)
+        ELSE
+          FilePath := FileMgt.OpenFileDialog(Text016,FilePath,Text003);
+        IF FilePath = '' THEN
+          EXIT;
+      END ELSE BEGIN
+        IF Export THEN BEGIN
+          FilePath := FileMgt.UploadFile(Text016,',oppc');
+        END ELSE BEGIN
+          TempFile.CREATETEMPFILE;
+          ImportFileName := TempFile.NAME + '.oppc';
+          TempFile.CLOSE;
+          IF NOT UPLOAD(Text016,'',Text003,'',ImportFileName) THEN
+            EXIT(0);
+          FilePath := ImportFileName;
+        END;
+      END;
+      MessageFilename := SetGlobals(FilePath);
+      Objects.RESET;
+      Objects.SETRANGE(Type,Objects.Type::Table);
+      Objects.SETRANGE(Name,CSVHeader.TABLENAME);
+      Objects.FINDSET;
+      HeaderTableNo := Objects.ID;
+      Objects.SETRANGE(Name,CSVLine.TABLENAME);
+      Objects.FINDSET;
+      LineTableNo := Objects.ID;
+
+      IF Export THEN BEGIN
+        IF CodeVar <> '' THEN
+          CSVPort.SETRANGE(Code,CodeVar);
+        IF CSVPort.FINDSET(FALSE,FALSE) THEN BEGIN
+          ServerFileName := FileMgt.ServerTempFileName('txt');
+          f.TEXTMODE := TRUE;
+          f.WRITEMODE := TRUE;
+          f.CREATE(ServerFileName);
+          REPEAT
+            PortCode := CSVPort.Code;
+            WITH RecRef DO BEGIN
+              OPEN(HeaderTableNo);
+              FRef := FIELD(1);
+              FRef.SETRANGE(PortCode);
+              FINDSET;
+              Line := '';
+              FOR i := 1 TO FIELDCOUNT DO BEGIN
+                Field1 := FIELDINDEX(i);
+                FieldType := FORMAT(Field1.TYPE);
+                IF FieldType = 'Option' THEN BEGIN
+                  z := Field1.VALUE;
+                  Line += FORMAT(z);
+                END ELSE
+                  Line += FORMAT(Field1.VALUE);
+                IF i < FIELDCOUNT THEN
+                  Line += TAB;
+              END;
+              f.WRITE(Line);
+              CLOSE;
+
+              OPEN(LineTableNo);
+              FRef := FIELD(1);
+              FRef.SETRANGE(PortCode);
+              IF FINDSET(FALSE,FALSE) THEN BEGIN
+                REPEAT
+                  Line := '';
+                  FOR i := 1 TO FIELDCOUNT DO BEGIN
+                    Field1 := FIELDINDEX(i);
+                    Line += FORMAT(Field1.VALUE);
+                    IF i < FIELDCOUNT THEN
+                      Line += TAB;
+                  END;
+                  f.WRITE(Line);
+                UNTIL NEXT = 0;
+              END;
+              CLOSE;
+              //Mappings
+              Mapping.SETRANGE("CSV Port Code",CSVPort.Code);
+              IF Mapping.FINDSET THEN BEGIN
+                REPEAT
+                  Line := '';
+                  Line := 'MAPPING' + TAB;
+                  Line += Mapping."CSV Port Code" + TAB;
+                  Line += FORMAT(Mapping."CSV Port Line No.") + TAB;
+                  Line += FORMAT(Mapping."Line No.") + TAB;
+                  Line += Mapping."Old Value" + TAB;
+                  Line += Mapping."New Value";
+                  f.WRITE(Line);
+                UNTIL Mapping.NEXT = 0;
+              END;
+            END;
+            LocCounter += 1;
+          UNTIL CSVPort.NEXT = 0;
+          f.CLOSE;
+
+          FileMgt.DownloadToFile(ServerFileName,FilePath);
+
+          MESSAGE(Text013,LocCounter,MessageFilename);
+        END;
+      END ELSE BEGIN
+        // Import
+        IF OPPTriggerMgt.IsGUIAllowed THEN
+          ServerFileName := FileMgt.UploadFileSilent(FilePath)
+        ELSE
+          ServerFileName := FilePath;
+        MappingTableNo := DATABASE::"CSV Port Line Mapping";
+        f.WRITEMODE := FALSE;
+        f.OPEN(ServerFileName);
+        f.CREATEINSTREAM(iStream);
+        PortCode := '';
+
+        WHILE NOT iStream.EOS DO BEGIN
+          iStream.READTEXT(Line);
+          MappingLine := STRPOS(COPYSTR(Line,1,10),'MAPPING') > 0;
+          Pos := STRPOS(Line,TAB);
+          TempStr := COPYSTR(Line,1,Pos-1);
+          Line := COPYSTR(Line,Pos + 1);
+
+          IF (TempStr <> PortCode) AND NOT MappingLine THEN BEGIN
+            // Ports eintragen
+            LocCounter += 1;
+            PortCode := TempStr;
+            RecRef.OPEN(HeaderTableNo);
+            FRef := RecRef.FIELD(1);
+            FRef.VALUE := PortCode;
+            FOR i := 2 TO RecRef.FIELDCOUNT DO BEGIN
+              Pos := STRPOS(Line,TAB);
+              IF Pos > 0 THEN BEGIN
+                TempStr := COPYSTR(Line,1,Pos-1);
+                Line := COPYSTR(Line,Pos + 1);
+              END ELSE
+                TempStr := Line;
+              IF STRLEN(TempStr) > 0 THEN BEGIN
+                FRef := RecRef.FIELDINDEX(i);
+                FillField(FRef,TempStr);
+              END;
+            END;
+            IF RecRef.INSERT THEN BEGIN
+              RecordsInserted += 1;
+              GoOn := TRUE;
+            END ELSE BEGIN
+              RecordsSkipped += 1;
+              GoOn := FALSE;
+            END;
+            RecRef.CLOSE;
+          END ELSE BEGIN
+            IF GoOn THEN BEGIN
+              IF NOT MappingLine THEN BEGIN
+              // Insert lines
+                RecRef.OPEN(LineTableNo);
+                FRef := RecRef.FIELDINDEX(1);
+                FRef.VALUE := PortCode;
+                FOR i := 2 TO RecRef.FIELDCOUNT DO BEGIN
+                  Pos := STRPOS(Line,TAB);
+                  IF (Pos > 0) AND NOT MappingLine THEN BEGIN
+                    TempStr := COPYSTR(Line,1,Pos-1);
+                    Line := COPYSTR(Line,Pos + 1);
+                  END ELSE
+                    TempStr := Line;
+                  IF (STRLEN(TempStr) > 0) AND NOT MappingLine THEN BEGIN
+                    FRef := RecRef.FIELDINDEX(i);
+                    FillField(FRef,TempStr);
+                  END;
+                END;
+                RecRef.INSERT;
+                RecRef.CLOSE;
+              END ELSE IF MappingLine THEN BEGIN
+                RecRef.OPEN(MappingTableNo);
+                FOR i := 1 TO RecRef.FIELDCOUNT DO BEGIN
+                  Pos := STRPOS(Line,TAB);
+                  IF Pos > 0 THEN BEGIN
+                    TempStr := COPYSTR(Line,1,Pos-1);
+                    Line := COPYSTR(Line,Pos + 1);
+                  END ELSE
+                    TempStr := Line;
+                  IF STRLEN(TempStr) > 0 THEN BEGIN
+                    FRef := RecRef.FIELDINDEX(i);
+                    FillField(FRef,TempStr);
+                  END;
+                END;
+                RecRef.INSERT;
+                RecRef.CLOSE;
+              END;
+            END;
+          END;
+        END;
+        f.CLOSE;
+        CLEAR(f);
+        MESSAGE(Text014,LocCounter,RecordsInserted,RecordsSkipped);
+      END;
+
+      EXIT(RecordsInserted);
+    END;
+
+    PROCEDURE RestoreStandardInterfaces@5157802(IsBatch@5157810 : Boolean);
+    VAR
+      Ports@5157805 : ARRAY [4] OF Code[20];
+      Process@5157802 : ARRAY [4] OF Code[20];
+      i@5157803 : Integer;
+      Inserted@5157807 : Integer;
+      Modified@5157808 : Integer;
+    BEGIN
+      Objects.SETRANGE(Type,Objects.Type::Table);
+      Objects.SETRANGE(Name,PmtImportLine.TABLENAME);
+      Objects.FINDSET;
+      PmtEntryTableID := Objects.ID;
+      All.SETRANGE(TableNo,PmtEntryTableID);
+
+      Inserted := 0;
+      Modified := 0;
+      CLEAR(Process);
+      EVALUATE(Ports[1],'Multicash');
+      EVALUATE(Ports[2],'SFirm-I');  // umsatze.txt
+      EVALUATE(Ports[3],'SFirm-II'); // umsatz.txt = ELKO erweitert
+
+      EVALUATE(Ports[4],'AVIS_OPP'); // Avis als CSV
+      FOR i := 1 TO 4 DO BEGIN
+        Port.INIT;
+        Port.Code := Ports[i];
+        Port.Description := COPYSTR(STRSUBSTNO(Text009,Ports[i]),1,MAXSTRLEN(Port.Description));
+        Port.VALIDATE(BankImport,TRUE);
+        IF Port.INSERT THEN BEGIN
+          Inserted += 1;
+          Process[i] := Ports[i];
+        END ELSE IF IsBatch THEN BEGIN
+          Process[i] := 'x';
+        END ELSE IF CONFIRM(Text008,FALSE,Ports[i]) THEN BEGIN
+          Port.MODIFY;
+          Modified += 1;
+          PortLine.SETRANGE(Code,Port.Code);
+          PortLine.DELETEALL;
+          Process[i] := Ports[i];
+        END;
+      END;
+
+      IF Process[1] = Ports[1] THEN BEGIN
+        Port.GET(Process[1]);
+        i := 1;
+        StdLine(i,'Bank-ID');
+        StdLine(i,'Bank Account-ID');
+        StdLine(i,'Currency-ID');
+        StdLine(i,'Statement No.');
+        StdLine(i,'Value Date');
+        StdLine(i,'Posting Date');
+        StdLine(i,'Reference');
+        StdLine(i,'Text Code');
+        StdLine(i,'Amount');
+        StdLine(i,'Posting Description');
+        StdLine(i,'Reason Row 1');
+        StdLine(i,'Reason Row 2');
+        StdLine(i,'Reason Row 3');
+        StdLine(i,'Reason Row 4');
+        StdLine(i,'Reason Row 5');
+        StdLine(i,'Reason Row 6');
+        StdLine(i,'Reason Row 7');
+        StdLine(i,'Reason Row 8');
+        StdLine(i,'Reason Row 9');
+        StdLine(i,'Reason Row 10');
+        StdLine(i,'Reason Row 11');
+        StdLine(i,'Reason Row 12');
+        StdLine(i,'Reason Row 13');
+        StdLine(i,'Reason Row 14');
+        StdLine(i,'Additional Info');
+        StdLine(i,'Additional Info 2');
+        StdLine(i,'Orderer');
+        StdLine(i,'Orderer 2');
+        StdLine(i,'Bank Orderer');
+        StdLine(i,'Account Orderer');
+      END;
+
+      IF Process[2] = Ports[2] THEN BEGIN
+        Port.GET(Process[2]);
+        i := 1;
+        StdLine(i,'Bank-ID');
+        StdLine(i,'Bank Account-ID');
+        StdLine(i,'Statement No.');
+        StdLine(i,'Value Date');
+        StdLine(i,'Prima Nota');
+        StdLine(i,'Reason Row 1');
+        StdLine(i,'Posting Description');
+        StdLine(i,'Time');
+        StdLine(i,'Text Code');
+        StdLine(i,'Check No.');
+        StdLine(i,'Amount');
+        StdLine(i,'Platzhalter');
+        StdLine(i,'Platzhalter');
+        StdLine(i,'Posting Date');
+        StdLine(i,'Additional Info');
+        StdLine(i,'Additional Info 2');
+        StdLine(i,'Reason Row 2');
+        StdLine(i,'Reason Row 3');
+        StdLine(i,'Reason Row 4');
+        StdLine(i,'Reason Row 5');
+        StdLine(i,'Reason Row 6');
+        StdLine(i,'Reason Row 7');
+        StdLine(i,'Reason Row 8');
+        StdLine(i,'Reason Row 9');
+        StdLine(i,'Reason Row 10');
+        StdLine(i,'Reason Row 11');
+        StdLine(i,'Reason Row 12');
+        StdLine(i,'Reason Row 13');
+        StdLine(i,'Reason Row 14');
+        StdLine(i,'Orderer');
+        StdLine(i,'Orderer 2');
+        StdLine(i,'Account Orderer');
+        StdLine(i,'Bank Orderer');
+        StdLine(i,'Business Case Code');
+        StdLine(i,'Reversal-ID');
+      END;
+
+      IF Process[3] = Ports[3] THEN BEGIN
+        Port.GET(Process[3]);
+        i := 1;
+        StdLine(i,'Bank-ID');
+        StdLine(i,'Bank Account-ID');
+        StdLine(i,'Statement No.');
+        StdLine(i,'Value Date');
+        StdLine(i,'Prima Nota');
+        StdLine(i,'Reason Row 1');
+        StdLine(i,'Posting Description');
+        StdLine(i,'[LEER]');
+        StdLine(i,'Text Code');
+        StdLine(i,'Check No.');
+        StdLine(i,'Amount');
+        StdLine(i,'[LEER]');
+        StdLine(i,'[LEER]');
+        StdLine(i,'Posting Date');
+        StdLine(i,'[LEER]');
+        StdLine(i,'[LEER]');
+        StdLine(i,'Reason Row 2');
+        StdLine(i,'Reason Row 3');
+        StdLine(i,'Reason Row 4');
+        StdLine(i,'Reason Row 5');
+        StdLine(i,'Reason Row 6');
+        StdLine(i,'Reason Row 7');
+        StdLine(i,'Reason Row 8');
+        StdLine(i,'Reason Row 9');
+        StdLine(i,'Reason Row 10');
+        StdLine(i,'Reason Row 11');
+        StdLine(i,'Reason Row 12');
+        StdLine(i,'Reason Row 13');
+        StdLine(i,'Reason Row 14');
+        StdLine(i,'Orderer');
+        StdLine(i,'Orderer 2');
+        StdLine(i,'Account Orderer');
+        StdLine(i,'Bank Orderer');
+        StdLine(i,'Business Case Code');
+        StdLine(i,'[LEER]');
+        StdLine(i,'Posting Date');
+        StdLine(i,'Konstante1');
+        StdLine(i,'Konstante2');
+        StdLine(i,'Konstante3');
+        StdLine(i,'Konstante4');
+        StdLine(i,'Konstante5');
+        StdLine(i,'Kontobezeichnung');
+        StdLine(i,'Kontoinhaber');
+        StdLine(i,'Kontoklasse');
+        StdLine(i,'Lfd. Nummer');
+        StdLine(i,'[LEER]');
+        StdLine(i,'[LEER]');
+        StdLine(i,'Schlußsaldo');
+        StdLine(i,'Startsaldo');
+        StdLine(i,'Reversal-ID');
+        StdLine(i,'[LEER]');
+        StdLine(i,'[LEER]');
+        StdLine(i,'Text Code Supplement');
+        StdLine(i,'Origin Amount');
+        StdLine(i,'Origin Currency');
+        StdLine(i,'Currency-ID');
+      END;
+      IF Process[4] = Ports[4] THEN BEGIN
+        Port.GET(Process[4]);
+        Port."Delete Import File" := Port."Delete Import File"::Ask;
+        Port.SkipLines := 1;
+        Port.MODIFY;
+        StdLine(i,'Zlg. Kontoart');
+        StdLine(i,'Zlg. Kontonr.');
+        StdLine(i,'Name');
+        StdLine(i,'Belegnummer');
+        StdLine(i,'Posting Date');
+        StdLine(i,'Bank Orderer');
+        StdLine(i,'Account Orderer');
+        StdLine(i,'BIC/Swift');
+        StdLine(i,'IBAN');
+        StdLine(i,'Belegnummer');
+        StdLine(i,'Kontoart');
+        StdLine(i,'Kontonr.');
+        StdLine(i,'Verbandsschlüssel');
+        StdLine(i,'Urspr. Buchungsdatum');
+        StdLine(i,'Value Date');
+        StdLine(i,'Fälligkeitsdatum');
+        StdLine(i,'Skontodatum');
+        StdLine(i,'Ausgleich-mit Belegart');
+        StdLine(i,'Reason Row 2');
+        StdLine(i,'Reason Row 1');
+        StdLine(i,'Ursprungsbetrag');
+        StdLine(i,'Urspr. Währungscode');
+        StdLine(i,'Ursprungsbetrag (MW)');
+        StdLine(i,'Urspr. Restbetrag');
+        StdLine(i,'Ausgl. Restbetrag');
+        StdLine(i,'Reason Row 3');
+        StdLine(i,'Currency-ID');
+        StdLine(i,'Amount');
+        StdLine(i,'Zu buchender Skontobetrag');
+        StdLine(i,'Bank-ID');
+        PortLine.Formatstring := 'AVISOPP';
+        PortLine.MODIFY;
+        StdLine(i,'Bank Account-ID');
+        i := 1;
+      END;
+      IF NOT IsBatch THEN
+        MESSAGE(Text010,ARRAYLEN(Ports),Inserted,Modified);
+    END;
+
+    LOCAL PROCEDURE StdLine@5157803(VAR i@5157806 : Integer;Field_Name@5157803 : Text[80]);
+    BEGIN
+      WITH PortLine DO BEGIN
+        INIT;
+        Code := Port.Code;
+        "Table No." := PmtEntryTableID;
+        "Line No." := 10000 + i * 10;
+        Position := "Line No.";
+        All.SETRANGE(FieldName,Field_Name);
+        IF All.FINDSET THEN
+          VALIDATE("Field No.",All."No.")
+        ELSE
+          "Column Description" := COPYSTR(Text019 + Field_Name + '>',1,MAXSTRLEN("Column Description"));
+        INSERT;
+      END;
+      i += 1;
+    END;
+
+    PROCEDURE CopyInterface@1140006(Rec@1140000 : Record 5157805) : Code[20];
+    VAR
+      Rec2@1140001 : Record 5157805;
+      PortLine2@1140002 : Record 5157806;
+      NewCode@5157802 : Code[20];
+      Text10000@5157803 : TextConst 'DEU=" (Kopie)";ENU=" (Copy)"';
+      PortLineMapping2@5157805 : Record 5157818;
+      PortLineMapping3@5157804 : Record 5157818;
+    BEGIN
+      NewCode := COPYSTR(Rec.Code,1,MAXSTRLEN(Rec.Code) - STRLEN(Text10000)) + Text10000;
+      PortLine.SETRANGE(Code,Rec.Code);
+      IF PortLine.FINDSET(FALSE,FALSE) THEN REPEAT
+        PortLine2.COPY(PortLine);
+        PortLine2.Code := NewCode;
+        PortLine2.INSERT;
+      UNTIL PortLine.NEXT = 0;
+      PortLineMapping3.SETRANGE("CSV Port Code",Rec.Code);
+      IF PortLineMapping3.FINDSET(FALSE,FALSE) THEN REPEAT
+        PortLineMapping2.COPY(PortLineMapping3);
+        PortLineMapping2."CSV Port Code" := NewCode;
+        PortLineMapping2.INSERT;
+      UNTIL PortLineMapping3.NEXT = 0;
+      Rec2.COPY(Rec);
+      Rec2.Code := NewCode;
+      Rec2.INSERT;
+
+      EXIT(NewCode);
+    END;
+
+    LOCAL PROCEDURE myFormat@1140004(DatePara@1140003 : Date;DecPara@1140000 : Decimal;IntPara@1140001 : Integer) : Text[30];
+    BEGIN
+      CASE MyType OF
+
+        // Date
+        MyType::Date: BEGIN
+          IF PortLine.Formatstring <> '' THEN
+            EXIT(FORMAT(DatePara,0,PortLine.Formatstring))
+          ELSE IF Port."Format Date" <> '' THEN
+            EXIT(FORMAT(DatePara,0,Port."Format Date"))
+          ELSE
+            EXIT(FORMAT(DatePara));
+        END;
+
+        // Decimal
+        MyType::Decimal: BEGIN
+          IF DecPara <> 0 THEN BEGIN
+            IF PortLine.Formatstring <> '' THEN
+              EXIT(FORMAT(DecPara,0,PortLine.Formatstring))
+            ELSE IF Port."Format Decimals" <> '' THEN
+              EXIT(FORMAT(DecPara,0,Port."Format Decimals"))
+            ELSE
+              EXIT(FORMAT(DecPara));
+          END ELSE
+            IF Port.Zero2Text THEN
+              EXIT('')
+            ELSE
+              EXIT('0');
+        END;
+
+        // Integer
+        MyType::Integer: BEGIN
+          IF IntPara <> 0 THEN BEGIN
+            IF PortLine.Formatstring <> '' THEN
+              EXIT(FORMAT(IntPara,0,PortLine.Formatstring))
+            ELSE
+              EXIT(FORMAT(IntPara));
+          END ELSE
+            IF Port.Zero2Text THEN
+              EXIT('')
+            ELSE
+              EXIT('0');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE MakeDate@1140005(TextIn@1140000 : Text[30]) Result : Date;
+    VAR
+      Pos@1140001 : Integer;
+      YearPos@1140007 : Integer;
+      MonthPos@1140008 : Integer;
+      DayPos@1140009 : Integer;
+      Year@1140010 : Integer;
+      Month@1140004 : Integer;
+      Day@1140005 : Integer;
+      FormatString@1140006 : Text[50];
+    BEGIN
+      // MakeDate ---------------------------------------- begin
+      FormatString := DELCHR(PortLine.Formatstring,'<>');
+      IF FormatString = '' THEN
+        FormatString := DELCHR(Port."Format Date",'<>');
+
+      IF (FormatString = '') OR (STRPOS(PortLine.Formatstring,SearchStr1) > 0) OR (STRPOS(PortLine.Formatstring,SearchStr2) > 0) THEN
+      // MakeDate ---------------------------------------- end
+        IF EVALUATE(Result,TextIn) THEN
+          EXIT (Result);
+
+      TextIn := CONVERTSTR(TextIn,' :-,/|','......');
+
+      IF (STRPOS(TextIn,'30.2.') > 0) OR (STRPOS(TextIn,'.2.30.') > 0) THEN;
+      // MakeDate ---------------------------------------- begin
+      IF FormatString = '' THEN
+      // MakeDate ---------------------------------------- end
+        IF EVALUATE(Result,TextIn) THEN
+          EXIT (Result);
+      IF FormatString <> '' THEN
+        FormatString := LOWERCASE(CONVERTSTR(FormatString,' :-,/|','......'))
+      ELSE
+        EXIT(0D);
+
+      YearPos := STRPOS(FormatString,'year');
+      MonthPos := STRPOS(FormatString,'month');
+      DayPos := STRPOS(FormatString,'day');
+      IF YearPos + MonthPos + DayPos = 0 THEN
+        EXIT(0D);
+
+      // Year, Day, Month
+      IF (YearPos > 0) AND (MonthPos > 0) AND (DayPos > 0) THEN BEGIN
+
+        // a) Separator found
+        Pos := STRPOS(TextIn,'.');
+
+        IF Pos > 0 THEN BEGIN
+          // Year first
+          IF YearPos < MonthPos THEN BEGIN
+            IF EVALUATE(Year,COPYSTR(TextIn,1,Pos-1)) THEN;
+            TextIn := COPYSTR(TextIn,Pos + 1);
+            Pos := STRPOS(TextIn,'.');
+            IF MonthPos < DayPos THEN BEGIN
+              IF EVALUATE(Month,COPYSTR(TextIn,1,Pos-1)) THEN;
+              IF EVALUATE(Day,COPYSTR(TextIn,Pos + 1)) THEN;
+            END ELSE BEGIN
+              IF EVALUATE(Day,COPYSTR(TextIn,1,Pos-1)) THEN;
+              IF EVALUATE(Month,COPYSTR(TextIn,Pos + 1)) THEN;
+            END;
+          // Year last
+          END ELSE BEGIN
+            IF MonthPos < DayPos THEN BEGIN
+              IF EVALUATE(Month,COPYSTR(TextIn,1,Pos-1)) THEN;
+              TextIn := COPYSTR(TextIn,Pos + 1);
+              Pos := STRPOS(TextIn,'.');
+              IF EVALUATE(Day,COPYSTR(TextIn,1,Pos-1)) THEN;
+              IF EVALUATE(Year,COPYSTR(TextIn,Pos + 1)) THEN;
+            END ELSE BEGIN
+              IF EVALUATE(Day,COPYSTR(TextIn,1,Pos-1)) THEN;
+              TextIn := COPYSTR(TextIn,Pos + 1);
+              Pos := STRPOS(TextIn,'.');
+              IF EVALUATE(Month,COPYSTR(TextIn,1,Pos-1)) THEN;
+              IF EVALUATE(Year,COPYSTR(TextIn,Pos + 1)) THEN;
+            END;
+          END;
+
+        // b) no Separator
+        //    Date will have 6 or 8 digits
+        END ELSE BEGIN
+          IF STRLEN(TextIn) = 8 THEN BEGIN
+            // Year first
+            IF YearPos < MonthPos THEN BEGIN
+              IF EVALUATE(Year,COPYSTR(TextIn,1,4)) THEN;
+              IF MonthPos < DayPos THEN BEGIN
+                IF EVALUATE(Month,COPYSTR(TextIn,5,2)) THEN;
+                IF EVALUATE(Day,COPYSTR(TextIn,7,2)) THEN;
+              END ELSE BEGIN
+                IF EVALUATE(Day,COPYSTR(TextIn,5,2)) THEN;
+                IF EVALUATE(Month,COPYSTR(TextIn,7,2)) THEN;
+              END;
+            // Year last
+            END ELSE BEGIN
+              IF EVALUATE(Year,COPYSTR(TextIn,5,4)) THEN;
+              IF MonthPos < DayPos THEN BEGIN
+                IF EVALUATE(Month,COPYSTR(TextIn,1,2)) THEN;
+                IF EVALUATE(Day,COPYSTR(TextIn,3,2))THEN;
+              END ELSE BEGIN
+                IF EVALUATE(Day,COPYSTR(TextIn,1,2)) THEN;
+                IF EVALUATE(Month,COPYSTR(TextIn,3,2)) THEN;
+              END;
+            END;
+          END ELSE IF STRLEN(TextIn) = 6 THEN BEGIN
+          // Year first
+            IF YearPos < MonthPos THEN BEGIN
+              IF EVALUATE(Year,'20' + COPYSTR(TextIn,1,2)) THEN; //this Century should be enough
+              IF MonthPos < DayPos THEN BEGIN
+                IF EVALUATE(Month,COPYSTR(TextIn,5,2)) THEN;
+                IF EVALUATE(Day,COPYSTR(TextIn,7,2)) THEN;
+              END ELSE BEGIN
+                IF EVALUATE(Day,COPYSTR(TextIn,5,2)) THEN;
+                IF EVALUATE(Month,COPYSTR(TextIn,7,2)) THEN;
+              END;
+            // Year last
+            END ELSE BEGIN
+              IF EVALUATE(Year,'20' + COPYSTR(TextIn,5,2)) THEN;
+              IF MonthPos < DayPos THEN BEGIN
+                IF EVALUATE(Month,COPYSTR(TextIn,1,2)) THEN;
+                IF EVALUATE(Day,COPYSTR(TextIn,3,2)) THEN;
+              END ELSE BEGIN
+                IF EVALUATE(Day,COPYSTR(TextIn,1,2)) THEN;
+                IF EVALUATE(Month,COPYSTR(TextIn,3,2)) THEN;
+              END;
+            END;
+            // do nothing
+          END;
+        END;
+      END;
+
+      // Year, Month only
+      IF (YearPos > 0) AND (MonthPos > 0) AND (DayPos = 0) THEN BEGIN
+        Pos := STRPOS(TextIn,'.');
+        IF Pos = 0 THEN BEGIN
+          IF YearPos > DayPos THEN BEGIN
+            IF EVALUATE(Year,'20' + COPYSTR(TextIn,1,Pos-1)) THEN;
+            IF EVALUATE(Month,COPYSTR(TextIn,Pos + 1)) THEN;
+          END ELSE BEGIN
+            IF EVALUATE(Month,COPYSTR(TextIn,1,Pos-1)) THEN;
+            IF EVALUATE(Year,'20' + COPYSTR(TextIn,Pos + 1)) THEN;
+          END;
+        END ELSE BEGIN
+          // No Separator, date will probably have 4 digits
+          IF YearPos > DayPos THEN BEGIN
+            IF EVALUATE(Year,'20' + COPYSTR(TextIn,1,2)) THEN;
+            IF EVALUATE(Month,COPYSTR(TextIn,3,2)) THEN;
+          END ELSE BEGIN
+            IF EVALUATE(Month,COPYSTR(TextIn,1,2)) THEN;
+            IF EVALUATE(Year,'20' + COPYSTR(TextIn,3,2)) THEN;
+          END;
+        END;
+      END;
+
+      // Day,Month only
+      IF (YearPos = 0) AND (MonthPos > 0) AND (DayPos > 0) THEN BEGIN
+        Pos := STRPOS(TextIn,'.');
+        IF Pos > 0 THEN BEGIN
+          IF MonthPos > DayPos THEN BEGIN
+            IF EVALUATE(Day,COPYSTR(TextIn,1,Pos-1)) THEN;
+            IF EVALUATE(Month,COPYSTR(TextIn,Pos + 1)) THEN;
+          END ELSE BEGIN
+            IF EVALUATE(Month,COPYSTR(TextIn,1,Pos-1)) THEN;
+            IF EVALUATE(Day,COPYSTR(TextIn,Pos + 1)) THEN;
+          END;
+        END ELSE BEGIN
+          // No Separator, date will probably have 4 digits
+          IF MonthPos > DayPos THEN BEGIN
+            IF EVALUATE(Day,COPYSTR(TextIn,1,2)) THEN;
+            IF EVALUATE(Month,COPYSTR(TextIn,3,2)) THEN;
+          END ELSE BEGIN
+            IF EVALUATE(Month,COPYSTR(TextIn,1,2)) THEN;
+            IF EVALUATE(Day,COPYSTR(TextIn,3,2)) THEN;
+          END;
+        END;
+      END;
+
+      // Day only
+      IF (YearPos = 0) AND (MonthPos = 0) AND (DayPos > 0) THEN
+        IF EVALUATE(Day,TextIn) THEN;
+
+      IF Year = 0 THEN
+        Year := DATE2DMY(TODAY,3);
+      IF Month = 0 THEN
+        Month := DATE2DMY(TODAY,2);
+      IF Day = 0 THEN
+        Day := DATE2DMY(TODAY,1);
+      IF STRLEN(FORMAT(Year)) < 4 THEN
+        IF EVALUATE(Year,'20' + FORMAT(Year)) THEN;
+      Result := DMY2DATE(Day,Month,Year);
+    END;
+
+    PROCEDURE GetColsFromTable@1140007(PortCode@1140000 : Code[20];Append@5157802 : Boolean);
+    VAR
+      LineNo@1140001 : Integer;
+    BEGIN
+      LineNo := PrepareTables(PortCode,Append);
+      IF LineNo < 1 THEN
+        EXIT;
+      IF Append THEN
+        LineNo += 1;
+
+      All.SETRANGE(TableNo,Port."Table No.");
+      IF All.FINDSET(FALSE,FALSE) THEN BEGIN
+        REPEAT
+          PortLine.INIT;
+          PortLine.Code := Port.Code;
+          PortLine."Table No." := Port."Table No.";
+          PortLine."Line No." := LineNo;
+          PortLine.Position := LineNo;
+          PortLine.VALIDATE("Field No.",All."No.");
+          PortLine.INSERT(FALSE);
+          LineNo += 1;
+        UNTIL All.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetColsFromFile@1140008(PortCode@1140008 : Code[20];Append@5157803 : Boolean);
+    VAR
+      f@5157807 : File;
+      iStream@1140011 : InStream;
+      BigLine@5157809 : BigText;
+      BigLine2@5157811 : BigText;
+      Max@5157808 : Integer;
+      LineNo@1140002 : Integer;
+      i@5157802 : Integer;
+      n@5157810 : Integer;
+      Pos@1140003 : Integer;
+      TempText@5157805 : Text[1024];
+    BEGIN
+      LineNo := PrepareTables(PortCode,Append);
+      IF LineNo < 1 THEN
+        EXIT;
+      IF Append THEN
+        LineNo += 1;
+
+      MessageFilename := SetGlobals(Port."File Name");
+      IF NOT FinanceTools.fsExists(Port."File Name") THEN
+        ERROR(Text001,MessageFilename)
+      ELSE BEGIN
+        ServerFileName := FileMgt.UploadFileSilent(Port."File Name");
+      END;
+
+      Max := MAXSTRLEN(TempText);
+      f.WRITEMODE := FALSE;
+      f.OPEN(ServerFileName);
+      f.CREATEINSTREAM(iStream);
+
+      WHILE i < Port.SkipLines DO BEGIN
+        n := iStream.READTEXT(TempText,Max);
+        IF n < Max THEN
+          i += 1;
+      END;
+      i := 0;
+      REPEAT
+        n := iStream.READTEXT(TempText);
+        BigLine.ADDTEXT(TempText);
+      UNTIL n < Max;
+
+      BigLine.GETSUBTEXT(TempText,1,1);
+      IF TempText = COLON THEN BEGIN
+        Port.Delimiter := Port.Delimiter::single;
+        Delimiter := '''';
+      END ELSE IF TempText = '"' THEN BEGIN
+        Port.Delimiter := Port.Delimiter::double;
+        Delimiter := '"';
+      END ELSE
+        Delimiter := '';
+      IF (STRPOS(UPPERCASE(Port.Separator),'{LEER}') > 0) OR
+         (STRPOS(UPPERCASE(Port.Separator),'{BLANK}') > 0)THEN
+        Separator := ' ';
+
+      IF Port.Separator = '' THEN
+        Port.Separator := TAB;
+      Port.MODIFY;
+
+      REPEAT
+        CLEAR(TempText);
+        IF (STRPOS(UPPERCASE(Port.Separator),'{LEER}') > 0) OR
+          (STRPOS(UPPERCASE(Port.Separator),'{BLANK}') > 0)THEN
+          Pos := BigLine.TEXTPOS(Delimiter + Separator)
+        ELSE
+          Pos := BigLine.TEXTPOS(Delimiter + Port.Separator);
+        IF Pos > 0 THEN BEGIN
+          BigLine.GETSUBTEXT(TempText,1,Pos-1);
+          IF Delimiter = '' THEN
+            BigLine.GETSUBTEXT(BigLine2,Pos + 1)
+          ELSE
+            BigLine.GETSUBTEXT(BigLine2,Pos + 2);
+          CLEAR(BigLine);
+          BigLine := BigLine2;
+          CLEAR(BigLine2);
+        END ELSE BEGIN
+          BigLine.GETSUBTEXT(TempText,1);
+          TempText := DELCHR(TempText,'<>',Separator);
+        END;
+
+        TempText := DELCHR(TempText,'<>',Delimiter);
+        IF Port.Encoding = Port.Encoding::ANSI THEN
+          TempText := FinanceTools.Ansi2Ascii(TempText);
+        PortLine.INIT;
+        PortLine.Code := Port.Code;
+        PortLine."Table No." := Port."Table No.";
+        PortLine."Line No." := LineNo;
+        PortLine.Position := LineNo;
+        PortLine."Column Description" := DELCHR(COPYSTR(TempText,1,MAXSTRLEN(PortLine."Column Description")),'<>',Delimiter);
+        PortLine.INSERT(FALSE);
+        LineNo += 1;
+      UNTIL Pos < 1;
+
+      CLEAR(iStream);
+      f.CLOSE;
+    END;
+
+    PROCEDURE GetColsFromUser@5157809(PortCode@5157802 : Code[20];Append@5157804 : Boolean);
+    VAR
+      Lines@5157806 : Integer;
+      LineNo@5157803 : Integer;
+      i@5157805 : Integer;
+      Text10000@5157807 : TextConst 'DEU=5 Spalten, 10 Spalten, 20 Spalten;ENU=5 Columns, 10 Columns, 20 Columns';
+    BEGIN
+      LineNo := PrepareTables(PortCode,Append);
+      IF LineNo < 1 THEN
+        EXIT;
+      IF Append THEN
+        LineNo += 1;
+
+      Lines := STRMENU(Text10000,1);
+      CASE Lines OF
+        1: Lines := 5;
+        2: Lines := 10;
+        3: Lines := 20;
+      END;
+
+      FOR i := 1 TO Lines DO BEGIN
+        PortLine.INIT;
+        PortLine.Code := Port.Code;
+        PortLine."Table No." := Port."Table No.";
+        PortLine."Line No." := LineNo;
+        PortLine.Position := LineNo;
+        PortLine.INSERT(FALSE);
+        LineNo += 1;
+      END;
+    END;
+
+    LOCAL PROCEDURE LogFile@1140015(Filename@5157803 : Text[255]);
+    VAR
+      CSVJournal@1140000 : Record 5157807;
+      AppendRec@5157802 : Boolean;
+      No@1140001 : Integer;
+    BEGIN
+      No := 0;
+      CSVJournal.RESET;
+      IF Port.LogLastOnly THEN BEGIN
+        CSVJournal.SETRANGE("Port Code",Port.Code);
+        IF CSVJournal.FINDLAST THEN
+          No := CSVJournal."No."
+        ELSE
+          AppendRec := TRUE;
+      END ELSE
+        AppendRec := TRUE;
+
+      IF AppendRec THEN BEGIN
+        CSVJournal.RESET;
+        IF CSVJournal.FINDLAST THEN
+          No := CSVJournal."No." + 1
+        ELSE
+          No := 1;
+        CSVJournal.INIT;
+        CSVJournal."No." := No;
+        CSVJournal.INSERT;
+      END;
+
+      CSVJournal.GET(No);
+      CSVJournal."Port Code" := Port.Code;
+      CSVJournal."Table No." := Port."Table No.";
+      CSVJournal."Table Caption" := Port."Table Caption";
+      CSVJournal."File Name" := Filename;
+      CSVJournal.Direction := Port.Direction;
+      CSVJournal.Date := TODAY;
+      CSVJournal.Time := TIME;
+      CSVJournal."User ID" := USERID;
+      CSVJournal."Records Skipped" := RecordsSkipped;
+      CSVJournal."Records Inserted" := RecordsInserted;
+      CSVJournal."Records Modified" := RecordsModified;
+      CSVJournal."Records Total" := RecordsSkipped + RecordsInserted + RecordsModified;
+      CSVJournal.MODIFY;
+    END;
+
+    LOCAL PROCEDURE InsertPmtImportLine@1140017(ImportLine@1140000 : RecordRef);
+    VAR
+      ImportLine2@1140004 : RecordRef;
+      Field1@1140005 : FieldRef;
+      Field2@1140006 : FieldRef;
+      Field3@5157802 : FieldRef;
+      Field4@5157804 : FieldRef;
+      Field5@5157805 : FieldRef;
+      Field6@5157808 : FieldRef;
+      Field7@5157807 : FieldRef;
+      Stmt@5157809 : Code[20];
+      xBank@1140008 : Code[40];
+      xAccount@1140009 : Code[40];
+      xCurrency@1140011 : Code[3];
+      i@5157803 : Integer;
+      LastField@1140003 : Integer;
+      TempKey@1140010 : Integer;
+      StmtLine@5157810 : Integer;
+      RegNo@5157806 : Code[20];
+    BEGIN
+      CLEAR(PmtImportInterface);
+      CLEAR(PmtImportLine);
+      CLEAR(ImportLine2);
+
+      i := PmtImportLine.FIELDNO("Bank Account-ID");
+      Field1 := ImportLine.FIELD(i);
+      xAccount := Field1.VALUE;
+      IF STRLEN(xAccount) = 0 THEN
+        ERROR(Text006,Counter);
+
+      i := PmtImportLine.FIELDNO("Bank-ID");
+      Field1 := ImportLine.FIELD(i);
+      xBank := Field1.VALUE;
+
+      i := PmtImportLine.FIELDNO("Currency-ID");
+      Field1 := ImportLine.FIELD(i);
+      xCurrency := Field1.VALUE;
+
+      AccountsInserted += CheckAccountInterface(PmtImportInterface,xAccount,xBank,xCurrency);
+      CompanyTemp.Name := PmtImportInterface."Import to Company";
+
+      RecordsSkipped := RecordsSkipped;
+      IF STRLEN(CompanyTemp.Name) = 0 THEN BEGIN
+        RecordsSkipped += 1;
+        EXIT;
+      END;
+
+      IF CompanyTemp.INSERT THEN;
+      RegNo := InsertJournal(CompanyTemp.Name,PmtImportInterface.Code);
+      GLSetup.CHANGECOMPANY(CompanyTemp.Name);
+      GLSetup.GET;
+      IF xCurrency = GLSetup."LCY Code" THEN
+        CLEAR(xCurrency);
+
+      // Second instance for target company
+      ImportLine2.OPEN(PmtEntryTableID,FALSE,CompanyTemp.Name);
+      IF ImportLine2.FINDLAST THEN
+        TempKey := ImportLine2.FIELD(1).VALUE;
+      TempKey += 1;
+      Field1 := ImportLine2.FIELD(1);
+      Field1.VALUE := TempKey;
+      LastField := ImportLine.FIELDCOUNT;
+      FOR i := 2 TO LastField DO BEGIN
+        Field1 := ImportLine.FIELDINDEX(i);
+        Field2 := ImportLine2.FIELDINDEX(i);
+        Field2.VALUE := Field1.VALUE;
+      END;
+
+      // Values from external tables, not to be found in importfile
+      i := PmtImportLine.FIELDNO("Import Register No.");
+      Field2 := ImportLine2.FIELD(i);
+      Field2.VALUE := RegNo;
+
+      i := PmtImportLine.FIELDNO("Import in Acc. No.");
+      Field3 := ImportLine2.FIELD(i);
+      Field3.VALUE := PmtImportInterface."Import to Account No.";
+
+      i := PmtImportLine.FIELDNO("Pmt. Import Interface Code");
+      Field4 := ImportLine2.FIELD(i);
+      Field4.VALUE := PmtImportInterface.Code;
+
+      i := PmtImportLine.FIELDNO("Import in Acc. Type");
+      Field5 := ImportLine2.FIELD(i);
+      Field5.VALUE := PmtImportInterface."Import to Account Type";
+
+      i := PmtImportLine.FIELDNO("Statement No.");
+      Field6 := ImportLine2.FIELD(i);
+      Stmt := Field6.VALUE;
+
+      i := PmtImportLine.FIELDNO("Statement Line No.");
+      Field7 := ImportLine2.FIELD(i);
+      StmtLine := Field7.VALUE;
+
+      IF (Stmt <> '') AND (StmtLine = 0) THEN BEGIN
+        IF NewInterfaceCode THEN BEGIN
+          StmtLineNo := 0;
+          NewInterfaceCode := FALSE;
+        END;
+        StmtLineNo += 1;
+        Field7.VALUE := StmtLineNo;
+      END;
+
+      GetSEPATags(ImportLine2);
+
+      ImportLine2.INSERT;
+      ImportLine2.CLOSE;
+      RecordsInserted += 1;
+    END;
+
+    LOCAL PROCEDURE CheckAccountInterface@5157804(VAR AccountInterface@5157802 : Record 5157810;ACode@5157806 : Code[40];BCode@5157803 : Code[40];VAR CCode@5157804 : Code[3]) Inserted : Integer;
+    VAR
+      NextCode@5157808 : Code[20];
+    BEGIN
+      Inserted := 0;
+      WITH AccountInterface DO BEGIN
+        SETCURRENTKEY("Interface Currency-ID","Interface Bank-ID","Interface Account No.");
+        SETRANGE("Interface Currency-ID",CCode);
+        SETRANGE("Interface Bank-ID",BCode);
+        SETRANGE("Interface Account No.",ACode);
+        IF NOT FINDSET THEN BEGIN
+          RESET;
+          NextCode := NoSeriesMgmt.GetNextNo(OPplusSetup."Pmt. Import Interface Nos.",WORKDATE,TRUE);
+          INIT;
+          Code := NextCode;
+          "Interface Account No." := ACode;
+          "Interface Bank-ID" := BCode;
+          "Interface Currency-ID" := CCode;
+          New := TRUE;
+          "Created At" := CURRENTDATETIME;
+          "Created From" := USERID;
+          INSERT;
+          Inserted := 1;
+        END;
+      END;
+      IF OldInterfaceCode <> PmtImportInterface.Code THEN BEGIN
+        NewInterfaceCode := TRUE;
+        OldInterfaceCode := PmtImportInterface.Code;
+      END;
+      EXIT(Inserted);
+    END;
+
+    LOCAL PROCEDURE FillField@5157810(VAR FieldVar@5157802 : FieldRef;TextPara@5157803 : Text[1024]);
+    VAR
+      Max@5157805 : Integer;
+      FieldType@5157804 : Text[30];
+      TestDate@5157808 : Date;
+      TestInt@5157807 : Integer;
+      TestDec@5157806 : Decimal;
+      TestTime@5157809 : Time;
+    BEGIN
+      // "if FRef.Type = FRef.Type::Boolean ..." won∩t work, so
+
+      FieldType := FORMAT(FieldVar.TYPE);
+      Max := FieldVar.LENGTH;
+      CASE FieldType OF
+        'Text':
+          FieldVar.VALUE := COPYSTR(TextPara,1,Max);
+        'Code':
+          FieldVar.VALUE := COPYSTR(TextPara,1,Max);
+        'Integer':
+          IF EVALUATE(TestInt,TextPara) THEN
+            FieldVar.VALUE := TestInt;
+        'Option':
+          IF EVALUATE(TestInt,TextPara) THEN
+            FieldVar.VALUE := TestInt;
+        'Decimal':
+          IF EVALUATE(TestDec,TextPara) THEN
+            FieldVar.VALUE := TestDec;
+        'Date':
+          IF EVALUATE(TestDate,TextPara) THEN
+            FieldVar.VALUE := TestDate;
+        'Time':
+          IF EVALUATE(TestTime,TextPara) THEN
+            FieldVar.VALUE := TestTime;
+        'Boolean':
+          IF LOWERCASE(TextPara) IN ['1','ja','yes','wahr','true'] THEN
+            FieldVar.VALUE := TRUE;
+        ELSE
+          FieldVar.VALUE := COPYSTR(FORMAT(TextPara),1,Max);
+      END;
+    END;
+
+    LOCAL PROCEDURE GetOption@5157813(StrPara@5157802 : Text[250]) : Integer;
+    VAR
+      i@5157804 : Integer;
+      k@5157803 : Integer;
+    BEGIN
+      k := STRPOS(StrPara,',');
+      WHILE k > 0 DO BEGIN
+        i += 1;
+        StrPara := COPYSTR(StrPara,k + 1);
+        k := STRPOS(StrPara,',');
+      END;
+      EXIT(i);
+    END;
+
+    LOCAL PROCEDURE InsertJournal@5157807(Comp@5157803 : Text[30];InterfaceCode@5157804 : Code[20]) : Code[20];
+    VAR
+      Register@5157802 : Record 5157808;
+    BEGIN
+      Register.RESET;
+      Register.CHANGECOMPANY(Comp);
+      Register.SETRANGE("In Progress",TRUE);
+      Register.SETRANGE("Pmt. Import Interface",InterfaceCode);
+
+      IF NOT Register.FINDSET THEN BEGIN
+        Register.INIT;
+        Register."No." := NoSeriesMgmt.GetNextNo(OPplusSetup."Pmt. Import Journal Nos.",TODAY,TRUE);
+        Register."No. Series" := OPplusSetup."Pmt. Import Journal Nos.";
+        Register."Port Code" := COPYSTR(Port.Code,1,MAXSTRLEN(Register."Port Code"));
+        Register.Filename := COPYSTR(MessageFilename,1,MAXSTRLEN(Register.Filename));
+        Register."Import Date" := TODAY;
+        Register.Time := TIME;
+        Register."User ID" := USERID;
+        Register."Pmt. Import Interface" := InterfaceCode;
+        Register."In Progress" := TRUE;
+        Register.INSERT;
+      END;
+
+      EXIT(Register."No.");
+    END;
+
+    PROCEDURE GetFileName@5157806(FileNamePara@5157803 : Text[1024];Code@5157802 : Code[20]) : Text[1024];
+    BEGIN
+      // External calls
+      IF Code <> '' THEN BEGIN
+        Port.GET(Code);
+        IF Port.BankImport THEN
+          OPplusSetup.GET;
+      END;
+
+      IF Port.BankImport THEN BEGIN
+        IF OPplusSetup."Filename Pmt. Interface File" <> '' THEN
+          EXIT(FileMgt.OpenFileDialog(Text011,OPplusSetup."Filename Pmt. Interface File",Text017))
+        ELSE
+          EXIT(FileMgt.OpenFileDialog(Text011,Port."File Name",Text017));
+      END ELSE
+        EXIT(FileMgt.OpenFileDialog(Text020,FileNamePara,Text017));
+    END;
+
+    LOCAL PROCEDURE SetGlobals@5157817(Filename@5157803 : Text[1024]) : Text[255];
+    VAR
+      TestStr@5157802 : Text[30];
+    BEGIN
+      CRLF[1] := 13; CRLF[2] := 10;
+      COLON[1] := 39; // (')
+      TAB[1] := 9;
+
+      Separator := Port.Separator;
+      IF DELCHR(Port.Separator) = '' THEN
+        Separator := TAB;
+      IF (STRPOS(UPPERCASE(Port.Separator),'{LEER}') > 0) OR
+         (STRPOS(UPPERCASE(Port.Separator),'{BLANK}') > 0)THEN
+        Separator := ' ';
+      CASE Port.Delimiter OF
+        Port.Delimiter::none: Delimiter := '';
+        Port.Delimiter::single : Delimiter := COLON;
+        Port.Delimiter::double : Delimiter := '"';
+      END;
+
+      TestStr := FORMAT(1000.5,0,'<Integer Thousand><Decimal>');
+      ThousandSeparator := COPYSTR(TestStr,2,1);
+      DecimalSeparator := COPYSTR(TestStr,6,1);
+      IF Port.ThousandSep = '' THEN
+        Port.ThousandSep := ThousandSeparator;
+      IF Port.DecimalSep = '' THEN
+        Port.DecimalSep := DecimalSeparator;
+
+      EXIT(OPPLicenseInfo.ExtractFilename(Filename));
+    END;
+
+    LOCAL PROCEDURE TestTable@5157811() : Text[50];
+    BEGIN
+      Objects.RESET;
+      Objects.SETRANGE(Type,Objects.Type::Table);
+      Objects.SETRANGE(ID,Port."Table No.");
+      IF Objects.FINDSET(FALSE,FALSE) THEN BEGIN
+        Objects.CALCFIELDS(Caption);
+        EXIT(COPYSTR(Port."Table Caption",1,MAXSTRLEN(TableCaptionText)));
+      END ELSE
+        ERROR(Text024,Port."Table No.");
+    END;
+
+    LOCAL PROCEDURE SetDebug@5157812(Filename@5157802 : Text[255]);
+    VAR
+      Text10000@5157803 : TextConst 'DEU=Debugfile "%1" konnte nicht erstellt werden.;ENU=Could not create debug file "%1".';
+    BEGIN
+      IF Filename <> '' THEN BEGIN
+        DebugFile.TEXTMODE := TRUE;
+        DebugFile.WRITEMODE := TRUE;
+        IF DebugFile.CREATE(Filename) THEN
+          DEBUG := TRUE AND GUIALLOWED
+        ELSE
+          MESSAGE(Text10000,Filename);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckPayment@5157808();
+    BEGIN
+      OPplusSetup.GET;
+      OPplusSetup.TESTFIELD("Pmt. Import Journal Nos.");
+      ImportJournal.RESET;
+      IF ImportJournal.FINDLAST THEN
+        ImportRegisterNo := ImportJournal."No."
+      ELSE
+        ImportRegisterNo := '-';
+
+      Objects.SETRANGE(Type,Objects.Type::Table);
+      Objects.SETRANGE(Name,PmtImportLine.TABLENAME);
+      Objects.FINDSET(FALSE,FALSE);
+      PmtEntryTableID := Objects.ID;
+      Port.TESTFIELD("Table No.",Objects.ID);
+      Port.TESTFIELD(BankImport,TRUE);
+
+      PortLine.SETRANGE("Field No.",PmtImportLine.FIELDNO("Bank-ID"));
+      IF NOT PortLine.FINDSET(FALSE,FALSE) THEN
+        ERROR(Text004,PmtImportLine.FIELDCAPTION("Bank-ID"));
+      PortLine.SETRANGE("Field No.",PmtImportLine.FIELDNO("Bank Account-ID"));
+      IF NOT PortLine.FINDSET(FALSE,FALSE) THEN
+        ERROR(Text004,PmtImportLine.FIELDCAPTION("Bank Account-ID"));
+      PortLine.SETRANGE("Field No.");
+    END;
+
+    LOCAL PROCEDURE CheckKeys@5157814();
+    VAR
+      LocalFieldRef@5157802 : FieldRef;
+      LocalKeyRef@5157803 : KeyRef;
+      i@5157804 : Integer;
+      j@5157805 : Integer;
+    BEGIN
+      // Look for Primary Key
+      i := MyRec.KEYCOUNT;
+      LocalKeyRef := MyRec.KEYINDEX(1);
+      FOR i := 1 TO LocalKeyRef.FIELDCOUNT DO BEGIN
+        LocalFieldRef := MyRec.FIELDINDEX(i);
+        PortLine.SETRANGE("Field No.",LocalFieldRef.NUMBER);
+        IF PortLine.FINDSET(FALSE,FALSE) THEN
+          j += 1;
+      END;
+
+      IF j = LocalKeyRef.FIELDCOUNT THEN BEGIN
+        // All fields in the key will be imported: do nothing
+      END ELSE BEGIN
+        IF LocalKeyRef.FIELDCOUNT = 1 THEN BEGIN
+          PrimaryKeyField := LocalFieldRef.NUMBER;
+          All.GET(Port."Table No.",LocalFieldRef.NUMBER);
+          IF MyRec.FINDLAST THEN BEGIN
+            IF All.Type = All.Type::Integer THEN BEGIN
+              PrimaryKeyInt := LocalFieldRef.VALUE;
+              PrimaryKeyInt += 1;
+            END ELSE IF All.Type = All.Type::Code THEN BEGIN
+              PrimaryKeyCode := LocalFieldRef.VALUE;
+              PrimaryKeyCode := INCSTR(PrimaryKeyCode);
+            END;
+          END ELSE BEGIN
+            IF All.Type = All.Type::Integer THEN
+              PrimaryKeyInt := 1
+            ELSE IF All.Type = All.Type::Code THEN
+              PrimaryKeyCode := '10000';
+          END;
+        END ELSE
+          ERROR(Text007);
+      END;
+    END;
+
+    LOCAL PROCEDURE PrepareTables@5157815(PortCode@5157802 : Code[20];Append@5157803 : Boolean) : Integer;
+    BEGIN
+      Port.GET(PortCode);
+      PortLine.RESET;
+      PortLine.SETRANGE(Code,Port.Code);
+      PortLine.SETCURRENTKEY(Code,"Table No.",Position);
+      IF NOT Append THEN BEGIN
+        IF PortLine.FINDSET(FALSE,FALSE) THEN BEGIN
+          IF CONFIRM (Text005,FALSE,FALSE) THEN
+            PortLine.DELETEALL
+          ELSE
+            EXIT(0);
+        END;
+      END;
+      IF PortLine.FINDLAST THEN
+        EXIT(PortLine.Position)
+      ELSE
+        EXIT(1);
+    END;
+
+    PROCEDURE LineProcedures@5157816(PortCode@5157802 : Code[20];ProcessOption@5157803 : 'Process,NoProcess,Trigger,NoTrigger,Deflate,Inflate');
+    VAR
+      Ok@5157804 : Boolean;
+      LineNo@5157806 : Integer;
+      Text10000@5157805 : TextConst 'DEU=Interner Fehler. Unbekannter Parameter bei Funktion LineProcedures: %1.;ENU=Internal Error. Unknown parameter "%1" with function LineProcedures: %1.';
+    BEGIN
+      Port.GET(PortCode);
+      PortLine.RESET;
+      PortLine.SETRANGE(Code,Port.Code);
+      IF NOT PortLine.FINDSET(FALSE,FALSE) THEN
+        EXIT;
+
+      Ok := TRUE;
+      CASE ProcessOption OF
+        ProcessOption::Process: PortLine.MODIFYALL("Processing Only",FALSE);
+        ProcessOption::NoProcess: PortLine.MODIFYALL("Processing Only",TRUE);
+        ProcessOption::Trigger: PortLine.MODIFYALL(SkipTrigger,FALSE);
+        ProcessOption::NoTrigger: PortLine.MODIFYALL(SkipTrigger,TRUE);
+        ProcessOption::Inflate:
+          BEGIN
+            PortLine.FINDLAST;
+            REPEAT
+              PortLine.Position := PortLine.Position * 10;
+              PortLine.MODIFY;
+            UNTIL PortLine.NEXT(-1) = 0;
+          END;
+        ProcessOption::Deflate:
+          BEGIN
+            LineNo := 0;
+            PortLine.FINDSET(FALSE,FALSE);
+            REPEAT
+              LineNo += 1;
+              PortLine.Position := LineNo;
+              PortLine.MODIFY;
+            UNTIL PortLine.NEXT(1) = 0;
+          END;
+        ELSE
+          Ok := FALSE;
+      END;
+      IF NOT Ok THEN
+        ERROR(Text10000,FORMAT(ProcessOption));
+      COMMIT;
+    END;
+
+    LOCAL PROCEDURE PreviewProcedures@5157818(ProcNo@5157806 : Integer;TextPara@5157807 : Text[250]) : Boolean;
+    VAR
+      MigrationRecord@5157808 : Record 8614;
+      MigrationData@5157804 : Record 8615;
+      MigrationTableField@5157803 : Record 8616;
+      MigrationForm@5157802 : Page 8626;
+      i@5157805 : Integer;
+      FormCaptions@5157811 : ARRAY [1000] OF Text[100];
+      FormCaption@5157809 : Text[100];
+      Text10000@5157810 : TextConst 'DEU=" [gekürzt]";ENU=" [abbrv.]"';
+    BEGIN
+      IF ProcNo = 1 THEN BEGIN
+        PreviewMax := 100;
+        PreviewColumn := 0;
+        i := 0;
+        PortLine.FINDSET(FALSE,FALSE);
+        MigrationRecord.SETRANGE("Package Code",Port.Code);
+        MigrationRecord.DELETEALL(TRUE);
+        MigrationTableField.SETRANGE(OPP_Preview,TRUE);
+        MigrationTableField.DELETEALL;
+        REPEAT
+          i += 1;
+          IF i < PreviewMax + 1 THEN BEGIN
+            IF (PortLine."Field No." > 0) AND NOT PortLine."Processing Only" THEN BEGIN
+              IF PortLine.Formatstring = '' THEN BEGIN
+                MigrationTableField.INIT;
+                MigrationTableField."Package Code" := Port.Code;
+                MigrationTableField."Table ID" := PortLine."Table No.";
+                MigrationTableField."Field ID" := PortLine."Field No.";
+                MigrationTableField."Include Field" := TRUE;
+                MigrationTableField."Validate Field" := FALSE;
+                MigrationTableField.OPP_Preview := TRUE;
+                MigrationTableField.INSERT;
+              END;
+            END;
+          END;
+        UNTIL PortLine.NEXT = 0;
+
+        MigrationRecord.RESET;
+        MigrationRecord.LOCKTABLE;
+        IF MigrationRecord.FINDLAST THEN
+          PreviewRecord := MigrationRecord."No."
+        ELSE
+          PreviewRecord := 0;
+        PreviewStartRecord := PreviewRecord + 1;
+
+      END ELSE IF ProcNo = 2 THEN BEGIN
+        MigrationRecord.INIT;
+        MigrationRecord."Package Code" := Port.Code;
+        MigrationRecord."Table ID" := PortLine."Table No.";
+        MigrationRecord."No." := PreviewRecord;
+        MigrationRecord.INSERT;
+
+      END ELSE IF ProcNo = 3 THEN BEGIN
+        MigrationData.INIT;
+        MigrationData."Package Code" := Port.Code;
+        MigrationData."Table ID" := PortLine."Table No.";
+        MigrationData."No." := PreviewRecord;
+        MigrationData."Field ID" := PortLine."Field No.";
+        MigrationData.Value := TextPara;
+        MigrationData.INSERT(FALSE);
+
+      END ELSE IF ProcNo = 4 THEN BEGIN
+
+        All.SETRANGE(TableNo,PortLine."Table No.");
+        All.FINDSET(FALSE,FALSE);
+        i := 0;
+        PortLine.SETRANGE(Formatstring,'');
+        REPEAT
+          PortLine.SETRANGE("Field No.",All."No.");
+          IF PortLine.FINDSET(FALSE,FALSE) THEN BEGIN
+            IF NOT PortLine."Processing Only" THEN BEGIN
+              i += 1;
+              IF i < PreviewMax + 1 THEN
+                FormCaptions[i] := All."Field Caption";
+            END;
+          END;
+        UNTIL All.NEXT = 0;
+
+        FormCaption := Port.TABLENAME;
+        IF PortLine.COUNT > PreviewMax THEN
+          FormCaption += Text10000;
+
+        MigrationRecord.SETRANGE("Package Code",Port.Code);
+        MigrationRecord.SETRANGE("No.",PreviewStartRecord,PreviewRecord);
+        MigrationForm.SETTABLEVIEW(MigrationRecord);
+        MigrationForm.Load(FormCaptions,FormCaption,Port.Code,Port."Table No.",FALSE);
+        COMMIT;
+        MigrationForm.RUNMODAL;
+
+        MigrationRecord.SETRANGE("Package Code",Port.Code);
+        MigrationRecord.SETRANGE("No.",PreviewStartRecord,PreviewRecord);
+        MigrationRecord.DELETEALL(TRUE);
+        MigrationTableField.SETRANGE(OPP_Preview,TRUE);
+        MigrationTableField.DELETEALL;
+      END;
+    END;
+
+    LOCAL PROCEDURE CustomProcedure@5157820(ID@5157802 : Integer;TextPara@5157803 : Text[1024]) : Text[1024];
+    VAR
+      n@5157804 : Integer;
+      New@5157806 : Text[30];
+      TDate@5157805 : Date;
+    BEGIN
+      // Demo Custom Procedure (future release)
+      IF ID = 1 THEN BEGIN
+        n := STRPOS(TextPara,' ');
+        IF n > 0 THEN BEGIN
+          New := COPYSTR(TextPara,1,n-1);
+          CASE COPYSTR(TextPara,n + 1,3) OF
+            'Jan': New += '1';
+            'Feb': New += '2';
+            'Mrz': New += '3';
+            'Apr': New += '4';
+            'Mai': New += '5';
+            'Jun': New += '6';
+            'Jul': New += '7';
+            'Aug': New += '8';
+            'Sep': New += '9';
+            'Okt': New += '10';
+            'Nov': New += '11';
+            'Dez': New += '12';
+          END;
+          New += '.11';
+        END;
+        IF NOT EVALUATE(TDate,New) THEN
+          EXIT('')
+        ELSE
+          EXIT(New);
+      END;
+      IF ID = 999 THEN BEGIN
+        n := STRPOS(TextPara,'  ');
+        WHILE n > 0 DO BEGIN
+          TextPara := COPYSTR(TextPara,1,n-1) + ' ' + COPYSTR(TextPara,n + 2);
+          n := STRPOS(TextPara,'  ');
+        END;
+        EXIT(TextPara);
+      END;
+    END;
+
+    LOCAL PROCEDURE PreCheckFilter@5157821(VAR Line@5157802 : BigText) : Boolean;
+    VAR
+      TempText@5157803 : Text[250];
+      BigLine@5157804 : BigText;
+      BigLine2@5157805 : BigText;
+      Pos@5157806 : Integer;
+      HasDelimiter@5157807 : Boolean;
+      PortLine_Temp@5157808 : Record 5157806;
+      SkipLine@5157809 : Boolean;
+      AllTest@5157810 : Record 2000000041;
+    BEGIN
+      SkipLine := FALSE;
+      BigLine := Line;
+      PortLine_Temp.RESET;
+      PortLine_Temp.SETCURRENTKEY(Code,"Table No.",Position);
+      PortLine_Temp.SETRANGE(Code,Port.Code);
+      PortLine_Temp.FINDSET;
+      REPEAT
+
+        IF PortLine_Temp.Importfilter <> '' THEN
+          IF STRPOS(TempText,PortLine_Temp.Importfilter) > 0 THEN BEGIN
+            SkipLine := TRUE;
+          END;
+        IF Port.FixCol THEN BEGIN
+          IF PortLine_Temp.Colwidth > 0 THEN
+            BigLine.GETSUBTEXT(TempText,PortLine_Temp.StartPos,PortLine_Temp.Colwidth);
+        END ELSE BEGIN
+          Pos := BigLine.TEXTPOS(Separator);
+          IF Pos < 1 THEN BEGIN
+            BigLine.GETSUBTEXT(TempText,1);
+            IF Delimiter <> '' THEN
+              TempText := DELCHR(TempText,'<>',Delimiter);
+          END ELSE BEGIN
+            BigLine.GETSUBTEXT(TempText,1,1);
+            CLEAR(HasDelimiter);
+            IF TempText = Delimiter THEN BEGIN
+              HasDelimiter := TRUE;
+              Pos := BigLine.TEXTPOS(Delimiter + Separator);
+              IF Pos > 0 THEN BEGIN
+                BigLine.GETSUBTEXT(TempText,2,Pos-2);
+                BigLine.GETSUBTEXT(BigLine2,Pos + 2);
+              END;
+            END ELSE BEGIN
+              Pos := BigLine.TEXTPOS(Separator);
+              IF Pos > 0 THEN BEGIN
+                BigLine.GETSUBTEXT(TempText,1,Pos-1);
+                BigLine.GETSUBTEXT(BigLine2,Pos + 1);
+              END;
+            END;
+          END;
+          IF Port.Encoding = Port.Encoding::ANSI THEN BEGIN
+            IF AllTest.GET(PortLine_Temp."Table No.",PortLine_Temp."Field No.") THEN;
+            IF AllTest.Type IN [AllTest.Type::Code, AllTest.Type::Option, AllTest.Type::Text] THEN
+              TempText := FinanceTools.Ansi2Ascii(TempText);
+          END;
+        END;
+        TempText := UPPERCASE(DELCHR(TempText,'<>'));
+        IF PortLine_Temp.Importfilter <> '' THEN BEGIN
+          PmtImportLine_Temp.DELETEALL;
+          CLEAR(PmtImportLine_Temp);
+          PmtImportLine_Temp."Reason Row 20" := TempText;
+          IF NOT PmtImportLine_Temp.INSERT THEN
+            PmtImportLine_Temp.MODIFY;
+          PmtImportLine_Temp.SETFILTER("Reason Row 20",UPPERCASE(PortLine_Temp.Importfilter));
+          IF NOT PmtImportLine_Temp.FINDFIRST THEN
+            SkipLine := TRUE;
+        END;
+        CLEAR(BigLine);
+        BigLine2.GETSUBTEXT(BigLine,1);
+        CLEAR(BigLine2);
+        CLEAR(TempText);
+      UNTIL PortLine_Temp.NEXT = 0;
+      IF SkipLine THEN
+        EXIT(FALSE)
+      ELSE
+        EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CheckFormula@5157827(Formula@1000 : Code[250]);
+    VAR
+      i@1001 : Integer;
+      ParenthesesLevel@1002 : Integer;
+      HasOperator@1003 : Boolean;
+      TextMisplacedParanthesis@5157806 : TextConst 'DEU=Die Klammer an der Position %1 wurde falsch gesetzt.;ENU=The parenthesis at position %1 is misplaced.';
+      TextWrongOperators@5157805 : TextConst 'DEU=Sie können nicht zwei aufeinander folgende Operatoren haben. Der Fehler tritt an der Position %1 auf.;ENU=You cannot have two consecutive operators. The error occurred at position %1.';
+      TextMissingOperand@5157804 : TextConst 'DEU=Es fehlt ein Operant nach der Position %1.;ENU=There is an operand missing after position %1.';
+      TextLeftParanthesis@5157803 : TextConst 'DEU=Es gibt mehr linke als rechte Klammern.;ENU=There are more left parentheses than right parentheses.';
+      TextRightParanthesis@5157802 : TextConst 'DEU=Es gibt mehr rechte als linke Klammern.;ENU=There are more right parentheses than left parentheses.';
+    BEGIN
+      ParenthesesLevel := 0;
+      FOR i := 1 TO STRLEN(Formula) DO BEGIN
+        IF Formula[i] = '(' THEN
+          ParenthesesLevel := ParenthesesLevel + 1
+        ELSE
+          IF Formula[i] = ')' THEN
+            ParenthesesLevel := ParenthesesLevel - 1;
+        IF ParenthesesLevel < 0 THEN
+          PortLine.FIELDERROR(Formatstring,STRSUBSTNO(TextMisplacedParanthesis,i));
+        IF Formula[i] IN ['+','-','*','/','^'] THEN BEGIN
+          IF HasOperator THEN
+            PortLine.FIELDERROR(Formatstring,STRSUBSTNO(TextWrongOperators,i))
+          ELSE
+            HasOperator := TRUE;
+          IF i = STRLEN(Formula) THEN
+            PortLine.FIELDERROR(Formatstring,STRSUBSTNO(TextMissingOperand,i))
+          ELSE
+            IF Formula[i + 1] = ')' THEN
+              PortLine.FIELDERROR(Formatstring,STRSUBSTNO(TextMissingOperand,i));
+        END ELSE
+          HasOperator := FALSE;
+      END;
+      IF ParenthesesLevel > 0 THEN
+        PortLine.FIELDERROR(Formatstring,TextLeftParanthesis)
+      ELSE
+        IF ParenthesesLevel < 0 THEN
+          PortLine.FIELDERROR(Formatstring,TextRightParanthesis);
+    END;
+
+    LOCAL PROCEDURE setValue@5157824(TempText@5157802 : Text[30];PortCode@5157805 : Code[20];Position@5157806 : Integer) : Decimal;
+    VAR
+      TempDec@5157803 : Decimal;
+      PortLine_Temp@5157804 : Record 5157806;
+    BEGIN
+      IF TempText <> '' THEN BEGIN
+        PortLine_Temp.GET(PortCode,Position);
+        IF Port.ThousandSep <> ThousandSeparator THEN
+          TempText := CONVERTSTR(TempText,Port.ThousandSep,'@');
+        IF Port.DecimalSep <> DecimalSeparator THEN
+          TempText := CONVERTSTR(TempText,Port.DecimalSep,DecimalSeparator);
+        TempText := CONVERTSTR(TempText,'@',ThousandSeparator);
+        IF EVALUATE(TempDec,TempText) THEN;
+        IF PortLine_Temp.Amounts = PortLine_Temp.Amounts::Absolute THEN BEGIN
+          IF TempDec < 0 THEN
+            TempDec := -TempDec;
+        END ELSE IF PortLine_Temp.Amounts = PortLine_Temp.Amounts::Invert THEN
+          TempDec := -TempDec
+        ELSE IF PortLine_Temp.Amounts = PortLine_Temp.Amounts::Default THEN BEGIN
+          IF Port.Amounts = Port.Amounts::Absolute THEN BEGIN
+            IF TempDec < 0 THEN
+              TempDec := -TempDec;
+          END ELSE IF Port.Amounts = Port.Amounts::Invert THEN
+            TempDec := -TempDec;
+        END;
+        IF PortLine_Temp.Factor <> 0 THEN
+          TempDec := TempDec * PortLine_Temp.Factor;
+      END ELSE
+        TempDec := 0;
+      EXIT(TempDec);
+    END;
+
+    LOCAL PROCEDURE Calculate@5157823(IsExpression_param@1000 : Boolean;Expression@1001 : Text[150]) : Decimal;
+    VAR
+      Result@1005 : Decimal;
+      Parantheses@1006 : Integer;
+      Operator@1007 : Char;
+      LeftOperand@1008 : Text[80];
+      RightOperand@1009 : Text[80];
+      LeftResult@1010 : Decimal;
+      RightResult@1011 : Decimal;
+      i@1012 : Integer;
+      IsExpression@1013 : Boolean;
+      IsFilter@1014 : Boolean;
+      Operators@1015 : Text[8];
+      OperatorNo@1016 : Integer;
+      DivisionError@5157802 : Boolean;
+    BEGIN
+      Result := 0;
+
+      CallLevel := CallLevel + 1;
+
+      Expression := DELCHR(Expression,'<>',' ');
+
+      IF STRLEN(Expression) > 0 THEN BEGIN
+        Parantheses := 0;
+        IsExpression := FALSE;
+        Operators := '^%/*+-';
+        OperatorNo := 1;
+        REPEAT
+          i := STRLEN(Expression);
+          REPEAT
+            IF Expression[i] = '(' THEN
+              Parantheses := Parantheses + 1
+            ELSE
+              IF Expression[i] = ')' THEN
+                Parantheses := Parantheses - 1;
+            IF (Parantheses = 0) AND (Expression[i] = Operators[OperatorNo]) THEN
+              IsExpression := TRUE
+            ELSE
+              i := i - 1;
+          UNTIL IsExpression OR (i <= 0);
+          IF NOT IsExpression THEN
+            OperatorNo := OperatorNo + 1;
+        UNTIL (OperatorNo > STRLEN(Operators)) OR IsExpression;
+        IF IsExpression THEN BEGIN
+          IF i > 1 THEN
+            LeftOperand := COPYSTR(Expression,1,i - 1)
+          ELSE
+            LeftOperand := '';
+          IF i < STRLEN(Expression) THEN
+            RightOperand := COPYSTR(Expression,i + 1)
+          ELSE
+            RightOperand := '';
+
+          Operator := Expression[i];
+          LeftResult := Calculate(TRUE,LeftOperand);
+          IF (RightOperand = '') AND (Operator = '%') AND NOT IsExpression THEN BEGIN
+            RightResult := Calculate(TRUE,LeftOperand);
+          END ELSE
+            RightResult := Calculate(TRUE,RightOperand);
+
+          IF (RightResult = 0) AND (RightOperand <> '') THEN
+            IF EVALUATE(RightResult,RightOperand) THEN;
+          IF (LeftResult = 0) AND (LeftOperand <> '')THEN
+            IF EVALUATE(LeftResult,LeftOperand) THEN;
+
+          CASE Operator OF
+            '^':
+              Result := POWER(LeftResult,RightResult);
+            '%' :
+              IF RightResult = 0 THEN BEGIN
+                Result := 0;
+                DivisionError := TRUE;
+              END ELSE
+                Result := 100 * LeftResult / RightResult;
+            '*':
+              Result := LeftResult * RightResult;
+            '/':
+              IF RightResult = 0 THEN BEGIN
+                Result := 0;
+                DivisionError := TRUE;
+              END ELSE
+                Result := LeftResult / RightResult;
+            '+':
+              Result := LeftResult + RightResult;
+            '-':
+              Result := LeftResult - RightResult;
+          END;
+        END ELSE
+          IF (Expression[1] = '(') AND (Expression[STRLEN(Expression)] = ')') THEN
+            Result := Calculate(TRUE,COPYSTR(Expression,2,STRLEN(Expression) - 2))
+          ELSE BEGIN
+            IsFilter :=
+               (STRPOS(Expression,'..') +
+                STRPOS(Expression,'|') +
+                STRPOS(Expression,'<') +
+                STRPOS(Expression,'>') +
+                STRPOS(Expression,'&') +
+                STRPOS(Expression,'=') > 0);
+            IF (STRLEN(Expression) > 10) AND (NOT IsFilter) THEN
+              IF EVALUATE(Result,Expression) THEN;
+          END;
+      END;
+
+      CallLevel := CallLevel - 1;
+      EXIT(Result);
+    END;
+
+    LOCAL PROCEDURE FindDoubleNeg@5157822(Expression@5157802 : Text[80]) ExpressionNeg : Text[80];
+    VAR
+      Expression1@5157810 : Text[80];
+      Expression2@5157809 : Text[80];
+      Expression3@5157808 : Text[80];
+      Expression4@5157807 : Text[80];
+      Expression_work@5157806 : Text[80];
+      SignPos@5157805 : Integer;
+      SignPos2@5157804 : Integer;
+      SignPos3@5157803 : Integer;
+    BEGIN
+      // -- behandeln
+      Expression4 := Expression;
+      Expression_work := Expression;
+      REPEAT
+        SignPos := STRPOS(Expression_work,'--');
+        IF SignPos > 0 THEN BEGIN
+          Expression1 := COPYSTR(Expression,1,SignPos);
+          Expression2 := COPYSTR(Expression,SignPos + 1);
+
+          SignPos2 := STRPOS(Expression2,'+');
+
+          IF SignPos2 > 0 THEN BEGIN
+            SignPos3 := STRPOS(Expression2,'*');
+            IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+              SignPos2 := SignPos3;
+            SignPos3 := STRPOS(Expression2,'/');
+            IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+              SignPos2 := SignPos3;
+            SignPos3 := STRPOS(Expression2,'%');
+            IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+              SignPos2 := SignPos3;
+            SignPos3 := STRPOS(Expression2,'^');
+            IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+              SignPos2 := SignPos3;
+            Expression3 := COPYSTR(Expression,STRLEN(Expression1) + 2);
+            SignPos3 := STRPOS(Expression3,'-');
+            IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+              SignPos2 := SignPos3;
+          END ELSE BEGIN
+            SignPos2 := STRPOS(Expression2,'*');
+            IF SignPos2 > 0 THEN BEGIN
+              SignPos3 := STRPOS(Expression2,'/');
+              IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                SignPos2 := SignPos3;
+              SignPos3 := STRPOS(Expression2,'%');
+              IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                SignPos2 := SignPos3;
+              SignPos3 := STRPOS(Expression2,'^');
+              IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                SignPos2 := SignPos3;
+              Expression3 := COPYSTR(Expression,STRLEN(Expression1) + 2);
+              SignPos3 := STRPOS(Expression3,'-');
+              IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                SignPos2 := SignPos3;
+            END ELSE BEGIN
+              SignPos2 := STRPOS(Expression2,'/');
+              IF SignPos2 > 0 THEN BEGIN
+                SignPos3 := STRPOS(Expression2,'%');
+                IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                  SignPos2 := SignPos3;
+                SignPos3 := STRPOS(Expression2,'^');
+                IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                  SignPos2 := SignPos3;
+                Expression3 := COPYSTR(Expression,STRLEN(Expression1) + 2);
+                SignPos3 := STRPOS(Expression3,'-');
+                IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                  SignPos2 := SignPos3;
+              END ELSE BEGIN
+                SignPos2 := STRPOS(Expression2,'%');
+                IF SignPos2 > 0 THEN BEGIN
+                  SignPos3 := STRPOS(Expression2,'^');
+                  IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                    SignPos2 := SignPos3;
+                  Expression3 := COPYSTR(Expression,STRLEN(Expression1) + 2);
+                  SignPos3 := STRPOS(Expression3,'-');
+                  IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                    SignPos2 := SignPos3;
+                END ELSE BEGIN
+                  SignPos2 := STRPOS(Expression2,'^');
+                  IF SignPos2 > 0 THEN BEGIN
+                    Expression3 := COPYSTR(Expression,STRLEN(Expression1) + 2);
+                    SignPos3 := STRPOS(Expression3,'-');
+                    IF (SignPos3 < SignPos2) AND (SignPos3 > 0) THEN
+                      SignPos2 := SignPos3;
+                  END;
+                END;
+              END;
+            END;
+          END;
+          IF SignPos2 > 0 THEN BEGIN
+            Expression3 := COPYSTR(Expression2,SignPos2);
+            Expression2 := COPYSTR(Expression2,1,SignPos2-1);
+            Expression4 := Expression1 + '(0' + Expression2 + ')' + Expression3;
+          END ELSE
+            Expression4 := Expression1 + '(0' + Expression2 + ')';
+          IF STRLEN(Expression_work) < STRLEN(Expression) THEN
+            Expression_work := COPYSTR(Expression,STRLEN(Expression4)-1)
+          ELSE
+            SignPos := 0;
+        END;
+      UNTIL SignPos = 0;
+      EXIT(Expression4);
+    END;
+
+    LOCAL PROCEDURE ValidateFields@5157878(VAR RecRef2@5157804 : RecordRef);
+    VAR
+      myField@5157809 : FieldRef;
+      myField2@5157808 : FieldRef;
+      ActualLine@5157807 : Record 5157806;
+      RecRef3@5157805 : RecordRef;
+    BEGIN
+      ActualLine.SETCURRENTKEY(Code,ValidatePosition);
+      ActualLine.SETRANGE(Code,Port.Code);
+      ActualLine.SETFILTER(ValidatePosition,'<>%1',0);
+      ActualLine.ASCENDING(TRUE);
+      IF ActualLine.FINDSET THEN BEGIN
+        RecRef3.OPEN(RecRef2.NUMBER);
+        REPEAT
+          myField := RecRef3.FIELD(ActualLine."Field No.");
+          myField2 := RecRef2.FIELD(ActualLine."Field No.");
+          myField.VALIDATE(myField2.VALUE);
+          myField2.VALUE := myField.VALUE;
+        UNTIL ActualLine.NEXT = 0;
+        MyRec := RecRef3;
+        RecRef3.CLOSE;
+      END;
+    END;
+
+    LOCAL PROCEDURE EvaluateFormatString@5157825(VAR TempText@5157802 : Text[1024];VAR PortLineMapping_Temp@5157803 : TEMPORARY Record 5157818);
+    VAR
+      CutStr@5157825 : Text[50];
+      MapStr@5157824 : Text[50];
+      MapStr2@5157823 : Text[50];
+      Pos_1@5157822 : Integer;
+      Portline3@5157804 : Record 5157806;
+    BEGIN
+      SearchStr2 := '#';
+      MapStr := '';
+      Pos_1 := 0;
+      CutStr := PortLine.Formatstring;
+
+      REPEAT
+        MapStr2 := '';
+        IF (STRLEN(CutStr) > 0) AND (STRPOS(CutStr,SearchStr2) = 0) THEN
+          MapStr := CutStr
+        ELSE
+          MapStr := COPYSTR(CutStr,1,STRPOS(CutStr,SearchStr2)-1);
+        IF (STRLEN(DELCHR(MapStr,'=','0123456789')) = 0) AND (MapStr <> '') THEN
+          EVALUATE(Pos_1,MapStr)
+        ELSE
+          IF MapStr <> '' THEN BEGIN
+            IF STRPOS(CutStr,SearchStr2) > 1 THEN
+              MapStr2 := DELCHR(COPYSTR(CutStr,1,STRPOS(CutStr,SearchStr2)-1),'=','0123456789')
+            ELSE
+              MapStr2 := DELCHR(COPYSTR(CutStr,1,STRPOS(CutStr,SearchStr2)),'=','0123456789');
+            MapStr := DELCHR(MapStr,'=',MapStr2);
+            IF (STRLEN(DELCHR(MapStr,'=','0123456789')) = 0) AND (MapStr <> '') THEN
+              EVALUATE(Pos_1,MapStr);
+          END;
+        IF Pos_1 > 0 THEN BEGIN
+          Portline3.SETRANGE(Code,PortLine.Code);
+          Portline3.SETRANGE(Position,Pos_1);
+          IF Portline3.FINDFIRST THEN
+            Pos_1 := Portline3."Line No.";
+          PortLineMapping_Temp.RESET;
+          PortLineMapping_Temp.SETRANGE("CSV Port Code",PortLine.Code);
+          PortLineMapping_Temp.SETRANGE("CSV Port Line No.",Pos_1);
+          IF PortLineMapping_Temp.FINDFIRST THEN BEGIN
+            PortLineMapping_Temp.SETFILTER("Old Value",'=%1','');
+            PortLineMapping_Temp.SETFILTER("New Value",'<>%1','');
+            IF PortLineMapping_Temp.FINDFIRST THEN
+            // CHG_001442 -
+              //MapStr := PortLineMapping_Temp."New Value";
+              MapStr := PortLineMapping_Temp."New Value"
+            ELSE
+              MapStr := '';
+            // CHG_001442 +
+          END;
+        END;
+        TempText := TempText + MapStr + MapStr2;
+        IF STRPOS(CutStr,SearchStr2) = 0 THEN BEGIN
+          IF CutStr = TempText THEN
+            TempText := '';
+          CutStr := '';
+        END ELSE
+          CutStr := DELSTR(CutStr,1,STRPOS(CutStr,SearchStr2));
+      UNTIL STRLEN(CutStr) = 0;
+      IF PortLine.LeftDrop > 0 THEN BEGIN
+        IF STRLEN(TempText) >= PortLine.LeftDrop THEN
+          TempText := COPYSTR(TempText,PortLine.LeftDrop + 1);
+      END;
+      IF PortLine.RightDrop > 0 THEN BEGIN
+        IF STRLEN(TempText) >= PortLine.RightDrop THEN
+          TempText := COPYSTR(TempText,1,STRLEN(TempText)-PortLine.RightDrop);
+      END;
+    END;
+
+    LOCAL PROCEDURE EvaluateFormula@5157826(VAR TempText@5157840 : Text[1024];VAR PortLineMapping_Temp@5157802 : TEMPORARY Record 5157818);
+    VAR
+      CutStr@5157824 : Text[50];
+      MapStr@5157823 : Text[50];
+      MapStr2@5157822 : Text[50];
+      Pos_1@5157821 : Integer;
+      z1@5157818 : Integer;
+      z2@5157817 : Integer;
+      Row@5157816 : Text[30];
+      Operand@5157815 : Text[255];
+      Operator@5157814 : Text[1];
+      NextSign@5157813 : Text[1];
+      NextSignString@5157812 : Text[255];
+      NextSignPos@5157811 : Integer;
+      Rowlength@5157808 : Integer;
+      CalcDec@5157806 : Decimal;
+      Portline3@5157803 : Record 5157806;
+    BEGIN
+      SearchStr2 := '#';
+      MapStr := '';
+      Pos_1 := 0;
+      CutStr := PortLine.Formatstring;
+
+      CheckFormula(CutStr);
+      Counter := 0;
+      REPEAT
+        z1 := STRPOS(CutStr,SearchStr2);
+        z2 := 1025;
+        Row := '';
+        Pos_1 := 0;
+        Operand := '';
+        Operator := '';
+        MapStr2 := '';
+        NextSignString := '';
+        NextSign := '';
+        NextSignPos := 0;
+        MapStr := '';
+        Counter += 1;
+        IF STRPOS(CutStr,'+') > 0 THEN
+          z2 := STRPOS(CutStr,'+');
+        IF (STRPOS(CutStr,'-') > 0) AND (STRPOS(CutStr,'-') < z2) THEN
+            z2 := STRPOS(CutStr,'-');
+        IF (STRPOS(CutStr,'/') > 0) AND (STRPOS(CutStr,'/') < z2) THEN
+          z2 := STRPOS(CutStr,'/');
+        IF (STRPOS(CutStr,'*') > 0) AND (STRPOS(CutStr,'*') < z2) THEN
+          z2 := STRPOS(CutStr,'*');
+        IF (STRPOS(CutStr,'^') > 0) AND (STRPOS(CutStr,'^') < z2) THEN
+          z2 := STRPOS(CutStr,'^');
+        IF (STRPOS(CutStr,'(') > 0) AND (STRPOS(CutStr,'(') < z2) THEN
+          z2 := STRPOS(CutStr,'(');
+        IF (STRPOS(CutStr,')') > 0) AND (STRPOS(CutStr,')') < z2) THEN
+          z2 := STRPOS(CutStr,')');
+        IF ((z1 <> 0) AND (z1 < z2)) OR (z2 = 0) THEN BEGIN
+          Rowlength := STRLEN(COPYSTR(CutStr,z1 + 1,z2-1-z1));
+          IF Rowlength = 0 THEN Rowlength := 1;
+          Row := COPYSTR(CutStr,z1 + 1,Rowlength);
+          CutStr := DELSTR(CutStr,1,z1 + Rowlength);
+          EVALUATE(Pos_1,Row);
+        END ELSE BEGIN
+          IF z2 > 1 THEN BEGIN
+            Operand := COPYSTR(CutStr,1,STRLEN(DELSTR(CutStr,z2,STRLEN(CutStr))));
+            Operator := COPYSTR(CutStr,z2,1);
+            MapStr2 := Operand + Operator;
+            CutStr := DELSTR(CutStr,1,STRLEN(MapStr2));
+          END ELSE BEGIN
+            NextSignString := DELCHR(CutStr,'=','0123456789');
+            IF NextSignString <> '' THEN BEGIN
+              NextSign := COPYSTR(NextSignString,1,1);
+              NextSignPos := STRPOS(CutStr,NextSign);
+            END ELSE
+              NextSignPos := STRLEN(CutStr);
+            IF NextSignPos = 0 THEN
+              NextSignPos := 1;
+            Operand := COPYSTR(CutStr,z2 + 1,STRLEN(DELSTR(CutStr,NextSignPos,STRLEN(CutStr))));
+            IF Operand = SearchStr2 THEN
+              Operand := '';
+            Operator := COPYSTR(CutStr,z2,1);
+            CutStr := DELSTR(CutStr,1,z2);
+            MapStr2 := Operator + Operand;
+          END;
+        END;
+
+        IF Pos_1 > 0 THEN BEGIN
+          Portline3.SETRANGE(Code,PortLine.Code);
+          Portline3.SETRANGE(Position,Pos_1);
+          IF Portline3.FINDFIRST THEN
+            Pos_1 := Portline3."Line No.";
+          PortLineMapping_Temp.RESET;
+          PortLineMapping_Temp.SETRANGE("CSV Port Code",PortLine.Code);
+          PortLineMapping_Temp.SETRANGE("CSV Port Line No.",Pos_1);
+          IF PortLineMapping_Temp.FINDFIRST THEN BEGIN
+            PortLineMapping_Temp.SETFILTER("Old Value",'=%1','');
+            PortLineMapping_Temp.SETFILTER("New Value",'<>%1','');
+            IF PortLineMapping_Temp.FINDFIRST THEN BEGIN
+              MapStr := PortLineMapping_Temp."New Value";
+              IF EVALUATE(CalcDec,MapStr) THEN;
+              IF CalcDec <> 0 THEN
+                MapStr := FORMAT(setValue(MapStr,PortLine.Code,Pos_1));
+              IF (TempText <> '') AND (Counter = 1)THEN
+                IF PortLine."Line No." <> Pos_1 THEN
+                  TempText := '';
+            END;
+          END;
+         END;
+        IF z1 < z2 THEN
+          TempText := TempText + MapStr + MapStr2
+        ELSE
+          TempText := TempText + MapStr2 + MapStr;
+      UNTIL STRLEN(CutStr) = 0;
+    END;
+
+    LOCAL PROCEDURE FillExtendedMappings@5157829(TempText@5157802 : Text);
+    VAR
+      PortLineMapping_Temp3@5157806 : Record 5157818;
+      PortLineMapping3@5157805 : Record 5157818;
+      MappingText@5157808 : Text;
+      DecTest@5157812 : Decimal;
+      DecTest2@5157811 : Decimal;
+      IntTest@5157813 : Integer;
+      IntTest2@5157816 : Integer;
+      BoolTest@5157814 : Boolean;
+      BoolTest2@5157817 : Boolean;
+      TestCondition@5157815 : Boolean;
+    BEGIN
+      MappingText := TempText;
+      PortLineMapping_Temp3.RESET;
+      PortLineMapping_Temp3.SETRANGE("CSV Port Code",PortLine.Code);
+      PortLineMapping_Temp3.SETRANGE("CSV Port Line No.",PortLine."Line No.");
+      IF PortLineMapping_Temp3.FINDSET THEN BEGIN
+        PortLineMapping3.RESET;
+        PortLineMapping3.SETRANGE("CSV Port Code",PortLine.Code);
+        PortLineMapping3.SETRANGE("CSV Port Line No.",PortLine."Line No.");
+        REPEAT
+          PortLineMapping3.SETRANGE("Old Value");
+          PortLineMapping3.SETRANGE("New Value");
+          IF PortLineMapping_Temp3.NewOldValue = PortLineMapping_Temp3.NewOldValue::Old THEN BEGIN
+            PortLineMapping3.SETRANGE("Old Value",COPYSTR(StoredValues[PortLine."Line No.",1],1,MaxLenOldValue));
+            IF PortLineMapping3.FINDFIRST THEN
+              MappingText := PortLineMapping3."Old Value"
+            ELSE
+              MappingText := TempText;
+          END ELSE IF PortLineMapping_Temp3.NewOldValue = PortLineMapping_Temp3.NewOldValue::New THEN BEGIN
+            PortLineMapping3.SETRANGE("New Value",COPYSTR(TempText,1,MaxLenOldValue));
+            IF PortLineMapping3.FINDFIRST THEN
+              MappingText := PortLineMapping3."New Value"
+            ELSE
+              MappingText := TempText;
+          END ELSE
+            MappingText := TempText;
+          IF MappingText = '' THEN
+            MappingText := TempText;
+          TestCondition := FALSE;
+          CLEAR(DecTest);
+          CLEAR(DecTest2);
+          CLEAR(IntTest);
+          CLEAR(IntTest2);
+          CLEAR(BoolTest);
+          CLEAR(BoolTest2);
+          CASE PortLineMapping_Temp3.Condition OF
+            PortLineMapping_Temp3.Condition::"=":
+              BEGIN
+                CASE All.Type OF
+                  All.Type::Date:
+                    BEGIN
+                      IF MakeDate(MappingText) = MakeDate(PortLineMapping_Temp3.Value1) THEN
+                        TestCondition := TRUE;
+                    END;
+                  All.Type::Decimal:
+                    BEGIN
+                      EVALUATE(DecTest,MappingText);
+                      EVALUATE(DecTest2,PortLineMapping_Temp3.Value1);
+                      IF DecTest = DecTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Integer:
+                    BEGIN
+                      EVALUATE(IntTest,MappingText);
+                      EVALUATE(IntTest2,PortLineMapping_Temp3.Value1);
+                      IF IntTest = IntTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Boolean:
+                    BEGIN
+                      EVALUATE(BoolTest,MappingText);
+                      EVALUATE(BoolTest2,PortLineMapping_Temp3.Value1);
+                      IF BoolTest = BoolTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Text:
+                    BEGIN
+                      IF UPPERCASE(MappingText) = UPPERCASE(PortLineMapping_Temp3.Value1) THEN
+                        TestCondition := TRUE;
+                END;
+                END;
+                IF TestCondition THEN BEGIN
+                  IF PortLineMapping_Temp3.ThenRow > 0 THEN BEGIN
+                    StoredValues[PortLineMapping_Temp3.ThenRow,3] := PortLineMapping_Temp3.Value2;
+                    IF PortLineMapping_Temp3.ValueFromColumn > 0 THEN BEGIN
+                      IF PortLineMapping_Temp3.StoreOldNewValue = PortLineMapping_Temp3.StoreOldNewValue::New THEN
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,2]
+                          ELSE
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,1]
+                    END;
+                  END;
+                END;
+              END;
+            PortLineMapping_Temp3.Condition::">":
+              BEGIN
+                CASE All.Type OF
+                  All.Type::Date:
+                    BEGIN
+                      IF MakeDate(MappingText) > MakeDate(PortLineMapping_Temp3.Value1) THEN
+                        TestCondition := TRUE;
+                    END;
+                  All.Type::Decimal:
+                    BEGIN
+                      EVALUATE(DecTest,MappingText);
+                      EVALUATE(DecTest2,PortLineMapping_Temp3.Value1);
+                      IF DecTest > DecTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Integer:
+                    BEGIN
+                      EVALUATE(IntTest,MappingText);
+                      EVALUATE(IntTest2,PortLineMapping_Temp3.Value1);
+                      IF IntTest > IntTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Text:
+                    BEGIN
+                      IF EVALUATE(DecTest,MappingText) THEN;
+                      IF EVALUATE(DecTest2,PortLineMapping_Temp3.Value1) THEN;
+                      IF DecTest > DecTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                END;
+                IF TestCondition THEN BEGIN
+                  IF PortLineMapping_Temp3.ThenRow > 0 THEN BEGIN
+                    StoredValues[PortLineMapping_Temp3.ThenRow,3] := PortLineMapping_Temp3.Value2;
+                    IF PortLineMapping_Temp3.ValueFromColumn > 0 THEN BEGIN
+                      IF PortLineMapping_Temp3.StoreOldNewValue = PortLineMapping_Temp3.StoreOldNewValue::New THEN
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,2]
+                          ELSE
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,1]
+                        END;
+                        END;
+                      END;
+                      END;
+            PortLineMapping_Temp3.Condition::"<":
+              BEGIN
+                CASE All.Type OF
+                  All.Type::Date:
+                    BEGIN
+                      IF MakeDate(MappingText) < MakeDate(PortLineMapping_Temp3.Value1) THEN
+                        TestCondition := TRUE;
+                    END;
+                  All.Type::Decimal:
+                    BEGIN
+                      EVALUATE(DecTest,MappingText);
+                      EVALUATE(DecTest2,PortLineMapping_Temp3.Value1);
+                      IF DecTest < DecTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Integer:
+                    BEGIN
+                      EVALUATE(IntTest,MappingText);
+                      EVALUATE(IntTest2,PortLineMapping_Temp3.Value1);
+                      IF IntTest < IntTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Text:
+                    BEGIN
+                      IF EVALUATE(DecTest,MappingText) THEN;
+                      IF EVALUATE(DecTest2,PortLineMapping_Temp3.Value1) THEN;
+                      IF DecTest < DecTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  END;
+                IF TestCondition THEN BEGIN
+                  IF PortLineMapping_Temp3.ThenRow > 0 THEN BEGIN
+                    StoredValues[PortLineMapping_Temp3.ThenRow,3] := PortLineMapping_Temp3.Value2;
+                    IF PortLineMapping_Temp3.ValueFromColumn > 0 THEN BEGIN
+                      IF PortLineMapping_Temp3.StoreOldNewValue = PortLineMapping_Temp3.StoreOldNewValue::New THEN
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,2]
+                      ELSE
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,1]
+                    END;
+                  END;
+                END;
+              END;
+            PortLineMapping_Temp3.Condition::"<>":
+              BEGIN
+                CASE All.Type OF
+                  All.Type::Date:
+                    BEGIN
+                      IF MakeDate(MappingText) = MakeDate(PortLineMapping_Temp3.Value1) THEN
+                        TestCondition := TRUE;
+                    END;
+                  All.Type::Decimal:
+                    BEGIN
+                      EVALUATE(DecTest,MappingText);
+                      EVALUATE(DecTest2,PortLineMapping_Temp3.Value1);
+                      IF DecTest <> DecTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Integer:
+                    BEGIN
+                      EVALUATE(IntTest,MappingText);
+                      EVALUATE(IntTest2,PortLineMapping_Temp3.Value1);
+                      IF IntTest <> IntTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Boolean:
+                    BEGIN
+                      EVALUATE(BoolTest,MappingText);
+                      EVALUATE(BoolTest2,PortLineMapping_Temp3.Value1);
+                      IF BoolTest <> BoolTest2 THEN
+                        TestCondition  := TRUE;
+                    END;
+                  All.Type::Text:
+                    BEGIN
+                      IF UPPERCASE(MappingText) <> UPPERCASE(PortLineMapping_Temp3.Value1) THEN
+                        TestCondition := TRUE;
+                END;
+                END;
+                IF TestCondition THEN BEGIN
+                  IF PortLineMapping_Temp3.ThenRow > 0 THEN BEGIN
+                    StoredValues[PortLineMapping_Temp3.ThenRow,3] := PortLineMapping_Temp3.Value2;
+                    IF PortLineMapping_Temp3.ValueFromColumn > 0 THEN BEGIN
+                      IF PortLineMapping_Temp3.StoreOldNewValue = PortLineMapping_Temp3.StoreOldNewValue::New THEN
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,2]
+                          ELSE
+                        StoredValues[PortLineMapping_Temp3.ThenRow,3] := StoredValues[PortLineMapping_Temp3.ValueFromColumn,1]
+                    END;
+                  END;
+                END;
+              END;
+          END;
+        UNTIL PortLineMapping_Temp3.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE ClearLFfromFile@5157828(FileName@5157802 : Text[1024]);
+    VAR
+      i@5157803 : Integer;
+      CurrPos@5157810 : Integer;
+      DocumentOld@5157804 : BigText;
+      DocumentNew@5157805 : BigText;
+      ImportFile@5157806 : File;
+      ImportStream@5157807 : InStream;
+      ExportFile@5157815 : File;
+      ExportStream@5157814 : OutStream;
+      CR@5157808 : Char;
+      LF@5157809 : Char;
+      DummyOld@5157811 : Text;
+      LastChrCR@5157813 : Boolean;
+    BEGIN
+      LastChrCR := FALSE;
+      CLEAR(DocumentNew);
+      CLEAR(DocumentOld);
+
+      IF NOT ImportFile.OPEN(FileName) THEN
+        ERROR(Text026,MessageFilename);
+      ImportFile.CREATEINSTREAM(ImportStream);
+      DocumentOld.READ(ImportStream);
+      ImportFile.CLOSE;
+      CLEAR(ImportStream);
+
+      CR := 13;
+      LF := 10;
+
+      i := DocumentOld.LENGTH;
+
+      FOR CurrPos := 1 TO i DO BEGIN
+        // read current char
+        DocumentOld.GETSUBTEXT(DummyOld,CurrPos,1);
+
+        IF (FORMAT(DummyOld) = FORMAT(LF)) AND NOT LastChrCR THEN
+          DocumentNew.ADDTEXT('')
+        ELSE
+          DocumentNew.ADDTEXT(DummyOld);
+        LastChrCR := FORMAT(DummyOld) = FORMAT(CR);
+      END;
+
+      ExportFile.WRITEMODE(TRUE);
+      IF NOT ExportFile.CREATE(FileName) THEN
+        ERROR(Text026,MessageFilename);
+      ExportFile.CREATEOUTSTREAM(ExportStream);
+      DocumentNew.WRITE(ExportStream);
+      ExportFile.CLOSE;
+      CLEAR(ExportStream);
+    END;
+
+    PROCEDURE ClearCRLFinDeli@5157833(FileName@5157802 : Text[1024];PortCode@5157816 : Code[20]);
+    VAR
+      i@5157803 : Integer;
+      CurrPos@5157810 : Integer;
+      DocumentOld@5157804 : BigText;
+      DocumentNew@5157805 : BigText;
+      ImportFile@5157806 : File;
+      ImportStream@5157807 : InStream;
+      ExportFile@5157815 : File;
+      ExportStream@5157814 : OutStream;
+      CR@5157808 : Char;
+      LF@5157809 : Char;
+      DummyOld@5157811 : Text;
+      DelimiterStarted@5157817 : Boolean;
+      CSVPort@5157818 : Record 5157805;
+      PreviousChr@5157824 : Text;
+      StartNew@5157813 : Boolean;
+    BEGIN
+
+      CSVPort.GET(PortCode);
+      PreviousChr := '';
+      CLEAR(DocumentNew);
+      CLEAR(DocumentOld);
+      DelimiterStarted := FALSE;
+      StartNew := FALSE;
+
+      IF NOT ImportFile.OPEN(FileName) THEN
+        ERROR(Text026,MessageFilename);
+      ImportFile.CREATEINSTREAM(ImportStream);
+      DocumentOld.READ(ImportStream);
+      ImportFile.CLOSE;
+      CLEAR(ImportStream);
+
+
+      CR := 13;
+      LF := 10;
+
+      i := DocumentOld.LENGTH;
+
+      // Only For Testing
+      //Delimiter := '"';
+      // Only For Testing
+
+      FOR CurrPos := 1 TO i DO BEGIN
+        IF StartNew THEN BEGIN
+          PreviousChr := '';
+          StartNew := FALSE;
+        END;
+        // read current char
+        DocumentOld.GETSUBTEXT(DummyOld,CurrPos,1);
+
+        // previous + actual = Start
+        IF (PreviousChr + DummyOld) = CSVPort.Separator + Delimiter THEN
+          DelimiterStarted := TRUE;
+        // previous + actual = End
+        IF (PreviousChr + DummyOld) = Delimiter + CSVPort.Separator THEN
+          DelimiterStarted := FALSE;
+
+
+        IF (FORMAT(PreviousChr) + FORMAT(DummyOld) = FORMAT(CR) + FORMAT(LF)) AND DelimiterStarted THEN BEGIN
+          StartNew := TRUE;
+          DocumentNew.ADDTEXT(' ');
+        END ELSE
+          DocumentNew.ADDTEXT(PreviousChr);
+
+        // safe last value
+        PreviousChr := DummyOld;
+
+      END;
+
+      ExportFile.WRITEMODE(TRUE);
+      IF NOT ExportFile.CREATE(FileName) THEN
+        ERROR(Text026,MessageFilename);
+      ExportFile.CREATEOUTSTREAM(ExportStream);
+      DocumentNew.WRITE(ExportStream);
+      ExportFile.CLOSE;
+      CLEAR(ExportStream);
+    END;
+
+    LOCAL PROCEDURE GetSEPATags@5157834(VAR ImportLine@5157809 : RecordRef);
+    VAR
+      CurrentSepaTag@5157802 : ' ,EREF,MREF,DEBT,CRED,KREF,SVWZ,ABWA,ABWE';
+      Found@5157807 : Boolean;
+      i@5157803 : Integer;
+      j@5157816 : Integer;
+      LocalText@5157811 : Text[1024];
+      LocalText1@5157818 : Text[1024];
+      LocalText2@5157819 : Text[1024];
+      LocalText3@5157820 : Text[1024];
+      Field1@5157812 : FieldRef;
+      PmtImportLine3@5157814 : Record 5157809;
+      Dummy@5157815 : Text[70];
+      Tag@5157813 : Text[5];
+    BEGIN
+      Found := FALSE;
+      IF PmtImportInterface."SVWZ-Tag not Provided" THEN
+        EXIT;
+
+      // Field Reason Row 1 .. Reason Row 14
+      FOR i := 19 TO 32 DO BEGIN
+        Field1 := ImportLine.FIELD(i);
+        Dummy := Field1.VALUE;
+        LocalText := LocalText + Dummy;
+      END;
+
+      IF (STRPOS(LocalText,'EREF+') > 0) OR
+         (STRPOS(LocalText,'MREF+') > 0) OR
+         (STRPOS(LocalText,'DEBT+') > 0) OR
+         (STRPOS(LocalText,'CRED+') > 0) OR
+         (STRPOS(LocalText,'KREF+') > 0) OR
+         (STRPOS(LocalText,'ABWA+') > 0) OR
+         (STRPOS(LocalText,'ABWE+') > 0) OR
+         (STRPOS(LocalText,'SVWZ+') > 0)
+      THEN
+        Found := TRUE;
+
+      IF NOT Found THEN
+        EXIT;
+
+      CLEAR(PmtImportLine3);
+
+      ImportLine.SETTABLE(PmtImportLine3);
+
+      // only these tags can be extracted
+      FOR i := 1 TO 8 DO BEGIN
+
+        CurrentSepaTag := 0;
+        CASE i OF
+          1 : BEGIN
+            Tag := 'EREF+';
+            CurrentSepaTag := CurrentSepaTag::EREF;
+            END;
+          2 : BEGIN
+            Tag := 'MREF+';
+            CurrentSepaTag := CurrentSepaTag::MREF;
+            END;
+          3 : BEGIN
+            Tag := 'DEBT+';
+            CurrentSepaTag := CurrentSepaTag::DEBT;
+            END;
+          4 : BEGIN
+            Tag := 'CRED+';
+            CurrentSepaTag := CurrentSepaTag::CRED;
+            END;
+          5 : BEGIN
+            Tag := 'KREF+';
+            CurrentSepaTag := CurrentSepaTag::KREF;
+            END;
+          6 : BEGIN
+            Tag := 'ABWA+';
+            CurrentSepaTag := CurrentSepaTag::ABWA;
+            END;
+          7 : BEGIN
+            Tag := 'ABWE+';
+            CurrentSepaTag := CurrentSepaTag::ABWE;
+            END;
+          8 : BEGIN
+            Tag := 'SVWZ+';
+            CurrentSepaTag := CurrentSepaTag::SVWZ;
+            END;
+        END;
+
+        j := STRPOS(LocalText,Tag);
+        IF j = 0 THEN
+          CurrentSepaTag := 0;
+
+        IF (CurrentSepaTag > 0) AND (CurrentSepaTag <> CurrentSepaTag::SVWZ) THEN BEGIN
+          LocalText1 := COPYSTR(LocalText,1,j-1);
+          LocalText2 := COPYSTR(LocalText,j+5);
+          IF STRPOS(LocalText2,' ') > 0 THEN BEGIN
+            LocalText := LocalText1 + COPYSTR(LocalText2,STRPOS(LocalText2,' '));
+            LocalText3 := COPYSTR(LocalText2,1,STRPOS(LocalText2,' ') - 1);
+          END ELSE
+            LocalText3 := LocalText2;
+
+          IF CurrentSepaTag = CurrentSepaTag::EREF THEN
+            PmtImportLine3."EndtoEndID (EREF)" :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3."EndtoEndID (EREF)"));
+          IF CurrentSepaTag = CurrentSepaTag::MREF THEN
+            PmtImportLine3."Mandate ID (MREF)" :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3."Mandate ID (MREF)"));
+          IF CurrentSepaTag = CurrentSepaTag::DEBT THEN
+            PmtImportLine3."Debitor ID (DEBT)" :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3."Debitor ID (DEBT)"));
+          IF CurrentSepaTag = CurrentSepaTag::CRED THEN
+            PmtImportLine3."Creditor ID (CRED)" :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3."Creditor ID (CRED)"));
+          IF CurrentSepaTag = CurrentSepaTag::KREF THEN
+            PmtImportLine3.Reference :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3.Reference));
+          IF CurrentSepaTag = CurrentSepaTag::ABWA THEN
+            PmtImportLine3."Ultimate Debtor (ABWA)" :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3."Ultimate Debtor (ABWA)"));
+          IF CurrentSepaTag = CurrentSepaTag::ABWE THEN
+            PmtImportLine3."Ultimate Creditor (ABWE)" :=
+              COPYSTR(LocalText3,1,MAXSTRLEN(PmtImportLine3."Ultimate Creditor (ABWE)"));
+        END;
+        IF PmtImportLine3."EndtoEndID (EREF)" = 'NOTPROVIDED' THEN
+          PmtImportLine3."EndtoEndID (EREF)" := '';
+      END;
+
+      LocalText := DELCHR(LocalText,'<>');
+
+      j := STRPOS(LocalText,'SVWZ+');
+
+      IF j = 1 THEN
+        LocalText := COPYSTR(LocalText,6);
+      IF j > 1 THEN
+        LocalText := COPYSTR(LocalText,1,j-1) + ' ' + COPYSTR(LocalText,j+5);
+
+      LocalText := DELCHR(LocalText,'<>');
+      ImportLine.GETTABLE(PmtImportLine3);
+
+      FOR i := 19 TO 32 DO BEGIN
+        Field1 := ImportLine.FIELD(i);
+        Dummy := COPYSTR(LocalText,1,35);
+        LocalText := COPYSTR(LocalText,36);
+        IF Dummy <> '' THEN
+          Field1.VALUE(Dummy)
+        ELSE
+          Field1.VALUE('');
+      END;
+    END;
+
+    EVENT XmlDoc@5157832::ondataavailable@198();
+    BEGIN
+    END;
+
+    EVENT XmlDoc@5157832::onreadystatechange@-609();
+    BEGIN
+    END;
+
+    BEGIN
+    {
+
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001430  14.12.2016  gbedv.hs    Delete correct Thousandseperator
+      CHG_001442  03.01.2017  gbedv.hs    Set Variable MapStr to '' if no Value is found
+      CHG_001462  27.01.2017  gbedv.hs    Increase Values of Mapping-Values to 50
+      CHG_001496  24.02.2017  gbedv.hs    Contentlength also for Fieldlinking
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,28 @@
+﻿OBJECT Query 5407689 FL 18
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,MDE;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { 5079200; ;DataItem;                    ;
+               DataItemTable=Table5407672 }
+
+    { 5079201;1;Column  ;                    ;
+               DataSource=Code }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

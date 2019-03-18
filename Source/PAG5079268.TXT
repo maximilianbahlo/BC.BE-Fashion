@@ -1,0 +1,67 @@
+﻿OBJECT Page 5079268 Shipping Costs
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,FK;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versandkosten;
+               ENU=Shipping Costs];
+    SourceTable=Table5079268;
+    DelayedInsert=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Type of Calculation" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Shipping Agent Code" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Shipping Agent Name" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Shipping Agent Service Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Shipping Unit" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Country Code" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Weightto/Volumeto/No.ofShUnit" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Currency Code" }
+
+    { 5079209;2;Field     ;
+                SourceExpr=Costs }
+
+    { 5079210;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Inland/Abroad" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -4,7 +4,7 @@
   {
     Date=04.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972;
+    Version List=NAVW110.00.00.17972,NAVDACH10.00.00.17972,OPP10.00;
   }
   PROPERTIES
   {
@@ -1236,6 +1236,9 @@
       VendorLedgerEntriesCaptionLbl@1140502 : TextConst 'DEU=Kreditorenposten;ENU=Vendor Ledger Entries';
       VendorNoCaptionLbl@1148090 : TextConst 'DEU=Kreditorennr.;ENU=Vendor No.';
       AdjAmount2@1140025 : Decimal;
+      "+++OPplus+++"@5157801 : Integer;
+      OPPLicenseInfo@5157802 : Codeunit 5158000;
+      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     LOCAL PROCEDURE PostAdjmt@1(VAR GLAccNo@1000 : Code[20];PostingAmount@1001 : Decimal;AdjBase2@1002 : Decimal;CurrencyCode2@1003 : Code[10];VAR DimSetEntry@1004 : Record 480;PostingDate2@1005 : Date;ICCode@1006 : Code[20]) TransactionNo : Integer;
     BEGIN
@@ -1764,7 +1767,13 @@
       GenJnlLine."Shortcut Dimension 1 Code" := GetGlobalDimVal(GLSetup."Global Dimension 1 Code",DimSetEntry);
       GenJnlLine."Shortcut Dimension 2 Code" := GetGlobalDimVal(GLSetup."Global Dimension 2 Code",DimSetEntry);
       GenJnlLine."Dimension Set ID" := DimMgt.GetDimensionSetID(TempDimSetEntry);
+      // gbedv EA -------------------------------------------------- BEGIN
+      OPPLicenseInfo.SetSkipDimCheck(OPPTriggerMgt.CheckIfDimFromAccount(GenJnlLine));
+      // gbedv EA -------------------------------------------------- END
       GenJnlPostLine.RUN(GenJnlLine);
+      // gbedv EA -------------------------------------------------- BEGIN
+      OPPLicenseInfo.SetSkipDimCheck(FALSE);
+      // gbedv EA -------------------------------------------------- END
       EXIT(GenJnlPostLine.GetNextTransactionNo);
     END;
 
@@ -2333,6 +2342,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   12.03.15   Extended Application
+      -----------------------------------------------------
+    }
     END.
   }
   RDLDATA

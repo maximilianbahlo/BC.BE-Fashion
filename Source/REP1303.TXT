@@ -4,7 +4,7 @@
   {
     Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18197,FN10.00;
   }
   PROPERTIES
   {
@@ -79,7 +79,9 @@
                                   FormatDocumentFields(Header);
 
                                   IF NOT CurrReport.PREVIEW AND ArchiveDocument THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,FALSE);
+                                    ArchiveManagement.StoreSalesDocument(Header,FALSE
+                                      ,FALSE  // Fashion
+                                      );
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;

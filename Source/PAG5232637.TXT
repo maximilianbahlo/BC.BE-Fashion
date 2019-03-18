@@ -1,0 +1,183 @@
+﻿OBJECT Page 5232637 Advanced Text Mgt. List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,TB;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Textverwaltung Übersicht;
+               ENU=Text Management List];
+    SourceTable=Table5232600;
+    SourceTableView=SORTING(Source Table,Source Field 1,Source Field 2,Source Field 3,Source Field 4,Language Code,All Language Codes,Starting Date,Ending Date);
+    PageType=List;
+    CardPageID=Advanced Text Mgt.;
+    OnAfterGetRecord=VAR
+                       Object_LT@5079200 : Record 2000000001;
+                     BEGIN
+                       IF "Source Table" <> 0 THEN BEGIN
+                         Object_LT.RESET;
+                         Object_LT.SETRANGE(Type,Object_LT.Type::Table);
+                         Object_LT.SETRANGE(ID,"Source Table");
+                         IF Object_LT.FINDFIRST THEN BEGIN
+                           Object_LT.CALCFIELDS(Caption);
+                           SourceTableCaption_G := Object_LT.Caption;
+                         END;
+                       END;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           ShowCaption;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                Name=SourceTableCaption;
+                CaptionML=[DEU=Herkunftstabellenname;
+                           ENU=Source Table Name];
+                SourceExpr=SourceTableCaption_G }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Source Field 1";
+                CaptionClass=GetCaptionClassValue(1) }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Source Field 2";
+                CaptionClass=GetCaptionClassValue(2) }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Field 3";
+                CaptionClass=GetCaptionClassValue(3) }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Field 4";
+                CaptionClass=GetCaptionClassValue(4) }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Language Code" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Starting Date" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Ending Date" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="All Language Codes" }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Manually Text" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Sales Quote" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Sales Invoice" }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Sales Order" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Sales Credit Memo" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Sales Blanket Order" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Sales Return Order" }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Prepmt. Sales Invoice" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Prepmt. Sales Credit Memo" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Purchase Quote" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Purchase Invoice" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Purchase Order" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Purchase Credit Memo" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Purchase Blanket Order" }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Purchase Return Order" }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Prepmt. Purchase Invoice" }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Prepmt. Purchase Credit Memo" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      SourceTableCaption_G@5079200 : Text[250];
+      Caption_G@50000 : ARRAY [4] OF Text[250];
+
+    PROCEDURE ShowCaption@1117300000();
+    VAR
+      Colour_LT@1117300000 : Record 5079215;
+      i@1117300001 : Integer;
+    BEGIN
+      CLEAR(Caption_G);
+      FOR i := 1 TO ARRAYLEN(Caption_G) DO BEGIN
+        CASE i OF
+          1 : Caption_G[i] := "Source Field 1 Caption";
+          2 : Caption_G[i] := "Source Field 2 Caption";
+          3 : Caption_G[i] := "Source Field 3 Caption";
+          4 : Caption_G[i] := "Source Field 4 Caption";
+          ELSE
+            Caption_G[i] := '';
+        END;
+      END;
+    END;
+
+    PROCEDURE GetCaptionClassValue@1117300007(FieldNo_P@1117300000 : Integer) : Text[30];
+    BEGIN
+      IF Caption_G[FieldNo_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(Caption_G[FieldNo_P]);
+    END;
+
+    BEGIN
+    {
+      BEDAV TJ 20.06.13 Weiterentwicklung Textbausteine NAV-Standard
+    }
+    END.
+  }
+}
+

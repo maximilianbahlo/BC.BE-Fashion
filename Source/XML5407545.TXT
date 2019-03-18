@@ -1,0 +1,199 @@
+﻿OBJECT XMLport 5407545 Dynamic Attribute Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.04.15;
+    Time=12:00:00;
+    Version List=FN7.05,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Dynamische Attribute Export;
+               ENU=Dynamic Attribute Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   IF WebshopChannel_G = '' THEN
+                     ERROR(Text001_G);
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Dynamic Attribute Export",WebshopChannel_G);
+                 END;
+
+    OnPostXMLport=BEGIN
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                    DialogMgt_GC.CloseDialog;
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{159C54D1-13A4-4D1A-8D8D-4F437D4E8068}];  ;dynamicAttributes   ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{4B26AF90-B042-464C-8CD7-349C8B4E08EC}];1 ;dynamicAttribute    ;Element ;Table   ;
+                                                  ReqFilterFields=Field1;
+                                                  SourceTable=Table5407548;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@1117300000 : TextConst 'DEU=Exportiere Bestände;ENU=Export Inventories';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := "Dynamic Attribute".GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog("Dynamic Attribute".COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             ColoursAssigned_LT@1140000 : Record 5079216;
+                                                                             ItemVariant_LT@5079200 : Record 5401;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                           END;
+                                                                            }
+
+    { [{ED069451-30EA-4945-954F-B7E78542E77F}];2 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Dynamic Attribute::Code }
+
+    { [{68DC3117-B7B1-4550-AFE5-F009F7FD8746}];2 ;filter              ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Dynamic Attribute::Filter }
+
+    { [{7503BBEB-D139-4398-AE6A-94D18D51C693}];2 ;show                ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Dynamic Attribute::Show }
+
+    { [{92FC3E7F-3C79-49E2-8566-B99BE6DB32C9}];2 ;attributeDescriptions;Element;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{34C18386-7929-4E29-A145-450727C50678}];3 ;attributeDescription;Element ;Table   ;
+                                                  VariableName=LanguageAttribute;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         LanguageAttribute.SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         LanguageAttribute.SETRANGE("Source Code 1",WebshopChannel_G);
+                                                                         LanguageAttribute.SETRANGE("Destination Type",DATABASE::Language);
+                                                                         LanguageAttribute.SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             CLEAR(DescriptionDynAtt_G);
+                                                                             DescriptionDynAtt_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE::"Dynamic Attribute",
+                                                                                                                                            "Dynamic Attribute".Code,
+                                                                                                                                            '',
+                                                                                                                                            '',
+                                                                                                                                            LanguageAttribute."Destination Code 1",
+                                                                                                                                            "Dynamic Attribute".FIELDNO(Description));
+                                                                           END;
+                                                                            }
+
+    { [{989E7F31-5D61-4EBF-B79D-6E80735CBCE0}];4 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=LanguageAttribute::Destination Code 1 }
+
+    { [{03C3161E-E0AC-4F24-B359-B01EBE73DB90}];4 ;text                ;Element ;Text    ;
+                                                  VariableName=DescriptionDynAtt_G;
+                                                  DataType=Text }
+
+    { [{787A1877-1EB3-47AE-AC41-9BC89423F01B}];2 ;dynamicAttributeValues;Element;Text    }
+
+    { [{10032E89-7803-42C1-A0CE-9177D4D3D8E8}];3 ;dynamicAttributeValues;Element;Table  ;
+                                                  SourceTable=Table5407549;
+                                                  SourceTableView=SORTING(Field1,Field2);
+                                                  LinkFields=Field1=FIELD(Field1);
+                                                  LinkTable=Dynamic Attribute;
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             HasBranchInventory_L@1117300000 : Boolean;
+                                                                             ColoursAssigned_LT@1140000 : Record 5079216;
+                                                                           BEGIN
+                                                                           END;
+                                                                            }
+
+    { [{9CBE0EB3-1239-4A4A-A016-DE3453F536DE}];4 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Dynamic Attribute Value::Code }
+
+    { [{4193D707-6CA6-4E1F-B649-E470A08903C9}];4 ;AttributeValueDescriptions;Element;Text }
+
+    { [{BBF39094-6C05-44D0-8AAF-87EC587B01C8}];5 ;AttributeValueDescription;Element;Table;
+                                                  VariableName=LanguageAttributeValue;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         LanguageAttributeValue.SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         LanguageAttributeValue.SETRANGE("Source Code 1",WebshopChannel_G);
+                                                                         LanguageAttributeValue.SETRANGE("Destination Type",DATABASE::Language);
+                                                                         LanguageAttributeValue.SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             CLEAR(DescriptionDynAttVal_G);
+                                                                             DescriptionDynAttVal_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE::"Dynamic Attribute Value",
+                                                                                                                                               "Dynamic Attribute Value"."Dynamic Attribute Code",
+                                                                                                                                               "Dynamic Attribute Value".Code,
+                                                                                                                                               '',
+                                                                                                                                               LanguageAttributeValue."Destination Code 1",
+                                                                                                                                               "Dynamic Attribute Value".FIELDNO(Description));
+                                                                           END;
+                                                                            }
+
+    { [{772CC7D4-E47E-493F-86FC-1D8FF0C137E6}];6 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=LanguageAttributeValue::Destination Code 1 }
+
+    { [{4BC98795-1020-47E8-9CF2-DF31C0E1854D}];6 ;text                ;Element ;Text    ;
+                                                  VariableName=DescriptionDynAttVal_G;
+                                                  DataType=Text }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+      { 50000;   ;Container ;
+                  Name=;
+                  ContainerType=ContentArea }
+
+      { 50001;1  ;Field     ;
+                  CaptionML=[DEU=Vertriebskanal;
+                             ENU=Weshop Channel];
+                  SourceExpr=WebshopChannel_G;
+                  TableRelation="Webshop Channel".Code }
+
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079203 : Record 5407551;
+      DialogMgt_GC@5079202 : Codeunit 5232540;
+      WebshopMgt_GC@5079201 : Codeunit 5407541;
+      WebshopChannel_G@5079200 : Code[10];
+      Text001_G@5079204 : TextConst 'DEU=Vertriebskanal muss angegeben werden.;ENU=Webshop Channel is necessary.';
+
+    PROCEDURE SetWebshopChannel@5079200(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    BEGIN
+    {
+      Fashion BE.Commerce
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH10.00;
+    Version List=NAVDACH10.00,FN7.05,INV;
   }
   PROPERTIES
   {
@@ -29,6 +29,9 @@
                 ToolTipML=[DEU=Enthält die Artikelnummer der Tabelle "Inventurerfassungszeile".;
                            ENU=Contains the Item No. of the table physical inventory recording line.];
                 SourceExpr="Item No." }
+
+    { 5079200;2;Field     ;
+                SourceExpr="No. 2" }
 
     { 1140003;2;Field     ;
                 ToolTipML=[DEU=Enthält den Variantencode der Tabelle "Inventurerfassungszeile".;
@@ -61,12 +64,14 @@
     { 1140013;2;Field     ;
                 ToolTipML=[DEU=Enthält die Seriennummer der Tabelle "Inventurerfassungszeile".;
                            ENU=Contains the Serial No. of the table physical inventory recording line.];
-                SourceExpr="Serial No." }
+                SourceExpr="Serial No.";
+                Visible=false }
 
     { 1140015;2;Field     ;
                 ToolTipML=[DEU=Enthält die Chargennummer der Tabelle "Inventurerfassungszeile".;
                            ENU=Contains the Lot No. of the table physical inventory recording line.];
-                SourceExpr="Lot No." }
+                SourceExpr="Lot No.";
+                Visible=false }
 
     { 1140017;2;Field     ;
                 ToolTipML=[DEU=Enthält die Einheit der Tabelle "Inventurerfassungszeile".;
@@ -113,6 +118,9 @@
   {
 
     BEGIN
+    {
+       Fashion INV
+    }
     END.
   }
 }

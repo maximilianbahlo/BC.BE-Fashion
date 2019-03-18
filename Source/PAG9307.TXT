@@ -4,18 +4,19 @@
   {
     Date=24.08.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.18197;
+    Version List=NAVW110.00.00.18197,FN10.04,NOS;
   }
   PROPERTIES
   {
     Editable=No;
     CaptionML=[DEU=Bestellungen;
                ENU=Purchase Orders];
+    Description=FN CardPageID chnanged;
     SourceTable=Table38;
     SourceTableView=WHERE(Document Type=CONST(Order));
     DataCaptionFields=Buy-from Vendor No.;
     PageType=List;
-    CardPageID=Purchase Order;
+    CardPageID=Fashion Purchase Order;
     RefreshOnActivate=Yes;
     PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Melden,Genehmigung anfordern,Drucken;
                                 ENU=New,Process,Report,Request Approval,Print];
@@ -42,6 +43,13 @@
 
                    EXIT(NewStepCount);
                  END;
+
+    OnAfterGetRecord=BEGIN
+                       // Fashion...
+                       NoAttention_G := Status = Status::Open;
+                       ExpRecptDateStyle_G := SetExpRecptDateStyle_FN;
+                       // ...Fashion
+                     END;
 
     OnAfterGetCurrRecord=BEGIN
                            SetControlAppearance;
@@ -131,12 +139,16 @@
                       CaptionML=[DEU=Rechnungen;
                                  ENU=Invoices];
                       ApplicationArea=#Suite;
-                      RunObject=Page 146;
-                      RunPageView=SORTING(Order No.);
-                      RunPageLink=Order No.=FIELD(No.);
                       Promoted=No;
                       PromotedIsBig=No;
-                      Image=Invoice }
+                      Image=Invoice;
+                      OnAction=VAR
+                                 AvailabilityCalcMgt_LC@5079200 : Codeunit 5079201;
+                               BEGIN
+                                 // Fashion LT 17.04.15
+                                 AvailabilityCalcMgt_LC.ShowPurchInvoicesFromOrder("No.");
+                               END;
+                                }
       { 1102601033;2 ;Action    ;
                       Name=PostedPurchasePrepmtInvoices;
                       CaptionML=[DEU=&Vorauszahlungsrechnungen;
@@ -144,6 +156,7 @@
                       RunObject=Page 146;
                       RunPageView=SORTING(Prepayment Order No.);
                       RunPageLink=Prepayment Order No.=FIELD(No.);
+                      Visible=false;
                       Image=PrepaymentInvoice }
       { 1102601034;2 ;Action    ;
                       CaptionML=[DEU=Vorauszahlungsgu&tschriften;
@@ -151,6 +164,7 @@
                       RunObject=Page 147;
                       RunPageView=SORTING(Prepayment Order No.);
                       RunPageLink=Prepayment Order No.=FIELD(No.);
+                      Visible=false;
                       Image=PrepaymentCreditMemo }
       { 1102601037;2 ;Separator  }
       { 8       ;1   ;ActionGroup;
@@ -164,6 +178,7 @@
                       RunPageView=SORTING(Source Document,Source No.,Location Code);
                       RunPageLink=Source Document=CONST(Purchase Order),
                                   Source No.=FIELD(No.);
+                      Visible=false;
                       Image=PickLines }
       { 1102601038;2 ;Action    ;
                       CaptionML=[DEU=Wareneingangszeilen;
@@ -259,6 +274,7 @@
                       AccessByPermission=TableData 410=R;
                       CaptionML=[DEU=IC-Bestellung senden;
                                  ENU=Send IC Purchase Order];
+                      Visible=false;
                       Image=IntercompanyOrder;
                       OnAction=VAR
                                  ICInOutboxMgt@1000 : Codeunit 427;
@@ -318,6 +334,7 @@
                       AccessByPermission=TableData 7316=R;
                       CaptionML=[DEU=&Wareneingang erstellen;
                                  ENU=Create &Whse. Receipt];
+                      Visible=false;
                       Image=NewReceipt;
                       OnAction=VAR
                                  GetSourceDocInbound@1001 : Codeunit 5751;
@@ -333,6 +350,7 @@
                       Ellipsis=Yes;
                       CaptionML=[DEU=La&gerbelege erstellen;
                                  ENU=Create Inventor&y Put-away/Pick];
+                      Visible=false;
                       Image=CreatePutawayPick;
                       OnAction=BEGIN
                                  CreateInvtPutAwayPick;
@@ -364,6 +382,7 @@
                                  ENU=P&ost];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      Visible=false;
                       PromotedIsBig=Yes;
                       Image=PostOrder;
                       PromotedCategory=Process;
@@ -393,6 +412,7 @@
                                  ENU=Post and &Print];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
+                      Visible=false;
                       PromotedIsBig=Yes;
                       Image=PostPrint;
                       PromotedCategory=Process;
@@ -406,6 +426,7 @@
                       CaptionML=[DEU=&Stapelbuchen;
                                  ENU=Post &Batch];
                       Promoted=Yes;
+                      Enabled=false;
                       Image=PostBatch;
                       PromotedCategory=Process;
                       OnAction=BEGIN
@@ -424,6 +445,24 @@
                                  CancelBackgroundPosting;
                                END;
                                 }
+      { 5079200 ;2   ;Action    ;
+                      CaptionML=[DEU=OTB Statistik;
+                                 ENU=OTB Statistic];
+                      Description=FN;
+                      Visible=false;
+                      Image=CalculatePlan;
+                      OnAction=VAR
+                                 PurchHead_LT@5079200 : Record 38;
+                               BEGIN
+                                 // Fashion...
+                                 PurchHead_LT.RESET;
+                                 PurchHead_LT.SETRANGE("Document Type","Document Type");
+                                 PurchHead_LT.SETRANGE("No.","No.");
+                                 IF PurchHead_LT.FIND('-') THEN
+                                   PAGE.RUN(PAGE::"OTB Statistic",PurchHead_LT);
+                                 // ... Fashion
+                               END;
+                                }
     }
   }
   CONTROLS
@@ -438,7 +477,9 @@
                 ToolTipML=[DEU=Gibt die Nummer des Einkaufsbelegs an.;
                            ENU=Specifies the number of the purchase document.];
                 ApplicationArea=#Suite;
-                SourceExpr="No." }
+                SourceExpr="No.";
+                Style=Attention;
+                StyleExpr=NoAttention_G }
 
     { 4   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Kreditors an, von dem Sie kaufen.;
@@ -457,10 +498,21 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from Vendor Name" }
 
-    { 15  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Identifikationsnummer einer Entschädigungsvereinbarung an, die manchmal als RMA-Nr. bezeichnet wird.;
-                           ENU=Specifies the compensation agreement identification number, sometimes referred to as the RMA No. (Returns Materials Authorization).];
-                SourceExpr="Vendor Authorization No." }
+    { 5079215;2;Field     ;
+                SourceExpr="Buy-from Vendor Name 2";
+                Visible=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Buy-from Address";
+                Visible=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Buy-from Address 2";
+                Visible=false }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Buy-from City";
+                Visible=false }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Postleitzahl der Adresse an.;
@@ -468,11 +520,32 @@
                 SourceExpr="Buy-from Post Code";
                 Visible=FALSE }
 
+    { 5079219;2;Field     ;
+                SourceExpr="Buy-from County";
+                Visible=false }
+
     { 23  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Länder-/Regionscode der Adresse an.;
                            ENU=Specifies the country/region code of the address.];
-                SourceExpr="Buy-from Country/Region Code";
-                Visible=FALSE }
+                SourceExpr="Buy-from Country/Region Code" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Order Date" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Order Season" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Order Type (variable)" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Expected Receipt Date";
+                StyleExpr=ExpRecptDateStyle_G }
+
+    { 15  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Identifikationsnummer einer Entschädigungsvereinbarung an, die manchmal als RMA-Nr. bezeichnet wird.;
+                           ENU=Specifies the compensation agreement identification number, sometimes referred to as the RMA No. (Returns Materials Authorization).];
+                SourceExpr="Vendor Authorization No." }
 
     { 35  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Namen der Person an, an die Sie sich bezüglich der Lieferung des Artikels von diesem Kreditor wenden.;
@@ -540,6 +613,22 @@
                 SourceExpr="Ship-to Contact";
                 Visible=FALSE }
 
+    { 5079201;2;Field     ;
+                SourceExpr="Agency No.";
+                Visible=FALSE }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Agency Name";
+                Visible=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Factory No.";
+                Visible=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Factory Name";
+                Visible=FALSE }
+
     { 131 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem die Buchung des Einkaufsbelegs erfasst wird.;
                            ENU=Specifies the date when the posting of the purchase document will be recorded.];
@@ -561,6 +650,12 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Visible=FALSE }
 
+    { 5079207;2;Field     ;
+                SourceExpr="Total Quantity Items" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Total Outst. Quantity Items" }
+
     { 115 ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Code für den Lagerort an, an dem die Artikel nach dem Wareneingang gelagert werden sollen.;
                            ENU=Specifies a code for the location where you want the items to be placed when they are received.];
@@ -576,14 +671,14 @@
     { 31  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die ID des Benutzers an, der für den Beleg verantwortlich ist.;
                            ENU=Specifies the ID of the user who is responsible for the document.];
-                SourceExpr="Assigned User ID" }
+                SourceExpr="Assigned User ID";
+                Visible=false }
 
     { 11  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Einkaufszeilen an.;
                            ENU=Specifies the code of the currency of the amounts on the purchase lines.];
                 ApplicationArea=#Suite;
-                SourceExpr="Currency Code";
-                Visible=FALSE }
+                SourceExpr="Currency Code" }
 
     { 1102601001;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum der Rechnung des Kreditors an.;
@@ -594,15 +689,13 @@
     { 1102601003;2;Field  ;
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
-                SourceExpr=Status;
-                Visible=FALSE }
+                SourceExpr=Status }
 
     { 1102601005;2;Field  ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag auf dem Einkaufsbeleg berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount on the purchase document.];
                 ApplicationArea=#Suite;
-                SourceExpr="Payment Terms Code";
-                Visible=FALSE }
+                SourceExpr="Payment Terms Code" }
 
     { 1102601007;2;Field  ;
                 ToolTipML=[DEU=Legt das Datum fest, an dem die Einkaufsrechnung zur Zahlung fällig ist.;
@@ -643,6 +736,12 @@
                 ApplicationArea=#Suite;
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Replenishment No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="NOS Order" }
 
     { 20  ;2   ;Field     ;
                 ApplicationArea=#Suite;
@@ -685,9 +784,47 @@
     VAR
       ReportPrint@1102601001 : Codeunit 228;
       JobQueueActive@1003 : Boolean INDATASET;
+      NoAttention_G@5079200 : Boolean INDATASET;
       OpenApprovalEntriesExist@1002 : Boolean;
       CanCancelApprovalForRecord@1001 : Boolean;
       SkipLinesWithoutVAT@1000 : Boolean;
+      ExpRecptDateStyle_G@5079201 : Text;
+      PurchaseHeaderExtended_GT@5079202 : Record 5232545;
+
+    PROCEDURE "###Fashion###"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE SetExpRecptDateStyle_FN@5079202() : Text;
+    BEGIN
+      // Fashion...
+      IF "Expected Receipt Date" < WORKDATE THEN
+        EXIT('Attention')
+      ELSE
+        IF "Expected Receipt Date" < (WORKDATE + 10) THEN
+          EXIT('AttentionAccent');
+      EXIT('Standard');
+      // ...Fashion
+
+      // ...Fashion
+    END;
+
+    PROCEDURE GetSelectionFilter_FN@5079203() : Text;
+    VAR
+      PurchaseHeader_LT@5079201 : Record 38;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
+    BEGIN
+      // Fashion..
+      CurrPage.SETSELECTIONFILTER(PurchaseHeader_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForPurchHeader_FN(PurchaseHeader_LT));
+      // ..Fashion
+    END;
+
+    PROCEDURE SetSelection_FN@5079201(VAR PurchaseHeader_PT@5079200 : Record 38);
+    BEGIN
+      // Fashion
+      CurrPage.SETSELECTIONFILTER(PurchaseHeader_PT);
+    END;
 
     LOCAL PROCEDURE SetControlAppearance@5();
     VAR
@@ -714,6 +851,12 @@
     END;
 
     BEGIN
+    {
+      Fashion NOS Felder: Replenishment No.; NOS Order
+      BEDAV LT 17.04.15 Rechnungen öffnen über FN-Funktion analog Bestellkarte
+      beterna USC 05.05.2017 PurchaseHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+      beterna FD 23.05.2017  Agentur und Werk Visible FALSE eingebunden
+    }
     END.
   }
 }

@@ -1,0 +1,272 @@
+﻿OBJECT Codeunit 5053710 POS Replication Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      LicenseManagement_GC@1117300000 : Codeunit 5053405;
+      Text001_G@1117300001 : TextConst 'DEU=Der Protokolllese-Agent konnte nicht erstellt werden!;ENU=The logreader agent could not created!;ESP=El Agente de registro del LOG no se pudo crear!;FRA=Le journal Agent de lecture n''a pas pu être créé!;ITA=L''agente di lettura log non può essere creata!;DES=Der Protokolllese-Agent konnte nicht erstellt werden!;DEA=Der Protokolllese-Agent konnte nicht erstellt werden!';
+      Text002_G@1117300002 : TextConst 'DEU=Der Momentaufnahme-Agent konnte nicht erstellt werden!;ENU=The snapshot agent could not created!;ESP=El Agente de instantáneas no se pudo crear!;FRA=L''Agent de capture instantanée n''a pas pu être créé!;ITA=L''agente snapshot non può essere creata!;DES=Der Momentaufnahme-Agent konnte nicht erstellt werden!;DEA=Der Momentaufnahme-Agent konnte nicht erstellt werden!';
+      Text003_G@1117300003 : TextConst 'DEU=Die Veröffentlichung ''%1'' konnte nicht erstellt werden!;ENU=The publication ''%1'' could not create!;ESP=La publicación '' %1'' no se pudo crear!;FRA=La publication « %1 » n''a pas pu être créé!;ITA=Non è stato possibile creare la pubblicazione '' %1''!;DES=Die Veröffentlichung ''%1'' konnte nicht erstellt werden!;DEA=Die Veröffentlichung ''%1'' konnte nicht erstellt werden!';
+
+    PROCEDURE GetConnection@1117300006(Server_P@1117300000 : Text;User_P@1117300002 : Text;Password_P@1117300003 : Text;VAR Connection_PD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT) : Boolean;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      Connection_PD := Connection_PD.GetConnection(Server_P, User_P, Password_P);
+      EXIT(NOT ISNULL(Connection_PD));
+    END;
+
+    PROCEDURE GetConnection2@1117300001(Server_P@1117300000 : Text;User_P@1117300002 : Text;Password_P@1117300003 : Text;Database_P@1117300004 : Text;VAR Connection_PD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT) : Boolean;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      Connection_PD := Connection_PD.GetConnection(Server_P, User_P, Password_P, Database_P);
+      EXIT(NOT ISNULL(Connection_PD));
+    END;
+
+    PROCEDURE GetDatabases@1117300000(Server_P@1117300000 : Text;User_P@1117300001 : Text;Password_P@1117300002 : Text);
+    VAR
+      Databases_LT@1117300004 : Record 5053713;
+      Database_LD@1117300003 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.DatabaseHelper" RUNONCLIENT;
+      Connection_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+      Databases_LD@1117300005 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Position_L@1117300007 : Integer;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      IF GetConnection(Server_P, User_P, Password_P, Connection_LD) THEN BEGIN
+        Databases_LT.RESET();
+        Databases_LT.SETRANGE(Server, Server_P);
+        Databases_LT.DELETEALL();
+        Databases_LD := Database_LD.GetDatabases(Connection_LD);
+        IF NOT ISNULL(Databases_LD) THEN BEGIN
+          FOR Position_L := 0 TO Databases_LD.Length - 1 DO BEGIN
+            Databases_LT.INIT();
+            Databases_LT.Server := Server_P;
+            Databases_LT.Database := Databases_LD.GetValue(Position_L);
+            Databases_LT.INSERT();
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetPublications@1117300002(Publisher_P@1117300005 : Text;User_P@1117300004 : Text;Password_P@1117300003 : Text;Database_P@1117300006 : Text);
+    VAR
+      Publications_LT@1117300001 : Record 5053712;
+      Publication_LD@1117300000 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.PublicationHelper" RUNONCLIENT;
+      Connection_LD@1117300007 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+      Publications_LD@1117300002 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Position_L@1117300008 : Integer;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      IF GetConnection2(Publisher_P, User_P, Password_P, Database_P, Connection_LD) THEN BEGIN
+        Publications_LT.RESET();
+        Publications_LT.SETRANGE(Publisher, Publisher_P);
+        Publications_LT.SETRANGE(Database, Database_P);
+        Publications_LT.DELETEALL();
+        Publications_LD := Publication_LD.GetPublications(Connection_LD);
+        IF NOT ISNULL(Publications_LD) THEN BEGIN
+          FOR Position_L := 0 TO Publications_LD.Length - 1 DO BEGIN
+            Publications_LT.INIT();
+            Publications_LT.Publisher := Publisher_P;
+            Publications_LT.Database := Database_P;
+            Publications_LT.Publication := Publications_LD.GetValue(Position_L);
+            Publications_LT.INSERT();
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetDistributor@1117300003(Server_P@1117300002 : Text;User_P@1117300001 : Text;Password_P@1117300000 : Text) : Text;
+    VAR
+      Server_LD@1117300003 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ServerHelper" RUNONCLIENT;
+      Connection_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      IF GetConnection(Server_P, User_P, Password_P, Connection_LD) THEN
+        EXIT(Server_LD.GetDistributor(Connection_LD));
+    END;
+
+    PROCEDURE GetDistributionDatabase@1117300005(Server_P@1117300002 : Text;User_P@1117300001 : Text;Password_P@1117300000 : Text) : Text;
+    VAR
+      Database_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.DatabaseHelper" RUNONCLIENT;
+      Connection_LD@1117300003 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      IF GetConnection(Server_P, User_P, Password_P, Connection_LD) THEN
+        EXIT(Database_LD.GetDistributionDatabase(Connection_LD));
+    END;
+
+    PROCEDURE GetPublicationMonitorData@1117300004();
+    VAR
+      PublicationSetup_LT@1117300000 : Record 5053710;
+      PublicationMonitor_LT@1117300004 : Record 5053711;
+      Publication_LD@1117300001 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.PublicationHelper" RUNONCLIENT;
+      Connection_LD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+      Subscriptions_LD@1117300003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Position_L@1117300005 : Integer;
+      Error_L@1117300008 : BigText;
+      OutStream_L@1117300006 : OutStream;
+      Text_L@1117300007 : Text;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      PublicationMonitor_LT.RESET();
+      PublicationMonitor_LT.DELETEALL();
+      PublicationSetup_LT.RESET();
+      PublicationSetup_LT.SETRANGE(Monitoring, TRUE);
+      IF PublicationSetup_LT.FINDSET() THEN BEGIN
+        REPEAT
+          PublicationSetup_LT.TESTFIELD(Publisher);
+          PublicationSetup_LT.TESTFIELD(Publication);
+          PublicationSetup_LT.TESTFIELD("Distribution Server");
+          PublicationSetup_LT.TESTFIELD("Distribution Database");
+          CLEAR(Connection_LD);
+          IF GetConnection2(PublicationSetup_LT."Distribution Server", PublicationSetup_LT.User, PublicationSetup_LT.Password, PublicationSetup_LT."Distribution Database", Connection_LD) THEN BEGIN
+            Subscriptions_LD := Publication_LD.GetSubscriptions(Connection_LD, PublicationSetup_LT.Publisher, PublicationSetup_LT.Database, PublicationSetup_LT.Publication, PublicationSetup_LT.Type);
+            IF NOT ISNULL(Subscriptions_LD) THEN BEGIN
+              FOR Position_L := 0 TO Subscriptions_LD.Length - 1 DO BEGIN
+                WITH PublicationMonitor_LT DO BEGIN
+                  INIT();
+                  Connection := PublicationSetup_LT.Publisher + ':' + PublicationSetup_LT.Database;
+                  Publication := PublicationSetup_LT.Publication;
+                  Subscription := Subscriptions_LD.GetValue(Position_L);
+                  Status := GetSubscriptionStatus(Publication_LD.GetSubscriptionStatus(Connection_LD, PublicationSetup_LT.Publisher, PublicationSetup_LT.Publication, PublicationSetup_LT.Type, Subscription));
+                  Information := COPYSTR(Publication_LD.GetSubscriptionMessage(Connection_LD, PublicationSetup_LT.Publisher, PublicationSetup_LT.Publication, PublicationSetup_LT.Type, Subscription), 1, 250);
+                  CLEAR(Error_L);
+                  CLEAR("Error Description");
+                  CLEAR(OutStream_L);
+                  Text_L := Publication_LD.GetSubscriptionError(Connection_LD, PublicationSetup_LT.Publisher, PublicationSetup_LT.Publication, PublicationSetup_LT.Type, Subscription);
+                  IF STRLEN(Text_L) <> 0 THEN BEGIN
+                    Error_L.ADDTEXT(Text_L);
+                    "Error Description".CREATEOUTSTREAM(OutStream_L);
+                    Error_L.WRITE(OutStream_L);
+                  END;
+                  INSERT();
+                END;
+              END;
+            END;
+          END;
+        UNTIL PublicationSetup_LT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE GetJobs@1117300007(Server_P@1117300002 : Text;User_P@1117300001 : Text;Password_P@1117300000 : Text);
+    VAR
+      Jobs_LT@1117300007 : Record 5053714;
+      Job_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.JobHelper" RUNONCLIENT;
+      Connection_LD@1117300005 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+      Jobs_LD@1117300004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Position_L@1117300003 : Integer;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      IF GetConnection(Server_P, User_P, Password_P, Connection_LD) THEN BEGIN
+        Jobs_LT.RESET();
+        Jobs_LT.SETRANGE(Server, Server_P);
+        Jobs_LT.DELETEALL();
+        Jobs_LD := Job_LD.GetJobs(Connection_LD);
+        IF NOT ISNULL(Jobs_LD) THEN BEGIN
+          FOR Position_L := 0 TO Jobs_LD.Length - 1 DO BEGIN
+            Jobs_LT.INIT();
+            Jobs_LT.Server := Server_P;
+            Jobs_LT.Job := Jobs_LD.GetValue(Position_L);
+            Jobs_LT.INSERT();
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE GetJobMonitorData@1117300008();
+    VAR
+      JobSetup_LT@1117300000 : Record 5053716;
+      JobMonitor_LT@1117300001 : Record 5053717;
+      Jobs_LD@1117300004 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.JobHelper" RUNONCLIENT;
+      Connection_LD@1117300002 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+      Steps_LD@1117300003 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Position_L@1117300005 : Integer;
+      Information_L@1117300006 : BigText;
+      OutStream_L@1117300007 : OutStream;
+      Text_L@1117300008 : Text;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      JobMonitor_LT.RESET();
+      JobMonitor_LT.DELETEALL();
+      JobSetup_LT.RESET();
+      JobSetup_LT.SETRANGE(Monitoring, TRUE);
+      IF JobSetup_LT.FINDSET() THEN BEGIN
+        REPEAT
+          JobSetup_LT.TESTFIELD(Server);
+          JobSetup_LT.TESTFIELD(Job);
+          CLEAR(Connection_LD);
+          IF GetConnection(JobSetup_LT.Server, JobSetup_LT.User, JobSetup_LT.Password, Connection_LD) THEN BEGIN
+            Steps_LD := Jobs_LD.GetJobSteps(Connection_LD, JobSetup_LT.Job);
+            IF NOT ISNULL(Steps_LD) THEN BEGIN
+              FOR Position_L := 0 TO Steps_LD.Length - 1 DO BEGIN
+                WITH JobMonitor_LT DO BEGIN
+                  INIT();
+                  Server := JobSetup_LT.Server;
+                  Job := JobSetup_LT.Job;
+                  Step := Steps_LD.GetValue(Position_L);
+                  Status := Jobs_LD.GetStepStatus(Connection_LD, Job, Step);
+                  CLEAR(Information_L);
+                  CLEAR(Information);
+                  CLEAR(OutStream_L);
+                  Text_L := Jobs_LD.GetStepMessage(Connection_LD, Job, Step);
+                  IF STRLEN(Text_L) <> 0 THEN BEGIN
+                    Information_L.ADDTEXT(Text_L);
+                    Information.CREATEOUTSTREAM(OutStream_L);
+                    Information_L.WRITE(OutStream_L);
+                  END;
+                  INSERT();
+                END;
+              END;
+            END;
+          END;
+        UNTIL JobSetup_LT.NEXT() = 0;
+      END;
+    END;
+
+    PROCEDURE GetServers@1117300009();
+    VAR
+      Servers_LT@1117300007 : Record 5053715;
+      Server_LD@1117300006 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ServerHelper" RUNONCLIENT;
+      Connection_LD@1117300005 : DotNet "'Bedav.Bepos.Extern, Version=1.0.0.0, Culture=neutral, PublicKeyToken=be0406228f9750b1'.Bedav.Bepos.Extern.SQL.ConnectionHelper" RUNONCLIENT;
+      Servers_LD@1117300004 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Array" RUNONCLIENT;
+      Position_L@1117300003 : Integer;
+    BEGIN
+
+      LicenseManagement_GC.IsValidLicense();
+      Servers_LT.RESET();
+      Servers_LT.DELETEALL();
+      Servers_LD := Server_LD.GetServers();
+      IF NOT ISNULL(Servers_LD) THEN BEGIN
+        FOR Position_L := 0 TO Servers_LD.Length - 1 DO BEGIN
+          Servers_LT.INIT();
+          Servers_LT.Server := Servers_LD.GetValue(Position_L);
+          Servers_LT.INSERT();
+        END;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,47 @@
+﻿OBJECT Page 5053611 POS Web Designer List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,WC;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Web Designer Liste;
+               ENU=Web Designer List;
+               ESP=Lista Web Designer;
+               FRA=Liste de Web Designer;
+               ITA=Lista Web Designer;
+               DES=Web Designer Liste;
+               DEA=Web Designer Liste];
+    SourceTable=Table5053701;
+    PageType=List;
+    CardPageID=POS Web Designer Card;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Template }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100001
+    }
+    END.
+  }
+}
+

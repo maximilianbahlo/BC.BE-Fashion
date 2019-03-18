@@ -1,0 +1,1184 @@
+﻿OBJECT Codeunit 5053350 POS Gen Jnl Check
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    TableNo=5053340;
+    OnRun=VAR
+            PaymentTerms@1117300003 : Record 3;
+            DimMgt@1117300002 : Codeunit 408;
+            TableID@1117300001 : ARRAY [10] OF Integer;
+            No@1117300000 : ARRAY [10] OF Code[20];
+            POSGenJnlErrorText_LT@1117300004 : Record 5053347;
+          BEGIN
+
+            IF "Currency Code" = '' THEN
+              "Amount (LCY)" := Amount;
+
+            UpdateLineBalance;
+
+            AccName := '';
+            BalAccName := '';
+
+            IF NOT EmptyLine THEN BEGIN
+              AmountError := FALSE;
+              IF ("Account No." = '') AND ("Bal. Account No." = '') THEN
+                AddErrorLine(STRSUBSTNO(Text001,FIELDCAPTION("Account No."),FIELDCAPTION("Bal. Account No.")),"POS Document No.","Line No.");
+              IF "Account No." <> '' THEN
+                CASE "Account Type" OF
+                  "Account Type"::"G/L Account":
+                    BEGIN
+                      IF ("Gen. Bus. Posting Group" <> '') OR ("Gen. Prod. Posting Group" <> '') OR
+                         ("VAT Bus. Posting Group" <> '') OR ("VAT Prod. Posting Group" <> '')
+                      THEN BEGIN
+                        IF "Gen. Posting Type" = 0 THEN
+                          AddErrorLine(STRSUBSTNO(Text002,FIELDCAPTION("Gen. Posting Type")),"POS Document No.","Line No.");
+                      END;
+                      IF ("Gen. Posting Type" <> "Gen. Posting Type"::" ") AND
+                         ("VAT Posting" = "VAT Posting"::"Automatic VAT Entry")
+                      THEN BEGIN
+                        IF "VAT Amount" + "VAT Base Amount" <> Amount THEN
+                          AddErrorLine(STRSUBSTNO(Text003,FIELDCAPTION("VAT Amount"),FIELDCAPTION("VAT Base Amount"),FIELDCAPTION(Amount)),"POS Document No.","Line No.");
+                        IF "Currency Code" <> '' THEN
+                          IF "VAT Amount (LCY)" + "VAT Base Amount (LCY)" <> "Amount (LCY)" THEN
+                            AddErrorLine(STRSUBSTNO(Text003,FIELDCAPTION("VAT Amount (LCY)"),
+                                FIELDCAPTION("VAT Base Amount (LCY)"),FIELDCAPTION("Amount (LCY)")),"POS Document No.","Line No.");
+                      END;
+                      TestJobFields(Rec);
+                    END;
+                  "Account Type"::Customer,"Account Type"::Vendor:
+                    BEGIN
+                      IF "Gen. Posting Type" <> 0 THEN
+                        AddErrorLine(STRSUBSTNO(Text004,FIELDCAPTION("Gen. Posting Type"),FIELDCAPTION("Account Type"),"Account Type"),"POS Document No.","Line No.");
+                      IF ("Gen. Bus. Posting Group" <> '') OR ("Gen. Prod. Posting Group" <> '') OR
+                         ("VAT Bus. Posting Group" <> '') OR ("VAT Prod. Posting Group" <> '')
+                      THEN
+                        AddErrorLine(STRSUBSTNO(Text005,
+                            FIELDCAPTION("Gen. Bus. Posting Group"),FIELDCAPTION("Gen. Prod. Posting Group"),
+                            FIELDCAPTION("VAT Bus. Posting Group"),FIELDCAPTION("VAT Prod. Posting Group"),
+                            FIELDCAPTION("Account Type"),"Account Type"),"POS Document No.","Line No.");
+
+                      IF "Document Type" <> 0 THEN BEGIN
+                        IF "Account Type" = "Account Type"::Customer THEN
+                          CASE "Document Type" OF
+                            "Document Type"::"Credit Memo":
+                              WarningIfPositiveAmt(Rec);
+                            "Document Type"::Payment:
+                              IF ("Applies-to Doc. Type" = "Applies-to Doc. Type"::"Credit Memo") AND
+                                 ("Applies-to Doc. No." <> '')
+                              THEN
+                                WarningIfNegativeAmt(Rec)
+                              ELSE
+                                WarningIfPositiveAmt(Rec);
+                            "Document Type"::Refund:
+                              WarningIfNegativeAmt(Rec);
+                            ELSE
+                              WarningIfNegativeAmt(Rec);
+                          END
+                        ELSE
+                          CASE "Document Type" OF
+                            "Document Type"::"Credit Memo":
+                              WarningIfNegativeAmt(Rec);
+                            "Document Type"::Payment:
+                              IF ("Applies-to Doc. Type" = "Applies-to Doc. Type"::"Credit Memo") AND
+                                 ("Applies-to Doc. No." <> '')
+                              THEN
+                                WarningIfPositiveAmt(Rec)
+                              ELSE
+                                WarningIfNegativeAmt(Rec);
+                            "Document Type"::Refund:
+                              WarningIfPositiveAmt(Rec);
+                            ELSE
+                              WarningIfPositiveAmt(Rec);
+                          END
+                      END;
+
+                      IF Amount * "Sales/Purch. (LCY)" < 0 THEN
+                        AddErrorLine(STRSUBSTNO(Text008,FIELDCAPTION("Sales/Purch. (LCY)"),FIELDCAPTION(Amount)),"POS Document No.","Line No.");
+                      IF "Job No." <> '' THEN
+                        AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Job No.")),"POS Document No.","Line No.");
+                    END;
+                  "Account Type"::"Bank Account":
+                    BEGIN
+                      IF "Gen. Posting Type" <> 0 THEN
+                        AddErrorLine(STRSUBSTNO(Text004,FIELDCAPTION("Gen. Posting Type"),FIELDCAPTION("Account Type"),"Account Type"),"POS Document No.","Line No.");
+                      IF ("Gen. Bus. Posting Group" <> '') OR ("Gen. Prod. Posting Group" <> '') OR
+                         ("VAT Bus. Posting Group" <> '') OR ("VAT Prod. Posting Group" <> '')
+                      THEN
+                        AddErrorLine(STRSUBSTNO(Text005,
+                            FIELDCAPTION("Gen. Bus. Posting Group"),FIELDCAPTION("Gen. Prod. Posting Group"),
+                            FIELDCAPTION("VAT Bus. Posting Group"),FIELDCAPTION("VAT Prod. Posting Group"),
+                            FIELDCAPTION("Account Type"),"Account Type"),"POS Document No.","Line No.");
+
+                      IF "Job No." <> '' THEN
+                        AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Job No.")),"POS Document No.","Line No.");
+                      IF (Amount < 0) AND ("Bank Payment Type" = "Bank Payment Type"::"Computer Check") THEN
+                        IF NOT "Check Printed" THEN
+                          AddErrorLine(STRSUBSTNO(Text010,FIELDCAPTION("Check Printed")),"POS Document No.","Line No.");
+                    END;
+                END;
+
+              IF "Bal. Account No." <> '' THEN
+                CASE "Bal. Account Type" OF
+                  "Bal. Account Type"::"G/L Account":
+                    BEGIN
+                      IF ("Bal. Gen. Bus. Posting Group" <> '') OR ("Bal. Gen. Prod. Posting Group" <> '') OR
+                         ("Bal. VAT Bus. Posting Group" <> '') OR ("Bal. VAT Prod. Posting Group" <> '')
+                      THEN BEGIN
+                        IF "Bal. Gen. Posting Type" = 0 THEN
+                          AddErrorLine(STRSUBSTNO(Text002,FIELDCAPTION("Bal. Gen. Posting Type")),"POS Document No.","Line No.");
+                      END;
+                      IF ("Bal. Gen. Posting Type" <> "Bal. Gen. Posting Type"::" ") AND
+                         ("VAT Posting" = "VAT Posting"::"Automatic VAT Entry")
+                      THEN BEGIN
+                        IF "Bal. VAT Amount" + "Bal. VAT Base Amount" <> -Amount THEN
+                          AddErrorLine(STRSUBSTNO(Text011,FIELDCAPTION("Bal. VAT Amount"),FIELDCAPTION("Bal. VAT Base Amount"),FIELDCAPTION(Amount)),"POS Document No.","Line No.");
+                        IF "Currency Code" <> '' THEN
+                          IF "Bal. VAT Amount (LCY)" + "Bal. VAT Base Amount (LCY)" <> -"Amount (LCY)" THEN
+                            AddErrorLine(STRSUBSTNO(Text011,FIELDCAPTION("Bal. VAT Amount (LCY)"),FIELDCAPTION("Bal. VAT Base Amount (LCY)"),FIELDCAPTION("Amount (LCY)")),"POS Document No.","Line No.");
+                      END;
+                    END;
+                  "Bal. Account Type"::Customer,"Bal. Account Type"::Vendor:
+                    BEGIN
+                      IF "Bal. Gen. Posting Type" <> 0 THEN
+                        AddErrorLine(STRSUBSTNO(Text004,FIELDCAPTION("Bal. Gen. Posting Type"),FIELDCAPTION("Bal. Account Type"),"Bal. Account Type"),"POS Document No.","Line No.");
+                      IF ("Bal. Gen. Bus. Posting Group" <> '') OR ("Bal. Gen. Prod. Posting Group" <> '') OR
+                         ("Bal. VAT Bus. Posting Group" <> '') OR ("Bal. VAT Prod. Posting Group" <> '')
+                      THEN
+                        AddErrorLine(STRSUBSTNO(Text005,
+                            FIELDCAPTION("Bal. Gen. Bus. Posting Group"),FIELDCAPTION("Bal. Gen. Prod. Posting Group"),
+                            FIELDCAPTION("Bal. VAT Bus. Posting Group"),FIELDCAPTION("Bal. VAT Prod. Posting Group"),
+                            FIELDCAPTION("Bal. Account Type"),"Bal. Account Type"),"POS Document No.","Line No.");
+
+                      IF "Document Type" <> 0 THEN BEGIN
+                        IF ("Bal. Account Type" = "Bal. Account Type"::Customer) =
+                           ("Document Type" IN ["Document Type"::Payment,"Document Type"::"Credit Memo"])
+                        THEN
+                          WarningIfNegativeAmt(Rec)
+                        ELSE
+                          WarningIfPositiveAmt(Rec)
+                      END;
+                      IF Amount * "Sales/Purch. (LCY)" > 0 THEN
+                        AddErrorLine(STRSUBSTNO(Text012,FIELDCAPTION("Sales/Purch. (LCY)"),FIELDCAPTION(Amount)),"POS Document No.","Line No.");
+                      IF "Job No." <> '' THEN
+                        AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Job No.")),"POS Document No.","Line No.");
+                    END;
+                  "Bal. Account Type"::"Bank Account":
+                    BEGIN
+                      IF "Bal. Gen. Posting Type" <> 0 THEN
+                        AddErrorLine(STRSUBSTNO(Text004,FIELDCAPTION("Bal. Gen. Posting Type"),FIELDCAPTION("Bal. Account Type"),"Bal. Account Type"),"POS Document No.","Line No.");
+                      IF ("Bal. Gen. Bus. Posting Group" <> '') OR ("Bal. Gen. Prod. Posting Group" <> '') OR
+                         ("Bal. VAT Bus. Posting Group" <> '') OR ("Bal. VAT Prod. Posting Group" <> '')
+                      THEN
+                        AddErrorLine(STRSUBSTNO(Text005,
+                            FIELDCAPTION("Bal. Gen. Bus. Posting Group"),FIELDCAPTION("Bal. Gen. Prod. Posting Group"),
+                            FIELDCAPTION("Bal. VAT Bus. Posting Group"),FIELDCAPTION("Bal. VAT Prod. Posting Group"),
+                            FIELDCAPTION("Bal. Account Type"),"Bal. Account Type"),"POS Document No.","Line No.");
+
+                      IF "Job No." <> '' THEN
+                        AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Job No.")),"POS Document No.","Line No.");
+                      IF (Amount > 0) AND ("Bank Payment Type" = "Bank Payment Type"::"Computer Check") THEN
+                        IF NOT "Check Printed" THEN
+                          AddErrorLine(STRSUBSTNO(Text010,FIELDCAPTION("Check Printed")),"POS Document No.","Line No.");
+                    END;
+                END;
+
+              IF ("Account No." <> '') AND
+                 NOT "System-Created Entry" AND
+                 ("Gen. Posting Type" = "Gen. Posting Type"::" ") AND
+                 (Amount = 0) AND
+                 NOT GenJnlTemplate.Recurring AND
+                 NOT "Allow Zero-Amount Posting" AND
+                 ("Account Type" <> "Account Type"::"Fixed Asset")
+              THEN
+                WarningIfZeroAmt(Rec);
+
+              IF "Posting Date" = 0D THEN
+                AddErrorLine(STRSUBSTNO(Text002,FIELDCAPTION("Posting Date")),"POS Document No.","Line No.")
+              ELSE BEGIN
+                IF "Posting Date" <> NORMALDATE("Posting Date") THEN
+                  IF ("Account Type" <> "Account Type"::"G/L Account") OR
+                     ("Bal. Account Type" <> "Bal. Account Type"::"G/L Account")
+                  THEN
+                    AddErrorLine(STRSUBSTNO(Text013,FIELDCAPTION("Posting Date")),"POS Document No.","Line No.");
+
+                IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
+                  IF USERID <> '' THEN
+                    IF UserSetup.GET(USERID) THEN BEGIN
+                      AllowPostingFrom := UserSetup."Allow Posting From";
+                      AllowPostingTo := UserSetup."Allow Posting To";
+                    END;
+                  IF (AllowPostingFrom = 0D) AND (AllowPostingTo = 0D) THEN BEGIN
+                    AllowPostingFrom := GLSetup."Allow Posting From";
+                    AllowPostingTo := GLSetup."Allow Posting To";
+                  END;
+                  IF AllowPostingTo = 0D THEN
+                    AllowPostingTo := 31129999D;
+                END;
+                IF ("Posting Date" < AllowPostingFrom) OR ("Posting Date" > AllowPostingTo) THEN
+                  AddErrorLine(STRSUBSTNO(Text014,FORMAT("Posting Date")),"POS Document No.","Line No.");
+
+                IF GenJournalBatch_GT."No. Series" <> '' THEN BEGIN
+                  IF NoSeries."Date Order" AND ("Posting Date" < LastEntrdDate) THEN
+                    AddErrorLine(Text015,"POS Document No.","Line No.");
+                  LastEntrdDate := "Posting Date";
+                END;
+              END;
+
+              IF "Document Date" <> 0D THEN
+                IF ("Document Date" <> NORMALDATE("Document Date")) AND
+                   (("Account Type" <> "Account Type"::"G/L Account") OR
+                    ("Bal. Account Type" <> "Bal. Account Type"::"G/L Account"))
+                THEN
+                  AddErrorLine(STRSUBSTNO(Text013,FIELDCAPTION("Document Date")),"POS Document No.","Line No.");
+
+              IF "General Journal Doc. No." = '' THEN
+                AddErrorLine(STRSUBSTNO(Text002,FIELDCAPTION("General Journal Doc. No.")),"POS Document No.","Line No.")
+              ELSE
+                IF GenJournalBatch_GT."No. Series" <> '' THEN BEGIN
+                  IF (LastEntrdDocNo <> '') AND
+                     ("General Journal Doc. No." <> LastEntrdDocNo) AND
+                     ("General Journal Doc. No." <> INCSTR(LastEntrdDocNo))
+                  THEN
+                    AddErrorLine(Text016,"POS Document No.","Line No.");
+                  LastEntrdDocNo := "General Journal Doc. No.";
+                END;
+
+              IF ("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor,"Account Type"::"Fixed Asset"]) AND
+                 ("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor,"Bal. Account Type"::"Fixed Asset"])
+              THEN
+                AddErrorLine(STRSUBSTNO(Text017,FIELDCAPTION("Account Type"),FIELDCAPTION("Bal. Account Type")),"POS Document No.","Line No.");
+
+              IF Amount * "Amount (LCY)" < 0 THEN
+                AddErrorLine(STRSUBSTNO(Text008,FIELDCAPTION("Amount (LCY)"),FIELDCAPTION(Amount)),"POS Document No.","Line No.");
+
+              IF ("Account Type" = "Account Type"::"G/L Account") AND
+                 ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")
+              THEN
+                IF "Applies-to Doc. No." <> '' THEN
+                  AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Applies-to Doc. No.")),"POS Document No.","Line No.");
+
+              IF (("Account Type" = "Account Type"::"G/L Account") AND
+                  ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")) OR
+                 ("Document Type" <> "Document Type"::Invoice)
+              THEN
+                IF PaymentTerms.GET("Payment Terms Code") THEN BEGIN
+                  IF ("Document Type" = "Document Type"::"Credit Memo") AND
+                     (NOT PaymentTerms."Calc. Pmt. Disc. on Cr. Memos")
+                  THEN BEGIN
+                    IF "Pmt. Discount Date" <> 0D THEN
+                      AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Pmt. Discount Date")),"POS Document No.","Line No.");
+                    IF "Payment Discount %" <> 0 THEN
+                      AddErrorLine(STRSUBSTNO(Text018,FIELDCAPTION("Payment Discount %")),"POS Document No.","Line No.");
+                  END;
+                END ELSE BEGIN
+                  IF "Pmt. Discount Date" <> 0D THEN
+                    AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Pmt. Discount Date")),"POS Document No.","Line No.");
+                  IF "Payment Discount %" <> 0 THEN
+                    AddErrorLine(STRSUBSTNO(Text018,FIELDCAPTION("Payment Discount %")),"POS Document No.","Line No.");
+                END;
+
+              IF (("Account Type" = "Account Type"::"G/L Account") AND
+                  ("Bal. Account Type" = "Bal. Account Type"::"G/L Account")) OR
+                 ("Applies-to Doc. No." <> '')
+              THEN
+                IF "Applies-to ID" <> '' THEN
+                  AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Applies-to ID")),"POS Document No.","Line No.");
+
+              IF ("Account Type" <> "Account Type"::"Bank Account") AND
+                 ("Bal. Account Type" <> "Bal. Account Type"::"Bank Account")
+              THEN
+                IF POSGenJnlLine2."Bank Payment Type" > 0 THEN
+                  AddErrorLine(STRSUBSTNO(Text009,FIELDCAPTION("Bank Payment Type")),"POS Document No.","Line No.");
+
+              IF ("Account No." <> '') AND ("Bal. Account No." <> '') THEN BEGIN
+                PurchPostingType := FALSE;
+                SalesPostingType := FALSE;
+              END;
+              IF "Account No." <> '' THEN
+                CASE "Account Type" OF
+                  "Account Type"::"G/L Account":
+                    CheckGLAcc(Rec,AccName);
+                  "Account Type"::Customer:
+                    CheckCust(Rec,AccName);
+                  "Account Type"::Vendor:
+                    CheckVend(Rec,AccName);
+                  "Account Type"::"Bank Account":
+                    CheckBankAcc(Rec,AccName);
+                END;
+              IF "Bal. Account No." <> '' THEN BEGIN
+                ExcchGLAccJournalLine(Rec);
+                CASE "Account Type" OF
+                  "Account Type"::"G/L Account":
+                    CheckGLAcc(Rec,BalAccName);
+                  "Account Type"::Customer:
+                    CheckCust(Rec,BalAccName);
+                  "Account Type"::Vendor:
+                    CheckVend(Rec,BalAccName);
+                  "Account Type"::"Bank Account":
+                    CheckBankAcc(Rec,BalAccName);
+                END;
+                ExcchGLAccJournalLine(Rec);
+              END;
+
+              IF NOT DimMgt.CheckDimIDComb("Dimension Set ID") THEN
+                AddErrorLine(DimMgt.GetDimCombErr,"POS Document No.","Line No.");
+
+              TableID[1] := DimMgt.TypeToTableID1("Account Type");
+              No[1] := "Account No.";
+              TableID[2] := DimMgt.TypeToTableID1("Bal. Account Type");
+              No[2] := "Bal. Account No.";
+              TableID[3] := DATABASE::Job;
+              No[3] := "Job No.";
+              TableID[4] := DATABASE::"Salesperson/Purchaser";
+              No[4] := "Salespers./Purch. Code";
+              TableID[5] := DATABASE::Campaign;
+              No[5] := "Campaign No.";
+              IF NOT DimMgt.CheckDimValuePosting(TableID,No,"Dimension Set ID") THEN
+                AddErrorLine(DimMgt.GetDimValuePostingErr,"POS Document No.","Line No.");
+            END;
+
+            CheckBalance(Rec);
+            AmountLCY += "Amount (LCY)";
+            BalanceLCY += "Balance (LCY)";
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      GLSetup@1117300067 : Record 98;
+      SalesSetup@1117300066 : Record 311;
+      PurchSetup@1117300065 : Record 312;
+      UserSetup@1117300064 : Record 91;
+      AccountingPeriod@1117300063 : Record 50;
+      GLAcc@1117300062 : Record 15;
+      Currency@1117300061 : Record 4;
+      Cust@1117300060 : Record 18;
+      Vend@1117300059 : Record 23;
+      BankAccPostingGr@1117300058 : Record 277;
+      BankAcc@1117300057 : Record 270;
+      GenJnlTemplate@1117300056 : Record 80;
+      POSGenJnlLine2@1117300055 : Record 5053340;
+      TempPOSGenJnlLine@1117300054 : TEMPORARY Record 5053340;
+      GenJnlAlloc@1117300053 : Record 221;
+      OldCustLedgEntry@1117300052 : Record 21;
+      OldVendLedgEntry@1117300051 : Record 25;
+      VATPostingSetup@1117300050 : Record 325;
+      NoSeries@1117300049 : Record 308;
+      FA@1117300048 : Record 5600;
+      ICPartner@1117300047 : Record 413;
+      DeprBook@1117300046 : Record 5611;
+      FADeprBook@1117300045 : Record 5612;
+      FASetup@1117300044 : Record 5603;
+      GLAccNetChange@1117300043 : TEMPORARY Record 269;
+      DimSetEntry@1117300042 : Record 480;
+      ExchAccGLJnlLine@1117300041 : Codeunit 366;
+      GenJnlLineFilter@1117300040 : Text[250];
+      AllowPostingFrom@1117300039 : Date;
+      AllowPostingTo@1117300038 : Date;
+      AllowFAPostingFrom@1117300037 : Date;
+      AllowFAPostingTo@1117300036 : Date;
+      LastDate@1117300035 : Date;
+      LastDocType@1117300034 : 'Document,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder';
+      LastDocNo@1117300033 : Code[20];
+      LastEntrdDocNo@1117300032 : Code[20];
+      LastEntrdDate@1117300031 : Date;
+      BalanceLCY@1117300030 : Decimal;
+      AmountLCY@1117300029 : Decimal;
+      DocBalance@1117300028 : Decimal;
+      DocBalanceReverse@1117300027 : Decimal;
+      DateBalance@1117300026 : Decimal;
+      DateBalanceReverse@1117300025 : Decimal;
+      TotalBalance@1117300024 : Decimal;
+      TotalBalanceReverse@1117300023 : Decimal;
+      AccName@1117300022 : Text[50];
+      LastLineNo@1117300021 : Integer;
+      GLDocNo@1117300020 : Code[20];
+      Day@1117300019 : Integer;
+      Week@1117300018 : Integer;
+      Month@1117300017 : Integer;
+      MonthText@1117300016 : Text[30];
+      AmountError@1117300015 : Boolean;
+      ErrorCounter@1117300014 : Integer;
+      ErrorText@1117300013 : ARRAY [50] OF Text[250];
+      TempErrorText@1117300012 : Text[250];
+      BalAccName@1117300011 : Text[50];
+      CurrentCustomerVendors@1117300010 : Integer;
+      VATEntryCreated@1117300009 : Boolean;
+      CustPosting@1117300008 : Boolean;
+      VendPosting@1117300007 : Boolean;
+      SalesPostingType@1117300006 : Boolean;
+      PurchPostingType@1117300005 : Boolean;
+      DimText@1117300004 : Text[120];
+      OldDimText@1117300003 : Text[75];
+      ShowDim@1117300002 : Boolean;
+      Continue@1117300001 : Boolean;
+      CurrentICPartner@1117300000 : Code[20];
+      Text000@1117300155 : TextConst 'DEU=%1 kann nicht gefiltert werden, wenn Sie wiederkehrende Buch.-Blätter buchen.;ENU=%1 cannot be filtered when you post recurring journals.;ESP=%1 no se puede filtrar si reservas recurrentes Buch. Hojas.;FRA=%1 ne peut pas être filtré si vous réservez récurrent feuilles Buch..;ITA=%1 non può essere filtrato se si prenota ricorrenti Buch. Foglie.;DES=%1 kann nicht gefiltert werden, wenn Sie wiederkehrende Buch.-Blätter buchen.;DEA=%1 kann nicht gefiltert werden, wenn Sie wiederkehrende Buch.-Blätter buchen.';
+      Text001@1117300154 : TextConst 'DEU=%1 oder %2 muss angegeben werden.;ENU=%1 or %2 must be specified.;ESP=% O %1 2 debe ser especificado.;FRA=% Ou %1 2 doit être spécifiée.;ITA=O %1 %2 deve essere specificato.;DES=%1 oder %2 muss angegeben werden.;DEA=%1 oder %2 muss angegeben werden.';
+      Text002@1117300153 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.;ESP=%1 debe ser especificado.;FRA=%1 doit être spécifié.;ITA=%1 deve essere specificato.;DES=%1 muss angegeben werden.;DEA=%1 muss angegeben werden.';
+      Text003@1117300152 : TextConst 'DEU=%1 + %2 muss %3 sein.;ENU=%1 + %2 must be %3.;ESP=%1 %2 %3 mosto.;FRA=%1 %2 %3 moût.;ITA=%1 %2 %3 mosto.;DES=%1 + %2 muss %3 sein.;DEA=%1 + %2 muss %3 sein.';
+      Text004@1117300151 : TextConst 'DEU=%1 muss " " sein, wenn %2 %3 ist.;ENU=%1 must be " " when %2 is %3.;ESP=%1 debe ser "" cuando %2 %3.;FRA=%1 doit être "" lorsque %2 %3.;ITA=%1 deve essere "" quando %2 %3.;DES=%1 muss " " sein, wenn %2 %3 ist.;DEA=%1 muss " " sein, wenn %2 %3 ist.';
+      Text005@1117300150 : TextConst 'DEU=%1, %2, %3 oder %4 dürfen nicht ausgefüllt sein, wenn %5 %6 ist.;ENU=%1, %2, %3 or %4 must not be completed when %5 is %6.;ESP=%1, %2, %3% o 4 no pueden ser completados si %5 %6.;FRA=%1, 2%, 3% ou 4% ne peuvent pas être remplies si 5 %6%.;ITA=%1, %2, %3% o 4 non può essere effettuata se %5 %6.;DES=%1, %2, %3 oder %4 dürfen nicht ausgefüllt sein, wenn %5 %6 ist.;DEA=%1, %2, %3 oder %4 dürfen nicht ausgefüllt sein, wenn %5 %6 ist.';
+      Text006@1117300149 : TextConst 'DEU=%1 muss ein negatives Vorzeichen haben.;ENU=%1 must be negative.;ESP=%1 debe tener un signo negativo.;FRA=%1 doit avoir un signe négatif.;ITA=%1 deve avere un segno negativo.;DES=%1 muss ein negatives Vorzeichen haben.;DEA=%1 muss ein negatives Vorzeichen haben.';
+      Text007@1117300148 : TextConst 'DEU=%1 muss positiv sein.;ENU=%1 must be positive.;ESP=%1 debe ser positivo.;FRA=%1 doit être positif.;ITA=%1 deve essere positivo.;DES=%1 muss positiv sein.;DEA=%1 muss positiv sein.';
+      Text008@1117300147 : TextConst 'DEU=%1 muss dasselbe Vorzeichen haben wie %2.;ENU=%1 must have the same sign as %2.;ESP=%1 debe tener el mismo signo que %2.;FRA=%1 doit avoir le même signe que %2.;ITA=%1 deve avere lo stesso segno di %2.;DES=%1 muss dasselbe Vorzeichen haben wie %2.;DEA=%1 muss dasselbe Vorzeichen haben wie %2.';
+      Text009@1117300146 : TextConst 'DEU=%1 kann nicht angegeben werden.;ENU=%1 cannot be specified.;ESP=%1 no se puede especificar.;FRA=%1 ne peut pas être spécifié.;ITA=%1 non può essere specificata.;DES=%1 kann nicht angegeben werden.;DEA=%1 kann nicht angegeben werden.';
+      Text010@1117300145 : TextConst 'DEU=%1 muss Ja sein.;ENU=%1 must be Yes.;ESP=%1 debe ser sí.;FRA=%1 doit être Oui.;ITA=1% deve essere sì.;DES=%1 muss Ja sein.;DEA=%1 muss Ja sein.';
+      Text011@1117300144 : TextConst 'DEU=%1 + %2 muss -%3 sein.;ENU=%1 + %2 must be -%3.;ESP=%1 %2 debe ser: - %3.;FRA=%1 %2 doit être: - %3.;ITA=%1 %2 deve essere: - %3.;DES=%1 + %2 muss -%3 sein.;DEA=%1 + %2 muss -%3 sein.';
+      Text012@1117300143 : TextConst 'DEU=%1 muss ein anderes Vorzeichen als %2 haben.;ENU=%1 must have a different sign than %2.;ESP=%1 debe tener un signo diferente que %2.;FRA=%1 doit avoir un signe différent de %2.;ITA=%1 deve avere un segno diverso rispetto a %2.;DES=%1 muss ein anderes Vorzeichen als %2 haben.;DEA=%1 muss ein anderes Vorzeichen als %2 haben.';
+      Text013@1117300142 : TextConst 'DEU=%1 darf nur ein Ultimodatum für Sachposten sein.;ENU=%1 must only be a closing date for G/L entries.;ESP=%1 sólo puede ser una fecha de fin de año para las entradas del libro mayor.;FRA=%1 ne peut être une date de fin d''année pour les entrées du grand livre.;ITA=%1 può essere solo una data di chiusura dell''esercizio per le voci di contabilità generale.;DES=%1 darf nur ein Ultimodatum für Sachposten sein.;DEA=%1 darf nur ein Ultimodatum für Sachposten sein.';
+      Text014@1117300141 : TextConst 'DEU=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your allowed range of posting dates.;ESP=%1 no se encuentra dentro del periodo de reserva aceptada.;FRA=%1 se trouve pas dans la période de réservation acceptée.;ITA=%1 non è entro il periodo di prenotazione accettata.;DES=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;DEA=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.';
+      Text015@1117300140 : TextConst 'DEU=Die Zeilen sind nicht nach dem Buchungsdatum sortiert, da sie nicht in dieser Reihenfolge eingegeben wurden.;ENU=The lines are not listed according to Posting Date because they were not entered in that order.;ESP=Las líneas no se ordenan por la fecha de entrada, ya que no fueron incluidos en dicho orden.;FRA=Les lignes ne sont pas triés par la date d''entrée, car ils ne sont pas entrés dans cet ordre.;ITA=Le linee non sono ordinati per data di entrata, dal momento che non sono state inserite in questo ordine.;DES=Die Zeilen sind nicht nach dem Buchungsdatum sortiert, da sie nicht in dieser Reihenfolge eingegeben wurden.;DEA=Die Zeilen sind nicht nach dem Buchungsdatum sortiert, da sie nicht in dieser Reihenfolge eingegeben wurden.';
+      Text016@1117300139 : TextConst 'DEU=Es besteht eine Lücke in der Nr.-Serie.;ENU=There is a gap in the number series.;ESP=Existe una brecha en la serie de números.;FRA=Il y a une lacune dans la série Numéro.;ITA=C''è un gap Serie numerica.;DES=Es besteht eine Lücke in der Nr.-Serie.;DEA=Es besteht eine Lücke in der Nr.-Serie.';
+      Text017@1117300138 : TextConst 'DEU=%1 oder %2 muss Sach- oder Bankkonto sein.;ENU=%1 or %2 must be G/L Account or Bank Account.;ESP=%1 %2 o la propiedad o cuenta bancaria tiene que ser.;FRA=%1 %2 ou d''un bien ou d''un compte bancaire doit être.;ITA=%1 %2 o proprietà o un conto bancario deve essere.;DES=%1 oder %2 muss Sach- oder Bankkonto sein.;DEA=%1 oder %2 muss Sach- oder Bankkonto sein.';
+      Text018@1117300137 : TextConst 'DEU=%1 muss 0 sein.;ENU=%1 must be 0.;ESP=%1 debe 0.;FRA=%1 0 must.;ITA=%1 mosto 0.;DES=%1 muss 0 sein.;DEA=%1 muss 0 sein.';
+      Text019@1117300136 : TextConst 'DEU=%1 kann nicht angegeben werden, wenn wiederk. Buch.-Blätter verwendet werden.;ENU=%1 cannot be specified when using recurring journals.;ESP=%1 no se puede especificar si Wiederk.;FRA=%1 ne peut pas être spécifié si Wiederk.;ITA=%1 non può essere specificato se Wiederk.;DES=%1 kann nicht angegeben werden, wenn wiederk. Buch.-Blätter verwendet werden.;DEA=%1 kann nicht angegeben werden, wenn wiederk. Buch.-Blätter verwendet werden.';
+      Text020@1117300135 : TextConst 'DEU="%1 darf nicht %2 sein, wenn %3 = %4 ist.";ENU="%1 must not be %2 when %3 = %4.";ESP="%1% no debe ser 2 cuando 3% = %4.";FRA="%1% ne doit pas être 2 lorsque 3% = %4.";ITA="%1% non deve essere 2 quando 3% = %4.";DES="%1 darf nicht %2 sein, wenn %3 = %4 ist.";DEA="%1 darf nicht %2 sein, wenn %3 = %4 ist."';
+      Text021@1117300134 : TextConst 'DEU=Verteilungen können nur in wiederkehrenden Buch.-Blättern verwendet werden.;ENU=Allocations can only be used with recurring journals.;ESP=Distribuciones sólo se pueden utilizar en las hojas recurrentes Buch..;FRA=Les distributions ne peuvent être utilisées dans des feuilles récurrentes Buch..;ITA=Le distribuzioni possono essere utilizzati solo in ricorrenti foglie Buch..;DES=Verteilungen können nur in wiederkehrenden Buch.-Blättern verwendet werden.;DEA=Verteilungen können nur in wiederkehrenden Buch.-Blättern verwendet werden.';
+      Text022@1117300133 : TextConst 'DEU=Bitte %1 in %2 Verteilungszeilen festlegen.;ENU=Please specify %1 in the %2 allocation lines.;ESP=Por favor, %1 a las líneas de %2 de distribución establecidos.;FRA=S''il vous plaît %1 aux lignes de distribution %2 fixés.;ITA=Si prega% da 1 a linee di distribuzione %2 set.;DES=Bitte %1 in %2 Verteilungszeilen festlegen.;DEA=Bitte %1 in %2 Verteilungszeilen festlegen.';
+      Text023@1117300132 : TextConst 'DEU=<Month Text>;ENU=<Month Text>;ESP=<Month Text>;FRA=<Month Text>;ITA=<Month Text>;DES=<Month Text>;DEA=<Month Text>';
+      Text024@1117300131 : TextConst 'DEU=%1 %2 am %3 muss durch eine Leerzeile getrennt werden;ENU=%1 %2 posted on %3, must be separated by an empty line;ESP=%1 %2 están separados por una línea en blanco al %3 mosto;FRA=%1 %2 sont séparés par une ligne vide à 3% must;ITA=%1 %2 sono separati da una riga vuota %3 mosto;DES=%1 %2 am %3 muss durch eine Leerzeile getrennt werden;DEA=%1 %2 am %3 muss durch eine Leerzeile getrennt werden';
+      Text025@1117300130 : TextConst 'DEU=Für %1 %2 stimmt der Saldo um %3 nicht.;ENU=%1 %2 is out of balance by %3.;ESP=%1 %2 %3 al saldo no es correcto.;FRA=%1 %2 %3 à l''équilibre ne va pas.;ITA=%1 %2 %3 per il saldo non è giusto.;DES=Für %1 %2 stimmt der Saldo um %3 nicht.;DEA=Für %1 %2 stimmt der Saldo um %3 nicht.';
+      Text026@1117300129 : TextConst 'DEU=Der Saldo der umgekehrten Buchungen für %1 %2 stimmt um %3 nicht.;ENU=The reversing entries for %1 %2 are out of balance by %3.;ESP=El saldo de las reservas inversa para %1 %2 no es cierto a %3.;FRA=Le solde des réservations inverses pour %1 %2 est faux de %3.;ITA=Il saldo delle prenotazioni inversa per %1 %2 non è vero %3.;DES=Der Saldo der umgekehrten Buchungen für %1 %2 stimmt um %3 nicht.;DEA=Der Saldo der umgekehrten Buchungen für %1 %2 stimmt um %3 nicht.';
+      Text027@1117300128 : TextConst 'DEU=Per %1, stimmt der Saldo der Zeilen um %2 nicht.;ENU=As of %1, the lines are out of balance by %2.;ESP=Por cada %1, el saldo de las filas a %2 no es cierto.;FRA=Par %1, le solde des lignes à %2 pas vrai.;ITA=Per %1, il saldo delle righe al %2 non è vero.;DES=Per %1, stimmt der Saldo der Zeilen um %2 nicht.;DEA=Per %1, stimmt der Saldo der Zeilen um %2 nicht.';
+      Text028@1117300127 : TextConst 'DEU=Per %1 stimmt der Saldo der umgekehrten Buchungen um %2 nicht.;ENU=As of %1, the reversing entries are out of balance by %2.;ESP=Por cada %1 del saldo de las reservas inversa en un %2 no es cierto.;FRA=Par %1 du solde des réservations inverse de %2 pas vrai.;ITA=Per %1 del saldo delle prenotazioni inversione del %2 non è vero.;DES=Per %1 stimmt der Saldo der umgekehrten Buchungen um %2 nicht.;DEA=Per %1 stimmt der Saldo der umgekehrten Buchungen um %2 nicht.';
+      Text029@1117300126 : TextConst 'DEU=Für die Summe der Zeilen stimmt der Saldo um %1 nicht;ENU=The total of the lines is out of balance by %1.;ESP=A la suma de las líneas de la balanza en un %1 no es cierto;FRA=Pour la somme des lignes de la balance de %1 faux;ITA=Per la somma delle linee del bilancio dell''%1 non è vero;DES=Für die Summe der Zeilen stimmt der Saldo um %1 nicht;DEA=Für die Summe der Zeilen stimmt der Saldo um %1 nicht';
+      Text030@1117300125 : TextConst 'DEU=Der Saldo für alle umgekehrten Zeilen stimmt nicht um %1.;ENU=The total of the reversing entries is out of balance by %1.;ESP=El equilibrio de toda la línea inversa no es correcto, %1.;FRA=Le solde pour toute la ligne inverse n''est pas droit, %1.;ITA=Il saldo per tutti la linea inversa non è giusto, %1.;DES=Der Saldo für alle umgekehrten Zeilen stimmt nicht um %1.;DEA=Der Saldo für alle umgekehrten Zeilen stimmt nicht um %1.';
+      Text031@1117300124 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.;ESP=%1 %2 no existe.;FRA=%1 %2 n''existe pas.;ITA=%1 %2 non esiste.;DES=%1 %2 existiert nicht.;DEA=%1 %2 existiert nicht.';
+      Text032@1117300123 : TextConst 'DEU=%1 muss %2 sein für %3 %4.;ENU=%1 must be %2 for %3 %4.;ESP=%1 debe ser de 2% para %3%. 4;FRA=%1 doit être de 2% à %3 %4.;ITA=%1 deve essere 2% per %3%. 4;DES=%1 muss %2 sein für %3 %4.;DEA=%1 muss %2 sein für %3 %4.';
+      Text036@1117300122 : TextConst 'DEU=%1 %2 %3 existiert nicht.;ENU=%1 %2 %3 does not exist.;ESP=no existe %1 %2 %3.;FRA=%1 %2 %3 n''existe pas.;ITA=%1 %2 %3 non esiste.;DES=%1 %2 %3 existiert nicht.;DEA=%1 %2 %3 existiert nicht.';
+      Text037@1117300121 : TextConst 'DEU=%1 muss %2 sein.;ENU=%1 must be %2.;ESP=%1 debe ser %2.;FRA=%1 doit être 2%.;ITA=%1 deve essere %2.;DES=%1 muss %2 sein.;DEA=%1 muss %2 sein.';
+      Text038@1117300120 : TextConst 'DEU=Die Währung %1 kann nicht gefunden werden. Bitte prüfen Sie die Tabelle Währung.;ENU=The currency %1 cannot be found. Please check the currency table.;ESP=La moneda %1 no se puede encontrar.;FRA=Le% de la monnaie 1 ne peut pas être trouvé.;ITA=La moneta %1 non può essere trovato.;DES=Die Währung %1 kann nicht gefunden werden. Bitte prüfen Sie die Tabelle Währung.;DEA=Die Währung %1 kann nicht gefunden werden. Bitte prüfen Sie die Tabelle Währung.';
+      Text039@1117300119 : TextConst 'DEU=Verkauf %1 %2 existiert bereits.;ENU=Sales %1 %2 already exists.;ESP=Ventas %1 %2 ya existe.;FRA=Ventes %1 %2 existe déjà.;ITA=Le vendite %1 %2 esiste già.;DES=Verkauf %1 %2 existiert bereits.;DEA=Verkauf %1 %2 existiert bereits.';
+      Text040@1117300118 : TextConst 'DEU=Einkauf %1 %2 ist schon vorhanden.;ENU=Purchase %1 %2 already exists.;ESP=Compras %1 %2 ya existe.;FRA=Achats %1 %2 existe déjà.;ITA=Shopping %1 %2 esiste già.;DES=Einkauf %1 %2 ist schon vorhanden.;DEA=Einkauf %1 %2 ist schon vorhanden.';
+      Text041@1117300117 : TextConst 'DEU=%1 muss eingegeben werden.;ENU=%1 must be entered.;ESP=1% se debe introducir.;FRA=%1 doit être saisi.;ITA=%1 deve essere inserito.;DES=%1 muss eingegeben werden.;DEA=%1 muss eingegeben werden.';
+      Text042@1117300116 : TextConst 'DEU=%1 darf nicht ausgefüllt sein, wenn %2 anders in %3 und %4 ist.;ENU=%1 must not be filled when %2 is different in %3 and %4.;ESP=%1 no puede ser completada si 2% es diferente en% y 3%. 4;FRA=%1 ne peut pas être remplie si 2% est différente en% et 3%. 4;ITA=%1 non può essere effettuata se 2% è differente in% e 3%. 4;DES=%1 darf nicht ausgefüllt sein, wenn %2 anders in %3 und %4 ist.;DEA=%1 darf nicht ausgefüllt sein, wenn %2 anders in %3 und %4 ist.';
+      Text043@1117300115 : TextConst 'DEU="%1 %2 darf nicht %3 = %4 haben.";ENU="%1 %2 must not have %3 = %4.";ESP="%1 %2 %3 no debe tener% = cuarto";FRA="%1 %2 %3 ne doit pas avoir% = 4";ITA="%1 %2 %3 non deve avere% = 4 °";DES="%1 %2 darf nicht %3 = %4 haben.";DEA="%1 %2 darf nicht %3 = %4 haben."';
+      Text044@1117300114 : TextConst 'DEU=%1 darf nicht in Anl. Buch.-Blattzeilen eingegeben werden.;ENU=%1 must not be specified in fixed asset journal lines.;ESP=%1 no está en SYS.;FRA=%1 se trouve pas dans SYS.;ITA=%1 non è in SYS.;DES=%1 darf nicht in Anl. Buch.-Blattzeilen eingegeben werden.;DEA=%1 darf nicht in Anl. Buch.-Blattzeilen eingegeben werden.';
+      Text045@1117300113 : TextConst 'DEU=%1 muss in den Anl. Buch.-Blattzeilen festgelegt werden.;ENU=%1 must be specified in fixed asset journal lines.;ESP=%1 debe en los Apéndices.;FRA=%1 doit dans les annexes.;ITA=%1 mosto nelle appendici.;DES=%1 muss in den Anl. Buch.-Blattzeilen festgelegt werden.;DEA=%1 muss in den Anl. Buch.-Blattzeilen festgelegt werden.';
+      Text046@1117300112 : TextConst 'DEU=%1 muss sich von %2 unterscheiden.;ENU=%1 must be different than %2.;ESP=%1 debe ser diferente de %2.;FRA=%1 doit être différent de 2%.;ITA=%1 deve essere diverso da %2.;DES=%1 muss sich von %2 unterscheiden.;DEA=%1 muss sich von %2 unterscheiden.';
+      Text047@1117300111 : TextConst 'DEU=%1 und %2 dürfen nicht beide %3 sein.;ENU=%1 and %2 must not both be %3.;ESP=%1 y %2 no pueden ser ambas %3.;FRA=%1% et 2 ne peuvent pas être tous les deux 3%.;ITA=%1 e %2 non possono essere entrambi %3.;DES=%1 und %2 dürfen nicht beide %3 sein.;DEA=%1 und %2 dürfen nicht beide %3 sein.';
+      Text048@1117300110 : TextConst 'DEU="%1 darf nicht festgelegt werden, wenn %2 = %3 ist.";ENU="%1  must not be specified when %2 = %3.";ESP="%1 no se puede definir cuando %2% = 3.";FRA="%1 ne peut pas être défini lorsque %2 %3 =.";ITA="%1 non può essere definita quando %2% = 3.";DES="%1 darf nicht festgelegt werden, wenn %2 = %3 ist.";DEA="%1 darf nicht festgelegt werden, wenn %2 = %3 ist."';
+      Text049@1117300109 : TextConst 'DEU="%1 darf nicht eingegeben werden, wenn %2 = %3 ist.";ENU="%1 must not be specified when %2 = %3.";ESP="%1 no puede ser introducida cuando %2% = 3.";FRA="%1 ne peut pas être entré lorsque %2 %3 =.";ITA="%1 non può essere immesso quando %2% = 3.";DES="%1 darf nicht eingegeben werden, wenn %2 = %3 ist.";DEA="%1 darf nicht eingegeben werden, wenn %2 = %3 ist."';
+      Text050@1117300108 : TextConst 'DEU="darf nicht zusammen mit %1 = %2  angegeben werden.";ENU="must not be specified together with %1 = %2.";ESP="puede no junto con %1% = 2 se dan.";FRA="ne peut pas en même temps que %1% = 2 sont donnés.";ITA="potrebbe non assieme %1% = 2 sono date.";DES="darf nicht zusammen mit %1 = %2  angegeben werden.";DEA="darf nicht zusammen mit %1 = %2  angegeben werden."';
+      Text051@1117300107 : TextConst 'DEU=%1 muss mit %2 identisch sein.;ENU=%1 must be identical to %2.;ESP=%1 debe ser idéntica a %2.;FRA=%1 doit être identique à 2%.;ITA=%1 deve essere identico a %2.;DES=%1 muss mit %2 identisch sein.;DEA=%1 muss mit %2 identisch sein.';
+      Text052@1117300106 : TextConst 'DEU=%1 kann kein Ultimodatum sein.;ENU=%1 cannot be a closing date.;ESP=%1 no puede ser una fecha de finalización.;FRA=%1 ne peut pas être une date de fin.;ITA=%1 non può essere una data di fine.;DES=%1 kann kein Ultimodatum sein.;DEA=%1 kann kein Ultimodatum sein.';
+      Text053@1117300105 : TextConst 'DEU=%1 liegt nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your range of allowed posting dates.;ESP=%1 no está dentro del ejercicio financiero cerrado.;FRA=%1 ne relève pas de la période comptable agréé.;ITA=%1 non è entro il periodo contabile approvato.;DES=%1 liegt nicht innerhalb des zugelassenen Buchungszeitraums.;DEA=%1 liegt nicht innerhalb des zugelassenen Buchungszeitraums.';
+      Text054@1117300104 : TextConst 'DEU=Die Versicherungsintegration ist für %1 %2 nicht aktiv.;ENU=Insurance integration is not activated for %1 %2.;ESP=La integración de seguro no está activo para %1 %2.;FRA=L''intégration d''assurance n''est pas actif %1 %2.;ITA=L''integrazione di assicurazione non è attivo per %1 %2.;DES=Die Versicherungsintegration ist für %1 %2 nicht aktiv.;DEA=Die Versicherungsintegration ist für %1 %2 nicht aktiv.';
+      Text055@1117300103 : TextConst 'DEU=darf nicht angegeben werden, wenn %1 angegeben wurde.;ENU=must not be specified when %1 is specified.;ESP=no debe administrarse si se ha especificado %1.;FRA=ne doit pas être donnée si %1 a été spécifié.;ITA=non deve essere data se %1 è stato specificato.;DES=darf nicht angegeben werden, wenn %1 angegeben wurde.;DEA=darf nicht angegeben werden, wenn %1 angegeben wurde.';
+      Text056@1117300102 : TextConst 'DEU=Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt gebucht werden.;ENU=When G/L integration is not activated, %1 must not be posted in the general journal.;ESP=Si la integración del libro mayor no está activado, no se pueden reservar en %1 diario general.;FRA=Si l''intégration du grand livre n''est pas activé, ne peut être réservé en %1 journal général.;ITA=Se l''integrazione di contabilità generale non è abilitata, non può essere prenotato in %1 rivista generale.;DES=Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt gebucht werden.;DEA=Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt gebucht werden.';
+      Text057@1117300101 : TextConst 'DEU=Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt festgelegt werden.;ENU=When G/L integration is not activated, %1 must not be specified in the general journal.;ESP=Si la integración del libro mayor no está activado, no se puede %1 especificado en el diario general.;FRA=Si l''intégration du grand livre n''est pas activé, ne peut pas être %1 spécifié dans la revue générale.;ITA=Se l''integrazione di contabilità generale non è abilitata, non può essere %1 specificato nella rivista generale.;DES=Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt festgelegt werden.;DEA=Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt festgelegt werden.';
+      Text058@1117300100 : TextConst 'DEU=%1 darf nicht festgelegt werden.;ENU=%1 must not be specified.;ESP=%1 no se puede establecer.;FRA=%1 ne peut pas être réglé.;ITA=%1 non può essere impostato.;DES=%1 darf nicht festgelegt werden.;DEA=%1 darf nicht festgelegt werden.';
+      Text059@1117300099 : TextConst 'DEU=Die Kombination von Debitor und Buchungsart Einkauf ist nicht zulässig.;ENU=The combination of Customer and Gen. Posting Type Purchase is not allowed.;ESP=No se permite la combinación de cliente y tipo de transacciones de compras.;FRA=La combinaison des clients et du centre commercial de type de transaction est pas autorisée.;ITA=La combinazione di clienti e tipo di transazione commerciale non è consentito.;DES=Die Kombination von Debitor und Buchungsart Einkauf ist nicht zulässig.;DEA=Die Kombination von Debitor und Buchungsart Einkauf ist nicht zulässig.';
+      Text060@1117300098 : TextConst 'DEU=Die Kombination von Kreditor und Buchungsart Verkauf ist nicht zulässig.;ENU=The combination of Vendor and Gen. Posting Type Sales is not allowed.;ESP=No se permite la combinación de proveedor y el tipo de transacción de venta.;FRA=La combinaison de fournisseur et la vente de type de transaction est pas autorisée.;ITA=La combinazione di fornitore e tipo di transazione di vendita non è consentita.;DES=Die Kombination von Kreditor und Buchungsart Verkauf ist nicht zulässig.;DEA=Die Kombination von Kreditor und Buchungsart Verkauf ist nicht zulässig.';
+      Text061@1117300097 : TextConst 'DEU=Die Wiederholungsart Ausgleich und umgekehrter Ausgleich kann nur für Verteilungen verwendet werden.;ENU=The Balance and Reversing Balance recurring methods can be used only with Allocations.;ESP=El modo de repetición de equilibrio y compensación inversa sólo se pueden utilizar para las distribuciones.;FRA=L''équilibrage du mode de répétition et de compensation inverse ne peuvent être utilisés pour les distributions.;ITA=Il bilanciamento modalità di ripetizione e la compensazione inversa possono essere utilizzati solo per le distribuzioni.;DES=Die Wiederholungsart Ausgleich und umgekehrter Ausgleich kann nur für Verteilungen verwendet werden.;DEA=Die Wiederholungsart Ausgleich und umgekehrter Ausgleich kann nur für Verteilungen verwendet werden.';
+      Text062@1117300096 : TextConst 'DEU=Der %1 darf nicht 0 sein.;ENU=%1 must not be 0.;ESP=El %1 no podrá 0.;FRA=%1 ne peut pas 0.;ITA=Il %1 non possono 0.;DES=Der %1 darf nicht 0 sein.;DEA=Der %1 darf nicht 0 sein.';
+      Text063@1117300095 : TextConst 'DEU=Beleg,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung;ENU=Document,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund;ESP=Recepción, pago, cuenta, el crédito, el cálculo de intereses, la devolución recordatorio;FRA=La réception, le paiement, la facture, le crédit, le calcul des intérêts, remboursement de rappel;ITA=Ricevuta, pagamento, conto, credito, calcolo degli interessi, il rimborso promemoria;DES=Beleg,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung;DEA=Beleg,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung';
+      Text064@1117300094 : TextConst 'DEU=Die %1 %2 wird bereits in Zeile %3 (%4 %5) verwendet.;ENU=%1 %2 is already used in line %3 (%4 %5).;ESP=El %1 %2% ya se utiliza en la línea 3 ( %4 %5).;FRA=Le %1 %2% est déjà utilisé dans la ligne 3 ( %4 %5).;ITA=Il %1 %2% è già utilizzato nella riga 3 ( %4 %5).;DES=Die %1 %2 wird bereits in Zeile %3 (%4 %5) verwendet.;DEA=Die %1 %2 wird bereits in Zeile %3 (%4 %5) verwendet.';
+      Text065@1117300093 : TextConst 'DEU=%1 darf nicht mit der Art %2 gesperrt sein, wenn die %3 %4 ist.;ENU=%1 must not be blocked with type %2 when %3 is %4;ESP=1% no debe ser bloqueada con el tipo %2 cuando el %3 %4.;FRA=1% ne doit pas être bloqué avec le type %2 lorsque le %3 %4.;ITA=1% non deve essere bloccato con il tipo %2% quando il %3 4.;DES=%1 darf nicht mit der Art %2 gesperrt sein, wenn die %3 %4 ist.;DEA=%1 darf nicht mit der Art %2 gesperrt sein, wenn die %3 %4 ist.';
+      Text066@1117300092 : TextConst 'DEU=Sie können nicht sowohl in %1 als auch in %2 ein Sach- bzw. Bankkonto eingeben.;ENU=You cannot enter G/L Account or Bank Account in both %1 and %2.;ESP=No se puede introducir tanto en %1 %2 y en una cuenta bancaria o de propiedad.;FRA=Vous ne pouvez pas entrer à la fois en %1 %2 et dans une propriété ou d''un compte bancaire.;ITA=Non è possibile immettere sia in %1 %2 e in un conto proprietà o bancario.;DES=Sie können nicht sowohl in %1 als auch in %2 ein Sach- bzw. Bankkonto eingeben.;DEA=Sie können nicht sowohl in %1 als auch in %2 ein Sach- bzw. Bankkonto eingeben.';
+      Text067@1117300091 : TextConst 'DEU=%1 %2 ist verknüpft mit %3 %4.;ENU=%1 %2 is linked to %3 %4.;ESP=%1 %2 %3% está asociado. 4;FRA=%1 %2 %3% est associé. 4;ITA=%1 %2 %3% è associato. 4;DES=%1 %2 ist verknüpft mit %3 %4.;DEA=%1 %2 ist verknüpft mit %3 %4.';
+      Text069@1117300090 : TextConst 'DEU=%1 darf nicht festgelegt werden, wenn %2 %3 ist.;ENU=%1 must not be specified when %2 is %3.;ESP=%1 no se puede definir cuando %2 %3.;FRA=%1 ne peut pas être défini lorsque %2 %3.;ITA=%1 non può essere definita quando %2 %3.;DES=%1 darf nicht festgelegt werden, wenn %2 %3 ist.;DEA=%1 darf nicht festgelegt werden, wenn %2 %3 ist.';
+      Text070@1117300089 : TextConst 'DEU=%1 darf nicht festgelegt werden, wenn der Beleg keine Intercompanytransaktion ist.;ENU=%1 must not be specified when the document is not an intercompany transaction.;ESP=%1 no se puede establecer si el documento no es una transacción entre empresas.;FRA=%1 ne peut être défini que si le document ne constitue pas une transaction intersociétés.;ITA=%1 non può essere impostato se il documento non è una transazione infragruppo.;DES=%1 darf nicht festgelegt werden, wenn der Beleg keine Intercompanytransaktion ist.;DEA=%1 darf nicht festgelegt werden, wenn der Beleg keine Intercompanytransaktion ist.';
+      Text071@1117300088 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.;ESP=%1 %2 no existe.;FRA=%1 %2 n''existe pas.;ITA=%1 %2 non esiste.;DES=%1 %2 existiert nicht.;DEA=%1 %2 existiert nicht.';
+      Text072@1117300087 : TextConst 'DEU=Für %3 %4 darf %1 nicht %2 sein.;ENU=%1 must not be %2 for %3 %4.;ESP=Para %3 %4 %1 no debe ser %2.;FRA=Pour %3 %4 %1 ne doit pas être %2.;ITA=Per %3 %4 %1 non deve essere %2.;DES=Für %3 %4 darf %1 nicht %2 sein.;DEA=Für %3 %4 darf %1 nicht %2 sein.';
+      Text073@1117300086 : TextConst 'DEU=%1 %2 ist bereits vorhanden.;ENU=%1 %2 already exists.;ESP=%1 %2 ya existe.;FRA=%1 %2 existe déjà.;ITA=%1 %2 esiste già.;DES=%1 %2 ist bereits vorhanden.;DEA=%1 %2 ist bereits vorhanden.';
+      GeneralJnlTestCap@1117300085 : TextConst 'DEU=POS Fibu Buch.-Blatt - Test;ENU=POS General Journal - Test;ESP=diario general POS - Prueba;FRA=POS journal général - test;ITA=POS ufficiale generale - Test;DES=POS Fibu Buch.-Blatt - Test;DEA=POS Fibu Buch.-Blatt - Test';
+      PageNoCap@1117300084 : TextConst 'DEU=Seite;ENU=Page;ESP=página;FRA=Page;ITA=pagina;DES=Seite;DEA=Seite';
+      JnlBatchNameCap@1117300083 : TextConst 'DEU=Buch.-Blattname;ENU=Journal Batch;ESP=Nombre lote diario;FRA=Nom feuille;ITA=Nome registro;DES=Buch.-Blattname;DEA=Buch.-Blattname';
+      PostingDateCap@1117300082 : TextConst 'DEU=Buchungsdatum;ENU=Posting Date;ESP=Publicación fecha;FRA=Date comptabilisation;ITA=Data registrazione;DES=Buchungsdatum;DEA=Buchungsdatum';
+      DocumentTypeCap@1117300081 : TextConst 'DEU=Belegart;ENU=Document Type;ESP=Tipo documento;FRA=Type document;ITA=Tipo documento;DES=Belegart;DEA=Belegart';
+      AccountTypeCap@1117300080 : TextConst 'DEU=Kontoart;ENU=Account Type;ESP=Tipo cuenta;FRA=Type compte;ITA=Tipo conto;DES=Kontoart;DEA=Kontoart';
+      AccNameCap@1117300079 : TextConst 'DEU=Name;ENU=Name;ESP=Name;FRA=Name;ITA=Name;DES=Name;DEA=Name';
+      GenPostingTypeCap@1117300078 : TextConst 'DEU=Buchungsart;ENU=Gen. Posting Type;ESP=Tipo publicación general;FRA=Type compta. TVA;ITA=Tipo registrazione di base;DES=Buchungsart;DEA=Buchungsart';
+      GenBusPostingGroupCap@1117300077 : TextConst 'DEU=Geschäftsbuchungsgruppe;ENU=Gen. Bus. Posting Group;ESP=Grupo publicación negocios general;FRA=Groupe comptabilisation commerciale;ITA=Gruppo di registrazione vendite di base;DES=Geschäftsbuchungsgruppe;DEA=Geschäftsbuchungsgruppe';
+      GenProdPostingGroupCap@1117300076 : TextConst 'DEU=Produktbuchungsgruppe;ENU=Gen. Prod. Posting Group;ESP=Grupo publicación producto general;FRA=Groupe compta. marché;ITA=Gruppo di registrazione prodotti di base;DES=Produktbuchungsgruppe;DEA=Produktbuchungsgruppe';
+      AmountLCYCap@1117300075 : TextConst 'DEU=Gesamt (MW);ENU=Total (LCY);ESP=Total (MW);FRA=Total (MW);ITA=Totale (MW);DES=Gesamt (MW);DEA=Gesamt (MW)';
+      DimensionsCap@1117300074 : TextConst 'DEU=Dimensionen;ENU=Dimensions;ESP=dimensiones;FRA=Dimensions;ITA=dimensioni;DES=Dimensionen;DEA=Dimensionen';
+      WarningCap@1117300073 : TextConst 'DEU=Warnung!;ENU=Warning!;ESP=¡Atención!;FRA=Attention!;ITA=Attenzione!;DES=Warnung!;DEA=Warnung!';
+      ReconciliationCap@1117300072 : TextConst 'DEU=Abstimmen;ENU=Reconciliation;ESP=voto;FRA=vote;ITA=voto;DES=Abstimmen;DEA=Abstimmen';
+      NoCap@1117300071 : TextConst 'DEU=Nr.;ENU=No.;ESP=Nº;FRA=Nº;ITA=Num.;DES=Nr.;DEA=Nr.';
+      NameCap@1117300070 : TextConst 'DEU=Name;ENU=Name;ESP=Name;FRA=Name;ITA=Name;DES=Name;DEA=Name';
+      NetChangeinJnlCap@1117300069 : TextConst 'DEU=Bewegung im Buch.-Blatt;ENU=Net Change in Jnl.;ESP=Movimiento en la revista;FRA=Mouvement dans la revue;ITA=Movimento sulla rivista;DES=Bewegung im Buch.-Blatt;DEA=Bewegung im Buch.-Blatt';
+      BalafterPostingCap@1117300068 : TextConst 'DEU=Saldo nach Buchung;ENU=Balance after Posting;ESP=El equilibrio después de la reserva;FRA=Solde après réservation;ITA=Balance dopo la prenotazione;DES=Saldo nach Buchung;DEA=Saldo nach Buchung';
+      GenJournalBatch_GT@1117300156 : Record 232;
+
+    LOCAL PROCEDURE AddError@2(Text@1000 : Text[250]);
+    BEGIN
+      ErrorCounter := ErrorCounter + 1;
+      ErrorText[ErrorCounter] := Text;
+    END;
+
+    LOCAL PROCEDURE CheckBalance@7(POSGenJournalLine_PT@1117300000 : Record 5053340);
+    VAR
+      POSGenJnlLine@1000 : Record 5053340;
+      NextPOSGenJnlLine@1001 : Record 5053340;
+    BEGIN
+        LastLineNo := POSGenJournalLine_PT."Line No.";
+      NextPOSGenJnlLine.RESET;
+      NextPOSGenJnlLine.SETRANGE("Journal Template Name",POSGenJournalLine_PT."Journal Template Name");
+      NextPOSGenJnlLine.SETRANGE("Journal Batch Name",POSGenJournalLine_PT."Journal Batch Name");
+      NextPOSGenJnlLine.SETRANGE("Line No.",POSGenJournalLine_PT."Line No.");
+      NextPOSGenJnlLine.SETRANGE("POS Document No.",POSGenJournalLine_PT."POS Document No.");
+      NextPOSGenJnlLine.SETRANGE("General Journal Doc. No.",POSGenJournalLine_PT."General Journal Doc. No.");
+      NextPOSGenJnlLine.FIND('-');
+      NextPOSGenJnlLine.SETRANGE("Line No.");
+
+
+        IF NextPOSGenJnlLine.NEXT = 0 THEN;
+
+
+        POSGenJnlLine.SETRANGE("Journal Template Name",POSGenJournalLine_PT."Journal Template Name");
+        POSGenJnlLine.SETRANGE("Journal Batch Name",POSGenJournalLine_PT."Journal Batch Name");
+        POSGenJnlLine.SETRANGE("POS Document No.",POSGenJournalLine_PT."POS Document No.");
+        POSGenJnlLine.SETRANGE("General Journal Doc. No.",POSGenJournalLine_PT."General Journal Doc. No.");
+        IF POSGenJnlLine.FINDSET() THEN BEGIN
+          REPEAT
+            WITH POSGenJnlLine DO
+              IF NOT EmptyLine THEN BEGIN
+                DocBalance := DocBalance + "Balance (LCY)";
+
+                DateBalance := DateBalance + "Balance (LCY)";
+                TotalBalance := TotalBalance + "Balance (LCY)";
+                LastDocType := "Document Type";
+                LastDocNo := "POS Document No.";
+                LastDate := "Posting Date";
+                IF TotalBalance = 0 THEN BEGIN
+                  CurrentCustomerVendors := 0;
+                  VATEntryCreated := FALSE;
+                END;
+                VATEntryCreated :=
+                  VATEntryCreated OR
+                  (("Account Type" = "Account Type"::"G/L Account") AND ("Account No." <> '') AND
+                   ("Gen. Posting Type" IN ["Gen. Posting Type"::Purchase,"Gen. Posting Type"::Sale])) OR
+                  (("Bal. Account Type" = "Bal. Account Type"::"G/L Account") AND ("Bal. Account No." <> '') AND
+                   ("Bal. Gen. Posting Type" IN ["Bal. Gen. Posting Type"::Purchase,"Bal. Gen. Posting Type"::Sale]));
+                IF (("Account Type" IN ["Account Type"::Customer,"Account Type"::Vendor]) AND
+                    ("Account No." <> '')) OR
+                   (("Bal. Account Type" IN ["Bal. Account Type"::Customer,"Bal. Account Type"::Vendor]) AND
+                    ("Bal. Account No." <> ''))
+                THEN
+                  CurrentCustomerVendors := CurrentCustomerVendors + 1;
+                IF (CurrentCustomerVendors > 1) AND VATEntryCreated THEN
+                  AddErrorLines(STRSUBSTNO(Text024,"Document Type","General Journal Doc. No.","Posting Date"),LastDocNo);
+              END;
+            UNTIL POSGenJnlLine.NEXT = 0;
+
+
+        WITH NextPOSGenJnlLine DO BEGIN
+          IF (LastDate <> 0D) AND (LastDocNo <> '') AND (("Posting Date" <> LastDate) OR ("Document Type" <> LastDocType) OR
+             ("POS Document No." <> LastDocNo) OR ("Line No." = LastLineNo))
+          THEN BEGIN
+            IF DocBalance <> 0 THEN
+              AddErrorLines(STRSUBSTNO(Text025,SELECTSTR(LastDocType + 1,Text063),LastDocNo,DocBalance),LastDocNo);
+            DocBalance := 0;
+            IF ("Posting Date" <> LastDate) OR ("Document Type" <> LastDocType) OR ("POS Document No." <> LastDocNo) THEN BEGIN
+              CurrentCustomerVendors := 0;
+              VATEntryCreated := FALSE;
+              CustPosting := FALSE;
+              VendPosting := FALSE;
+              SalesPostingType := FALSE;
+              PurchPostingType := FALSE;
+            END;
+          END;
+
+          IF (LastDate <> 0D) AND (("Posting Date" <> LastDate) OR ("Line No." = LastLineNo)) THEN BEGIN
+            IF DateBalance <> 0 THEN
+              AddErrorLines(STRSUBSTNO(Text027,LastDate,DateBalance),LastDocNo);
+            DocBalance := 0;
+            DateBalance := 0;
+          END;
+
+          IF "Line No." = LastLineNo THEN BEGIN
+            IF TotalBalance <> 0 THEN
+              AddErrorLines(STRSUBSTNO(Text029,TotalBalance),LastDocNo);
+            DocBalance := 0;
+            DateBalance := 0;
+            TotalBalance := 0;
+            LastDate := 0D;
+            LastDocType := 0;
+            LastDocNo := '';
+          END;
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE ReconcileGLAccNo@8(GLAccNo@1000 : Code[20];ReconcileAmount@1001 : Decimal);
+    BEGIN
+      IF NOT GLAccNetChange.GET(GLAccNo) THEN BEGIN
+        GLAcc.GET(GLAccNo);
+        GLAcc.CALCFIELDS("Balance at Date");
+        GLAccNetChange.INIT;
+        GLAccNetChange."No." := GLAcc."No.";
+        GLAccNetChange.Name := GLAcc.Name;
+        GLAccNetChange."Balance after Posting" := GLAcc."Balance at Date";
+        GLAccNetChange.INSERT;
+      END;
+      GLAccNetChange."Net Change in Jnl." := GLAccNetChange."Net Change in Jnl." + ReconcileAmount;
+      GLAccNetChange."Balance after Posting" := GLAccNetChange."Balance after Posting" + ReconcileAmount;
+      GLAccNetChange.MODIFY;
+    END;
+
+    LOCAL PROCEDURE CheckGLAcc@4(VAR POSGenJnlLine@1000 : Record 5053340;VAR AccName@1001 : Text[50]);
+    BEGIN
+      WITH POSGenJnlLine DO
+        IF NOT GLAcc.GET("Account No.") THEN
+          AddErrorLine(
+            STRSUBSTNO(
+              Text031,
+              GLAcc.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+        ELSE BEGIN
+          AccName := GLAcc.Name;
+
+          IF GLAcc.Blocked THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text032,
+                GLAcc.FIELDCAPTION(Blocked),FALSE,GLAcc.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          IF GLAcc."Account Type" <> GLAcc."Account Type"::Posting THEN BEGIN
+            GLAcc."Account Type" := GLAcc."Account Type"::Posting;
+            AddErrorLine(
+              STRSUBSTNO(
+                Text032,
+                GLAcc.FIELDCAPTION("Account Type"),GLAcc."Account Type",GLAcc.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          END;
+          IF NOT "System-Created Entry" THEN
+            IF "Posting Date" = NORMALDATE("Posting Date") THEN
+              IF NOT GLAcc."Direct Posting" THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    Text032,
+                    GLAcc.FIELDCAPTION("Direct Posting"),TRUE,GLAcc.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+          IF "Gen. Posting Type" > 0 THEN BEGIN
+            CASE "Gen. Posting Type" OF
+              "Gen. Posting Type"::Sale:
+                SalesPostingType := TRUE;
+              "Gen. Posting Type"::Purchase:
+                PurchPostingType := TRUE;
+            END;
+            TestPostingType;
+
+            IF NOT VATPostingSetup.GET("VAT Bus. Posting Group","VAT Prod. Posting Group") THEN
+              AddErrorLine(
+                STRSUBSTNO(
+                  Text036,
+                  VATPostingSetup.TABLECAPTION,"VAT Bus. Posting Group","VAT Prod. Posting Group"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+            ELSE
+              IF "VAT Calculation Type" <> VATPostingSetup."VAT Calculation Type" THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    Text037,
+                    FIELDCAPTION("VAT Calculation Type"),VATPostingSetup."VAT Calculation Type"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+          END;
+
+          IF GLAcc."Reconciliation Account" THEN
+            ReconcileGLAccNo("Account No.",ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
+        END;
+    END;
+
+    LOCAL PROCEDURE CheckCust@9(VAR POSGenJnlLine@1000 : Record 5053340;VAR AccName@1001 : Text[50]);
+    BEGIN
+      WITH POSGenJnlLine DO
+        IF NOT Cust.GET("Account No.") THEN
+          AddErrorLine(
+            STRSUBSTNO(
+              Text031,
+              Cust.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+        ELSE BEGIN
+          AccName := Cust.Name;
+          IF ((Cust.Blocked = Cust.Blocked::All) OR
+              ((Cust.Blocked IN [Cust.Blocked::Invoice,Cust.Blocked::Ship]) AND
+               ("Document Type" IN ["Document Type"::Invoice,"Document Type"::" "]))
+              )
+          THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text065,
+                "Account Type",Cust.Blocked,FIELDCAPTION("Document Type"),"Document Type"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          IF "Currency Code" <> '' THEN
+            IF NOT Currency.GET("Currency Code") THEN
+              AddErrorLine(
+                STRSUBSTNO(
+                  Text038,
+                  "Currency Code"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          IF (Cust."IC Partner Code" <> '') AND (GenJnlTemplate.Type = GenJnlTemplate.Type::Intercompany) THEN
+            IF ICPartner.GET(Cust."IC Partner Code") THEN BEGIN
+              IF ICPartner.Blocked THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    '%1 %2',
+                    STRSUBSTNO(
+                      Text067,
+                      Cust.TABLECAPTION,"Account No.",ICPartner.TABLECAPTION,"IC Partner Code"),
+                    STRSUBSTNO(
+                      Text032,
+                      ICPartner.FIELDCAPTION(Blocked),FALSE,ICPartner.TABLECAPTION,Cust."IC Partner Code")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+            END ELSE
+              AddErrorLine(
+                STRSUBSTNO(
+                  '%1 %2',
+                  STRSUBSTNO(
+                    Text067,
+                    Cust.TABLECAPTION,"Account No.",ICPartner.TABLECAPTION,Cust."IC Partner Code"),
+                  STRSUBSTNO(
+                    Text031,
+                    ICPartner.TABLECAPTION,Cust."IC Partner Code")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          CustPosting := TRUE;
+          TestPostingType;
+
+          IF "Recurring Method" = 0 THEN
+            IF "Document Type" IN
+               ["Document Type"::Invoice,"Document Type"::"Credit Memo",
+                "Document Type"::"Finance Charge Memo","Document Type"::Reminder]
+            THEN BEGIN
+              OldCustLedgEntry.RESET;
+              OldCustLedgEntry.SETCURRENTKEY("Document No.");
+              OldCustLedgEntry.SETRANGE("Document Type","Document Type");
+              OldCustLedgEntry.SETRANGE("Document No.","General Journal Doc. No.");
+              IF OldCustLedgEntry.FINDFIRST THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    Text039,"Document Type","General Journal Doc. No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+              IF SalesSetup."Ext. Doc. No. Mandatory" OR
+                 ("External Document No." <> '')
+              THEN BEGIN
+                IF "External Document No." = '' THEN
+                  AddErrorLine(
+                    STRSUBSTNO(
+                      Text041,FIELDCAPTION("External Document No.")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+                OldCustLedgEntry.RESET;
+                OldCustLedgEntry.SETCURRENTKEY("External Document No.");
+                OldCustLedgEntry.SETRANGE("Document Type","Document Type");
+                OldCustLedgEntry.SETRANGE("Customer No.","Account No.");
+                OldCustLedgEntry.SETRANGE("External Document No.","External Document No.");
+                IF OldCustLedgEntry.FINDFIRST THEN
+                  AddErrorLine(
+                    STRSUBSTNO(
+                      Text039,
+                      "Document Type","External Document No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+                CheckAgainstPrevLines(POSGenJnlLine);
+              END;
+            END;
+        END;
+    END;
+
+    LOCAL PROCEDURE CheckVend@10(VAR POSGenJnlLine@1000 : Record 5053340;VAR AccName@1001 : Text[50]);
+    BEGIN
+      WITH POSGenJnlLine DO
+        IF NOT Vend.GET("Account No.") THEN
+          AddErrorLine(
+            STRSUBSTNO(
+              Text031,
+              Vend.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+        ELSE BEGIN
+          AccName := Vend.Name;
+
+          IF ((Vend.Blocked = Vend.Blocked::All) OR
+              ((Vend.Blocked = Vend.Blocked::Payment) AND ("Document Type" = "Document Type"::Payment))
+              )
+          THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text065,
+                "Account Type",Vend.Blocked,FIELDCAPTION("Document Type"),"Document Type"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          IF "Currency Code" <> '' THEN
+            IF NOT Currency.GET("Currency Code") THEN
+              AddErrorLine(
+                STRSUBSTNO(
+                  Text038,
+                  "Currency Code"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+          IF (Vend."IC Partner Code" <> '') AND (GenJnlTemplate.Type = GenJnlTemplate.Type::Intercompany) THEN
+            IF ICPartner.GET(Vend."IC Partner Code") THEN BEGIN
+              IF ICPartner.Blocked THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    '%1 %2',
+                    STRSUBSTNO(
+                      Text067,
+                      Vend.TABLECAPTION,"Account No.",ICPartner.TABLECAPTION,Vend."IC Partner Code"),
+                    STRSUBSTNO(
+                      Text032,
+                      ICPartner.FIELDCAPTION(Blocked),FALSE,ICPartner.TABLECAPTION,Vend."IC Partner Code")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+            END ELSE
+              AddErrorLine(
+                STRSUBSTNO(
+                  '%1 %2',
+                  STRSUBSTNO(
+                    Text067,
+                    Vend.TABLECAPTION,"Account No.",ICPartner.TABLECAPTION,"IC Partner Code"),
+                  STRSUBSTNO(
+                    Text031,
+                    ICPartner.TABLECAPTION,Vend."IC Partner Code")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          VendPosting := TRUE;
+          TestPostingType;
+
+          IF "Recurring Method" = 0 THEN
+            IF "Document Type" IN
+               ["Document Type"::Invoice,"Document Type"::"Credit Memo",
+                "Document Type"::"Finance Charge Memo","Document Type"::Reminder]
+            THEN BEGIN
+              OldVendLedgEntry.RESET;
+              OldVendLedgEntry.SETCURRENTKEY("Document No.");
+              OldVendLedgEntry.SETRANGE("Document Type","Document Type");
+              OldVendLedgEntry.SETRANGE("Document No.","General Journal Doc. No.");
+              IF OldVendLedgEntry.FINDFIRST THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    Text040,
+                    "Document Type","General Journal Doc. No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+              IF PurchSetup."Ext. Doc. No. Mandatory" OR
+                 ("External Document No." <> '')
+              THEN BEGIN
+                IF "External Document No." = '' THEN
+                  AddErrorLine(
+                    STRSUBSTNO(
+                      Text041,FIELDCAPTION("External Document No.")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+                OldVendLedgEntry.RESET;
+                OldVendLedgEntry.SETCURRENTKEY("External Document No.");
+                OldVendLedgEntry.SETRANGE("Document Type","Document Type");
+                OldVendLedgEntry.SETRANGE("Vendor No.","Account No.");
+                OldVendLedgEntry.SETRANGE("External Document No.","External Document No.");
+                IF OldVendLedgEntry.FINDFIRST THEN
+                  AddErrorLine(
+                    STRSUBSTNO(
+                      Text040,
+                      "Document Type","External Document No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+                CheckAgainstPrevLines(POSGenJnlLine);
+              END;
+            END;
+        END;
+    END;
+
+    LOCAL PROCEDURE CheckBankAcc@11(VAR POSGenJnlLine@1000 : Record 5053340;VAR AccName@1001 : Text[50]);
+    BEGIN
+      WITH POSGenJnlLine DO
+        IF NOT BankAcc.GET("Account No.") THEN
+          AddErrorLine(
+            STRSUBSTNO(
+              Text031,
+              BankAcc.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+        ELSE BEGIN
+          AccName := BankAcc.Name;
+
+          IF BankAcc.Blocked THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text032,
+                BankAcc.FIELDCAPTION(Blocked),FALSE,BankAcc.TABLECAPTION,"Account No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+          IF ("Currency Code" <> BankAcc."Currency Code") AND (BankAcc."Currency Code" <> '') THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text037,
+                FIELDCAPTION("Currency Code"),BankAcc."Currency Code"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+          IF "Currency Code" <> '' THEN
+            IF NOT Currency.GET("Currency Code") THEN
+              AddErrorLine(
+                STRSUBSTNO(
+                  Text038,
+                  "Currency Code"),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+          IF "Bank Payment Type" <> 0 THEN
+            IF ("Bank Payment Type" = "Bank Payment Type"::"Computer Check") AND (Amount < 0) THEN
+              IF BankAcc."Currency Code" <> "Currency Code" THEN
+                AddErrorLine(
+                  STRSUBSTNO(
+                    Text042,
+                    FIELDCAPTION("Bank Payment Type"),FIELDCAPTION("Currency Code"),
+                    TABLECAPTION,BankAcc.TABLECAPTION),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+          IF BankAccPostingGr.GET(BankAcc."Bank Acc. Posting Group") THEN
+            IF BankAccPostingGr."G/L Bank Account No." <> '' THEN
+              ReconcileGLAccNo(
+                BankAccPostingGr."G/L Bank Account No.",
+                ROUND("Amount (LCY)" / (1 + "VAT %" / 100)));
+        END;
+    END;
+
+    PROCEDURE TestPostingType@15();
+    BEGIN
+      CASE TRUE OF
+        CustPosting AND PurchPostingType:
+          AddError(Text059);
+        VendPosting AND SalesPostingType:
+          AddError(Text060);
+      END;
+    END;
+
+    LOCAL PROCEDURE WarningIfNegativeAmt@3(POSGenJnlLine@1000 : Record 5053340);
+    BEGIN
+      IF (POSGenJnlLine.Amount < 0) AND NOT AmountError THEN BEGIN
+        AmountError := TRUE;
+        AddErrorLine(STRSUBSTNO(Text007,POSGenJnlLine.FIELDCAPTION(Amount)),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE WarningIfPositiveAmt@16(POSGenJnlLine@1000 : Record 5053340);
+    BEGIN
+      IF (POSGenJnlLine.Amount > 0) AND NOT AmountError THEN BEGIN
+        AmountError := TRUE;
+        AddErrorLine(STRSUBSTNO(Text006,POSGenJnlLine.FIELDCAPTION(Amount)),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE WarningIfZeroAmt@22(POSGenJnlLine@1000 : Record 5053340);
+    BEGIN
+      IF (POSGenJnlLine.Amount = 0) AND NOT AmountError THEN BEGIN
+        AmountError := TRUE;
+        AddErrorLine(STRSUBSTNO(Text002,POSGenJnlLine.FIELDCAPTION(Amount)),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE WarningIfNonZeroAmt@24(POSGenJnlLine@1000 : Record 5053340);
+    BEGIN
+      IF (POSGenJnlLine.Amount <> 0) AND NOT AmountError THEN BEGIN
+        AmountError := TRUE;
+        AddErrorLine(STRSUBSTNO(Text062,POSGenJnlLine.FIELDCAPTION(Amount)),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckAgainstPrevLines@20(POSGenJnlLine@1000 : Record 5053340);
+    VAR
+      i@1001 : Integer;
+      AccType@1002 : Integer;
+      AccNo@1003 : Code[20];
+      ErrorFound@1004 : Boolean;
+    BEGIN
+      IF (POSGenJnlLine."External Document No." = '') OR
+         NOT (POSGenJnlLine."Account Type" IN
+              [POSGenJnlLine."Account Type"::Customer,POSGenJnlLine."Account Type"::Vendor]) AND
+         NOT (POSGenJnlLine."Bal. Account Type" IN
+              [POSGenJnlLine."Bal. Account Type"::Customer,POSGenJnlLine."Bal. Account Type"::Vendor])
+      THEN
+        EXIT;
+
+      IF POSGenJnlLine."Account Type" IN [POSGenJnlLine."Account Type"::Customer,POSGenJnlLine."Account Type"::Vendor] THEN BEGIN
+        AccType := POSGenJnlLine."Account Type";
+        AccNo := POSGenJnlLine."Account No.";
+      END ELSE BEGIN
+        AccType := POSGenJnlLine."Bal. Account Type";
+        AccNo := POSGenJnlLine."Bal. Account No.";
+      END;
+
+      TempPOSGenJnlLine.RESET;
+      TempPOSGenJnlLine.SETRANGE("External Document No.",POSGenJnlLine."External Document No.");
+
+      WHILE (i < 2) AND NOT ErrorFound DO BEGIN
+        i := i + 1;
+        IF i = 1 THEN BEGIN
+          TempPOSGenJnlLine.SETRANGE("Account Type",AccType);
+          TempPOSGenJnlLine.SETRANGE("Account No.",AccNo);
+          TempPOSGenJnlLine.SETRANGE("Bal. Account Type");
+          TempPOSGenJnlLine.SETRANGE("Bal. Account No.");
+        END ELSE BEGIN
+          TempPOSGenJnlLine.SETRANGE("Account Type");
+          TempPOSGenJnlLine.SETRANGE("Account No.");
+          TempPOSGenJnlLine.SETRANGE("Bal. Account Type",AccType);
+          TempPOSGenJnlLine.SETRANGE("Bal. Account No.",AccNo);
+        END;
+        IF TempPOSGenJnlLine.FINDFIRST THEN BEGIN
+          ErrorFound := TRUE;
+          AddErrorLine(
+            STRSUBSTNO(
+              Text064,POSGenJnlLine.FIELDCAPTION("External Document No."),POSGenJnlLine."External Document No.",
+              TempPOSGenJnlLine."Line No.",POSGenJnlLine.FIELDCAPTION("General Journal Doc. No."),TempPOSGenJnlLine."General Journal Doc. No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+        END;
+      END;
+
+      TempPOSGenJnlLine.RESET;
+      TempPOSGenJnlLine := POSGenJnlLine;
+      IF TempPOSGenJnlLine.INSERT THEN;
+    END;
+
+    PROCEDURE TestJobFields@18(VAR POSGenJnlLine@1000 : Record 5053340);
+    VAR
+      Job@1001 : Record 167;
+      JT@1002 : Record 1001;
+    BEGIN
+      WITH POSGenJnlLine DO BEGIN
+        IF ("Job No." = '') OR ("Account Type" <> "Account Type"::"G/L Account") THEN
+          EXIT;
+        IF NOT Job.GET("Job No.") THEN
+          AddError(STRSUBSTNO(Text071,Job.TABLECAPTION,"Job No."))
+        ELSE
+          IF Job.Blocked > Job.Blocked::" " THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text072,Job.FIELDCAPTION(Blocked),Job.Blocked,Job.TABLECAPTION,"Job No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+
+        IF "Job Task No." = '' THEN
+          AddErrorLine(STRSUBSTNO(Text002,FIELDCAPTION("Job Task No.")),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+        ELSE
+          IF NOT JT.GET("Job No.","Job Task No.") THEN
+           AddErrorLine(STRSUBSTNO(Text071,JT.TABLECAPTION,"Job Task No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.")
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckFADocNo@19(POSGenJnlLine@1002 : Record 5053340);
+    VAR
+      DeprBook@1005 : Record 5611;
+      FAJnlLine@1003 : Record 5621;
+      OldFALedgEntry@1001 : Record 5601;
+      OldMaintenanceLedgEntry@1000 : Record 5625;
+      FANo@1004 : Code[20];
+    BEGIN
+      WITH POSGenJnlLine DO BEGIN
+        IF "Account Type" = "Account Type"::"Fixed Asset" THEN
+          FANo := "Account No.";
+        IF "Bal. Account Type" = "Bal. Account Type"::"Fixed Asset" THEN
+          FANo := "Bal. Account No.";
+        IF (FANo = '') OR
+           ("FA Posting Type" = "FA Posting Type"::" ") OR
+           ("Depreciation Book Code" = '') OR
+           ("POS Document No." = '')
+        THEN
+          EXIT;
+        IF NOT DeprBook.GET("Depreciation Book Code") THEN
+          EXIT;
+        IF DeprBook."Allow Identical Document No." THEN
+          EXIT;
+
+        FAJnlLine."FA Posting Type" := "FA Posting Type" - 1;
+        IF "FA Posting Type" <> "FA Posting Type"::Maintenance THEN BEGIN
+          OldFALedgEntry.SETCURRENTKEY(
+            "FA No.","Depreciation Book Code","FA Posting Category","FA Posting Type","Document No.");
+          OldFALedgEntry.SETRANGE("FA No.",FANo);
+          OldFALedgEntry.SETRANGE("Depreciation Book Code","Depreciation Book Code");
+          OldFALedgEntry.SETRANGE("FA Posting Category",OldFALedgEntry."FA Posting Category"::" ");
+          OldFALedgEntry.SETRANGE("FA Posting Type",FAJnlLine.ConvertToLedgEntry(FAJnlLine));
+          OldFALedgEntry.SETRANGE("Document No.","POS Document No.");
+          IF OldFALedgEntry.FINDFIRST THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text073,
+                FIELDCAPTION("POS Document No."),"POS Document No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+        END ELSE BEGIN
+          OldMaintenanceLedgEntry.SETCURRENTKEY(
+            "FA No.","Depreciation Book Code","Document No.");
+          OldMaintenanceLedgEntry.SETRANGE("FA No.",FANo);
+          OldMaintenanceLedgEntry.SETRANGE("Depreciation Book Code","Depreciation Book Code");
+          OldMaintenanceLedgEntry.SETRANGE("Document No.","POS Document No.");
+          IF OldMaintenanceLedgEntry.FINDFIRST THEN
+            AddErrorLine(
+              STRSUBSTNO(
+                Text073,
+                FIELDCAPTION("POS Document No."),"POS Document No."),POSGenJnlLine."POS Document No.",POSGenJnlLine."Line No.");
+        END;
+      END;
+    END;
+
+    PROCEDURE InitializeRequest@21(NewShowDim@1000 : Boolean);
+    BEGIN
+      ShowDim := NewShowDim;
+    END;
+
+    PROCEDURE ExcchGLAccJournalLine@1117300000(VAR POSGenJnlLine@1117300000 : Record 5053340);
+    VAR
+      POSGenJnlLine2@1117300001 : Record 5053340;
+    BEGIN
+      POSGenJnlLine2 := POSGenJnlLine;
+      POSGenJnlLine."Account Type" := POSGenJnlLine2."Bal. Account Type";
+      POSGenJnlLine."Account No." := POSGenJnlLine2."Bal. Account No.";
+      POSGenJnlLine."VAT %" := POSGenJnlLine2."Bal. VAT %";
+      POSGenJnlLine."VAT Amount" := POSGenJnlLine2."Bal. VAT Amount";
+      POSGenJnlLine."VAT Amount (LCY)" := POSGenJnlLine2."Bal. VAT Amount (LCY)";
+      POSGenJnlLine."VAT Difference" := POSGenJnlLine2."Bal. VAT Difference";
+      POSGenJnlLine."Gen. Posting Type" := POSGenJnlLine2."Bal. Gen. Posting Type";
+      POSGenJnlLine."Gen. Bus. Posting Group" := POSGenJnlLine2."Bal. Gen. Bus. Posting Group";
+      POSGenJnlLine."Gen. Prod. Posting Group" := POSGenJnlLine2."Bal. Gen. Prod. Posting Group";
+      POSGenJnlLine."VAT Bus. Posting Group" := POSGenJnlLine2."Bal. VAT Bus. Posting Group";
+      POSGenJnlLine."VAT Prod. Posting Group" := POSGenJnlLine2."Bal. VAT Prod. Posting Group";
+      POSGenJnlLine."VAT Calculation Type" := POSGenJnlLine2."Bal. VAT Calculation Type";
+      POSGenJnlLine."VAT Base Amount" := POSGenJnlLine2."Bal. VAT Base Amount";
+      POSGenJnlLine."VAT Base Amount (LCY)" := POSGenJnlLine2."Bal. VAT Base Amount (LCY)";
+      POSGenJnlLine."Tax Area Code" := POSGenJnlLine2."Bal. Tax Area Code";
+      POSGenJnlLine."Tax Liable" := POSGenJnlLine2."Bal. Tax Liable";
+      POSGenJnlLine."Tax Group Code" := POSGenJnlLine2."Bal. Tax Group Code";
+      POSGenJnlLine."Use Tax" := POSGenJnlLine2."Bal. Use Tax";
+
+      POSGenJnlLine."Bal. Account Type" := POSGenJnlLine2."Account Type";
+      POSGenJnlLine."Bal. Account No." := POSGenJnlLine2."Account No.";
+      POSGenJnlLine."Bal. VAT %" := POSGenJnlLine2."VAT %";
+      POSGenJnlLine."Bal. VAT Amount" := POSGenJnlLine2."VAT Amount";
+      POSGenJnlLine."Bal. VAT Amount (LCY)" := POSGenJnlLine2."VAT Amount (LCY)";
+      POSGenJnlLine."Bal. VAT Difference" := POSGenJnlLine2."VAT Difference";
+      POSGenJnlLine."Bal. Gen. Posting Type" := POSGenJnlLine2."Gen. Posting Type";
+      POSGenJnlLine."Bal. Gen. Bus. Posting Group" := POSGenJnlLine2."Gen. Bus. Posting Group";
+      POSGenJnlLine."Bal. Gen. Prod. Posting Group" := POSGenJnlLine2."Gen. Prod. Posting Group";
+      POSGenJnlLine."Bal. VAT Bus. Posting Group" := POSGenJnlLine2."VAT Bus. Posting Group";
+      POSGenJnlLine."Bal. VAT Prod. Posting Group" := POSGenJnlLine2."VAT Prod. Posting Group";
+      POSGenJnlLine."Bal. VAT Calculation Type" := POSGenJnlLine2."VAT Calculation Type";
+      POSGenJnlLine."Bal. VAT Base Amount" := POSGenJnlLine2."VAT Base Amount";
+      POSGenJnlLine."Bal. VAT Base Amount (LCY)" := POSGenJnlLine2."VAT Base Amount (LCY)";
+      POSGenJnlLine."Bal. Tax Area Code" := POSGenJnlLine2."Tax Area Code";
+      POSGenJnlLine."Bal. Tax Liable" := POSGenJnlLine2."Tax Liable";
+      POSGenJnlLine."Bal. Tax Group Code" := POSGenJnlLine2."Tax Group Code";
+      POSGenJnlLine."Bal. Use Tax" := POSGenJnlLine2."Use Tax";
+
+      POSGenJnlLine.Amount := -POSGenJnlLine2.Amount;
+      POSGenJnlLine."Debit Amount" := POSGenJnlLine2."Credit Amount";
+      POSGenJnlLine."Credit Amount" := POSGenJnlLine2."Debit Amount";
+      POSGenJnlLine."Amount (LCY)" := -POSGenJnlLine2."Amount (LCY)";
+      POSGenJnlLine."Balance (LCY)" := -POSGenJnlLine2."Balance (LCY)";
+      IF (POSGenJnlLine."Currency Code" <> '') AND NOT POSGenJnlLine."System-Created Entry" THEN BEGIN
+        POSGenJnlLine."Source Currency Amount" := POSGenJnlLine.Amount;
+        POSGenJnlLine."Source Curr. VAT Base Amount" := POSGenJnlLine."VAT Base Amount";
+        POSGenJnlLine."Source Curr. VAT Amount" := POSGenJnlLine."VAT Amount";
+      END;
+    END;
+
+    PROCEDURE AddErrorLine@1117300002(Text@1000 : Text[250];DocNo@1117300000 : Code[20];LineNo@1117300001 : Integer);
+    VAR
+      POSGenJnlErrorText_LT@1117300002 : Record 5053347;
+    BEGIN
+      IF NOT POSGenJnlErrorText_LT.GET(DocNo,LineNo,Text) THEN BEGIN
+        POSGenJnlErrorText_LT.INIT;
+        POSGenJnlErrorText_LT."Error Text" := Text;
+        POSGenJnlErrorText_LT."POS Document No." := DocNo;
+        POSGenJnlErrorText_LT."Line No." := LineNo;
+        POSGenJnlErrorText_LT.INSERT(TRUE);
+
+      END;
+    END;
+
+    PROCEDURE AddErrorLines@1117300003(Text@1000 : Text[250];DocNo@1117300000 : Code[20]);
+    VAR
+      POSGenJnlErrorText_LT@1117300001 : Record 5053347;
+    BEGIN
+      IF NOT POSGenJnlErrorText_LT.GET(DocNo,0,Text) THEN BEGIN
+        POSGenJnlErrorText_LT.INIT;
+        POSGenJnlErrorText_LT."Error Text" := Text;
+        POSGenJnlErrorText_LT."POS Document No." := DocNo;
+        POSGenJnlErrorText_LT."Line No." := 0;
+        POSGenJnlErrorText_LT.INSERT(TRUE);
+
+      END;
+    END;
+
+    PROCEDURE DeleteErrorLines@1117300001(VAR POSImportJournalonlinePOS_PT@1117300000 : Record 5053308);
+    VAR
+      POSGenJnlErrorText_LT@1117300001 : Record 5053347;
+    BEGIN
+      POSGenJnlErrorText_LT.RESET;
+      POSGenJnlErrorText_LT.SETRANGE("POS Document No.",POSImportJournalonlinePOS_PT."POS Document No.");
+      POSGenJnlErrorText_LT.DELETEALL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

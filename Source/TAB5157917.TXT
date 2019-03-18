@@ -1,0 +1,311 @@
+﻿OBJECT Table 5157917 Pmt. Transaction Schema
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.07.17;
+    Time=12:00:00;
+    Version List=OPP10.00.04;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               VALIDATE("Ben. Bank Account required");
+               VALIDATE("Ord. Bank Account required");
+               VALIDATE("Verify Clearing System Code");
+               VALIDATE("Clearing System Member Schema");
+               VALIDATE("Pmt. Transact. SvcLvl required");
+             END;
+
+    CaptionML=[DEU=Zahlungsschema Transaktion;
+               ENU=Pmt. Transaction Schema];
+    LookupPageID=Page5157932;
+    DrillDownPageID=Page5157932;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Payment Type Code   ;Code10        ;TableRelation="Payment Type Code";
+                                                   CaptionML=[DEU=Zahlungsartencode;
+                                                              ENU=Payment Type Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Country/Region Code Ben. Bank;Code10;
+                                                   TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode begünst. Bank;
+                                                              ENU=Country/Region Code Ben. Bank];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Ben. BIC/SWIFT Code/Branch No.;Code20;
+                                                   CaptionML=[DEU=BIC / SWIFT/ BLZ begnst. Bank;
+                                                              ENU=Ben. Bank BIC/SWIFT/Branch No.] }
+    { 5   ;   ;Country/Region Code Ord. Bank;Code10;
+                                                   TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode beauftr. Bank;
+                                                              ENU=Country/Region Code Ord. Bank];
+                                                   NotBlank=Yes }
+    { 10  ;   ;Ben. Bank Code required;Option     ;CaptionML=[DEU=Bankcode begünst. Bank notw.;
+                                                              ENU=Ben. Bank Code required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 20  ;   ;Content Ben. Bank Code;Option      ;CaptionML=[DEU=Inhalt Bankcode begünst. Bank;
+                                                              ENU=Content Ben. Bank Code];
+                                                   OptionCaptionML=[DEU=" ,BLZ,SWIFT/BIC Code,SWIFT/BIC wenn nicht leer";
+                                                                    ENU=" ,Bank Branch Code,SWIFT/BIC Code,SWIFT/BIC if not empty"];
+                                                   OptionString=[ ,Bank Branch Code,SWIFT/BIC Code,SWIFT/BIC if not empty] }
+    { 22  ;   ;Transfer Postal Address;Option     ;CaptionML=[DEU=Postanschrift übertragen;
+                                                              ENU=Transfer Postal Address];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 25  ;   ;Ben. BIC mandatory  ;Option        ;CaptionML=[DEU=BIC für begünst. Bank Pflicht;
+                                                              ENU=Ben. Bank BIC mandatory];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 30  ;   ;Ben. Bank Account required;Option  ;OnValidate=BEGIN
+                                                                IF IsISOPayment THEN
+                                                                  IF "Ben. Bank Account required" = "Ben. Bank Account required"::No THEN
+                                                                    FIELDERROR("Ben. Bank Account required",MustNotBeNoForISOErr);
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  VALIDATE("Content Ben. Account No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bankkonto begünst. Bank notw.;
+                                                              ENU=Ben. Bank Account required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 40  ;   ;Content Ben. Account No.;Option    ;OnValidate=BEGIN
+                                                                IF "Content Ben. Account No." <> "Content Ben. Account No."::" " THEN
+                                                                  IF "Ben. Bank Account required" = "Ben. Bank Account required"::No THEN
+                                                                    FIELDERROR("Ben. Bank Account required",STRSUBSTNO(OtherFieldMustNotBeNoErr,
+                                                                      FIELDCAPTION("Content Ben. Account No."),"Content Ben. Account No."));
+                                                              END;
+
+                                                   CaptionML=[DEU=Inhalt Bankkonto begünst. Bank;
+                                                              ENU=Content Ben. Account No.];
+                                                   OptionCaptionML=[DEU=" ,Bankkontonr. (BBAN),IBAN,IBAN wenn nicht leer";
+                                                                    ENU=" ,Bank Account No. (BBAN),IBAN,IBAN if not empty"];
+                                                   OptionString=[ ,Bank Account No. (BBAN),IBAN,IBAN if not empty] }
+    { 50  ;   ;Ord. Bank Code required;Option     ;CaptionML=[DEU=Bankcode beauftr. Bank notw.;
+                                                              ENU=Ord. Bank Code required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 60  ;   ;Content Ord. Bank Code;Option      ;CaptionML=[DEU=Inhalt Bankcode beauftr. Bank;
+                                                              ENU=Content Ord. Bank Code];
+                                                   OptionCaptionML=[DEU=" ,BLZ,SWIFT/BIC Code,SWIFT/BIC wenn nicht leer";
+                                                                    ENU=" ,Bank Branch Code,SWIFT/BIC Code,SWIFT/BIC if not empty"];
+                                                   OptionString=[ ,Bank Branch Code,SWIFT/BIC Code,SWIFT/BIC if not empty] }
+    { 70  ;   ;Ord. Bank Account required;Option  ;OnValidate=BEGIN
+                                                                IF IsISOPayment THEN
+                                                                  IF "Ord. Bank Account required" = "Ord. Bank Account required"::No THEN
+                                                                    FIELDERROR("Ord. Bank Account required",MustNotBeNoForISOErr);
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  VALIDATE("Content Ord. Account No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Bankkonto beauftr. Bank notw.;
+                                                              ENU=Ord. Bank Account required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 80  ;   ;Content Ord. Account No.;Option    ;OnValidate=BEGIN
+                                                                IF "Content Ord. Account No." <> "Content Ord. Account No."::" " THEN
+                                                                  IF "Ord. Bank Account required" = "Ord. Bank Account required"::No THEN
+                                                                    FIELDERROR("Ord. Bank Account required",STRSUBSTNO(OtherFieldMustNotBeNoErr,
+                                                                      FIELDCAPTION("Content Ord. Account No."),"Content Ord. Account No."));
+                                                              END;
+
+                                                   CaptionML=[DEU=Inhalt Bankkonto beauftr. Bank;
+                                                              ENU=Content Ord. Account No.];
+                                                   OptionCaptionML=[DEU=" ,Bankkontonr. (BBAN),IBAN,IBAN wenn nicht leer";
+                                                                    ENU=" ,Bank Account No. (BBAN),IBAN,IBAN if not empty"];
+                                                   OptionString=[ ,Bank Account No. (BBAN),IBAN,IBAN if not empty] }
+    { 90  ;   ;Ben. Routing No. required;Option   ;OnValidate=BEGIN
+                                                                IF CurrFieldNo <> 0 THEN
+                                                                  VALIDATE("Content Ben. Routing No.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Routing Nr. begünst. Bank notw.;
+                                                              ENU=Ben. Routing No. required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 100 ;   ;Content Ben. Routing No.;Option    ;OnValidate=BEGIN
+                                                                IF "Content Ben. Routing No." <> "Content Ben. Routing No."::" " THEN
+                                                                  IF "Ben. Routing No. required" = "Ben. Routing No. required"::No THEN
+                                                                    FIELDERROR("Ben. Routing No. required",STRSUBSTNO(OtherFieldMustNotBeNoErr,
+                                                                    FIELDCAPTION("Content Ben. Routing No."),"Content Ben. Routing No."));
+                                                              END;
+
+                                                   CaptionML=[DEU=Inhalt Routing Nr. begünst. Bank;
+                                                              ENU=Content Ben. Routing No.];
+                                                   OptionCaptionML=[DEU=" ,Routing Nr.,Transit Nr.,Routing Nr. wenn nicht leer";
+                                                                    ENU=" ,Routing No.,Transit No.,Routing No. if not empty"];
+                                                   OptionString=[ ,Routing No.,Transit No.,Routing No. if not empty] }
+    { 110 ;   ;Verify Clearing System Code;Option ;OnValidate=BEGIN
+                                                                IF NOT IsISOPayment THEN
+                                                                  IF "Verify Clearing System Code" = "Verify Clearing System Code"::Yes THEN
+                                                                    FIELDERROR("Verify Clearing System Code",CanOnlyBeYesForISOErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Clearing System Code verifizieren;
+                                                              ENU=Verify Clearing System Code];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 120 ;   ;Clearing System Member Schema;Option;
+                                                   OnValidate=BEGIN
+                                                                IF NOT IsISOPayment THEN
+                                                                  IF "Clearing System Member Schema" <> "Clearing System Member Schema"::" " THEN
+                                                                    FIELDERROR("Clearing System Member Schema",CanOnlyBeYesForISOErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Clearing System Member Schema;
+                                                              ENU=Clearing System Member Schema];
+                                                   OptionCaptionML=[DEU=" ,<ClrSysId>+<MmbId>,Nur <MmbId>";
+                                                                    ENU=" ,<ClrSysId>+<MmbId>,Only <MmbId>"];
+                                                   OptionString=[ ,<ClrSysId>+<MmbId>,Only <MmbId>] }
+    { 121 ;   ;Pmt. Transact. SvcLvl required;Option;
+                                                   OnValidate=BEGIN
+                                                                IF NOT IsISOPayment THEN
+                                                                  IF "Pmt. Transact. SvcLvl required" = "Pmt. Transact. SvcLvl required"::Yes THEN
+                                                                    FIELDERROR("Pmt. Transact. SvcLvl required",CanOnlyBeYesForISOErr);
+                                                              END;
+
+                                                   CaptionML=[DEU=Zahlungstrans.-SvcLvl notw.;
+                                                              ENU=Pmt. Transact. SvcLvl required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 130 ;   ;Ben. Cntry. req. if BIC is N/A;Option;
+                                                   CaptionML=[DEU=Bei fehl. BIC Land d. begünst. Bank notw.;
+                                                              ENU=Ben. Bank Cntry. required if BIC is N/A];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 140 ;   ;Full address of Ben. Bank req.;Option;
+                                                   CaptionML=[DEU=Adresse der begünst. Bank notw.;
+                                                              ENU=Full address of Ben. Bank req.];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 150 ;   ;Eval. Curr. Amt. Dec. Places;Option;CaptionML=[DEU=Währungsdezimalstellen auswerten;
+                                                              ENU=Eval. Curr. Amt. Dec. Places];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 160 ;   ;Positioning of Charge Bearer;Option;CaptionML=[DEU=Entgeltreg.: Platzierung d. Charge Bearers;
+                                                              ENU=Positioning of Charge Bearer];
+                                                   OptionCaptionML=[DEU=" ,Dateikopf,Individuelle Transaktion";
+                                                                    ENU=" ,File Header,Individual Transaction"];
+                                                   OptionString=[ ,File Header,Individual Transaction] }
+    { 170 ;   ;InstrId required    ;Option        ;CaptionML=[DEU=Transaktionsreferenz notwendig;
+                                                              ENU=Instruction Identification required];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+  }
+  KEYS
+  {
+    {    ;Payment Type Code,Country/Region Code Ben. Bank,Ben. BIC/SWIFT Code/Branch No.,Country/Region Code Ord. Bank;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      MustNotBeNoForISOErr@5157802 : TextConst 'DEU=darf für das ISO 20022-Zahlungsformat nicht "Nein" sein;ENU=must not be "No" in the ISO 20022 Payment Format';
+      CanOnlyBeYesForISOErr@5157803 : TextConst 'DEU=darf nur für das ISO 20022-Zahlungsformat "Ja" sein;ENU=can only be "Yes" in the ISO 20022 Payment Format';
+      OtherFieldMustNotBeNoErr@5157805 : TextConst 'DEU=darf nicht "Nein" sein, wenn %1 auf %2 ist;ENU="must not be ""No"", if %1 is set to %2 "';
+
+    PROCEDURE GetPmtTransactSchemaPmtHead@5157802(VAR PmtTransactionSchema@5157804 : Record 5157917;PmtHead@5157803 : Record 5157896);
+    VAR
+      CustBank@5157802 : Record 287;
+      VendBank@5157805 : Record 288;
+      found@5157806 : Boolean;
+    BEGIN
+      found := FALSE;
+      IF PmtHead."Account Type" = PmtHead."Account Type"::Vendor THEN BEGIN
+        IF VendBank.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN BEGIN
+          PmtTransactionSchema.RESET;
+          PmtTransactionSchema.SETRANGE("Payment Type Code",PmtHead."Payment Type Code");
+          PmtTransactionSchema.SETRANGE("Country/Region Code Ben. Bank",VendBank."Country/Region Code");
+          PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.",VendBank."SWIFT Code");
+          PmtTransactionSchema.SETRANGE("Country/Region Code Ord. Bank",PmtHead."Orderer Country/Region Code");
+          IF NOT PmtTransactionSchema.FINDFIRST THEN BEGIN
+            PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.",VendBank."Bank Branch No.");
+            IF NOT PmtTransactionSchema.FINDFIRST THEN BEGIN
+              PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.");
+              IF NOT PmtTransactionSchema.FINDFIRST THEN
+                CLEAR(PmtTransactionSchema);
+            END;
+          END;
+          IF NOT PmtTransactionSchema.ISEMPTY THEN
+            found := TRUE;
+        END;
+      END ELSE IF PmtHead."Account Type" = PmtHead."Account Type"::Customer THEN BEGIN
+        IF CustBank.GET(PmtHead."Account No.",PmtHead."Bank Code") THEN BEGIN
+          PmtTransactionSchema.RESET;
+          PmtTransactionSchema.SETRANGE("Payment Type Code",PmtHead."Payment Type Code");
+          PmtTransactionSchema.SETRANGE("Country/Region Code Ben. Bank",CustBank."Country/Region Code");
+          PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.",CustBank."SWIFT Code");
+          PmtTransactionSchema.SETRANGE("Country/Region Code Ord. Bank",PmtHead."Orderer Country/Region Code");
+          IF NOT PmtTransactionSchema.FINDFIRST THEN BEGIN
+            PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.",CustBank."Bank Branch No.");
+            IF NOT PmtTransactionSchema.FINDFIRST THEN BEGIN
+              PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.");
+              IF NOT PmtTransactionSchema.FINDFIRST THEN
+                CLEAR(PmtTransactionSchema);
+            END;
+          END;
+          IF NOT PmtTransactionSchema.ISEMPTY THEN
+            found := TRUE;
+        END;
+      END;
+      IF NOT found THEN BEGIN
+        PmtTransactionSchema.RESET;
+        PmtTransactionSchema.SETRANGE("Payment Type Code",PmtHead."Payment Type Code");
+        PmtTransactionSchema.SETRANGE("Country/Region Code Ben. Bank",PmtHead."Bank Country/Region Code");
+        PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.",PmtHead."Bank BIC Code");
+        PmtTransactionSchema.SETRANGE("Country/Region Code Ord. Bank",PmtHead."Orderer Country/Region Code");
+        IF NOT PmtTransactionSchema.FINDFIRST THEN BEGIN
+          PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.",PmtHead."Bank Branch No.");
+          IF NOT PmtTransactionSchema.FINDFIRST THEN BEGIN
+            PmtTransactionSchema.SETRANGE("Ben. BIC/SWIFT Code/Branch No.");
+            IF NOT PmtTransactionSchema.FINDFIRST THEN
+              CLEAR(PmtTransactionSchema);
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE IsISOPayment@5157803() : Boolean;
+    VAR
+      PaymentTools@5157802 : Codeunit 5157892;
+    BEGIN
+      EXIT("Payment Type Code" IN
+        [PaymentTools.GetISOPMT,PaymentTools.GetSepa,PaymentTools.GetSepaDD,PaymentTools.GetSepaB2B,
+        PaymentTools.GetSepaUrgent]);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  18.12.14   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001633  28.06.2017  gbedv.hs    New Field "Transfer Postal Address"
+    }
+    END.
+  }
+}
+

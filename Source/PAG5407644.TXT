@@ -1,0 +1,89 @@
+﻿OBJECT Page 5407644 Master Data Log
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenprotokoll;
+               ENU=Master Data Log];
+    SourceTable=Table5407638;
+    DataCaptionExpr=TableCaption_G;
+    PageType=ListPlus;
+    OnInit=BEGIN
+             CurrPage.LOOKUPMODE := FALSE;
+             MasterDataToolkit_GC.TestCompany();
+           END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407620 : Record 2000000001;
+                     BEGIN
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                          Object_LT.CALCFIELDS(Object_LT.Caption);
+                          TableCaption_G := Object_LT.Caption;
+                       END;
+                     END;
+
+    OnInsertRecord=VAR
+                     Object_LT@5407620 : Record 2000000001;
+                   BEGIN
+                     IF Object_LT.GET(Object_LT.Type::Table,'',"Table No.") THEN BEGIN
+                        Object_LT.CALCFIELDS(Object_LT.Caption);
+                        TableCaption_G := Object_LT.Caption;
+                     END;
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Stammdatenprotokoll;
+                           ENU=Master Data Log];
+                Enabled=TRUE;
+                GroupType=Group }
+
+    { 1140001;2;Field     ;
+                Lookup=Yes;
+                SourceExpr="Table No." }
+
+    { 1140003;2;Field     ;
+                SourceExpr="Table Name";
+                Editable=FALSE }
+
+    { 1117300001;2;Field  ;
+                Name=Table Caption;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE }
+
+    { 1140008;1;Part      ;
+                CaptionML=[DEU=Auszuschl. Felder;
+                           ENU=Exclude Fields];
+                SubPageLink=Table No.=FIELD(Table No.);
+                PagePartID=Page5407645;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataToolkit_GC@5407620 : Codeunit 5407620;
+      TableCaption_G@5407621 : Text[80] INDATASET;
+
+    BEGIN
+    END.
+  }
+}
+

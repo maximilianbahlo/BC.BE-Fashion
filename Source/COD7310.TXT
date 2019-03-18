@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=19.02.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN10.03,EDI;
   }
   PROPERTIES
   {
@@ -18,6 +18,7 @@
       Text000@1005 : TextConst 'DEU=Für %1 %2 gibt es nichts freizugeben.;ENU=There is nothing to release for %1 %2.';
       Text001@1000 : TextConst 'DEU=Der Status des Warenausgangs kann nicht zurückgesetzt werden, da Lagervorschlagszeilen vorhanden sind, die zuvor bearbeitet oder gelöscht werden müssen.;ENU=You cannot reopen the shipment because warehouse worksheet lines exist that must first be handled or deleted.';
       Text002@1002 : TextConst 'DEU=Der Status des Warenausgangs kann nicht zurückgesetzt werden, da Lageraktivitätszeilen vorhanden sind, die zuvor bearbeitet oder gelöscht werden müssen.;ENU=You cannot reopen the shipment because warehouse activity lines exist that must first be handled or deleted.';
+      IsManualRelease_G@5079200 : Boolean;
 
     PROCEDURE Release@1(VAR WhseShptHeader@1000 : Record 7320);
     VAR
@@ -26,6 +27,11 @@
       WhseShptLine@1001 : Record 7321;
       ATOLink@1002 : Record 904;
       AsmLine@1005 : Record 901;
+      Text001_L@5079200 : TextConst 'DEU=Warenausgang %1 kann nicht freigegeben werden.\Kreditlimit des Debitors %2 wird mit der Freigabe überschritten.;ENU=Warehouse Shipment %1 can not be released.\Credit Limit of Customer %2 will be exceed.';
+      PrepaymentFNMgt_LC@5079201 : Codeunit 5407527;
+      Text002_L@5079203 : TextConst 'DEU=Für den Warenausgang %1 sind unbezahlte Vorauszahlungsrechnungen vorhanden.\Trotzdem Fortfahren?;ENU=There are unpaid prepayment invoices that are related to the Whse. Shipment %1.\Still Continue?';
+      Text003_L@5079202 : TextConst 'DEU=Abbruch durch Benutzer.;ENU=Canceled by User.';
+      Text004_L@5079204 : TextConst 'DEU=Warenausgang %1 kann nicht freigegeben werden.\ Vorauszahlung wurde nicht geleistet.;ENU=Warehouse Shipment %1 can not be released.\Prepayment was not advanced.';
     BEGIN
       WITH WhseShptHeader DO BEGIN
         IF Status = Status::Released THEN
@@ -38,6 +44,26 @@
 
         IF "Location Code" <> '' THEN
           Location.GET("Location Code");
+
+        // Fashion...
+        OnBeforeReleaseWhseShpt_FN(WhseShptHeader); // BEDAV FD 26.01.17
+        CheckCreditLimit_FN(WhseShptHeader);
+        IF WhseShptHeader.Blocked THEN BEGIN
+          IF IsManualRelease_G THEN
+            MESSAGE(Text001_L,WhseShptHeader."No.",WhseShptHeader."Customer Name");  // BEDAV USC 01.09.14 Parameter ergänzt
+          EXIT;
+        END;
+
+        // BEDAV SF 15.03.16...
+        IF WhseShptHeader."Prepayment Necessary" THEN BEGIN
+          IF NOT WhseShptHeader."Advance Prepayments" THEN BEGIN
+            IF IsManualRelease_G THEN
+              MESSAGE(Text004_L,WhseShptHeader."No.");
+            EXIT;
+          END;
+        END;
+        // ...BEDAV SF 15.03.16
+        // ...Fashion
 
         REPEAT
           WhseShptLine.TESTFIELD("Item No.");
@@ -59,6 +85,12 @@
                 UNTIL AsmLine.NEXT = 0;
             END;
           END;
+          // Fashion...
+          WhseShptLine.VALIDATE(WhseShptLine."Qty. to Ship",0);
+          WhseShptLine."Header Status" := WhseShptLine."Header Status"::Released;
+          WhseShptLine.MODIFY;
+          // ...Fashion
+
         UNTIL WhseShptLine.NEXT = 0;
 
         Status := Status::Released;
@@ -69,10 +101,13 @@
         WhsePickRqst.SETRANGE("Document Type",WhsePickRqst."Document Type"::Shipment);
         WhsePickRqst.SETRANGE("Document No.","No.");
         WhsePickRqst.SETRANGE(Status,Status::Open);
-        IF NOT WhsePickRqst.ISEMPTY THEN
+        IF NOT WhsePickRqst.ISEMPTY THEN  // Fashion
           WhsePickRqst.DELETEALL(TRUE);
 
-        COMMIT;
+        // Fashion BEDAV SF 17.04.15: COMMIT;
+
+        SendEdiOUTDocuments_FN(WhseShptHeader);  // Fashion BEDAV CZ 11.04.16
+
       END;
     END;
 
@@ -81,10 +116,13 @@
       WhsePickRqst@1001 : Record 7325;
       PickWkshLine@1002 : Record 7326;
       WhseActivLine@1003 : Record 5767;
+      WhseShptLine_LT@5079200 : Record 7321;
     BEGIN
       WITH WhseShptHeader DO BEGIN
         IF Status = Status::Open THEN
           EXIT;
+
+        CheckIfPackagesExists_FN(WhseShptHeader);  // Fashion
 
         PickWkshLine.SETCURRENTKEY("Whse. Document Type","Whse. Document No.");
         PickWkshLine.SETRANGE("Whse. Document Type",PickWkshLine."Whse. Document Type"::Shipment);
@@ -104,6 +142,23 @@
         WhsePickRqst.SETRANGE(Status,Status::Released);
         IF NOT WhsePickRqst.ISEMPTY THEN
           WhsePickRqst.MODIFYALL(Status,WhsePickRqst.Status::Open);
+        // Fashion...
+        WhseShptLine_LT.SETRANGE("No.","No.");
+        WhseShptLine_LT.SETFILTER(Quantity,'<>0');
+        IF WhseShptLine_LT.FIND('-') THEN
+          REPEAT
+            WhseShptLine_LT.VALIDATE("Qty. to Ship",0);
+            WhseShptLine_LT.Status := WhseShptLine_LT.Status::" ";
+            WhseShptLine_LT."Qty. Picked" := 0;
+            WhseShptLine_LT."Qty. Picked (Base)" := 0;
+            WhseShptLine_LT."Header Status" := WhseShptLine_LT."Header Status"::Open;
+            WhseShptLine_LT.MODIFY;
+          UNTIL WhseShptLine_LT.NEXT = 0;
+
+        WhseShptHeader."Credit Limit Exceeding %" := 0;
+        WhseShptHeader."Due Balance" :=FALSE;
+        WhseShptHeader.Blocked := FALSE;
+        // ...Fashion
 
         Status := Status::Open;
         MODIFY;
@@ -130,7 +185,196 @@
         END;
     END;
 
+    PROCEDURE "####Fashion####"@5079203();
     BEGIN
+    END;
+
+    PROCEDURE CheckIfPackagesExists_FN@5079202(WarehouseShipmentHeader_PT@5079200 : Record 7320);
+    VAR
+      PackageHeader_LT@5079201 : Record 5079415;
+      Text001_L@5079202 : TextConst 'DEU=Status zurücksetzen nicht möglich, da bereits Pakete vorhanden sind.;ENU=Reopen not possible, packages exists.';
+    BEGIN
+      // Fashion...
+      PackageHeader_LT.RESET;
+      PackageHeader_LT.SETCURRENTKEY("Shipment No.");
+      PackageHeader_LT.SETRANGE("Shipment No.",WarehouseShipmentHeader_PT."No.");
+      IF NOT PackageHeader_LT.ISEMPTY THEN
+        ERROR(Text001_L);
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckCreditLimit_FN@5079201(VAR WhseShptHeader_PT@5079201 : Record 7320);
+    VAR
+      Cust_LT@5079204 : Record 18;
+      WhseShipmentLine_LT@5079203 : Record 7321;
+      SalesReceivablesSetup_LT@5079202 : Record 311;
+      UsedCreditLimit_L@5079200 : Decimal;
+    BEGIN
+      // Fashion...
+      // BEDAV USC 30.01.2017...
+      WhseShptHeader_PT.Blocked := FALSE;
+      WhseShptHeader_PT.MODIFY;
+      // ...BEDAV USC 30.01.2017
+
+      SalesReceivablesSetup_LT.GET;
+      IF SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"No Warning" THEN
+        EXIT;
+
+      IF (WhseShptHeader_PT."Destination Type" = WhseShptHeader_PT."Destination Type"::Customer) AND
+        Cust_LT.GET(WhseShptHeader_PT."Destination No.")
+      THEN BEGIN
+        WhseShptHeader_PT."Credit Limit Exceeding %" := 0;
+        WhseShptHeader_PT."Due Balance" := FALSE;
+        // WhseShptHeader_PT.Blocked := FALSE;
+        UsedCreditLimit_L := 0;
+
+        // Überfälliger Saldo
+        Cust_LT.SETFILTER("Date Filter",'..%1',WORKDATE - 5);    // 5 Toleranztage
+        Cust_LT.CALCFIELDS("Balance Due (LCY)");
+        IF Cust_LT."Balance Due (LCY)" > 0 THEN
+          WhseShptHeader_PT."Due Balance" := TRUE;
+
+        // Credit Limit
+        IF Cust_LT."Credit Limit (LCY)" <> 0 THEN BEGIN  // 0 = unlimited
+
+          Cust_LT.SETRANGE(Cust_LT."Date Filter");
+          Cust_LT.CALCFIELDS("Balance (LCY)","Shipped Not Invoiced (LCY)");
+
+          // This shipment
+          WhseShptHeader_PT.CALCFIELDS("Total Amount (LCY)");
+
+          // All released Shipments
+          WhseShipmentLine_LT.RESET;
+          WhseShipmentLine_LT.SETCURRENTKEY("Destination No.","Destination Type","Source Type","Source Subtype","Header Status");
+          WhseShipmentLine_LT.SETRANGE("Source Type",WhseShptHeader_PT."Source Type");
+          WhseShipmentLine_LT.SETRANGE("Source Subtype",WhseShptHeader_PT."Source Subtype");
+          WhseShipmentLine_LT.SETRANGE("Destination Type",WhseShptHeader_PT."Destination Type");
+          WhseShipmentLine_LT.SETRANGE("Destination No.",WhseShptHeader_PT."Destination No.");
+          WhseShipmentLine_LT.SETRANGE(WhseShipmentLine_LT."Header Status",WhseShipmentLine_LT."Header Status"::Released);
+          IF WhseShipmentLine_LT.FIND('-') THEN BEGIN
+            WhseShipmentLine_LT.CALCSUMS("Amount (LCY)");
+            UsedCreditLimit_L :=  WhseShipmentLine_LT."Amount (LCY)";
+          END;
+
+          UsedCreditLimit_L := UsedCreditLimit_L + Cust_LT."Balance Due (LCY)" + Cust_LT."Shipped Not Invoiced (LCY)";
+
+          IF WhseShptHeader_PT.Status = WhseShptHeader_PT.Status::Open THEN  // only if recalc
+            UsedCreditLimit_L := UsedCreditLimit_L + WhseShptHeader_PT."Total Amount (LCY)";
+
+          IF Cust_LT."Credit Limit (LCY)" < UsedCreditLimit_L THEN
+            WhseShptHeader_PT."Credit Limit Exceeding %" := (UsedCreditLimit_L / Cust_LT."Credit Limit (LCY)" * 100 ) - 100;
+        END;
+
+        // BEDAV USC 30.01.2017...
+        IF (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Both Warnings")
+            OR (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Credit Limit") THEN
+          IF WhseShptHeader_PT."Credit Limit Exceeding %" > 0 THEN
+            WhseShptHeader_PT.Blocked := TRUE;
+
+        IF (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Both Warnings")
+            OR (SalesReceivablesSetup_LT."Credit Warnings" = SalesReceivablesSetup_LT."Credit Warnings"::"Overdue Balance") THEN
+          IF WhseShptHeader_PT."Due Balance" THEN
+            WhseShptHeader_PT.Blocked := TRUE;
+        // statt:
+      //  IF WhseShptHeader_PT."Due Balance" OR (WhseShptHeader_PT."Credit Limit Exceeding %" > 0) THEN
+      //    WhseShptHeader_PT.Blocked := TRUE
+      //  ELSE
+      //    WhseShptHeader_PT.Blocked := FALSE;
+        // ...BEDAV USC 30.01.2017
+        WhseShptHeader_PT.MODIFY;
+      END;
+      // ...Fashion
+    END;
+
+    PROCEDURE SetManualRelease_FN@5079200(IsManualRelease_P@5079200 : Boolean);
+    BEGIN
+      IsManualRelease_G := IsManualRelease_P;  // Fashion
+    END;
+
+    PROCEDURE ReleaseWhsShipmInBatch_FN@5079206(VAR WarehouseShipmentHeader_PT@66000 : Record 7320;AskConfirm_P@66001 : Boolean);
+    VAR
+      Text001_L@66002 : TextConst 'DEU=Wollen Sie %1 markierte Warenausgänge im Stapel freigeben?;ENU=Would you like to release %1 whs. shipments in batch?';
+      WhseShipmentRelease_LC@66005 : Codeunit 7310;
+      DialogMgt_LC@66003 : Codeunit 5232540;
+      Text002_L@66004 : TextConst 'DEU=Freigabe WA;ENU=Release Whs. Shipment';
+    BEGIN
+      // Fashion BEDAV SF 18.02.16..
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,WarehouseShipmentHeader_PT.COUNT)) THEN
+          EXIT;
+
+      WarehouseShipmentHeader_PT.FINDSET(TRUE,FALSE);
+      DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_PT.COUNT,Text002_L);
+      REPEAT
+        DialogMgt_LC.UpdateDialog(1);
+        CLEAR(WhseShipmentRelease_LC);
+        WhseShipmentRelease_LC.SetManualRelease_FN(TRUE);
+        WhseShipmentRelease_LC.Release(WarehouseShipmentHeader_PT);
+        COMMIT;
+      UNTIL WarehouseShipmentHeader_PT.NEXT = 0;
+      DialogMgt_LC.CloseDialog;
+      // ...Fashion
+    END;
+
+    PROCEDURE ReopenWhsShipmInBatch_FN@5079205(VAR WarehouseShipmentHeader_PT@66000 : Record 7320;AskConfirm_P@66001 : Boolean);
+    VAR
+      Text001_L@66002 : TextConst 'DEU=Wollen Sie %1 markierte Warenausgänge im Stapel öffnen?;ENU=Would you like to reopen %1 whs. shipments in batch?';
+      Text002_L@66003 : TextConst 'DEU=Öffnen WA;ENU=Reopen Whs. Shipment';
+      WhseShipmentRelease_LC@66005 : Codeunit 7310;
+      DialogMgt_LC@66004 : Codeunit 5232540;
+    BEGIN
+      // Fashion BEDAV SF 18.02.16..
+      IF AskConfirm_P THEN
+        IF NOT CONFIRM(STRSUBSTNO(Text001_L,WarehouseShipmentHeader_PT.COUNT)) THEN
+          EXIT;
+
+      WarehouseShipmentHeader_PT.FINDSET(TRUE,FALSE);
+      DialogMgt_LC.OpenDialog(WarehouseShipmentHeader_PT.COUNT,Text002_L);
+      REPEAT
+        DialogMgt_LC.UpdateDialog(1);
+        CLEAR(WhseShipmentRelease_LC);
+        WhseShipmentRelease_LC.SetManualRelease_FN(TRUE);
+        WhseShipmentRelease_LC.Reopen(WarehouseShipmentHeader_PT);
+        COMMIT;
+      UNTIL WarehouseShipmentHeader_PT.NEXT = 0;
+      DialogMgt_LC.CloseDialog;
+      // ...Fashion
+    END;
+
+    LOCAL PROCEDURE SendEdiOUTDocuments_FN@5079204(VAR WarehouseShipmentHeader_PT@5079200 : Record 7320);
+    VAR
+      EDIExportHandler_LT@5079202 : Record 5407710;
+      EDIExportMgt_LC@5079201 : Codeunit 5407707;
+    BEGIN
+      // Fashion...
+      // OUT ORDRSP
+      EDIExportMgt_LC.CreateEdiExportHandlerEntry(DATABASE::"Warehouse Shipment Header",
+                                                  0,
+                                                  WarehouseShipmentHeader_PT."No.",
+                                                  EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP",
+                                                  EDIExportHandler_LT,
+                                                  EDIExportHandler_LT.Status::Create,
+                                                  FALSE,
+                                                  2);
+      // ...Fashion
+    END;
+
+    [Integration]
+    LOCAL PROCEDURE OnBeforeReleaseWhseShpt_FN@5079207(VAR WhseShptHeader_PT@5079200 : Record 7320);
+    BEGIN
+    END;
+
+    BEGIN
+    {
+      Fashion EDI
+
+      BEDAV USC 08.10.13 Berücksichtigung der Einrichtung bzgl. Prüfung des Kreditlimits
+      BEDAV SF 17.04.15 Commit auskommentiert
+      BEDAV SF 18.02.16 new fkt. ReleaseWhsShipmInBatch,ReopenWhsShipmInBatch
+      BEDAV SF 15.03.16 Vorauszahlung
+      BEDAV FD 26.01.17 [IntegrationEvent] OnBeforeReleaseWhseShpt_FN
+      BEDAV USC 30.01.17 Fkt. CheckCreditLimit_FN korrigiert (#835 und #762): Blocked auch wieder auf FALSE setzen, Prüfung entsprechend der Einrichtung
+    }
     END.
   }
 }

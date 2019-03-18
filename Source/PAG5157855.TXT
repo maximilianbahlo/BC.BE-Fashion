@@ -1,0 +1,227 @@
+﻿OBJECT Page 5157855 Unapply Gen. Ledger Entries
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sachpostenausgleich aufheben;
+               ENU=Unapply Gen. Ledger Entries];
+    SourceTable=Table5157852;
+    DataCaptionExpr=Caption;
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 InsertEntries;
+               END;
+
+    OnFindRecord=BEGIN
+                   DtldGLEntryBuf := Rec;
+                   IF NOT DtldGLEntryBuf.FIND(Which) THEN
+                     EXIT(FALSE);
+                   Rec := DtldGLEntryBuf;
+                   EXIT(TRUE);
+                 END;
+
+    OnNextRecord=VAR
+                   CurrentSteps@1001 : Integer;
+                 BEGIN
+                   DtldGLEntryBuf := Rec;
+                   CurrentSteps := DtldGLEntryBuf.NEXT(Steps);
+                   IF CurrentSteps <> 0 THEN
+                     Rec := DtldGLEntryBuf;
+                   EXIT(CurrentSteps);
+                 END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 42      ;1   ;Action    ;
+                      CaptionML=[DEU=&Ausgleich aufheben;
+                                 ENU=&Unapply];
+                      Promoted=Yes;
+                      Image=UnApply;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GLTools@1000 : Codeunit 5157852;
+                               BEGIN
+                                 GLTools.PostUnApplyGLAcc(DtldGLEntryBuf,DtldGLEntry2,DocNo,PostingDate);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 33  ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 34  ;2   ;Field     ;
+                Name=DocuNo;
+                CaptionML=[DEU=Belegnr.;
+                           ENU=Document No.];
+                SourceExpr=DocNo }
+
+    { 35  ;2   ;Field     ;
+                Name=PostDate;
+                CaptionML=[DEU=Buchungsdatum;
+                           ENU=Posting Date];
+                SourceExpr=PostingDate }
+
+    { 1   ;1   ;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Posting Date" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Entry Type" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="Document Type" }
+
+    { 8   ;2   ;Field     ;
+                SourceExpr="Document No." }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="G/L Account No." }
+
+    { 40  ;2   ;Field     ;
+                SourceExpr="Initial Document Type" }
+
+    { 43  ;2   ;Field     ;
+                DrillDown=No;
+                CaptionML=[DEU=Ursprüngl. Belegnr.;
+                           ENU=Initial Document No.];
+                SourceExpr=GetDocumentNo }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr="Initial Entry Global Dim. 1";
+                Visible=FALSE }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr="Initial Entry Global Dim. 2";
+                Visible=FALSE }
+
+    { 18  ;2   ;Field     ;
+                SourceExpr=Amount }
+
+    { 24  ;2   ;Field     ;
+                SourceExpr="User ID";
+                Visible=FALSE }
+
+    { 26  ;2   ;Field     ;
+                SourceExpr="Source Code";
+                Visible=FALSE }
+
+    { 28  ;2   ;Field     ;
+                SourceExpr="Reason Code";
+                Visible=FALSE }
+
+    { 30  ;2   ;Field     ;
+                SourceExpr="Gen. Ledger Entry No.";
+                Visible=FALSE }
+
+    { 38  ;2   ;Field     ;
+                SourceExpr="Entry No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      DtldGLEntry2@1004 : Record 5157852;
+      DtldGLEntryBuf@1006 : TEMPORARY Record 5157852;
+      GLAccount@1005 : Record 15;
+      DocNo@1000 : Code[20];
+      PostingDate@1001 : Date;
+      GLEntryNo@1002 : Integer;
+
+    PROCEDURE SetDtldGLEntry@4(EntryNo@1001 : Integer);
+    BEGIN
+      DtldGLEntry2.GET(EntryNo);
+      GLEntryNo := DtldGLEntry2."Gen. Ledger Entry No.";
+      PostingDate := DtldGLEntry2."Posting Date";
+      DocNo := DtldGLEntry2."Document No.";
+      GLAccount.GET(DtldGLEntry2."G/L Account No.");
+    END;
+
+    PROCEDURE InsertEntries@1();
+    VAR
+      DtldGLEntry@1005 : Record 5157852;
+    BEGIN
+      IF DtldGLEntry2."Transaction No." = 0 THEN BEGIN
+        DtldGLEntry.SETCURRENTKEY("Application No.","G/L Account No.","Entry Type");
+        DtldGLEntry.SETRANGE("Application No.",DtldGLEntry2."Application No.");
+      END ELSE BEGIN
+        DtldGLEntry.SETCURRENTKEY("Transaction No.","G/L Account No.","Entry Type");
+        DtldGLEntry.SETRANGE("Transaction No.",DtldGLEntry2."Transaction No.");
+      END;
+      DtldGLEntry.SETRANGE("G/L Account No.",DtldGLEntry2."G/L Account No.");
+      DtldGLEntryBuf.DELETEALL;
+      IF DtldGLEntry.FINDSET THEN
+        REPEAT
+          IF (DtldGLEntry."Entry Type" <> DtldGLEntry."Entry Type"::"Initial Entry") AND
+             NOT DtldGLEntry.Unapplied
+          THEN BEGIN
+            DtldGLEntryBuf := DtldGLEntry;
+            DtldGLEntryBuf.INSERT;
+          END;
+        UNTIL DtldGLEntry.NEXT = 0;
+    END;
+
+    PROCEDURE GetDocumentNo@7() : Code[20];
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      IF GLEntry.GET("Gen. Ledger Entry No.") THEN;
+      EXIT(GLEntry."Document No.");
+    END;
+
+    PROCEDURE Caption@5() : Text[100];
+    VAR
+      GLEntry@1000 : Record 17;
+    BEGIN
+      EXIT(STRSUBSTNO(
+        '%1 %2 %3 %4',
+        GLAccount."No.",
+        GLAccount.Name,
+        GLEntry.FIELDCAPTION("Entry No."),
+        GLEntryNo));
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 01.11.08   Gen. Ledger Open Entries
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

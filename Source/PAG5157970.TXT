@@ -1,0 +1,259 @@
+﻿OBJECT Page 5157970 OPP Customer Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00,MP,INS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Debitorenkarte;
+               ENU=OPplus Customer Card];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table18;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 SetupOPplus;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157819 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157818 ;1   ;ActionGroup;
+                      CaptionML=[DEU=D&ebitor;
+                                 ENU=&Customer];
+                      Image=Customer }
+      { 5157817 ;2   ;Action    ;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(18),
+                                  No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Dimensions;
+                      PromotedCategory=Process }
+      { 5157816 ;2   ;Action    ;
+                      CaptionML=[DEU=Bankkonten;
+                                 ENU=Bank Accounts];
+                      RunObject=Page 424;
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=BankAccount;
+                      PromotedCategory=Process }
+      { 5157825 ;2   ;Action    ;
+                      ShortCutKey=Ctrl+F7;
+                      CaptionML=[DEU=&Posten;
+                                 ENU=Ledger E&ntries];
+                      RunObject=Page 25;
+                      RunPageView=SORTING(Customer No.);
+                      RunPageLink=Customer No.=FIELD(No.);
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CustomerLedger;
+                      PromotedCategory=Process }
+      { 5157820 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 OPPLicenseInfo.GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157805;2;Field     ;
+                SourceExpr="No.";
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157806;2;Field     ;
+                SourceExpr=Name;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157815;2;Field     ;
+                SourceExpr=Address;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157807;2;Field     ;
+                SourceExpr=City;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157821;1;Group     ;
+                Name=Base;
+                CaptionML=[DEU=Basis;
+                           ENU=Base];
+                Visible=OPplusEnabled;
+                GroupType=Group }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Skip Bank Acc. in Bank Import" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Disable Auto Application" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Alt. Application Method" }
+
+    { 5157838;2;Field     ;
+                SourceExpr="Value Date Calculation";
+                Enabled=OPplusMPEnabled }
+
+    { 5157822;1;Group     ;
+                Name=Payments;
+                CaptionML=[DEU=Zahlungsverkehr;
+                           ENU=Payments];
+                Visible=OPplusPmtEnabled;
+                GroupType=Group }
+
+    { 5157826;2;Field     ;
+                SourceExpr="Payment Terms Code" }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Preferred Bank Account Code" }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Min. Pos. Payment Note" }
+
+    { 5157829;2;Field     ;
+                SourceExpr="Default Charges" }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Limit Lines per Head" }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Trading Type" }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Service No." }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Default Instruction Code" }
+
+    { 5157824;1;Group     ;
+                Name=Associations;
+                CaptionML=[DEU=Verbände;
+                           ENU=Associations];
+                Visible=OPplusExtEnabled;
+                GroupType=Group }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Association No." }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Association Sort Code" }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Linked Vendors" }
+
+    { 5157810;1;Group     ;
+                Name=ExtendedLists;
+                CaptionML=[DEU=Postenanzeige und Druck;
+                           ENU=Extended Lists and Reports];
+                Visible=OPplusVALEnabled;
+                GroupType=Group }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Balance Acknowledgement Code" }
+
+    { 5157837;2;Field     ;
+                SourceExpr="Last Posting at";
+                Editable=FALSE }
+
+    { 5157834;1;Group     ;
+                Name=Installments;
+                CaptionML=[DEU=Ratenzahlungen;
+                           ENU=Installments];
+                Visible=OPPlusInsEnabled;
+                GroupType=Group }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Installment Template" }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Installment Template Type" }
+
+  }
+  CODE
+  {
+    VAR
+      OPPSetup@5157802 : Record 5157802;
+      OPPLicenseInfo@5157808 : Codeunit 5158000;
+      OPplusEnabled@5157807 : Boolean INDATASET;
+      OPplusExtEnabled@5157806 : Boolean INDATASET;
+      OPplusPmtEnabled@5157805 : Boolean INDATASET;
+      OPplusVALEnabled@5157804 : Boolean INDATASET;
+      OPplusINSEnabled@5157803 : Boolean INDATASET;
+      OPplusMPEnabled@5157809 : Boolean INDATASET;
+
+    LOCAL PROCEDURE SetupOPplus@5157804();
+    BEGIN
+      OPplusEnabled := FALSE;
+      OPplusExtEnabled := FALSE;
+      OPplusVALEnabled := FALSE;
+      OPplusPmtEnabled := FALSE;
+      // gbedv MP ---------------------------------------------------- BEGIN
+      OPplusMPEnabled := FALSE;
+      // gbedv MP ---------------------------------------------------- END
+      // gbedv INS --------------------------------------------------- BEGIN
+      OPplusINSEnabled := FALSE;
+      // gbedv INS --------------------------------------------------- END
+      IF OPPLicenseInfo.IsBasics THEN
+        OPplusEnabled := TRUE;
+      IF OPPLicenseInfo.IsExtended THEN
+        OPplusExtEnabled := TRUE;
+      IF OPPLicenseInfo.IsVaL THEN
+        OPplusVALEnabled := TRUE;
+      IF OPPLicenseInfo.IsPmt THEN
+        OPplusPmtEnabled := TRUE;
+      // gbedv MP ---------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.IsMP THEN
+        OPplusMPEnabled := TRUE;
+      // gbedv MP ---------------------------------------------------- END
+      // gbedv INS --------------------------------------------------- BEGIN
+      IF OPPLicenseInfo.IsINS THEN
+        OPplusINSEnabled := TRUE;
+      // gbedv INS --------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      OPP  01.11.16   OPplus Modules
+      INS  24.11.16   OPplus Installments
+      MP   24.11.16   Multiple Payment Discount
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

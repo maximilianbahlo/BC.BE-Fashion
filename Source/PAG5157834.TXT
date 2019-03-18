@@ -1,0 +1,203 @@
+﻿OBJECT Page 5157834 Statement Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Auszugsinformationen;
+               ENU=Statement Information];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157809;
+    PageType=CardPart;
+    OnAfterGetRecord=BEGIN
+                       IF Reference = Text012 THEN
+                         Reference := '';
+                       IF "Bank Reference" = Text012 THEN
+                         "Bank Reference" := '';
+                       IF Infotext = Text012 THEN
+                         Infotext := '';
+                       CheckStatement;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CheckStatement;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 5157802; ;Container ;
+                ContainerType=ContentArea }
+
+    { 5157811;1;Field     ;
+                SourceExpr="Entry No." }
+
+    { 5157804;1;Field     ;
+                AssistEdit=Yes;
+                SourceExpr=Orderer;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157805;1;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Orderer 2";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157803;1;Field     ;
+                AssistEdit=No;
+                SourceExpr=Amount }
+
+    { 5157810;1;Field     ;
+                AssistEdit=No;
+                SourceExpr="Currency-ID" }
+
+    { 5157806;1;Field     ;
+                AssistEdit=No;
+                SourceExpr="Bank Orderer" }
+
+    { 5157807;1;Field     ;
+                AssistEdit=No;
+                SourceExpr="Account Orderer" }
+
+    { 5157808;1;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Posting Description";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157809;1;Field     ;
+                SourceExpr="Business Case Code";
+                OnAssistEdit=VAR
+                               BCAccountingRule@5157804 : Record 5157811;
+                               PmtImportLine@5157803 : Record 5157809;
+                               BCAccountingRules@5157802 : Page 5157832;
+                             BEGIN
+                               BCAccountingRule.RESET;
+                               BCAccountingRule.SETCURRENTKEY(Catchword,"Import to Account No.","Field No.");
+                               BCAccountingRule.SETRANGE("Field No.",PmtImportLine.FIELDNO("Business Case Code"));
+                               BCAccountingRule.SETRANGE(Catchword,"Business Case Code");
+                               IF BCAccountingRule.FINDFIRST THEN;
+                               BCAccountingRule.SETRANGE(Catchword);
+                               BCAccountingRules.SETTABLEVIEW(BCAccountingRule);
+                               BCAccountingRules.RUNMODAL;
+                               CLEAR(BCAccountingRules);
+                             END;
+                              }
+
+    { 5157819;1;Field     ;
+                AssistEdit=Yes;
+                SourceExpr=Reference;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157818;1;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Bank Reference";
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157817;1;Field     ;
+                AssistEdit=Yes;
+                SourceExpr=Infotext;
+                OnAssistEdit=BEGIN
+                               ShowRule;
+                             END;
+                              }
+
+    { 5157820;1;Field     ;
+                Name=StatementNo;
+                SourceExpr="Statement No.";
+                Enabled=FALSE }
+
+    { 5157821;1;Field     ;
+                Name=StartBalance;
+                CaptionML=[DEU=Saldo letzter Auszug;
+                           ENU=Balance Last Statement];
+                SourceExpr=PmtImportRegister."Balance Last Statement";
+                Enabled=FALSE }
+
+    { 5157822;1;Field     ;
+                Name=EndingBalance;
+                CaptionML=[DEU=Auszug Schluss-Saldo;
+                           ENU=Statement Ending Balance];
+                SourceExpr=PmtImportRegister."Statement Ending Balance";
+                Enabled=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      Text012@5157803 : TextConst 'DEU=NONREF;ENU=NONREF';
+      PmtImportRegister@5157807 : Record 5157808;
+      RegisteredPmtInterface@5157808 : Record 5158000;
+      GenJnlLine_1@5157809 : Record 81;
+
+    PROCEDURE ShowRule@5157803();
+    VAR
+      AccountingRule@5157802 : Record 5157811;
+      AccountingRules@5157803 : Page 5157821;
+    BEGIN
+      IF "Accounting Rule No." <> 0 THEN
+        IF AccountingRule.GET("Accounting Rule No.") THEN;
+      AccountingRule.RESET;
+      AccountingRule.SETFILTER("Field No.",'<>42');
+      AccountingRules.SETTABLEVIEW(AccountingRule);
+      AccountingRules.SETRECORD(AccountingRule);
+      AccountingRules.RUNMODAL;
+      CLEAR(AccountingRules);
+    END;
+
+    LOCAL PROCEDURE CheckStatement@5157804();
+    BEGIN
+      CLEAR(PmtImportRegister);
+      IF "Entry No." <> 0 THEN BEGIN
+        GenJnlLine_1.SETRANGE("Pmt. Import Entry No.","Entry No.");
+        IF GenJnlLine_1.FINDFIRST THEN;
+      END;
+      IF GenJnlLine_1."Pmt. Import Entry No." = 0 THEN BEGIN
+        GenJnlLine_1.RESET;
+        CLEAR(RegisteredPmtInterface);
+      END ELSE BEGIN
+        RegisteredPmtInterface.SETRANGE(Code,"Pmt. Import Interface Code");
+        RegisteredPmtInterface.SETRANGE("Import to Account No.","Import in Acc. No.");
+        RegisteredPmtInterface.SETRANGE("Interface Account No.","Bank Account-ID");
+        IF NOT RegisteredPmtInterface.FINDFIRST THEN
+          RegisteredPmtInterface.INIT;
+        IF RegisteredPmtInterface."Treat as Bank Statement" THEN
+          PmtImportRegister.GET("Import Register No.");
+      END;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

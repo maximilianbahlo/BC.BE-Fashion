@@ -1,0 +1,2016 @@
+﻿OBJECT Codeunit 5138647 Planning Functions
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Planungsbeleg nicht gefunden.';
+      Text002_G@1117300001 : TextConst 'DEU=Planungsbelegebene nicht gefunden.';
+      Text003_G@1117300002 : TextConst 'DEU=%1 fixieren?';
+      Text004_G@1117300003 : TextConst 'DEU=Fixierung für %1 aufheben?';
+      Text005_G@1117300004 : TextConst 'DEU="Fixierung auf Datumsebene nicht möglich. "';
+      Text006_G@1117300005 : TextConst 'DEU=Fixiere Zeilen...';
+
+    PROCEDURE CountBufferRecords_obsolete@1117300024(DocNo_P@1117300000 : Code[20]);
+    VAR
+      PlanDoc_LT@1117300002 : Record 5138642;
+      PlanDocLevel_LT@1117300016 : Record 5138643;
+      PrevLevel_LT@1117300018 : Record 5138643;
+      LevelBuffer_LT@1117300017 : Record 5138645;
+    BEGIN
+      //### berechnet für alle Ebenen die Anzahl der aktive Elemente und zusätzlich die Anzahl der zu erwartenden
+      //### Zeilen beim Aufbau des Beleges (Warengruppenhierarchie wird dabei nicht berücksichtigt!)
+
+      IF NOT PlanDoc_LT.GET(DocNo_P) THEN
+        ERROR(Text001_G);
+
+      //### durch alle Belegebenen gehen, wichtig: immer erst die Ebenen in einer Stufe betrachten (vert. Index aufsteigend)
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level Index");
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", DocNo_P);
+      IF PlanDocLevel_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        REPEAT
+          LevelBuffer_LT.RESET;
+          LevelBuffer_LT.SETRANGE("Planning Document No.", DocNo_P);
+          LevelBuffer_LT.SETRANGE("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
+          LevelBuffer_LT.SETRANGE(Active, TRUE);
+          PlanDocLevel_LT."No. of Source-Records" := LevelBuffer_LT.COUNT;      //### Anzahl aktiver Elemente
+
+          //### Gesamtebene separat betrachten:
+          CASE PlanDocLevel_LT."Planning Document Level Index" OF
+            0 :
+              BEGIN
+                PlanDocLevel_LT."No. of Records" := 1;
+                PlanDocLevel_LT."No. of Records on Date Level" := PlanDoc_LT."No. of Date-Records";
+              END;
+
+            1 :     // es gibt nur genau eine Vorgängerebene (= Gesamtebene)
+              BEGIN
+                PrevLevel_LT.RESET;
+                PrevLevel_LT.SETRANGE("Planning Document No.", DocNo_P);
+                PrevLevel_LT.SETRANGE("Planning Document Level Index", PlanDocLevel_LT."Planning Document Level Index" - 1);
+                PrevLevel_LT.FINDFIRST;
+
+                PlanDocLevel_LT."No. of Records" := PrevLevel_LT."No. of Records" * LevelBuffer_LT.COUNT;
+                PlanDocLevel_LT."No. of Records on Date Level" := PrevLevel_LT."No. of Records on Date Level" * LevelBuffer_LT.COUNT;
+              END;
+
+            ELSE      // es können mehrere Vorgängerebenen vorhanden sein (mehrere parallele Zweige!)
+              BEGIN
+                PrevLevel_LT.RESET;
+                PrevLevel_LT.SETRANGE("Planning Document No.", DocNo_P);
+                PrevLevel_LT.SETRANGE("Planning Document Level Index", PlanDocLevel_LT."Planning Document Level Index" - 1);
+                PrevLevel_LT.FINDFIRST;
+
+                PlanDocLevel_LT."No. of Records" := PrevLevel_LT."No. of Records" * LevelBuffer_LT.COUNT;
+                PlanDocLevel_LT."No. of Records on Date Level" := PrevLevel_LT."No. of Records on Date Level" * LevelBuffer_LT.COUNT;
+              END;
+          END;
+          PlanDocLevel_LT.MODIFY;
+        UNTIL PlanDocLevel_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetRelatedBufferLines@1117300020(PlanDocLevelBuffer_PT@1117300000 : Record 5138645;Active_P@1117300017 : Boolean);
+    VAR
+      PlanDocLevelCurrent_LT@1117300001 : Record 5138643;
+      PlanDocLevel_LT@1117300002 : Record 5138643;
+      PlanLevelCurrent_LT@1117300005 : Record 5138641;
+      PlanLevel_LT@1117300003 : Record 5138641;
+      SearchLevel_LT@1117300023 : Record 5138641;
+      LevelBuffer_LT@1117300018 : Record 5138645;
+      PlanDocMgmt_LC@1117300008 : Codeunit 5138633;
+      RR_L@1117300019 : RecordRef;
+      FR_L@1117300020 : FieldRef;
+      RelatedCode_L@1117300021 : Code[20];
+      PathEndCode_L@1117300007 : Code[20];
+      ChangeBufferElement_L@1117300022 : Boolean;
+    BEGIN
+      //### 080821
+
+      //### Belegebene finden:
+      PlanDocLevelCurrent_LT.RESET;
+      PlanDocLevelCurrent_LT.SETRANGE("Planning Document No.", PlanDocLevelBuffer_PT."Planning Document No.");
+      PlanDocLevelCurrent_LT.SETRANGE("Planning Document Level Index", PlanDocLevelBuffer_PT."Planning Document Level");
+      IF NOT PlanDocLevelCurrent_LT.FINDFIRST THEN
+        ERROR(Text002_G);
+
+      //### akt. Planungsebene:
+      PlanLevelCurrent_LT.GET(PlanDocLevelCurrent_LT."Index Code");
+
+      //### alle anderen (darunterliegenden!) Belegebenen durchlaufen und prüfen, ob
+      //### diese der aktuellen Ebene zugeordnet sind:
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDocLevelBuffer_PT."Planning Document No.");
+      PlanDocLevel_LT.SETFILTER("Planning Document Level Index", '>%1', PlanDocLevelBuffer_PT."Planning Document Level");
+      IF PlanDocLevel_LT.FINDSET THEN REPEAT
+
+        //### Pfadende suchen:
+        IF PlanDocLevel_LT."Path End" THEN
+          PathEndCode_L := PlanDocLevel_LT."Index Code"
+        ELSE BEGIN
+          //PathEndCode_L := ...???
+          PathEndCode_L := '';
+        END;
+
+        IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code") AND
+           (PlanLevel_LT."Assigned to Index" <> '') THEN BEGIN     //### Zeile mit Zuordnung gefunden
+          //### prüfen, ob die beiden Ebenen eine direkte Verbindung zueinander haben (z.B. Abt. --> Artikel)
+          IF PlanDocMgmt_LC.LevelsAreInHierarchy(PlanDocLevelCurrent_LT, PlanDocLevel_LT) THEN BEGIN
+
+            //### jetzt alle Elemente der gefundenen Ebene durchlaufen und feststellen, ob das entspr. Element betroffen ist:
+            LevelBuffer_LT.RESET;
+            LevelBuffer_LT.SETRANGE("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
+            LevelBuffer_LT.SETRANGE("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
+            IF LevelBuffer_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+              REPEAT     //### alle Elemente der gefundenen Ebene prüfen  (Bsp.: welche WG gehören zur geänderten Abt. ?)
+                ChangeBufferElement_L := FALSE;
+                RelatedCode_L := LevelBuffer_LT."Index Code";
+                SearchLevel_LT.GET(PlanLevel_LT."Index Code");    // Startebene (unten, akt. gefundene Ebene)
+                REPEAT
+                  //### den jeweils zugehörigen Code weitergeben: (WG -> HWG -> Abt.)
+                  RR_L.OPEN(SearchLevel_LT."Index Table No.");
+                  FR_L := RR_L.FIELD(SearchLevel_LT."Primary Key Field No.");    //### Code-Feld
+                  FR_L.SETRANGE(RelatedCode_L);    //### auf akt. Element filtern
+                  IF RR_L.FINDFIRST THEN BEGIN   //### ist das Element wirklich vorhanden?
+                     FR_L := RR_L.FIELD(SearchLevel_LT."Assigned to Index Field No.");    //### Feld d. höheren Ebene
+                    RelatedCode_L := FR_L.VALUE;   //### Bsp.: zugeornete HWG zur akt. WG merken
+                  END;
+                  RR_L.CLOSE;
+
+                  //### ist der bisher übergebene Code identisch mit dem geänderten Element?
+                  IF RelatedCode_L = PlanDocLevelBuffer_PT."Index Code" THEN BEGIN
+                    ChangeBufferElement_L := TRUE;
+                  END ELSE BEGIN
+                    IF SearchLevel_LT."Assigned to Index" <> '' THEN
+                      SearchLevel_LT.GET(SearchLevel_LT."Assigned to Index");
+                  END;
+                UNTIL ChangeBufferElement_L OR (SearchLevel_LT."Assigned to Index" = '');
+
+                //### Bsp.: WG aktiv/inaktiv, wenn wir entsprechende Abt. aktiv/inaktiv gesetzt haben
+                IF ChangeBufferElement_L THEN BEGIN
+                  LevelBuffer_LT.Active := Active_P;
+                  LevelBuffer_LT.MODIFY;
+                END;
+              UNTIL LevelBuffer_LT.NEXT = 0;
+            END;
+          END;
+        END;
+      UNTIL PlanDocLevel_LT.NEXT = 0;
+      //### ...080821
+    END;
+
+    PROCEDURE "---------------------"@1117300022();
+    BEGIN
+    END;
+
+    PROCEDURE PlanView_CheckForUnsavedLines@1117300010(PlanDoc_PT@1117300000 : Record 5138642) : Boolean;
+    VAR
+      PlanDocMgt_LC@5079202 : Codeunit 5138633;
+    BEGIN
+      //### vor dem Exportieren des Belegs müssen nochmal alle Ebenen nach nicht gespeicherten
+      //### Zeilen durchsucht werden. Wird eine gefunden, dann Nutzer informieren und abbrechen
+
+      IF PlanDocMgt_LC.ExistUnsavedLines(PlanDoc_PT."No.") THEN BEGIN
+        PlanDocMgt_LC.ShowUnsavedLines(PlanDoc_PT."No.");
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE FillTablesWithPercentage@1117300004(DocNo_P@1117300000 : Code[20]);
+    VAR
+      LevelBuffer_LT@1117300005 : Record 5138645;
+      PlanDocLevel_LT@1117300004 : Record 5138643;
+      PlanDoc_LT@1117300003 : Record 5138642;
+      PlanDocDateRef_LT@1117300006 : Record 5138647;
+      Window_L@1117300002 : Dialog;
+      i_L@1117300001 : Integer;
+      Text001_L@5079200 : TextConst 'DEU=Alte Prozente werden gelöscht. Neue Prozente werden gleichverteilt.\Fortfahren?;ENU=Existing values will be deleted. New values will be distributed equal. \Continue?';
+      Text002_L@5079201 : TextConst 'DEU=Fortschritt: #1## von #2##;ENU=Progress: #1## of #2##';
+    BEGIN
+      //### löscht alle Prozentwerte für die Verteilung in der Puffertabelle
+      //### und in der Datumstabelle (Date Ref.) und Verteilt für alle Ebenen
+      //### die 100% gleichmäßig auf alle (nicht sonstige) Elemente
+
+      IF CONFIRM(Text001_L, FALSE) THEN BEGIN
+        Window_L.OPEN(Text002_L);
+        PlanDoc_LT.RESET;
+        LevelBuffer_LT.RESET;
+        PlanDocLevel_LT.RESET;
+        IF DocNo_P <> '' THEN BEGIN       //### nur für einen speziellen Beleg
+          PlanDoc_LT.SETRANGE("No.", DocNo_P);
+          LevelBuffer_LT.SETRANGE("Planning Document No.", DocNo_P);
+          PlanDocLevel_LT.SETRANGE("Planning Document No.", DocNo_P);
+        END;
+        Window_L.UPDATE(2, PlanDocLevel_LT.COUNT + PlanDoc_LT.COUNT);
+        LevelBuffer_LT.MODIFYALL(Percentage, 0);
+
+        i_L := 0;
+
+        //### Puffertabelle
+        IF PlanDocLevel_LT.FINDSET THEN REPEAT
+          i_L += 1;
+          Window_L.UPDATE(1, i_L);
+          LevelBuffer_LT.SETRANGE("Planning Document No.", PlanDocLevel_LT."Planning Document No.");
+          LevelBuffer_LT.SETRANGE("Planning Document Level", PlanDocLevel_LT."Planning Document Level Index");
+          IF LevelBuffer_LT.FINDFIRST THEN BEGIN
+            LevelBuffer_LT.VALIDATE(Percentage, 0);
+          END;
+        UNTIL PlanDocLevel_LT.NEXT = 0;
+
+        //### Datumstabelle
+        IF PlanDoc_LT.FINDSET THEN REPEAT
+          PlanDocDateRef_LT.RESET;
+          PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanDoc_LT."No.");
+          IF PlanDocDateRef_LT.FINDFIRST THEN
+            PlanDocDateRef_LT.VALIDATE(Percentage, 0);
+        UNTIL PlanDoc_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE InitPlanningStatistic@1117300012();
+    VAR
+      PlanStat_LT@1117300000 : Record 5138652;
+    BEGIN
+      IF NOT PlanStat_LT.GET THEN BEGIN
+        PlanStat_LT.INIT;
+        PlanStat_LT.INSERT;
+      END;
+    END;
+
+    PROCEDURE CalcInvStockRotation@1117300015(VAR PlanView_RT@1117300000 : Record 5138649);
+    VAR
+      PlanSetup_LT@5079201 : Record 5138637;
+      PlanDoc_LT@1117300007 : Record 5138642;
+      PlanStat_LT@1117300002 : Record 5138652;
+      PlanDocDateRef_LT@1117300004 : Record 5138647;
+      TotalClosingInv_L@1117300005 : Decimal;
+      TotalSales_L@1117300006 : Decimal;
+      ClosingInv_L@1117300001 : Decimal;
+      FirstMonth_L@1117300008 : Boolean;
+      StartInv_L@5079200 : Decimal;
+    BEGIN
+      PlanSetup_LT.GET();
+
+      //### einfacher Fall: Datumszeile
+      //### Berechnung: Umsatz / ((AB+EB) / 2)
+      IF PlanView_RT.Date <> 0D THEN BEGIN
+        CASE PlanSetup_LT."Calculation RIT" OF
+          //### VK
+          PlanSetup_LT."Calculation RIT"::Sale :
+            BEGIN
+              IF ((PlanView_RT."Plan Sales Init. Inv." + PlanView_RT."Plan Sales Closing Inv.") / 2) <> 0 THEN
+                PlanView_RT."Plan Inv. Turnover" := PlanView_RT."Plan Sales Amount" * 12 /
+                                          ((PlanView_RT."Plan Sales Init. Inv." + PlanView_RT."Plan Sales Closing Inv.") / 2)
+            END;
+
+          //### EK
+          PlanSetup_LT."Calculation RIT"::Purchase :
+            BEGIN
+              IF ((PlanView_RT."Plan Cost Init. Inv." + PlanView_RT."Plan Cost Closing Inv.") / 2) <> 0 THEN
+                PlanView_RT."Plan Inv. Turnover" := PlanView_RT."Plan Cost of Sales" * 12 /
+                                          ((PlanView_RT."Plan Cost Init. Inv." + PlanView_RT."Plan Cost Closing Inv.") / 2)
+            END;
+        END;
+        //PlanView_RT.MODIFY;
+        EXIT;
+      END;
+
+      //### Beleg holen wegen Anzahl Monate für Durchschnittsbestand
+      IF NOT PlanDoc_LT.GET(PlanView_RT."Planning Document No.") THEN
+        ERROR(Text001_G);
+
+      //### alle Monate durchlaufen und für jeden Umsatz und d. EB berechnen
+      TotalSales_L := 0;
+      TotalClosingInv_L := 0;
+      PlanDocDateRef_LT.RESET;
+      PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanView_RT."Planning Document No.");
+
+      PlanStat_LT.RESET;
+      PlanStat_LT.SETRANGE("Planning Document No.", PlanView_RT."Planning Document No.");
+
+      IF PlanView_RT."Index 1" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 1", PlanView_RT."Index 1");
+      IF PlanView_RT."Index 2" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 2", PlanView_RT."Index 2");
+      IF PlanView_RT."Index 3" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 3", PlanView_RT."Index 3");
+      IF PlanView_RT."Index 4" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 4", PlanView_RT."Index 4");
+      IF PlanView_RT."Index 5" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 5", PlanView_RT."Index 5");
+      IF PlanView_RT."Index 6" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 6", PlanView_RT."Index 6");
+
+      ClosingInv_L := 0;
+      FirstMonth_L := TRUE;
+      IF PlanDocDateRef_LT.FINDSET THEN REPEAT
+        PlanStat_LT.SETRANGE(DateFilter, PlanDocDateRef_LT.Date);
+        CASE PlanSetup_LT."Calculation RIT" OF
+          PlanSetup_LT."Calculation RIT"::Sale :
+            BEGIN
+              PlanStat_LT.CALCFIELDS("Plan VK Umsatz"
+                                     ,"Plan VK Rabatt"
+                                     ,"Plan VK Abschrift"
+                                     ,"Plan VK Anfangsbestand"
+                                     ,"Plan VK WE (Limit)"
+                                    );
+              TotalSales_L += PlanStat_LT."Plan VK Umsatz";
+
+              IF FirstMonth_L THEN BEGIN
+                ClosingInv_L := (PlanStat_LT."Plan VK Anfangsbestand" - PlanStat_LT."Plan VK Umsatz" -
+                      PlanStat_LT."Plan VK Rabatt" -  PlanStat_LT."Plan VK Abschrift" + PlanStat_LT."Plan VK WE (Limit)" );
+                StartInv_L := PlanStat_LT."Plan VK Anfangsbestand";
+              END ELSE
+                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Plan VK Umsatz" -
+                      PlanStat_LT."Plan VK Rabatt" -  PlanStat_LT."Plan VK Abschrift" + PlanStat_LT."Plan VK WE (Limit)" );
+
+              TotalClosingInv_L += ClosingInv_L;
+              FirstMonth_L := FALSE;
+            END;
+
+          PlanSetup_LT."Calculation RIT"::Purchase :
+            BEGIN
+              PlanStat_LT.CALCFIELDS("Plan EK Umsatz"
+                                     ,"Plan EK Anfangsbestand"
+                                     ,"Plan EK WE (Limit)"
+                                    );
+              TotalSales_L += PlanStat_LT."Plan EK Umsatz";
+
+              IF FirstMonth_L THEN BEGIN
+                ClosingInv_L := (PlanStat_LT."Plan EK Anfangsbestand" - PlanStat_LT."Plan EK Umsatz" +
+                       PlanStat_LT."Plan EK WE (Limit)" );
+                StartInv_L := PlanStat_LT."Plan VK Anfangsbestand";
+              END ELSE
+                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Plan EK Umsatz" +
+                       PlanStat_LT."Plan EK WE (Limit)" );
+
+              TotalClosingInv_L += ClosingInv_L;
+              FirstMonth_L := FALSE;
+            END;
+        END;
+      UNTIL PlanDocDateRef_LT.NEXT = 0;
+
+      //### SumEB ist Summe der Endbestände für die n Plan-Monate, daher nochmal: / n * 12
+      //IF (TotalClosingInv_L / PlanDocDateRef_LT.COUNT) <> 0 THEN
+      //  PlanView_PT."Plan Inv. Turnover" := (TotalSales_L / PlanDocDateRef_LT.COUNT * 12)  / (TotalClosingInv_L / PlanDocDateRef_LT.COUNT);
+
+      //### AB + 12 mal EB für Berechnung des Durchschnittsbestandes:
+      TotalClosingInv_L += StartInv_L;
+      IF (TotalClosingInv_L / (PlanDocDateRef_LT.COUNT + 1)) <> 0 THEN
+        PlanView_RT."Plan Inv. Turnover" := TotalSales_L / (TotalClosingInv_L / (PlanDocDateRef_LT.COUNT + 1))
+      ELSE
+        PlanView_RT."Plan Inv. Turnover" := 0;
+
+      //PlanView_RT.MODIFY;
+    END;
+
+    PROCEDURE CalcInvStockRotationVJ@1117300016(VAR PlanView_RT@1117300000 : Record 5138649);
+    VAR
+      PlanSetup_LT@5079201 : Record 5138637;
+      PlanDoc_LT@1117300007 : Record 5138642;
+      PlanStat_LT@1117300002 : Record 5138652;
+      PlanDocDateRef_LT@1117300004 : Record 5138647;
+      TotalClosingInv_L@1117300005 : Decimal;
+      TotalSales_L@1117300006 : Decimal;
+      ClosingInv_L@1117300001 : Decimal;
+      FirstMonth_L@1117300008 : Boolean;
+      StartInv_L@5079200 : Decimal;
+    BEGIN
+      PlanSetup_LT.GET();
+
+      //### einfacher Fall: Datumszeile
+      //### Berechnung: Umsatz / ((AB+EB) / 2)
+      IF PlanView_RT.Date <> 0D THEN BEGIN
+        CASE PlanSetup_LT."Calculation RIT" OF
+          //### VK
+          PlanSetup_LT."Calculation RIT"::Sale :
+            BEGIN
+              IF ((PlanView_RT."Ref. Sales Init. Inv." + PlanView_RT."Ref. Sales Closing Inv.") / 2) <> 0 THEN
+                PlanView_RT."Ref. Inv. Turnover" := PlanView_RT."Ref. Sales Amount" * 12 /
+                                          ((PlanView_RT."Ref. Sales Init. Inv." + PlanView_RT."Ref. Sales Closing Inv.") / 2)
+            END;
+
+          //### EK
+          PlanSetup_LT."Calculation RIT"::Purchase :
+            BEGIN
+              IF ((PlanView_RT."Ref. Cost Init. Inv." + PlanView_RT."Ref. Cost Closing Inv.") / 2) <> 0 THEN
+                PlanView_RT."Ref. Inv. Turnover" := PlanView_RT."Ref. Cost of Sales" * 12 /
+                                          ((PlanView_RT."Ref. Cost Init. Inv." + PlanView_RT."Ref. Cost Closing Inv.") / 2)
+            END;
+        END;
+        //PlanView_PT.MODIFY;
+        EXIT;
+      END;
+
+      //### Beleg holen wegen Anzahl Monate für Durchschnittsbestand
+      IF NOT PlanDoc_LT.GET(PlanView_RT."Planning Document No.") THEN
+        ERROR(Text001_G);
+
+      //### alle Monate durchlaufen und für jeden Umsatz und d. EB berechnen
+      TotalSales_L := 0;
+      TotalClosingInv_L := 0;
+      PlanDocDateRef_LT.RESET;
+      PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanView_RT."Planning Document No.");
+
+      PlanStat_LT.RESET;
+      PlanStat_LT.SETRANGE("Planning Document No.", PlanView_RT."Planning Document No.");
+
+      IF PlanView_RT."Index 1" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 1", PlanView_RT."Index 1");
+      IF PlanView_RT."Index 2" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 2", PlanView_RT."Index 2");
+      IF PlanView_RT."Index 3" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 3", PlanView_RT."Index 3");
+      IF PlanView_RT."Index 4" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 4", PlanView_RT."Index 4");
+      IF PlanView_RT."Index 5" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 5", PlanView_RT."Index 5");
+      IF PlanView_RT."Index 6" <> '' THEN
+        PlanStat_LT.SETRANGE("Index 6", PlanView_RT."Index 6");
+
+      ClosingInv_L := 0;
+      FirstMonth_L := TRUE;
+      IF PlanDocDateRef_LT.FINDSET THEN REPEAT
+        PlanStat_LT.SETRANGE(DateFilter, PlanDocDateRef_LT."Reference Date");
+        CASE PlanSetup_LT."Calculation RIT" OF
+          //### VK
+          PlanSetup_LT."Calculation RIT"::Sale :
+            BEGIN
+              PlanStat_LT.CALCFIELDS("Vgl. VK Umsatz"
+                                     ,"Vgl. VK Rabatt"
+                                     ,"Vgl. VK Abschrift"
+                                     ,"Vgl. VK Anfangsbestand"
+                                     ,"Vgl. VK WE (Limit)"
+                                    );
+              TotalSales_L += PlanStat_LT."Vgl. VK Umsatz";
+
+              IF FirstMonth_L THEN BEGIN
+                ClosingInv_L := (PlanStat_LT."Vgl. VK Anfangsbestand" - PlanStat_LT."Vgl. VK Umsatz" -
+                      PlanStat_LT."Vgl. VK Rabatt" -  PlanStat_LT."Vgl. VK Abschrift" + PlanStat_LT."Vgl. VK WE (Limit)" );
+                StartInv_L := PlanStat_LT."Vgl. VK Anfangsbestand";
+              END ELSE
+                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Vgl. VK Umsatz" -
+                      PlanStat_LT."Vgl. VK Rabatt" -  PlanStat_LT."Vgl. VK Abschrift" + PlanStat_LT."Vgl. VK WE (Limit)" );
+
+              TotalClosingInv_L += ClosingInv_L;
+              FirstMonth_L := FALSE;
+            END;
+
+          //### VK
+          PlanSetup_LT."Calculation RIT"::Purchase :
+            BEGIN
+              PlanStat_LT.CALCFIELDS("Vgl. EK Umsatz" ,"Vgl. EK Anfangsbestand" ,"Vgl. EK WE (Limit)");
+              TotalSales_L += PlanStat_LT."Vgl. EK Umsatz";
+
+              IF FirstMonth_L THEN BEGIN
+                ClosingInv_L := (PlanStat_LT."Vgl. EK Anfangsbestand" - PlanStat_LT."Vgl. EK Umsatz" + PlanStat_LT."Vgl. EK WE (Limit)");
+                StartInv_L := PlanStat_LT."Vgl. VK Anfangsbestand";
+              END ELSE
+                ClosingInv_L := (ClosingInv_L - PlanStat_LT."Vgl. EK Umsatz" + PlanStat_LT."Vgl. EK WE (Limit)" );
+
+              TotalClosingInv_L += ClosingInv_L;
+              FirstMonth_L := FALSE;
+            END;
+
+        END;
+      UNTIL PlanDocDateRef_LT.NEXT = 0;
+
+
+      //### SumEB ist Summe der Endbestände für die n Plan-Monate, daher nochmal: / n * 12
+
+      //IF (TotalClosingInv_L / PlanDocDateRef_LT.COUNT) <> 0 THEN
+      //  PlanView_PT."Ref. Inv. Turnover" := (TotalSales_L / PlanDocDateRef_LT.COUNT * 12)  / (TotalClosingInv_L / PlanDocDateRef_LT.COUNT);
+
+      //### AB + 12 mal EB für Berechnung des Durchschnittsbestandes:
+      TotalClosingInv_L += StartInv_L;
+      IF (TotalClosingInv_L / (PlanDocDateRef_LT.COUNT + 1)) <> 0 THEN
+        PlanView_RT."Ref. Inv. Turnover" := TotalSales_L / (TotalClosingInv_L / (PlanDocDateRef_LT.COUNT + 1))
+      ELSE
+        PlanView_RT."Ref. Inv. Turnover" := 0;
+    END;
+
+    PROCEDURE "--------------------------"@1117300019();
+    BEGIN
+    END;
+
+    PROCEDURE GetMaxNoOfLevels@1117300025() : Integer;
+    BEGIN
+      //### 090528
+      EXIT(6);
+    END;
+
+    PROCEDURE "---------------------------"@1117300002();
+    BEGIN
+    END;
+
+    PROCEDURE InitDescriptionOptions@1117300009(PlanDoc_PT@1117300000 : Record 5138642;VAR DescrOptions_R@1117300001 : ARRAY [6] OF 'Code,Description,Both');
+    VAR
+      PlanDocLevel_LT@1117300002 : Record 5138643;
+      PlanLevel_LT@1117300003 : Record 5138641;
+    BEGIN
+      //### BEDAV LINK 110923...
+      //### Funktion übernimmt für alle Belegebenen die Beschriftungsoptionen (Code/Beschr./Beides) in ein Array
+      CLEAR(DescrOptions_R);
+
+      PlanDocLevel_LT.RESET;
+      PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+      IF PlanDocLevel_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF PlanLevel_LT.GET(PlanDocLevel_LT."Index Code") THEN BEGIN
+            DescrOptions_R[PlanDocLevel_LT."Planning Document Level Index"] := PlanLevel_LT."Description in Document";
+          END;
+        UNTIL PlanDocLevel_LT.NEXT = 0;
+      END;
+      //### ...BEDAV LINK 110923
+    END;
+
+    PROCEDURE GetDescriptionArray@1117300030(PlanView_PT@1117300001 : Record 5138649;PlanDoc_PT@5079203 : Record 5138642;VAR DescrArray_R@1117300000 : ARRAY [6] OF Text[50];DescrOptions_P@1117300002 : ARRAY [6] OF 'Code,Description,Both';VAR LineInformation_R@5079200 : Text);
+    VAR
+      PlanDoc_LT@5079202 : Record 5138642;
+      Separator_L@5079201 : Text;
+    BEGIN
+      //### BEDAV LINK 110923...
+      //### Funktion füllt für die übergebene Zeile die Indexfelder pro Ebene (im Array)
+      //### entsprechend der Beschreibungseinstellungen der Ebenen
+
+      CLEAR(DescrArray_R);
+
+      IF PlanView_PT."Index 1" <> '' THEN BEGIN
+        CASE DescrOptions_P[1] OF
+          DescrOptions_P::Code : DescrArray_R[1] := PlanView_PT."Index 1";
+          DescrOptions_P::Description : DescrArray_R[1] := PlanView_PT."Description 1";
+          DescrOptions_P::Both : DescrArray_R[1] := PlanView_PT."Index 1" + ' ' + PlanView_PT."Description 1";
+        END;
+      END;
+
+      IF PlanView_PT."Index 2" <> '' THEN BEGIN
+        CASE DescrOptions_P[2] OF
+          DescrOptions_P::Code : DescrArray_R[2] := PlanView_PT."Index 2";
+          DescrOptions_P::Description : DescrArray_R[2] := PlanView_PT."Description 2";
+          DescrOptions_P::Both : DescrArray_R[2] := PlanView_PT."Index 2" + ' ' + PlanView_PT."Description 2";
+        END;
+      END;
+
+      IF PlanView_PT."Index 3" <> '' THEN BEGIN
+        CASE DescrOptions_P[3] OF
+          DescrOptions_P::Code : DescrArray_R[3] := PlanView_PT."Index 3";
+          DescrOptions_P::Description : DescrArray_R[3] := PlanView_PT."Description 3";
+          DescrOptions_P::Both : DescrArray_R[3] := PlanView_PT."Index 3" + ' ' + PlanView_PT."Description 3";
+        END;
+      END;
+
+      IF PlanView_PT."Index 4" <> '' THEN BEGIN
+        CASE DescrOptions_P[4] OF
+          DescrOptions_P::Code : DescrArray_R[4] := PlanView_PT."Index 4";
+          DescrOptions_P::Description : DescrArray_R[4] := PlanView_PT."Description 4";
+          DescrOptions_P::Both : DescrArray_R[4] := PlanView_PT."Index 4" + ' ' + PlanView_PT."Description 4";
+        END;
+      END;
+
+      IF PlanView_PT."Index 5" <> '' THEN BEGIN
+        CASE DescrOptions_P[5] OF
+          DescrOptions_P::Code : DescrArray_R[5] := PlanView_PT."Index 5";
+          DescrOptions_P::Description : DescrArray_R[5] := PlanView_PT."Description 5";
+          DescrOptions_P::Both : DescrArray_R[5] := PlanView_PT."Index 5" + ' ' + PlanView_PT."Description 5";
+        END;
+      END;
+
+      IF PlanView_PT."Index 6" <> '' THEN BEGIN
+        CASE DescrOptions_P[6] OF
+          DescrOptions_P::Code : DescrArray_R[6] := PlanView_PT."Index 6";
+          DescrOptions_P::Description : DescrArray_R[6] := PlanView_PT."Description 6";
+          DescrOptions_P::Both : DescrArray_R[6] := PlanView_PT."Index 6" + ' ' + PlanView_PT."Description 6";
+        END;
+      END;
+      //### ...BEDAV LINK 110923
+
+
+      //### BEDAV ASH 160122... : Zeileninformation für Anzeige wenn keine Spaltenfixierung möglich ist
+      CLEAR(LineInformation_R);
+      Separator_L := ' - ';
+      IF DescrArray_R[1] <> '' THEN
+        LineInformation_R := DescrArray_R[1];
+      IF DescrArray_R[2] <> '' THEN
+        LineInformation_R := LineInformation_R + Separator_L + DescrArray_R[2];
+      IF DescrArray_R[3] <> '' THEN
+        LineInformation_R := LineInformation_R + Separator_L + DescrArray_R[3];
+      IF DescrArray_R[4] <> '' THEN
+        LineInformation_R := LineInformation_R + Separator_L + DescrArray_R[4];
+      IF DescrArray_R[5] <> '' THEN
+        LineInformation_R := LineInformation_R + Separator_L + DescrArray_R[5];
+      IF DescrArray_R[6] <> '' THEN
+        LineInformation_R := LineInformation_R + Separator_L + DescrArray_R[6];
+
+      IF PlanView_PT.Date <> 0D THEN BEGIN
+        IF LineInformation_R <> '' THEN BEGIN
+          IF PlanDoc_PT."Show Date Description" THEN
+            LineInformation_R := LineInformation_R + Separator_L + 'Monat'
+          ELSE
+            LineInformation_R := LineInformation_R + Separator_L + FORMAT(PlanView_PT.Date);
+        END ELSE BEGIN
+          IF PlanDoc_PT."Show Date Description" THEN
+            LineInformation_R := 'Monat'
+          ELSE
+            LineInformation_R := FORMAT(PlanView_PT.Date);
+        END;
+      END;
+
+      //### ...BEDAV ASH 160122
+    END;
+
+    PROCEDURE SetLinesFixed@1117300011(PlanView_PT@1117300000 : Record 5138649);
+    VAR
+      PlanDocLevel_LT@1117300003 : Record 5138643;
+      PlanView_LT@1117300004 : Record 5138649;
+      PlanCube_LT@1117300006 : Record 5138650;
+      MsgText_L@1117300001 : Text[250];
+      i_L@1117300002 : Integer;
+      Window_L@1117300005 : Dialog;
+      Text001_L@5079200 : TextConst 'DEU=Gesamtzeile;ENU=Total line';
+    BEGIN
+      //### BEDAV LINK 120502...
+
+      //### Fixierung nur auf Gesamtebenen erlauben, nicht auf Monaten (Prüfungen zu aufwendig!)
+      IF PlanView_PT.Date <> 0D THEN
+        ERROR(Text005_G);
+
+      IF PlanView_PT."Planning Document Level" = 0 THEN BEGIN
+        MsgText_L := Text001_L;
+      END ELSE BEGIN
+        PlanDocLevel_LT.RESET;
+        PlanDocLevel_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+        PlanDocLevel_LT.SETFILTER("Planning Document Level Index", '<=%1 & >%2', PlanView_PT."Planning Document Level", 0);
+        IF PlanDocLevel_LT.FIND('-') THEN BEGIN
+          MsgText_L := '';
+          i_L := 0;
+          REPEAT
+            i_L += 1;
+
+            MsgText_L := MsgText_L + PlanDocLevel_LT."Index Description" + ': ';
+            CASE i_L OF
+              1 : MsgText_L := MsgText_L + PlanView_PT."Index 1";
+              2 : MsgText_L := MsgText_L + PlanView_PT."Index 2";
+              3 : MsgText_L := MsgText_L + PlanView_PT."Index 3";
+              4 : MsgText_L := MsgText_L + PlanView_PT."Index 4";
+              5 : MsgText_L := MsgText_L + PlanView_PT."Index 5";
+              6 : MsgText_L := MsgText_L + PlanView_PT."Index 6";
+            END;
+            MsgText_L := MsgText_L + '\';
+          UNTIL PlanDocLevel_LT.NEXT = 0;
+          MsgText_L := DELCHR(MsgText_L, '>', '\');
+        END;
+      END;
+
+      IF PlanView_PT.Fixed THEN
+        MsgText_L := STRSUBSTNO(Text003_G, MsgText_L)
+      ELSE
+        MsgText_L := STRSUBSTNO(Text004_G, MsgText_L);
+
+      IF NOT CONFIRM(MsgText_L, FALSE) THEN
+        EXIT;
+
+
+      Window_L.OPEN(Text006_G);
+
+      //### alle darunter liegenden Ebenen fixieren (View):
+      PlanView_LT.RESET;
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanView_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanView_LT.SETFILTER("Planning Document Level", '>=%1', PlanView_PT."Planning Document Level");
+      PlanView_LT.SETFILTER("Index 1", PlanView_PT."Index 1");
+      PlanView_LT.SETFILTER("Index 2", PlanView_PT."Index 2");
+      PlanView_LT.SETFILTER("Index 3", PlanView_PT."Index 3");
+      PlanView_LT.SETFILTER("Index 4", PlanView_PT."Index 4");
+      PlanView_LT.SETFILTER("Index 5", PlanView_PT."Index 5");
+      PlanView_LT.SETFILTER("Index 6", PlanView_PT."Index 6");
+      PlanView_LT.MODIFYALL(Fixed, PlanView_PT.Fixed);
+
+      //### zugehörige Cubezeilen fixieren:
+      PlanCube_LT.RESET;
+      PlanCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanCube_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanCube_LT.SETFILTER("Index 1", PlanView_PT."Index 1");
+      PlanCube_LT.SETFILTER("Index 2", PlanView_PT."Index 2");
+      PlanCube_LT.SETFILTER("Index 3", PlanView_PT."Index 3");
+      PlanCube_LT.SETFILTER("Index 4", PlanView_PT."Index 4");
+      PlanCube_LT.SETFILTER("Index 5", PlanView_PT."Index 5");
+      PlanCube_LT.SETFILTER("Index 6", PlanView_PT."Index 6");
+      PlanCube_LT.MODIFYALL(Fixed, PlanView_PT.Fixed);
+      //### ...BEDAV LINK 120502
+
+
+      //### übergeordnete Viewzeilen auf Korrektheit prüfen und ggf. Fixieren/Fixierung aufheben:
+      SetFixedLinesOnUpperLevels(PlanView_PT);
+
+      Window_L.CLOSE;
+    END;
+
+    PROCEDURE SetFixedLinesOnUpperLevels@5079237(PlanView_PT@5079200 : Record 5138649);
+    VAR
+      PlanView_LT@5079201 : Record 5138649;
+      AllFixed_L@5079202 : Boolean;
+    BEGIN
+      //### rekursives Prüfen und Korrigieren von Fixiert-Kennzeichen auf übergeordneten Ebenen:
+
+      //### Abbruch bei Gesamtebene:
+      IF PlanView_PT."Planning Document Level" = 0 THEN
+        EXIT;
+
+      //### sind alle Elemente der aktuellen Ebene fixiert:
+      PlanView_LT.RESET;
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanView_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanView_LT.SETRANGE("Planning Document Level", PlanView_PT."Planning Document Level");
+      PlanView_LT.SETRANGE(Date, 0D);
+      IF PlanView_PT."Planning Document Level" > 1 THEN
+        PlanView_LT.SETRANGE("Index 1", PlanView_PT."Index 1");
+      IF PlanView_PT."Planning Document Level" > 2 THEN
+        PlanView_LT.SETRANGE("Index 2", PlanView_PT."Index 2");
+      IF PlanView_PT."Planning Document Level" > 3 THEN
+        PlanView_LT.SETRANGE("Index 3", PlanView_PT."Index 3");
+      IF PlanView_PT."Planning Document Level" > 4 THEN
+        PlanView_LT.SETRANGE("Index 4", PlanView_PT."Index 4");
+      IF PlanView_PT."Planning Document Level" > 5 THEN
+        PlanView_LT.SETRANGE("Index 5", PlanView_PT."Index 5");
+      IF PlanView_PT."Planning Document Level" > 6 THEN
+        PlanView_LT.SETRANGE("Index 6", PlanView_PT."Index 6");
+      PlanView_LT.SETRANGE(Fixed, FALSE);
+      AllFixed_L := PlanView_LT.ISEMPTY;
+
+
+      //### Elternzeile prüfen und ggf. korrigieren:
+      PlanView_LT.SETRANGE(Fixed);
+      PlanView_LT.SETRANGE("Planning Document Level", PlanView_PT."Planning Document Level" - 1);
+      PlanView_LT.FINDFIRST;
+      IF PlanView_LT.Fixed <> AllFixed_L THEN BEGIN
+        PlanView_LT.Fixed := AllFixed_L;
+        PlanView_LT.MODIFY;
+        SetFixedLinesOnUpperLevels(PlanView_LT);    //### weiter nach oben
+      END;
+    END;
+
+    PROCEDURE CheckActualLine@1117300013(PlanDoc_PT@1119402000 : Record 5138642;Date_P@1117300001 : Date) : Boolean;
+    BEGIN
+      //### Fkt. liefert für Kontrollbeleg für vergangene Monate true, sonst false
+      EXIT ((PlanDoc_PT."Document Type" = PlanDoc_PT."Document Type"::"Control Document") AND
+            (Date_P < CALCDATE('<CM +1D>', WORKDATE)));
+    END;
+
+    PROCEDURE CreateStructureTemplate@1119402001(VAR PlanDoc_RT@1119402000 : Record 5138642;PlanType_P@1119402001 : Code[20];ShowDialog_P@1119402007 : Boolean);
+    VAR
+      PlanType_LT@1119402003 : Record 5138648;
+      PlanLevelInsert_LT@1119402005 : Record 5138641;
+      TotalDocLevel_LT@1119402006 : Record 5138643;
+      Window@1119402004 : Dialog;
+      Text001_L@1117300000 : TextConst 'DEU=Belegebenen konnten nicht angelegt werden!';
+      Text002_L@5079200 : TextConst 'DEU=Erstelle Ebene #1#######;ENU=Create level #1#######';
+      Text003_L@5079201 : TextConst 'DEU=Ebene %1 ist nicht eingerichtet.;ENU=Level %1 not found in setup.';
+    BEGIN
+      //### Funktion zum automatischen Anlegen der Ebenen (laut Einstellung im Planungstyp)
+
+      IF PlanType_LT.GET(PlanType_P) THEN BEGIN
+        IF ShowDialog_P THEN BEGIN
+          Window.OPEN(Text002_L);
+        END;
+
+        PlanDoc_RT."Auto Filter On Level Changing" := PlanType_LT."Auto Filter On Level Changing";    //### autom. Filterung bei Ebenenwechsel
+
+        //### Datum optional auch auf Gesamtebene übertragen!
+        TotalDocLevel_LT.RESET;
+        TotalDocLevel_LT.SETRANGE("Planning Document No.", PlanDoc_RT."No.");
+        TotalDocLevel_LT.SETRANGE("Planning Document Level Index", 0);
+        IF TotalDocLevel_LT.FINDFIRST THEN BEGIN
+          TotalDocLevel_LT."Activate Date Level" := PlanType_LT."Use Date Level";
+          TotalDocLevel_LT.MODIFY;
+        END;
+
+        IF PlanLevelInsert_LT.GET(PlanType_LT.Level1) THEN BEGIN
+          IF ShowDialog_P THEN BEGIN
+            Window.UPDATE(1, PlanLevelInsert_LT."Index Description");
+          END;
+          CreateLevelFromTemplate(CREATEDATETIME(WORKDATE, TIME),
+                      PlanLevelInsert_LT."Index Code",
+                      PlanLevelInsert_LT."Index Table No.",
+                      PlanLevelInsert_LT."Index Description",
+                      PlanDoc_RT."No.",
+                      1,   //### Ebene vert.
+                      PlanType_LT."Use Date Level");
+        END;
+
+
+        IF PlanLevelInsert_LT.GET(PlanType_LT.Level2) THEN BEGIN
+          IF ShowDialog_P THEN BEGIN
+            Window.UPDATE(1, PlanLevelInsert_LT."Index Description");
+          END;
+          CreateLevelFromTemplate(CREATEDATETIME(WORKDATE, TIME),
+                      PlanLevelInsert_LT."Index Code",
+                      PlanLevelInsert_LT."Index Table No.",
+                      PlanLevelInsert_LT."Index Description",
+                      PlanDoc_RT."No.",
+                      2,   //### Ebene vert.
+                      PlanType_LT."Use Date Level");
+        END;
+
+
+        IF PlanLevelInsert_LT.GET(PlanType_LT.Level3) THEN BEGIN
+          IF ShowDialog_P THEN BEGIN
+            Window.UPDATE(1, PlanLevelInsert_LT."Index Description");
+          END;
+          CreateLevelFromTemplate(CREATEDATETIME(WORKDATE, TIME),
+                      PlanLevelInsert_LT."Index Code",
+                      PlanLevelInsert_LT."Index Table No.",
+                      PlanLevelInsert_LT."Index Description",
+                      PlanDoc_RT."No.",
+                      3,   //### Ebene vert.
+                      PlanType_LT."Use Date Level");
+        END;
+
+
+        IF PlanLevelInsert_LT.GET(PlanType_LT.Level4) THEN BEGIN
+          IF ShowDialog_P THEN BEGIN
+            Window.UPDATE(1, PlanLevelInsert_LT."Index Description");
+          END;
+          CreateLevelFromTemplate(CREATEDATETIME(WORKDATE, TIME),
+                      PlanLevelInsert_LT."Index Code",
+                      PlanLevelInsert_LT."Index Table No.",
+                      PlanLevelInsert_LT."Index Description",
+                      PlanDoc_RT."No.",
+                      4,   //### Ebene vert.
+                      PlanType_LT."Use Date Level");
+        END;
+
+        IF PlanLevelInsert_LT.GET(PlanType_LT.Level5) THEN BEGIN
+          IF ShowDialog_P THEN BEGIN
+            Window.UPDATE(1, PlanLevelInsert_LT."Index Description");
+          END;
+          CreateLevelFromTemplate(CREATEDATETIME(WORKDATE, TIME),
+                      PlanLevelInsert_LT."Index Code",
+                      PlanLevelInsert_LT."Index Table No.",
+                      PlanLevelInsert_LT."Index Description",
+                      PlanDoc_RT."No.",
+                      5,   //### Ebene vert.
+                      PlanType_LT."Use Date Level");
+        END;
+
+        IF PlanLevelInsert_LT.GET(PlanType_LT.Level6) THEN BEGIN
+          IF ShowDialog_P THEN BEGIN
+            Window.UPDATE(1, PlanLevelInsert_LT."Index Description");
+          END;
+          CreateLevelFromTemplate(CREATEDATETIME(WORKDATE, TIME),
+                      PlanLevelInsert_LT."Index Code",
+                      PlanLevelInsert_LT."Index Table No.",
+                      PlanLevelInsert_LT."Index Description",
+                      PlanDoc_RT."No.",
+                      6,   //### Ebene vert.
+                      PlanType_LT."Use Date Level");
+        END;
+
+        IF ShowDialog_P THEN BEGIN
+          Window.CLOSE;
+        END;
+      END ELSE
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE CreateLevelFromTemplate@1119402003(DateTime_P@1119402000 : DateTime;IndexCode_P@1119402001 : Code[20];IndexTableNo_P@1119402002 : Integer;IndexDescription_P@1119402003 : Text[100];DocNo_P@1119402004 : Code[20];LevelVert_P@1119402006 : Integer;UseDateLevel_P@1119402018 : Boolean);
+    VAR
+      PlanDocLevel_LT@1119402007 : Record 5138643;
+      ParentPlanDocLevel_LT@1119402009 : Record 5138643;
+      PlanDocMgmt_LC@1119402017 : Codeunit 5138633;
+      RR1_LRR@1119402011 : RecordRef;
+      RR2_LRR@1119402012 : RecordRef;
+      FR1_LFR@1119402013 : FieldRef;
+      FR2_LFR@1119402014 : FieldRef;
+      FieldNoVar_L@1119402015 : Integer;
+      Text001_L@1117300000 : TextConst 'DEU=Elternebene nicht gefunden.';
+    BEGIN
+      IF NOT PlanDocLevel_LT.GET(DocNo_P, LevelVert_P) THEN BEGIN
+        IF NOT ParentPlanDocLevel_LT.GET(DocNo_P, LevelVert_P - 1) THEN
+          ERROR(Text001_L);
+        PlanDocLevel_LT.INIT;
+        PlanDocLevel_LT := ParentPlanDocLevel_LT;
+
+        PlanDocLevel_LT."Planning Document Level Index" := LevelVert_P;
+        PlanDocLevel_LT."Index Code" := IndexCode_P;
+        PlanDocLevel_LT."Index Description" := IndexDescription_P;
+        PlanDocLevel_LT."Timestamp Planning Values" := DateTime_P;
+        PlanDocLevel_LT."Timestamp Reference Values" := DateTime_P;
+        PlanDocLevel_LT."Index Table No." := IndexTableNo_P;
+        PlanDocLevel_LT."Document Level Buffer Created" := FALSE;
+        PlanDocLevel_LT."Activate Date Level" := UseDateLevel_P;      //### Datumsebene optional
+        PlanDocLevel_LT.INSERT;
+        RR1_LRR.OPEN(DATABASE::"Planning Document Level");
+        RR1_LRR.GETTABLE(PlanDocLevel_LT);
+        RR2_LRR.OPEN(DATABASE::"Planning Document Level");
+        RR2_LRR.GETTABLE(ParentPlanDocLevel_LT);
+        FieldNoVar_L := 1010;
+        FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L);
+        FR2_LFR := RR2_LRR.FIELD(FieldNoVar_L);
+        WHILE FORMAT(FR2_LFR.VALUE) <> '' DO BEGIN
+          FR1_LFR.VALUE := FR2_LFR.VALUE;
+          FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L + 1);
+          FR2_LFR := RR2_LRR.FIELD(FieldNoVar_L + 1);
+          FR1_LFR.VALUE := FR2_LFR.VALUE;
+          FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L + 2);
+          FR2_LFR := RR2_LRR.FIELD(FieldNoVar_L + 2);
+          FR1_LFR.VALUE := FR2_LFR.VALUE;
+          FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L + 3);
+          FR2_LFR:= RR2_LRR.FIELD(FieldNoVar_L + 3);
+          FR1_LFR.VALUE := FR2_LFR.VALUE;
+          FieldNoVar_L := FieldNoVar_L + 10;
+          FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L);
+          FR2_LFR := RR2_LRR.FIELD(FieldNoVar_L);
+        END;
+        FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L);
+        FR1_LFR.VALUE := IndexCode_P;
+        FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L + 1);
+        FR1_LFR.VALUE := IndexDescription_P;
+        FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L + 2);
+        FR1_LFR.VALUE := IndexTableNo_P;
+        FR1_LFR := RR1_LRR.FIELD(FieldNoVar_L + 3);
+        FR1_LFR.VALUE := LevelVert_P;
+        RR1_LRR.MODIFY;
+        RR1_LRR.CLOSE;
+        RR2_LRR.CLOSE;
+      END;
+
+      PlanDocLevel_LT.GET(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index");
+      PlanDocLevel_LT.CheckPathEnd(PlanDocLevel_LT);
+      PlanDocLevel_LT.MODIFY;
+      ParentPlanDocLevel_LT.CheckPathEnd(ParentPlanDocLevel_LT);
+      ParentPlanDocLevel_LT.MODIFY;
+      PlanDocLevel_LT.GET(PlanDocLevel_LT."Planning Document No.", PlanDocLevel_LT."Planning Document Level Index");
+
+      PlanDocLevel_LT.MODIFY;
+      PlanDocMgmt_LC.CreateBuffer(DocNo_P, FALSE);
+      PlanDocLevel_LT."Document Level Buffer Created" := TRUE;
+      PlanDocLevel_LT.MODIFY;
+      PlanDocLevel_LT.UpdateNoOfRecords(PlanDocLevel_LT);      //### Anzahl Elemente neu ermitteln
+
+      //### ...091208
+    END;
+
+    PROCEDURE "-------------------- Fkt. aus Pages ausgelagert ---------------------"@1117300014();
+    BEGIN
+    END;
+
+    PROCEDURE InitCaptionArrayRefValues@1117300017(VAR CaptionArray_R@1117300000 : ARRAY [100] OF Text[50];PlanDoc_PT@1117300001 : Record 5138642);
+    BEGIN
+      CLEAR(CaptionArray_R);
+
+      CASE PlanDoc_PT."Document Type" OF
+        PlanDoc_PT."Document Type"::"Planning Document" :
+          BEGIN
+            CaptionArray_R[1] := '1,5,,' + 'Vorjahr VK Umsatz';
+            //CaptionArray_R[2] := '1,5,,' + 'Vorjahr VK Teuerung %';
+            CaptionArray_R[3] := '1,5,,' + 'Vorjahr VK Umsatz mit Rabatt';
+            CaptionArray_R[4] := '1,5,,' + 'Vorjahr VK Umsatz Rabatt';
+            CaptionArray_R[5] := '1,5,,' + 'Vorjahr VK Umsatz Rabatt %';
+            CaptionArray_R[6] := '1,5,,' + 'Vorjahr VK Anfangsbestand';
+            CaptionArray_R[7] := '1,5,,' + 'Vorjahr VK Endbestand';
+            CaptionArray_R[8] := '1,5,,' + 'Vorjahr VK Lageränderung';
+            CaptionArray_R[9] := '1,5,,' + 'Vorjahr VK BPA';
+            CaptionArray_R[10] := '1,5,,' + 'Vorjahr VK BPA %';
+            CaptionArray_R[11] := '1,5,,' + 'Vorjahr VK WE (Limit)';
+            CaptionArray_R[12] := '1,5,,' + 'Vorjahr VK DS-Bestand';
+            CaptionArray_R[13] := '1,5,,' + 'Vorjahr Menge Umsatz';
+            CaptionArray_R[14] := '1,5,,' + 'Vorjahr Menge Umsatz Entw. %';
+            CaptionArray_R[15] := '1,5,,' + 'Vorjahr Menge Anfangsbestand';
+            CaptionArray_R[16] := '1,5,,' + 'Vorjahr Menge Endbestand';
+            CaptionArray_R[17] := '1,5,,' + 'Vorjahr Menge Lageränderung';
+            CaptionArray_R[18] := '1,5,,' + 'Vorjahr Menge Endbestand %';
+            CaptionArray_R[19] := '1,5,,' + 'Vorjahr Menge WE (Limit)';
+            CaptionArray_R[20] := '1,5,,' + 'Vorjahr Menge DS-Bestand';
+            CaptionArray_R[21] := '1,5,,' + 'Vorjahr EK Umsatz';
+            //CaptionArray_R[22] := '1,5,,' + 'Vorjahr EK Teuerung %';
+            CaptionArray_R[23] := '1,5,,' + 'Vorjahr EK Anfangsbestand';
+            CaptionArray_R[24] := '1,5,,' + 'Vorjahr EK Endbestand';
+            CaptionArray_R[25] := '1,5,,' + 'Vorjahr EK Lageränderung';
+            CaptionArray_R[26] := '1,5,,' + 'Vorjahr EK WE (Limit)';
+            CaptionArray_R[27] := '1,5,,' + 'Vorjahr EK DS-Bestand';
+            CaptionArray_R[28] := '1,5,,' + 'Vorjahr d.VKP Umsatz';
+            CaptionArray_R[29] := '1,5,,' + 'Vorjahr d.VKP Umsatz mit PÄ';
+            CaptionArray_R[30] := '1,5,,' + 'Vorjahr d.VKP WE (Limit)';
+            CaptionArray_R[31] := '1,5,,' + 'Vorjahr d.VKP Anfangsbestand';
+            CaptionArray_R[32] := '1,5,,' + 'Vorjahr d.VKP Endbestand';
+            CaptionArray_R[33] := '1,5,,' + 'Vorjahr d.EKP Umsatz';
+            CaptionArray_R[34] := '1,5,,' + 'Vorjahr d.EKP WE (Limit)';
+            CaptionArray_R[35] := '1,5,,' + 'Vorjahr d.EKP Anfangsbestand';
+            CaptionArray_R[36] := '1,5,,' + 'Vorjahr d.EKP Endbestand';
+            CaptionArray_R[37] := '1,5,,' + 'Vorjahr LUG';
+            CaptionArray_R[38] := '1,5,,' + 'Vorjahr Sp% Umsatz';
+            CaptionArray_R[39] := '1,5,,' + 'Vorjahr Sp% Umsatz mit PÄ';
+            CaptionArray_R[40] := '1,5,,' + 'Vorjahr Sp% WE (Limit)';
+            CaptionArray_R[41] := '1,5,,' + 'Vorjahr Sp% Anfangsbestand';
+            CaptionArray_R[42] := '1,5,,' + 'Vorjahr Sp% Endbestand';
+            CaptionArray_R[43] := '1,5,,' + 'Vorjahr Menge off. Best.';
+            CaptionArray_R[44] := '1,5,,' + 'Vorjahr VK off. Best.';
+            CaptionArray_R[45] := '1,5,,' + 'Vorjahr EK off. Best.';
+            CaptionArray_R[46] := '1,5,,';
+            CaptionArray_R[47] := '1,5,,';
+          END;
+
+        PlanDoc_PT."Document Type"::"Control Document" :
+          BEGIN
+            CaptionArray_R[1] := '1,5,,' + 'IST VK Umsatz';
+            //CaptionArray_R[2] := '1,5,,' + 'IST VK Teuerung %';
+            CaptionArray_R[3] := '1,5,,' + 'IST VK Umsatz mit PÄ';
+            CaptionArray_R[4] := '1,5,,' + 'IST VK Umsatz PÄ';
+            CaptionArray_R[5] := '1,5,,' + 'IST VK Umsatz PÄ %';
+            CaptionArray_R[6] := '1,5,,' + 'IST VK Anfangsbestand';
+            CaptionArray_R[7] := '1,5,,' + 'IST VK Endbestand';
+            CaptionArray_R[8] := '1,5,,' + 'IST VK Lageränderung';
+            CaptionArray_R[9] := '1,5,,' + 'IST VK BPA';
+            CaptionArray_R[10] := '1,5,,' + 'IST VK BPA %';
+            CaptionArray_R[11] := '1,5,,' + 'IST VK WE (Limit)';
+            CaptionArray_R[12] := '1,5,,' + 'IST VK DS-Bestand';
+            CaptionArray_R[13] := '1,5,,' + 'IST Menge Umsatz';
+            CaptionArray_R[14] := '1,5,,' + 'IST Menge Umsatz Entw. %';
+            CaptionArray_R[15] := '1,5,,' + 'IST Menge Anfangsbestand';
+            CaptionArray_R[16] := '1,5,,' + 'IST Menge Endbestand';
+            CaptionArray_R[17] := '1,5,,' + 'IST Menge Lageränderung';
+            CaptionArray_R[18] := '1,5,,' + 'IST Menge Endbestand %';
+            CaptionArray_R[19] := '1,5,,' + 'IST Menge WE (Limit)';
+            CaptionArray_R[20] := '1,5,,' + 'IST Menge DS-Bestand';
+            CaptionArray_R[21] := '1,5,,' + 'IST EK Umsatz';
+            //CaptionArray_R[22] := '1,5,,' + 'IST EK Teuerung %';
+            CaptionArray_R[23] := '1,5,,' + 'IST EK Anfangsbestand';
+            CaptionArray_R[24] := '1,5,,' + 'IST EK Endbestand';
+            CaptionArray_R[25] := '1,5,,' + 'IST EK Lageränderung';
+            CaptionArray_R[26] := '1,5,,' + 'IST EK WE (Limit)';
+            CaptionArray_R[27] := '1,5,,' + 'IST EK DS-Bestand';
+            CaptionArray_R[28] := '1,5,,' + 'IST d.VKP Umsatz';
+            CaptionArray_R[29] := '1,5,,' + 'IST d.VKP Umsatz mit PÄ';
+            CaptionArray_R[30] := '1,5,,' + 'IST d.VKP WE (Limit)';
+            CaptionArray_R[31] := '1,5,,' + 'IST d.VKP Anfangsbestand';
+            CaptionArray_R[32] := '1,5,,' + 'IST d.VKP Endbestand';
+            CaptionArray_R[33] := '1,5,,' + 'IST d.EKP Umsatz';
+            CaptionArray_R[34] := '1,5,,' + 'IST d.EKP WE (Limit)';
+            CaptionArray_R[35] := '1,5,,' + 'IST d.EKP Anfangsbestand';
+            CaptionArray_R[36] := '1,5,,' + 'IST d.EKP Endbestand';
+            CaptionArray_R[37] := '1,5,,' + 'IST LUG';
+            CaptionArray_R[38] := '1,5,,' + 'IST Sp% Umsatz';
+            CaptionArray_R[39] := '1,5,,' + 'IST Sp% Umsatz mit PÄ';
+            CaptionArray_R[40] := '1,5,,' + 'IST Sp% WE (Limit)';
+            CaptionArray_R[41] := '1,5,,' + 'IST Sp% Anfangsbestand';
+            CaptionArray_R[42] := '1,5,,' + 'IST Sp% Endbestand';
+            CaptionArray_R[43] := '1,5,,' + 'IST Menge off. Best.';
+            CaptionArray_R[44] := '1,5,,' + 'IST VK off. Best.';
+            //CaptionArray_R[45] := '1,5,,' + 'IST EK off. Best.';
+            CaptionArray_R[45] := '1,5,,' + 'Rückstand IST EK';
+          END;
+      END;
+    END;
+
+    PROCEDURE ChangeLevel@5079202(Direction_P@5079200 : Integer;VAR CurrentView_PT@5079201 : Record 5138649;VAR PlanView_RT@5079210 : Record 5138649;PlanDoc_PT@5079211 : Record 5138642;VAR IndexFilter1_R@5079208 : Text[1024];VAR IndexFilter2_R@5079207 : Text[1024];VAR IndexFilter3_R@5079206 : Text[1024];VAR IndexFilter4_R@5079205 : Text[1024];VAR IndexFilter5_R@5079204 : Text[1024];VAR IndexFilter6_R@5079203 : Text[1024];VAR DateFilterActivated_R@5079202 : Boolean;DateFilter_P@5079209 : Text[1024];VAR QuickAccess_R@5079218 : ' ,Date,Index1,Index2,Index3,Index4,Index5,Index6') : Boolean;
+    VAR
+      PlanDocLevel_LT@5079216 : Record 5138643;
+      PlanView_LT_@5079215 : Record 5138649;
+      PlanFunctions_LC@5079214 : Codeunit 5138647;
+      DocNo_L@5079213 : Code[20];
+      Vert_L@5079212 : Integer;
+    BEGIN
+      //### Ebene wechseln
+      //### Direction_P:
+      //### -1 : Ebene runter
+      //###  1 : Ebene hoch
+
+
+      CurrentView_PT.FILTERGROUP := 2;
+
+      //### aktuelle Ebene und deren Elternebene ermitteln
+      EVALUATE(DocNo_L, CurrentView_PT.GETFILTER("Planning Document No."));
+      EVALUATE(Vert_L, CurrentView_PT.GETFILTER("Planning Document Level"));
+
+      PlanDocLevel_LT.GET(DocNo_L, Vert_L);
+
+      PlanView_RT.RESET;
+      PlanView_RT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+
+      PlanView_RT.FILTERGROUP := 2;
+      PlanView_RT.SETRANGE("Planning Document No.", DocNo_L);
+
+      PlanView_RT.SETRANGE("Planning Document Level", Vert_L);
+
+      IF CurrentView_PT."Planning Document Level" > 0 THEN
+        PlanView_RT.SETFILTER("Index 1", IndexFilter1_R);
+      IF CurrentView_PT."Planning Document Level" > 1 THEN
+        PlanView_RT.SETFILTER("Index 2", IndexFilter2_R);
+      IF CurrentView_PT."Planning Document Level" > 2 THEN
+        PlanView_RT.SETFILTER("Index 3", IndexFilter3_R);
+      IF CurrentView_PT."Planning Document Level" > 3 THEN
+        PlanView_RT.SETFILTER("Index 4", IndexFilter4_R);
+      IF CurrentView_PT."Planning Document Level" > 4 THEN
+        PlanView_RT.SETFILTER("Index 5", IndexFilter5_R);
+      IF CurrentView_PT."Planning Document Level" > 5 THEN
+        PlanView_RT.SETFILTER("Index 6", IndexFilter6_R);
+
+      IF Direction_P = 1 THEN BEGIN        //### nächsthöhere Ebene
+
+        PlanView_RT.SETRANGE("Planning Document Level", Vert_L - Direction_P);
+
+        //### autom. Filterung bei Ebenenwechsel
+        IF PlanDoc_PT."Auto Filter On Level Changing" THEN BEGIN
+          CASE CurrentView_PT."Planning Document Level" OF
+            1 :
+              BEGIN
+                CLEAR(IndexFilter1_R);
+                PlanView_RT.SETRANGE("Index 1");
+              END;
+            2 :
+              BEGIN
+                IF NOT DateFilterActivated_R THEN BEGIN
+                  CLEAR(IndexFilter1_R);
+                  PlanView_RT.SETRANGE("Index 1");
+                  CLEAR(IndexFilter2_R);
+                  PlanView_RT.SETRANGE("Index 2");
+                END ELSE BEGIN
+                  CLEAR(IndexFilter2_R);
+                  PlanView_RT.SETRANGE("Index 2");
+                END;
+              END;
+            3 :
+              BEGIN
+                IF NOT DateFilterActivated_R THEN BEGIN
+                  CLEAR(IndexFilter2_R);
+                  PlanView_RT.SETRANGE("Index 2");
+                  CLEAR(IndexFilter3_R);
+                  PlanView_RT.SETRANGE("Index 3");
+                END ELSE BEGIN
+                  CLEAR(IndexFilter3_R);
+                  PlanView_RT.SETRANGE("Index 3");
+                END;
+              END;
+            4 :
+              BEGIN
+                IF NOT DateFilterActivated_R THEN BEGIN
+                  CLEAR(IndexFilter3_R);
+                  PlanView_RT.SETRANGE("Index 3");
+                  CLEAR(IndexFilter4_R);
+                  PlanView_RT.SETRANGE("Index 4");
+                END ELSE BEGIN
+                  CLEAR(IndexFilter4_R);
+                  PlanView_RT.SETRANGE("Index 4");
+                END;
+              END;
+            5 :
+              BEGIN
+                IF NOT DateFilterActivated_R THEN BEGIN
+                  CLEAR(IndexFilter4_R);
+                  PlanView_RT.SETRANGE("Index 4");
+                  CLEAR(IndexFilter5_R);
+                  PlanView_RT.SETRANGE("Index 5");
+                END ELSE BEGIN
+                  CLEAR(IndexFilter5_R);
+                  PlanView_RT.SETRANGE("Index 5");
+                END;
+              END;
+            6 :
+              BEGIN
+                CLEAR(IndexFilter5_R);
+                PlanView_RT.SETRANGE("Index 5");
+                CLEAR(IndexFilter6_R);
+                PlanView_RT.SETRANGE("Index 6");
+              END;
+          END;
+        END ELSE BEGIN
+
+          //### alte Filter verwerfen
+          IF CurrentView_PT."Planning Document Level" < 2 THEN BEGIN
+            IndexFilter1_R := '';
+            PlanView_RT.SETRANGE("Index 1");
+            IF QuickAccess_R = 2 THEN
+              QuickAccess_R := QuickAccess_R::" ";
+          END;
+          IF CurrentView_PT."Planning Document Level" < 3 THEN BEGIN
+            IndexFilter2_R := '';
+            PlanView_RT.SETRANGE("Index 2");
+            IF QuickAccess_R = 3 THEN
+              QuickAccess_R := QuickAccess_R::" ";
+          END;
+          IF CurrentView_PT."Planning Document Level" < 4 THEN BEGIN
+            IndexFilter3_R := '';
+            PlanView_RT.SETRANGE("Index 3");
+            IF QuickAccess_R = 4 THEN
+              QuickAccess_R := QuickAccess_R::" ";
+          END;
+          IF CurrentView_PT."Planning Document Level" < 5 THEN BEGIN
+            IndexFilter4_R := '';
+            PlanView_RT.SETRANGE("Index 4");
+            IF QuickAccess_R = 5 THEN
+              QuickAccess_R := QuickAccess_R::" ";
+          END;
+          IF CurrentView_PT."Planning Document Level" < 6 THEN BEGIN
+            IndexFilter5_R := '';
+            PlanView_RT.SETRANGE("Index 5");
+            IF QuickAccess_R = 6 THEN
+              QuickAccess_R := QuickAccess_R::" ";
+          END;
+          IF CurrentView_PT."Planning Document Level" < 7 THEN BEGIN
+            IndexFilter6_R := '';
+            PlanView_RT.SETRANGE("Index 6");
+            IF QuickAccess_R = 7 THEN
+              QuickAccess_R := QuickAccess_R::" ";
+          END;
+        END;
+
+        PlanView_RT.SETRANGE("Planning Document Level", Vert_L - Direction_P);
+
+        //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
+        //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
+        IF DateFilterActivated_R THEN BEGIN
+          IF PlanDocLevel_LT."Activate Date Level" THEN BEGIN
+            PlanView_RT.SETFILTER(Date, '<>%1', 0D);
+          END ELSE BEGIN
+            DateFilterActivated_R := FALSE;
+            PlanView_RT.SETRANGE(Date, 0D);
+          END;
+        END ELSE
+          PlanView_RT.SETRANGE(Date, 0D);
+      END
+
+      ELSE IF Direction_P = 0 THEN BEGIN   //### Start
+        IF DateFilterActivated_R THEN BEGIN
+          IF DateFilter_P <> '' THEN
+            PlanView_RT.SETFILTER(Date, DateFilter_P)
+          ELSE
+            PlanView_RT.SETFILTER(Date, '<>%1', 0D)
+        END ELSE
+          PlanView_RT.SETRANGE(Date, 0D);
+      END
+
+      ELSE BEGIN   //### drunterliegende Ebene
+
+        //### autom. Filterung
+        IF PlanDoc_PT."Auto Filter On Level Changing" THEN BEGIN
+          PlanView_RT.SETFILTER("Index 1", CurrentView_PT."Index 1");
+          PlanView_RT.SETFILTER("Index 2", CurrentView_PT."Index 2");
+          PlanView_RT.SETFILTER("Index 3", CurrentView_PT."Index 3");
+          PlanView_RT.SETFILTER("Index 4", CurrentView_PT."Index 4");
+          PlanView_RT.SETFILTER("Index 5", CurrentView_PT."Index 5");
+          PlanView_RT.SETFILTER("Index 6", CurrentView_PT."Index 6");
+          IndexFilter1_R := CurrentView_PT."Index 1";
+          IndexFilter2_R := CurrentView_PT."Index 2";
+          IndexFilter3_R := CurrentView_PT."Index 3";
+          IndexFilter4_R := CurrentView_PT."Index 4";
+          IndexFilter5_R := CurrentView_PT."Index 5";
+          IndexFilter6_R := CurrentView_PT."Index 6";
+        END;
+
+        PlanView_RT.SETRANGE("Planning Document Level", Vert_L - Direction_P);
+
+        //### ist die Ebene eine Datumsebene, dann wird der Datumsfilter übergeben
+        //### (alle Ebenen sind immer entweder mit Datum oder alle ohne Datum)
+        IF DateFilterActivated_R THEN BEGIN
+          IF PlanDocLevel_LT."Activate Date Level" THEN BEGIN
+            PlanView_RT.SETFILTER(Date, '<>%1', 0D);
+          END ELSE BEGIN
+            DateFilterActivated_R := FALSE;
+            PlanView_RT.SETRANGE(Date, 0D);
+          END;
+        END ELSE
+          PlanView_RT.SETRANGE(Date, 0D);
+      END;
+
+      // ### nur, wenn es auch wirklich diese Ebene gibt, werden die Filter auch gesetzt, damit
+      // ### sparen wir uns das Zurücksetzen im Fehlerfall
+      IF PlanView_RT.FINDFIRST THEN BEGIN
+        PlanView_RT.COPYFILTER("Planning Document No.", CurrentView_PT."Planning Document No.");
+        PlanView_RT.COPYFILTER("Planning Document Level", CurrentView_PT."Planning Document Level");
+        PlanView_RT.COPYFILTER("Index 1", CurrentView_PT."Index 1");
+        PlanView_RT.COPYFILTER("Index 2", CurrentView_PT."Index 2");
+        PlanView_RT.COPYFILTER("Index 3", CurrentView_PT."Index 3");
+        PlanView_RT.COPYFILTER("Index 4", CurrentView_PT."Index 4");
+        PlanView_RT.COPYFILTER("Index 5", CurrentView_PT."Index 5");
+        PlanView_RT.COPYFILTER("Index 6", CurrentView_PT."Index 6");
+        PlanView_RT.COPYFILTER(Date, CurrentView_PT.Date);
+        //PlanDocLevel_LT.GET(PlanView_RT."Planning Document No.", PlanView_RT."Planning Document Level vert.");
+      END
+      ELSE
+        // ERROR(Text001);
+        ERROR('Filter:\ %1', PlanView_RT.GETFILTERS);
+
+      PlanView_RT.FILTERGROUP := 0;
+      CurrentView_PT.FILTERGROUP := 0;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE ShowDim@5079203(DocNo_P@5079200 : Code[20];Level_P@5079201 : Integer;VAR IndexCaption_R@5079202 : ARRAY [6] OF Text[50]);
+    BEGIN
+      //### dynamische Captions der Indexspalten:
+      IndexCaption_R[1] := '13,' + DocNo_P + ',' + FORMAT(Level_P) + ',1';
+      IndexCaption_R[2] := '13,' + DocNo_P + ',' + FORMAT(Level_P) + ',2';
+      IndexCaption_R[3] := '13,' + DocNo_P + ',' + FORMAT(Level_P) + ',3';
+      IndexCaption_R[4] := '13,' + DocNo_P + ',' + FORMAT(Level_P) + ',4';
+      IndexCaption_R[5] := '13,' + DocNo_P + ',' + FORMAT(Level_P) + ',5';
+      IndexCaption_R[6] := '13,' + DocNo_P + ',' + FORMAT(Level_P) + ',6';
+    END;
+
+    PROCEDURE UpdateFilterText@5079206(VAR FilterText_R@5079200 : Text[1024];IndexTextArray_P@5079202 : ARRAY [10] OF Text;IndexFilterArray_P@5079201 : ARRAY [10] OF Text;DateText_P@5079203 : Text;DateFilter_P@5079204 : Text;DateFilterActivated_P@5079205 : Boolean);
+    BEGIN
+      //### Anzeige der Filtereinstellungen
+      FilterText_R := '';
+
+      IF IndexFilterArray_P[1] <> '' THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + IndexTextArray_P[1] + ': ' + IndexFilterArray_P[1] + ';', 1, 1024);
+      IF IndexFilterArray_P[2] <> '' THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + IndexTextArray_P[2] + ': ' + IndexFilterArray_P[2] + ';', 1, 1024);
+      IF IndexFilterArray_P[3] <> '' THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + IndexTextArray_P[3] + ': ' + IndexFilterArray_P[3] + ';', 1, 1024);
+      IF IndexFilterArray_P[4] <> '' THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + IndexTextArray_P[4] + ': ' + IndexFilterArray_P[4] + ';', 1, 1024);
+      IF IndexFilterArray_P[5] <> '' THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + IndexTextArray_P[5] + ': ' + IndexFilterArray_P[5] + ';', 1, 1024);
+      IF IndexFilterArray_P[6] <> '' THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + IndexTextArray_P[6] + ': ' + IndexFilterArray_P[6] + ';', 1, 1024);
+
+      IF (DateFilter_P <> '') AND DateFilterActivated_P THEN
+        FilterText_R := COPYSTR(FilterText_R + ' ' + DateText_P + ': ' + DateFilter_P + ';', 1, 1024);
+    END;
+
+    PROCEDURE UpdateLevelText@5079208(VAR LevelText_R@5079200 : Text;IndexTextArray_P@5079202 : ARRAY [10] OF Text;DateFilterActivated_P@5079203 : Boolean;QuickAccess_P@5079204 : ' ,Date,Index1,Index2,Index3,Index4,Index5,Index6';DateText_P@5079205 : Text);
+    VAR
+      Text001_L@5079201 : TextConst 'DEU=Gesamt;ENU=Total';
+    BEGIN
+      //### Anzeige der aktuellen Ebene (inkl. Schnellzugriff):
+
+      LevelText_R := '';
+      LevelText_R += Text001_L;
+      IF (IndexTextArray_P[1] <> '') OR DateFilterActivated_P THEN
+        LevelText_R += ', ';
+
+      IF QuickAccess_P = QuickAccess_P::Index1 THEN
+        LevelText_R += '*';
+      IF IndexTextArray_P[1] <> '' THEN
+        LevelText_R := COPYSTR(LevelText_R + IndexTextArray_P[1] + ', ', 1, 1024);
+
+      IF QuickAccess_P = QuickAccess_P::Index2 THEN
+        LevelText_R += '*';
+      IF IndexTextArray_P[2] <> '' THEN
+        LevelText_R := COPYSTR(LevelText_R + IndexTextArray_P[2] + ', ', 1, 1024);
+
+      IF QuickAccess_P = QuickAccess_P::Index3 THEN
+        LevelText_R += '*';
+      IF IndexTextArray_P[3] <> '' THEN
+        LevelText_R := COPYSTR(LevelText_R + IndexTextArray_P[3] + ', ', 1, 1024);
+
+      IF QuickAccess_P = QuickAccess_P::Index4 THEN
+        LevelText_R += '*';
+      IF IndexTextArray_P[4] <> '' THEN
+        LevelText_R := COPYSTR(LevelText_R + IndexTextArray_P[4] + ', ', 1, 1024);
+
+      IF QuickAccess_P = QuickAccess_P::Index5 THEN
+        LevelText_R += '*';
+      IF IndexTextArray_P[5] <> '' THEN
+        LevelText_R := COPYSTR(LevelText_R + IndexTextArray_P[5] + ', ', 1, 1024);
+
+      IF QuickAccess_P = QuickAccess_P::Index6 THEN
+        LevelText_R += '*';
+      IF IndexTextArray_P[6] <> '' THEN
+        LevelText_R := COPYSTR(LevelText_R + IndexTextArray_P[6] + ', ', 1, 1024);
+
+      IF QuickAccess_P = QuickAccess_P::Date THEN
+        LevelText_R += '*';
+      IF DateFilterActivated_P THEN
+        LevelText_R := COPYSTR(LevelText_R + DateText_P + ', ', 1, 1024);
+
+      LevelText_R := DELCHR(LevelText_R, '>', ' ');
+      LevelText_R := DELCHR(LevelText_R, '>', ',');
+      LevelText_R := DELCHR(LevelText_R, '>', ' ');
+      LevelText_R := DELCHR(LevelText_R, '>', ';');
+    END;
+
+    PROCEDURE SetCurrentFiltersToRec@5079204(VAR PlanView_RT@5079200 : Record 5138649;IndexFilterArray_P@5079203 : ARRAY [10] OF Text;DateFilterActivated_P@5079202 : Boolean;DateFilter_P@5079201 : Text);
+    VAR
+      PlanDocLevelBuffer_LT@5079204 : Record 5138645;
+    BEGIN
+
+      PlanView_RT.FILTERGROUP := 2;
+
+      //### Prüfen, ob IndexFilterX ein einzelnes Element oder ein zusammengesetzter Filter ist!
+      //### (wegen Marken mit Sonderzeichen (Klammern, Kaufmanns-Und), etc.)
+      PlanDocLevelBuffer_LT.RESET;
+      PlanDocLevelBuffer_LT.SETRANGE("Planning Document No.", PlanView_RT."Planning Document No.");
+      PlanDocLevelBuffer_LT.SETRANGE("Planning Document Level", PlanView_RT."Planning Document Level");
+
+      //### Index 1
+      PlanDocLevelBuffer_LT.SETRANGE("Index Code", COPYSTR(IndexFilterArray_P[1], 1, 20));
+      IF PlanDocLevelBuffer_LT.FINDFIRST THEN
+        PlanView_RT.SETRANGE("Index 1", IndexFilterArray_P[1])
+      ELSE
+        PlanView_RT.SETFILTER("Index 1", IndexFilterArray_P[1]);
+
+      //### Index 2
+      PlanDocLevelBuffer_LT.SETRANGE("Index Code", COPYSTR(IndexFilterArray_P[2], 1, 20));
+      IF PlanDocLevelBuffer_LT.FINDFIRST THEN
+        PlanView_RT.SETRANGE("Index 2", IndexFilterArray_P[2])
+      ELSE
+        PlanView_RT.SETFILTER("Index 2", IndexFilterArray_P[2]);
+
+      //### Index 3
+      PlanDocLevelBuffer_LT.SETRANGE("Index Code", COPYSTR(IndexFilterArray_P[3], 1, 20));
+      IF PlanDocLevelBuffer_LT.FINDFIRST THEN
+        PlanView_RT.SETRANGE("Index 3", IndexFilterArray_P[3])
+      ELSE
+        PlanView_RT.SETFILTER("Index 3", IndexFilterArray_P[3]);
+
+      //### Index 4
+      PlanDocLevelBuffer_LT.SETRANGE("Index Code", COPYSTR(IndexFilterArray_P[4], 1, 20));
+      IF PlanDocLevelBuffer_LT.FINDFIRST THEN
+        PlanView_RT.SETRANGE("Index 4", IndexFilterArray_P[4])
+      ELSE
+        PlanView_RT.SETFILTER("Index 4", IndexFilterArray_P[4]);
+
+      //### Index 5
+      PlanDocLevelBuffer_LT.SETRANGE("Index Code", COPYSTR(IndexFilterArray_P[5], 1, 20));
+      IF PlanDocLevelBuffer_LT.FINDFIRST THEN
+        PlanView_RT.SETRANGE("Index 5", IndexFilterArray_P[5])
+      ELSE
+        PlanView_RT.SETFILTER("Index 5", IndexFilterArray_P[5]);
+
+      //### Index 6
+      PlanDocLevelBuffer_LT.SETRANGE("Index Code", COPYSTR(IndexFilterArray_P[6], 1, 20));
+      IF PlanDocLevelBuffer_LT.FINDFIRST THEN
+        PlanView_RT.SETRANGE("Index 6", IndexFilterArray_P[6])
+      ELSE
+        PlanView_RT.SETFILTER("Index 6", IndexFilterArray_P[6]);
+
+
+      IF DateFilterActivated_P THEN BEGIN
+        IF DateFilter_P <> '' THEN
+          PlanView_RT.SETFILTER(Date, DateFilter_P)
+        ELSE
+          PlanView_RT.SETFILTER(Date, '<>%1', 0D)
+      END ELSE
+        PlanView_RT.SETRANGE(Date, 0D);
+
+      PlanView_RT.FILTERGROUP := 0;
+    END;
+
+    PROCEDURE SetQuickAccessFilter@5079205(PlanView_PT@5079200 : Record 5138649;QuickAccess_P@5079201 : ' ,Date,Index1,Index2,Index3,Index4,Index5,Index6';Direction_P@5079202 : Integer;VAR IndexFilterArray_R@5079204 : ARRAY [10] OF Text;VAR DateFilter_R@5079203 : Text) : Boolean;
+    VAR
+      PlanView_LT@5079205 : Record 5138649;
+    BEGIN
+      // if PlanFunctions_LC.SetQuickAccessFilter(Rec, QuickAccess_G, Direction_P, IndexFilterArray_G, DateFilter_G) then ...
+
+      PlanView_LT.RESET;
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+
+      PlanView_LT.SETRANGE("Planning Document No.", PlanView_PT."Planning Document No.");
+      PlanView_LT.SETRANGE("Planning Document Level", PlanView_PT."Planning Document Level");
+
+      PlanView_PT.FILTERGROUP := 2;
+      IF PlanView_PT.GETFILTER("Index 1") <> '' THEN
+        PlanView_LT.SETFILTER("Index 1", PlanView_PT.GETFILTER("Index 1"));
+      IF PlanView_PT.GETFILTER("Index 2") <> '' THEN
+        PlanView_LT.SETRANGE("Index 2", PlanView_PT.GETFILTER("Index 2"));
+      IF PlanView_PT.GETFILTER("Index 3") <> '' THEN
+        PlanView_LT.SETRANGE("Index 3", PlanView_PT.GETFILTER("Index 3"));
+      IF PlanView_PT.GETFILTER("Index 4") <> '' THEN
+        PlanView_LT.SETRANGE("Index 4", PlanView_PT.GETFILTER("Index 4"));
+      IF PlanView_PT.GETFILTER("Index 5") <> '' THEN
+        PlanView_LT.SETRANGE("Index 5", PlanView_PT.GETFILTER("Index 5"));
+      IF PlanView_PT.GETFILTER("Index 6") <> '' THEN
+        PlanView_LT.SETRANGE("Index 6", PlanView_PT.GETFILTER("Index 6"));
+
+      IF PlanView_PT.GETFILTER(Date) <> '' THEN
+        PlanView_LT.SETFILTER(Date, PlanView_PT.GETFILTER(Date));
+      PlanView_PT.FILTERGROUP := 0;
+
+      IF PlanView_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      CASE QuickAccess_P OF
+        QuickAccess_P::" " : EXIT(FALSE);
+
+
+        QuickAccess_P::Index1 : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 1", '>%1', PlanView_PT."Index 1");    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 1", '<%1', PlanView_PT."Index 1");    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 1", '<%1', PlanView_PT."Index 1");
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 1", '>%1', PlanView_PT."Index 1");  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          IndexFilterArray_R[1] := PlanView_LT."Index 1";
+        END;
+
+
+        QuickAccess_P::Index2 : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 2", '>%1', PlanView_PT."Index 2");    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 2", '<%1', PlanView_PT."Index 2");    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 2", '<%1', PlanView_PT."Index 2");
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 2", '>%1', PlanView_PT."Index 2");  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          IndexFilterArray_R[2] := PlanView_LT."Index 2";
+        END;
+
+
+        QuickAccess_P::Index3 : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 3", '>%1', PlanView_PT."Index 3");    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 3", '<%1', PlanView_PT."Index 3");    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 3", '<%1', PlanView_PT."Index 3");
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 3", '>%1', PlanView_PT."Index 3");  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          IndexFilterArray_R[3] := PlanView_LT."Index 3";
+        END;
+
+
+        QuickAccess_P::Index4 : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 4", '>%1', PlanView_PT."Index 4");    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 4", '<%1', PlanView_PT."Index 4");    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 4", '<%1', PlanView_PT."Index 4");
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 4", '>%1', PlanView_PT."Index 4");  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          IndexFilterArray_R[4] := PlanView_LT."Index 4";
+        END;
+
+
+        QuickAccess_P::Index5 : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 5", '>%1', PlanView_PT."Index 5");    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 5", '<%1', PlanView_PT."Index 5");    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 5", '<%1', PlanView_PT."Index 5");
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 5", '>%1', PlanView_PT."Index 5");  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          IndexFilterArray_R[5] := PlanView_LT."Index 5";
+        END;
+
+        QuickAccess_P::Index6 : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 6", '>%1', PlanView_PT."Index 6");    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 6", '<%1', PlanView_PT."Index 6");    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER("Index 6", '<%1', PlanView_PT."Index 6");
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER("Index 6", '>%1', PlanView_PT."Index 6");  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          IndexFilterArray_R[6] := PlanView_LT."Index 6";
+        END;
+
+        QuickAccess_P::Date : BEGIN
+          CASE Direction_P OF
+            1 :
+              BEGIN
+                PlanView_LT.SETFILTER(Date, '>%1', PlanView_PT.Date);    // ### nächst größeres Element
+                IF NOT PlanView_LT.FINDFIRST THEN BEGIN
+                  PlanView_LT.SETFILTER(Date, '<>%1', 0D);    // ### wenn kein weiteres Element ex., wieder mit 1. anfangen
+                  PlanView_LT.FINDFIRST;
+                END;
+              END;
+            -1 :
+              BEGIN
+                PlanView_LT.SETFILTER(Date, '<%1 & <>%2', PlanView_PT.Date, 0D);
+                IF NOT PlanView_LT.FINDLAST THEN BEGIN
+                  PlanView_LT.SETFILTER(Date, '<>%1', 0D);  // ### wenn kein vorh. Element ex., mit letztem weitermachen
+                  PlanView_LT.FINDLAST;
+                END;
+              END;
+          END;
+          DateFilter_R := FORMAT(PlanView_LT.Date);
+        END;
+      END;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "---------------- neue Funktionen NAV 2013 -----------------"@5079200();
+    BEGIN
+    END;
+
+    PROCEDURE CreateDateDescriptions@5079201(VAR Date_RTT@5079200 : TEMPORARY Record 2000000007;PlanDoc_PT@5079201 : Record 5138642);
+    VAR
+      PlanDocDateRef_LT@5079202 : Record 5138647;
+      Date_LT@5079203 : Record 2000000007;
+    BEGIN
+      //### Monatsbeschreibungen für optionale Anzeige im Planungsbeleg:
+      Date_RTT.RESET;
+      Date_RTT.DELETEALL;
+
+      PlanDocDateRef_LT.RESET;
+      PlanDocDateRef_LT.SETRANGE("Planning Document No.", PlanDoc_PT."No.");
+      IF PlanDocDateRef_LT.FINDSET THEN BEGIN
+        REPEAT
+          Date_RTT.INIT;
+          Date_RTT."Period Type" := PlanDoc_PT."Date Unit";   // ?
+          Date_RTT."Period Start" := PlanDocDateRef_LT.Date;  //### Datum für Referenzierung der Viewzeilen
+
+          //### Monatsbeschreibungen ermitteln:
+          IF PlanDoc_PT."Date Unit" = PlanDoc_PT."Date Unit"::Month THEN BEGIN
+            Date_LT.RESET;
+            Date_LT.SETRANGE("Period Type", Date_LT."Period Type"::Month);
+            Date_LT.SETRANGE("Period Start", PlanDocDateRef_LT.Date);
+            IF Date_LT.FINDFIRST THEN BEGIN
+              Date_RTT."Period Name" := COPYSTR(Date_LT."Period Name", 1, 3);     //### erste 3 Buchstaben des Monatsnamens
+              Date_RTT."Period Name" := Date_RTT."Period Name" + ' - ' + FORMAT(DATE2DMY(PlanDocDateRef_LT.Date, 3));   //### + Jahreszahl
+            END;
+          END;
+          Date_RTT.INSERT;
+        UNTIL PlanDocDateRef_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE DeletePlanningEntries@5079207(DocNo_P@5079200 : Code[20]);
+    VAR
+      PlanningEntry_LT@5079201 : Record 5138634;
+      Text001_L@5079202 : TextConst 'DEU=Lösche Planungsposten...;ENU=Delete Planning Entries...';
+      Window_L@5079203 : Dialog;
+    BEGIN
+      //### Löschen der Planungsposten (z.B. bei Rücksetzen oder Löschen der Belege)
+      PlanningEntry_LT.RESET;
+      PlanningEntry_LT.SETCURRENTKEY("Planning Document No.");
+      PlanningEntry_LT.SETRANGE("Planning Document No.", DocNo_P);
+      IF NOT PlanningEntry_LT.ISEMPTY THEN BEGIN
+        Window_L.OPEN(Text001_L);
+        PlanningEntry_LT.DELETEALL;
+        Window_L.CLOSE;
+      END;
+    END;
+
+    PROCEDURE CreateTempBufferSelection@5079218(VAR PlanView_PT@5079200 : Record 5138649;VAR PlanBuffer_RTT@5079201 : TEMPORARY Record 5138645);
+    VAR
+      PlanView_LT@5079202 : Record 5138649;
+      Buffer_LT@5079203 : Record 5138645;
+      IndexCode_L@5079204 : Code[20];
+    BEGIN
+      //### gibt für eine Viewzeile eine temp. Buffertabelle zurück, in der alle gefilterten Ebenenelemente
+      //### der gleichen Ebene (außer aktueller Zeile) enthalten sind (wird für Kopierfunktion benötigt)
+
+      PlanView_LT.RESET;
+      PlanView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      PlanView_PT.FILTERGROUP := 2;
+      PlanView_LT.COPYFILTERS(PlanView_PT);
+      PlanView_PT.FILTERGROUP := 0;
+      CASE PlanView_PT."Planning Document Level" OF
+        1 : PlanView_LT.SETFILTER("Index 1", '<>%1', PlanView_PT."Index 1");
+        2 : PlanView_LT.SETFILTER("Index 2", '<>%1', PlanView_PT."Index 2");
+        3 : PlanView_LT.SETFILTER("Index 3", '<>%1', PlanView_PT."Index 3");
+        4 : PlanView_LT.SETFILTER("Index 4", '<>%1', PlanView_PT."Index 4");
+        5 : PlanView_LT.SETFILTER("Index 5", '<>%1', PlanView_PT."Index 5");
+        6 : PlanView_LT.SETFILTER("Index 6", '<>%1', PlanView_PT."Index 6");
+      END;
+
+      IF PlanView_LT.FINDSET THEN BEGIN
+        REPEAT
+          CASE PlanView_LT."Planning Document Level" OF
+            1 : IndexCode_L := PlanView_LT."Index 1";
+            2 : IndexCode_L := PlanView_LT."Index 2";
+            3 : IndexCode_L := PlanView_LT."Index 3";
+            4 : IndexCode_L := PlanView_LT."Index 4";
+            5 : IndexCode_L := PlanView_LT."Index 5";
+            6 : IndexCode_L := PlanView_LT."Index 6";
+          END;
+          IF Buffer_LT.GET(PlanView_LT."Planning Document No.", PlanView_LT."Planning Document Level", IndexCode_L) THEN BEGIN
+            PlanBuffer_RTT.INIT;
+            PlanBuffer_RTT.TRANSFERFIELDS(Buffer_LT);
+            PlanBuffer_RTT.INSERT;
+          END;
+        UNTIL PlanView_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE CopyPlanningValuesWithinDocument@5079209(DocNo_P@5079200 : Code[20];Level_P@5079203 : Integer;SrcIndex_P@5079201 : Code[20];DestIndex_P@5079202 : Code[20];SrcView_PT@5079212 : Record 5138649);
+    VAR
+      SrcCube_LT@5079204 : Record 5138650;
+      DestCube_LT@5079205 : Record 5138650;
+      PlanDoc_LT@5079210 : Record 5138642;
+      PlanDocLevel_LT@5079211 : Record 5138643;
+      DestView_LT@5079213 : Record 5138649;
+      PlanDocMgmt_LC@5079219 : Codeunit 5138633;
+      CopyOption_L@5079206 : Integer;
+      Terminate_L@5079207 : Boolean;
+      Text001_L@5079208 : TextConst 'DEU=Kopieren nicht möglich.;ENU=Can not copy planning values.';
+      datetime_L@5079209 : DateTime;
+      Source_LRR@5079214 : RecordRef;
+      Dest_LRR@5079215 : RecordRef;
+      Source_LFR@5079216 : FieldRef;
+      Dest_LFR@5079217 : FieldRef;
+      i_L@5079218 : Integer;
+    BEGIN
+      //### Kopieren von Planwerten innerhalb eines Belegs (z.B. von Filiale A nach Filiale B)
+
+      //### Fallunterscheidung:
+      //### 1. Fall: homogene Ebenenstruktur (z.B. alle Filialen haben alle Warengruppen)
+      //###   hier kann einfach auf PlanCube-Ebene kopiert werden
+
+      //### 2. Fall: inhomogene Ebenenstruktur (z.B. HWG + WG)
+      //###   dieser Fall wird erstmal nicht weiter betrachtet
+
+
+      //### notwendige Prüfungen:
+      //### - wenn COUNT A <> COUNT B, dann Fall 2
+      //### - sonst weitere Prüfung:
+      //###   - alle Cubezeilen von A durchlaufen und jeweils auf Existenz von zugehöriger B-Zeile prüfen
+      //###     - wenn eine nicht gefunden wird, dann Fall 2 und Abbruch der Prüfung
+
+      CopyOption_L := 1;
+      datetime_L := CURRENTDATETIME;
+
+      SrcCube_LT.RESET;
+      SrcCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      SrcCube_LT.SETRANGE("Planning Document No.", DocNo_P);
+
+      DestCube_LT.RESET;
+      DestCube_LT.SETCURRENTKEY("Planning Document No.", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+      DestCube_LT.SETRANGE("Planning Document No.", DocNo_P);
+
+      //### erstmal alle Filter übernehmen:
+      IF SrcView_PT."Index 1" <> '' THEN BEGIN
+        SrcCube_LT.SETRANGE("Index 1", SrcView_PT."Index 1");
+        DestCube_LT.SETRANGE("Index 1", SrcView_PT."Index 1");
+      END;
+      IF SrcView_PT."Index 2" <> '' THEN BEGIN
+        SrcCube_LT.SETRANGE("Index 2", SrcView_PT."Index 2");
+        DestCube_LT.SETRANGE("Index 2", SrcView_PT."Index 2");
+      END;
+      IF SrcView_PT."Index 3" <> '' THEN BEGIN
+        SrcCube_LT.SETRANGE("Index 3", SrcView_PT."Index 3");
+        DestCube_LT.SETRANGE("Index 3", SrcView_PT."Index 3");
+      END;
+      IF SrcView_PT."Index 4" <> '' THEN BEGIN
+        SrcCube_LT.SETRANGE("Index 4", SrcView_PT."Index 4");
+        DestCube_LT.SETRANGE("Index 4", SrcView_PT."Index 4");
+      END;
+      IF SrcView_PT."Index 5" <> '' THEN BEGIN
+        SrcCube_LT.SETRANGE("Index 5", SrcView_PT."Index 5");
+        DestCube_LT.SETRANGE("Index 5", SrcView_PT."Index 5");
+      END;
+      IF SrcView_PT."Index 6" <> '' THEN BEGIN
+        SrcCube_LT.SETRANGE("Index 6", SrcView_PT."Index 6");
+        DestCube_LT.SETRANGE("Index 6", SrcView_PT."Index 6");
+      END;
+
+      //### auf der Kopierebene separate Filter:
+      CASE Level_P OF
+        1 : BEGIN
+          SrcCube_LT.SETRANGE("Index 1", SrcIndex_P);
+          DestCube_LT.SETRANGE("Index 1", DestIndex_P);
+        END;
+        2 : BEGIN
+          SrcCube_LT.SETRANGE("Index 2", SrcIndex_P);
+          DestCube_LT.SETRANGE("Index 2", DestIndex_P);
+        END;
+        3 : BEGIN
+          SrcCube_LT.SETRANGE("Index 3", SrcIndex_P);
+          DestCube_LT.SETRANGE("Index 3", DestIndex_P);
+        END;
+        4 : BEGIN
+          SrcCube_LT.SETRANGE("Index 4", SrcIndex_P);
+          DestCube_LT.SETRANGE("Index 4", DestIndex_P);
+        END;
+        5 : BEGIN
+          SrcCube_LT.SETRANGE("Index 5", SrcIndex_P);
+          DestCube_LT.SETRANGE("Index 5", DestIndex_P);
+        END;
+        6 : BEGIN
+          SrcCube_LT.SETRANGE("Index 6", SrcIndex_P);
+          DestCube_LT.SETRANGE("Index 6", DestIndex_P);
+        END;
+      END;
+
+
+      IF SrcCube_LT.COUNT <> DestCube_LT.COUNT THEN
+        CopyOption_L := 2;
+
+      //### weitere Prüfung: zeilenweises Prüfen ob Quellzeilen und Zielzeilen identisch sind
+      IF CopyOption_L = 1 THEN BEGIN
+        IF SrcCube_LT.FINDSET THEN BEGIN
+          Terminate_L := FALSE;
+          REPEAT
+            DestCube_LT.SETRANGE("Index 1", SrcCube_LT."Index 1");
+            DestCube_LT.SETRANGE("Index 2", SrcCube_LT."Index 2");
+            DestCube_LT.SETRANGE("Index 3", SrcCube_LT."Index 3");
+            DestCube_LT.SETRANGE("Index 4", SrcCube_LT."Index 4");
+            DestCube_LT.SETRANGE("Index 5", SrcCube_LT."Index 5");
+            DestCube_LT.SETRANGE("Index 6", SrcCube_LT."Index 6");
+            DestCube_LT.SETRANGE(Date, SrcCube_LT.Date);
+            CASE Level_P OF
+              1 : DestCube_LT.SETRANGE("Index 1", DestIndex_P);
+              2 : DestCube_LT.SETRANGE("Index 2", DestIndex_P);
+              3 : DestCube_LT.SETRANGE("Index 3", DestIndex_P);
+              4 : DestCube_LT.SETRANGE("Index 4", DestIndex_P);
+              5 : DestCube_LT.SETRANGE("Index 5", DestIndex_P);
+              6 : DestCube_LT.SETRANGE("Index 6", DestIndex_P);
+            END;
+
+            IF DestCube_LT.ISEMPTY THEN BEGIN
+              CopyOption_L := 2;
+              Terminate_L := TRUE;
+            END;
+
+          UNTIL (SrcCube_LT.NEXT = 0) OR Terminate_L;
+        END;
+      END;
+
+      //### 1. Fall:
+      IF CopyOption_L = 1 THEN BEGIN
+        IF SrcCube_LT.FINDSET THEN BEGIN
+
+          REPEAT
+            DestCube_LT.SETRANGE("Index 1", SrcCube_LT."Index 1");
+            DestCube_LT.SETRANGE("Index 2", SrcCube_LT."Index 2");
+            DestCube_LT.SETRANGE("Index 3", SrcCube_LT."Index 3");
+            DestCube_LT.SETRANGE("Index 4", SrcCube_LT."Index 4");
+            DestCube_LT.SETRANGE("Index 5", SrcCube_LT."Index 5");
+            DestCube_LT.SETRANGE("Index 6", SrcCube_LT."Index 6");
+            DestCube_LT.SETRANGE(Date, SrcCube_LT.Date);
+            CASE Level_P OF
+              1 : DestCube_LT.SETRANGE("Index 1", DestIndex_P);
+              2 : DestCube_LT.SETRANGE("Index 2", DestIndex_P);
+              3 : DestCube_LT.SETRANGE("Index 3", DestIndex_P);
+              4 : DestCube_LT.SETRANGE("Index 4", DestIndex_P);
+              5 : DestCube_LT.SETRANGE("Index 5", DestIndex_P);
+              6 : DestCube_LT.SETRANGE("Index 6", DestIndex_P);
+            END;
+
+            DestCube_LT.FINDFIRST;
+
+            //### Kopieren der Planwerte (1:1)
+            DestCube_LT."Plan Sales Amount" := SrcCube_LT."Plan Sales Amount";
+            DestCube_LT."Plan Sal. Am. Discount" := SrcCube_LT."Plan Sal. Am. Discount";
+            DestCube_LT."Plan Sales Init. Inv." := SrcCube_LT."Plan Sales Init. Inv.";
+            DestCube_LT."Plan Sales Closing Inv." := SrcCube_LT."Plan Sales Closing Inv.";
+            DestCube_LT."Plan Gross Sales Pr. Reduction" := SrcCube_LT."Plan Gross Sales Pr. Reduction";
+            DestCube_LT."Plan Sales Am. Purchase" := SrcCube_LT."Plan Sales Am. Purchase";
+            DestCube_LT."Plan Qty. Sale" := SrcCube_LT."Plan Qty. Sale";
+            DestCube_LT."Plan Qty. Init. Inv." := SrcCube_LT."Plan Qty. Init. Inv.";
+            DestCube_LT."Plan Qty. Closing Inv." := SrcCube_LT."Plan Qty. Closing Inv.";
+            DestCube_LT."Plan Qty. Purchase" := SrcCube_LT."Plan Qty. Purchase";
+            DestCube_LT."Plan Cost of Sales" := SrcCube_LT."Plan Cost of Sales";
+            DestCube_LT."Plan Cost Init. Inv." := SrcCube_LT."Plan Cost Init. Inv.";
+            DestCube_LT."Plan Cost Closing Inv." := SrcCube_LT."Plan Cost Closing Inv.";
+            DestCube_LT."Plan Cost Am. Purchase" := SrcCube_LT."Plan Cost Am. Purchase";
+            DestCube_LT."Plan Purch. Limit 1" := SrcCube_LT."Plan Purch. Limit 1";
+            DestCube_LT."Plan Purch. Limit 2" := SrcCube_LT."Plan Purch. Limit 2";
+            DestCube_LT."Plan Purch. Limit 3" := SrcCube_LT."Plan Purch. Limit 3";
+            DestCube_LT."Plan Purch. Limit 4" := SrcCube_LT."Plan Purch. Limit 4";
+            DestCube_LT."Plan Purch. Limit 5" := SrcCube_LT."Plan Purch. Limit 5";
+
+            //### Zeitstempel aktualisieren:
+            DestCube_LT."Time-Stamp" := datetime_L;
+            DestCube_LT.MODIFY;
+          UNTIL SrcCube_LT.NEXT = 0;
+
+          //### Zeitstempel im Beleg aktualisieren
+          PlanDoc_LT.GET(DocNo_P);
+          PlanDoc_LT."Timestamp Planning Values" := datetime_L;
+          PlanDoc_LT.MODIFY;
+
+          //### Zeitstempel der Ebenen aktualisieren
+          PlanDocLevel_LT.RESET;
+          PlanDocLevel_LT.SETRANGE("Planning Document No.", DocNo_P);
+          PlanDocLevel_LT.MODIFYALL("Timestamp Planning Values", datetime_L);
+        END;
+      END;
+
+
+
+      //### 2. Fall:
+      IF CopyOption_L = 2 THEN BEGIN
+        //ERROR(Text001_L);
+
+        //### wie muß man hier vorgehen?
+        //### - Verteilung anhand VJ-Werte fällt aus, da evtl. nicht vorhanden (z.B. bei neuer Warengruppe) !
+        //### - einfach alle Planwerte in der Viewzeile kopieren und manuell verteilen? --> führt zu Gleichverteilung
+
+        //### Ziel-Viewzeile ermitteln:
+        DestView_LT.RESET;
+        DestView_LT.SETCURRENTKEY("Planning Document No.", "Planning Document Level", "Index 1", "Index 2", "Index 3", "Index 4", "Index 5", "Index 6", Date);
+        DestView_LT.SETRANGE("Planning Document No.", DocNo_P);
+        DestView_LT.SETRANGE("Planning Document Level", Level_P);
+        DestView_LT.SETRANGE("Index 1", SrcView_PT."Index 1");
+        DestView_LT.SETRANGE("Index 2", SrcView_PT."Index 2");
+        DestView_LT.SETRANGE("Index 3", SrcView_PT."Index 3");
+        DestView_LT.SETRANGE("Index 4", SrcView_PT."Index 4");
+        DestView_LT.SETRANGE("Index 5", SrcView_PT."Index 5");
+        DestView_LT.SETRANGE("Index 6", SrcView_PT."Index 6");
+        CASE Level_P OF
+          1 : DestView_LT.SETRANGE("Index 1", DestIndex_P);
+          2 : DestView_LT.SETRANGE("Index 2", DestIndex_P);
+          3 : DestView_LT.SETRANGE("Index 3", DestIndex_P);
+          4 : DestView_LT.SETRANGE("Index 4", DestIndex_P);
+          5 : DestView_LT.SETRANGE("Index 5", DestIndex_P);
+          6 : DestView_LT.SETRANGE("Index 6", DestIndex_P);
+        END;
+        DestView_LT.FINDFIRST;
+
+        //### Planwerte kopieren:
+        Source_LRR.GETTABLE(SrcView_PT);
+        Dest_LRR.GETTABLE(DestView_LT);
+        FOR i_L := 2000 TO 2999 DO BEGIN
+          IF Source_LRR.FIELDEXIST(i_L) THEN BEGIN
+            Source_LFR := Source_LRR.FIELD(i_L);
+            Dest_LFR := Dest_LRR.FIELD(i_L);
+            Dest_LFR.VALUE(Source_LFR);
+          END;
+        END;
+        Dest_LRR.SETTABLE(DestView_LT);
+
+        DestView_LT.Changed := TRUE;
+        DestView_LT.MODIFY;
+
+        //### Vewrteilung:
+        PlanDocMgmt_LC.CheckViewDataValidity(DestView_LT);
+        PlanDocMgmt_LC.UpdateViewData(DestView_LT);
+      END;
+    END;
+
+    BEGIN
+    {
+      080821 : beim aktivieren/deaktivieren der Bufferelemente evtl. zugehörige Bufferzeilen darunterliegender Ebenen akt./deakt.
+               Bsp.: wird Abteilung 1 deaktiviert, müssen alle WG, die zur Abt. 1 gehören, ebenfalls deakt. werden
+      090528 : feste Definition der Anzahl maximaler Ebenen auf 6 (bedingt durch Schlüssel)
+
+      BEDAV LINK 110923 : neue Funktionen für optionale Beschreibung (Code/Beschr./Beides)
+      BEDAV LINK 120502 : Fixierung von View --> Fixierung Cube + Views darunter liegender Ebenen
+    }
+    END.
+  }
+}
+

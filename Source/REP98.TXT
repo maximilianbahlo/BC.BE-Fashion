@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=07.04.17;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00.03;
   }
   PROPERTIES
   {
@@ -74,7 +74,11 @@
                                NextTransactionNo := GLEntry2."Transaction No." + 1;
                                SETRANGE("Entry No.",0,LastEntryNo);
                                SETRANGE("Posting Date",EntrdDateComprReg."Starting Date",EntrdDateComprReg."Ending Date");
-
+                               // CHG_001440 -
+                               // gbedv GLOE ------------------------------------------------ BEGIN
+                               SETRANGE(Open,FALSE);
+                               // gbedv GLOE ------------------------------------------------ END
+                               // CHG_001440 +
                                InitRegisters;
                              END;
 
@@ -553,6 +557,19 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      GLOE 29.12.16   Gen. Ledger Open Entries
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001440  29.12.2016  gbedv.ast   do not compress open ledger entries
+    }
     END.
   }
   RDLDATA

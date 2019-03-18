@@ -1,0 +1,145 @@
+﻿OBJECT Page 5053722 POS Transfer List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassentransfertabellen Übersicht;
+               ENU=POS Transfer List;
+               ESP=La transferencia de tablas de caja general;
+               FRA=tables de transfert en espèces Vue d'ensemble;
+               ITA=tavoli cash di trasferimento Panoramica;
+               DES=Kassentransfertabellen Übersicht;
+               DEA=Kassentransfertabellen Übersicht];
+    SourceTable=Table5053721;
+    PageType=List;
+    CardPageID=POS Transfer Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300011;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300012;1 ;Action    ;
+                      CaptionML=[DEU=Transfertabellen füllen;
+                                 ENU=Fill Transfer Tables;
+                                 ESP=La transferencia de tablas llenan;
+                                 FRA=tables de transfert remplir;
+                                 ITA=tabelle di trasferimento riempiono;
+                                 DES=Transfertabellen füllen;
+                                 DEA=Transfertabellen füllen];
+                      Image=Archive;
+                      OnAction=VAR
+                                 POSConnectorMgmt_LC@1117300000 : Codeunit 5053720;
+                               BEGIN
+                                 POSConnectorMgmt_LC.FillConnectorTransferTable();
+                               END;
+                                }
+      { 1117300013;1 ;Action    ;
+                      Name=RebuildAllTrigger;
+                      CaptionML=[DEU=Erneuere alle Trigger;
+                                 ENU=Rebuild All Trigger;
+                                 ESP=Renovar todos los disparadores;
+                                 FRA=Renouveler tous les déclencheurs;
+                                 ITA=Rinnova tutti i trigger;
+                                 DES=Erneuere alle Trigger;
+                                 DEA=Erneuere alle Trigger];
+                      Image=NewDocument;
+                      OnAction=BEGIN
+                                 POSConnectorManagement_GT.RebuildAllTableTrigger(TRUE);
+                                 POSConnectorManagement_GT.CreateTriggerInfo(TRUE);
+                               END;
+                                }
+      { 1117300014;1 ;Action    ;
+                      Name=RebuildAllTriggerAndSend;
+                      CaptionML=[DEU=Erneuere alle Trigger und sende Daten;
+                                 ENU=Rebuild all trigger and send data;
+                                 ESP=Renovar todas gatillo y enviar datos;
+                                 FRA=Renouveler tout déclencheur et envoyer des données;
+                                 ITA=Rinnova tutto grilletto e inviare i dati;
+                                 DES=Erneuere alle Trigger und sende Daten;
+                                 DEA=Erneuere alle Trigger und sende Daten];
+                      Image=NewInvoice;
+                      OnAction=BEGIN
+                                 POSConnectorManagement_GT.RebuildAllTableTrigger(FALSE);
+                                 POSConnectorManagement_GT.CreateTriggerInfo(TRUE);
+                               END;
+                                }
+      { 1117300004;1 ;Action    ;
+                      Name=DeleteAllTables;
+                      CaptionML=[DEU=Transfertabellen löschen;
+                                 ENU=Delete all transfer tables;
+                                 ESP=Eliminar mesas de transferencia;
+                                 FRA=Supprimer les tableaux de transfert;
+                                 ITA=Eliminare tabelle di trasferimento;
+                                 DES=Transfertabellen löschen;
+                                 DEA=Transfertabellen löschen];
+                      OnAction=VAR
+                                 TransferTableRelationHeader_LT@1117300000 : Record 5053721;
+                                 Window_L@1117300001 : Dialog;
+                                 ges@1117300002 : Integer;
+                                 i@1117300003 : Integer;
+                               BEGIN
+                                 IF FIND('-') THEN BEGIN
+                                   Window_L.OPEN('#1###################');
+                                   ges := COUNT;
+                                   REPEAT
+                                     i += 1;
+                                     Window_L.UPDATE(1,FORMAT("Table No.") + ' ' + FORMAT(i) + '/' + FORMAT(ges));
+                                     TransferTableRelationHeader_LT.GET("Table No.");
+                                     TransferTableRelationHeader_LT.DELETE(TRUE);
+                                   UNTIL NEXT = 0;
+                                   Window_L.CLOSE;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Table No." }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Table Name" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Created Trigger" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Create Connector Trigger" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Inserted at" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Modified at" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=UserID }
+
+  }
+  CODE
+  {
+    VAR
+      POSConnectorManagement_GT@1117300000 : Codeunit 5053720;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,57 @@
+﻿OBJECT Table 5157821 SEPA Error Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=25.04.14;
+    Time=12:00:00;
+    Version List=OPP7.05;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=SEPA Fehlercode;
+               ENU=SEPA Error Code];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Text Code Supplement;Text3         ;CaptionML=[DEU=Textschlüsselergänzung;
+                                                              ENU=Text Code Supplement] }
+    { 3   ;   ;Import to Account No.;Code20       ;TableRelation="Bank Account";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Import in Kontonr.;
+                                                              ENU=Import to Account No.] }
+    { 4   ;   ;SEPA Return Reason  ;Text50        ;CaptionML=[DEU=SEPA Rückgabegrund;
+                                                              ENU=SEPA Return Reason] }
+    { 5   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 6   ;   ;Create Follow Up    ;Boolean       ;CaptionML=[DEU=Nachverfolgen;
+                                                              ENU=Create Follow Up] }
+  }
+  KEYS
+  {
+    {    ;Code,Import to Account No.              ;Clustered=Yes }
+    {    ;Text Code Supplement                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   25.03.14   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

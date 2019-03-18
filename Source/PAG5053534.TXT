@@ -1,0 +1,242 @@
+﻿OBJECT Page 5053534 EFSTA Log Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL,EFSTA;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=EFSTA Log Karte;
+               ENU=EFSTA Log Card;
+               ESP=Mapa EFSTA Conectarse;
+               FRA=Carte EFSTA Connexion;
+               ITA=Mappa EFSTA Log;
+               DES=EFSTA Log Karte;
+               DEA=EFSTA Log Karte];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053530;
+    PageType=Card;
+    OnAfterGetRecord=VAR
+                       EfstaManagement_LC@1117300001 : Codeunit 5053530;
+                       BigText_L@1117300000 : BigText;
+                     BEGIN
+                       CLEAR(RequestData_G);
+                       CLEAR(ResponseData_G);
+
+                       CLEAR(BigText_L);
+                       GetRequest(BigText_L);
+                       BigText_L.GETSUBTEXT(RequestData_G, 1);
+
+                       CLEAR(BigText_L);
+                       GetResponse(BigText_L);
+                       BigText_L.GETSUBTEXT(ResponseData_G, 1);
+
+                       CLEAR(DocumentType_G);
+                       DocumentType_G := EfstaManagement_LC.GetDocumentTypeDescription(Rec);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300019;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300026;1 ;Action    ;
+                      Name=Nachdrucken;
+                      CaptionML=[DEU=Nachdrucken;
+                                 ENU=Reprint;
+                                 ESP=reimpresión;
+                                 FRA=réimpression;
+                                 ITA=ristampa;
+                                 DES=Nachdrucken;
+                                 DEA=Nachdrucken];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintForm;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 EfstaManagement_LC@1117300000 : Codeunit 5053530;
+                               BEGIN
+                                 EfstaManagement_LC.Reprint(Location, POS, "Ser. No.");
+                               END;
+                                }
+      { 1117300030;1 ;Action    ;
+                      Name=Report;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Report;
+                      PromotedCategory=Report;
+                      OnAction=VAR
+                                 EFSTALog_LT@1117300000 : Record 5053530;
+                                 Receipt_LT@1117300002 : Record 5053252;
+                                 POSProcess_LT@1117300003 : Record 5053253;
+                                 EFSTALOG_LR@1117300001 : Report 5053287;
+                               BEGIN
+                                 EFSTALog_LT := Rec;
+                                 EFSTALog_LT.SETRECFILTER();
+                                 Receipt_LT.SETRANGE(Location,EFSTALog_LT."Receipt Location");
+                                 Receipt_LT.SETRANGE(POS,EFSTALog_LT."Receipt POS");
+                                 Receipt_LT.SETRANGE("POS Process No.",EFSTALog_LT."Process No.");
+                                 Receipt_LT.SETRANGE("Receipt No.",EFSTALog_LT."Receipt No.");
+                                 IF Receipt_LT.FINDFIRST THEN BEGIN
+                                   POSProcess_LT.SETRANGE(Location,EFSTALog_LT."Receipt Location");
+                                   POSProcess_LT.SETRANGE(POS,EFSTALog_LT."Receipt POS");
+                                   POSProcess_LT.SETRANGE("POS Process No.",EFSTALog_LT."Process No.");
+                                   POSProcess_LT.FINDFIRST;
+                                   CASE Receipt_LT."Receipt Type" OF
+                                     Receipt_LT."Receipt Type"::"Cash Account Book":
+                                       BEGIN
+
+                                         CASE Receipt_LT."Cash Account Type" OF
+                                           Receipt_LT."Cash Account Type"::PosClosing,
+                                           Receipt_LT."Cash Account Type"::DailyReport:
+                                             REPORT.RUNMODAL(5053260,TRUE,TRUE,POSProcess_LT); // Abschluss
+                                           ELSE
+                                             REPORT.RUNMODAL(5053286,TRUE,TRUE,Receipt_LT); // Receipt Roll
+                                         END;
+                                       END;
+                                     ELSE
+                                       REPORT.RUNMODAL(5053286,TRUE,TRUE,Receipt_LT); // Receipt Roll
+                                   END;
+                                 END ELSE BEGIN
+                                   REPORT.RUNMODAL(5053287,TRUE,TRUE,EFSTALog_LT);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Ser. No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Module }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Receipt Location" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Receipt POS" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Process No." }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300021;2;Field  ;
+                Name=DocumentType;
+                CaptionML=[DEU=Belegart;
+                           ENU=Document Type;
+                           ESP=Tipo de documento;
+                           FRA=type de document;
+                           ITA=Tipo di documento;
+                           DES=Belegart;
+                           DEA=Belegart];
+                SourceExpr=DocumentType_G }
+
+    { 1117300027;2;Field  ;
+                SourceExpr="EFSTA Document Type" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Transmitted }
+
+    { 1117300029;2;Field  ;
+                SourceExpr=Processed }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Contains Warnings" }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Request Uri" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Request Date" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Request Time" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Response Date" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Response Time" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Sequence Number" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Http Status Code" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Http Status Code Name" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Result Code" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Error Message" }
+
+    { 1117300022;1;Group  ;
+                Name=Data;
+                GroupType=Group }
+
+    { 1117300024;2;Field  ;
+                Name=RequestData;
+                CaptionML=[DEU=Anfrage;
+                           ENU=Request;
+                           ESP=investigación;
+                           FRA=enquête;
+                           ITA=inchiesta;
+                           DES=Anfrage;
+                           DEA=Anfrage];
+                SourceExpr=RequestData_G;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+    { 1117300025;2;Field  ;
+                Name=ResponseData;
+                CaptionML=[DEU=Antwort;
+                           ENU=Response;
+                           ESP=respuesta;
+                           FRA=réponse;
+                           ITA=risposta;
+                           DES=Antwort;
+                           DEA=Antwort];
+                SourceExpr=ResponseData_G;
+                Editable=FALSE;
+                MultiLine=Yes }
+
+  }
+  CODE
+  {
+    VAR
+      RequestData_G@1117300000 : Text;
+      ResponseData_G@1117300001 : Text;
+      Text001_G@1117300003 : TextConst 'DEU=Es wurde kein Kassenstamm initialisiert.;ENU=Cash register is not initialized.;ESP=Éste fue inicializado ninguna base de efectivo.;FRA=Il a été initialisé aucune base de trésorerie.;ITA=E ''stato inizializzato nessuna base di cassa.;DES=Es wurde kein Kassenstamm initialisiert.;DEA=Es wurde kein Kassenstamm initialisiert.';
+      Text002_G@1117300002 : TextConst 'DEU=Für den Druckmodus ''%1'' wurde keine Druckart festgelegt.;ENU=For print mode ''%1'' was no print type set.;ESP=Para el modo de impresión '' %1'' Ninguna impresión se ha establecido.;FRA=Pour le mode d''impression « %1 » Aucune impression n''a été défini.;ITA=Per la modalità di stampa '' %1'' Nessuna stampa è stata impostata.;DES=Für den Druckmodus ''%1'' wurde keine Druckart festgelegt.;DEA=Für den Druckmodus ''%1'' wurde keine Druckart festgelegt.';
+      Text003_G@1117300004 : TextConst 'DEU=Es wurden keine Druckdaten gefunden.;ENU=Could not find print data.;ESP=No hay datos de impresión.;FRA=Il n''y a pas de données d''impression.;ITA=Non ci sono dati di stampa.;DES=Es wurden keine Druckdaten gefunden.;DEA=Es wurden keine Druckdaten gefunden.';
+      DocumentType_G@1117300005 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

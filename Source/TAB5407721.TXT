@@ -1,0 +1,53 @@
+﻿OBJECT Table 5407721 EDI Partner IN ORDER Types
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;EDI Partner Code    ;Code10        ;TableRelation="EDI Partner".Code;
+                                                   CaptionML=[DEU=EDI Partner Code;
+                                                              ENU=EDI Partner Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Order Type IN ORDERS;Code10        ;CaptionML=[DEU=Auftragsart IN ORDERS;
+                                                              ENU=Order Type IN ORDERS];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Order Type (variable);Code10       ;TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Auftragsart (variabel);
+                                                              ENU=Order Type (variable)] }
+    { 4   ;   ;Transfer Customer   ;Boolean       ;CaptionML=[DEU=Umlagerungsdebitor;
+                                                              ENU=Transfer Customer] }
+    { 5   ;   ;Preorder Order Type (variable);Code10;
+                                                   TableRelation="Order Type".Code WHERE (Type=CONST(Sale));
+                                                   CaptionML=[DEU=Vororderauftragsart (variabel);
+                                                              ENU=Preorder Order Type (variable)] }
+    { 6   ;   ;Preorder Date Calculation;DateFormula;
+                                                   CaptionML=[DEU=Vororder Datumskalkulation;
+                                                              ENU=Preorder Date Calculation] }
+    { 11  ;   ;No Sales Order Relase;Boolean      ;CaptionML=[DEU=Keine Freigabe nach Auftragserstellung;
+                                                              ENU=No Sales Order Relase] }
+  }
+  KEYS
+  {
+    {    ;EDI Partner Code,Order Type IN ORDERS   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      05.04.2016 : erstellt (aus Huber teilweise übernommen)
+    }
+    END.
+  }
+}
+

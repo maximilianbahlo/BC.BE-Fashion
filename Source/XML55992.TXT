@@ -1,0 +1,36 @@
+﻿OBJECT XMLport 55992 Suche Table zur Page aus Textd
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.05.12;
+    Time=13:26:30;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { [{E5A71DB3-F90C-4280-975B-BADCBD3586F0}];  ;Integer             ;Element ;Text     }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

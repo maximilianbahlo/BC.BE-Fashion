@@ -1,0 +1,69 @@
+﻿OBJECT Page 5053734 Tax Free Log List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.08.17;
+    Time=13:59:21;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Tax-Free Log Liste;
+               ENU=Tax-Free Log List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053737;
+    PageType=List;
+    CardPageID=Tax Free Log Card;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Receipt No." }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Line No." }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=URL }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Function" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Time }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100022
+    }
+    END.
+  }
+}
+

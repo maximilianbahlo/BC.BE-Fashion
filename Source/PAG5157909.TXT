@@ -1,0 +1,253 @@
+﻿OBJECT Page 5157909 Payment Proposal Templates
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsvorschlag Vorlagen;
+               ENU=Payment Proposal Template];
+    SourceTable=Table5157901;
+    PageType=Worksheet;
+    OnAfterGetRecord=BEGIN
+                       // gbedv EXT ------------------------------------------------- BEGIN
+                       OnlyClearingEditable := "Cust. / Vend. Linking";
+                       // gbedv EXT ------------------------------------------------- END
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157842 ;1   ;Action    ;
+                      Name=<Action5157842>;
+                      CaptionML=[DEU=Vorschlag er&stellen;
+                                 ENU=Create &Proposal];
+                      Promoted=Yes;
+                      Image=SuggestPayment;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateProposal;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157820;2;Field     ;
+                SourceExpr=Type }
+
+    { 5157803;2;Field     ;
+                SourceExpr=Name }
+
+    { 5157805;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157823;2;Field     ;
+                SourceExpr="Pmt. Suggestion No. Series";
+                Visible=FALSE }
+
+    { 5157812;2;Field     ;
+                SourceExpr=DiscountOption }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Bal. Account Type" }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Bal. Account No." }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Use Payment Type Code" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Summarize Per Pmt. Head" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Include All" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="With Backlog" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Association Payment" }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Cust. / Vend. Linking";
+                OnValidate=BEGIN
+                             // gbedv EXT ------------------------------------------------- BEGIN
+                             OnlyClearingEditable := "Cust. / Vend. Linking";
+                             IF NOT "Cust. / Vend. Linking" THEN BEGIN
+                               "Only settled Accounts" := FALSE;
+                               MODIFY;
+                             END;
+                             // gbedv EXT ------------------------------------------------- END
+                           END;
+                            }
+
+    { 5157814;2;Field     ;
+                Name=OnlyCVSettling;
+                SourceExpr="Only settled Accounts";
+                Editable=OnlyClearingEditable }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Attend SEPA Due Date at DD" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Include on Hold" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Account Filter 1";
+                Editable=FALSE }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Ledger Entry Filter 1";
+                Editable=FALSE }
+
+    { 5157819;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157818;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157817;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Vendor@5157804 : Record 23;
+      VendLedgerEntries@5157805 : Record 25;
+      Customer@5157806 : Record 18;
+      CustLedgerEntries@5157807 : Record 21;
+      PaymentSetup@5157809 : Record 5157892;
+      PaymentProposal@5157808 : Record 5157895;
+      VendorProposal@5157802 : Report 5157892;
+      CustomerProposal@5157803 : Report 5157895;
+      Text001@5157810 : TextConst 'DEU="Zahllauf vom ";ENU="Pmt. Proposal of "';
+      OnlyClearingEditable@5157811 : Boolean INDATASET;
+      GLAcc@5157812 : Record 15;
+      GLEntries@5157813 : Record 17;
+      GLCreatePmtSuggestion@5157814 : Report 5157911;
+
+    PROCEDURE CreateProposal@5157802();
+    VAR
+      NoSeriesManagement@5157802 : Codeunit 396;
+      TestNo@5157803 : Text[30];
+      TextStrLen@5157804 : TextConst 'DEU=Die Länge des Nummernkreises für Zahlungsvorschläge ist zu groß. Bitte kürzen Sie die Nummer auf %1 Zeichen.;ENU=The length of the payment number series in the payment setup is too high. Please decrease it to %1 characters.';
+      TextStrZero@5157805 : TextConst 'DEU=Es konnte kein gültiger Nummernkreis für den Zahlungsvorschlag gefunden werden.;ENU=No valid no. series for the payment proposal could be found.';
+      TextDescription@5157806 : TextConst 'DEU="Zahllauf vom ";ENU="Pmt. Proposal of "';
+    BEGIN
+      PaymentSetup.GET;
+      PaymentSetup.TESTFIELD("Pmt. Suggestion No. Series");
+
+      PaymentProposal.INIT;
+      PaymentProposal."Due Date" := CALCDATE(PaymentSetup."Pmt. Interval",WORKDATE);
+      PaymentProposal."Discount Date" := CALCDATE(PaymentSetup."Pmt. Interval",WORKDATE);
+      PaymentProposal."Journal Template Name" := PaymentSetup.GetTemplateName;
+      PaymentProposal."Posting Date" := WORKDATE;
+      PaymentProposal."Execution Date" := WORKDATE;
+      PaymentProposal."User ID" := USERID;
+      PaymentProposal.Description := Text001 + FORMAT(WORKDATE);
+      PaymentProposal."Bal. Account Type" := "Bal. Account Type";
+      PaymentProposal."Bal. Account No." := "Bal. Account No.";
+      PaymentProposal."Include All" := "Include All";
+      PaymentProposal."With Backlog" := "With Backlog";
+      PaymentProposal."Association Payment" := "Association Payment";
+      PaymentProposal."Pmt. CV Settling" := "Cust. / Vend. Linking";
+      PaymentProposal."Pmt. Proposal Template Name" := Name;
+      PaymentProposal."Use Payment Type Code" := "Use Payment Type Code";
+      PaymentProposal.DiscountOption := DiscountOption;
+      PaymentProposal."Summarize Per Pmt. Head" := "Summarize Per Pmt. Head";
+      PaymentProposal."Only settled Accounts" := "Only settled Accounts";
+      PaymentProposal."Attend SEPA Due Date at DD" := "Attend SEPA Due Date at DD";
+      PaymentProposal."Include on Hold" := "Include on Hold";
+      IF "Pmt. Suggestion No. Series" <> '' THEN BEGIN
+        TESTFIELD("Bal. Account No.");
+        TestNo := NoSeriesManagement.TryGetNextNo("Pmt. Suggestion No. Series",WORKDATE);
+        IF STRLEN(TestNo) >= MAXSTRLEN(PaymentProposal."Journal Batch Name") THEN
+          ERROR(TextStrLen,MAXSTRLEN(PaymentProposal."Journal Batch Name"));
+        IF STRLEN(TestNo) = 0 THEN
+          ERROR(TextStrZero);
+        PaymentProposal."Journal Batch Name" :=
+          NoSeriesManagement.GetNextNo("Pmt. Suggestion No. Series",WORKDATE,TRUE);
+        PaymentProposal.VALIDATE("Bal. Account No.");
+        PaymentProposal.Description := TextDescription + FORMAT(PaymentProposal."Posting Date");
+        PaymentProposal."No. Series" := "Pmt. Suggestion No. Series";
+        PaymentProposal.INSERT;
+        COMMIT;
+      END;
+
+      CASE Type OF
+        Type::Vendor:
+          BEGIN
+            Vendor.SETVIEW('');
+            IF "Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4" <> '' THEN
+              Vendor.SETVIEW("Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4");
+            IF "Ledger Entry Filter 1" + "Ledger Entry Filter 2" <> '' THEN
+              VendLedgerEntries.SETVIEW("Ledger Entry Filter 1" + "Ledger Entry Filter 2");
+            VendorProposal.SETTABLEVIEW(Vendor);
+            VendorProposal.SETTABLEVIEW(VendLedgerEntries);
+            VendorProposal.SetPmtHeader(PaymentProposal,TRUE);
+            VendorProposal.RUNMODAL;
+            CLEAR(VendorProposal);
+          END;
+        Type::Customer:
+          BEGIN
+            Customer.SETVIEW('');
+            IF "Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4" <> '' THEN
+              Customer.SETVIEW("Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4");
+            IF "Ledger Entry Filter 1" + "Ledger Entry Filter 2" <> '' THEN
+              CustLedgerEntries.SETVIEW("Ledger Entry Filter 1" + "Ledger Entry Filter 2");
+            CustomerProposal.SETTABLEVIEW(Customer);
+            CustomerProposal.SETTABLEVIEW(CustLedgerEntries);
+            CustomerProposal.SetPmtHeader(PaymentProposal,TRUE);
+            CustomerProposal.RUNMODAL;
+            CLEAR(CustomerProposal);
+          END;
+        Type::"G/L Account":
+          BEGIN
+            GLAcc.SETVIEW('');
+            IF "Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4" <> '' THEN
+              GLAcc.SETVIEW("Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4");
+            IF "Ledger Entry Filter 1" + "Ledger Entry Filter 2" <> '' THEN
+              GLEntries.SETVIEW("Ledger Entry Filter 1" + "Ledger Entry Filter 2");
+            GLCreatePmtSuggestion.SETTABLEVIEW(GLAcc);
+            GLCreatePmtSuggestion.SETTABLEVIEW(GLEntries);
+            GLCreatePmtSuggestion.SetPmtHeader(PaymentProposal,TRUE);
+            GLCreatePmtSuggestion.RUNMODAL;
+            CLEAR(GLCreatePmtSuggestion);
+          END;
+      END;
+
+      CurrPage.CLOSE;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

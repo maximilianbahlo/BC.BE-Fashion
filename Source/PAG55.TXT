@@ -4,7 +4,7 @@
   {
     Date=30.06.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.17501;
+    Version List=NAVW110.00.00.17501,OPP10.00,FA;
   }
   PROPERTIES
   {
@@ -200,6 +200,17 @@
                                  ShowDeferrals(PurchHeader."Posting Date",PurchHeader."Currency Code");
                                END;
                                 }
+      { 5483220 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Anlagen;
+                                 ENU=&Fixed Assets];
+                      Image=FixedAssets }
+      { 5483221 ;2   ;Action    ;
+                      Name=CreateFAfromTemplate;
+                      CaptionML=[DEU=Anlage aus Vorlage anlegen;
+                                 ENU=Create FA from Template];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=FixedAssets }
     }
   }
   CONTROLS
@@ -999,6 +1010,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

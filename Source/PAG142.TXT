@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=28.04.17;
+    Date=31.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.16585;
+    Version List=NAVW110.00.00.16585,FN10.04;
   }
   PROPERTIES
   {
@@ -300,13 +300,6 @@
                 SourceExpr="Requested Delivery Date";
                 Visible=FALSE }
 
-    { 1102601008;2;Field  ;
-                ToolTipML=[DEU=Gibt die Lieferbedingung für die Lieferung an.;
-                           ENU=Specifies the shipment method for the shipment.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Shipment Method Code";
-                Visible=FALSE }
-
     { 1102601010;2;Field  ;
                 ToolTipML=[DEU=Gibt an, welcher Zusteller verwendet wird, um die Artikel im Verkaufsbeleg zum Debitor zu transportieren.;
                            ENU=Specifies which shipping agent is used to transport the items on the sales document to the customer.];
@@ -334,6 +327,36 @@
                 SourceExpr="Shipment Date";
                 Visible=FALSE }
 
+    { 5079203;2;Field     ;
+                SourceExpr="Shipment Method Code" }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Shipment Method Description" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Payment Method Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Payment Method Description" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Payment Terms Code" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Payment Terms Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Shipped Not Invoiced" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Quantity in Invoice" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Amount }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -351,8 +374,24 @@
   {
     VAR
       IsOfficeAddin@1000 : Boolean;
+      SalesShipmentHeaderExtended_GT@5079200 : Record 5232541;
+
+    PROCEDURE GetSelectedRecords_FN@71002(VAR SalesShipmentHeader_PT@71000 : TEMPORARY Record 110);
+    BEGIN
+      // Fashion BEDAV SF 19.02.16
+      CurrPage.SETSELECTIONFILTER(SalesShipmentHeader_PT);
+    END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV SF 20.04.15 Felder ein/ausgeblendet
+      BEDAV SF 19.02.16 GetSelectedRecords
+      BEDAV SF 22.02.16 Felder einblenden
+      BEDAV CLI 08.04.16 Feld "Menge in Rechnung" hinzugefügt
+      beterna USC 05.05.2017 SalesShipmentHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

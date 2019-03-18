@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN7.04,NOT;
   }
   PROPERTIES
   {
@@ -162,6 +162,14 @@
                 SourceExpr="Job Queue Category Code";
                 Visible=FALSE }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Error Notification sent";
+                Editable=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Success Notification sent";
+                Editable=false }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -182,6 +190,9 @@
       JobQueueEntryRunningQst@1000 : TextConst 'DEU=Dieser Posten der Aufgabenwarteschlange wird möglicherweise noch ausgeführt. Wenn Sie den Status jetzt auf "Fehler" setzen, wird er möglicherweise im Hintergrund weiter ausgeführt. Möchten Sie den Status wirklich auf "Fehler" setzen?;ENU=This job queue entry may be still running. If you set the status to Error, it may keep running in the background. Are you sure you want to set the status to Error?';
 
     BEGIN
+    {
+      Fashion NOT Benachrichtigung
+    }
     END.
   }
 }

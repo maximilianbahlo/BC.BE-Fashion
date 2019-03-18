@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,FA;
   }
   PROPERTIES
   {
@@ -77,6 +77,12 @@
                            ENU=Specifies the percentage to use when allocating the amount for the allocation type.];
                 ApplicationArea=#FixedAssets;
                 SourceExpr="Allocation %" }
+
+    { 5483220;2;Field     ;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 5483221;2;Field     ;
+                SourceExpr="Global Dimension 2 Code" }
 
     { 18  ;1   ;Group      }
 
@@ -162,6 +168,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

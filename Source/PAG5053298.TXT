@@ -1,0 +1,118 @@
+﻿OBJECT Page 5053298 POS Image Reference List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=Yes;
+    CaptionML=[DEU=Bildreferenz;
+               ENU=Image Reference;
+               ESP=Imagen Referencia;
+               FRA=Image Référence;
+               HUN=Kép Referencia;
+               ITA=Immagine Riferimento;
+               NLD=Beeld Verwijzing;
+               DES=Bildreferenz;
+               DEA=Bildreferenz];
+    DeleteAllowed=No;
+    SourceTable=Table5053294;
+    PageType=List;
+    OnAfterGetRecord=BEGIN
+                       HasImage_G := Image.HASVALUE;
+                     END;
+
+    OnNewRecord=BEGIN
+                  HasImage_G := FALSE;
+                END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           CurrPage.POSImagePart.PAGE.SetImage(Rec);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079204 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300000;1 ;ActionGroup;
+                      Visible=FALSE }
+      { 5079206 ;2   ;Action    ;
+                      Name=Upload;
+                      CaptionML=[DEU=Hochladen;
+                                 ENU=Upload;
+                                 ESP=Subir;
+                                 FRA=Télécharger;
+                                 HUN=Feltöltés;
+                                 ITA=Caricare;
+                                 NLD=Uploaden;
+                                 DES=Hochladen;
+                                 DEA=Hochladen];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Picture;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 IF NOT Image.HASVALUE THEN BEGIN
+                                   IF OpenFileDialogAndFillImageData('','(*.jpg)|*.jpg|(*.jpeg)|*.jpeg|(*.bmp)|*.bmp|(*.png)|*.png|(*.gif)|*.gif|(*.tiff)|*.tiff|(*.tif)|*.tif|(*.tga)|*.tga') THEN BEGIN
+                                     IF Encoding <> Encoding::Base64 THEN
+                                       Encoding := Encoding::Base64;
+                                   END;
+                                 END ELSE BEGIN
+                                   ERROR(Text001_G);
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079205;2;Field     ;
+                Name=HasImage;
+                CaptionML=[DEU=Hochgeladen;
+                           ENU=Uploaded;
+                           ESP=Subido;
+                           FRA=Téléchargé;
+                           HUN=Feltöltve;
+                           ITA=Caricato;
+                           NLD=Geüpload;
+                           DES=Hochgeladen;
+                           DEA=Hochgeladen];
+                SourceExpr=HasImage_G;
+                Editable=FALSE }
+
+    { 1117300002;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1117300001;1;Part   ;
+                Name=POSImagePart;
+                PagePartID=Page5053302;
+                PartType=Page }
+
+  }
+  CODE
+  {
+    VAR
+      HasImage_G@5079200 : Boolean;
+      Text001_G@5079201 : TextConst 'DEU=Referenz nicht änderbar!;ENU=Reference not editable!;ESP=La referencia no editable!;FRA=Référence non modifiable!;HUN=Referencia nem szerkesztheto!;ITA=Riferimento non modificabile!;NLD=Referentie niet worden bewerkt!;DES=Referenz nicht änderbar!;DEA=Referenz nicht änderbar!';
+
+    BEGIN
+    END.
+  }
+}
+

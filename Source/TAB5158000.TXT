@@ -1,0 +1,219 @@
+﻿OBJECT Table 5158000 Registered Pmt. Interface
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Registrierte Zlg. Schnittstelle;
+               ENU=Registered Pmt. Interface];
+    LookupPageID=Page5157841;
+    DrillDownPageID=Page5157841;
+  }
+  FIELDS
+  {
+    { 1   ;   ;GUIDCode            ;GUID          ;CaptionML=[DEU=Registrierungsschlüssel;
+                                                              ENU=Registration Key];
+                                                   Editable=No }
+    { 2   ;   ;Is in Company       ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Ist in Mandant;
+                                                              ENU=Is in Company];
+                                                   Editable=No }
+    { 3   ;   ;Goes to Company     ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Geht zu Mandant;
+                                                              ENU=Goes to Company];
+                                                   Editable=No }
+    { 4   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   Editable=No }
+    { 5   ;   ;Prefix Document No. ;Code10        ;CaptionML=[DEU=Belegnummernpräfix;
+                                                              ENU=Prefix Document No.] }
+    { 6   ;   ;Interface Account No.;Code50       ;CaptionML=[DEU=Schnittstellen Kontonr.;
+                                                              ENU=Interface Account No.] }
+    { 7   ;   ;Import to Company   ;Text30        ;TableRelation=Company;
+                                                   CaptionML=[DEU=Import in Mandant;
+                                                              ENU=Import to Company] }
+    { 8   ;   ;Interface Bank-ID   ;Code50        ;CaptionML=[DEU=Schnittstellen Bank-ID;
+                                                              ENU=Interface Bank-ID] }
+    { 9   ;   ;Interface Currency-ID;Code3        ;CaptionML=[DEU=Schnittstellen Währungs-ID;
+                                                              ENU=Interface Currency-ID] }
+    { 10  ;   ;Convert ANSI To ASCII;Boolean      ;CaptionML=[DEU=ANSI in ASCII konvertieren;
+                                                              ENU=Convert ANSI To ASCII] }
+    { 11  ;   ;Import to Account Type;Option      ;CaptionML=[DEU=Import in Kontoart;
+                                                              ENU=Import to Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
+                                                                    ENU=G/L Account,Customer,Vendor,Bank Account];
+                                                   OptionString=G/L Account,Customer,Vendor,Bank Account }
+    { 12  ;   ;Import to Account No.;Code20       ;CaptionML=[DEU=Import in Kontonr.;
+                                                              ENU=Import to Account No.] }
+    { 13  ;No ;General Interface   ;Code20        ;CaptionML=[DEU=General Interface;
+                                                              ENU=General Interface] }
+    { 14  ;   ;Import via MT940    ;Boolean       ;CaptionML=[DEU=Import via MT940;
+                                                              ENU=Import via MT940] }
+    { 15  ;   ;Unstructured Purposes;Boolean      ;CaptionML=[DEU=Unstrukturierte Verwendungszwecke;
+                                                              ENU=Unstructured Purposes] }
+    { 16  ;   ;Last Statement      ;Integer       ;CaptionML=[DEU=Letzter Auszug;
+                                                              ENU=Last Statement] }
+    { 17  ;   ;Import to Template  ;Code10        ;CaptionML=[DEU=Import in Buch.-Blattvorlagenname;
+                                                              ENU=Import to Journal Template Name] }
+    { 18  ;   ;Import to Batch     ;Code10        ;CaptionML=[DEU=Import in Buch.-Blatt Name;
+                                                              ENU=Import to Journal Batch Name] }
+    { 19  ;   ;Imported as         ;Option        ;InitValue=Bal. Account;
+                                                   CaptionML=[DEU=Import als;
+                                                              ENU=Imported as];
+                                                   OptionCaptionML=[DEU=,Konto,Gegenkonto;
+                                                                    ENU=,Account,Bal. Account];
+                                                   OptionString=,Account,Bal. Account;
+                                                   BlankZero=Yes }
+    { 20  ;   ;Fill Description as ;Option        ;InitValue=Purpose;
+                                                   CaptionML=[DEU=Beschreibung füllen mit;
+                                                              ENU=Fill description with];
+                                                   OptionCaptionML=[DEU=" ,Auftraggeber,Buchungstext,Verwendungszweck";
+                                                                    ENU=" ,Orderer,Posting Description,Purpose"];
+                                                   OptionString=[ ,Orderer,Posting Description,Purpose];
+                                                   BlankZero=Yes }
+    { 21  ;   ;Last Statement No.  ;Code10        ;CaptionML=[DEU=Letzte Auszugsnr.;
+                                                              ENU=Last Statement No.] }
+    { 22  ;   ;One Bal. Account per Register;Boolean;
+                                                   CaptionML=[DEU=Ein Gegenkonto pro Journal;
+                                                              ENU=One Bal. Account per Register] }
+    { 23  ;   ;Disable Application ;Boolean       ;CaptionML=[DEU=Ausgleich unterdrücken;
+                                                              ENU=Disable Application] }
+    { 24  ;   ;Treat as Bank Statement;Boolean    ;CaptionML=[DEU=Als Auszug verwalten;
+                                                              ENU=Treat as Bank Statement] }
+    { 25  ;   ;Delete Entries after Posting;Boolean;
+                                                   CaptionML=[DEU=Posten nach Buchung löschen;
+                                                              ENU=Delete Entries after Posting] }
+    { 26  ;   ;Mark MT942 as Statement;Boolean    ;CaptionML=[DEU=MT942 als Auszug kennzeichnen;
+                                                              ENU=Mark MT942 as Statement] }
+    { 27  ;   ;Import Interim Entries;Boolean     ;CaptionML=[DEU=Vormerkposten importieren;
+                                                              ENU=Import Interim Entries] }
+    { 28  ;   ;Process MBS         ;Boolean       ;CaptionML=[DEU=MT940b/CAMT54 verarbeiten;
+                                                              ENU=Process 940b/CAMT54 Files] }
+    { 29  ;   ;Check Payment Sign  ;Boolean       ;CaptionML=[DEU=Vorzeichen prüfen;
+                                                              ENU=Check sign] }
+    { 30  ;   ;Use Declared Amounts;Boolean       ;CaptionML=[DEU=Beträge "Ausgewiesen" verwenden;
+                                                              ENU=Use "Declared" Amounts] }
+    { 31  ;   ;Created At          ;DateTime      ;CaptionML=[DEU=Angelegt am;
+                                                              ENU=Created on] }
+    { 32  ;   ;Created From        ;Code50        ;CaptionML=[DEU=Angelegt Von;
+                                                              ENU=Created by] }
+    { 33  ;   ;Last Statement Date ;Date          ;CaptionML=[DEU=Letztes Auszugsdatum;
+                                                              ENU=Last Statement Date] }
+    { 34  ;   ;Import in two Lines ;Boolean       ;CaptionML=[DEU=Zweizeiliger Import;
+                                                              ENU=Import in two Lines] }
+    { 35  ;   ;Use Orig. Curr. Code;Boolean       ;CaptionML=[DEU=Benutze Orig. Währungscode im Bankimport;
+                                                              ENU=Use Orig. Curr. Code in Bank Import] }
+    { 36  ;   ;SVWZ-Tag not Provided;Boolean      ;CaptionML=[DEU=SVWZ-Tag nicht unterstützt;
+                                                              ENU=SVWZ-Tag not Provided] }
+    { 38  ;   ;New                 ;Boolean       ;CaptionML=[DEU=Neu;
+                                                              ENU=New] }
+    { 45  ;   ;Preallocation Statement No.;Option ;CaptionML=[DEU=Vorbelegung Auszugsnummer;
+                                                              ENU=Preallocation Statement No.];
+                                                   OptionCaptionML=[DEU=Zähler,Datum;
+                                                                    ENU=Counter,Date];
+                                                   OptionString=Counter,Date }
+    { 46  ;   ;Find Statement No. first;Option    ;CaptionML=[DEU=Auszugsnummer zuerst aus;
+                                                              ENU=Find Statement No. first];
+                                                   OptionCaptionML=[DEU=LglSeqNb,ElctrncSeqNb;
+                                                                    ENU=LglSeqNb,ElctrncSeqNb];
+                                                   OptionString=LglSeqNb,ElctrncSeqNb }
+  }
+  KEYS
+  {
+    {    ;GUIDCode                                ;Clustered=Yes }
+    {    ;Code,Goes to Company                     }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      FinanceTools@5157802 : Codeunit 5157802;
+
+    PROCEDURE ManageInsertInterface@5157802(PmtImportInterface@5157802 : Record 5157810);
+    VAR
+      OPPLicInfo@5157807 : Codeunit 5158000;
+      SmallBusiness@5157804 : Codeunit 5157997;
+      Standard@5157805 : Codeunit 5157998;
+      Enterprise@5157806 : Codeunit 5157999;
+      Text001@5157803 : TextConst 'DEU=Sie sind nicht berechtigt, neue Schnittstellen anzulegen. Bitte wenden Sie sich an Ihren Händler.;ENU=You are not allowed to insert new interfaces. Please contact your dealer.';
+    BEGIN
+      OPPLicInfo.GetLicenseInfo;
+      IF OPPLicInfo.IsEnterprise THEN
+        Enterprise.InsertLicense(PmtImportInterface)
+      ELSE
+        IF OPPLicInfo.IsStandard THEN
+          Standard.InsertLicense(PmtImportInterface)
+        ELSE
+          IF OPPLicInfo.IsSBE THEN
+            SmallBusiness.InsertLicense(PmtImportInterface)
+          ELSE
+            ERROR(Text001);
+    END;
+
+    PROCEDURE ManageDeleteInterface@5157809(PmtImportInterface@5157802 : Record 5157810);
+    BEGIN
+      IF GET(PmtImportInterface.GUIDCode) THEN
+        DELETE;
+    END;
+
+    PROCEDURE ManageUpdateInterface@5157831(PmtInterface@5157802 : Record 5157810);
+    VAR
+      OPPLicInfo@5157804 : Codeunit 5158000;
+      Text001@5157803 : TextConst 'DEU=Die Schnittstelle ist nicht registriert. Bitte rufen Sie zunächst die Stapelvearbeitung <Schnittstellen registrieren> auf.;ENU=The Pmt. Interface has not been registered. Please run the batch <Register Interfaces> first.';
+      SmallBusiness@5157807 : Codeunit 5157997;
+      Standard@5157806 : Codeunit 5157998;
+      Enterprise@5157805 : Codeunit 5157999;
+    BEGIN
+      IF NOT GET(PmtInterface.GUIDCode) THEN
+        ManageInsertInterface(PmtInterface)
+      ELSE BEGIN
+        OPPLicInfo.GetLicenseInfo;
+        "Goes to Company" := PmtInterface."Import to Company";
+        Code := PmtInterface.Code;
+        FinanceTools.InsertRegInterfaceData(Rec,PmtInterface,FALSE);
+        MODIFY;
+        IF OPPLicInfo.IsEnterprise THEN
+          Enterprise.CheckLicense(PmtInterface)
+        ELSE
+          IF OPPLicInfo.IsStandard THEN
+            Standard.CheckLicense(PmtInterface)
+          ELSE
+            IF OPPLicInfo.IsSBE THEN
+              SmallBusiness.CheckLicense(PmtInterface)
+            ELSE
+              ERROR(Text001);
+      END;
+    END;
+
+    PROCEDURE AltOPplusSetupExists@5157803() : Boolean;
+    VAR
+      OPPSetup@5157802 : Record 5157802;
+    BEGIN
+      IF OPPSetup.GET(Code) AND ("Goes to Company" = COMPANYNAME) THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(FALSE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.12   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

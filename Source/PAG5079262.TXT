@@ -1,0 +1,201 @@
+﻿OBJECT Page 5079262 Order Correction Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.12.14;
+    Time=12:00:00;
+    Version List=FN7.04,KB;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5079262;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+    OnAfterGetCurrRecord=BEGIN
+                           SetFieldsEditable;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079222 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079223 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktionen;
+                                 ENU=Functions];
+                      Image=Action }
+      { 5079221 ;2   ;Action    ;
+                      CaptionML=[DEU=Alle Varianten holen;
+                                 ENU=&Get All Variants];
+                      Image=ItemVariant;
+                      OnAction=VAR
+                                 OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+                               BEGIN
+                                 OrderCorrectionMgt_LC.GetAllVariantsinCorrectionLine(Rec);
+                               END;
+                                }
+      { 5079220 ;2   ;Action    ;
+                      CaptionML=[DEU=Artikel Text erfassen;
+                                 ENU=Item Text];
+                      OnAction=VAR
+                                 OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+                               BEGIN
+                                 OrderCorrectionMgt_LC.CorrLineTextShowItem(Rec);
+                               END;
+                                }
+      { 5079219 ;2   ;Action    ;
+                      CaptionML=[DEU=Ersatzartikel Text erfassen;
+                                 ENU=Substitute Item Text];
+                      OnAction=VAR
+                                 OrderCorrectionMgt_LC@5079200 : Codeunit 5079261;
+                               BEGIN
+                                 OrderCorrectionMgt_LC.CorrLineTextShowSubst(Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079218;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079217;1;Group     ;
+                GroupType=Repeater }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             SetFieldsEditable;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Item No. 2";
+                OnValidate=BEGIN
+                             SetFieldsEditable;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079214;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Description 2" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                Editable=ItemEDITABLE_G }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Colour;
+                Editable=ItemEDITABLE_G }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=ItemEDITABLE_G }
+
+    { 5079208;2;Field     ;
+                SourceExpr=Size;
+                Editable=ItemEDITABLE_G }
+
+    { 5079207;2;Field     ;
+                SourceExpr="New Shipment Date";
+                Visible=NewShipmentDateVISIBLE_G }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Substitute Item No.";
+                Visible=SubstFieldsVISIBLE_G;
+                OnValidate=BEGIN
+                             SetFieldsEditable;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Substitute Item No. 2";
+                Visible=SubstFieldsVISIBLE_G;
+                OnValidate=BEGIN
+                             SetFieldsEditable;
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Substitute Variant Code";
+                Visible=FALSE;
+                Editable=SubsEDITABLE_G }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Substitute Colour";
+                Visible=SubstFieldsVISIBLE_G;
+                Editable=SubsEDITABLE_G }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Substitute Colour Description";
+                Visible=SubstFieldsVISIBLE_G }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Substitute Size Run";
+                Visible=SubstFieldsVISIBLE_G;
+                Editable=SubsEDITABLE_G }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Substitute Size";
+                Visible=SubstFieldsVISIBLE_G;
+                Editable=SubsEDITABLE_G }
+
+  }
+  CODE
+  {
+    VAR
+      SubsEDITABLE_G@62300 : Boolean;
+      ItemEDITABLE_G@62301 : Boolean;
+      NewShipmentDateVISIBLE_G@62302 : Boolean;
+      SubstFieldsVISIBLE_G@62303 : Boolean;
+
+    PROCEDURE SetFieldsEditable@1119402000();
+    VAR
+      Item_LT@1119402000 : Record 27;
+    BEGIN
+      ItemEDITABLE_G := Item_LT.GET("Item No.");
+      SubsEDITABLE_G := Item_LT.GET("Substitute Item No.");
+    END;
+
+    PROCEDURE EnableFields@1117300000(OrderCorrectionHeader_PT@1117300000 : Record 5079261);
+    BEGIN
+      WITH OrderCorrectionHeader_PT DO BEGIN
+        CASE Type OF
+          Type:: "New Shipment Date":
+            BEGIN
+              NewShipmentDateVISIBLE_G := TRUE;
+              SubstFieldsVISIBLE_G     := FALSE;
+            END;
+          Type:: Cancel:
+            BEGIN
+              NewShipmentDateVISIBLE_G := FALSE;
+              SubstFieldsVISIBLE_G     := FALSE;
+            END;
+          Type:: Substitute:
+            BEGIN
+              NewShipmentDateVISIBLE_G := FALSE;
+              SubstFieldsVISIBLE_G     := TRUE;
+            END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 20.05.14 Modul aus Projekt-DB Eisbaer übernommen
+    }
+    END.
+  }
+}
+

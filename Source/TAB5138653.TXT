@@ -1,0 +1,56 @@
+﻿OBJECT Table 5138653 Planning Entry Info temp.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,PL5;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Line Type           ;Option        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type];
+                                                   OptionCaptionML=[DEU=Ebene1,Ebene2,Ebene3,Ebene4,Leer,Gesamt;
+                                                                    ENU=Level1,Level2,Level3,Level4,Empty,Total];
+                                                   OptionString=L1,L2,L3,L4,Empty,Total }
+    { 3   ;   ;Indentation         ;Integer       ;CaptionML=DEU=Einrückung }
+    { 4   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Level1              ;Code20        ;CaptionML=DEU=Ebene1 }
+    { 11  ;   ;Level2              ;Code20        ;CaptionML=DEU=Ebene2 }
+    { 12  ;   ;Level3              ;Code20        ;CaptionML=DEU=Ebene3 }
+    { 13  ;   ;Level4              ;Code20        ;CaptionML=DEU=Ebene4 }
+    { 20  ;   ;Level 1 Description ;Text50        ;CaptionML=DEU=Ebene 1 Beschreibung }
+    { 21  ;   ;Level 2 Description ;Text50        ;CaptionML=DEU=Ebene 2 Beschreibung }
+    { 22  ;   ;Level 3 Description ;Text50        ;CaptionML=DEU=Ebene 3 Beschreibung }
+    { 23  ;   ;Level 4 Description ;Text50        ;CaptionML=DEU=Ebene 4 Beschreibung }
+    { 1000;   ;Purchase Quantity   ;Decimal       ;CaptionML=[DEU=Stück Einkauf;
+                                                              ENU=Purchase Quantity] }
+    { 1001;   ;Purchase Value      ;Decimal       ;CaptionML=[DEU=EK Einkauf;
+                                                              ENU=Purchase Value] }
+    { 1002;   ;Purchase Value Sales;Decimal       ;CaptionML=[DEU=VK Einkauf;
+                                                              ENU=Purchase Value Sales] }
+    { 1010;   ;Plan Sales Amount   ;Decimal       ;CaptionML=[DEU=VK Umsatz;
+                                                              ENU=Plan Sales Amount] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Level1,Level2,Level3,Level4              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

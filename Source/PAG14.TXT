@@ -13,6 +13,8 @@
     SourceTable=Table13;
     PageType=List;
     CardPageID=Salesperson/Purchaser Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,PDM;
+                                ENU=New,Process,Report,PDM];
     OnInit=VAR
              SegmentLine@1000 : Record 5077;
            BEGIN
@@ -162,6 +164,34 @@
                       RunPageView=SORTING(Salesperson Code);
                       RunPageLink=Salesperson Code=FIELD(Code);
                       Image=OpportunitiesList }
+      { 5079200 ;1   ;ActionGroup;
+                      CaptionML=[DEU=PDM;
+                                 ENU=PDM];
+                      Description=FN }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Kalender;
+                                 ENU=Calendar];
+                      Description=FN;
+                      RunObject=Page 5079447;
+                      Promoted=Yes;
+                      Image=Calendar;
+                      PromotedCategory=Category4 }
+      { 5079202 ;2   ;Action    ;
+                      CaptionML=[DEU=Mitarbeiter Aufgaben;
+                                 ENU=Employees To-Do List];
+                      Description=FN;
+                      RunObject=Page 5079439;
+                      Promoted=Yes;
+                      Image=Task;
+                      PromotedCategory=Category4 }
+      { 5079203 ;2   ;Action    ;
+                      CaptionML=[DEU=Vorgangsüberwachung Modelle;
+                                 ENU=Model Status Matrix];
+                      Description=FN;
+                      RunObject=Page 5138690;
+                      Promoted=Yes;
+                      Image=Status;
+                      PromotedCategory=Category4 }
       { 5       ;1   ;ActionGroup;
                       Name=ActionGroupCRM;
                       CaptionML=[DEU=Dynamics CRM;

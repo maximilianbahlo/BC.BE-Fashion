@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=24.11.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,OPP10.00,FA;
   }
   PROPERTIES
   {
@@ -179,6 +179,8 @@
       MaxDate@1002 : Date;
       MinDate@1003 : Date;
       GLDate@1004 : Date;
+      "+++OPPlus+++"@5483220 : Integer;
+      OPplusTriggerManagement@5483221 : Codeunit 5158001;
     BEGIN
       WITH FALedgEntry2 DO
         IF NOT LocalCall THEN BEGIN
@@ -243,6 +245,9 @@
             FADeprBook."Disposal Date" := MinDate;
         END;
 
+      // gbedv FA ------------------------------------------------- BEGIN
+      OPplusTriggerManagement.SetScrappedDate(FADeprBook,FALedgEntry2,MinDate);
+      // gbedv FA ------------------------------------------------- END
       FADeprBook.MODIFY;
     END;
 
@@ -355,6 +360,15 @@
     END;
 
     BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FA   01.01.17   Fixed Asset
+      -----------------------------------------------------
+    }
     END.
   }
 }

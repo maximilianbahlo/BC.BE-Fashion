@@ -1,0 +1,69 @@
+﻿OBJECT Page 5079207 Size Run Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Größengang Karte;
+               ENU=Size Run Card];
+    SourceTable=Table5079205;
+    PageType=ListPlus;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Optionen;
+                           ENU=Options] }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Short Description" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Size Run Group" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run Group Sequence" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr="No. of Sizes" }
+
+    { 11  ;1   ;Part      ;
+                SubPageView=SORTING(Size Run,Sequence,Size);
+                SubPageLink=Size Run=FIELD(Code);
+                PagePartID=Page5079209 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

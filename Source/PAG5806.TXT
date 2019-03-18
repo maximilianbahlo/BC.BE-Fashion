@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW110.00,FN8.02;
   }
   PROPERTIES
   {
@@ -168,6 +168,12 @@
     { 44  ;2   ;Field     ;
                 SourceExpr="Unit of Measure Code";
                 Visible=FALSE }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Vendor Shipment No." }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Posting Date" }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }

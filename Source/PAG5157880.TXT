@@ -1,0 +1,126 @@
+﻿OBJECT Page 5157880 Views and Lists Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Postenanzeige und Druck Einrichtung;
+               ENU=Views and Lists Setup];
+    InsertAllowed=No;
+    SourceTable=Table5157863;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157807 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157814 ;2   ;Action    ;
+                      CaptionML=[DEU=Letzte Buchung einrichten;
+                                 ENU=Setup Last Posting at];
+                      Image=UpdateDescription;
+                      OnAction=BEGIN
+                                 ViewTools.UpdateLastPostingAt;
+                               END;
+                                }
+      { 5157811 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Use Section Lining" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Show Bal. Account" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Search Bal. Account" }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Show with FA Postings" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="G/L Ext. Doc. No. Changeable" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Cust. Ext. Doc. No. Changeable" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Vend. Ext. Doc. No. Changeable" }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Cust. Description Changeable" }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Vend. Description Changeable" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="G/L Description Changeable" }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Hyperlink Color" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ViewTools@5157802 : Codeunit 5157862;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      VAL  01.11.08   Views and Lists
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

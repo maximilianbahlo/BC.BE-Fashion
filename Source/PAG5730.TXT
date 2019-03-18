@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.16;
+    Date=28.05.17;
     Time=12:00:00;
-    Version List=NAVW110.00.00.14199;
+    Version List=NAVW110.00.00.14199,FN10.04,KONSI;
   }
   PROPERTIES
   {
@@ -14,7 +14,7 @@
     SourceTable=Table5722;
     SourceTableView=SORTING(Presentation Order);
     PageType=List;
-    CardPageID=Item Category Card;
+    CardPageID=Item Category Card FN;
     RefreshOnActivate=Yes;
     ShowFilter=No;
     OnOpenPage=VAR
@@ -46,6 +46,89 @@
                       CaptionML=[DEU=Neu;
                                  ENU=New];
                       ActionContainerType=NewDocumentItems }
+      { 5079215 ;1   ;ActionGroup;
+                      CaptionML=DEU=Hierarchie }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=&Hierarchie;
+                                 ENU=&Hierarchy];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Hierarchy;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 ItemCategoryTreeList_LP@50000 : Page 5079242;
+                               BEGIN
+                                 ItemCategoryTreeList_LP.SetExtRecord(Rec);
+                                 ItemCategoryTreeList_LP.RUN;
+                               END;
+                                }
+      { 5079213 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Artikel&kategorie;
+                                 ENU=Item &Category] }
+      { 5079212 ;2   ;Action    ;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5722),
+                                  No.=FIELD(Code);
+                      Visible=FALSE;
+                      Image=Dimensions }
+      { 5079211 ;2   ;Action    ;
+                      CaptionML=[DEU=&Eigenschaften;
+                                 ENU=&Properties];
+                      RunObject=Page 5079361;
+                      RunPageView=SORTING(Table ID,No.,Dimension Code);
+                      RunPageLink=Table ID=CONST(5722),
+                                  No.=FIELD(Code);
+                      Image=DimensionSets }
+      { 5079210 ;2   ;Action    ;
+                      CaptionML=[DEU=&Größengänge;
+                                 ENU=Size Runs];
+                      RunObject=Page 5079210;
+                      RunPageLink=Item Category Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=ShowMatrix;
+                      PromotedCategory=Process }
+      { 5079209 ;2   ;Action    ;
+                      CaptionML=[DEU=Produktgruppen;
+                                 ENU=Product &Groups];
+                      RunObject=Page 5731;
+                      RunPageLink=Item Category Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=ViewDetails;
+                      PromotedCategory=Process }
+      { 5079208 ;2   ;Action    ;
+                      CaptionML=[DEU=Lieferanten;
+                                 ENU=Vendors];
+                      RunObject=Page 5079250;
+                      RunPageView=SORTING(Item Category Code,Vendor No.);
+                      RunPageLink=Item Category Code=FIELD(Code);
+                      Promoted=Yes;
+                      Image=Shipment;
+                      PromotedCategory=Process }
+      { 5079206 ;2   ;ActionGroup;
+                      CaptionML=[DEU=NOS;
+                                 ENU=NOS];
+                      Image=View }
+      { 5079205 ;3   ;Action    ;
+                      CaptionML=[DEU=NOS &Korrekturfaktoren;
+                                 ENU=NOS &Correction Factor];
+                      RunObject=Page 5079225;
+                      RunPageView=SORTING(Division,Main Waregroup,Item Category Code,Item No.);
+                      RunPageLink=Division=FIELD(Code);
+                      Promoted=Yes;
+                      Image=ViewDetails;
+                      PromotedCategory=Process }
+      { 5079203 ;3   ;Action    ;
+                      CaptionML=[DEU=NOS &Vorgabemengen;
+                                 ENU=NOS &Default Quantities];
+                      RunObject=Page 5079365;
+                      RunPageView=SORTING(Entry No.,Item Ledger Entry No.);
+                      RunPageLink=Entry No.=FIELD(Code);
+                      Promoted=Yes;
+                      Image=ViewDescription;
+                      PromotedCategory=Process }
     }
   }
   CONTROLS
@@ -77,6 +160,25 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
+    { 5079202;2;Field     ;
+                SourceExpr="Main Waregroup" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Division }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Def. VAT Bus. PostingGr.(Pr.)" }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Retail Con. Def. Gen. P. P. G";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Retail Con. Def. Inv. Post. G.";
+                Style=Strong;
+                StyleExpr=TRUE }
+
     { 3   ;    ;Container ;
                 ContainerType=FactBoxArea }
 
@@ -94,7 +196,37 @@
     VAR
       StyleTxt@1000 : Text;
 
+    PROCEDURE "###Fashion###"@5079202();
     BEGIN
+    END;
+
+    PROCEDURE GetSelectionFilter_FN@5079201() : Text;
+    VAR
+      ItemCategory_LT@5079201 : Record 5722;
+      SelectionFilterManagement_LC@5079200 : Codeunit 46;
+    BEGIN
+      // Fashion BEDAV USC 22.07.14..
+      CurrPage.SETSELECTIONFILTER(ItemCategory_LT);
+      EXIT(SelectionFilterManagement_LC.GetSelectionFilterForItemCategory_FN(ItemCategory_LT));
+      // ..Fashion BEDAV USC 22.07.14
+    END;
+
+    PROCEDURE SetSelection_FN@5079200(VAR ItemCategory_PT@5079200 : Record 5722);
+    BEGIN
+      // Fashion BEDAV USC 22.07.14
+      CurrPage.SETSELECTIONFILTER(ItemCategory_PT);
+    END;
+
+    BEGIN
+    {
+      Fashion KONSI
+
+      BEDAV USC 22.07.14 - Fktn. GetSelectionFilter, SetSelection
+      BEDAV USC 07.01.15 - CardPageID eingefügt und Action Card entfernt
+      BEDAV CZ 12.02.16 - Vorgabe Konsignations Buchungsgruppen hinzugefügt
+      BEDAV USC 30.11.16 - CardPageID geändert in Item Category Card FN
+      BEDAV DAN 01.03.17 #885 - Funktion zum Aufruf der Baumansicht
+    }
     END.
   }
 }

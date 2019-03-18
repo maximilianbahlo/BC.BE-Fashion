@@ -1,0 +1,555 @@
+﻿OBJECT Table 5407673 Picking Line MDE TEMP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,MDE;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kommissionierzeile MDE TEMP;
+               ENU=Picking Line MDE TEMP];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikel Nr.;
+                                                              ENU=Item No.] }
+    { 2   ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code] }
+    { 3   ;   ;From Location Code  ;Code10        ;CaptionML=[DEU=Von Lagerort;
+                                                              ENU=From Location Code] }
+    { 4   ;   ;From Bin Code       ;Code20        ;OnValidate=VAR
+                                                                Bin_LT@5079200 : Record 7354;
+                                                              BEGIN
+                                                                IF Bin_LT.GET("From Location Code","From Bin Code") THEN
+                                                                  "Picking Sequence" := Bin_LT."Bin Ranking";
+                                                              END;
+
+                                                   CaptionML=[DEU=Von Lagerplatz;
+                                                              ENU=From Bin Code] }
+    { 5   ;   ;Container No.       ;Code20        ;CaptionML=[DEU=Behälter Nr.;
+                                                              ENU=Container No.] }
+    { 6   ;   ;Package No.         ;Code20        ;TableRelation="Package Header".No.;
+                                                   CaptionML=[DEU=Paket Nr.;
+                                                              ENU=Package No.] }
+    { 10  ;   ;Picking Sequence    ;Integer       ;CaptionML=[DEU=Kommissioniereihenfolge;
+                                                              ENU=Picking Sequence];
+                                                   Editable=No }
+    { 20  ;   ;Remaining Quantity  ;Decimal       ;CaptionML=[DEU=Restmenge;
+                                                              ENU=Remaining Quantity];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 21  ;   ;Transportmedium No. ;Code20        ;CaptionML=[DEU=Transportmedium Nr.;
+                                                              ENU=Transportmedium No.] }
+    { 22  ;   ;Quantity in Package ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Package Line".Quantity WHERE (Shipment No.=FIELD(Whse. Shpt. Doc. No.),
+                                                                                                  Item No.=FIELD(Item No.),
+                                                                                                  Variant Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Menge in Paket;
+                                                              ENU=Quantity in Package];
+                                                   DecimalPlaces=0:2;
+                                                   BlankZero=Yes }
+    { 30  ;   ;To Location Code    ;Code10        ;CaptionML=[DEU=An Lagerort;
+                                                              ENU=To Location Code] }
+    { 31  ;   ;To Bin Code         ;Code20        ;CaptionML=[DEU=An Lagerplatz;
+                                                              ENU=To Bin Code] }
+    { 100 ;   ;Whse. Shpt. Doc. No.;Code20        ;CaptionML=[DEU=WA-Belegnr.;
+                                                              ENU=Whse. Shpt. Doc. No.] }
+    { 101 ;   ;First EAN           ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(EAN.Code WHERE (Item No.=FIELD(Item No.),
+                                                                                      Variant Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Erste EAN;
+                                                              ENU=First EAN];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+    { 102 ;   ;Overdue Remaining Quantity;Boolean ;CaptionML=[DEU=Überlieferung Restmenge erlaubt;
+                                                              ENU=Overdue Remaining Quantity];
+                                                   Description=Nachsortierung aus RS Zone }
+    { 200 ;   ;Qty. (Calculated)   ;Decimal       ;CaptionML=[DEU=Menge (berechnet);
+                                                              ENU=Qty. (Calculated)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=Inventur }
+    { 201 ;   ;Qty. (Phys. Inventory);Decimal     ;CaptionML=[DEU=Inventurmenge;
+                                                              ENU=Qty. (Phys. Inventory)];
+                                                   DecimalPlaces=0:5;
+                                                   BlankZero=Yes;
+                                                   Description=Inventur }
+    { 1000;   ;Item No. 2          ;Code20        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item."No. 2" WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikel Nr. 2;
+                                                              ENU=Item No. 2];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+    { 1001;   ;Description         ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+    { 1002;   ;Size Run            ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Variant"."Size Run" WHERE (Item No.=FIELD(Item No.),
+                                                                                                       Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+    { 1003;   ;Size                ;Code10        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Variant".Size WHERE (Item No.=FIELD(Item No.),
+                                                                                                 Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+    { 1004;   ;Colour              ;Code35        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Item Variant".Colour WHERE (Item No.=FIELD(Item No.),
+                                                                                                   Code=FIELD(Variant Code)));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+    { 1005;   ;Colour Description  ;Text30        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Description=Flowfield;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Item No.,Variant Code,From Location Code,From Bin Code,To Location Code,To Bin Code,Container No.,Package No.;
+                                                   Clustered=Yes }
+    {    ;From Location Code,From Bin Code         }
+    {    ;From Location Code,Picking Sequence,From Bin Code }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    PROCEDURE "---- MISC---------"@5079207();
+    BEGIN
+    END;
+
+    PROCEDURE CreateLine@1117300003(VAR PickingLineMDETEMP_PT@1117300000 : Record 5407673;WhseShptDocNo_P@5079201 : Code[20];ItemNo_P@1117300001 : Code[20];ItemVariant_P@1117300002 : Code[10];FromLocationCode_P@1117300003 : Code[10];FromBinCode_P@1117300004 : Code[20];ToLocationCode_P@5079203 : Code[10];ToBinCode_P@5079202 : Code[20];ContainerNo_P@1117300005 : Code[20];PackageNo_P@1117300007 : Code[20];WhseShptRemQty_P@1117300006 : Decimal;QtyInPackage_P@5079200 : Decimal;OverdueRemainingQuantity_P@5079204 : Boolean;InventoryQuantityCalced_P@5079205 : Decimal);
+    VAR
+      Bin_LT@1117300008 : Record 7354;
+    BEGIN
+      PickingLineMDETEMP_PT.INIT;
+      PickingLineMDETEMP_PT."Whse. Shpt. Doc. No." := WhseShptDocNo_P;
+      PickingLineMDETEMP_PT."Item No." := ItemNo_P;
+      PickingLineMDETEMP_PT."Variant Code" := ItemVariant_P;
+      PickingLineMDETEMP_PT."From Location Code" := FromLocationCode_P;
+      PickingLineMDETEMP_PT.VALIDATE("From Bin Code",FromBinCode_P);
+      PickingLineMDETEMP_PT."To Location Code" := ToLocationCode_P;
+      PickingLineMDETEMP_PT.VALIDATE("To Bin Code",ToBinCode_P);
+      PickingLineMDETEMP_PT.VALIDATE("Container No.",ContainerNo_P);
+      PickingLineMDETEMP_PT."Package No." := PackageNo_P;
+      PickingLineMDETEMP_PT."Remaining Quantity" := WhseShptRemQty_P;
+      PickingLineMDETEMP_PT."Quantity in Package" := QtyInPackage_P;
+      PickingLineMDETEMP_PT."Overdue Remaining Quantity" := OverdueRemainingQuantity_P;
+      PickingLineMDETEMP_PT."Qty. (Calculated)" := InventoryQuantityCalced_P;
+      PickingLineMDETEMP_PT.INSERT;
+    END;
+
+    PROCEDURE "----Zeilen für Kommissionierung-----"@5079204();
+    BEGIN
+    END;
+
+    PROCEDURE CreatePickingLinesFromWhseShptDocuments@5079201(VAR WarehouseShipmentHeader_PT@5079200 : Record 7320;VAR PickingLineMDETEMP_PT@5079201 : Record 5407673);
+    VAR
+      WarehouseShipmentHeader_LTT@5079202 : TEMPORARY Record 7320;
+      WarehouseShipmentLine_LTT@5079203 : TEMPORARY Record 7321;
+      FilterWarehouseShipmentLine_LT@5079206 : Record 7321;
+      WhseShipmentMDE_LC@5079204 : Codeunit 5407678;
+      CalcWHSKeydataMgt_LC@5079205 : Codeunit 5232652;
+      Zone_LT@5079217 : Record 7300;
+      FromBinContent_LT@5079216 : Record 7302;
+      NecessaryQty_L@5079211 : Decimal;
+      PhysInventoryOnBinContent_L@5079210 : Decimal;
+      WhseShptRemQty_P@5079209 : Decimal;
+      QtyPacked_L@5079207 : Decimal;
+      Skip_L@5079208 : Boolean;
+    BEGIN
+      //!! WarehouseShipmentHeader_PT --> REcord muss von außen temporär übergeben werden!!!
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+
+      IF PickingLineMDETEMP_PT.ISTEMPORARY THEN
+        PickingLineMDETEMP_PT.DELETEALL;
+      WarehouseShipmentHeader_LTT.DELETEALL;
+      WarehouseShipmentLine_LTT.DELETEALL;
+
+      WarehouseShipmentHeader_LTT.COPY(WarehouseShipmentHeader_PT,TRUE);
+
+      WhseShipmentMDE_LC.CompressWhsShipLineSKU(WarehouseShipmentHeader_LTT,WarehouseShipmentLine_LTT,FilterWarehouseShipmentLine_LT);
+
+      IF WarehouseShipmentHeader_LTT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+        WarehouseShipmentLine_LTT.RESET;
+        WarehouseShipmentLine_LTT.SETRANGE("No.",WarehouseShipmentHeader_PT."No.");
+        IF WarehouseShipmentLine_LTT.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            NecessaryQty_L := WarehouseShipmentLine_LTT."Qty. Outstanding";
+            QtyPacked_L := WarehouseShipmentLine_LTT."Qty. Packed TMP";
+            Skip_L := FALSE;
+
+            //!!!Achtung: Diese Funktion ist noch nicht vollständig, da
+            //            akt. die Funktion für die Ermittlung des phys. Bestandes die WA's nicht berücksichtigt
+            //            und akt. die WA's nicht auf einen Stellplatz in der KOM zugeordnet sind
+            //            Somit ist auch die nachfolgende Ermittlung aller Behälter des BinContents nicht vollständig genau,
+            //            da es 2 WA's für die gleiche Artikelvariante geben kann
+            //            Akt. funktioniert dies "ausreichend", da nur ein STellplatz pro Artikelvariante in der KOM Zone geplant ist
+
+            FromBinContent_LT.RESET;
+            FromBinContent_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code","Zone Code");
+            FromBinContent_LT.SETRANGE("Location Code",WarehouseShipmentHeader_PT."Location Code");
+            FromBinContent_LT.SETFILTER("Zone Code",WarehouseShipmentHeader_PT."Zone for Picking");              // das Feld am WA Kopf kann leer sein!!!
+            FromBinContent_LT.SETFILTER("Bin Code",WarehouseShipmentHeader_PT."2 Step Multip. Pick From Bin");   // das Feld am WA Kopf kann leer sein!!!
+
+            FromBinContent_LT.SETRANGE("Item No.",WarehouseShipmentLine_LTT."Item No.");
+            FromBinContent_LT.SETRANGE("Variant Code",WarehouseShipmentLine_LTT."Variant Code");
+            IF FromBinContent_LT.FINDSET(FALSE,FALSE) THEN
+              REPEAT
+                PhysInventoryOnBinContent_L :=
+                          CalcWHSKeydataMgt_LC.CalcPhysicalInventory(FromBinContent_LT."Item No.",
+                                                                     FromBinContent_LT."Variant Code",
+                                                                     FromBinContent_LT."Location Code",
+                                                                     FromBinContent_LT."Zone Code",
+                                                                     FromBinContent_LT."Bin Code",
+                                                                     FALSE);
+
+                IF NecessaryQty_L <= PhysInventoryOnBinContent_L THEN BEGIN
+                  WhseShptRemQty_P := NecessaryQty_L;
+                  NecessaryQty_L := 0;
+                  Skip_L := TRUE;
+                END ELSE BEGIN
+                  WhseShptRemQty_P := PhysInventoryOnBinContent_L;
+                  NecessaryQty_L := NecessaryQty_L - PhysInventoryOnBinContent_L;
+                END;
+
+                IF WhseShptRemQty_P <> 0 THEN
+                  CreateLine(PickingLineMDETEMP_PT,
+                             WarehouseShipmentHeader_PT."No.",
+                             FromBinContent_LT."Item No.",
+                             FromBinContent_LT."Variant Code",
+                             FromBinContent_LT."Location Code",
+                             FromBinContent_LT."Bin Code",
+                             '',
+                             '',
+                             '',
+                             '',
+                             WhseShptRemQty_P,
+                             QtyPacked_L,
+                             FALSE,
+                             0);
+
+              UNTIL (FromBinContent_LT.NEXT = 0) OR Skip_L;
+          UNTIL WarehouseShipmentLine_LTT.NEXT = 0;
+        UNTIL WarehouseShipmentHeader_LTT.NEXT = 0;
+
+      WarehouseShipmentHeader_LTT.GET(WarehouseShipmentHeader_LTT."No.");
+
+      //Da Verwendung des "Bin Rankings"
+      PickingLineMDETEMP_PT.RESET;
+      PickingLineMDETEMP_PT.SETCURRENTKEY("From Location Code","Picking Sequence","From Bin Code");
+      PickingLineMDETEMP_PT.ASCENDING(TRUE);
+      IF PickingLineMDETEMP_PT.FIND('-') THEN
+        PickingLineMDETEMP_PT.CALCFIELDS("Quantity in Package");
+    END;
+
+    PROCEDURE CreatePickingLinesFor2StepMultiPicking@5079215(VAR WarehouseShipmentHeader_PT@5079203 : Record 7320;VAR PickingLineMDETEMP_PT@5079202 : Record 5407673;PickFromLocation_P@5079200 : Code[10];PickFromBin_P@5079201 : Code[20]) : Boolean;
+    VAR
+      WarehouseShipmentHeader_LT@5079205 : Record 7320;
+      Zone_LT@5079204 : Record 7300;
+    BEGIN
+      // Prüfen, dass die Zone eine Multipicking Zone ist....
+      IF NOT Zone_LT.BinIsMultiPicking_FN(PickFromLocation_P,PickFromBin_P,FALSE) THEN
+        EXIT(FALSE);
+
+      IF NOT WarehouseShipmentHeader_PT.ISTEMPORARY THEN
+        EXIT(FALSE);
+
+      WarehouseShipmentHeader_PT.DELETEALL;
+
+      WarehouseShipmentHeader_LT.RESET;
+      WarehouseShipmentHeader_LT.SETCURRENTKEY("Location Code","2 Step Multip. Pick From Bin");
+      WarehouseShipmentHeader_LT.SETRANGE("Location Code",PickFromLocation_P);
+      WarehouseShipmentHeader_LT.SETRANGE("2 Step Multip. Pick From Bin",PickFromBin_P);
+      IF WarehouseShipmentHeader_LT.ISEMPTY THEN
+        EXIT(FALSE);
+
+      WarehouseShipmentHeader_LT.FINDSET(FALSE,FALSE);
+      REPEAT
+        WarehouseShipmentHeader_LT.TESTFIELD(Status,WarehouseShipmentHeader_LT.Status::Released);
+        WarehouseShipmentHeader_LT.CALCFIELDS("Scan Started");
+        WarehouseShipmentHeader_LT.TESTFIELD("Scan Started",FALSE);
+        WarehouseShipmentHeader_LT.TESTFIELD("Scan Complete",FALSE);
+
+        WarehouseShipmentHeader_PT := WarehouseShipmentHeader_LT;
+        WarehouseShipmentHeader_PT.INSERT;
+      UNTIL WarehouseShipmentHeader_LT.NEXT = 0;
+
+      CreatePickingLinesFromWhseShptDocuments(WarehouseShipmentHeader_PT,PickingLineMDETEMP_PT);
+    END;
+
+    PROCEDURE "----Zeilen für Nachsortierung-------"@5079206();
+    BEGIN
+    END;
+
+    PROCEDURE CreatePickingLinesFromWhseActivityDocument@5079200(VAR WarehouseActivityHeader_PT@5079200 : Record 5766;VAR PickingLineMDETEMP_PT@5079201 : Record 5407673;SourceTableID_P@5079202 : Integer;ActionType_P@5079204 : Option);
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Tabelle ID %1 nicht bekannt.;ENU=Table ID %1 not known.';
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+
+      CASE SourceTableID_P OF
+        DATABASE::"Warehouse Activity Line": CreatePickingLinesFromWhseActivityDocumentLines(WarehouseActivityHeader_PT,PickingLineMDETEMP_PT,ActionType_P);
+        DATABASE::"Warehouse Activity Request": CreatePickingLinesFromWhseActivityDocumentRequest(WarehouseActivityHeader_PT,PickingLineMDETEMP_PT);
+        ELSE
+          ERROR(Text001_L,SourceTableID_P);
+      END;
+    END;
+
+    PROCEDURE CreatePickingLinesFromWhseActivityDocumentLines@5079203(VAR WarehouseActivityHeader_PT@5079200 : Record 5766;VAR PickingLineMDETEMP_PT@5079201 : Record 5407673;ActionType_P@5079203 : Option);
+    VAR
+      WarehouseActivityLine_LT@5079206 : Record 5767;
+      QtyPacked_L@5079202 : Decimal;
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF PickingLineMDETEMP_PT.ISTEMPORARY THEN
+        PickingLineMDETEMP_PT.DELETEALL;
+
+      QtyPacked_L := 0;
+
+      WarehouseActivityLine_LT.RESET;
+      WarehouseActivityLine_LT.SETRANGE("Activity Type",WarehouseActivityHeader_PT.Type);
+      WarehouseActivityLine_LT.SETRANGE("No.",WarehouseActivityHeader_PT."No.");
+      WarehouseActivityLine_LT.SETRANGE("Action Type",ActionType_P);
+      IF WarehouseActivityLine_LT.FINDSET(FALSE,FALSE) THEN
+        REPEAT
+          IF WarehouseActivityLine_LT."Qty. Outstanding" <> 0 THEN
+            CreateLine(PickingLineMDETEMP_PT,
+                       WarehouseActivityHeader_PT."No.",
+                       WarehouseActivityLine_LT."Item No.",
+                       WarehouseActivityLine_LT."Variant Code",
+                       WarehouseActivityLine_LT."Location Code",
+                       WarehouseActivityLine_LT."Bin Code",
+                       WarehouseActivityLine_LT."Location Code",
+                       WarehouseActivityLine_LT."Bin Code",
+                       '',
+                       '',
+                       WarehouseActivityLine_LT."Qty. Outstanding",
+                       QtyPacked_L,
+                       TRUE,
+                       0);
+        UNTIL WarehouseActivityLine_LT.NEXT = 0;
+
+      //Da Verwendung des "Bin Rankings"
+      PickingLineMDETEMP_PT.RESET;
+      PickingLineMDETEMP_PT.SETCURRENTKEY("From Location Code","Picking Sequence","From Bin Code");
+      PickingLineMDETEMP_PT.ASCENDING(TRUE);
+      IF PickingLineMDETEMP_PT.FIND('-') THEN
+        PickingLineMDETEMP_PT.CALCFIELDS("Quantity in Package");
+    END;
+
+    PROCEDURE CreatePickingLinesFromWhseActivityDocumentRequest@5079202(VAR WarehouseActivityHeader_PT@5079200 : Record 5766;VAR PickingLineMDETEMP_PT@5079201 : Record 5407673);
+    VAR
+      WhseShipmentMDE_LC@5079204 : Codeunit 5407678;
+      CalcWHSKeydataMgt_LC@5079205 : Codeunit 5232652;
+      WhseActivityRequestCompr_LQ@5079202 : Query 5407676;
+      Zone_LT@5079217 : Record 7300;
+      FromBinContent_LT@5079216 : Record 7302;
+      NecessaryQty_L@5079211 : Decimal;
+      PhysInventoryOnBinContent_L@5079210 : Decimal;
+      WhseShptRemQty_P@5079209 : Decimal;
+      QtyPacked_L@5079207 : Decimal;
+      Skip_L@5079208 : Boolean;
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF PickingLineMDETEMP_PT.ISTEMPORARY THEN
+        PickingLineMDETEMP_PT.DELETEALL;
+
+      CLEAR(WhseActivityRequestCompr_LQ);
+      WhseActivityRequestCompr_LQ.SETRANGE(Activity_Type_Filter,WarehouseActivityHeader_PT.Type);
+      WhseActivityRequestCompr_LQ.SETRANGE(Whse_Activity_No_Filter,WarehouseActivityHeader_PT."No.");
+      WhseActivityRequestCompr_LQ.OPEN;
+      WHILE WhseActivityRequestCompr_LQ.READ DO BEGIN
+        NecessaryQty_L := WhseActivityRequestCompr_LQ.Sum_Qty_Outstanding;
+        QtyPacked_L := 0;
+        Skip_L := FALSE;
+
+        //!!!Achtung: Diese Funktion ist noch nicht vollständig, da
+        //            akt. die Funktion für die Ermittlung des phys. Bestandes die WA's nicht berücksichtigt
+        //            und akt. die WA's nicht auf einen Stellplatz in der KOM zugeordnet sind
+        //            Somit ist auch die nachfolgende Ermittlung aller Behälter des BinContents nicht vollständig genau,
+        //            da es 2 WA's für die gleiche Artikelvariante geben kann
+        //            Akt. funktioniert dies "ausreichend", da nur ein STellplatz pro Artikelvariante in der KOM Zone geplant ist
+
+        FromBinContent_LT.RESET;
+        FromBinContent_LT.SETCURRENTKEY("Item No.","Variant Code","Location Code","Zone Code");
+        FromBinContent_LT.SETRANGE("Location Code",WhseActivityRequestCompr_LQ.Location_Code);
+        FromBinContent_LT.SETRANGE("Zone Code",WhseActivityRequestCompr_LQ.Whse_Replenishment_from_Zone);
+        FromBinContent_LT.SETRANGE("Item No.",WhseActivityRequestCompr_LQ.Item_No);
+        FromBinContent_LT.SETRANGE("Variant Code",WhseActivityRequestCompr_LQ.Variant_Code);
+        IF FromBinContent_LT.FINDSET(FALSE,FALSE) THEN
+          REPEAT
+            PhysInventoryOnBinContent_L :=
+                      CalcWHSKeydataMgt_LC.CalcPhysicalInventory(FromBinContent_LT."Item No.",
+                                                                 FromBinContent_LT."Variant Code",
+                                                                 FromBinContent_LT."Location Code",
+                                                                 FromBinContent_LT."Zone Code",
+                                                                 FromBinContent_LT."Bin Code",
+                                                                 FALSE);
+
+            IF NecessaryQty_L <= PhysInventoryOnBinContent_L THEN BEGIN
+              WhseShptRemQty_P := NecessaryQty_L;
+              NecessaryQty_L := 0;
+              Skip_L := TRUE;
+            END ELSE BEGIN
+              WhseShptRemQty_P := PhysInventoryOnBinContent_L;
+              NecessaryQty_L := NecessaryQty_L - PhysInventoryOnBinContent_L;
+            END;
+
+            IF WhseShptRemQty_P <> 0 THEN
+              CreateLine(PickingLineMDETEMP_PT,
+                         WarehouseActivityHeader_PT."No.",
+                         FromBinContent_LT."Item No.",
+                         FromBinContent_LT."Variant Code",
+                         FromBinContent_LT."Location Code",
+                         FromBinContent_LT."Bin Code",
+                         WhseActivityRequestCompr_LQ.Location_Code,
+                         WhseActivityRequestCompr_LQ.Target_Bin_Code,
+                         '',
+                         '',
+                         WhseShptRemQty_P,
+                         QtyPacked_L,
+                         TRUE,
+                         0);
+
+          UNTIL (FromBinContent_LT.NEXT = 0) OR Skip_L;
+      END;
+
+      //Da Verwendung des "Bin Rankings"
+      PickingLineMDETEMP_PT.RESET;
+      PickingLineMDETEMP_PT.SETCURRENTKEY("From Location Code","Picking Sequence","From Bin Code");
+      PickingLineMDETEMP_PT.ASCENDING(TRUE);
+      IF PickingLineMDETEMP_PT.FIND('-') THEN
+        PickingLineMDETEMP_PT.CALCFIELDS("Quantity in Package");
+    END;
+
+    PROCEDURE "----Zeilen für Inventur-------"@5079205();
+    BEGIN
+    END;
+
+    PROCEDURE CreateLinesForInventory@5079210(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079201 : Code[10];Bin_P@5079202 : Code[20];ContainerNo_P@5079203 : Code[20]);
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF PickingLineMDETEMP_PT.ISTEMPORARY THEN
+        PickingLineMDETEMP_PT.DELETEALL;
+
+      IF (LocationCode_P = '') OR (Bin_P = '') THEN
+        EXIT;
+
+      CASE TRUE OF
+        ContainerNo_P = '': CreateLinesForInventoryBin(PickingLineMDETEMP_PT,LocationCode_P,Bin_P);
+        ContainerNo_P <> '': CreateLinesForInventoryContainer(PickingLineMDETEMP_PT,LocationCode_P,Bin_P,ContainerNo_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateLinesForInventoryBin@5079208(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079203 : Code[10];Bin_P@5079202 : Code[20]);
+    VAR
+      BinInventory_PQ@5079201 : Query 5407675;
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      CLEAR(BinInventory_PQ);
+      BinInventory_PQ.SETRANGE(Location_Code_Filter,LocationCode_P);
+      BinInventory_PQ.SETRANGE(Bin_Code_Filter,Bin_P);
+      BinInventory_PQ.OPEN;
+      WHILE BinInventory_PQ.READ DO BEGIN
+        IF BinInventory_PQ.Sum_Quantity <> 0 THEN
+          CreateLine(PickingLineMDETEMP_PT,
+                     '',
+                     BinInventory_PQ.Item_No,
+                     BinInventory_PQ.Variant_Code,
+                     BinInventory_PQ.Location_Code,
+                     BinInventory_PQ.Bin_Code,
+                     '',
+                     '',
+                     '',
+                     '',
+                     0,
+                     0,
+                     TRUE,
+                     BinInventory_PQ.Sum_Quantity);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateLinesForInventoryContainer@5079209(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079203 : Code[10];Bin_P@5079202 : Code[20];ContainerNo_P@5079201 : Code[20]);
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+
+      MESSAGE('Diese Fkt. für die Behälterinventur muss noch entwickelt werden.');
+    END;
+
+    PROCEDURE UpdateLinesForInventory@5079218(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079201 : Code[10];Bin_P@5079202 : Code[20];ContainerNo_P@5079203 : Code[20];ItemNo_P@5079204 : Code[20];VariantCode_P@5079205 : Code[10];Barcode_P@5079206 : Code[20];InventoryQuantity_P@5079207 : Decimal);
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF (LocationCode_P = '') OR (Bin_P = '') THEN
+        EXIT;
+
+      CASE TRUE OF
+        ContainerNo_P = '': UpdateLinesForInventoryBin(PickingLineMDETEMP_PT,LocationCode_P,Bin_P,ItemNo_P,VariantCode_P,Barcode_P,InventoryQuantity_P);
+        ContainerNo_P <> '': UpdateLinesForInventoryContainer(PickingLineMDETEMP_PT,LocationCode_P,Bin_P,ContainerNo_P,ItemNo_P,VariantCode_P,Barcode_P,InventoryQuantity_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE UpdateLinesForInventoryBin@5079217(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079203 : Code[10];Bin_P@5079202 : Code[20];ItemNo_P@5079207 : Code[20];VariantCode_P@5079206 : Code[10];Barcode_P@5079201 : Code[20];InventoryQuantity_P@5079204 : Decimal);
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF InventoryQuantity_P = 0 THEN
+        EXIT;
+
+      PickingLineMDETEMP_PT.RESET;
+      PickingLineMDETEMP_PT.SETRANGE("Item No.",ItemNo_P);
+      PickingLineMDETEMP_PT.SETRANGE("Variant Code",VariantCode_P);
+      PickingLineMDETEMP_PT.SETRANGE("From Location Code",LocationCode_P);
+      PickingLineMDETEMP_PT.SETRANGE("From Bin Code",Bin_P);
+      IF NOT PickingLineMDETEMP_PT.FINDFIRST THEN BEGIN
+        CreateLine(PickingLineMDETEMP_PT,
+                   '',
+                   ItemNo_P,
+                   VariantCode_P,
+                   LocationCode_P,
+                   Bin_P,
+                   '',
+                   '',
+                   '',
+                   '',
+                   0,
+                   0,
+                   TRUE,
+                   0);
+      END;
+
+      PickingLineMDETEMP_PT."Qty. (Phys. Inventory)" += InventoryQuantity_P;
+      PickingLineMDETEMP_PT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE UpdateLinesForInventoryContainer@5079216(VAR PickingLineMDETEMP_PT@5079200 : Record 5407673;LocationCode_P@5079203 : Code[10];Bin_P@5079202 : Code[20];ContainerNo_P@5079201 : Code[20];ItemNo_P@5079207 : Code[20];VariantCode_P@5079206 : Code[10];Barcode_P@5079205 : Code[20];InventoryQuantity_P@5079204 : Decimal);
+    BEGIN
+      //!! PickingLineMDETEMP_PT --> REcord muss von außen temporär übergeben werden!!!
+      IF InventoryQuantity_P = 0 THEN
+        EXIT;
+
+
+      MESSAGE('Diese Fkt. für die Behälterinventur muss noch entwickelt werden.');
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

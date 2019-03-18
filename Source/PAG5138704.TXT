@@ -1,0 +1,83 @@
+﻿OBJECT Page 5138704 Copy Values
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kopiere Werte;
+               ENU=Coyp Values];
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                CaptionML=[DEU=Kopieren von Spalte:;
+                           ENU=Copy from Column:];
+                SourceExpr=FromColumn;
+                OnLookup=VAR
+                           TemplateColumnLine_LT@1117300000 : Record 5138696;
+                         BEGIN
+                           TemplateColumnLine_LT.RESET;
+                           TemplateColumnLine_LT.FILTERGROUP(2);
+                           TemplateColumnLine_LT.SETRANGE("Admeas. Template Column Header",TemplateColumnHeader_G);
+                           TemplateColumnLine_LT.FILTERGROUP(0);
+                           IF PAGE.RUNMODAL(0,TemplateColumnLine_LT) = ACTION::LookupOK THEN BEGIN
+                             FromColumn := TemplateColumnLine_LT.Caption;
+                           END ELSE
+                             FromColumn := '';
+                         END;
+                          }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Kopieren nach Spalte:;
+                           ENU=Copy to Column:];
+                SourceExpr=ToColumn;
+                OnLookup=VAR
+                           TemplateColumnLine_LT@1117300000 : Record 5138696;
+                         BEGIN
+                           TemplateColumnLine_LT.RESET;
+                           TemplateColumnLine_LT.FILTERGROUP(2);
+                           TemplateColumnLine_LT.SETRANGE("Admeas. Template Column Header",TemplateColumnHeader_G);
+                           TemplateColumnLine_LT.FILTERGROUP(0);
+                           IF PAGE.RUNMODAL(0,TemplateColumnLine_LT) = ACTION::LookupOK THEN BEGIN
+                             ToColumn := TemplateColumnLine_LT.Caption;
+                           END ELSE
+                             ToColumn := '';
+                         END;
+                          }
+
+  }
+  CODE
+  {
+    VAR
+      FromColumn@1117300000 : Code[20];
+      ToColumn@1117300001 : Code[20];
+      TemplateColumnHeader_G@1117300003 : Code[20];
+
+    PROCEDURE TransferTemplateColumnHeader@1117300001(TemplateColumnHeader_P@1117300000 : Code[20]);
+    BEGIN
+      TemplateColumnHeader_G := TemplateColumnHeader_P;
+    END;
+
+    PROCEDURE GetTemplateColumnLines@1117300008(VAR FromColumn_P@1117300001 : Code[20];VAR ToColumn_P@1117300000 : Code[20]);
+    BEGIN
+      FromColumn_P := FromColumn;
+      ToColumn_P := ToColumn;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

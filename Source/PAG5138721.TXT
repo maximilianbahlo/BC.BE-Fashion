@@ -1,0 +1,111 @@
+﻿OBJECT Page 5138721 Accessory Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,FDOC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Accessoire;
+               ENU=Accessory];
+    SourceTable=Table5138701;
+    PageType=ListPlus;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 1117300021;1 ;ActionGroup;
+                      CaptionML=[DEU=&Accessoire;
+                                 ENU=&Accessory] }
+      { 1140000 ;2   ;Action    ;
+                      CaptionML=[DEU=&Hersteller;
+                                 ENU=&Producer];
+                      RunObject=Page 5138718;
+                      RunPageView=SORTING(Type,Code,Start Date);
+                      RunPageLink=Type=CONST(Accessoire),
+                                  Code=FIELD(Code) }
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402003;1 ;Action    ;
+                      CaptionML=[DEU=&Externe Dokumente;
+                                 ENU=&External Attachments];
+                      Promoted=Yes;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 RecRef_LRR@5079200 : RecordRef;
+                                 FashionDocumentMgt_LC@5079201 : Codeunit 5232724;
+                               BEGIN
+                                 // Fashion FDOC...
+                                 RecRef_LRR.GETTABLE(Rec);
+                                 FashionDocumentMgt_LC.EditFashionDocuments(RecRef_LRR);
+                                 // ...Fashion FDOC
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Code }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Description 2" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Producer }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Producer Name" }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="Producer Comment" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr=Class }
+
+    { 1117300017;2;Field  ;
+                SourceExpr=Season }
+
+    { 1117300020;1;Part   ;
+                SubPageView=SORTING(Type,Source Code,Line No.)
+                            WHERE(Type=CONST(Accessoire));
+                SubPageLink=Source Code=FIELD(Code);
+                PagePartID=Page5079341 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Anpassung für FDOC
+    }
+    END.
+  }
+}
+

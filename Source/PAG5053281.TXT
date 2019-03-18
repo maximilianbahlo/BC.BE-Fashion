@@ -1,0 +1,178 @@
+﻿OBJECT Page 5053281 POS Process List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.08.17;
+    Time=10:05:58;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Kassenvorgang Übersicht;
+               ENU=POS Process List;
+               ESP=Introducción al proceso de pago y envío;
+               FRA=Présentation du processus checkout;
+               ITA=Panoramica del processo di checkout;
+               DES=Kassenvorgang Übersicht;
+               DEA=Kassenvorgang Übersicht];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5053253;
+    PageType=List;
+    CardPageID=POS Process Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300144;  ;ActionContainer;
+                      Name=<Action1117300144>;
+                      ActionContainerType=ActionItems }
+      { 1117300145;1 ;Action    ;
+                      Name=POS Sales List;
+                      CaptionML=[DEU=Abverkaufsliste drucken;
+                                 ENU=Print point of sale list;
+                                 ESP=Lista de ventas de impresión;
+                                 FRA=Liste des ventes Imprimer;
+                                 ITA=Lista vendite di stampa;
+                                 DES=Abverkaufsliste drucken;
+                                 DEA=Abverkaufsliste drucken];
+                      Image=Print;
+                      OnAction=VAR
+                                 CashRegisterSetup_LT@1117300007 : Record 5053250;
+                                 POSReceiptLine_LT@1117300005 : Record 5053251;
+                                 POSMgmt_LC@1117300003 : Codeunit 5053250;
+                               BEGIN
+
+                                 POSReceiptLine_LT.SETRANGE(Location,Location);
+                                 POSReceiptLine_LT.SETRANGE(POS,POS);
+                                 POSReceiptLine_LT.SETRANGE("Receipt Date",Date);
+                                 POSReceiptLine_LT.SETRANGE("POS Process No.","POS Process No.");
+                                 IF POSReceiptLine_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053270,TRUE,TRUE,POSReceiptLine_LT);
+                               END;
+                                }
+      { 5079200 ;1   ;Action    ;
+                      Name=POS Final Report;
+                      CaptionML=[DEU=Kassenabschlussbericht;
+                                 ENU=POS Final Report;
+                                 ESP=Efectivo Informe Final;
+                                 FRA=Rapport final de trésorerie;
+                                 ITA=Cash Rapporto finale;
+                                 DES=Kassenabschlussbericht;
+                                 DEA=Kassenabschlussbericht];
+                      Image=Report;
+                      OnAction=VAR
+                                 POSProcess_LT@1117300000 : Record 5053253;
+                               BEGIN
+
+                                 POSProcess_LT.SETRANGE(Location,Location);
+                                 POSProcess_LT.SETRANGE(POS,POS);
+                                 POSProcess_LT.SETRANGE(Date,Date);
+                                 POSProcess_LT.SETRANGE("POS Process No.","POS Process No.");
+                                 IF POSProcess_LT.FINDFIRST THEN
+                                   REPORT.RUNMODAL(5053260,TRUE,TRUE,POSProcess_LT);
+                               END;
+                                }
+      { 1117300011;1 ;Action    ;
+                      Name=Nachdrucken;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PrintForm;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 Receipt_LT@1117300000 : Record 5053252;
+                                 Setup_LT@1117300001 : Record 5053260;
+                                 CashRegisterSetup_LT@1117300003 : Record 5053250;
+                                 TableInstanceMgt_LC@1117300002 : Codeunit 5053348;
+                                 ReceiptPrint_LC@5079200 : Codeunit 5053254;
+                               BEGIN
+                                 Receipt_LT.SETRANGE(Location, Location);
+                                 Receipt_LT.SETRANGE(POS, POS);
+                                 Receipt_LT.SETRANGE("POS Process No.", "POS Process No.");
+                                 Receipt_LT.SETRANGE("Receipt Type", Receipt_LT."Receipt Type"::"Cash Account Book");
+                                 Receipt_LT.SETFILTER("Cash Account Type", '%1 | %2', Receipt_LT."Cash Account Type"::PosClosing, Receipt_LT."Cash Account Type"::DailyReport);
+                                 IF Receipt_LT.FINDLAST() THEN BEGIN
+                                   // TC100048 +++
+                                   //Setup_LT.GET();
+                                   //IF Setup_LT."Allow Read in POS Data" THEN BEGIN // Kasse
+                                   //  TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+                                   //  IF (CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::Online) OR (CashRegisterSetup_LT."POS Mode" = CashRegisterSetup_LT."POS Mode"::OnlineJobQueue) THEN
+                                   //    ReceiptPrint_LC.PrintReceiptSlipWithPrintDialog2(Location,POS,"POS Process No.",Receipt_LT."Receipt No.")
+                                   //  ELSE
+                                   //    ReceiptPrint_LC.PrintReceiptSlip2(Location,POS,"POS Process No.",Receipt_LT."Receipt No.")
+                                   //END ELSE BEGIN // ERP
+                                   //  ReceiptPrint_LC.PrintReceiptSlipWithPrintDialog2(Location,POS,"POS Process No.",Receipt_LT."Receipt No.");
+                                   //END;
+                                   ReceiptPrint_LC.ReprintOnReceiptPage(Location, POS, "POS Process No.", Receipt_LT."Receipt No.");
+                                   // TC100048 ---
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                CaptionML=[DEU=Kassenvorgang Übersicht;
+                           ENU=POS Process List;
+                           ESP=Introducción al proceso de pago y envío;
+                           FRA=Présentation du processus checkout;
+                           ITA=Panoramica del processo di checkout;
+                           DES=Kassenvorgang Übersicht;
+                           DEA=Kassenvorgang Übersicht];
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No." }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="POS Mode" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Cashier Code" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Date }
+
+    { 1117300008;2;Field  ;
+                SourceExpr=Time }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Closing Date" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Cash Money at Start" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Cash Money Closing Balance" }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Cashier Name" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100048
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,1126 @@
+﻿OBJECT Page 5138690 Model Status Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modell-Status-Matrix;
+               ENU=Model Status Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5138676;
+    PageType=Worksheet;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,Bericht,Mitarbeiter;
+                                ENU=New,Process,Report,Employee];
+    OnInit=BEGIN
+             Field32Visible := TRUE;
+             Field31Visible := TRUE;
+             Field30Visible := TRUE;
+             Field29Visible := TRUE;
+             Field28Visible := TRUE;
+             Field27Visible := TRUE;
+             Field26Visible := TRUE;
+             Field25Visible := TRUE;
+             Field24Visible := TRUE;
+             Field23Visible := TRUE;
+             Field22Visible := TRUE;
+             Field21Visible := TRUE;
+             Field20Visible := TRUE;
+             Field19Visible := TRUE;
+             Field18Visible := TRUE;
+             Field17Visible := TRUE;
+             Field16Visible := TRUE;
+             Field15Visible := TRUE;
+             Field14Visible := TRUE;
+             Field13Visible := TRUE;
+             Field12Visible := TRUE;
+             Field11Visible := TRUE;
+             Field10Visible := TRUE;
+             Field9Visible := TRUE;
+             Field8Visible := TRUE;
+             Field7Visible := TRUE;
+             Field6Visible := TRUE;
+             Field5Visible := TRUE;
+             Field4Visible := TRUE;
+             Field3Visible := TRUE;
+             Field2Visible := TRUE;
+             Field1Visible := TRUE;
+           END;
+
+    OnOpenPage=VAR
+                 Model_LT@1117300000 : Record 5138688;
+                 ModProcLine_LT@1119402000 : Record 5138678;
+               BEGIN
+                 IF TemplateFilter_G <> '' THEN
+                   SETFILTER(Code,TemplateFilter_G)
+                 ELSE
+                   SETRANGE(Code);
+
+                 IF ModelFilter_G <> '' THEN
+                   MatrixRecord_GT.SETFILTER("No.",ModelFilter_G)
+                 ELSE
+                   MatrixRecord_GT.SETRANGE("No.");
+
+                 IF SeasonFilter_G <> '' THEN
+                   MatrixRecord_GT.SETFILTER(Season,SeasonFilter_G)
+                 ELSE
+                   MatrixRecord_GT.SETRANGE(Season);
+
+                 IF CollectionFilter_G <> '' THEN
+                   MatrixRecord_GT.SETFILTER(Collection,CollectionFilter_G)
+                 ELSE
+                   MatrixRecord_GT.SETRANGE(Collection);
+
+                 // USC: nur Artikel anzeigen, die Prozesskettenschritte (Model Procedure Line) haben
+
+                 SetColumns(MATRIX_SetWanted::Initial);
+               END;
+
+    OnAfterGetRecord=VAR
+                       MATRIX_CurrentColumnOrdinal@1117300001 : Integer;
+                     BEGIN
+                       MATRIX_CurrentColumnOrdinal := 0;
+                       IF MatrixRecord_GT.FIND('-') THEN BEGIN
+                         REPEAT
+                           MATRIX_CurrentColumnOrdinal := MATRIX_CurrentColumnOrdinal + 1;
+                           MATRIX_OnAfterGetRecord(MATRIX_CurrentColumnOrdinal);
+                         UNTIL (MatrixRecord_GT.NEXT(1) = 0) OR (MATRIX_CurrentColumnOrdinal = MATRIX_CurrSetLength);
+                       END;
+                     END;
+
+    OnModifyRecord=BEGIN
+                     EXIT(FALSE);
+                   END;
+
+    ActionList=ACTIONS
+    {
+      { 5079286 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079285 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Mitarbeiter;
+                                 ENU=Employees] }
+      { 5079284 ;2   ;Action    ;
+                      CaptionML=[DEU=Kalender Mitarbeiter;
+                                 ENU=Employees &Calendar];
+                      RunObject=Page 5079447;
+                      Promoted=Yes;
+                      Image=ProfileCalender;
+                      PromotedCategory=Category4 }
+      { 5079283 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufgaben Mitarbeiter;
+                                 ENU=Employees &Tasks];
+                      RunObject=Page 5079439;
+                      Promoted=Yes;
+                      Image=TaskList;
+                      PromotedCategory=Category4 }
+      { 5079282 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079281 ;1   ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=ENU=Previous Set;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(MATRIX_SetWanted::Previous);
+                               END;
+                                }
+      { 5079280 ;1   ;Action    ;
+                      CaptionML=[DEU=Vorherige Spalte;
+                                 ENU=Previous Column];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(MATRIX_SetWanted::PreviousColumn);
+                               END;
+                                }
+      { 5079279 ;1   ;Action    ;
+                      CaptionML=[DEU=Nächste Spalte;
+                                 ENU=Next Column];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(MATRIX_SetWanted::NextColumn);
+                               END;
+                                }
+      { 5079278 ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=ENU=Next Set;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetColumns(MATRIX_SetWanted::Next);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079277;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079276;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                Editable=TRUE }
+
+    { 5079275;2;Field     ;
+                CaptionML=[DEU=Kollektionsfilter;
+                           ENU=Collection Filter];
+                SourceExpr=CollectionFilter_G;
+                OnValidate=BEGIN
+                             IF CollectionFilter_G <> '' THEN
+                               MatrixRecord_GT.SETFILTER(Collection,CollectionFilter_G)
+                             ELSE
+                               MatrixRecord_GT.SETRANGE(Collection);
+
+                             SetColumns(MATRIX_SetWanted::Initial);
+                             CurrPage.UPDATE;
+                           END;
+
+                OnLookup=VAR
+                           Program_LT@1117300000 : Record 5138708;
+                         BEGIN
+                           IF PAGE.RUNMODAL(0,Program_LT) = ACTION::LookupOK THEN
+                             CollectionFilter_G := Program_LT."No.";
+                           IF CollectionFilter_G <> '' THEN
+                             MatrixRecord_GT.SETFILTER(Collection,CollectionFilter_G)
+                           ELSE
+                             MatrixRecord_GT.SETRANGE(Collection);
+
+                           SetColumns(MATRIX_SetWanted::Initial);
+                           CurrPage.UPDATE;
+                         END;
+                          }
+
+    { 5079274;2;Field     ;
+                CaptionML=[DEU=Modellfilter;
+                           ENU=Model Filter];
+                SourceExpr=ModelFilter_G;
+                TableRelation="Freight Document Header";
+                OnValidate=BEGIN
+                             IF ModelFilter_G <> '' THEN
+                               MatrixRecord_GT.SETFILTER("No.",ModelFilter_G)
+                             ELSE
+                               MatrixRecord_GT.SETRANGE("No.");
+
+                             SetColumns(MATRIX_SetWanted::Initial);
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=VAR
+                           Model_LT@1117300000 : Record 27;
+                           ModelList_LF@1117300003 : Page 5138689;
+                         BEGIN
+                           Model_LT.SETFILTER("Item Type",'<>%1',0);
+                           IF PAGE.RUNMODAL(PAGE::"Model List",Model_LT) = ACTION::LookupOK THEN
+                             ModelFilter_G := Model_LT."No.";
+
+                           IF ModelFilter_G <> '' THEN
+                             MatrixRecord_GT.SETFILTER("No.",ModelFilter_G)
+                           ELSE
+                             MatrixRecord_GT.SETRANGE("No.");
+                           CurrPage.UPDATE;
+                           SetColumns(MATRIX_SetWanted::Initial);
+                         END;
+                          }
+
+    { 5079273;2;Field     ;
+                CaptionML=[DEU=Saisonfilter;
+                           ENU=Season Filter];
+                SourceExpr=SeasonFilter_G;
+                OnValidate=BEGIN
+                             IF SeasonFilter_G <> '' THEN
+                               MatrixRecord_GT.SETFILTER(Season,SeasonFilter_G)
+                             ELSE
+                               MatrixRecord_GT.SETRANGE(Season);
+
+                             SetColumns(MATRIX_SetWanted::Initial);
+                             CurrPage.UPDATE;
+                           END;
+
+                OnLookup=VAR
+                           Season_LT@1117300000 : Record 5079230;
+                         BEGIN
+                           IF PAGE.RUNMODAL(0,Season_LT) = ACTION::LookupOK THEN
+                             SeasonFilter_G := Season_LT.Code;
+                           IF SeasonFilter_G <> '' THEN
+                             MatrixRecord_GT.SETFILTER(Season,SeasonFilter_G)
+                           ELSE
+                             MatrixRecord_GT.SETRANGE(Season);
+
+                           SetColumns(MATRIX_SetWanted::Initial);
+                           CurrPage.UPDATE;
+                         END;
+                          }
+
+    { 5079272;2;Field     ;
+                CaptionML=[DEU=Vorlagenfilter;
+                           ENU=Template Filter];
+                SourceExpr=TemplateFilter_G;
+                OnValidate=BEGIN
+                             IF TemplateFilter_G <> '' THEN
+                               SETFILTER(Code,TemplateFilter_G)
+                             ELSE
+                               SETRANGE(Code);
+
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnLookup=VAR
+                           ModProcTempl_LT@1117300000 : Record 5138675;
+                         BEGIN
+                           ModProcTempl_LT.RESET;
+                           IF PAGE.RUNMODAL(0,ModProcTempl_LT) = ACTION::LookupOK THEN
+                             TemplateFilter_G := ModProcTempl_LT.Code;
+
+                           IF TemplateFilter_G <> '' THEN
+                             SETFILTER(Code,TemplateFilter_G)
+                           ELSE
+                             SETRANGE(Code);
+
+                           CurrPage.UPDATE;
+                         END;
+                          }
+
+    { 5079271;2;Field     ;
+                CaptionML=[DEU=Aufgabenfilter;
+                           ENU=Task Filter];
+                SourceExpr=TaskFilter_G;
+                OnValidate=BEGIN
+                             IF TaskFilter_G <> '' THEN
+                               SETRANGE("Task Code",TaskFilter_G)
+                             ELSE
+                               SETRANGE("Task Code");
+
+                             CurrPage.UPDATE;
+                           END;
+
+                OnLookup=VAR
+                           ModProcTasks_LT@1117300001 : Record 5138677;
+                         BEGIN
+                           ModProcTasks_LT.RESET;
+                           IF PAGE.RUNMODAL(0,ModProcTasks_LT) = ACTION::LookupOK THEN
+                             TaskFilter_G := ModProcTasks_LT.Code;
+
+                           IF TaskFilter_G <> '' THEN
+                             SETRANGE("Task Code",TaskFilter_G)
+                           ELSE
+                             SETRANGE("Task Code");
+
+                           CurrPage.UPDATE;
+                         END;
+                          }
+
+    { 5079270;1;Group     ;
+                Name=Matrix;
+                Editable=FALSE;
+                GroupType=Repeater;
+                FreezeColumnID=Task Description }
+
+    { 5079269;2;Field     ;
+                SourceExpr=Code }
+
+    { 5079268;2;Field     ;
+                SourceExpr="Task Code" }
+
+    { 5079267;2;Field     ;
+                SourceExpr="Task Description" }
+
+    { 5079266;2;Field     ;
+                SourceExpr="Picture 1";
+                CaptionClass=GetColumnCaption(1);
+                OnValidate=BEGIN
+                             MATRIX_OnLookUp(1);
+                           END;
+                            }
+
+    { 5079265;2;Field     ;
+                Name=Field1;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[1];
+                CaptionClass=GetColumnCaption(1);
+                Visible=Field1Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(1);
+                             END;
+                              }
+
+    { 5079264;2;Field     ;
+                SourceExpr="Picture 2";
+                CaptionClass=GetColumnCaption(2) }
+
+    { 5079263;2;Field     ;
+                Name=Field2;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[2];
+                CaptionClass=GetColumnCaption(2);
+                Visible=Field2Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(2);
+                             END;
+                              }
+
+    { 5079262;2;Field     ;
+                SourceExpr="Picture 3";
+                CaptionClass=GetColumnCaption(3) }
+
+    { 5079261;2;Field     ;
+                Name=Field3;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[3];
+                CaptionClass=GetColumnCaption(3);
+                Visible=Field3Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(3);
+                             END;
+                              }
+
+    { 5079260;2;Field     ;
+                SourceExpr="Picture 4";
+                CaptionClass=GetColumnCaption(4) }
+
+    { 5079259;2;Field     ;
+                Name=Field4;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[4];
+                CaptionClass=GetColumnCaption(4);
+                Visible=Field4Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(4);
+                             END;
+                              }
+
+    { 5079258;2;Field     ;
+                SourceExpr="Picture 5";
+                CaptionClass=GetColumnCaption(5) }
+
+    { 5079257;2;Field     ;
+                Name=Field5;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[5];
+                CaptionClass=GetColumnCaption(5);
+                Visible=Field5Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(5);
+                             END;
+                              }
+
+    { 5079256;2;Field     ;
+                SourceExpr="Picture 6";
+                CaptionClass=GetColumnCaption(6) }
+
+    { 5079255;2;Field     ;
+                Name=Field6;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[6];
+                CaptionClass=GetColumnCaption(6);
+                Visible=Field6Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(6);
+                             END;
+                              }
+
+    { 5079254;2;Field     ;
+                SourceExpr="Picture 7";
+                CaptionClass=GetColumnCaption(7) }
+
+    { 5079253;2;Field     ;
+                Name=Field7;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[7];
+                CaptionClass=GetColumnCaption(7);
+                Visible=Field7Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(7);
+                             END;
+                              }
+
+    { 5079252;2;Field     ;
+                SourceExpr="Picture 8";
+                CaptionClass=GetColumnCaption(8) }
+
+    { 5079251;2;Field     ;
+                Name=Field8;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[8];
+                CaptionClass=GetColumnCaption(8);
+                Visible=Field8Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(8);
+                             END;
+                              }
+
+    { 5079250;2;Field     ;
+                SourceExpr="Picture 9";
+                CaptionClass=GetColumnCaption(9) }
+
+    { 5079249;2;Field     ;
+                Name=Field9;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[9];
+                CaptionClass=GetColumnCaption(9);
+                Visible=Field9Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(9);
+                             END;
+                              }
+
+    { 5079248;2;Field     ;
+                SourceExpr="Picture 10";
+                CaptionClass=GetColumnCaption(10) }
+
+    { 5079247;2;Field     ;
+                Name=Field10;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[10];
+                CaptionClass=GetColumnCaption(10);
+                Visible=Field10Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(10);
+                             END;
+                              }
+
+    { 5079246;2;Field     ;
+                SourceExpr="Picture 11";
+                CaptionClass=GetColumnCaption(11) }
+
+    { 5079245;2;Field     ;
+                Name=Field11;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[11];
+                CaptionClass=GetColumnCaption(11);
+                Visible=Field11Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(11);
+                             END;
+                              }
+
+    { 5079244;2;Field     ;
+                SourceExpr="Picture 12";
+                CaptionClass=GetColumnCaption(12) }
+
+    { 5079243;2;Field     ;
+                Name=Field12;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[12];
+                CaptionClass=GetColumnCaption(12);
+                Visible=Field12Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(12);
+                             END;
+                              }
+
+    { 5079242;2;Field     ;
+                SourceExpr="Picture 13";
+                CaptionClass=GetColumnCaption(13) }
+
+    { 5079241;2;Field     ;
+                Name=Field13;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[13];
+                CaptionClass=GetColumnCaption(13);
+                Visible=Field13Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(13);
+                             END;
+                              }
+
+    { 5079240;2;Field     ;
+                SourceExpr="Picture 14";
+                CaptionClass=GetColumnCaption(14) }
+
+    { 5079239;2;Field     ;
+                Name=Field14;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[14];
+                CaptionClass=GetColumnCaption(14);
+                Visible=Field14Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(14);
+                             END;
+                              }
+
+    { 5079238;2;Field     ;
+                SourceExpr="Picture 15";
+                CaptionClass=GetColumnCaption(15) }
+
+    { 5079237;2;Field     ;
+                Name=Field15;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[15];
+                CaptionClass=GetColumnCaption(15);
+                Visible=Field15Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(15);
+                             END;
+                              }
+
+    { 5079236;2;Field     ;
+                SourceExpr="Picture 16";
+                CaptionClass=GetColumnCaption(16) }
+
+    { 5079235;2;Field     ;
+                Name=Field16;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[16];
+                CaptionClass=GetColumnCaption(16);
+                Visible=Field16Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(16);
+                             END;
+                              }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Picture 17";
+                CaptionClass=GetColumnCaption(17) }
+
+    { 5079233;2;Field     ;
+                Name=Field17;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[17];
+                CaptionClass=GetColumnCaption(17);
+                Visible=Field17Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(17);
+                             END;
+                              }
+
+    { 5079232;2;Field     ;
+                SourceExpr="Picture 18";
+                CaptionClass=GetColumnCaption(18) }
+
+    { 5079231;2;Field     ;
+                Name=Field18;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[18];
+                CaptionClass=GetColumnCaption(18);
+                Visible=Field18Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(18);
+                             END;
+                              }
+
+    { 5079230;2;Field     ;
+                SourceExpr="Picture 19";
+                CaptionClass=GetColumnCaption(19) }
+
+    { 5079229;2;Field     ;
+                Name=Field19;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[19];
+                CaptionClass=GetColumnCaption(19);
+                Visible=Field19Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(19);
+                             END;
+                              }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Picture 20";
+                CaptionClass=GetColumnCaption(20) }
+
+    { 5079227;2;Field     ;
+                Name=Field20;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[19];
+                CaptionClass=GetColumnCaption(20);
+                Visible=Field20Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(20);
+                             END;
+                              }
+
+    { 5079226;2;Field     ;
+                SourceExpr="Picture 21";
+                CaptionClass=GetColumnCaption(21) }
+
+    { 5079225;2;Field     ;
+                Name=Field21;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[21];
+                CaptionClass=GetColumnCaption(21);
+                Visible=Field21Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(21);
+                             END;
+                              }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Picture 22";
+                CaptionClass=GetColumnCaption(22) }
+
+    { 5079223;2;Field     ;
+                Name=Field22;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[22];
+                CaptionClass=GetColumnCaption(22);
+                Visible=Field22Visible;
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(22);
+                         END;
+                          }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Picture 23";
+                CaptionClass=GetColumnCaption(23) }
+
+    { 5079221;2;Field     ;
+                Name=Field23;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[23];
+                CaptionClass=GetColumnCaption(23);
+                Visible=Field23Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(23);
+                             END;
+                              }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Picture 24";
+                CaptionClass=GetColumnCaption(24) }
+
+    { 5079219;2;Field     ;
+                Name=Field24;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[24];
+                CaptionClass=GetColumnCaption(24);
+                Visible=Field24Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(24);
+                             END;
+                              }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Picture 25";
+                CaptionClass=GetColumnCaption(25) }
+
+    { 5079217;2;Field     ;
+                Name=Field25;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[25];
+                CaptionClass=GetColumnCaption(25);
+                Visible=Field25Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(25);
+                             END;
+                              }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Picture 26";
+                CaptionClass=GetColumnCaption(26) }
+
+    { 5079215;2;Field     ;
+                Name=Field26;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[26];
+                CaptionClass=GetColumnCaption(26);
+                Visible=Field26Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(26);
+                             END;
+                              }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Picture 27";
+                CaptionClass=GetColumnCaption(27) }
+
+    { 5079213;2;Field     ;
+                Name=Field27;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[27];
+                CaptionClass=GetColumnCaption(27);
+                Visible=Field27Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(27);
+                             END;
+                              }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Picture 28";
+                CaptionClass=GetColumnCaption(28) }
+
+    { 5079211;2;Field     ;
+                Name=Field28;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[28];
+                CaptionClass=GetColumnCaption(28);
+                Visible=Field28Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(28);
+                             END;
+                              }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Picture 29";
+                CaptionClass=GetColumnCaption(29) }
+
+    { 5079209;2;Field     ;
+                Name=Field29;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[29];
+                CaptionClass=GetColumnCaption(29);
+                Visible=Field29Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(29);
+                             END;
+                              }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Picture 30";
+                CaptionClass=GetColumnCaption(30) }
+
+    { 5079207;2;Field     ;
+                Name=Field30;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[30];
+                CaptionClass=GetColumnCaption(30);
+                Visible=Field30Visible;
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(30);
+                         END;
+                          }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Picture 31";
+                CaptionClass=GetColumnCaption(31) }
+
+    { 5079205;2;Field     ;
+                Name=Field31;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[31];
+                CaptionClass=GetColumnCaption(31);
+                Visible=Field31Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(31);
+                             END;
+                              }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Picture 32";
+                CaptionClass=GetColumnCaption(32) }
+
+    { 5079203;2;Field     ;
+                Name=Field32;
+                AssistEdit=Yes;
+                OptionCaptionML=[DEU=" ,offen,erledigt,verspätet,storniert";
+                                 ENU=" ,Open,Finished,Delayed,Canceled"];
+                SourceExpr=MATRIX_CellData[32];
+                CaptionClass=GetColumnCaption(32);
+                Visible=Field32Visible;
+                OnAssistEdit=BEGIN
+                               MATRIX_OnLookUp(32);
+                             END;
+                              }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ModProcLine_GT@1117300010 : Record 5138678;
+      MatrixRecords_GT@1117300002 : ARRAY [32] OF Record 27;
+      MatrixRecord_GT@1117300003 : Record 27;
+      MatrixRecordRef_GTR@1117300005 : RecordRef;
+      TemplateFilter_G@1117300007 : Code[50];
+      ModelFilter_G@1117300008 : Code[50];
+      SeasonFilter_G@1117300012 : Code[80];
+      CollectionFilter_G@1117300013 : Code[80];
+      TaskFilter_G@1117300015 : Code[80];
+      Status_G@1117300014 : 'Not used,Open,Finished,Delayed,Canceled';
+      MATRIX_PKFirstRecInCurrSet@1117300006 : Text[100];
+      MATRIX_CaptionRange@1117300009 : Text[100];
+      MATRIX_ColumnCaption@1117300000 : ARRAY [32] OF Text[250];
+      MATRIX_CellData@1117300001 : ARRAY [32] OF Option;
+      MATRIX_CellPicture@1117300016 : ARRAY [32] OF Integer;
+      MATRIX_SetWanted@1117300004 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
+      MATRIX_CurrSetLength@1117300011 : Integer;
+      Field1Visible@19069335 : Boolean INDATASET;
+      Field2Visible@19014807 : Boolean INDATASET;
+      Field3Visible@19062679 : Boolean INDATASET;
+      Field4Visible@19074839 : Boolean INDATASET;
+      Field5Visible@19043543 : Boolean INDATASET;
+      Field6Visible@19067287 : Boolean INDATASET;
+      Field7Visible@19067863 : Boolean INDATASET;
+      Field8Visible@19039959 : Boolean INDATASET;
+      Field9Visible@19008663 : Boolean INDATASET;
+      Field10Visible@19006501 : Boolean INDATASET;
+      Field11Visible@19052468 : Boolean INDATASET;
+      Field12Visible@19013039 : Boolean INDATASET;
+      Field13Visible@19079726 : Boolean INDATASET;
+      Field14Visible@19077225 : Boolean INDATASET;
+      Field15Visible@19035896 : Boolean INDATASET;
+      Field16Visible@19003763 : Boolean INDATASET;
+      Field17Visible@19049730 : Boolean INDATASET;
+      Field18Visible@19007213 : Boolean INDATASET;
+      Field19Visible@19053180 : Boolean INDATASET;
+      Field20Visible@19014629 : Boolean INDATASET;
+      Field21Visible@19060596 : Boolean INDATASET;
+      Field22Visible@19021167 : Boolean INDATASET;
+      Field23Visible@19047854 : Boolean INDATASET;
+      Field24Visible@19045353 : Boolean INDATASET;
+      Field25Visible@19004024 : Boolean INDATASET;
+      Field26Visible@19011891 : Boolean INDATASET;
+      Field27Visible@19057858 : Boolean INDATASET;
+      Field28Visible@19015341 : Boolean INDATASET;
+      Field29Visible@19061308 : Boolean INDATASET;
+      Field30Visible@19010597 : Boolean INDATASET;
+      Field31Visible@19056564 : Boolean INDATASET;
+      Field32Visible@19017135 : Boolean INDATASET;
+
+    PROCEDURE DefModel@1117300000(TemplateFilter_P@1117300001 : Code[50];ModelFilter_P@1117300000 : Code[50]);
+    BEGIN
+      TemplateFilter_G := TemplateFilter_P;
+      ModelFilter_G := ModelFilter_P;
+    END;
+
+    PROCEDURE DefCollection@1119402000(Collection_P@1119402000 : Code[20]);
+    BEGIN
+      CollectionFilter_G := Collection_P;
+    END;
+
+    PROCEDURE SetColumns@6(SetWanted_P@1002 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
+    VAR
+      MatrixMgt_LC@1000 : Codeunit 9200;
+      CurrentMatrixRecordOrdinal_L@1003 : Integer;
+    BEGIN
+      CLEAR(MATRIX_ColumnCaption);
+      CLEAR(MATRIX_CellData);
+      CLEAR(MatrixRecords_GT);
+      CurrentMatrixRecordOrdinal_L := 1;
+
+      MatrixRecordRef_GTR.GETTABLE(MatrixRecord_GT);
+      MatrixRecordRef_GTR.SETTABLE(MatrixRecord_GT);
+
+      MatrixMgt_LC.GenerateMatrixData_FN(MatrixRecordRef_GTR,SetWanted_P,ARRAYLEN(MatrixRecords_GT),
+        MatrixRecord_GT.FIELDNO("No."),MatrixRecord_GT.FIELDNO(Description),
+        MATRIX_PKFirstRecInCurrSet,MATRIX_ColumnCaption,MATRIX_CaptionRange,MATRIX_CurrSetLength);
+
+      IF MATRIX_CurrSetLength > 0 THEN BEGIN
+        MatrixRecord_GT.SETPOSITION(MATRIX_PKFirstRecInCurrSet);
+        MatrixRecord_GT.FIND;
+        REPEAT
+          MatrixRecords_GT[CurrentMatrixRecordOrdinal_L].COPY(MatrixRecord_GT);
+          CurrentMatrixRecordOrdinal_L := CurrentMatrixRecordOrdinal_L + 1;
+        UNTIL (CurrentMatrixRecordOrdinal_L > MATRIX_CurrSetLength) OR (MatrixRecord_GT.NEXT <> 1);
+      END;
+    END;
+
+    PROCEDURE GetColumnCaption@1117300003(ColumnID_P@1117300000 : Integer) : Text[100];
+    BEGIN
+      IF MATRIX_ColumnCaption[ColumnID_P] = '' THEN
+        EXIT(' ')
+      ELSE
+        EXIT(MATRIX_ColumnCaption[ColumnID_P]);
+    END;
+
+    LOCAL PROCEDURE MATRIX_OnAfterGetRecord@1096(ColumnID_P@1117300000 : Integer);
+    BEGIN
+      Status_G := Status_G::"Not used";
+
+      ModProcLine_GT.RESET;
+      ModProcLine_GT.SETRANGE("Item No.",MatrixRecords_GT[ColumnID_P]."No.");
+      ModProcLine_GT.SETRANGE("Task Code","Task Code");
+      IF ModProcLine_GT.FINDFIRST THEN BEGIN
+        CASE ModProcLine_GT.Status OF
+          ModProcLine_GT.Status::Open:
+            BEGIN
+              IF (ModProcLine_GT."Due Date" = 0D) OR (ModProcLine_GT."Due Date" > WORKDATE) THEN
+                Status_G := Status_G::Open
+              ELSE
+                Status_G := Status_G::Delayed
+            END;
+          ModProcLine_GT.Status::Finished:
+            Status_G := Status_G::Finished;
+          ModProcLine_GT.Status::Canceled:
+            Status_G := Status_G::Canceled;
+        END;
+        CopyStatusColour(ColumnID_P,Status_G);
+      END;
+
+      MATRIX_CellData[ColumnID_P] := Status_G;
+      // SetVisible;  USC funktioniert nur bei Subform
+    END;
+
+    PROCEDURE SetVisible@1117300005();
+    BEGIN
+      Field1Visible := MATRIX_CurrSetLength > 0;
+      Field2Visible := MATRIX_CurrSetLength > 1;
+      Field3Visible := MATRIX_CurrSetLength > 2;
+      Field4Visible := MATRIX_CurrSetLength > 3;
+      Field5Visible := MATRIX_CurrSetLength > 4;
+      Field6Visible := MATRIX_CurrSetLength > 5;
+      Field7Visible := MATRIX_CurrSetLength > 6;
+      Field8Visible := MATRIX_CurrSetLength > 7;
+      Field9Visible := MATRIX_CurrSetLength > 8;
+      Field10Visible := MATRIX_CurrSetLength > 9;
+      Field11Visible := MATRIX_CurrSetLength > 10;
+      Field12Visible := MATRIX_CurrSetLength > 11;
+      Field13Visible := MATRIX_CurrSetLength > 12;
+      Field14Visible := MATRIX_CurrSetLength > 13;
+      Field15Visible := MATRIX_CurrSetLength > 14;
+      Field16Visible := MATRIX_CurrSetLength > 15;
+      Field17Visible := MATRIX_CurrSetLength > 16;
+      Field18Visible := MATRIX_CurrSetLength > 17;
+      Field19Visible := MATRIX_CurrSetLength > 18;
+      Field20Visible := MATRIX_CurrSetLength > 19;
+      Field21Visible := MATRIX_CurrSetLength > 20;
+      Field22Visible := MATRIX_CurrSetLength > 21;
+      Field23Visible := MATRIX_CurrSetLength > 22;
+      Field24Visible := MATRIX_CurrSetLength > 23;
+      Field25Visible := MATRIX_CurrSetLength > 24;
+      Field26Visible := MATRIX_CurrSetLength > 25;
+      Field27Visible := MATRIX_CurrSetLength > 26;
+      Field28Visible := MATRIX_CurrSetLength > 27;
+      Field29Visible := MATRIX_CurrSetLength > 28;
+      Field30Visible := MATRIX_CurrSetLength > 29;
+      Field31Visible := MATRIX_CurrSetLength > 30;
+      Field32Visible := MATRIX_CurrSetLength > 31;
+    END;
+
+    PROCEDURE MATRIX_OnLookUp@1117300016(ColumnID_P@1117300000 : Integer);
+    VAR
+      ModProcLine_LT@1117300002 : Record 5138678;
+      ModProcLine_LF@1117300001 : Page 5138686;
+    BEGIN
+      CLEAR(ModProcLine_LF);
+      ModProcLine_LT.RESET;
+      ModProcLine_LT.SETRANGE("Item No.",MatrixRecords_GT[ColumnID_P]."No.");
+      ModProcLine_LT.SETRANGE("Task Code","Task Code");
+      ModProcLine_LF.LOOKUPMODE(TRUE);
+      ModProcLine_LF.EDITABLE(FALSE);
+      ModProcLine_LF.SETTABLEVIEW(ModProcLine_LT);
+      IF ModProcLine_LF.RUNMODAL = ACTION::LookupOK THEN BEGIN
+        ModProcLine_LF.GETRECORD(ModProcLine_LT);
+      END;
+    END;
+
+    PROCEDURE CopyStatusColour@1117300002(VAR ColumnID_P@1117300001 : Integer;Status_P@1117300000 : 'Not used,Open,Finished,Delayed,Canceled');
+    VAR
+      StatusColours_LT@1117300002 : Record 5138731;
+      ModelProcedureTemplateLine_LT@1117300009 : Record 5138676;
+      InStream_L@1117300003 : InStream;
+      OutStream_L@1117300004 : OutStream;
+      RecordRef1@1117300005 : RecordRef;
+      FieldRef1@1117300006 : FieldRef;
+      RecordRef2@1117300008 : RecordRef;
+      FieldRef2@1117300007 : FieldRef;
+    BEGIN
+      IF (ColumnID_P = 0) OR (ColumnID_P > 32) THEN
+        EXIT;
+      IF ISSERVICETIER THEN BEGIN
+        RecordRef1.GETTABLE(Rec);
+        FieldRef1 := RecordRef1.FIELD(99+ColumnID_P);
+        IF UPPERCASE(FORMAT(FieldRef1.TYPE)) <> 'BLOB' THEN
+          EXIT;
+
+        IF StatusColours_LT.GET(Status_P) THEN BEGIN
+          StatusColours_LT.CALCFIELDS(Picture);
+          IF StatusColours_LT.Picture.HASVALUE THEN BEGIN
+            RecordRef2.GETTABLE(StatusColours_LT);
+            FieldRef2 := RecordRef2.FIELD(20);
+            FieldRef2.CALCFIELD;
+            FieldRef1.VALUE := FieldRef2.VALUE;
+            FieldRef1.CALCFIELD;
+            RecordRef1.SETTABLE(Rec);
+          END;
+        END;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV USC 07.10.13 aus FN602Demo übernommen und angepasst
+      BEDAV USC
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,308 @@
+﻿OBJECT Page 5157997 OPplus Setup per Interface
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Einrichtung pro Interface;
+               ENU=OPplus Setup per Interface];
+    InsertAllowed=No;
+    SourceTable=Table5157802;
+    DataCaptionExpr=STRSUBSTNO('%1 %2',TableCaptionTxt,"Primary Key");
+    PageType=Card;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 10  ;1   ;Group     ;
+                Name=OPplusSetup;
+                CaptionML=[DEU=Erw. Ausgleich;
+                           ENU=Ext. Application] }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Consider Payment Date" }
+
+    { 1901412301;1;Group  ;
+                Name=OPplusSetup2;
+                CaptionML=[DEU=Autom. Ausgleich I;
+                           ENU=Auto Application I] }
+
+    { 21  ;2   ;Field     ;
+                SourceExpr="Pmt. Discount Tolerance Amount" }
+
+    { 5157856;2;Field     ;
+                SourceExpr="Pmt. Discount Tolerance %" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Pmt. Disc. Tol. Multiple App." }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Pmt. Discount if overpaid" }
+
+    { 15  ;2   ;Field     ;
+                SourceExpr="Min. Length Customer No." }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Max. Length Customer No." }
+
+    { 53  ;2   ;Field     ;
+                SourceExpr="Min. Length Vendor No." }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Max. Length Vendor No." }
+
+    { 1000000000;2;Field  ;
+                SourceExpr="Min. Length Customer Doc. No." }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Max. Length Customer Doc. No." }
+
+    { 1000000002;2;Field  ;
+                SourceExpr="Min. Length Cust. Ext. Doc.";
+                Importance=Additional }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Max. Length Cust. Ext. Doc.";
+                Importance=Additional }
+
+    { 1000000004;2;Field  ;
+                SourceExpr="Min. Length Vendor Doc. No.";
+                Importance=Additional }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Max. Length Vendor Doc. No.";
+                Importance=Additional }
+
+    { 1000000006;2;Field  ;
+                SourceExpr="Min. Length Vendor Ext. Doc.";
+                Importance=Additional }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Max. Length Vendor Ext. Doc.";
+                Importance=Additional }
+
+    { 5157851;2;Field     ;
+                SourceExpr="Customer Acc. without Entries" }
+
+    { 5157852;2;Field     ;
+                SourceExpr="Vendor Acc. without Entries";
+                Importance=Additional }
+
+    { 5157862;2;Field     ;
+                SourceExpr="Skip Leading Zero";
+                Importance=Additional }
+
+    { 19  ;2   ;Field     ;
+                SourceExpr="Valid Signs in Document" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Filter Customer No.";
+                Importance=Additional }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Filter Vendor No.";
+                Importance=Additional }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Filter Customer Document No.";
+                Importance=Additional }
+
+    { 5157822;2;Field     ;
+                SourceExpr="Priority Search Accounts" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Priority Search Bank Accounts" }
+
+    { 5157844;2;Field     ;
+                SourceExpr="Priority Search Pmt. Transact.";
+                Importance=Additional }
+
+    { 5157859;2;Field     ;
+                SourceExpr="Blocked Bank Acc. Nos.";
+                Importance=Additional }
+
+    { 5157812;1;Group     ;
+                Name=OPplusSetup3;
+                CaptionML=[DEU=Autom. Ausgleich II;
+                           ENU=Auto Application II] }
+
+    { 13  ;2   ;Field     ;
+                SourceExpr="Analyze Cust. Doc. No." }
+
+    { 29  ;2   ;Field     ;
+                SourceExpr="Analyze Cust. Ext. Doc. No.";
+                Importance=Additional }
+
+    { 32  ;2   ;Field     ;
+                SourceExpr="Analyze Vend. Doc. No.";
+                Importance=Additional }
+
+    { 62  ;2   ;Field     ;
+                SourceExpr="Analyze Vend. Ext. Doc. No." }
+
+    { 1000000089;2;Field  ;
+                SourceExpr="Analyze Customer Bank Acc. No." }
+
+    { 1000000091;2;Field  ;
+                SourceExpr="Analyze Vendor Bank Acc. No." }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Insert Customer Bank Acc. No." }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Insert Vendor Bank Acc. No." }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Analyze Cust. Ledger Amount" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Analyze Vendor Ledger Amount" }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Analyze Sales Orders" }
+
+    { 5157843;2;Field     ;
+                SourceExpr="Analyze Purch. Orders";
+                Importance=Additional }
+
+    { 5157845;2;Field     ;
+                SourceExpr="Analyze Pmt. Transactions";
+                Importance=Additional }
+
+    { 5157880;2;Field     ;
+                SourceExpr="Analyze Reminder/Fin. Charge" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Analyze Sales Shipment" }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Poole Position Cust. Doc. No." }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Cust. Document No. Length" }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Poole Pos. Cust. Ext. Doc. No.";
+                Importance=Additional }
+
+    { 5157837;2;Field     ;
+                SourceExpr="Ext. Cust. Document No. Length";
+                Importance=Additional }
+
+    { 5157839;2;Field     ;
+                SourceExpr="Poole Position Vend. Doc. No.";
+                Importance=Additional }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Vend. Document No. Length";
+                Importance=Additional }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Poole Pos. Vend. Ext. Doc. No.";
+                Importance=Additional }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Ext. Vend. Document No. Length";
+                Importance=Additional }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Regard On Hold on Cust. Ent.";
+                Importance=Additional }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Regard On Hold on Vend. Ent.";
+                Importance=Additional }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Customer Balance Application" }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Vendor Balance Application" }
+
+    { 5157861;2;Field     ;
+                SourceExpr="Days Due Consideration";
+                Importance=Additional }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Document Date filled by";
+                Importance=Additional }
+
+    { 5157816;1;Group     ;
+                Name=OPplusSetup4;
+                CaptionML=[DEU=Zlg. Import;
+                           ENU=Bank Import];
+                GroupType=Group }
+
+    { 5157806;2;Field     ;
+                SourceExpr="No. of Character Statement No." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      TableCaptionTxt@5157802 : TextConst 'DEU=Abw. OPplus Setup;ENU=Alt. OPplus Setup';
+
+    LOCAL PROCEDURE ColorAppliedEntryC42OnAfterVal@19073389();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ColorLocalApplicationC43OnAfte@19040203();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ColorPartialApplicationC37OnAf@19068904();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusFinishedC515780@19046143();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusAccountedC51578@19077019();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusOpenC5157812OnA@19049639();
+    BEGIN
+      CurrPage.UPDATE(TRUE);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

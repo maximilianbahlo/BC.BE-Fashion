@@ -1,0 +1,455 @@
+﻿OBJECT Table 5157912 Pmt. Schema Orderer Bank
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.16;
+    Time=12:00:00;
+    Version List=OPP10.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsschema Auftraggeberbank;
+               ENU=Pmt. Schema Orderer Bank];
+    LookupPageID=Page5157912;
+    DrillDownPageID=Page5157912;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Bank Account No.    ;Code20        ;TableRelation="Bank Account";
+                                                   CaptionML=[DEU=Bankkontonummer;
+                                                              ENU=Bank Account No.];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Payment Type Code   ;Code10        ;TableRelation="Payment Type Code";
+                                                   CaptionML=[DEU=Zahlungsartencode;
+                                                              ENU=Payment Type Code];
+                                                   NotBlank=Yes }
+    { 3   ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 4   ;   ;Document xmlns      ;Text80        ;OnValidate=BEGIN
+                                                                "Document xmlns" := ProofText("Document xmlns");
+                                                              END;
+
+                                                   CaptionML=[DEU=Document xmlns;
+                                                              ENU=Document xmlns] }
+    { 5   ;   ;xmlns:xsi           ;Text80        ;OnValidate=BEGIN
+                                                                "xmlns:xsi" := ProofText("xmlns:xsi");
+                                                              END;
+
+                                                   CaptionML=[DEU=xmlns:xsi;
+                                                              ENU=xmlns:xsi] }
+    { 6   ;   ;xsi:schemaLocation  ;Text128       ;OnValidate=BEGIN
+                                                                "xsi:schemaLocation" := ProofText("xsi:schemaLocation");
+                                                              END;
+
+                                                   CaptionML=[DEU=xsi:schemaLocation;
+                                                              ENU=xsi:schemaLocation] }
+    { 7   ;   ;EndtoEndID          ;Option        ;CaptionML=[DEU=EndtoEndID;
+                                                              ENU=EndtoEndID];
+                                                   OptionCaptionML=[DEU=" ,Leer,NOTPROVIDED wenn leer,Eindeutig";
+                                                                    ENU=" ,Empty,NOTPROVIDED if Empty,Unique"];
+                                                   OptionString=[ ,Empty,NOTPROVIDED if Empty,Unique] }
+    { 8   ;   ;SWIFT Header        ;Option        ;CaptionML=[DEU=SWIFT Header;
+                                                              ENU=SWIFT Header];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein,Nur erste Zeile";
+                                                                    ENU=" ,Yes,No,First line only"];
+                                                   OptionString=[ ,Yes,No,First line only] }
+    { 9   ;   ;Segment 50H:        ;Option        ;CaptionML=[DEU=Segment 50H:;
+                                                              ENU=Segment 50H:];
+                                                   OptionCaptionML=[DEU=" ,Bank Adresse,Firmenadresse";
+                                                                    ENU=" ,Bank Address,Company Address"];
+                                                   OptionString=[ ,Bank Address,Company Address] }
+    { 10  ;   ;Format VIR 2000     ;Option        ;CaptionML=[DEU=Format VIR 2000;
+                                                              ENU=Format VIR 2000];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 11  ;   ;SEPA Direct Debit Collection;Option;CaptionML=[DEU=SEPA Sammler;
+                                                              ENU=SEPA Collection];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 12  ;   ;SEPA Version SCT    ;Option        ;CaptionML=[DEU=SEPA Überw. Version;
+                                                              ENU=SEPA Transfer Version];
+                                                   OptionCaptionML=[DEU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)";
+                                                                    ENU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)"];
+                                                   OptionString=[ ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)] }
+    { 13  ;   ;SEPA Version SDD    ;Option        ;CaptionML=[DEU=SEPA-Lastschrift Version;
+                                                              ENU=SEPA DirDeb Version];
+                                                   OptionCaptionML=[DEU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)";
+                                                                    ENU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)"];
+                                                   OptionString=[ ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)] }
+    { 14  ;   ;SEPA Extd. Charset  ;Option        ;CaptionML=[DEU=SEPA erw. Zeichensatz;
+                                                              ENU=SEPA Extd. Charset];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=Default,Yes,No }
+    { 15  ;   ;EndToEndTag         ;Text14        ;CaptionML=[DEU=Präfix EndToEndId;
+                                                              ENU=Prefix EndToEndId] }
+    { 17  ;   ;BtchBookg           ;Option        ;CaptionML=[DEU=Sammler;
+                                                              ENU=Batch Booking];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 19  ;   ;EndToEndIdOption    ;Option        ;CaptionML=[DEU=EndToEndId;
+                                                              ENU=EndToEndId];
+                                                   OptionCaptionML=[DEU=" ,Eindeutig,Nicht ausgeben,NOTPROVIDED";
+                                                                    ENU=" ,Unique,None,NOTPROVIDED"];
+                                                   OptionString=Default,Unique,None,Notprovided }
+    { 20  ;   ;SEPA Due in Pmt. File;Option       ;CaptionML=[DEU=SEPA Fristen in Zahlungsdatei;
+                                                              ENU=SEPA Due in Pmt. File];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 21  ;   ;SepaFilePerBatch    ;Option        ;CaptionML=[DEU=Eine Datei pro Ausführungsdatum;
+                                                              ENU=Separate File per Batch];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 22  ;   ;Transfer Postal Address;Option     ;CaptionML=[DEU=Postanschrift übertragen;
+                                                              ENU=Transfer Postal Address];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 23  ;   ;Clearing Sender ID  ;Code50        ;CaptionML=[DEU=Clearing Absender ID;
+                                                              ENU=Clearing Sender ID] }
+    { 24  ;   ;Clearing Means of Ident.;Option    ;CaptionML=[DEU=Clearing: Mittel zur Identifikation;
+                                                              ENU=Clearing: Means of Identification];
+                                                   OptionCaptionML=[DEU=" ,Nur Name,Nur Sender-ID,Name und Sender-ID";
+                                                                    ENU=" ,Name only,Sender ID only,Name and Sender ID"];
+                                                   OptionString=[ ,Name only,Sender ID only,Name and Sender ID] }
+    { 25  ;   ;Exp. Curr. Code Orig. Bank Acc;Option;
+                                                   CaptionML=[DEU=Währungscode des ausführenden Bankkontos exportieren;
+                                                              ENU=Export Currency Code of Originator Bank Account];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 26  ;   ;Creation Time No Fract. Sec.;Option;CaptionML=[DEU=Bei Dateierstellungszeit Sekundenbruchteile entfernen;
+                                                              ENU=Remove fractions of second in file creation time];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 27  ;   ;No Postal Address for InitgPty;Option;
+                                                   CaptionML=[DEU=Keine InitgPty Adresse übertragen;
+                                                              ENU=No Postal Address for InitgPty];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 28  ;   ;Segment 52A         ;Option        ;CaptionML=[DEU=Segment 52A;
+                                                              ENU=Segment 52A];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 29  ;   ;Segment 77B         ;Option        ;CaptionML=[DEU=Segment 77B;
+                                                              ENU=Segment 77B];
+                                                   OptionCaptionML=[DEU=" ,Abw. Verwendungszweck";
+                                                                    ENU=" ,Alt. Reason Row"];
+                                                   OptionString=[ ,Alt. Reason Row] }
+    { 30  ;   ;MT: one physical file per Head;Option;
+                                                   OnValidate=BEGIN
+                                                                IF NOT ("Payment Type Code" IN [PmtTools.GetMT101,PmtTools.GetMT103,PmtTools.GetMT104]) THEN
+                                                                  ERROR(InvalidPmtType,STRSUBSTNO('%1|%2|%3',PmtTools.GetMT101,PmtTools.GetMT103,PmtTools.GetMT104));
+                                                              END;
+
+                                                   CaptionML=[DEU=MT Format: eine physikalische Datei pro Zlg. Kopf;
+                                                              ENU=MT Formats: one physical file per Pmt. Head];
+                                                   OptionCaptionML=[DEU=" ,Ja";
+                                                                    ENU=" ,Yes"];
+                                                   OptionString=[ ,Yes] }
+    { 31  ;   ;MT: use line nos. in address;Option;OnValidate=BEGIN
+                                                                IF NOT ("Payment Type Code" IN [PmtTools.GetMT101,PmtTools.GetMT103,PmtTools.GetMT104]) THEN
+                                                                  ERROR(InvalidPmtType,STRSUBSTNO('%1|%2|%3',PmtTools.GetMT101,PmtTools.GetMT103,PmtTools.GetMT104));
+                                                              END;
+
+                                                   CaptionML=[DEU=MT Format: In Adressfeldern Zeilennr. verwenden;
+                                                              ENU=MT Formats: use line nos. in address];
+                                                   OptionCaptionML=[DEU=" ,Ja";
+                                                                    ENU=" ,Yes"];
+                                                   OptionString=[ ,Yes] }
+    { 32  ;   ;Transfer Customer Reference;Option ;CaptionML=[DEU=Kundendaten übertragen;
+                                                              ENU=Transfer Customer Reference];
+                                                   OptionCaptionML=[DEU=" ,Ja,Nein";
+                                                                    ENU=" ,Yes,No"];
+                                                   OptionString=[ ,Yes,No] }
+    { 33  ;   ;Format Customer Reference;Option   ;CaptionML=[DEU=Format Kundendaten;
+                                                              ENU=Format Customer Reference];
+                                                   OptionCaptionML=[DEU=" ,Nur CdtrRefInf,Ref und TP";
+                                                                    ENU=" ,CdtrRefInf only,Ref and TP"];
+                                                   OptionString=[ ,CdtrRefInf only,Ref and TP] }
+    { 35  ;   ;InitgPty: Placement ID/Address;Option;
+                                                   CaptionML=[DEU=InitgPty: Platzierung ID/Adresse;
+                                                              ENU=InitgPty: Placement ID/Address];
+                                                   OptionCaptionML=[DEU=" ,ID+Adresse,Adresse+ID";
+                                                                    ENU=" ,ID+Address,Address+ID"];
+                                                   OptionString=[ ,ID+Addr,Addr+ID] }
+    { 36  ;   ;Amendment SMNDA Tag ;Option        ;CaptionML=[DEU=Amendment SMNDA Tag;
+                                                              ENU=Amendment SMNDA Tag];
+                                                   OptionCaptionML=[DEU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)";
+                                                                    ENU=" ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)"];
+                                                   OptionString=[ ,SEPA 2.7 (2013),SEPA 2.6 (2012),SEPA 3.0 (2016)] }
+  }
+  KEYS
+  {
+    {    ;Bank Account No.,Payment Type Code,Country/Region Code;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      Text001@5157802 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.001.003.03""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.001.003.03"""';
+      Text002@5157803 : TextConst 'DEU="""http://www.w3.org/2001/XMLSchema-instance""";ENU="""http://www.w3.org/2001/XMLSchemainstance"""';
+      Text003@5157804 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.001.003.03 pain.001.003.03.xsd""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.001.003.03 pain.001.003.03.xsd"""';
+      Text004@5157805 : TextConst 'DEU="Vorgabe: ";ENU="Default: "';
+      PmtTools@5157806 : Codeunit 5157892;
+      Text005@5157807 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.008.003.02""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.008.003.02"""';
+      Text006@5157808 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.008.003.02 pain.008.003.02.xsd""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.008.003.02 pain.008.003.02.xsd"""';
+      Text007@5157814 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.001.001.03""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.001.001.03"""';
+      Text008@5157810 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.008.001.02""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.008.001.02"""';
+      Text009@5157809 : TextConst 'DEU=<leer>;ENU=<none>';
+      AZVClearing@5157813 : Codeunit 5157894;
+      EUE@5157812 : Text[30];
+      Text011@5157818 : TextConst 'DEU=Beim Bankkonto ist keine gülitge IBAN eingetragen.;ENU=Bank Account has no valid IBAN.';
+      OPplusLicenseInfo@5157815 : Codeunit 5158000;
+      InvalidPmtType@5157816 : TextConst 'DEU=Ein Eintrag ist nur für Zahlungsart %1 möglich.;ENU=A value in this field is only allowed for Payment Type Code %1.';
+      Text012@5157819 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.008.001.02 pain.008.001.02.xsd""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.008.001.02 pain.008.001.02.xsd"""';
+      Text013@5157820 : TextConst 'DEU="""urn:iso:std:iso:20022:tech:xsd:pain.001.001.03 pain.001.001.03.xsd""";ENU="""urn:iso:std:iso:20022:tech:xsd:pain.001.001.03 pain.001.001.03.xsd"""';
+
+    PROCEDURE OnDocumentAssist@5157802();
+    BEGIN
+      // gbedv AZV ------------------------------------------------- BEGIN
+      IF OPplusLicenseInfo.IsDTAZV THEN
+        IF "Payment Type Code" = AZVClearing.GetAZVEUR THEN
+          EUE := AZVClearing.GetAZVEUR;
+      // gbedv AZV ------------------------------------------------- END
+
+      // gbedv ISO
+      IF "Payment Type Code" IN [PmtTools.GetSepa,EUE,PmtTools.GetSepaUrgent,PmtTools.GetISOPMT] THEN BEGIN
+      // gbedv ISO
+        IF "Country/Region Code" IN ['D','DE',''] THEN
+          MESSAGE(Text004 + Text001)
+        ELSE
+          MESSAGE(Text004 + Text007);
+      END
+
+      ELSE IF "Payment Type Code" IN [PmtTools.GetSepaDD,PmtTools.GetSepaB2B,PmtTools.GetSepaCor1] THEN BEGIN
+        IF "Country/Region Code" IN ['D','DE',''] THEN
+          MESSAGE(Text004 + Text005)
+        ELSE
+          MESSAGE(Text004 + Text008);
+      END;
+    END;
+
+    PROCEDURE OnXSIAssist@5157803();
+    BEGIN
+      MESSAGE(Text004 + Text002);
+    END;
+
+    PROCEDURE ONLocationAssist@5157804();
+    BEGIN
+      // gbedv AZV ------------------------------------------------- BEGIN
+      IF OPplusLicenseInfo.IsDTAZV THEN
+        IF "Payment Type Code" = AZVClearing.GetAZVEUR THEN
+          EUE := AZVClearing.GetAZVEUR;
+      // gbedv AZV ------------------------------------------------- END
+
+      // gbedv ISO -
+      IF "Payment Type Code" IN [PmtTools.GetSepa,PmtTools.GetSepaUrgent,EUE,PmtTools.GetISOPMT] THEN BEGIN
+      // gbedv ISO -
+        IF "Country/Region Code" IN ['D','DE',''] THEN
+          MESSAGE(Text004 + Text013)
+        ELSE
+          MESSAGE(Text004 + Text009);
+      END
+
+      ELSE IF "Payment Type Code" IN [PmtTools.GetSepaDD,PmtTools.GetSepaB2B,PmtTools.GetSepaCor1] THEN BEGIN
+        IF "Country/Region Code" IN ['D','DE',''] THEN
+           MESSAGE(Text004 + Text012)
+
+        ELSE
+          MESSAGE(Text004 + Text009);
+      END;
+    END;
+
+    PROCEDURE ProofText@5157806(Text@5157803 : Text[128]) : Text[128];
+    BEGIN
+      IF Text <> '' THEN BEGIN
+        IF COPYSTR(Text,1,1) <> '"' THEN
+          Text := '"' + Text;
+        IF COPYSTR(Text,STRLEN(Text),1) <> '"' THEN
+          Text := Text + '"';
+      END;
+      EXIT(Text);
+    END;
+
+    PROCEDURE SetDefault@5157805(Version@5157802 : Code[10]);
+    VAR
+      BankAccount@5157804 : Record 270;
+      Country@5157803 : Code[10];
+    BEGIN
+      BankAccount.GET("Bank Account No.");
+      Country := COPYSTR(BankAccount.IBAN,1,2);
+      IF STRLEN(Country) <> 2 THEN
+        ERROR(Text011);
+
+      // gbedv AZV ------------------------------------------------- BEGIN
+      IF OPplusLicenseInfo.IsDTAZV THEN
+        IF "Payment Type Code" = AZVClearing.GetAZVEUR THEN
+          EUE := AZVClearing.GetAZVEUR;
+      // gbedv AZV ------------------------------------------------- END
+
+      // SCT (SEPA Credit Transfer)
+      // gbedv ISO
+      IF "Payment Type Code" IN [PmtTools.GetSepa,PmtTools.GetSepaUrgent,EUE,PmtTools.GetISOPMT] THEN BEGIN
+      // gbedv ISO
+
+        // 2016: DE = Version 3.0
+        IF Version = '2016' THEN BEGIN
+          "SEPA Version SCT" := "SEPA Version SCT"::"SEPA 3.0 (2016)";
+          "SEPA Version SDD" := "SEPA Version SDD"::"SEPA 3.0 (2016)";
+          EndtoEndID := EndtoEndID::Unique;
+
+          IF Country = 'DE' THEN BEGIN
+            "Document xmlns" := Text007;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := Text013;
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::Default;
+          END ELSE BEGIN
+            "Document xmlns" := Text007;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '';
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+          END;
+        END;
+
+        // 2013: DE = Version 2.7
+        IF Version = '2013' THEN BEGIN
+          "SEPA Version SCT" := "SEPA Version SCT"::"SEPA 2.7 (2013)";
+          "SEPA Version SDD" := "SEPA Version SDD"::"SEPA 2.7 (2013)";
+          EndtoEndID := EndtoEndID::Unique;
+
+          IF Country = 'DE' THEN BEGIN
+            "Document xmlns" := Text001;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := Text003;
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::Default;
+          END ELSE BEGIN
+            "Document xmlns" := Text007;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '';
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+          END;
+        END;
+
+        // 2012: DE = Version 2.6
+        IF Version = '2012' THEN BEGIN
+          "SEPA Version SCT" := "SEPA Version SCT"::"SEPA 2.6 (2012)";
+          "SEPA Version SDD" := "SEPA Version SDD"::"SEPA 2.6 (2012)";
+          EndtoEndID := EndtoEndID::Unique;
+          "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+          IF Country = 'DE' THEN BEGIN
+            "Document xmlns" := '"urn:iso:std:iso:20022:tech:xsd:pain.001.002.03"';
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '"urn:iso:std:iso:20022:tech:xsd:pain.001.002.03 pain.001.002.03.xsd"';
+          END ELSE BEGIN
+            "Document xmlns" := Text007;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '';
+          END;
+
+        END;
+      END;
+
+      // SDD (SEPA Direct Debit)
+      IF "Payment Type Code" IN [PmtTools.GetSepaDD,PmtTools.GetSepaB2B,PmtTools.GetSepaCor1] THEN BEGIN
+
+        "SEPA Direct Debit Collection" := "SEPA Direct Debit Collection"::Yes;
+        EndtoEndID := EndtoEndID::Unique;
+
+        // 2016: DE = Version 3.0
+        IF Version = '2016' THEN BEGIN
+          "SEPA Version SCT" := "SEPA Version SCT"::"SEPA 3.0 (2016)";
+          "SEPA Version SDD" := "SEPA Version SDD"::"SEPA 3.0 (2016)";
+          "Amendment SMNDA Tag" := "Amendment SMNDA Tag"::"SEPA 3.0 (2016)";
+          IF Country = 'DE' THEN BEGIN
+            "Document xmlns" := Text008;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := Text012;
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::Default;
+          END ELSE BEGIN
+            "Document xmlns" := Text008;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '';
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+          END;
+        END;
+
+        // 2013: DE = Version 2.7
+        IF Version = '2013' THEN BEGIN
+          "SEPA Version SCT" := "SEPA Version SCT"::"SEPA 2.7 (2013)";
+          "SEPA Version SDD" := "SEPA Version SDD"::"SEPA 2.7 (2013)";
+          "Amendment SMNDA Tag" := "Amendment SMNDA Tag"::"SEPA 2.7 (2013)";
+
+          IF Country = 'DE' THEN BEGIN
+            "Document xmlns" := Text005;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := Text006;
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::Default;
+          END ELSE BEGIN
+            "Document xmlns" := Text008;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '';
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+          END;
+        END;
+
+        // 2012: DE = Version 2.6
+        IF Version = '2012' THEN BEGIN
+          "SEPA Version SCT" := "SEPA Version SCT"::"SEPA 2.6 (2012)";
+          "SEPA Version SDD" := "SEPA Version SDD"::"SEPA 2.6 (2012)";
+          "Amendment SMNDA Tag" := "Amendment SMNDA Tag"::"SEPA 2.6 (2012)";
+          IF Country = 'DE' THEN BEGIN
+            "Document xmlns" := '"urn:iso:std:iso:20022:tech:xsd:pain.008.002.02"';
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '"urn:iso:std:iso:20022:tech:xsd:pain.008.002.02 pain.008.002.02.xsd"';
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::Default;
+          END ELSE BEGIN
+            "Document xmlns" := Text008;
+            "xmlns:xsi" := Text002;
+            "xsi:schemaLocation" := '';
+            "SEPA Extd. Charset" := "SEPA Extd. Charset"::No;
+          END;
+        END;
+
+        "SWIFT Header" := 0;
+        "Segment 50H:" := 0;
+        "Format VIR 2000" := 0;
+      END;
+      IF "Payment Type Code" IN [PmtTools.GetMT101,PmtTools.GetMT103,PmtTools.GetMT104] THEN BEGIN
+        "Document xmlns" := '';
+        "xmlns:xsi" := '';
+        "xsi:schemaLocation" := '';
+        "SWIFT Header" := "SWIFT Header"::Yes;
+        "Segment 50H:" := "Segment 50H:"::"Bank Address";
+      END;
+
+      MODIFY;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.10.12   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

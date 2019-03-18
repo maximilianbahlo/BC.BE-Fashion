@@ -1,0 +1,34 @@
+﻿OBJECT Table 50504 Per. Set Rec. User SPID TEMP
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.02.15;
+    Time=16:53:55;
+    Version List=PSR.023;
+  }
+  PROPERTIES
+  {
+  }
+  FIELDS
+  {
+    { 1   ;   ;SPID                ;Integer        }
+    { 2   ;   ;User                ;Code30         }
+    { 3   ;   ;From RowNo          ;Integer        }
+    { 4   ;   ;Command             ;Text30         }
+    { 5   ;   ;DatabaseID          ;Integer        }
+  }
+  KEYS
+  {
+    {    ;SPID                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

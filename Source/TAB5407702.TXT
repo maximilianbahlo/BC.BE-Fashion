@@ -1,0 +1,179 @@
+﻿OBJECT Table 5407702 GLN Participants
+{
+  OBJECT-PROPERTIES
+  {
+    Date=21.08.16;
+    Time=12:00:00;
+    Version List=FN9.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               ERROR('Verboten!');
+             END;
+
+    CaptionML=[DEU=GLN Teilnehmer;
+               ENU=GLN Participants];
+    LookupPageID=Page5407753;
+    DrillDownPageID=Page5407753;
+  }
+  FIELDS
+  {
+    { 1   ;   ;GLN                 ;Text13        ;TableRelation=GLN.GLN;
+                                                   CaptionML=[DEU=GLN;
+                                                              ENU=GLN;
+                                                              ESP=GLN;
+                                                              FRA=GLN;
+                                                              HUN=GLN;
+                                                              ITA=GLN;
+                                                              NLD=GLN];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeile Nr.;
+                                                              ENU=Line No.;
+                                                              ESP=Núm. línea;
+                                                              FRA=nº de ligne;
+                                                              HUN=Sor sz.;
+                                                              ITA=Riga num.;
+                                                              NLD=Regel nr.] }
+    { 5   ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
+                                                              ENU=Source Type;
+                                                              ESP=Tipo procedencia mov.;
+                                                              FRA=Type origine;
+                                                              HUN=Származási fajta;
+                                                              ITA=Tipo origine;
+                                                              NLD=Bronsoort];
+                                                   OptionCaptionML=[DEU=Kreditor,Debitor,Lagerort,Lief. an Adresse,,Eigene ILN;
+                                                                    ENU=Vendor,Customer,Location,Ship-to Address,,Own ILN;
+                                                                    ESP=Acreedor,deudor,lugar de almacenamiento,entrega a dirección,,ILN propio;
+                                                                    FRA=créancier,débiteur,site,livraison à adresse,,propre ILN;
+                                                                    HUN=Szállító,Vev⌡,Raktárhely,Száll. címre,,Saját ILN;
+                                                                    ITA=Fornitore,cliente,magazzino,consegnare all'indirizzo,,ILN proprio;
+                                                                    NLD=Crediteur,Debiteur,Opslagplaats,Lever. naar adres,,Eigen ILN];
+                                                   OptionString=Vendor,Customer,Location,Ship-to Address,,Own ILN;
+                                                   Description=BEDAV BL 27.05.2016 keine EDI Adresse mehr }
+    { 6   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Vendor)) Vendor
+                                                                 ELSE IF (Source Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Source Type=CONST(Location)) Location
+                                                                 ELSE IF (Source Type=CONST(Ship-to Address)) Customer;
+                                                   OnValidate=VAR
+                                                                Vendor_LT@5079204 : Record 23;
+                                                                Customer_LT@5079203 : Record 18;
+                                                                Location_LT@5079202 : Record 14;
+                                                              BEGIN
+                                                                IF "Source Type" = "Source Type"::"Own ILN" THEN
+                                                                  TESTFIELD("Source No.",'');
+
+                                                                IF "Source No." <> '' THEN BEGIN
+                                                                  CASE "Source Type" OF
+                                                                    "Source Type"::Vendor: BEGIN
+                                                                      Vendor_LT.GET("Source No.");
+                                                                      "Source Name" := Vendor_LT.Name;
+                                                                      "Source Name 2" := Vendor_LT."Name 2";
+                                                                    END;
+                                                                    "Source Type"::Customer: BEGIN
+                                                                      Customer_LT.GET("Source No.");
+                                                                      "Source Name" := Customer_LT.Name;
+                                                                      "Source Name 2" := Customer_LT."Name 2";
+                                                                    END;
+                                                                    "Source Type"::Location: BEGIN
+                                                                      Location_LT.GET("Source No.");
+                                                                      "Source Name" := Location_LT.Name;
+                                                                      "Source Name 2" := Location_LT."Name 2";
+
+                                                                    END;
+                                                                  END;
+                                                                END ELSE BEGIN
+                                                                  "Source Name" := '';
+                                                                  "Source Name 2" := '';
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsnr.;
+                                                              ENU=Souce No.;
+                                                              ESP=Cód. procedencia mov.;
+                                                              FRA=N° origine;
+                                                              HUN=Származási sz.;
+                                                              ITA=Nr. origine;
+                                                              NLD=Bronnr.] }
+    { 7   ;   ;Source No. 2        ;Code10        ;TableRelation=IF (Source Type=CONST(Ship-to Address)) "Ship-to Address".Code WHERE (Customer No.=FIELD(Source No.));
+                                                   OnValidate=VAR
+                                                                ShipToAdress_LT@71500 : Record 222;
+                                                              BEGIN
+                                                                IF "Source No. 2" <> '' THEN BEGIN
+                                                                  TESTFIELD("Source Type","Source Type"::"Ship-to Address");
+
+                                                                  ShipToAdress_LT.GET("Source No.","Source No. 2");
+                                                                  "Source Name" := ShipToAdress_LT.Name;
+                                                                  "Source Name 2" := ShipToAdress_LT."Name 2";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Herkunftsnr. 2;
+                                                              ENU=Source No. 2;
+                                                              ESP=Núm. origen 2;
+                                                              FRA=nº d'origine 2;
+                                                              HUN=Származási sz. 2;
+                                                              ITA=Num. origine 2;
+                                                              NLD=Herkomstnr. 2] }
+    { 20  ;   ;Source Name         ;Text50        ;CaptionML=[DEU=Teilnehmername;
+                                                              ENU=Participant Name;
+                                                              ESP=Nombre participante;
+                                                              FRA=nom participant;
+                                                              HUN=Résztvev⌡ név;
+                                                              ITA=Nome partecipante;
+                                                              NLD=Deelnemersnaam];
+                                                   Editable=No }
+    { 21  ;   ;Source Name 2       ;Text50        ;CaptionML=[DEU=Teilnehmername 2;
+                                                              ENU=Participant Name 2;
+                                                              ESP=Nombre de participante 2;
+                                                              FRA=nom participant 2;
+                                                              HUN=Résztvev⌡ név 2;
+                                                              ITA=Nome partecipante 2;
+                                                              NLD=Deelnemersnaam 2];
+                                                   Editable=No }
+    { 100 ;   ;Blocked For Export  ;Boolean       ;CaptionML=[DEU=Gesperrt für Export;
+                                                              ENU=Blocked for Export;
+                                                              ESP=Bloqueado para exportación;
+                                                              FRA=bloqué pour export;
+                                                              HUN=Exportra zárolva;
+                                                              ITA=Bloccato per export;
+                                                              NLD=Geblokkeerd voor export] }
+    { 101 ;   ;Attached to Company ;Text30        ;TableRelation=Company.Name;
+                                                   OnValidate=VAR
+                                                                Company_LT@1119402002 : Record 2000000006;
+                                                                ItemLedgerEntry_LT@1119402000 : Record 32;
+                                                                Text001_L@1119402001 : TextConst 'ENU=Update not allowed. Entries are existing for this location!;DES=Änderung nicht möglich, da bereits Buchungen für diesen Lagerort vorhanden sind!';
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Gehört zu Mandant;
+                                                              ENU=Attached to Company;
+                                                              ESP=Pertenece a cliente;
+                                                              FRA=appartient au client;
+                                                              HUN=Megbízóhoz tartozik;
+                                                              ITA=Appartiene alla società;
+                                                              NLD=Behoort tot mandant] }
+    { 102 ;   ;Parameter 1         ;Code10        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 103 ;   ;Parameter 2         ;Code10        ;CaptionML=[DEU=Marke Beschreibung;
+                                                              FRA=Brand Description] }
+  }
+  KEYS
+  {
+    {    ;GLN,Line No.                            ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV BL 27.05.2016 : keine EDI Adresse mehr in Source Type
+    }
+    END.
+  }
+}
+

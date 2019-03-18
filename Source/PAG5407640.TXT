@@ -1,0 +1,158 @@
+﻿OBJECT Page 5407640 Master Data Role Center
+{
+  OBJECT-PROPERTIES
+  {
+    Date=27.01.16;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.6;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenrollencenter;
+               ENU=Master Data Role Center];
+    PageType=RoleCenter;
+    PromotedActionCategoriesML=[DEU=,,,Einrichtung,Sichtbarkeitsmatrix,Export/Import;
+                                ENU=,,,Setup,Visibility Matrix,Export/Import];
+    ActionList=ACTIONS
+    {
+      { 5407642 ;    ;ActionContainer;
+                      CaptionML=[DEU=Einstellungen;
+                                 ENU=Setup];
+                      ActionContainerType=ActionItems }
+      { 5407641 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Installation;
+                                 ENU=Installation] }
+      { 1117300002;2 ;Action    ;
+                      CaptionML=[DEU=SQL-Installation;
+                                 ENU=SQL Installation];
+                      RunObject=Page 5407647;
+                      Image=Components;
+                      PromotedCategory=Category4;
+                      RunPageMode=View }
+      { 5407640 ;2   ;Action    ;
+                      Name=Master Data Setup;
+                      CaptionML=[DEU=Stammdateneinrichtung;
+                                 ENU=Master Data Setup];
+                      RunObject=Page 5407624;
+                      Image=Setup;
+                      PromotedCategory=Category4 }
+      { 1117300003;2 ;Action    ;
+                      CaptionML=[DEU=Triggerkontrolle;
+                                 ENU=Trigger Control];
+                      RunObject=Page 5407639;
+                      Image=Completed;
+                      PromotedCategory=Category4 }
+      { 1117300007;1 ;ActionGroup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup] }
+      { 5407639 ;2   ;Action    ;
+                      Name=Master Data Databases;
+                      CaptionML=[DEU=Stammdatendatenbanken;
+                                 ENU=Master Data Databases];
+                      RunObject=Page 5407636;
+                      Image=Database;
+                      PromotedCategory=Category4 }
+      { 5407638 ;2   ;Action    ;
+                      Name=Master Data Companies;
+                      CaptionML=[DEU=Stammdatenmandanten;
+                                 ENU=Master Data Companies];
+                      RunObject=Page 5407637;
+                      Image=Company;
+                      PromotedCategory=Category4 }
+      { 1117300001;2 ;Action    ;
+                      CaptionML=[DEU=Relationen;
+                                 ENU=Relations];
+                      RunObject=Page 5407627;
+                      Image=Relationship;
+                      PromotedCategory=Category4 }
+      { 1117300004;2 ;Action    ;
+                      CaptionML=[DEU=Ausnahmen;
+                                 ENU=Exclusions];
+                      RunObject=Page 5407631;
+                      Image=VATExemptionEntries;
+                      PromotedCategory=Category4 }
+      { 1117300005;2 ;Action    ;
+                      CaptionML=[DEU=Abhängigkeiten;
+                                 ENU=Dependencies];
+                      RunObject=Page 5407629;
+                      Image=Relationship;
+                      PromotedCategory=Category4 }
+      { 1117300006;2 ;Action    ;
+                      CaptionML=[DEU=Ersetzungen;
+                                 ENU=Substitutions];
+                      RunObject=Page 5407635;
+                      Image=Change;
+                      PromotedCategory=Category4 }
+      { 5407636 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Sichtbarkeitsmatrix;
+                                 ENU=Visibility Matrix] }
+      { 5407637 ;2   ;Action    ;
+                      Name=Master Data Visibility Setup;
+                      CaptionML=[DEU=Stammdatensichtbarkeitseinrichtung;
+                                 ENU=Master Data Visibility Setup];
+                      RunObject=Page 5407620;
+                      Image=ServiceSetup;
+                      PromotedCategory=Category5 }
+      { 5407627 ;2   ;Action    ;
+                      Name=Company Visibility Control;
+                      CaptionML=[DEU=Sichtbarkeit-Mandantenvorgaben;
+                                 ENU=Master Data Visibility Control];
+                      RunObject=Page 5407634;
+                      Image=CompanyInformation;
+                      PromotedCategory=Category5 }
+      { 5407635 ;2   ;Action    ;
+                      Name=Visibility Matrix Selection;
+                      CaptionML=[DEU=Stammdatensichtbarkeitsmatrix;
+                                 ENU=Master Data Visibility Matrix];
+                      RunObject=Page 5407633;
+                      Image=ShowMatrix;
+                      PromotedCategory=Category5 }
+      { 5407634 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Import/Export;
+                                 ENU=Import/Export] }
+      { 5407633 ;2   ;Action    ;
+                      Name=Master Data Import/Export;
+                      CaptionML=[DEU=Stammdaten Import/Export;
+                                 ENG=Master Data Import/Export];
+                      RunObject=XMLport 5407620;
+                      Image=ImportExport;
+                      PromotedCategory=Category6 }
+      { 5407632 ;    ;ActionContainer;
+                      ActionContainerType=HomeItems }
+      { 1117300000;1 ;Action    ;
+                      CaptionML=[DEU=Triggerkontrolle;
+                                 ENU=Trigger Control];
+                      RunObject=Page 5407639 }
+    }
+  }
+  CONTROLS
+  {
+    { 5407625;0;Container ;
+                ContainerType=RoleCenterArea }
+
+    { 5407624;1;Group      }
+
+    { 5407623;2;Part      ;
+                PagePartID=Page5407641;
+                PartType=Page }
+
+    { 5407622;1;Group      }
+
+    { 5407621;2;Part      ;
+                PartType=System;
+                SystemPartID=MyNotes }
+
+    { 5407620;2;Part      ;
+                Visible=false;
+                PartType=System;
+                SystemPartID=Outlook }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

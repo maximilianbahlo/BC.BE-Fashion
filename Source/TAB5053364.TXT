@@ -1,0 +1,93 @@
+﻿OBJECT Table 5053364 Collective Sale Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sammelkaufzeile;
+               ENU=Colective Sale Line;
+               ESP=fila de bloques de compra;
+               FRA=Bloquer la ligne d'achat;
+               ITA=fila di acquisto Block;
+               DES=Sammelkaufzeile;
+               DEA=Sammelkaufzeile];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Collective Sale Header" }
+    { 2   ;   ;Line No.            ;Integer        }
+    { 3   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.;
+                                                              ESP=Nº elemento;
+                                                              FRA=Nº article;
+                                                              ITA=Num. articolo;
+                                                              DES=Artikelnr.;
+                                                              DEA=Artikelnr.] }
+    { 4   ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variante;
+                                                              ENU=Variant Code;
+                                                              ESP=Alternativa;
+                                                              FRA=Variante;
+                                                              ITA=Alternativa;
+                                                              DES=Variante;
+                                                              DEA=Variante] }
+    { 5   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity;
+                                                              ESP=Cantidad;
+                                                              FRA=Quantité;
+                                                              ITA=Quantità;
+                                                              DES=Menge;
+                                                              DEA=Menge];
+                                                   DecimalPlaces=0:5 }
+    { 6   ;   ;Salesperson Code    ;Code10        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Verkäufer Code;
+                                                              ENU=Salesperson Code;
+                                                              ESP=clave del comerciante;
+                                                              FRA=Merchant Key;
+                                                              ITA=chiave commerciante;
+                                                              DES=Verkäufer Code;
+                                                              DEA=Verkäufer Code] }
+    { 7   ;   ;GTIN/EAN            ;Code35        ;TableRelation=EAN;
+                                                   CaptionML=[DEU=GTIN/EAN;
+                                                              ENU=GTIN/EAN;
+                                                              ESP=GTIN/EAN;
+                                                              FRA=GTIN/EAN;
+                                                              ITA=GTIN/EAN;
+                                                              DES=GTIN/EAN;
+                                                              DEA=GTIN/EAN] }
+    { 8   ;   ;EPC                 ;Code35        ;CaptionML=[DEU=EPC;
+                                                              ENU=EPC;
+                                                              ESP=EPC;
+                                                              FRA=EPC;
+                                                              ITA=EPC;
+                                                              DES=EPC;
+                                                              DEA=EPC] }
+    { 9   ;   ;Package             ;Code10        ;CaptionML=[DEU=Verpackung;
+                                                              ENU=Package;
+                                                              ESP=embalaje;
+                                                              FRA=conditionnement;
+                                                              ITA=imballaggio;
+                                                              DES=Verpackung;
+                                                              DEA=Verpackung] }
+  }
+  KEYS
+  {
+    {    ;Document No.,Line No.                   ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

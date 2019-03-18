@@ -1,0 +1,80 @@
+﻿OBJECT Table 5079287 Stockt. Shelf Protocol Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               StocktakingAreaHeader_GT.GET("Document No.");
+             END;
+
+    OnDelete=BEGIN
+               StocktakingAreaEntries_GT.RESET;
+               StocktakingAreaEntries_GT.SETCURRENTKEY("Document No.","Shelf/Bin No.");
+               StocktakingAreaEntries_GT.SETRANGE("Document No.","Document No.");
+               StocktakingAreaEntries_GT.SETRANGE("Shelf/Bin No.","Shelf/Bin No.");
+               IF StocktakingAreaEntries_GT.FIND('-') THEN
+                 StocktakingAreaEntries_GT.DELETEALL;
+             END;
+
+    CaptionML=[DEU=Inventur Fachprotokollzeile;
+               ENU=Stockt. Shelf Protocol Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document No.        ;Code20        ;TableRelation="Stockt. Shelf Protocol Header".No.;
+                                                   CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 2   ;   ;Shelf/Bin No.       ;Code10        ;CaptionML=[DEU=Regalnr.;
+                                                              ENU=Shelf/Bin No.] }
+    { 11  ;   ;Quantity            ;Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Shelf Protocol Entry".Quantity WHERE (Document No.=FIELD(Document No.),
+                                                                                                                  Shelf/Bin No.=FIELD(Shelf/Bin No.)));
+                                                   CaptionML=[DEU=Menge;
+                                                              ENU=Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+    { 12  ;   ;Entries             ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Stockt. Shelf Protocol Entry" WHERE (Document No.=FIELD(Document No.),
+                                                                                                           Shelf/Bin No.=FIELD(Shelf/Bin No.)));
+                                                   CaptionML=[DEU=Posten;
+                                                              ENU=Entries];
+                                                   Editable=No }
+    { 13  ;   ;Entries (incorrect) ;Integer       ;FieldClass=FlowField;
+                                                   CalcFormula=Count("Stockt. Shelf Protocol Entry" WHERE (Document No.=FIELD(Document No.),
+                                                                                                           Shelf/Bin No.=FIELD(Shelf/Bin No.),
+                                                                                                           Unknown Barcode=FILTER(<>'')));
+                                                   CaptionML=[DEU=Posten (fehlerhaft);
+                                                              ENU=Entries (incorrect)];
+                                                   Editable=No }
+    { 14  ;   ;Quantity (incorrect);Decimal       ;FieldClass=FlowField;
+                                                   CalcFormula=Sum("Stockt. Shelf Protocol Entry".Quantity WHERE (Document No.=FIELD(Document No.),
+                                                                                                                  Shelf/Bin No.=FIELD(Shelf/Bin No.),
+                                                                                                                  Unknown Barcode=FILTER(<>'')));
+                                                   CaptionML=[DEU=Menge (fehlerhaft);
+                                                              ENU=Quantity (incorrect)];
+                                                   DecimalPlaces=0:5;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Document No.,Shelf/Bin No.              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      StocktakingAreaHeader_GT@1117300000 : Record 5079285;
+      StocktakingAreaEntries_GT@1117300001 : Record 5079286;
+
+    BEGIN
+    END.
+  }
+}
+

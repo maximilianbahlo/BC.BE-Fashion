@@ -1,0 +1,175 @@
+﻿OBJECT Table 5138634 Planning Entry (DWH)
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.02.16;
+    Time=12:00:00;
+    Version List=FN9.01,PL5;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Planungsposten (DWH);
+               ENU=Planning Entry (DWH)];
+    LookupPageID=Page5138633;
+    DrillDownPageID=Page5138633;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 3   ;   ;Division            ;Code10        ;TableRelation=Division;
+                                                   CaptionML=[DEU=Abteilung;
+                                                              ENU=Division] }
+    { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 6   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   CaptionML=[DEU=Lagerortcode;
+                                                              ENU=Location Code] }
+    { 7   ;   ;Size                ;Code10        ;TableRelation="Sizes Total";
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 8   ;   ;Main Waregroup      ;Code10        ;TableRelation="Main Waregroup";
+                                                   CaptionML=[DEU=Hauptwarengruppe;
+                                                              ENU=Main Waregroup] }
+    { 9   ;   ;Customer No.        ;Code20        ;TableRelation=Customer;
+                                                   CaptionML=[DEU=Debitor Nr.;
+                                                              ENU=Customer No.] }
+    { 10  ;   ;Country Code        ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Ländercode;
+                                                              ENU=Country Code] }
+    { 11  ;   ;Vendor No.          ;Code20        ;TableRelation=Vendor;
+                                                   CaptionML=[DEU=Kreditor Nr.;
+                                                              ENU=Vendor No.] }
+    { 12  ;   ;Brand               ;Text30        ;TableRelation=Brand;
+                                                   CaptionML=[DEU=Marke;
+                                                              ENU=Brand] }
+    { 13  ;   ;Location Group      ;Code10        ;TableRelation="Location Group";
+                                                   CaptionML=[DEU=Lagerortgruppe;
+                                                              ENU=Location Group] }
+    { 14  ;   ;Price Class         ;Code10        ;TableRelation="Price Classes".Code;
+                                                   CaptionML=[DEU=Preislage;
+                                                              ENU=Price Class] }
+    { 15  ;   ;Financial Year      ;Code10        ;TableRelation="Financial Year";
+                                                   OnValidate=VAR
+                                                                FinancialYear_LT@1117300000 : Record 5138636;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Geschäftsjahr;
+                                                              ENU=Financial Year] }
+    { 16  ;   ;Season              ;Code10        ;TableRelation=Season;
+                                                   CaptionML=[DEU=Saison;
+                                                              ENU=Season] }
+    { 18  ;   ;Agent               ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Vertreter;
+                                                              ENU=Agent] }
+    { 19  ;   ;Item Category       ;Code10        ;TableRelation="Item Category";
+                                                   CaptionML=[DEU=Artikelkategorie;
+                                                              ENU=Item Category] }
+    { 22  ;   ;Price Range         ;Code10        ;TableRelation="Price Classes";
+                                                   CaptionML=[DEU=Preisbereich;
+                                                              ENU=Price Range] }
+    { 24  ;   ;Fashion Grade       ;Code10        ;CaptionML=[DEU=Modegrad;
+                                                              ENU=Fashion Grade] }
+    { 101 ;   ;Planning Document No.;Code20       ;TableRelation="Planning Document";
+                                                   CaptionML=[DEU=Planungsbelegnummer;
+                                                              ENU=Planning Document No.] }
+    { 102 ;   ;Planning Type       ;Code10        ;TableRelation="Planning Type";
+                                                   CaptionML=[DEU=Planungsart;
+                                                              ENU=Planning Type];
+                                                   Description=BEDAV ASH 151230 }
+    { 201 ;   ;FDim1               ;Code20         }
+    { 202 ;   ;FDim2               ;Code20         }
+    { 203 ;   ;FDim3               ;Code20         }
+    { 204 ;   ;FDim4               ;Code20         }
+    { 205 ;   ;FDim5               ;Code20         }
+    { 206 ;   ;FDim6               ;Code20         }
+    { 207 ;   ;FDim7               ;Code20         }
+    { 208 ;   ;FDim8               ;Code20         }
+    { 209 ;   ;FDim9               ;Code20         }
+    { 210 ;   ;FDim10              ;Code20         }
+    { 2010;   ;Plan Sales Amount   ;Decimal       ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Plan VK Umsatz;
+                                                              ENU=Plan Sales Amount];
+                                                   DecimalPlaces=0:5 }
+    { 2011;   ;Plan Sales Amount Net;Decimal      ;CaptionML=[DEU=Plan VK Umsatz netto;
+                                                              ENU=Plan Sales Amount Net] }
+    { 2020;   ;Plan Sal. Am. Discount;Decimal     ;OnValidate=VAR
+                                                                UmsatzGesLoc@1000 : Decimal;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Plan VK Rabatt;
+                                                              ENU=Plan Sal. Am. Discount];
+                                                   DecimalPlaces=0:5 }
+    { 2021;   ;Plan Discount Net   ;Decimal       ;CaptionML=[DEU=Plan VK Rabatt netto;
+                                                              ENU=Plan Discount Net] }
+    { 2030;   ;Plan Sales Init. Inv.;Decimal      ;CaptionML=[DEU=Plan VK Anfangsbestand;
+                                                              ENU=Plan Sales Init. Inv.] }
+    { 2035;   ;Plan Sales Closing Inv.;Decimal    ;CaptionML=[DEU=Plan VK Endbestand;
+                                                              ENU=Plan Sales Closing Inv.] }
+    { 2040;   ;Plan Gross Sales Pr. Reduction;Decimal;
+                                                   CaptionML=[DEU=Plan VK Abschrift;
+                                                              ENU=Plan Gross Sales Pr. Reduction] }
+    { 2050;   ;Plan Sales Am. Purchase;Decimal    ;CaptionML=[DEU=Plan VK WE (Limit);
+                                                              ENU=Plan Sales Am. Purchase] }
+    { 2110;   ;Plan Qty. Sale      ;Decimal       ;CaptionML=[DEU=Plan Menge Umsatz;
+                                                              ENU=Plan Qty. Sale] }
+    { 2130;   ;Plan Qty. Init. Inv.;Decimal       ;CaptionML=[DEU=Plan Menge Anfangsbestand;
+                                                              ENU=Plan Qty. Init. Inv.] }
+    { 2135;   ;Plan Qty. Closing Inv.;Decimal     ;CaptionML=[DEU=Plan Menge Endbestand;
+                                                              ENU=Plan Qty. Closing Inv.] }
+    { 2150;   ;Plan Qty. Purchase  ;Decimal       ;CaptionML=[DEU=Plan Menge WE (Limit);
+                                                              ENU=Plan Qty. Purchase] }
+    { 2210;   ;Plan Cost of Sales  ;Decimal       ;CaptionML=[DEU=Plan EK Umsatz;
+                                                              ENU=Plan Cost of Sales] }
+    { 2230;   ;Plan Cost Init. Inv.;Decimal       ;CaptionML=[DEU=Plan EK Anfangsbestand;
+                                                              ENU=Plan Cost Init. Inv.] }
+    { 2235;   ;Plan Cost Closing Inv.;Decimal     ;CaptionML=[DEU=Plan EK Endbestand;
+                                                              ENU=Plan Cost Closing Inv.] }
+    { 2250;   ;Plan Cost Am. Purchase;Decimal     ;CaptionML=[DEU=Plan EK WE (Limit);
+                                                              ENU=Plan Cost Val. Purchase] }
+    { 2514;   ;Plan Purch. Limit 1 ;Decimal       ;CaptionML=[DEU=Plan EK Limit 1;
+                                                              ENU=Plan Purch. Limit 1] }
+    { 2515;   ;Plan Purch. Limit 2 ;Decimal       ;CaptionML=[DEU=Plan EK Limit 2;
+                                                              ENU=Plan Purch. Limit 2] }
+    { 2516;   ;Plan Purch. Limit 3 ;Decimal       ;CaptionML=[DEU=Plan EK Limit 3;
+                                                              ENU=Plan Purch. Limit 3] }
+    { 2517;   ;Plan Purch. Limit 4 ;Decimal       ;CaptionML=[DEU=Plan EK Limit 4;
+                                                              ENU=Plan Purch. Limit 4] }
+    { 2518;   ;Plan Purch. Limit 5 ;Decimal       ;CaptionML=[DEU=Plan EK Limit 5;
+                                                              ENU=Plan Purch. Limit 5] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;MaintainSIFTIndex=No;
+                                                   Clustered=Yes }
+    {    ;Season,Item Category,Main Waregroup,Division,Location Code,Brand,Posting Date;
+                                                   MaintainSIFTIndex=No }
+    {    ;Season,Item Category,Main Waregroup,Division,Location Code,Brand,Posting Date,Vendor No.;
+                                                   MaintainSIFTIndex=No }
+    {    ;Season,Item Category,Main Waregroup,Division,Location Code,Brand,Vendor No.,Posting Date;
+                                                   MaintainSIFTIndex=No }
+    {    ;Planning Document No.                   ;MaintainSIFTIndex=No }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV LINK 110330 : 3 separate Felder für Speicherung des Anfangsbestandes
+    }
+    END.
+  }
+}
+
