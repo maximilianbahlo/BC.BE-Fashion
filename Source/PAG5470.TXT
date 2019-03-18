@@ -1,0 +1,396 @@
+﻿OBJECT Page 5470 Item Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=items;
+               ENU=items];
+    SourceTable=Table27;
+    DelayedInsert=Yes;
+    PageType=API;
+    EntitySetName=items;
+    EntityName=item;
+    OnAfterGetRecord=BEGIN
+                       SetCalculatedFields;
+                     END;
+
+    OnNewRecord=BEGIN
+                  ClearCalculatedFields;
+                END;
+
+    OnInsertRecord=VAR
+                     GraphCollectionMgtItem@1002 : Codeunit 5470;
+                   BEGIN
+                     IF TempFieldSet.GET(DATABASE::Item,FIELDNO("Base Unit of Measure")) THEN
+                       IF BaseUnitOfMeasureJSONText = '' THEN
+                         BaseUnitOfMeasureJSONText := GraphCollectionMgtItem.ItemUnitOfMeasureToJSON(Rec,BaseUnitOfMeasureCode);
+
+                     GraphCollectionMgtItem.InsertItem(Rec,TempFieldSet,BaseUnitOfMeasureJSONText,ItemCategoryJSONText);
+
+                     SetCalculatedFields;
+                     EXIT(FALSE);
+                   END;
+
+    OnModifyRecord=VAR
+                     Item@1001 : Record 27;
+                     GraphCollectionMgtItem@1000 : Codeunit 5470;
+                   BEGIN
+                     IF TempFieldSet.GET(DATABASE::Item,FIELDNO("Base Unit of Measure")) THEN
+                       VALIDATE("Base Unit of Measure",BaseUnitOfMeasureCode);
+
+                     Item.SETRANGE(Id,Id);
+                     Item.FINDFIRST;
+
+                     GraphCollectionMgtItem.ProcessComplexTypes(
+                       Rec,
+                       BaseUnitOfMeasureJSONText,
+                       ItemCategoryJSONText
+                       );
+
+                     IF "No." = Item."No." THEN
+                       MODIFY(TRUE)
+                     ELSE BEGIN
+                       Item.TRANSFERFIELDS(Rec,FALSE);
+                       Item.RENAME("No.");
+                       TRANSFERFIELDS(Item,TRUE);
+                     END;
+
+                     SetCalculatedFields;
+
+                     EXIT(FALSE);
+                   END;
+
+    ODataKeyFields=Id;
+  }
+  CONTROLS
+  {
+    { 18  ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 17  ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 16  ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=Id;
+                           ENU=Id];
+                ApplicationArea=#All;
+                SourceExpr=Id }
+
+    { 15  ;2   ;Field     ;
+                Name=number;
+                CaptionML=[@@@={Locked};
+                           DEU=Number;
+                           ENU=Number];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 14  ;2   ;Field     ;
+                Name=displayName;
+                CaptionML=[@@@={Locked};
+                           DEU=DisplayName;
+                           ENU=DisplayName];
+                ToolTipML=[DEU=Gibt die Beschreibung für den Artikel an.;
+                           ENU=Specifies the Description for the Item.];
+                ApplicationArea=#All;
+                SourceExpr=Description;
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO(Description));
+                           END;
+                            }
+
+    { 11  ;2   ;Field     ;
+                Name=type;
+                CaptionML=[@@@={Locked};
+                           DEU=Type;
+                           ENU=Type];
+                ToolTipML=[DEU=Gibt die Art des Artikels an. Mögliche Werte sind "Bestand" und "Service".;
+                           ENU=Specifies the Type for the Item. Possible values are Inventory and Service.];
+                ApplicationArea=#All;
+                SourceExpr=Type;
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO(Type));
+                           END;
+                            }
+
+    { 4   ;2   ;Field     ;
+                Name=blocked;
+                CaptionML=[@@@={Locked};
+                           DEU=Blocked;
+                           ENU=Blocked];
+                ToolTipML=[DEU=Gibt an, ob der Artikel gesperrt ist.;
+                           ENU=Specifies whether the item is blocked.];
+                ApplicationArea=#All;
+                SourceExpr=Blocked;
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO(Blocked));
+                           END;
+                            }
+
+    { 1   ;2   ;Field     ;
+                Name=baseUnitOfMeasureId;
+                CaptionML=[@@@={Locked};
+                           DEU=BaseUnitOfMeasureId;
+                           ENU=BaseUnitOfMeasureId];
+                ApplicationArea=#All;
+                SourceExpr=BaseUnitOfMeasureId;
+                OnValidate=BEGIN
+                             IF BaseUnitOfMeasureId = BlankGUID THEN
+                               BaseUnitOfMeasureCode := ''
+                             ELSE BEGIN
+                               ValidateUnitOfMeasure.SETRANGE(Id,BaseUnitOfMeasureId);
+                               IF NOT ValidateUnitOfMeasure.FINDFIRST THEN
+                                 ERROR(UnitOfMeasureIdDoesNotMatchAUnitOfMeasureErr);
+
+                               BaseUnitOfMeasureCode := ValidateUnitOfMeasure.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Unit of Measure Id"));
+                             RegisterFieldSet(FIELDNO("Base Unit of Measure"));
+                           END;
+                            }
+
+    { 20  ;2   ;Field     ;
+                Name=baseUnitOfMeasure;
+                CaptionML=[@@@={Locked};
+                           DEU=BaseUnitOfMeasure;
+                           ENU=BaseUnitOfMeasure];
+                ToolTipML=[DEU=Gibt die Basismaßeinheit an.;
+                           ENU=Specifies the Base Unit of Measure.];
+                ApplicationArea=#All;
+                SourceExpr=BaseUnitOfMeasureJSONText;
+                OnValidate=VAR
+                             UnitOfMeasureFromJSON@1000 : Record 204;
+                           BEGIN
+                             RegisterFieldSet(FIELDNO("Unit of Measure Id"));
+                             RegisterFieldSet(FIELDNO("Base Unit of Measure"));
+
+                             IF BaseUnitOfMeasureJSONText = 'null' THEN
+                               EXIT;
+
+                             GraphCollectionMgtItem.ParseJSONToUnitOfMeasure(BaseUnitOfMeasureJSONText,UnitOfMeasureFromJSON);
+
+                             IF (ValidateUnitOfMeasure.Code <> '') AND
+                                (ValidateUnitOfMeasure.Code <> UnitOfMeasureFromJSON.Code)
+                             THEN
+                               ERROR(UnitOfMeasureValuesDontMatchErr);
+                           END;
+
+                ODataEDMType=ITEM-UOM }
+
+    { 6   ;2   ;Field     ;
+                Name=gtin;
+                CaptionML=[@@@={Locked};
+                           DEU=GTIN;
+                           ENU=GTIN];
+                ApplicationArea=#All;
+                SourceExpr=GTIN;
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO(GTIN));
+                           END;
+                            }
+
+    { 22  ;2   ;Field     ;
+                Name=itemCategory;
+                CaptionML=[@@@={Locked};
+                           DEU=ItemCategory;
+                           ENU=ItemCategory];
+                ToolTipML=[DEU=Gibt die Kategorie für den Artikel an.;
+                           ENU=Specifies the Category for the Item.];
+                ApplicationArea=#All;
+                SourceExpr=ItemCategoryJSONText;
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Item Category Code"));
+                           END;
+
+                ODataEDMType=ITEM-CATEGORY }
+
+    { 23  ;2   ;Field     ;
+                Name=inventory;
+                CaptionML=[@@@={Locked};
+                           DEU=Inventory;
+                           ENU=Inventory];
+                ToolTipML=[DEU=Gibt den Lagerbestand für den Artikel an.;
+                           ENU=Specifies the inventory for the item.];
+                ApplicationArea=#All;
+                SourceExpr=InventoryValue;
+                OnValidate=BEGIN
+                             VALIDATE(Inventory,InventoryValue);
+                             RegisterFieldSet(FIELDNO(Inventory));
+                           END;
+                            }
+
+    { 10  ;2   ;Field     ;
+                Name=unitPrice;
+                CaptionML=[@@@={Locked};
+                           DEU=UnitPrice;
+                           ENU=UnitPrice];
+                ApplicationArea=#All;
+                SourceExpr="Unit Price";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Unit Price"));
+                           END;
+                            }
+
+    { 24  ;2   ;Field     ;
+                Name=priceIncludesTax;
+                CaptionML=[@@@={Locked};
+                           DEU=PriceIncludesTax;
+                           ENU=PriceIncludesTax];
+                ApplicationArea=#All;
+                SourceExpr="Price Includes VAT";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Price Includes VAT"));
+                           END;
+                            }
+
+    { 25  ;2   ;Field     ;
+                Name=unitCost;
+                CaptionML=[@@@={Locked};
+                           DEU=UnitCost;
+                           ENU=UnitCost];
+                ApplicationArea=#All;
+                SourceExpr="Unit Cost";
+                OnValidate=BEGIN
+                             RegisterFieldSet(FIELDNO("Unit Cost"));
+                           END;
+                            }
+
+    { 3   ;2   ;Field     ;
+                Name=taxGroupId;
+                CaptionML=[@@@={Locked};
+                           DEU=TaxGroupId;
+                           ENU=TaxGroupId];
+                ToolTipML=[DEU=Gibt die ID der Steuergruppe an.;
+                           ENU=Specifies the ID of the tax group.];
+                ApplicationArea=#All;
+                SourceExpr="Tax Group Id";
+                OnValidate=BEGIN
+                             IF "Tax Group Id" = BlankGUID THEN
+                               "Tax Group Code" := ''
+                             ELSE BEGIN
+                               TaxGroup.SETRANGE(Id,"Tax Group Id");
+                               IF NOT TaxGroup.FINDFIRST THEN
+                                 ERROR(TaxGroupIdDoesNotMatchATaxGroupErr);
+
+                               "Tax Group Code" := TaxGroup.Code;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Tax Group Code"));
+                             RegisterFieldSet(FIELDNO("Tax Group Id"));
+                           END;
+                            }
+
+    { 2   ;2   ;Field     ;
+                Name=taxGroupCode;
+                CaptionML=[@@@={Locked};
+                           DEU=TaxGroupCode;
+                           ENU=TaxGroupCode];
+                ApplicationArea=#All;
+                SourceExpr="Tax Group Code";
+                OnValidate=BEGIN
+                             IF TaxGroup.Code <> '' THEN BEGIN
+                               IF TaxGroup.Code <> "Tax Group Code" THEN
+                                 ERROR(TaxGroupValuesDontMatchErr);
+                               EXIT;
+                             END;
+
+                             IF "Tax Group Code" = '' THEN
+                               "Tax Group Id" := BlankGUID
+                             ELSE BEGIN
+                               IF NOT TaxGroup.GET("Tax Group Code") THEN
+                                 ERROR(TaxGroupCodeDoesNotMatchATaxGroupErr);
+
+                               "Tax Group Id" := TaxGroup.Id;
+                             END;
+
+                             RegisterFieldSet(FIELDNO("Tax Group Code"));
+                             RegisterFieldSet(FIELDNO("Tax Group Id"));
+                           END;
+                            }
+
+    { 19  ;2   ;Field     ;
+                Name=lastModifiedDateTime;
+                CaptionML=[@@@={Locked};
+                           DEU=LastModifiedDateTime;
+                           ENU=LastModifiedDateTime];
+                ApplicationArea=#All;
+                SourceExpr="Last DateTime Modified";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      TempFieldSet@1011 : TEMPORARY Record 2000000041;
+      ValidateUnitOfMeasure@1004 : Record 204;
+      TaxGroup@1008 : Record 321;
+      GraphCollectionMgtItem@1001 : Codeunit 5470;
+      BaseUnitOfMeasureCode@1014 : Code[10];
+      BaseUnitOfMeasureJSONText@1002 : Text;
+      ItemCategoryJSONText@1003 : Text;
+      InventoryValue@1000 : Decimal;
+      UnitOfMeasureValuesDontMatchErr@1007 : TextConst '@@@={Locked};DEU=The unit of measure values do not match to a specific Unit of Measure.;ENU=The unit of measure values do not match to a specific Unit of Measure.';
+      UnitOfMeasureIdDoesNotMatchAUnitOfMeasureErr@1006 : TextConst '@@@={Locked};DEU=The "unitOfMeasureId" does not match to a Unit of Measure.;ENU=The "unitOfMeasureId" does not match to a Unit of Measure.';
+      BaseUnitOfMeasureId@1013 : GUID;
+      BlankGUID@1005 : GUID;
+      TaxGroupValuesDontMatchErr@1012 : TextConst '@@@={Locked};DEU=The tax group values do not match to a specific Tax Group.;ENU=The tax group values do not match to a specific Tax Group.';
+      TaxGroupIdDoesNotMatchATaxGroupErr@1010 : TextConst '@@@={Locked};DEU=The "taxGroupId" does not match to a Tax Group.;ENU=The "taxGroupId" does not match to a Tax Group.';
+      TaxGroupCodeDoesNotMatchATaxGroupErr@1009 : TextConst '@@@={Locked};DEU=The "taxGroupCode" does not match to a Tax Group.;ENU=The "taxGroupCode" does not match to a Tax Group.';
+
+    LOCAL PROCEDURE SetCalculatedFields@6();
+    VAR
+      UnitOfMeasure@1001 : Record 204;
+      GraphCollectionMgtItem@1000 : Codeunit 5470;
+    BEGIN
+      // UOM
+      BaseUnitOfMeasureJSONText := GraphCollectionMgtItem.ItemUnitOfMeasureToJSON(Rec,"Base Unit of Measure");
+      BaseUnitOfMeasureCode := "Base Unit of Measure";
+      IF UnitOfMeasure.GET(BaseUnitOfMeasureCode) THEN
+        BaseUnitOfMeasureId := UnitOfMeasure.Id
+      ELSE
+        BaseUnitOfMeasureId := BlankGUID;
+
+      // Category
+      ItemCategoryJSONText := GraphCollectionMgtItem.ItemCategoryToJSON("Item Category Code");
+
+      // Inventory
+      CALCFIELDS(Inventory);
+      InventoryValue := Inventory;
+    END;
+
+    LOCAL PROCEDURE ClearCalculatedFields@10();
+    BEGIN
+      CLEAR(Id);
+      CLEAR(BaseUnitOfMeasureId);
+      CLEAR(BaseUnitOfMeasureCode);
+      CLEAR(BaseUnitOfMeasureJSONText);
+      CLEAR(ItemCategoryJSONText);
+      CLEAR(InventoryValue);
+      TempFieldSet.DELETEALL;
+    END;
+
+    LOCAL PROCEDURE RegisterFieldSet@11(FieldNo@1000 : Integer);
+    BEGIN
+      IF TempFieldSet.GET(DATABASE::Item,FieldNo) THEN
+        EXIT;
+
+      TempFieldSet.INIT;
+      TempFieldSet.TableNo := DATABASE::Item;
+      TempFieldSet.VALIDATE("No.",FieldNo);
+      TempFieldSet.INSERT(TRUE);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

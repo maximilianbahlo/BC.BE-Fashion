@@ -1,0 +1,62 @@
+﻿OBJECT Table 248 VAT Reg. No. Srv Config
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=USt-IdNr.-Dienstkonfiguration;
+               ENU=VAT Reg. No. Srv Config];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
+                                                              ENU=Enabled] }
+    { 3   ;   ;Service Endpoint    ;Text250       ;CaptionML=[DEU=Dienstendpunkt;
+                                                              ENU=Service Endpoint] }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE VATRegNoSrvIsEnabled@43() : Boolean;
+    VAR
+      VATRegNoSrvConfig@1006 : Record 248;
+    BEGIN
+      IF NOT VATRegNoSrvConfig.FINDFIRST THEN
+        EXIT(FALSE);
+
+      EXIT(VATRegNoSrvConfig.Enabled);
+    END;
+
+    [External]
+    PROCEDURE GetVATRegNoURL@1() : Text;
+    VAR
+      VATRegNoSrvConfig@1000 : Record 248;
+    BEGIN
+      IF NOT VATRegNoSrvConfig.FINDFIRST THEN
+        EXIT('');
+
+      IF NOT VATRegNoSrvConfig.Enabled THEN
+        EXIT('');
+
+      EXIT(VATRegNoSrvConfig."Service Endpoint");
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

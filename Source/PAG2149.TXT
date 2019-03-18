@@ -1,0 +1,50 @@
+﻿OBJECT Page 2149 O365 Email CC/BCC Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=CC-/BCC-E-Mail;
+               ENU=CC/BCC Email];
+    SourceTable=Table2118;
+    PageType=Card;
+    OnAfterGetCurrRecord=BEGIN
+                           IF RecipientType = RecipientType::CC THEN
+                             CurrPage.CAPTION := CCPageCaptionTxt
+                           ELSE
+                             CurrPage.CAPTION := BCCPageCaptionTxt;
+                         END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=General;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 3   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Email }
+
+  }
+  CODE
+  {
+    VAR
+      CCPageCaptionTxt@1001 : TextConst 'DEU=CC-E-Mail-Adresse eingeben;ENU=Enter CC email address';
+      BCCPageCaptionTxt@1002 : TextConst 'DEU=BCC-E-Mail-Adresse eingeben;ENU=Enter BCC email address';
+
+    BEGIN
+    END.
+  }
+}
+

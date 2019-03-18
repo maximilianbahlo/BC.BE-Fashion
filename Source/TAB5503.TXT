@@ -1,0 +1,43 @@
+﻿OBJECT Table 5503 Acc. Schedule Line Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kontenschemazeilen-Entität;
+               ENU=Acc. Schedule Line Entity];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 3   ;   ;Net Change          ;Decimal       ;CaptionML=[DEU=Bewegung;
+                                                              ENU=Net Change] }
+    { 4   ;   ;Date Filter         ;Date          ;CaptionML=[DEU=Datumsfilter;
+                                                              ENU=Date Filter] }
+    { 6   ;   ;Line Type           ;Text30        ;CaptionML=[DEU=Zeilenart;
+                                                              ENU=Line Type] }
+    { 7   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+                                                              ENU=Indentation] }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

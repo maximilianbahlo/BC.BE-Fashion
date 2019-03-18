@@ -1,0 +1,174 @@
+﻿OBJECT Page 2330 BC O365 Business Info Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=USt-ID;
+               ENU=VAT Registration No.];
+    DeleteAllowed=No;
+    SourceTable=Table79;
+    PageType=CardPart;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             Initialize;
+           END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 11  ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Überprüfen Sie Ihre Unternehmensinformationen und Ihre USt-IdNr. Diese ist in der Rechnung enthalten.;
+                                     ENU=Check your business information and your VAT registration number. This is included in your invoices.] }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen Ihres Mandanten an.;
+                           ENU=Specifies the name of your company.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr=Name;
+                Visible=FALSE }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=Ihr Logo hinzufügen;
+                           ENU=Add your logo];
+                ToolTipML=[DEU=Gibt das Logo Ihres Mandanten an.;
+                           ENU=Specifies your company's logo.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Picture;
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             MODIFY(TRUE);
+                           END;
+                            }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Adresse Ihres Mandanten an.;
+                           ENU=Specifies your company's address.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Address;
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt zusätzliche Adressinformationen an.;
+                           ENU=Specifies additional address information.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Address 2";
+                Visible=FALSE }
+
+    { 5   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt die Postleitzahl Ihres Mandanten an.;
+                           ENU=Specifies your company's postal code.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Post Code";
+                Visible=FALSE;
+                OnValidate=VAR
+                             PostCode@1000 : Record 225;
+                           BEGIN
+                             PostCode.UpdateFromCompanyInformation(Rec,TRUE);
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                Lookup=No;
+                ToolTipML=[DEU=Gibt den Ort Ihres Mandanten an.;
+                           ENU=Specifies your company's city.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=City;
+                Visible=FALSE;
+                OnValidate=VAR
+                             PostCode@1000 : Record 225;
+                           BEGIN
+                             PostCode.UpdateFromCompanyInformation(Rec,FALSE);
+                           END;
+                            }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Bundesregion Ihres Mandanten an.;
+                           ENU=Specifies your company's county.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=County;
+                Visible=FALSE;
+                OnValidate=VAR
+                             PostCode@1000 : Record 225;
+                           BEGIN
+                             PostCode.UpdateFromCompanyInformation(Rec,FALSE);
+                           END;
+                            }
+
+    { 14  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Land/die Region Ihres Mandanten an.;
+                           ENU=Specifies your company's country/region.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Country/Region Code";
+                Visible=FALSE;
+                OnLookup=VAR
+                           O365CountryRegion@1000 : Record 2152;
+                         BEGIN
+                           IF PAGE.RUNMODAL(PAGE::"O365 Country/Region List",O365CountryRegion) <> ACTION::LookupOK THEN
+                             EXIT;
+
+                           "Country/Region Code" := O365CountryRegion.Code;
+                         END;
+                          }
+
+    { 9   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse Ihres Mandanten an.;
+                           ENU=Specifies your company's email address.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="E-Mail";
+                Visible=FALSE;
+                OnValidate=VAR
+                             MailManagement@1000 : Codeunit 9520;
+                           BEGIN
+                             IF "E-Mail" <> '' THEN
+                               MailManagement.CheckValidEmailAddress("E-Mail");
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Website Ihres Mandanten an.;
+                           ENU=Specifies your company's web site.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Home Page";
+                Visible=FALSE }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Telefonnummer Ihres Mandanten an.;
+                           ENU=Specifies your company's phone number.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Phone No.";
+                Visible=FALSE }
+
+    { 25  ;1   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="VAT Registration No." }
+
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE Initialize@3();
+    BEGIN
+      RESET;
+      IF NOT GET THEN BEGIN
+        INIT;
+        INSERT;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

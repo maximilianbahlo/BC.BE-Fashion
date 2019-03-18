@@ -1,0 +1,39 @@
+﻿OBJECT Table 1543 Flow Service Configuration
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=Flow-Dienstkonfiguration;
+               ENU=Flow Service Configuration];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+                                                              ENU=Primary Key] }
+    { 2   ;   ;Flow Service        ;Option        ;CaptionML=[DEU=Flow-Dienst;
+                                                              ENU=Flow Service];
+                                                   OptionCaptionML=[DEU=Produktionsdienst,Testdienst (TIP 1),Testdienst (TIP 2);
+                                                                    ENU=Production Service,Testing Service (TIP 1),Testing Service (TIP 2)];
+                                                   OptionString=Production Service,Testing Service (TIP 1),Testing Service (TIP 2) }
+  }
+  KEYS
+  {
+    {    ;Primary Key                             ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

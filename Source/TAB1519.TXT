@@ -1,0 +1,47 @@
+﻿OBJECT Table 1519 Notification Context
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               Created := CURRENTDATETIME;
+             END;
+
+    OnModify=BEGIN
+               Created := CURRENTDATETIME;
+             END;
+
+    CaptionML=[DEU=Benachrichtigungskontext;
+               ENU=Notification Context];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Notification ID     ;GUID          ;CaptionML=[DEU=Benachrichtigungs-ID;
+                                                              ENU=Notification ID] }
+    { 2   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+                                                              ENU=Record ID] }
+    { 3   ;   ;Additional Context ID;GUID         ;CaptionML=[DEU=Zusätzliche Kontext-ID;
+                                                              ENU=Additional Context ID] }
+    { 4   ;   ;Created             ;DateTime      ;CaptionML=[DEU=Erstellt;
+                                                              ENU=Created] }
+  }
+  KEYS
+  {
+    {    ;Notification ID                         ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

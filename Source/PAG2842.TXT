@@ -1,0 +1,72 @@
+﻿OBJECT Page 2842 Native - Email Setting
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=nativeEmailSetup;
+               ENU=nativeEmailSetup];
+    SaveValues=Yes;
+    SourceTable=Table2118;
+    DelayedInsert=Yes;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 2   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1   ;2   ;Field     ;
+                Name=code;
+                CaptionML=[@@@={Locked};
+                           DEU=code;
+                           ENU=code];
+                ApplicationArea=#All;
+                SourceExpr=Code;
+                Editable=false }
+
+    { 4   ;2   ;Field     ;
+                Name=recipientType;
+                CaptionML=[@@@={Locked};
+                           DEU=recipientType;
+                           ENU=recipientType];
+                ApplicationArea=#All;
+                SourceExpr=RecipientType }
+
+    { 5   ;2   ;Field     ;
+                Name=eMail;
+                CaptionML=[DEU=E-Mail;
+                           ENU=eMail];
+                ApplicationArea=#All;
+                SourceExpr=Email;
+                OnValidate=VAR
+                             dnRegex@1003 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Regex";
+                             dnMatch@1002 : DotNet "'System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Text.RegularExpressions.Match";
+                           BEGIN
+                             dnMatch := dnRegex.Match(Email,EmailValidatorRegexTxt);
+                             IF NOT dnMatch.Success THEN
+                               ERROR(EmailInvalidErr);
+                           END;
+                            }
+
+  }
+  CODE
+  {
+    VAR
+      EmailValidatorRegexTxt@1001 : TextConst '@@@={Locked};DEU=^[A-Z0-9a-z._%+-]+@(?:[A-Za-z0-9.-]+\.)+[A-Za-z]{2,64}$;ENU=^[A-Z0-9a-z._%+-]+@(?:[A-Za-z0-9.-]+\.)+[A-Za-z]{2,64}$';
+      EmailInvalidErr@1000 : TextConst 'DEU=Ungültige E-Mail-Adresse.;ENU=Invalid Email Address.';
+
+    BEGIN
+    END.
+  }
+}
+

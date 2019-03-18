@@ -1,0 +1,50 @@
+﻿OBJECT Table 9090 Autocomplete Address
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=AutoVervollständigen-Adresse;
+               ENU=Autocomplete Address];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 2   ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address] }
+    { 3   ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2] }
+    { 4   ;   ;City                ;Text30        ;CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 5   ;   ;Postcode            ;Text20        ;TableRelation="Post Code" WHERE (Country/Region Code=FIELD(Country / Region));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=PLZ;
+                                                              ENU=Postcode] }
+    { 6   ;   ;Country / Region    ;Text10        ;CaptionML=[DEU=Land / Region;
+                                                              ENU=Country / Region] }
+    { 7   ;   ;County              ;Text30        ;CaptionML=[DEU=Bundesregion;
+                                                              ENU=County] }
+    { 8   ;   ;Id                  ;Integer       ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+  }
+  KEYS
+  {
+    {    ;Id                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

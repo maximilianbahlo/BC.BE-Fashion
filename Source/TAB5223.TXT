@@ -1,0 +1,173 @@
+﻿OBJECT Table 5223 Detailed Employee Ledger Entry
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 5223=m;
+    OnInsert=BEGIN
+               SetLedgerEntryAmount;
+             END;
+
+    CaptionML=[DEU=Ausführliche Mitarbeiterposten;
+               ENU=Detailed Employee Ledger Entry];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennr.;
+                                                              ENU=Entry No.] }
+    { 2   ;   ;Employee Ledger Entry No.;Integer  ;TableRelation="Employee Ledger Entry";
+                                                   CaptionML=[DEU=Mitarbeiterpostennr.;
+                                                              ENU=Employee Ledger Entry No.] }
+    { 3   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postentyp;
+                                                              ENU=Entry Type];
+                                                   OptionCaptionML=[DEU=,Anfangsposten,Ausgleich;
+                                                                    ENU=,Initial Entry,Application];
+                                                   OptionString=,Initial Entry,Application }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date] }
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegtyp;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.] }
+    { 7   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 8   ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY)];
+                                                   AutoFormatType=1 }
+    { 9   ;   ;Employee No.        ;Code20        ;TableRelation=Employee;
+                                                   CaptionML=[DEU=Mitarbeiternr.;
+                                                              ENU=Employee No.] }
+    { 10  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 11  ;   ;User ID             ;Code50        ;TableRelation=User."User Name";
+                                                   OnLookup=VAR
+                                                              UserMgt@1000 : Codeunit 418;
+                                                            BEGIN
+                                                              UserMgt.LookupUserID("User ID");
+                                                            END;
+
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Benutzer-ID;
+                                                              ENU=User ID] }
+    { 12  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
+                                                   CaptionML=[DEU=Herkunftscode;
+                                                              ENU=Source Code] }
+    { 13  ;   ;Transaction No.     ;Integer       ;CaptionML=[DEU=Transaktionsnr.;
+                                                              ENU=Transaction No.] }
+    { 14  ;   ;Journal Batch Name  ;Code10        ;TestTableRelation=No;
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 15  ;   ;Reason Code         ;Code10        ;TableRelation="Reason Code";
+                                                   CaptionML=[DEU=Ursachencode;
+                                                              ENU=Reason Code] }
+    { 16  ;   ;Debit Amount        ;Decimal       ;CaptionML=[DEU=Sollbetrag;
+                                                              ENU=Debit Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 17  ;   ;Credit Amount       ;Decimal       ;CaptionML=[DEU=Habenbetrag;
+                                                              ENU=Credit Amount];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 18  ;   ;Debit Amount (LCY)  ;Decimal       ;CaptionML=[DEU=Sollbetrag (MW);
+                                                              ENU=Debit Amount (LCY)];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 19  ;   ;Credit Amount (LCY) ;Decimal       ;CaptionML=[DEU=Habenbetrag (MW);
+                                                              ENU=Credit Amount (LCY)];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=1 }
+    { 21  ;   ;Initial Entry Global Dim. 1;Code20 ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   CaptionML=[DEU=Urspr. Posten Globale Dim. 1;
+                                                              ENU=Initial Entry Global Dim. 1] }
+    { 22  ;   ;Initial Entry Global Dim. 2;Code20 ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   CaptionML=[DEU=Urspr. Posten Globale Dim. 2;
+                                                              ENU=Initial Entry Global Dim. 2] }
+    { 35  ;   ;Initial Document Type;Option       ;CaptionML=[DEU=Urspr. Belegart;
+                                                              ENU=Initial Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
+    { 36  ;   ;Applied Empl. Ledger Entry No.;Integer;
+                                                   CaptionML=[DEU=Ausgegl. Mitarbeiterposten Lfd. Nr.;
+                                                              ENU=Applied Empl. Ledger Entry No.] }
+    { 37  ;   ;Unapplied           ;Boolean       ;CaptionML=[DEU=Ausgleich aufgehoben;
+                                                              ENU=Unapplied] }
+    { 38  ;   ;Unapplied by Entry No.;Integer     ;TableRelation="Detailed Vendor Ledg. Entry";
+                                                   CaptionML=[DEU=Ausgleich aufgehoben von Lfd. Nr.;
+                                                              ENU=Unapplied by Entry No.] }
+    { 42  ;   ;Application No.     ;Integer       ;CaptionML=[DEU=Ausgleichsnr.;
+                                                              ENU=Application No.];
+                                                   Editable=No }
+    { 43  ;   ;Ledger Entry Amount ;Boolean       ;CaptionML=[DEU=Postenbetrag;
+                                                              ENU=Ledger Entry Amount];
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE UpdateDebitCredit@47(Correction@1000 : Boolean);
+    BEGIN
+      IF ((Amount > 0) OR ("Amount (LCY)" > 0)) AND NOT Correction OR
+         ((Amount < 0) OR ("Amount (LCY)" < 0)) AND Correction
+      THEN BEGIN
+        "Debit Amount" := Amount;
+        "Credit Amount" := 0;
+        "Debit Amount (LCY)" := "Amount (LCY)";
+        "Credit Amount (LCY)" := 0;
+      END ELSE BEGIN
+        "Debit Amount" := 0;
+        "Credit Amount" := -Amount;
+        "Debit Amount (LCY)" := 0;
+        "Credit Amount (LCY)" := -"Amount (LCY)";
+      END;
+    END;
+
+    [External]
+    PROCEDURE SetZeroTransNo@3(TransactionNo@1000 : Integer);
+    VAR
+      DtldEmplLedgEntry@1001 : Record 5223;
+      ApplicationNo@1002 : Integer;
+    BEGIN
+      DtldEmplLedgEntry.SETCURRENTKEY("Transaction No.");
+      DtldEmplLedgEntry.SETRANGE("Transaction No.",TransactionNo);
+      IF DtldEmplLedgEntry.FINDSET(TRUE) THEN BEGIN
+        ApplicationNo := DtldEmplLedgEntry."Entry No.";
+        REPEAT
+          DtldEmplLedgEntry."Transaction No." := 0;
+          DtldEmplLedgEntry."Application No." := ApplicationNo;
+          DtldEmplLedgEntry.MODIFY;
+        UNTIL DtldEmplLedgEntry.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE SetLedgerEntryAmount@1();
+    BEGIN
+      "Ledger Entry Amount" := NOT ("Entry Type" = "Entry Type"::Application);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

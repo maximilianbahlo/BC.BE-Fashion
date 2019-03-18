@@ -1,0 +1,195 @@
+﻿OBJECT Page 2135 O365 Email Account Settings
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=E-Mail-Konto;
+               ENU=Email Account];
+    DeleteAllowed=No;
+    SourceTable=Table409;
+    RefreshOnActivate=Yes;
+    OnInit=BEGIN
+             IsPhoneApp := ClientTypeManagement.GetCurrentClientType = CLIENTTYPE::Phone;
+           END;
+
+    OnOpenPage=VAR
+                 User@1001 : Record 2000000120;
+               BEGIN
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   SMTPMail.ApplyOffice365Smtp(Rec);
+                   INSERT(TRUE);
+                   IF User.GET(USERSECURITYID) THEN
+                     "User ID" := User."Authentication Email";
+                   EmailPassword := '';
+                   MODIFY;
+                 END ELSE
+                   IF ISNULLGUID("Password Key") THEN
+                     EmailPassword := ''
+                   ELSE
+                     EmailPassword := '***';
+                 GetEmailProvider(Rec);
+               END;
+
+    OnQueryClosePage=BEGIN
+                       IF "User ID" = '' THEN
+                         RemovePassword;
+                     END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           IF ISNULLGUID("Password Key") THEN
+                             EmailPassword := ''
+                           ELSE
+                             EmailPassword := '***';
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 1       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+    }
+  }
+  CONTROLS
+  {
+    { 5   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 4   ;1   ;Group     ;
+                GroupType=Group;
+                InstructionalTextML=[DEU=Ihre Rechnungen werden über das folgende E-Mail-Konto gesendet.;
+                                     ENU=Your invoices will be sent from the following email account.] }
+
+    { 9   ;2   ;Field     ;
+                Name=Email Provider;
+                CaptionML=[DEU=E-Mail-Kontoart;
+                           ENU=Email Account type];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=EmailProvider;
+                Editable=FALSE;
+                Style=Strong;
+                StyleExpr=TRUE;
+                ShowCaption=No }
+
+    { 3   ;2   ;Field     ;
+                ExtendedDatatype=E-Mail;
+                CaptionML=[DEU=E-Mail;
+                           ENU=Email];
+                ToolTipML=[DEU=Gibt die E-Mail-Adresse Ihres Mandanten an.;
+                           ENU=Specifies your company's email address.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="User ID";
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             IF "User ID" <> '' THEN
+                               MailManagement.CheckValidEmailAddress("User ID");
+                           END;
+                            }
+
+    { 2   ;2   ;Field     ;
+                ExtendedDatatype=Masked;
+                CaptionML=[DEU=Kennwort;
+                           ENU=Password];
+                ToolTipML=[DEU=Gibt das Kennwort der E-Mail-Adresse Ihres Mandanten an.;
+                           ENU=Specifies your company's email account password.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=EmailPassword;
+                Visible=IsPhoneApp;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             IF EmailPassword = '' THEN
+                               RemovePassword
+                             ELSE
+                               SetPassword(EmailPassword);
+                           END;
+                            }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Server;
+                           ENU=Server];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="SMTP Server";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 7   ;2   ;Field     ;
+                Name=TestEmailLbl;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=TestEmailLbl;
+                Visible=FALSE;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=VAR
+                              SMTPTestMail@1000 : Codeunit 412;
+                            BEGIN
+                              CurrPage.SAVERECORD;
+                              COMMIT;
+
+                              IF SMTPTestMail.SendTestMail("User ID") THEN
+                                MESSAGE(SettingsDidWorkMsg,"User ID")
+                              ELSE
+                                MESSAGE(SettingsDidNotWorkMsg);
+
+                              CurrPage.UPDATE;
+                            END;
+
+                ShowCaption=No }
+
+    { 6   ;1   ;Field     ;
+                Name=AdvancedEmailSetupLbl;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=AdvancedEmailSetupLbl;
+                Editable=FALSE;
+                Style=StandardAccent;
+                StyleExpr=TRUE;
+                OnDrillDown=BEGIN
+                              CurrPage.SAVERECORD;
+                              COMMIT;
+                              PAGE.RUN(PAGE::"O365 Email Setup Wizard");
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      TestEmailLbl@1006 : TextConst 'DEU=Test-E-Mail;ENU=Test Email';
+      AdvancedEmailSetupLbl@1000 : TextConst 'DEU=E-Mail-Einrichtung ändern;ENU=Change Email Setup';
+      SettingsDidNotWorkMsg@1001 : TextConst 'DEU=Es hat nicht funktioniert. Überprüfen Sie E-Mail-Adresse und Kennwort.;ENU=That did not work. Verify your email address and password.';
+      SettingsDidWorkMsg@1002 : TextConst '@@@="%1=email address";DEU=Es funktioniert! Eine Test-E-Mail wurde an %1 gesendet.;ENU=It works! A test email has been sent to %1.';
+      SMTPMail@1007 : Codeunit 400;
+      MailManagement@1004 : Codeunit 9520;
+      ClientTypeManagement@1009 : Codeunit 4;
+      EmailPassword@1003 : Text[250];
+      EmailProvider@1005 : 'Office 365,Outlook,Gmail,Yahoo,Other Email Provider';
+      IsPhoneApp@1008 : Boolean;
+
+    LOCAL PROCEDURE GetEmailProvider@11(VAR SMTPMailSetup@1000 : Record 409);
+    BEGIN
+      IF SMTPMail.IsOffice365Setup(SMTPMailSetup) THEN
+        EmailProvider := EmailProvider::"Office 365"
+      ELSE
+        IF SMTPMail.IsOutlookSetup(SMTPMailSetup) THEN
+          EmailProvider := EmailProvider::Outlook
+        ELSE
+          IF SMTPMail.IsGmailSetup(SMTPMailSetup) THEN
+            EmailProvider := EmailProvider::Gmail
+          ELSE
+            IF SMTPMail.IsYahooSetup(SMTPMailSetup) THEN
+              EmailProvider := EmailProvider::Yahoo
+            ELSE
+              EmailProvider := EmailProvider::"Other Email Provider";
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

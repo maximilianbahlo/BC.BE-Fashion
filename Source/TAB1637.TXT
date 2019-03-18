@@ -1,0 +1,54 @@
+﻿OBJECT Table 1637 Office Suggested Line Item
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Office - Vorgeschlagener Artikel;
+               ENU=Office Suggested Line Item];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Line No.            ;Integer       ;AutoIncrement=Yes;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Line No.] }
+    { 2   ;   ;Add                 ;Boolean       ;InitValue=Yes;
+                                                   CaptionML=[DEU=Hinzufügen;
+                                                              ENU=Add];
+                                                   Description=Specifies whether to add this item to the document. }
+    { 3   ;   ;Item No.            ;Text30        ;OnValidate=VAR
+                                                                Item@1000 : Record 27;
+                                                              BEGIN
+                                                                IF Item.GET("Item No.") THEN
+                                                                  VALIDATE("Item Description",Item.Description);
+                                                              END;
+
+                                                   CaptionML=[DEU=Artikelnummer;
+                                                              ENU=Item No.] }
+    { 4   ;   ;Item Description    ;Text50        ;CaptionML=[DEU=Artikelbeschreibung;
+                                                              ENU=Item Description] }
+    { 5   ;   ;Quantity            ;Integer       ;CaptionML=[DEU=Menge;
+                                                              ENU=Quantity] }
+    { 6   ;   ;Matches             ;Integer       ;CaptionML=[DEU=Übereinstimmungen;
+                                                              ENU=Matches];
+                                                   Description=The number of item matches that were found. If this is greater than one, then disambiguation is necessary. }
+  }
+  KEYS
+  {
+    {    ;Line No.                                ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,37 @@
+﻿OBJECT Table 52 Batch Processing Parameter
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stapelverarbeitungsparameter;
+               ENU=Batch Processing Parameter];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Batch ID            ;GUID          ;CaptionML=[DEU=Stapel-ID;
+                                                              ENU=Batch ID] }
+    { 2   ;   ;Parameter Id        ;Integer       ;CaptionML=[DEU=Parameter-ID;
+                                                              ENU=Parameter Id] }
+    { 3   ;   ;Parameter Value     ;Text250       ;CaptionML=[DEU=Parameterwert;
+                                                              ENU=Parameter Value] }
+  }
+  KEYS
+  {
+    {    ;Batch ID,Parameter Id                   ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

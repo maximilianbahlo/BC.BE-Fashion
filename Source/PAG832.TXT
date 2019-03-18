@@ -1,0 +1,135 @@
+﻿OBJECT Page 832 Approvals
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Genehmigungen;
+               ENU=Approvals];
+    SourceTable=Table832;
+    SourceTableView=SORTING(Record ID,Last Date-Time Modified)
+                    ORDER(Ascending);
+    PageType=List;
+    SourceTableTemporary=Yes;
+    OnOpenPage=VAR
+                 WorkflowWebhookEntry@1000 : Record 467;
+                 ApprovalEntry@1001 : Record 454;
+                 WorkflowsCounter@1002 : Integer;
+               BEGIN
+                 WorkflowsCounter := 0;
+
+                 // get all records from Workflow Webhook Entry table
+                 IF WorkflowWebhookEntry.FIND('-') THEN BEGIN
+                   REPEAT
+                     AddWorkflowWebhookEntry(WorkflowWebhookEntry,WorkflowsCounter);
+                   UNTIL WorkflowWebhookEntry.NEXT = 0;
+                 END;
+
+                 // add all records from Approval Entry table
+                 IF ApprovalEntry.FIND('-') THEN BEGIN
+                   REPEAT
+                     AddApprovalEntry(ApprovalEntry,WorkflowsCounter);
+                   UNTIL ApprovalEntry.NEXT = 0;
+                 END;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       RecordIDText := FORMAT("Record ID",0,1);
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU="Gibt die integrierte App oder das Produkt an, aus dem die Genehmigungsanfrage kommt. ";
+                           ENU="Specifies the integrated app or product that the approval request comes from. "];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Created by Application" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, wann die Genehmigung fällig ist.;
+                           ENU=Specifies when the approval is due.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Due Date" }
+
+    { 6   ;2   ;Field     ;
+                Name=Record ID;
+                CaptionML=[DEU=Datensatz-ID;
+                           ENU=Record ID];
+                ToolTipML=[DEU=Gibt die ID des Datensatzes an.;
+                           ENU=Specifies the Record ID field.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=RecordIDText;
+                OnDrillDown=VAR
+                              ApprovalEntry@1000 : Record 454;
+                              WorkflowWebhookEntries@1002 : Page 830;
+                            BEGIN
+                              IF "Created by Application" = "Created by Application"::"Microsoft Flow" THEN BEGIN
+                                WorkflowWebhookEntries.Setfilters("Record ID");
+                                WorkflowWebhookEntries.RUN;
+                              END ELSE BEGIN
+                                ApprovalEntry.SETRANGE("Record ID to Approve","Record ID");
+                                PAGE.RUN(PAGE::"Approval Entries",ApprovalEntry);
+                              END;
+                            END;
+                             }
+
+    { 7   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID an, die die Genehmigung initiiert hat.;
+                           ENU=Specifies the User ID which has initiated the approval.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Initiated By User ID" }
+
+    { 8   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Benutzer-ID an, die den Vorgang genehmigen muss.;
+                           ENU=Specifies the user ID that needs to approve the action.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="To Be Approved By User ID" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum und die Uhrzeit der Initiierung der Genehmigung an.;
+                           ENU=Specifies the date and time that the approvals were initiated.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Date-Time Initiated" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Status der Genehmigung der Zeile an.;
+                           ENU=Specifies the status of the approval on the line.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Status }
+
+    { 10  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die verknüpfte Workflowreaktion an.;
+                           ENU=Specifies the related workflow response.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Response }
+
+  }
+  CODE
+  {
+    VAR
+      RecordIDText@1000 : Text;
+
+    [External]
+    PROCEDURE Setfilters@1(RecordIDValue@1000 : RecordID);
+    BEGIN
+      SETRANGE("Record ID",RecordIDValue);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

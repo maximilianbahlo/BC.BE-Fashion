@@ -1,0 +1,72 @@
+﻿OBJECT Table 5509 Attachment Entity Buffer
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    OnRename=BEGIN
+               IF xRec.Id <> Id THEN
+                 ERROR(CannotChangeIDErr);
+             END;
+
+    CaptionML=[DEU=Anlageneinheitpuffer;
+               ENU=Attachment Entity Buffer];
+  }
+  FIELDS
+  {
+    { 3   ;   ;Created Date-Time   ;DateTime      ;CaptionML=[DEU=Datum der Erstellung;
+                                                              ENU=Created Date-Time] }
+    { 5   ;   ;File Name           ;Text250       ;CaptionML=[DEU=Dateiname;
+                                                              ENU=File Name] }
+    { 6   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+                                                              ENU=Type];
+                                                   OptionCaptionML=[DEU=" ,Bild,PDF,Word,Excel,PowerPoint,E-Mail,XML,Sonstiges";
+                                                                    ENU=" ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other"];
+                                                   OptionString=[ ,Image,PDF,Word,Excel,PowerPoint,Email,XML,Other] }
+    { 8   ;   ;Content             ;BLOB          ;CaptionML=[DEU=Inhalt;
+                                                              ENU=Content];
+                                                   SubType=Bitmap }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 8001;   ;Document Id         ;GUID          ;CaptionML=[DEU=Beleg-ID;
+                                                              ENU=Document Id] }
+    { 8002;   ;Byte Size           ;Integer       ;CaptionML=[DEU=Große in Byte;
+                                                              ENU=Byte Size] }
+  }
+  KEYS
+  {
+    {    ;Id                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CannotChangeIDErr@1000 : TextConst '@@@={Locked};DEU=The id cannot be changed.;ENU=The id cannot be changed.';
+
+    PROCEDURE SetBinaryContent@17(BinaryContent@1002 : Text);
+    VAR
+      OutStream@1001 : OutStream;
+    BEGIN
+      Content.CREATEOUTSTREAM(OutStream);
+      OutStream.WRITE(BinaryContent,STRLEN(BinaryContent));
+    END;
+
+    PROCEDURE SetTextContent@1(TextContent@1002 : Text);
+    VAR
+      OutStream@1001 : OutStream;
+    BEGIN
+      Content.CREATEOUTSTREAM(OutStream,TEXTENCODING::UTF8);
+      OutStream.WRITE(TextContent,STRLEN(TextContent));
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

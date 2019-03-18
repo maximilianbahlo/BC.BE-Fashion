@@ -1,0 +1,241 @@
+﻿OBJECT Page 1432 Net Promoter Score Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einrichtung des Net Promoter Score;
+               ENU=Net Promoter Score Setup];
+    SourceTable=Table1432;
+    PageType=Card;
+    OnOpenPage=VAR
+                 NetPromoterScoreMgt@1000 : Codeunit 1432;
+               BEGIN
+                 GetActualApiUrl;
+                 Puid := NetPromoterScoreMgt.GetPuid;
+               END;
+
+    OnAfterGetCurrRecord=BEGIN
+                           GetCachedApiUrl;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 2       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 11      ;1   ;Action    ;
+                      Name=Validate Actual URL;
+                      CaptionML=[DEU=Effektive URL prüfen;
+                                 ENU=Validate Actual URL];
+                      ToolTipML=[DEU=Prüfen der effektiven API-URL.;
+                                 ENU=Validate the actual API URL.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=IsActualUrlNotEmpty;
+                      Image=ValidateEmailLoggingSetup;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ValidateApiUrl(ActualApiUrl);
+                               END;
+                                }
+      { 12      ;1   ;Action    ;
+                      Name=Validate Cached URL;
+                      CaptionML=[DEU=Zwischengespeicherte URL überprüfen;
+                                 ENU=Validate Cached URL];
+                      ToolTipML=[DEU=Überprüfen der zwischengespeicherten URL.;
+                                 ENU=Validate the cached API URL.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=IsCachedUrlNotEmpty;
+                      Image=ValidateEmailLoggingSetup;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 ValidateApiUrl(CachedApiUrl);
+                               END;
+                                }
+      { 6       ;1   ;Action    ;
+                      Name=Test Actual URL;
+                      CaptionML=[DEU=Effektive URL testen;
+                                 ENU=Test Actual URL];
+                      ToolTipML=[DEU=Überprüfen der effektiven API-URL.;
+                                 ENU=Verify the actual API URL.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=IsActualUrlNotEmpty;
+                      Image=Link;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 NetPromoterScoreMgt@1000 : Codeunit 1432;
+                               BEGIN
+                                 TestApiUrl(NetPromoterScoreMgt.GetTestUrl(ActualApiUrl));
+                               END;
+                                }
+      { 9       ;1   ;Action    ;
+                      Name=Test Cached URL;
+                      CaptionML=[DEU=Zwischengespeicherte URL testen;
+                                 ENU=Test Cached URL];
+                      ToolTipML=[DEU=Überprüfen der zwischengespeicherten API-URL.;
+                                 ENU=Verify the cached API URL.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Enabled=IsCachedUrlNotEmpty;
+                      Image=Link;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=VAR
+                                 NetPromoterScoreMgt@1000 : Codeunit 1432;
+                               BEGIN
+                                 TestApiUrl(NetPromoterScoreMgt.GetTestUrl(CachedApiUrl));
+                               END;
+                                }
+      { 7       ;1   ;Action    ;
+                      Name=Renew Cached URL;
+                      CaptionML=[DEU=Zwischengespeicherte URL erneuern;
+                                 ENU=Renew Cached URL];
+                      ToolTipML=[DEU=Erneuern der zwischengespeicherten API-URL.;
+                                 ENU=Renew the cached API URL.];
+                      ApplicationArea=#Basic,#Suite;
+                      Promoted=Yes;
+                      Image=Apply;
+                      PromotedCategory=Process;
+                      PromotedOnly=Yes;
+                      OnAction=BEGIN
+                                 GetActualApiUrl;
+                                 IF NOT IsActualUrlNotEmpty THEN
+                                   IF NOT CONFIRM(EmptyCachedUrlQst) THEN
+                                     EXIT;
+
+                                 "Expire Time" := CURRENTDATETIME;
+                                 MODIFY;
+
+                                 GetCachedApiUrl;
+                                 IF IsCachedUrlNotEmpty THEN
+                                   MESSAGE(SuccessfulSynchronizationMsg)
+                                 ELSE
+                                   MESSAGE(FailedSynchronizationMsg);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 10  ;1   ;Field     ;
+                Name=PUID;
+                CaptionML=[DEU=PUID;
+                           ENU=PUID];
+                ToolTipML=[DEU=Gibt die PUID an;
+                           ENU=Specifies PUID];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Puid }
+
+    { 8   ;1   ;Field     ;
+                Name=Actual API URL;
+                CaptionML=[DEU=Effektive API-URL;
+                           ENU=Actual API URL];
+                ToolTipML=[DEU=Gibt die effektive API-URL an.;
+                           ENU=Specifies the actual API URL.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=ActualApiUrl }
+
+    { 3   ;1   ;Field     ;
+                Name=Cached API URL;
+                CaptionML=[DEU=Zwischengespeicherte API-URL;
+                           ENU=Cached API URL];
+                ToolTipML=[DEU=Gibt die zwischengespeicherte API-URL an.;
+                           ENU=Specifies the cached API URL.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=CachedApiUrl;
+                Editable=FALSE }
+
+    { 4   ;1   ;Field     ;
+                Name=Cache Expire Time;
+                CaptionML=[DEU=Ablaufzeit für Zwischenspeicherung;
+                           ENU=Cache Expire Time];
+                ToolTipML=[DEU=Gibt die Ablaufzeit für die Zwischenspeicherung an.;
+                           ENU=Specifies the cache expiration time.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Expire Time" }
+
+    { 5   ;1   ;Field     ;
+                CaptionML=[DEU=Zeit zwischen Anforderungen;
+                           ENU=Time Between Requests];
+                ToolTipML=[DEU=Gibt das minimale Zeitintervall zwischen Anforderungen an die NPS-API-URL an.;
+                           ENU=Specifies the minimum time between requests to the NPS API URL.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Time Between Requests" }
+
+  }
+  CODE
+  {
+    VAR
+      CachedApiUrl@1000 : Text;
+      TestSuccessfulMsg@1001 : TextConst '@@@=%1 - request, %2 - response;DEU=Der URL-Test war erfolgreich.\Anforderung: %1\Antwort: %2.;ENU=The URL test was successful.\Request: %1\Response: %2.';
+      TestFailedMsg@1002 : TextConst '@@@=%1 - request, %2 - error;DEU=Der URL-Test ist fehlgeschlagen.\Anforderung: %1\Fehler: %2.;ENU=The URL test failed.\Request: %1\Error: %2.';
+      ValidationMsg@1012 : TextConst '@@@=%1 - URL, %2 - is URI, %3 - is HTTP, %4 - is HTTPS;DEU=Die URL wurde überprüft.\URL: %1\Ist URI: %2\Ist HTTP: %3\Ist HTTPS: %4.;ENU=The URL was validated.\URL: %1\Is URI: %2\Is HTTP: %3\Is HTTPS: %4.';
+      SuccessfulSynchronizationMsg@1003 : TextConst 'DEU=Die zwischengespeicherte URL wurde erfolgreich mit der effektiven URL synchronisiert.;ENU=The cached URL was successfuly synchronized with the actual URL.';
+      FailedSynchronizationMsg@1004 : TextConst 'DEU=Die effektive URL kann nicht abgerufen werden.;ENU=Cannot get the actual URL.';
+      ActualApiUrl@1005 : Text;
+      NpsApiUrlTxt@1006 : TextConst '@@@={Locked};DEU=NpsApiUrl;ENU=NpsApiUrl';
+      Puid@1010 : Text;
+      IsCachedUrlNotEmpty@1007 : Boolean;
+      IsActualUrlNotEmpty@1008 : Boolean;
+      EmptyCachedUrlQst@1009 : TextConst 'DEU=Die effektive API-URL ist leer. Möchten Sie die zwischengespeicherte API-URL ebenfalls löschen?;ENU=The actual API URL is empty. Do you want to empty the cached API URL as well?';
+
+    LOCAL PROCEDURE GetActualApiUrl@4();
+    VAR
+      AzureKeyVaultManagement@1000 : Codeunit 2200;
+    BEGIN
+      IF AzureKeyVaultManagement.IsEnable THEN
+        IF NOT AzureKeyVaultManagement.GetAzureKeyVaultSecret(ActualApiUrl,NpsApiUrlTxt) THEN
+          ActualApiUrl := '';
+      ActualApiUrl := DELCHR(ActualApiUrl,'<>',' ');
+      IsActualUrlNotEmpty := ActualApiUrl <> '';
+    END;
+
+    LOCAL PROCEDURE GetCachedApiUrl@2();
+    BEGIN
+      CachedApiUrl := DELCHR(GetApiUrl,'<>',' ');
+      IsCachedUrlNotEmpty := CachedApiUrl <> '';
+    END;
+
+    LOCAL PROCEDURE TestApiUrl@5(Url@1004 : Text);
+    VAR
+      NetPromoterScoreMgt@1002 : Codeunit 1432;
+      Response@1000 : Text;
+      ErrorMessage@1001 : Text;
+    BEGIN
+      IF NetPromoterScoreMgt.TestConnection(Url,Response,ErrorMessage) THEN
+        MESSAGE(TestSuccessfulMsg,Url,Response)
+      ELSE
+        MESSAGE(TestFailedMsg,Url,ErrorMessage);
+    END;
+
+    LOCAL PROCEDURE ValidateApiUrl@3(Url@1004 : Text);
+    VAR
+      WebRequestHelper@1002 : Codeunit 1299;
+      IsValidUri@1000 : Boolean;
+      IsHttpUrl@1003 : Boolean;
+      IsSecureHttpUrl@1005 : Boolean;
+    BEGIN
+      IsValidUri := WebRequestHelper.IsValidUri(Url);
+      IsHttpUrl := WebRequestHelper.IsHttpUrl(Url);
+      IsSecureHttpUrl := WebRequestHelper.IsSecureHttpUrl(Url);
+      MESSAGE(ValidationMsg,Url,IsValidUri,IsHttpUrl,IsSecureHttpUrl);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

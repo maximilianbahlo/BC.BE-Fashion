@@ -1,0 +1,114 @@
+﻿OBJECT Table 1828 Business Unit Information
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Konzernmandanteninformationen;
+               ENU=Business Unit Information];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Name                ;Text30        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;Company Name        ;Text30        ;CaptionML=[DEU=Mandant;
+                                                              ENU=Company Name] }
+    { 4   ;   ;Currency Code       ;Code10        ;CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 5   ;   ;Currency Exchange Rate Table;Option;CaptionML=[DEU=Wechselkurstabelle;
+                                                              ENU=Currency Exchange Rate Table];
+                                                   OptionCaptionML=[DEU=Lokal,Konzernmandant;
+                                                                    ENU=Local,Business Unit];
+                                                   OptionString=Local,Business Unit }
+    { 6   ;   ;Starting Date       ;Date          ;CaptionML=[DEU=Startdatum;
+                                                              ENU=Starting Date] }
+    { 7   ;   ;Ending Date         ;Date          ;CaptionML=[DEU=Enddatum;
+                                                              ENU=Ending Date] }
+    { 8   ;   ;Exch. Rate Gains Acc.;Code20       ;CaptionML=[DEU=Kursgewinnkonto;
+                                                              ENU=Exch. Rate Gains Acc.] }
+    { 9   ;   ;Exch. Rate Losses Acc.;Code20      ;CaptionML=[DEU=Kursverlustkonto;
+                                                              ENU=Exch. Rate Losses Acc.] }
+    { 10  ;   ;Residual Account    ;Code20        ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Residual Account");
+                                                              END;
+
+                                                   CaptionML=[DEU=Rundungsdifferenzkonto;
+                                                              ENU=Residual Account] }
+    { 11  ;   ;Comp. Exch. Rate Gains Acc.;Code20 ;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Comp. Exch. Rate Gains Acc.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Mischkursgewinnkonto;
+                                                              ENU=Comp. Exch. Rate Gains Acc.] }
+    { 12  ;   ;Comp. Exch. Rate Losses Acc.;Code20;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Comp. Exch. Rate Losses Acc.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Mischkursverlustkonto;
+                                                              ENU=Comp. Exch. Rate Losses Acc.] }
+    { 13  ;   ;Equity Exch. Rate Gains Acc.;Code20;TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Equity Exch. Rate Gains Acc.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenkapital-Kursgewinnkonto;
+                                                              ENU=Equity Exch. Rate Gains Acc.] }
+    { 14  ;   ;Equity Exch. Rate Losses Acc.;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Equity Exch. Rate Losses Acc.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Eigenkapital-Kursverlustkonto;
+                                                              ENU=Equity Exch. Rate Losses Acc.] }
+    { 15  ;   ;Minority Exch. Rate Gains Acc.;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Minority Exch. Rate Gains Acc.");
+                                                              END;
+
+                                                   CaptionML=[DEU=Minoritätskursgewinnkonto;
+                                                              ENU=Minority Exch. Rate Gains Acc.] }
+    { 16  ;   ;Minority Exch. Rate Losses Acc;Code20;
+                                                   TableRelation="G/L Account";
+                                                   OnValidate=BEGIN
+                                                                CheckGLAcc("Minority Exch. Rate Losses Acc");
+                                                              END;
+
+                                                   CaptionML=[DEU=Minoritätskursverlustkonto;
+                                                              ENU=Minority Exch. Rate Losses Acc] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    LOCAL PROCEDURE CheckGLAcc@2(AccNo@1000 : Code[20]);
+    VAR
+      GLAcc@1001 : Record 15;
+    BEGIN
+      IF AccNo <> '' THEN BEGIN
+        GLAcc.GET(AccNo);
+        GLAcc.CheckGLAcc;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

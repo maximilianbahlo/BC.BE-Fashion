@@ -1,0 +1,102 @@
+﻿OBJECT Table 5455 Graph Subscription
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Permissions=TableData 2000000199=rimd;
+    TableType=MicrosoftGraph;
+    CaptionML=[DEU=Graph-Abonnement;
+               ENU=Graph Subscription];
+  }
+  FIELDS
+  {
+    { 1   ;   ;ChangeType          ;Text250       ;ExternalName=ChangeType;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=ChangeType;
+                                                              ENU=ChangeType] }
+    { 2   ;   ;ClientState         ;Text50        ;ExternalName=ClientState;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=ClientState;
+                                                              ENU=ClientState] }
+    { 3   ;   ;ExpirationDateTime  ;DateTime      ;ExternalName=SubscriptionExpirationDateTime;
+                                                   ExternalType=Edm.DateTimeOffset;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=ExpirationDateTime;
+                                                              ENU=ExpirationDateTime] }
+    { 4   ;   ;NotificationUrl     ;Text250       ;ExternalName=NotificationURL;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=NotificationUrl;
+                                                              ENU=NotificationUrl] }
+    { 5   ;   ;Resource            ;Text250       ;ExternalName=Resource;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=Resource;
+                                                              ENU=Resource] }
+    { 6   ;   ;Type                ;Text250       ;ExternalName=@odata.type;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=Type;
+                                                              ENU=Type] }
+    { 7   ;   ;Id                  ;Text150       ;ExternalName=Id;
+                                                   ExternalType=Edm.String;
+                                                   CaptionML=[@@@={Locked};
+                                                              DEU=Id;
+                                                              ENU=Id] }
+  }
+  KEYS
+  {
+    {    ;Id                                      ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE CreateGraphSubscription@1(VAR GraphSubscription@1003 : Record 5455;ResourceEndpoint@1000 : Text[250]) : Boolean;
+    VAR
+      GraphConnectionSetup@1002 : Codeunit 5456;
+      GraphSubscriptionMgt@1001 : Codeunit 5450;
+      GraphWebhookSyncToNAV@1004 : Codeunit 5446;
+    BEGIN
+      GraphSubscription.RESET;
+      GraphSubscription.Id := CREATEGUID;
+      GraphSubscription.ChangeType := GraphWebhookSyncToNAV.GetGraphSubscriptionChangeTypes;
+      GraphSubscription.ExpirationDateTime := CURRENTDATETIME + GraphSubscriptionMgt.GetMaximumExpirationDateTimeOffset;
+      GraphSubscription.Resource := ResourceEndpoint;
+      GraphSubscription.ClientState := CREATEGUID;
+      GraphSubscription.NotificationUrl := GraphConnectionSetup.GetGraphNotificationUrl;
+      GraphSubscription.Type := GraphSubscriptionMgt.GetGraphSubscriptionType;
+      EXIT(GraphSubscription.INSERT);
+    END;
+
+    [External]
+    PROCEDURE CreateWebhookSubscription@2(VAR WebhookSubscription@1003 : Record 2000000199) : Boolean;
+    VAR
+      MarketingSetup@1002 : Record 5079;
+      GraphSubscriptionMgt@1000 : Codeunit 5450;
+    BEGIN
+      GraphSubscriptionMgt.CleanExistingWebhookSubscription(Resource,COMPANYNAME);
+      CLEAR(WebhookSubscription);
+      WebhookSubscription."Subscription ID" := Id;
+      WebhookSubscription.Endpoint := Resource;
+      WebhookSubscription."Client State" := ClientState;
+      WebhookSubscription."Company Name" := COMPANYNAME;
+      WebhookSubscription."Run Notification As" := MarketingSetup.TrySetWebhookSubscriptionUserAsCurrentUser;
+      EXIT(WebhookSubscription.INSERT);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

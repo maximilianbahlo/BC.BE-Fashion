@@ -1,0 +1,145 @@
+﻿OBJECT Codeunit 484 Block Table Ops Subscriber
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    EventSubscriberInstance=Manual;
+    SingleInstance=Yes;
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      TempBlockAllObjWithCaption@1000 : TEMPORARY Record 2000000058;
+      BlockNotificationIDTok@1002 : TextConst '@@@={Locked};DEU=9A731292-B261-456D-9807-1EB40EB81AC1;ENU=9A731292-B261-456D-9807-1EB40EB81AC1';
+      BlockNotificationMsg@1001 : TextConst '@@@=%1 - a table name;DEU=Die Codes die globale Dimensionen werden in der Tabelle %1 geändert.;ENU=The global dimension codes are being changed in the table %1.';
+      DetailsMsg@1003 : TextConst 'DEU=Details.;ENU=Details.';
+
+    [External]
+    PROCEDURE ClearState@30();
+    BEGIN
+      TempBlockAllObjWithCaption.RESET;
+      TempBlockAllObjWithCaption.DELETEALL;
+    END;
+
+    [External]
+    PROCEDURE IsClear@3() : Boolean;
+    BEGIN
+      EXIT(TempBlockAllObjWithCaption.ISEMPTY);
+    END;
+
+    [External]
+    PROCEDURE IsSubscribed@37() : Boolean;
+    VAR
+      EventSubscription@1000 : Record 2000000140;
+    BEGIN
+      WITH EventSubscription DO BEGIN
+        SETRANGE("Subscriber Codeunit ID",CODEUNIT::"Block Table Ops Subscriber");
+        SETFILTER("Subscriber Function",'OnBeforeOnDatabase*');
+        SETRANGE("Publisher Object Type","Publisher Object Type"::Codeunit);
+        SETRANGE("Publisher Object ID",CODEUNIT::ApplicationManagement);
+        SETRANGE("Subscriber Instance",'Manual');
+        SETRANGE("Active Manual Instances",1);
+        SETRANGE(Active,TRUE);
+        EXIT(COUNT = 4);
+      END;
+    END;
+
+    LOCAL PROCEDURE BlockOperationIfChangeInProgress@24(RecRef@1000 : RecordRef);
+    VAR
+      ChangeGlobalDimLogEntry@1001 : Record 483;
+    BEGIN
+      // look into TempBlockAllObjWithCaption first to avoid reading ChangeGlobalDimLogEntry for performance reason
+      IF TempBlockAllObjWithCaption.GET(TempBlockAllObjWithCaption."Object Type"::Table,RecRef.NUMBER) THEN
+        IF NOT ChangeGlobalDimLogEntry.ISEMPTY THEN
+          IF ChangeGlobalDimLogEntry.GET(RecRef.NUMBER) THEN
+            IF ChangeGlobalDimLogEntry."Session ID" <> SESSIONID THEN BEGIN
+              SendBlockNotification(RecRef);
+              ERROR('');
+            END;
+    END;
+
+    PROCEDURE FindTablesToBlock@38() : Boolean;
+    VAR
+      ChangeGlobalDimLogEntry@1000 : Record 483;
+    BEGIN
+      IF ChangeGlobalDimLogEntry.ISEMPTY THEN
+        EXIT(FALSE);
+      TempBlockAllObjWithCaption."Object Type" := TempBlockAllObjWithCaption."Object Type"::Table;
+      ChangeGlobalDimLogEntry.FINDSET;
+      REPEAT
+        TempBlockAllObjWithCaption."Object ID" := ChangeGlobalDimLogEntry."Table ID";
+        TempBlockAllObjWithCaption.INSERT;
+      UNTIL ChangeGlobalDimLogEntry.NEXT = 0;
+      EXIT(NOT TempBlockAllObjWithCaption.ISEMPTY);
+    END;
+
+    PROCEDURE GetBlockNotificationID@29() Id : GUID;
+    BEGIN
+      EVALUATE(Id,BlockNotificationIDTok);
+    END;
+
+    LOCAL PROCEDURE SendBlockNotification@22(RecRef@1001 : RecordRef);
+    VAR
+      BlockNotification@1000 : Notification;
+    BEGIN
+      BlockNotification.ID(GetBlockNotificationID);
+      BlockNotification.RECALL;
+      BlockNotification.MESSAGE(STRSUBSTNO(BlockNotificationMsg,RecRef.NAME));
+      BlockNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
+      BlockNotification.ADDACTION(DetailsMsg,CODEUNIT::"Block Table Ops Subscriber",'OpenPage');
+      BlockNotification.SEND;
+    END;
+
+    PROCEDURE OpenPage@23(Notification@1000 : Notification);
+    BEGIN
+      PAGE.RUN(PAGE::"Change Global Dimensions");
+    END;
+
+    [EventSubscriber(Codeunit,1,OnBeforeOnDatabaseDelete)]
+    LOCAL PROCEDURE OnBeforeOnDatabaseDeleteHandler@40(RecRef@1000 : RecordRef);
+    BEGIN
+      BlockOperationIfChangeInProgress(RecRef);
+    END;
+
+    [EventSubscriber(Codeunit,1,OnBeforeOnDatabaseInsert)]
+    LOCAL PROCEDURE OnBeforeOnDatabaseInsertHandler@39(RecRef@1000 : RecordRef);
+    BEGIN
+      BlockOperationIfChangeInProgress(RecRef);
+    END;
+
+    [EventSubscriber(Codeunit,1,OnBeforeOnDatabaseModify)]
+    LOCAL PROCEDURE OnBeforeOnDatabaseModifyHandler@41(RecRef@1000 : RecordRef);
+    BEGIN
+      BlockOperationIfChangeInProgress(RecRef);
+    END;
+
+    [EventSubscriber(Codeunit,1,OnBeforeOnDatabaseRename)]
+    LOCAL PROCEDURE OnBeforeOnDatabaseRenameHandler@42(RecRef@1000 : RecordRef;xRecRef@1001 : RecordRef);
+    BEGIN
+      BlockOperationIfChangeInProgress(RecRef);
+    END;
+
+    [EventSubscriber(Codeunit,1,OnAfterGetDatabaseTableTriggerSetup)]
+    LOCAL PROCEDURE OnAfterGetDatabaseTableTriggerSetupHandler@1(TableId@1000 : Integer;VAR OnDatabaseInsert@1001 : Boolean;VAR OnDatabaseModify@1002 : Boolean;VAR OnDatabaseDelete@1003 : Boolean;VAR OnDatabaseRename@1004 : Boolean);
+    BEGIN
+      IF TempBlockAllObjWithCaption.GET(TempBlockAllObjWithCaption."Object Type"::Table,TableId) THEN BEGIN
+        OnDatabaseInsert := TRUE;
+        OnDatabaseModify := TRUE;
+        OnDatabaseRename := TRUE;
+        OnDatabaseDelete := TRUE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,45 @@
+﻿OBJECT Page 2162 O365 Social Networks
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Soziale Netzwerke des Unternehmens;
+               ENU=Company Social Networks];
+    InsertAllowed=No;
+    SourceTable=Table2122;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Namen an.;
+                           ENU=Specifies the name.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Name;
+                Editable=FALSE }
+
+    { 5   ;2   ;Field     ;
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=URL }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

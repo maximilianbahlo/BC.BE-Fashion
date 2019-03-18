@@ -1,0 +1,38 @@
+﻿OBJECT Table 7800 MS-Event Emitter Event Codes
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    ObsoleteState=Pending;
+    ObsoleteReason=Deprecated;
+    CaptionML=[DEU=MS-Ereignis-Emitter - Ereigniscodes;
+               ENU=MS-Event Emitter Event Codes];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Event Name          ;Text250       ;CaptionML=[DEU=Name des Ereignisses;
+                                                              ENU=Event Name] }
+    { 2   ;   ;No of Required Triggers;Integer    ;CaptionML=[DEU=Anzahl der erforderlichen Trigger;
+                                                              ENU=No of Required Triggers] }
+  }
+  KEYS
+  {
+    {    ;Event Name                              ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

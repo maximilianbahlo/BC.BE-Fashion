@@ -1,0 +1,38 @@
+﻿OBJECT Table 2152 O365 Country/Region
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Land/Region;
+               ENU=O365 Country/Region];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code] }
+    { 2   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 3   ;   ;VAT Scheme          ;Text30        ;CaptionML=[DEU=MwSt.-Schema;
+                                                              ENU=VAT Scheme] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;Code,Name,VAT Scheme                     }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,245 @@
+﻿OBJECT Page 2317 BC O365 Item Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Preis;
+               ENU=Price];
+    SourceTable=Table27;
+    DataCaptionExpr=Description;
+    PageType=Card;
+    RefreshOnActivate=Yes;
+    PromotedActionCategoriesML=[DEU=Neu,Verarbeiten,Bericht,Artikel,Historie,Sonderpreise und -rabatte,Genehmigen,Genehmigung anfordern,Details;
+                                ENU=New,Process,Report,Item,History,Special Prices & Discounts,Approve,Request Approval,Details];
+    OnInit=VAR
+             O365SalesInitialSetup@6115 : Record 2110;
+           BEGIN
+             IsUsingVAT := O365SalesInitialSetup.IsUsingVAT;
+           END;
+
+    OnOpenPage=BEGIN
+                 IF Description = '' THEN
+                   ItemCardStatus := ItemCardStatus::Delete
+                 ELSE
+                   ItemCardStatus := ItemCardStatus::Keep;
+               END;
+
+    OnNewRecord=BEGIN
+                  OnNewRec;
+                END;
+
+    OnInsertRecord=BEGIN
+                     IF Description = '' THEN
+                       ItemCardStatus := ItemCardStatus::Delete
+                     ELSE
+                       ItemCardStatus := ItemCardStatus::Keep;
+
+                     EXIT(TRUE);
+                   END;
+
+    OnModifyRecord=BEGIN
+                     IF Description = '' THEN
+                       ItemCardStatus := ItemCardStatus::Prompt
+                     ELSE
+                       ItemCardStatus := ItemCardStatus::Keep;
+
+                     EXIT(TRUE);
+                   END;
+
+    OnQueryClosePage=BEGIN
+                       EXIT(CanExitAfterProcessingItem);
+                     END;
+
+    OnAfterGetCurrRecord=VAR
+                           VATProductPostingGroup@1000 : Record 324;
+                           UnitOfMeasure@1001 : Record 204;
+                         BEGIN
+                           CreateItemFromTemplate;
+                           IF VATProductPostingGroup.GET("VAT Prod. Posting Group") THEN
+                             VATProductPostingGroupDescription := VATProductPostingGroup.Description;
+                           IF UnitOfMeasure.GET("Base Unit of Measure") THEN
+                             UnitOfMeasureDescription := UnitOfMeasure.GetDescriptionInCurrentLanguage;
+                           IsPageEditable := CurrPage.EDITABLE;
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 7       ;1   ;Action    ;
+                      Name=Delete;
+                      CaptionML=[DEU=Löschen;
+                                 ENU=Delete];
+                      ToolTipML=[DEU=Löscht den Datensatz.;
+                                 ENU=Delete the record.];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Invoicing-MDL-Delete;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(DeleteQst,FALSE) THEN
+                                   EXIT;
+                                 DELETE(TRUE);
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 3   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                Name=Item;
+                CaptionML=[DEU=Produkt/Dienstleistung;
+                           ENU=Product/Service];
+                GroupType=Group }
+
+    { 4   ;2   ;Field     ;
+                Name=Description;
+                ToolTipML=[DEU=Gibt an, was Sie verkaufen.;
+                           ENU=Specifies what you are selling.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Description;
+                Importance=Promoted }
+
+    { 38  ;2   ;Field     ;
+                CaptionML=[DEU=Preis;
+                           ENU=Price];
+                ToolTipML=[DEU=Gibt den Preis für eine Einheit an.;
+                           ENU=Specifies the price for one unit.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr="Unit Price";
+                Importance=Promoted }
+
+    { 6   ;2   ;Field     ;
+                CaptionML=[DEU=Preis pro;
+                           ENU=Price is per];
+                ToolTipML=[DEU=Gibt den Preis für eine Einheit an.;
+                           ENU=Specifies the price for one unit.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=UnitOfMeasureDescription;
+                Editable=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+
+                OnAssistEdit=VAR
+                               TempUnitOfMeasure@1000 : TEMPORARY Record 204;
+                             BEGIN
+                               TempUnitOfMeasure.CreateListInCurrentLangauage(TempUnitOfMeasure);
+                               IF TempUnitOfMeasure.GET("Base Unit of Measure") THEN;
+                               IF PAGE.RUNMODAL(PAGE::"O365 Units of Measure",TempUnitOfMeasure) = ACTION::LookupOK THEN BEGIN
+                                 VALIDATE("Base Unit of Measure",TempUnitOfMeasure.Code);
+                                 UnitOfMeasureDescription := TempUnitOfMeasure.Description;
+                               END;
+                             END;
+
+                QuickEntry=FALSE }
+
+    { 8   ;2   ;Field     ;
+                CaptionML=[DEU=Steuergruppe;
+                           ENU=Tax Group];
+                ToolTipML=[DEU=Gibt den Steuergruppencode für den Steuerdetaileintrag an.;
+                           ENU=Specifies the tax group code for the tax-detail entry.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr="Tax Group Code";
+                Visible=NOT IsUsingVAT;
+                Editable=IsPageEditable }
+
+    { 13  ;2   ;Field     ;
+                CaptionML=[DEU=MwSt.;
+                           ENU=VAT];
+                ToolTipML=[DEU=Gibt den MwSt.-Satz für diesen Preis an.;
+                           ENU=Specifies the VAT rate for this price.];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                NotBlank=Yes;
+                SourceExpr=VATProductPostingGroupDescription;
+                Visible=IsUsingVAT;
+                Editable=FALSE;
+                OnAssistEdit=VAR
+                               VATProductPostingGroup@1000 : Record 324;
+                             BEGIN
+                               IF PAGE.RUNMODAL(PAGE::"O365 VAT Product Posting Gr.",VATProductPostingGroup) = ACTION::LookupOK THEN BEGIN
+                                 VALIDATE("VAT Prod. Posting Group",VATProductPostingGroup.Code);
+                                 VATProductPostingGroupDescription := VATProductPostingGroup.Description;
+                               END;
+                             END;
+
+                QuickEntry=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      ItemCardStatus@1000 : 'Keep,Delete,Prompt';
+      ProcessNewItemOptionQst@1002 : TextConst 'DEU=Weiter bearbeiten,Verwerfen;ENU=Keep editing,Discard';
+      ProcessNewItemInstructionTxt@1001 : TextConst 'DEU=Beschreibung ist nicht vorhanden. Preis beibehalten?;ENU=Description is missing. Keep the price?';
+      VATProductPostingGroupDescription@1027 : Text[50];
+      NewMode@1006 : Boolean;
+      IsUsingVAT@6115 : Boolean;
+      IsPageEditable@1003 : Boolean;
+      UnitOfMeasureDescription@1004 : Text[10];
+      DeleteQst@1007 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
+
+    LOCAL PROCEDURE OnNewRec@16();
+    VAR
+      DocumentNoVisibility@1000 : Codeunit 1400;
+    BEGIN
+      IF GUIALLOWED AND DocumentNoVisibility.ItemNoSeriesIsDefault THEN
+        NewMode := TRUE;
+    END;
+
+    LOCAL PROCEDURE CanExitAfterProcessingItem@2() : Boolean;
+    VAR
+      Response@1000 : ',KeepEditing,Discard';
+    BEGIN
+      IF "No." = '' THEN
+        EXIT(TRUE);
+
+      IF ItemCardStatus = ItemCardStatus::Delete THEN BEGIN
+        // workaround for bug: delete for new empty record returns false
+        IF DELETE(TRUE) THEN;
+        EXIT(TRUE);
+      END;
+
+      IF GUIALLOWED AND (ItemCardStatus = ItemCardStatus::Prompt) THEN
+        CASE STRMENU(ProcessNewItemOptionQst,Response::KeepEditing,ProcessNewItemInstructionTxt) OF
+          Response::Discard:
+            EXIT(DELETE(TRUE));
+          ELSE
+            EXIT(FALSE);
+        END;
+
+      EXIT(TRUE);
+    END;
+
+    LOCAL PROCEDURE CreateItemFromTemplate@3();
+    VAR
+      ItemTemplate@1001 : Record 1301;
+      Item@1000 : Record 27;
+      O365SalesManagement@1002 : Codeunit 2107;
+    BEGIN
+      IF NewMode THEN BEGIN
+        IF ItemTemplate.NewItemFromTemplate(Item) THEN BEGIN
+          COPY(Item);
+          O365SalesManagement.SetItemDefaultValues(Item);
+          CurrPage.UPDATE;
+        END;
+        ItemCardStatus := ItemCardStatus::Delete;
+        NewMode := FALSE;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

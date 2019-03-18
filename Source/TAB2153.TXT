@@ -1,0 +1,39 @@
+﻿OBJECT Table 2153 O365 Payment Terms
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Zahlungsbedingungen;
+               ENU=O365 Payment Terms];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 2   ;   ;Due Date Calculation;DateFormula   ;CaptionML=[DEU=Fälligkeitsformel;
+                                                              ENU=Due Date Calculation] }
+    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+    { 1   ;Brick               ;Code,Description,Due Date Calculation    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

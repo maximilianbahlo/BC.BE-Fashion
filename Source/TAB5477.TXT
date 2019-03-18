@@ -1,0 +1,253 @@
+﻿OBJECT Table 5477 Purch. Inv. Entity Aggregate
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    OnInsert=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+               UpdateReferencedRecordIds;
+             END;
+
+    OnModify=BEGIN
+               "Last Modified Date Time" := CURRENTDATETIME;
+               UpdateReferencedRecordIds;
+             END;
+
+    OnRename=BEGIN
+               IF Posted AND (NOT IsRenameAllowed) THEN
+                 ERROR(CannotModifyPostedInvioceErr);
+
+               "Last Modified Date Time" := CURRENTDATETIME;
+               UpdateReferencedRecordIds;
+             END;
+
+    CaptionML=[DEU=Zusammenge. Eink.-Rechnungsposten;
+               ENU=Purch. Inv. Entity Aggregate];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegtyp;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=Angebot,Auftrag,Rechnung,Gutschrift,Rahmenbestellung,Reklamation;
+                                                                    ENU=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order];
+                                                   OptionString=Quote,Order,Invoice,Credit Memo,Blanket Order,Return Order }
+    { 2   ;   ;Buy-from Vendor No. ;Code20        ;TableRelation=Vendor;
+                                                   OnValidate=BEGIN
+                                                                UpdateVendorId;
+                                                              END;
+
+                                                   CaptionML=[DEU=Eink. von Kred.-Nr.;
+                                                              ENU=Buy-from Vendor No.];
+                                                   NotBlank=Yes }
+    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+                                                              ENU=No.] }
+    { 11  ;   ;Your Reference      ;Text35        ;CaptionML=[DEU=Ihre Referenz;
+                                                              ENU=Your Reference] }
+    { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
+                                                   CaptionML=[DEU=Zahlungsbedingungscode;
+                                                              ENU=Payment Terms Code] }
+    { 24  ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+                                                              ENU=Due Date] }
+    { 27  ;   ;Shipment Method Code;Code10        ;TableRelation="Shipment Method";
+                                                   CaptionML=[DEU=Lieferbedingungscode;
+                                                              ENU=Shipment Method Code] }
+    { 31  ;   ;Vendor Posting Group;Code20        ;TableRelation="Vendor Posting Group";
+                                                   CaptionML=[DEU=Kreditorenbuchungsgruppe;
+                                                              ENU=Vendor Posting Group] }
+    { 32  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code] }
+    { 35  ;   ;Prices Including VAT;Boolean       ;CaptionML=[DEU=Preise inkl. MwSt.;
+                                                              ENU=Prices Including VAT] }
+    { 43  ;   ;Purchaser Code      ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   CaptionML=[DEU=Einkäufercode;
+                                                              ENU=Purchaser Code] }
+    { 44  ;   ;Order No.           ;Code20        ;OnValidate=BEGIN
+                                                                UpdateOrderId;
+                                                              END;
+
+                                                   AccessByPermission=TableData 120=R;
+                                                   CaptionML=[DEU=Bestellnr.;
+                                                              ENU=Order No.] }
+    { 56  ;   ;Recalculate Invoice Disc.;Boolean  ;FieldClass=FlowField;
+                                                   CalcFormula=Exist("Purchase Line" WHERE (Document Type=FIELD(Document Type),
+                                                                                            Document No.=FIELD(No.),
+                                                                                            Recalculate Invoice Disc.=CONST(Yes)));
+                                                   CaptionML=[DEU=Rechnungsrabatt neu berechnen;
+                                                              ENU=Recalculate Invoice Disc.];
+                                                   Editable=No }
+    { 60  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+                                                              ENU=Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 61  ;   ;Amount Including VAT;Decimal       ;CaptionML=[DEU=Betrag inklusive MwSt.;
+                                                              ENU=Amount Including VAT];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 68  ;   ;Vendor Invoice No.  ;Code35        ;CaptionML=[DEU=Kred.-Rechnungsnr.;
+                                                              ENU=Vendor Invoice No.] }
+    { 79  ;   ;Buy-from Vendor Name;Text50        ;TableRelation=Vendor.Name;
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Eink. von Name;
+                                                              ENU=Buy-from Vendor Name] }
+    { 81  ;   ;Buy-from Address    ;Text50        ;CaptionML=[DEU=Eink. von Adresse;
+                                                              ENU=Buy-from Address] }
+    { 82  ;   ;Buy-from Address 2  ;Text50        ;CaptionML=[DEU=Eink. von Adresse 2;
+                                                              ENU=Buy-from Address 2] }
+    { 83  ;   ;Buy-from City       ;Text30        ;TableRelation=IF (Buy-from Country/Region Code=CONST()) "Post Code".City
+                                                                 ELSE IF (Buy-from Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Buy-from Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Eink. von Ort;
+                                                              ENU=Buy-from City] }
+    { 84  ;   ;Buy-from Contact    ;Text50        ;CaptionML=[DEU=Eink. von Kontakt;
+                                                              ENU=Buy-from Contact] }
+    { 88  ;   ;Buy-from Post Code  ;Code20        ;TableRelation=IF (Buy-from Country/Region Code=CONST()) "Post Code"
+                                                                 ELSE IF (Buy-from Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Buy-from Country/Region Code));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Eink. von PLZ-Code;
+                                                              ENU=Buy-from Post Code] }
+    { 89  ;   ;Buy-from County     ;Text30        ;CaptionML=[DEU=Eink. von Bundesregion;
+                                                              ENU=Buy-from County] }
+    { 90  ;   ;Buy-from Country/Region Code;Code10;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Eink. von Länder-/Regionscode;
+                                                              ENU=Buy-from Country/Region Code] }
+    { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+                                                              ENU=Document Date] }
+    { 1304;   ;Vendor Ledger Entry No.;Integer    ;TableRelation="Vendor Ledger Entry"."Entry No.";
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Kreditorenposten Lfd. Nr.;
+                                                              ENU=Vendor Ledger Entry No.] }
+    { 1305;   ;Invoice Discount Amount;Decimal    ;CaptionML=[DEU=Rechnungsrabattbetrag;
+                                                              ENU=Invoice Discount Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 5052;   ;Buy-from Contact No.;Code20        ;TableRelation=Contact;
+                                                   CaptionML=[DEU=Eink. von Kontaktnr.;
+                                                              ENU=Buy-from Contact No.] }
+    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+                                                              ENU=Id] }
+    { 9600;   ;Total Tax Amount    ;Decimal       ;CaptionML=[DEU=Gesamter Steuerbetrag;
+                                                              ENU=Total Tax Amount];
+                                                   AutoFormatType=1;
+                                                   AutoFormatExpr="Currency Code" }
+    { 9601;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+                                                              ENU=Status];
+                                                   OptionCaptionML=[@@@={Locked};
+                                                                    DEU=" ,Draft,In Review,Open,Paid,Canceled,Corrective";
+                                                                    ENU=" ,Draft,In Review,Open,Paid,Canceled,Corrective"];
+                                                   OptionString=[ ,Draft,In Review,Open,Paid,Canceled,Corrective] }
+    { 9602;   ;Posted              ;Boolean       ;CaptionML=[DEU=Gebucht;
+                                                              ENU=Posted] }
+    { 9624;   ;Discount Applied Before Tax;Boolean;CaptionML=[DEU=Rabatt vor Steuern;
+                                                              ENU=Discount Applied Before Tax] }
+    { 9630;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+                                                              ENU=Last Modified Date Time];
+                                                   Editable=No }
+    { 9631;   ;Vendor Id           ;GUID          ;TableRelation=Vendor.Id;
+                                                   OnValidate=BEGIN
+                                                                UpdateVendorNo;
+                                                              END;
+
+                                                   CaptionML=[DEU=Kreditoren-ID;
+                                                              ENU=Vendor Id] }
+    { 9632;   ;Order Id            ;GUID          ;OnValidate=BEGIN
+                                                                UpdateOrderNo;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bestell-ID;
+                                                              ENU=Order Id] }
+  }
+  KEYS
+  {
+    {    ;No.,Posted                              ;Clustered=Yes }
+    {    ;Id                                       }
+    {    ;Vendor Ledger Entry No.                  }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CannotModifyPostedInvioceErr@1000 : TextConst '@@@={Locked};DEU=The invoice has been posted and can no longer be modified.;ENU=The invoice has been posted and can no longer be modified.';
+      IsRenameAllowed@1001 : Boolean;
+
+    LOCAL PROCEDURE UpdateVendorNo@1();
+    VAR
+      Vendor@1000 : Record 23;
+    BEGIN
+      IF ISNULLGUID("Vendor Id") THEN
+        EXIT;
+
+      Vendor.SETRANGE(Id,"Vendor Id");
+      IF NOT Vendor.FINDFIRST THEN
+        EXIT;
+
+      "Buy-from Vendor No." := Vendor."No.";
+    END;
+
+    LOCAL PROCEDURE UpdateVendorId@2();
+    VAR
+      Vendor@1000 : Record 23;
+    BEGIN
+      IF "Buy-from Vendor No." = '' THEN BEGIN
+        CLEAR("Vendor Id");
+        EXIT;
+      END;
+
+      IF NOT Vendor.GET("Buy-from Vendor No.") THEN
+        EXIT;
+
+      "Vendor Id" := Vendor.Id;
+    END;
+
+    LOCAL PROCEDURE UpdateOrderNo@4();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      IF ISNULLGUID("Order Id") THEN
+        EXIT;
+
+      PurchaseHeader.SETRANGE(Id,"Order Id");
+      PurchaseHeader.SETRANGE("Document Type",PurchaseHeader."Document Type"::Order);
+      IF NOT PurchaseHeader.FINDFIRST THEN
+        EXIT;
+
+      "Order No." := PurchaseHeader."No.";
+    END;
+
+    LOCAL PROCEDURE UpdateOrderId@3();
+    VAR
+      PurchaseHeader@1000 : Record 38;
+    BEGIN
+      IF NOT PurchaseHeader.GET(PurchaseHeader."Document Type"::Order,"Order No.") THEN
+        EXIT;
+
+      "Order Id" := PurchaseHeader.Id;
+    END;
+
+    PROCEDURE UpdateReferencedRecordIds@5();
+    BEGIN
+      UpdateVendorId;
+
+      IF ("Order No." <> '') AND ISNULLGUID("Order Id") THEN
+        UpdateOrderId;
+    END;
+
+    PROCEDURE SetIsRenameAllowed@6(RenameAllowed@1000 : Boolean);
+    BEGIN
+      IsRenameAllowed := RenameAllowed;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

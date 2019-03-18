@@ -1,0 +1,45 @@
+﻿OBJECT Page 5224 Employee Posting Groups
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Mitarbeiterbuchungsgruppen;
+               ENU=Employee Posting Groups];
+    SourceTable=Table5221;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt einen Bezeichner für die Mitarbeiterbuchungsgruppe an.;
+                           ENU=Specifies an identifier for the employee posting group.];
+                ApplicationArea=#BasicHR;
+                SourceExpr=Code }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Sachkonto an, das beim Buchen von Verbindlichkeiten an Mitarbeiter in dieser Buchungsgruppe verwendet werden soll.;
+                           ENU=Specifies the general ledger account to use when you post payables to employees in this posting group.];
+                ApplicationArea=#BasicHR;
+                SourceExpr="Payables Account" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

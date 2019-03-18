@@ -1,0 +1,94 @@
+﻿OBJECT Page 1880 VAT Assisted Setup Template
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Vorlage für unterstütztes MwSt.-Setup;
+               ENU=VAT Assisted Setup Template];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table1878;
+    PageType=ListPart;
+    OnOpenPage=BEGIN
+                 PopulateRecFromTemplates;
+                 ShowCustomerTemplate;
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 4   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt eine Beschreibung für das unterstützte Setup für die MwSt. an.;
+                           ENU=Specifies a description of the VAT assisted setup.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr=Description;
+                Editable=False }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die standardmäßige MwSt.-Geschäftsbuchungsgruppe für Kreditoren und Debitoren an.;
+                           ENU=Specifies the default VAT business posting group for the customers and vendors.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default VAT Bus. Posting Grp";
+                Visible=VATBusPostingVisible }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die standardmäßige MwSt.-Produktionsbuchungsgruppe für Kreditoren und Debitoren an.;
+                           ENU=Specifies the default VAT production posting group for the customers and vendors.];
+                ApplicationArea=#Basic,#Suite;
+                SourceExpr="Default VAT Prod. Posting Grp";
+                Visible=VATProdPostingVisible }
+
+  }
+  CODE
+  {
+    VAR
+      VATProdPostingVisible@1000 : Boolean;
+      VATBusPostingVisible@1001 : Boolean;
+
+    PROCEDURE ShowCustomerTemplate@2();
+    BEGIN
+      ResetVisibility;
+      VATBusPostingVisible := TRUE;
+      SETRANGE("Table ID",DATABASE::Customer);
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE ShowVendorTemplate@3();
+    BEGIN
+      ResetVisibility;
+      VATBusPostingVisible := TRUE;
+      SETRANGE("Table ID",DATABASE::Vendor);
+      CurrPage.UPDATE;
+    END;
+
+    PROCEDURE ShowItemTemplate@4();
+    BEGIN
+      ResetVisibility;
+      VATProdPostingVisible := TRUE;
+      SETRANGE("Table ID",DATABASE::Item);
+      CurrPage.UPDATE;
+    END;
+
+    LOCAL PROCEDURE ResetVisibility@6();
+    BEGIN
+      VATBusPostingVisible := FALSE;
+      VATProdPostingVisible := FALSE;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

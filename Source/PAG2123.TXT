@@ -1,0 +1,70 @@
+﻿OBJECT Page 2123 O365 Incoming Doc. Att. Pict.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Bildanlage;
+               ENU=Attachment Picture];
+    SourceTable=Table133;
+    SourceTableView=WHERE(Type=CONST(Image));
+    PageType=Card;
+    OnAfterGetRecord=BEGIN
+                       IF NOT IncomingDocumentAttachment.GET("Incoming Document Entry No.","Line No.") THEN
+                         IncomingDocumentAttachment.INIT;
+                       IncomingDocumentAttachment.CALCFIELDS(Content);
+                       SETRECFILTER;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5       ;    ;ActionContainer;
+                      CaptionML=[DEU=Neu;
+                                 ENU=New];
+                      ActionContainerType=ActionItems }
+      { 2       ;1   ;Action    ;
+                      Name=DeleteLine;
+                      CaptionML=[DEU=Anhang entfernen;
+                                 ENU=Remove attachment];
+                      ApplicationArea=#Basic,#Suite,#Invoicing;
+                      Promoted=Yes;
+                      Image=Delete;
+                      OnAction=BEGIN
+                                 IF NOT CONFIRM(DeleteQst,TRUE) THEN
+                                   EXIT;
+                                 DELETE;
+                                 CurrPage.CLOSE;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Field     ;
+                Name=AttachmentContent;
+                ToolTipML=[DEU="Gibt den Inhalt des Anhang an. ";
+                           ENU="Specifies the content of the attachment. "];
+                ApplicationArea=#Basic,#Suite,#Invoicing;
+                SourceExpr=Content;
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      IncomingDocumentAttachment@1000 : Record 133;
+      DeleteQst@1002 : TextConst 'DEU=Sind Sie sicher?;ENU=Are you sure?';
+
+    BEGIN
+    END.
+  }
+}
+

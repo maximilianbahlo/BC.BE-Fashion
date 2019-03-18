@@ -1,0 +1,94 @@
+﻿OBJECT Page 2196 O365 Link to Financials
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=O365-Link zu Financials;
+               ENU=O365 Link to Financials];
+    PageType=CardPart;
+    OnInit=BEGIN
+             Initialize;
+           END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;    ;Container ;
+                ContainerType=ContentArea }
+
+    { 3   ;1   ;Field     ;
+                Name=StayTunedLbl;
+                CaptionML=[DEU=Wir erstellen die Microsoft-Webdienstumgebung für die Fakturierung. Halten Sie sich bereit!;
+                           ENU=We're building the Microsoft Invoicing web experience. Stay tuned!];
+                ToolTipML=[DEU=Gibt an, dass wir die Microsoft-Webdienstumgebung für die Fakturierung erstellen.;
+                           ENU=Specifies that we're building the Microsoft Invoicing web experience.];
+                ApplicationArea=#Invoicing;
+                Visible=IsFinApp;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE }
+
+    { 4   ;1   ;Field     ;
+                Name=TryOutLbl;
+                CaptionML=[DEU=Testen Sie das Bewertungsunternehmen von Dynamics 365.;
+                           ENU=Try out the Dynamics 365 evaluation company.];
+                ToolTipML=[DEU=Gibt an, dass das Bewertungsunternehmen von Dynamics NAV getestet werden soll.;
+                           ENU=Specifies to try out the Dynamics NAV evaluation company];
+                ApplicationArea=#Invoicing;
+                Visible=IsFinApp;
+                Editable=FALSE;
+                Style=StrongAccent;
+                StyleExpr=TRUE }
+
+    { 2   ;1   ;Field     ;
+                Name=LinkToFinancials;
+                ApplicationArea=#Invoicing;
+                SourceExpr=TryD365FinancialsLbl;
+                Visible=IsFinApp;
+                Editable=FALSE;
+                OnDrillDown=BEGIN
+                              ChangeToEvaluationCompany;
+                            END;
+
+                ShowCaption=No }
+
+  }
+  CODE
+  {
+    VAR
+      IdentityManagement@1001 : Codeunit 9801;
+      IsFinApp@1000 : Boolean;
+      TryD365FinancialsLbl@1004 : TextConst 'DEU=Klicken Sie hier, um das Unternehmen zu ändern.;ENU=Click here to change company.';
+      SignOutToStartTrialMsg@1003 : TextConst 'DEU=Danke, dass Sie sich für Dynamics 365 for Finance and Operations, Business edition, interessieren.\\Sie müssen sich abmelden und wieder anmelden, damit es losgehen kann.;ENU=We''re glad you''ve chosen to explore Dynamics 365 for Finance and Operations, Business edition!\\To get going, please sign out and sign in again.';
+      EvaluationCompanyDoesNotExistsMsg@1002 : TextConst 'DEU=Dynamics 365 for Finance and Operations, Business edition, kann nicht gestartet werden, da Ihr Bewertungsunternehmen noch nicht eingerichtet ist.;ENU=We''re unable to start Dynamics 365 for Finance and Operations, Business edition because your evaluation company is not yet set up.';
+
+    LOCAL PROCEDURE Initialize@6();
+    BEGIN
+      IsFinApp := IdentityManagement.IsFinAppId;
+    END;
+
+    LOCAL PROCEDURE ChangeToEvaluationCompany@7();
+    VAR
+      UserPersonalization@1001 : Record 2000000073;
+      Company@1000 : Record 2000000006;
+    BEGIN
+      Company.SETRANGE("Evaluation Company",TRUE);
+      IF Company.FINDFIRST THEN BEGIN
+        UserPersonalization.GET(USERSECURITYID);
+        UserPersonalization.VALIDATE(Company,Company.Name);
+        UserPersonalization.MODIFY(TRUE);
+        MESSAGE(SignOutToStartTrialMsg)
+      END ELSE
+        MESSAGE(EvaluationCompanyDoesNotExistsMsg);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

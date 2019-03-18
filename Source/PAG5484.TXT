@@ -1,0 +1,121 @@
+﻿OBJECT Page 5484 G/L Entry Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[@@@={Locked};
+               DEU=generalLedgerEntries;
+               ENU=generalLedgerEntries];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table17;
+    DelayedInsert=Yes;
+    PageType=API;
+    EntitySetName=generalLedgerEntries;
+    EntityName=generalLedgerEntry;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 12  ;2   ;Field     ;
+                Name=id;
+                CaptionML=[@@@={Locked};
+                           DEU=Id;
+                           ENU=Id];
+                ApplicationArea=#All;
+                SourceExpr="Entry No." }
+
+    { 4   ;2   ;Field     ;
+                Name=postingDate;
+                CaptionML=[@@@={Locked};
+                           DEU=postingDate;
+                           ENU=postingDate];
+                ApplicationArea=#All;
+                SourceExpr="Posting Date" }
+
+    { 5   ;2   ;Field     ;
+                Name=documentNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=documentNumber;
+                           ENU=documentNumber];
+                ApplicationArea=#All;
+                SourceExpr="Document No." }
+
+    { 6   ;2   ;Field     ;
+                Name=documentType;
+                CaptionML=[@@@={Locked};
+                           DEU=documentType;
+                           ENU=documentType];
+                ApplicationArea=#All;
+                SourceExpr="Document Type" }
+
+    { 7   ;2   ;Field     ;
+                Name=accountId;
+                CaptionML=[@@@={Locked};
+                           DEU=accountId;
+                           ENU=accountId];
+                ApplicationArea=#All;
+                SourceExpr="Account Id" }
+
+    { 8   ;2   ;Field     ;
+                Name=accountNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=accountNumber;
+                           ENU=accountNumber];
+                ApplicationArea=#All;
+                SourceExpr="G/L Account No." }
+
+    { 9   ;2   ;Field     ;
+                Name=description;
+                CaptionML=[@@@={Locked};
+                           DEU=description;
+                           ENU=description];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 10  ;2   ;Field     ;
+                Name=debitAmount;
+                CaptionML=[@@@={Locked};
+                           DEU=debitAmount;
+                           ENU=debitAmount];
+                ApplicationArea=#All;
+                SourceExpr="Debit Amount" }
+
+    { 11  ;2   ;Field     ;
+                Name=creditAmount;
+                CaptionML=[@@@={Locked};
+                           DEU=creditAmount;
+                           ENU=creditAmount];
+                ApplicationArea=#All;
+                SourceExpr="Credit Amount" }
+
+    { 13  ;2   ;Field     ;
+                Name=lastModifiedDateTime;
+                CaptionML=[@@@={Locked};
+                           DEU=LastModifiedDateTime;
+                           ENU=LastModifiedDateTime];
+                ApplicationArea=#All;
+                SourceExpr="Last Modified DateTime" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

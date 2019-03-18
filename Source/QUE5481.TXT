@@ -1,0 +1,69 @@
+﻿OBJECT Query 5481 Vendor Purchases Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[@@@={Locked};
+               DEU=vendorPurchases;
+               ENU=vendorPurchases];
+    EntitySetName=vendorPurchases;
+    EntityName=vendorPurchase;
+    QueryType=API;
+  }
+  ELEMENTS
+  {
+    { 1   ;    ;DataItem;                    ;
+               DataItemTable=Table23 }
+
+    { 6   ;1   ;Column  ;vendorId            ;
+               CaptionML=[@@@={Locked};
+                          DEU=Id;
+                          ENU=Id];
+               DataSource=Id }
+
+    { 2   ;1   ;Column  ;vendorNumber        ;
+               CaptionML=[@@@={Locked};
+                          DEU=No;
+                          ENU=No];
+               DataSource=No. }
+
+    { 8   ;1   ;Column  ;name                ;
+               CaptionML=[@@@={Locked};
+                          DEU=Name;
+                          ENU=Name];
+               DataSource=Name }
+
+    { 3   ;1   ;DataItem;                    ;
+               DataItemTable=Table25;
+               DataItemLink=Vendor No.=Vendor."No.";
+               DataItemLinkType=SQL Advanced Options }
+
+    { 4   ;2   ;Column  ;totalPurchaseAmount ;
+               CaptionML=[@@@={Locked};
+                          DEU=TotalPurchaseAmount;
+                          ENU=TotalPurchaseAmount];
+               ReverseSign=Yes;
+               DataSource=Purchase (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 5   ;2   ;Filter  ;dateFilter          ;
+               CaptionML=[@@@={Locked};
+                          DEU=DateFilter;
+                          ENU=DateFilter];
+               DataSource=Posting Date }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

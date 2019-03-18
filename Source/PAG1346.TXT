@@ -1,0 +1,103 @@
+﻿OBJECT Page 1346 Purchases Price and Line Disc.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Einkaufspreise;
+               ENU=Purchase Prices];
+    SourceTable=Table1315;
+    PageType=ListPart;
+    SourceTableTemporary=Yes;
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 26  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, ob die Zeile für einen Einkaufspreis oder einen Einkaufszeilenrabatt gilt.;
+                           ENU=Specifies if the line is for a purchase price or a purchase line discount.];
+                ApplicationArea=#Suite;
+                SourceExpr="Line Type" }
+
+    { 18  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Einheit an, die in der Einkaufsbelegzeile verwendet werden muss, um den Einkaufspreis oder Rabatt zu garantieren.;
+                           ENU=Specifies how each unit of the item or resource is measured, such as in pieces or hours. By default, the value in the Base Unit of Measure field on the item or resource card is inserted.];
+                ApplicationArea=#Suite;
+                SourceExpr="Unit of Measure Code" }
+
+    { 21  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Menge an, die im Einkaufsbeleg eingegeben werden muss, um den Einkaufspreis oder Rabatt zu garantieren.;
+                           ENU=Specifies the quantity that must be entered on the purchase document to warrant the purchase price or discount.];
+                ApplicationArea=#Suite;
+                SourceExpr="Minimum Quantity" }
+
+    { 16  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den gewährten prozentualen Rabatt für den Artikel in der Zeile an.;
+                           ENU=Specifies the discount percentage that is granted for the item on the line.];
+                ApplicationArea=#Suite;
+                SourceExpr="Line Discount %" }
+
+    { 13  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den VK-Preis an, der in Einkaufsbelegen gewährt wird, wenn bestimmt Kriterien wie Einkaufscode, Währungscode und Datum erfüllt sind.;
+                           ENU=Specifies the unit price that is granted on purchase documents if certain criteria are met, such as purchase code, currency code, and date.];
+                ApplicationArea=#Suite;
+                SourceExpr="Direct Unit Cost" }
+
+    { 12  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, ab dem der Einkaufszeilenrabatt gilt.;
+                           ENU=Specifies the date from which the purchase line discount is valid.];
+                ApplicationArea=#Suite;
+                SourceExpr="Starting Date" }
+
+    { 11  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt das Datum an, bis zu dem der Einkaufszeilenrabatt gilt.;
+                           ENU=Specifies the date to which the purchase line discount is valid.];
+                ApplicationArea=#Suite;
+                SourceExpr="Ending Date" }
+
+    { 9   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Währung an, die in der Einkaufsbelegzeile verwendet werden muss, um den Einkaufspreis oder Rabatt zu garantieren.;
+                           ENU=Specifies the currency that must be used on the purchase document line to warrant the purchase price or discount.];
+                ApplicationArea=#Suite;
+                SourceExpr="Currency Code" }
+
+    { 5   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante an, die in der Einkaufsbelegzeile verwendet werden muss, um den Einkaufspreis oder Rabatt zu garantieren.;
+                           ENU=Specifies the variant that must be used on the purchase document line to warrant the purchase price or discount.];
+                ApplicationArea=#Suite;
+                SourceExpr="Variant Code" }
+
+    { 3   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Nummer des Kreditors an, der den Zeilenrabatt für den Artikel anbietet.;
+                           ENU=Specifies the number of the vendor who offers the line discount on the item.];
+                ApplicationArea=#Suite;
+                SourceExpr="Vendor No." }
+
+  }
+  CODE
+  {
+
+    [External]
+    PROCEDURE LoadItem@1(Item@1000 : Record 27);
+    BEGIN
+      CLEAR(Rec);
+
+      LoadDataForItem(Item);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

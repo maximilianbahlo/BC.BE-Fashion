@@ -1,0 +1,101 @@
+﻿OBJECT Page 5497 Retained Earnings Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[@@@={Locked};
+               DEU=retainedEarningsStatement;
+               ENU=retainedEarningsStatement];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5503;
+    DelayedInsert=Yes;
+    PageType=API;
+    SourceTableTemporary=Yes;
+    EntitySetName=retainedEarningsStatement;
+    EntityName=retainedEarningsStatement;
+    OnOpenPage=VAR
+                 GraphMgtReports@1002 : Codeunit 5488;
+                 RecVariant@1001 : Variant;
+                 ReportAPIType@1000 : 'Balance Sheet,Income Statement,Trial Balance,CashFlow Statement,Aged Accounts Payable,Aged Accounts Receivable,Retained Earnings';
+               BEGIN
+                 RecVariant := Rec;
+                 GraphMgtReports.SetUpAccountScheduleBaseAPIDataWrapper(RecVariant,ReportAPIType::"Retained Earnings");
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 8   ;2   ;Field     ;
+                Name=lineNumber;
+                CaptionML=[@@@={Locked};
+                           DEU=Line No.;
+                           ENU=Line No.];
+                ApplicationArea=#All;
+                SourceExpr="Line No." }
+
+    { 7   ;2   ;Field     ;
+                Name=display;
+                CaptionML=[@@@={Locked};
+                           DEU=Description;
+                           ENU=Description];
+                ApplicationArea=#All;
+                SourceExpr=Description }
+
+    { 6   ;2   ;Field     ;
+                Name=netChange;
+                CaptionML=[@@@={Locked};
+                           DEU=Net Change;
+                           ENU=Net Change];
+                ApplicationArea=#All;
+                BlankZero=Yes;
+                SourceExpr="Net Change";
+                AutoFormatType=10 }
+
+    { 5   ;2   ;Field     ;
+                Name=lineType;
+                CaptionML=[@@@={Locked};
+                           DEU=Line Type;
+                           ENU=Line Type];
+                ApplicationArea=#All;
+                SourceExpr="Line Type" }
+
+    { 4   ;2   ;Field     ;
+                Name=indentation;
+                CaptionML=[@@@={Locked};
+                           DEU=Indentation;
+                           ENU=Indentation];
+                ApplicationArea=#All;
+                SourceExpr=Indentation }
+
+    { 3   ;2   ;Field     ;
+                Name=dateFilter;
+                CaptionML=[@@@={Locked};
+                           DEU=Date Filter;
+                           ENU=Date Filter];
+                ApplicationArea=#All;
+                SourceExpr="Date Filter" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

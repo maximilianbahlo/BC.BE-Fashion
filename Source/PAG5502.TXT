@@ -1,0 +1,122 @@
+﻿OBJECT Page 5502 Trial Balance Entity
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.11.17;
+    Time=12:00:00;
+    Version List=NAVW111.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[@@@={Locked};
+               DEU=trialBalance;
+               ENU=trialBalance];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5488;
+    DelayedInsert=Yes;
+    PageType=API;
+    SourceTableTemporary=Yes;
+    EntitySetName=trialBalance;
+    EntityName=trialBalance;
+    OnOpenPage=VAR
+                 GraphMgtReports@1000 : Codeunit 5488;
+                 RecVariant@1001 : Variant;
+               BEGIN
+                 RecVariant := Rec;
+                 GraphMgtReports.SetUpTrialBalanceAPIData(RecVariant);
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1   ;0   ;Container ;
+                ContainerType=ContentArea }
+
+    { 2   ;1   ;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 3   ;2   ;Field     ;
+                Name=number;
+                CaptionML=[@@@={Locked};
+                           DEU=No.;
+                           ENU=No.];
+                ApplicationArea=#All;
+                SourceExpr="No." }
+
+    { 12  ;2   ;Field     ;
+                Name=accountId;
+                CaptionML=[@@@={Locked};
+                           DEU=Account Id;
+                           ENU=Account Id];
+                ApplicationArea=#All;
+                SourceExpr="Account Id" }
+
+    { 11  ;2   ;Field     ;
+                Name=accountType;
+                CaptionML=[@@@={Locked};
+                           DEU=Account Type;
+                           ENU=Account Type];
+                ApplicationArea=#All;
+                SourceExpr="Account Type" }
+
+    { 4   ;2   ;Field     ;
+                Name=display;
+                CaptionML=[@@@={Locked};
+                           DEU=Name;
+                           ENU=Name];
+                ApplicationArea=#All;
+                SourceExpr=Name }
+
+    { 5   ;2   ;Field     ;
+                Name=totalDebit;
+                CaptionML=[@@@={Locked};
+                           DEU=Total Debit;
+                           ENU=Total Debit];
+                ApplicationArea=#All;
+                SourceExpr="Total Debit" }
+
+    { 6   ;2   ;Field     ;
+                Name=totalCredit;
+                CaptionML=[@@@={Locked};
+                           DEU=Total Credit;
+                           ENU=Total Credit];
+                ApplicationArea=#All;
+                SourceExpr="Total Credit" }
+
+    { 7   ;2   ;Field     ;
+                Name=balanceAtDateDebit;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance at Date Debit;
+                           ENU=Balance at Date Debit];
+                ApplicationArea=#All;
+                SourceExpr="Balance at Date Debit" }
+
+    { 8   ;2   ;Field     ;
+                Name=balanceAtDateCredit;
+                CaptionML=[@@@={Locked};
+                           DEU=Balance at Date Credit;
+                           ENU=Balance at Date Credit];
+                ApplicationArea=#All;
+                SourceExpr="Balance at Date Credit" }
+
+    { 9   ;2   ;Field     ;
+                Name=dateFilter;
+                CaptionML=[@@@={Locked};
+                           DEU=Date Filter;
+                           ENU=Date Filter];
+                ApplicationArea=#All;
+                SourceExpr="Date Filter" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

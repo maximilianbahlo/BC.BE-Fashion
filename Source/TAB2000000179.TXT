@@ -1,0 +1,39 @@
+﻿OBJECT Table 2000000179 OData Edm Type
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.12.17;
+    Time=12:00:00;
+    Version List=;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    CaptionML=[DEU=OData-Edm-Typ;
+               ENU=OData Edm Type];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Key                 ;Code50        ;CaptionML=[DEU=Schlüssel;
+                                                              ENU=Key] }
+    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+                                                              ENU=Description] }
+    { 10  ;   ;Edm Xml             ;BLOB          ;CaptionML=[DEU=EDM-XML;
+                                                              ENU=Edm Xml];
+                                                   SubType=User-Defined }
+  }
+  KEYS
+  {
+    {    ;Key                                     ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
