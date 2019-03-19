@@ -4,7 +4,7 @@
   {
     Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW111.00.00.20348,FN10.00;
   }
   PROPERTIES
   {
@@ -175,6 +175,10 @@
     LOCAL PROCEDURE MakeSingleLevelAdjmt@12(VAR TheItem@1001 : Record 27);
     VAR
       TempAvgCostAdjmtEntryPoint@1000 : TEMPORARY Record 5804;
+      ItemApplicationEntry_LT@5079200 : Record 339;
+      ItemLedgerEntry_LT@5079201 : Record 32;
+      AvgCostAdjmtEntryPoint_LT@5079202 : Record 5804;
+      ValueEntry_LT@5079203 : Record 5802;
     BEGIN
       LevelNo[1] := LevelNo[1] + 1;
 
@@ -203,6 +207,21 @@
             AdjustItemAvgCost(TempAvgCostAdjmtEntryPoint);
             PostAdjmtBuf;
             UpdateItemUnitCost(TempAvgCostAdjmtEntryPoint);
+
+            // Fashion...
+            // COMMIT;   // Fashion commit auskommentiert, da sonst Fehler bei Rollback! -->am Ende Kennzeichen auf Posten gesetzt
+            ItemApplicationEntry_LT.LOCKTABLE;
+            ItemApplicationEntry_LT.FIND('+');
+            ItemLedgerEntry_LT.LOCKTABLE;
+            ItemLedgerEntry_LT.FIND('+');
+            AvgCostAdjmtEntryPoint_LT.LOCKTABLE;
+            IF AvgCostAdjmtEntryPoint_LT.FIND('+') THEN;
+            ValueEntry_LT.LOCKTABLE;
+            ValueEntry_LT.FIND('+');
+            CLEAR(ItemJnlPostLine);
+            ItemJnlPostLine.SetCalledFromAdjustment(TRUE,PostToGL);
+            // ...Fashion
+
           UNTIL (TheItem.NEXT = 0) OR LevelExceeded;
     END;
 
@@ -1743,6 +1762,44 @@
             RoundAmt(NewAdjustedCostACY / ItemJnlLine."Quantity (Base)",Currency."Unit-Amount Rounding Precision");
         END;
 
+        // Fashion....
+        ItemJnlLine.Colour := Colour;
+        ItemJnlLine."Size Run" := "Size Run";
+        ItemJnlLine.Size := Size;
+        ItemJnlLine.Season := Season;
+        ItemJnlLine."Order Season" := "Order Season";
+        ItemJnlLine.Brand := Brand;
+        ItemJnlLine.Division := Division;
+        ItemJnlLine."Main Waregroup" := "Main Waregroup";
+        ItemJnlLine."Vendor No." := "Vendor No.";
+        ItemJnlLine."Vendor Item No." := "Vendor Item No.";
+        ItemJnlLine."Statistic Colour Code" := "Statistic Colour Code";  // BEDAV USC 16.10.15
+        ItemJnlLine."Campaign No." := "Campaign No.";
+        ItemJnlLine."EAN-Code" := "EAN-Code";
+        ItemJnlLine."Gross Sales Price (LCY)" := "Gross Sales Price (LCY)";
+        ItemJnlLine."Label Price (LCY)" := "Label Price (LCY)";
+        ItemJnlLine."Ident Numbers Type" := "Ident Numbers Type";
+        ItemJnlLine."Order Type (fix)" := "Order Type (fix)";
+        ItemJnlLine."Order Type (variable)" := "Order Type (variable)";
+        ItemJnlLine."Purchase Type" := "Purchase Type";
+        ItemJnlLine."Sales Zone" := "Sales Zone";
+        ItemJnlLine."Item Category Code" := "Item Category Code";
+        ItemJnlLine."Product Group Code" := "Product Group Code";
+        ItemJnlLine."Salespers./Purch. Code" := "Salespers./Purch. Code";
+        ItemJnlLine.FDim1 := FDim1;
+        ItemJnlLine.FDim2 := FDim2;
+        ItemJnlLine.FDim3 := FDim3;
+        ItemJnlLine.FDim4 := FDim4;
+        ItemJnlLine.FDim5 := FDim5;
+        ItemJnlLine.FDim6 := FDim6;
+        ItemJnlLine.FDim7 := FDim7;
+        ItemJnlLine.FDim8 := FDim8;
+        ItemJnlLine.FDim9 := FDim9;
+        ItemJnlLine.FDim10 := FDim10;
+        ItemJnlLine."EAN-Code" := "EAN-Code";
+        ItemJnlLine."Shipment Posted" := OrigValueEntry."Shipment Posted";
+        // ...Fashion
+
         ItemJnlLine."Shortcut Dimension 1 Code" := "Global Dimension 1 Code";
         ItemJnlLine."Shortcut Dimension 2 Code" := "Global Dimension 2 Code";
         ItemJnlLine."Dimension Set ID" := "Dimension Set ID";
@@ -2361,6 +2418,11 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV USC 16.10.15 Anpassungen an neues Farbdatenmodell
+    }
     END.
   }
 }

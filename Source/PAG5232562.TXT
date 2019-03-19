@@ -1,0 +1,153 @@
+﻿OBJECT Page 5232562 Posted Advice List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchte Avisübersicht;
+               ENU=Posted Advice List];
+    SourceTable=Table5079419;
+    PageType=List;
+    CardPageID=Posted Advice;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1140000;1;Group     ;
+                GroupType=Repeater }
+
+    { 1140001;2;Field     ;
+                SourceExpr="No." }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Source Advice No." }
+
+    { 1140003;2;Field     ;
+                SourceExpr="Vendor Shipment No." }
+
+    { 1140005;2;Field     ;
+                SourceExpr="Creation Date" }
+
+    { 1140007;2;Field     ;
+                SourceExpr="Created by User" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Purchaser Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Purchaser Name" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="First Order No.";
+                Editable=false }
+
+    { 1119402002;2;Field  ;
+                SourceExpr="Order Type (variable)" }
+
+    { 1140009;2;Field     ;
+                SourceExpr="Buy-from Vendor No." }
+
+    { 1140011;2;Field     ;
+                SourceExpr="Buy-from Vendor Name" }
+
+    { 1140017;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 1140021;2;Field     ;
+                SourceExpr="Expected Receipt Date" }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Finished }
+
+    { 1119402006;2;Field  ;
+                SourceExpr="Finished from User" }
+
+    { 1119402008;2;Field  ;
+                SourceExpr="Finished at Date" }
+
+    { 1119402010;2;Field  ;
+                SourceExpr="Finished at Time" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Quantity Received" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Missing Qty. in Adv.Finished" }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Transport Reference" }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Est. Time of Departure ETD" }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Port of Departure" }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Port of Arrival" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Estimated Time of Arrival ETA" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Bill of Lading No." }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Container No." }
+
+    { 5079214;2;Field     ;
+                SourceExpr="No. of Boxes" }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Type of shipment" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Unit Volume" }
+
+    { 5079211;2;Field     ;
+                SourceExpr=Weight }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Customs Registration No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Container Type" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Transport Method" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Transport Method Desc." }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV LT 14.08.15 Menge
+    }
+    END.
+  }
+}
+

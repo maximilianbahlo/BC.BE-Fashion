@@ -4,13 +4,14 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.19846,FN10.04;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Geb. Einkaufslieferung;
                ENU=Posted Purchase Receipt];
     InsertAllowed=No;
+    DeleteAllowed=No;
     SourceTable=Table120;
     PageType=Document;
     OnOpenPage=BEGIN
@@ -160,18 +161,18 @@
                 SourceExpr="Buy-from Address 2";
                 Editable=FALSE }
 
-    { 56  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel geliefert hat.;
-                           ENU=Specifies the city of the vendor who delivered the items.];
-                ApplicationArea=#Suite;
-                SourceExpr="Buy-from City";
-                Editable=FALSE }
-
     { 6   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die PLZ des Kreditors an, der die Artikel geliefert hat.;
                            ENU=Specifies the post code of the vendor who delivered the items.];
                 ApplicationArea=#Suite;
                 SourceExpr="Buy-from Post Code";
+                Editable=FALSE }
+
+    { 56  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt den Ort des Kreditors an, der die Artikel geliefert hat.;
+                           ENU=Specifies the city of the vendor who delivered the items.];
+                ApplicationArea=#Suite;
+                SourceExpr="Buy-from City";
                 Editable=FALSE }
 
     { 58  ;2   ;Field     ;
@@ -346,6 +347,12 @@
                 SourceExpr="Shortcut Dimension 2 Code";
                 Editable=FALSE }
 
+    { 5079202;2;Field     ;
+                SourceExpr="Amount (LCY)" }
+
+    { 5079201;2;Field     ;
+                SourceExpr=Amount }
+
     { 1906801201;1;Group  ;
                 CaptionML=[DEU=Lieferung;
                            ENU=Shipping] }
@@ -413,6 +420,9 @@
                 SourceExpr="Shipment Method Code";
                 Editable=FALSE }
 
+    { 5079200;2;Field     ;
+                SourceExpr="Shipment Method Description" }
+
     { 90  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt eine Datumsformel für die Beschaffungszeit des Artikels an.;
                            ENU=Specifies a date formula for the amount of time it takes to replenish the item.];
@@ -445,8 +455,13 @@
   {
     VAR
       PurchRcptHeader@1000 : Record 120;
+      PurchRcptHeaderExtended_GT@5079200 : Record 5232546;
 
     BEGIN
+    {
+      Fashion
+      beterna USC 05.05.2017 PurchRcptHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
+    }
     END.
   }
 }

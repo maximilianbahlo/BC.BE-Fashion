@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,FN9.02;
   }
   PROPERTIES
   {
@@ -70,6 +70,25 @@
                                                               ENU=Cost Amount (Expected)] }
     { 34  ;   ;Cost Amount (Actual);Decimal       ;CaptionML=[DEU=Einstandsbetrag (tatsächl.);
                                                               ENU=Cost Amount (Actual)] }
+    { 5079200;;Traced Cost Amount (Expected);Decimal;
+                                                   CaptionML=[DEU=Verfolg. Einstandsbetrag (erwartet);
+                                                              ENU=Traced Cost Amount (Expected)];
+                                                   Description=FN CostTracing }
+    { 5079201;;Traced Cost Amount (Actual);Decimal;CaptionML=[DEU=Verfolg. Einstandsbetrag (tatsächl.);
+                                                              ENU=Traced Cost Amount (Actual)];
+                                                   Description=FN CostTracing }
+    { 5079202;;Traced Quantity     ;Decimal       ;CaptionML=[DEU=Verfolgungsmenge;
+                                                              ENU=Traced Quantity];
+                                                   DecimalPlaces=0:5;
+                                                   Description=FN CostTracing }
+    { 5079203;;Traced Ind. Cost Amt. (Exp.);Decimal;
+                                                   CaptionML=[DEU=Verfolg. Indir. Einstandsbetrag (erw.);
+                                                              ENU=Traced Ind. Cost Amt. (Exp.)];
+                                                   Description=FN CostTracing }
+    { 5079204;;Traced Ind. Cost Amt. (Act.);Decimal;
+                                                   CaptionML=[DEU=Verfolg. Indir. Einstandsbetrag (tats.);
+                                                              ENU=Traced Ind. Cost Amt. (Act.)];
+                                                   Description=FN CostTracing }
   }
   KEYS
   {
@@ -137,6 +156,9 @@
     END;
 
     BEGIN
+    {
+      Fashion FL 16.03.16 CostTracing Felder
+    }
     END.
   }
 }

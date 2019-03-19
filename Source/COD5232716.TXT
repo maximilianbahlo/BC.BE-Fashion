@@ -1,0 +1,835 @@
+﻿OBJECT Codeunit 5232716 Ship. Ag. Label DHL Intraship
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,SAL;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@63003 : TextConst 'DEU=Schnittstelle "DHL Intraship": Modus %1 unbekannt.;ENU=Interface "DHL Intraship": Mode %1 unknown.';
+          BEGIN
+            CASE RunMode_G OF
+              10 : CallWebService('createShipmentDD');  // DD-Sendungen angelegen + DHL Paket Etiketten erstellen
+              20 : CallWebService('getLabelDD');        // Etiketten für zuvor angelegte DD-Sendungen abrufen
+              30 : CallWebService('deleteShipmentDD');  // DD-Sendungen löschen
+            ELSE
+              ERROR(Text001_L,RunMode_G);
+            END;
+            CLEARALL;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SalHeader_GTT@63002 : TEMPORARY Record 5232728;
+      SalLine_GTT@63001 : TEMPORARY Record 5232729;
+      RunMode_G@63000 : Integer;
+
+    PROCEDURE "---RunModes---"@66016();
+    BEGIN
+    END;
+
+    PROCEDURE SetMode_CreateShipmentDD@66014(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 10;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_GetLabelDD@66003(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 20;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    PROCEDURE SetMode_DeleteShipmentDD@66030(VAR SalHeader_PTT@63000 : TEMPORARY Record 5232728;VAR SalLine_PTT@63001 : TEMPORARY Record 5232729);
+    BEGIN
+      RunMode_G := 30;
+      CopyLabelBufferToGlobal(SalHeader_PTT,SalLine_PTT);
+    END;
+
+    LOCAL PROCEDURE "---MessageTypes---"@66005();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CallWebService@63003(MsgType_P@63000 : Text);
+    VAR
+      SalMgt_LC@63004 : Codeunit 5232715;
+      SalSetup_LT@63002 : Record 5232727;
+      EDIEventJournal_LT@63010 : Record 5079487;
+      XmlBuffer_LTT@63009 : TEMPORARY Record 5232730;
+      HeaderValue_LTT@63008 : TEMPORARY Record 823;
+      RequestText_L@63007 : BigText;
+      ResponseText_L@63006 : BigText;
+      RequestFileName_L@63012 : Text;
+      ResponseFileName_L@63011 : Text;
+      HttpMethod_L@63005 : 'GET,POST';
+      Text002_L@63014 : TextConst 'DEU=Keine Antwort für %1 erhalten.;ENU=Received no response for %1.';
+      Text003_L@63013 : TextConst 'DEU=Die Abfrage der Schnittstelle "%1" für DHL war nicht möglich.\\Status %2;ENU=The request "%1" for DHL was not possible.\\Status %2';
+      URL_L@5079200 : Text;
+    BEGIN
+      GetSetup(SalSetup_LT,URL_L);
+
+      SalHeader_GTT.RESET;
+      SalHeader_GTT.SETRANGE("Interface Type",SalHeader_GTT."Interface Type"::"DHL Intraship");
+      IF SalHeader_GTT.FINDSET THEN BEGIN
+        SalMgt_LC.EventJnlStart(EDIEventJournal_LT,SalSetup_LT);
+        REPEAT
+
+          IF SalSetup_LT."DHL Test Mode Intras." AND (SalSetup_LT."Mail for Test Mode" <> '') THEN
+            SalHeader_GTT."To Email" := SalSetup_LT."Mail for Test Mode";
+
+          BuildRequestBuffer(SalSetup_LT,MsgType_P,XmlBuffer_LTT);
+
+          RequestFileName_L := SalMgt_LC.SaveRequestToFile(XmlBuffer_LTT,
+                                                           SalSetup_LT,
+                                                           'REQUEST_' + MsgType_P,
+                                                           RequestText_L,
+                                                           GetFileExt(SalSetup_LT),
+                                                           SalHeader_GTT."Interface Type");
+
+          SalMgt_LC.SetRequestHeaderValue(HeaderValue_LTT,'Accept-Encoding','gzip,deflate');
+          IF SalMgt_LC.SendHttpRequestDotNet_DHL_Intra(URL_L,
+                                                 RequestText_L,
+                                                 ResponseText_L,
+                                                 SalSetup_LT."DHL Application ID Intras.",
+                                                 SalSetup_LT."DHL Application Token Intras.",
+                                                 TRUE,                  // Basic Auth.
+                                                 HttpMethod_L::POST,
+                                                 HeaderValue_LTT,
+                                                 'application/soap+xml;charset=UTF-8;action="urn:' + MsgType_P + '"',
+                                                 FALSE,                 // Show Error
+                                                 FALSE) THEN BEGIN      // Convert CodePage
+            IF ResponseText_L.LENGTH = 0 THEN
+              ERROR(Text002_L,MsgType_P);
+            ResponseFileName_L := SaveResponseToFile(SalSetup_LT,'RESPONSE_' + MsgType_P,ResponseText_L,MsgType_P);
+          END ELSE
+            ERROR(Text003_L,MsgType_P,SalMgt_LC.GetLastHttpStatus);
+        UNTIL SalHeader_GTT.NEXT=0;
+        SalMgt_LC.EventJnlFinish(EDIEventJournal_LT,SalSetup_LT,RequestFileName_L);
+      END;
+    END;
+
+    LOCAL PROCEDURE CheckLabelBuffer@63005(MsgType_P@63001 : Text);
+    VAR
+      ShippingAgent_LT@63000 : Record 291;
+      Text001_L@63002 : TextConst 'DEU=Für Nachrichtenart %1 muss %2 angegeben werden.;ENU=For message type %1 %2 must be specified.';
+    BEGIN
+      ShippingAgent_LT.GET(SalHeader_GTT."Shipping Agent Code");
+      ShippingAgent_LT.TESTFIELD("Interface Type",ShippingAgent_LT."Interface Type"::"DHL Intraship");
+
+      CASE MsgType_P OF
+        'createShipmentDD' :
+          BEGIN
+            SalHeader_GTT.TESTFIELD("Shipment Date");
+
+            SalHeader_GTT.TESTFIELD("To Name");                         // Adressprüfung
+            IF SalHeader_GTT."DHL Receiver Type" = SalHeader_GTT."DHL Receiver Type"::Address THEN
+              SalHeader_GTT.TESTFIELD("To Address");
+            SalHeader_GTT.TESTFIELD("To City");
+            SalHeader_GTT.TESTFIELD("To Post Code");
+            SalHeader_GTT.TESTFIELD("To Country/Region Code");
+
+            IF SalHeader_GTT."Is COD" THEN BEGIN
+              SalLine_GTT.RESET;
+              SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+              SalHeader_GTT."DHL Multipack" := SalLine_GTT.COUNT > 1;   // bei Nachnahme mit mehreren Paketen -> Multipack
+              SalHeader_GTT."DHL allow partially delivery" := FALSE;    // mehrere Nachnahme-Pakete immer zusammen ausliefern
+            END;
+
+          END;
+        'getLabelDD' :
+          BEGIN
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
+            IF SalLine_GTT.ISEMPTY THEN
+              ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+          END;
+        'deleteShipmentDD' :
+          BEGIN
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.SETFILTER("Shipment Number",'<>%1',' ');
+            IF SalLine_GTT.ISEMPTY THEN
+              ERROR(Text001_L,MsgType_P,SalLine_GTT.FIELDCAPTION(SalLine_GTT."Shipment Number"));
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "---Request---"@66048();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE BuildRequestBuffer@63019(SalSetup_PT@63002 : Record 5232727;MsgType_P@63000 : Text;VAR XmlBuffer_PTT@63003 : TEMPORARY Record 5232730);
+    VAR
+      Text001_L@63001 : TextConst 'DEU=Unbekannte Nachrichtenart %1.;ENU=Unknown Message Type %1.';
+    BEGIN
+      CheckLabelBuffer(MsgType_P);
+
+      XmlBuffer_PTT.RESET;
+      XmlBuffer_PTT.DELETEALL;
+
+      CASE MsgType_P OF
+        'createShipmentDD' : CreateReqest_CreateShipmentDD(XmlBuffer_PTT,SalSetup_PT);
+        'getLabelDD'       : CreateReqest_GetLabelDD(XmlBuffer_PTT,SalSetup_PT);
+        'deleteShipmentDD' : CreateReqest_DeleteShipmentDD(XmlBuffer_PTT,SalSetup_PT);
+      ELSE
+        ERROR(Text001_L,MsgType_P);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateReqest_CreateShipmentDD@66033(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope"');
+      SetAttrib(Buffer_PTT,'xmlns:de="http://de.ws.intraship"');
+      SetAttrib(Buffer_PTT,'xmlns:cis="http://dhl.de/webservice/cisbase"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'cis:Authentification');
+      ValueNode(Buffer_PTT,'cis:user'     ,SalSetup_PT."DHL Cis User Intras.");         // geschaeftskunden_api
+      ValueNode(Buffer_PTT,'cis:signature',SalSetup_PT."DHL Cis Signature Intras.");    // Dhl_ep_test1
+      ValueNode(Buffer_PTT,'cis:type'     ,'0');
+      EndinNode(Buffer_PTT,'cis:Authentification');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'de:CreateShipmentDDRequest');
+      StartNode(Buffer_PTT,'cis:Version');
+      ValueNode(Buffer_PTT,'cis:majorRelease','1');
+      ValueNode(Buffer_PTT,'cis:minorRelease','0');
+      EndinNode(Buffer_PTT,'cis:Version');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      IF NOT SalHeader_GTT."DHL Multipack" THEN BEGIN
+        REPEAT
+          BuildTagShipmentOrder(Buffer_PTT,SalSetup_PT);
+        UNTIL SalLine_GTT.NEXT=0;
+      END ELSE
+        BuildTagShipmentOrder(Buffer_PTT,SalSetup_PT);
+
+      EndinNode(Buffer_PTT,'de:CreateShipmentDDRequest');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE BuildTagShipmentOrder@63012(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63001 : Record 5232727);
+    VAR
+      SalMgt_LC@63000 : Codeunit 5232715;
+      Text001_L@63002 : TextConst 'DEU=Eine Mehrpaketsendung muss mindestens zwei Pakete haben.;ENU=A multiple-piece shipment must have at least two packages.';
+    BEGIN
+      StartNode(Buffer_PTT,'ShipmentOrder');
+      ValueNode(Buffer_PTT,'SequenceNumber',FORMAT(SalLine_GTT."Line No."));
+      StartNode(Buffer_PTT,'Shipment');
+      StartNode(Buffer_PTT,'ShipmentDetails');
+      ValueNode(Buffer_PTT,'ProductCode' ,SalHeader_GTT."DHL ProductCode");       // "EPN" normles Inlands DHL Paket
+      ValueNode(Buffer_PTT,'ShipmentDate',GetDate(SalHeader_GTT."Shipment Date"));
+      ValueNode(Buffer_PTT,'cis:EKP'     ,SalSetup_PT."DHL Cis EKP Intras.");             // 5000000000
+      StartNode(Buffer_PTT,'Attendance');
+      ValueNode(Buffer_PTT,'cis:partnerID',SalSetup_PT."DHL Cis Partner ID Intras.");     // '01'
+      EndinNode(Buffer_PTT,'Attendance');
+      IF SalLine_GTT."Reference No." <> '' THEN
+        ValueNode(Buffer_PTT,'CustomerReference',SalLine_GTT."Reference No.");
+
+      IF SalHeader_GTT."DHL Multipack" THEN BEGIN
+        SalLine_GTT.RESET;
+        SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+        IF SalLine_GTT.COUNT = 1 THEN
+          ERROR(Text001_L);
+        SalLine_GTT.FINDSET;
+        REPEAT
+          BuildTagShipmentItem(Buffer_PTT);
+        UNTIL SalLine_GTT.NEXT=0;
+        StartNode(Buffer_PTT,'Service');
+        StartNode(Buffer_PTT,'ServiceGroupDHLPaket');
+        ValueNode(Buffer_PTT,'Multipack','TRUE');
+        EndinNode(Buffer_PTT,'ServiceGroupDHLPaket');
+        EndinNode(Buffer_PTT,'Service');
+        IF SalHeader_GTT."DHL allow partially delivery" AND
+           (SalHeader_GTT."DHL ProductCode" = 'EPN') AND      // EPN-Mehrpaketsendung kann einzeln ausgeliefert werden
+           (SalHeader_GTT."Is COD" = FALSE) THEN BEGIN        // wenn nicht Nachnahme vereinbart ist
+          StartNode(Buffer_PTT,'Service');
+          StartNode(Buffer_PTT,'ServiceGroupDHLPaket');
+          ValueNode(Buffer_PTT,'ParticularDelivery','TRUE');
+          EndinNode(Buffer_PTT,'ServiceGroupDHLPaket');
+          EndinNode(Buffer_PTT,'Service');
+        END;
+      END ELSE
+        BuildTagShipmentItem(Buffer_PTT);
+
+      IF SalHeader_GTT."DHL ProductCode" = 'RPN' THEN BEGIN   // Regiopaket Österreich
+        StartNode(Buffer_PTT,'Service');
+        StartNode(Buffer_PTT,'ServiceGroupDHLPaket');
+        ValueNode(Buffer_PTT,'accountOwner ','TRUE');
+        EndinNode(Buffer_PTT,'ServiceGroupDHLPaket');
+        EndinNode(Buffer_PTT,'Service');
+      END;
+
+      IF SalHeader_GTT."Is COD" THEN BEGIN                    // Nachnahme
+        StartNode(Buffer_PTT,'Service');
+        StartNode(Buffer_PTT,'ServiceGroupOther');
+        StartNode(Buffer_PTT,'COD');
+        ValueNode(Buffer_PTT,'CODAmount'  ,SalMgt_LC.DecUsFormat(SalHeader_GTT."COD Amount"));
+        ValueNode(Buffer_PTT,'CODCurrency',SalHeader_GTT."COD Currency Code");
+        EndinNode(Buffer_PTT,'COD');
+        EndinNode(Buffer_PTT,'ServiceGroupOther');
+        EndinNode(Buffer_PTT,'Service');
+
+        StartNode(Buffer_PTT,'BankData');                      // Bankdaten
+        ValueNode(Buffer_PTT,'cis:accountOwner' ,SalHeader_GTT."Bank Account Owner");
+        ValueNode(Buffer_PTT,'cis:accountNumber',DELCHR(SalHeader_GTT."Bank Account Number",'=',' '));
+        ValueNode(Buffer_PTT,'cis:bankCode'     ,DELCHR(SalHeader_GTT."Bank Code",'=',' '));
+        ValueNode(Buffer_PTT,'cis:bankName'     ,SalHeader_GTT."Bank Name");
+        ValueNode(Buffer_PTT,'cis:iban'         ,DELCHR(SalHeader_GTT."Bank Iban",'=',' ')); // keine Leerzeichen in IBAN
+        IF SalHeader_GTT."Bank Note" <> '' THEN
+          ValueNode(Buffer_PTT,'cis:note',SalHeader_GTT."Bank Note");
+        ValueNode(Buffer_PTT,'cis:bic',DELCHR(SalHeader_GTT."Bank Bic",'=',' '));
+        EndinNode(Buffer_PTT,'BankData');
+      END;
+
+      EndinNode(Buffer_PTT,'ShipmentDetails');
+      StartNode(Buffer_PTT,'Shipper');
+      StartNode(Buffer_PTT,'Company');
+      StartNode(Buffer_PTT,'cis:Company');
+      ValueNode(Buffer_PTT,'cis:name1',SalHeader_GTT."From Name");
+      IF SalHeader_GTT."From Name 2" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:name2',SalHeader_GTT."From Name 2");
+      EndinNode(Buffer_PTT,'cis:Company');
+      EndinNode(Buffer_PTT,'Company');
+      StartNode(Buffer_PTT,'Address');
+      IF SalHeader_GTT."From Address 2" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:streetName',
+          SalHeader_GTT."From Address" + ' ' + SalHeader_GTT."From Address 2")
+      ELSE
+        ValueNode(Buffer_PTT,'cis:streetName',SalHeader_GTT."From Address");
+      ValueNode(Buffer_PTT,'cis:streetNumber',SalHeader_GTT."From Street No.");
+      StartNode(Buffer_PTT,'cis:Zip');
+      ValueNode(Buffer_PTT,'cis:germany',SalHeader_GTT."From Post Code");
+      //ValueNode(Buffer_PTT,'cis:england','');
+      //ValueNode(Buffer_PTT,'cis:other','');
+      EndinNode(Buffer_PTT,'cis:Zip');
+      ValueNode(Buffer_PTT,'cis:city',SalHeader_GTT."From City");
+      StartNode(Buffer_PTT,'cis:Origin');
+      ValueNode(Buffer_PTT,'cis:countryISOCode',SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."From Country/Region Code"));
+      EndinNode(Buffer_PTT,'cis:Origin');
+      EndinNode(Buffer_PTT,'Address');
+      StartNode(Buffer_PTT,'Communication');
+      IF SalHeader_GTT."From Email" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:email',SalHeader_GTT."From Email");
+      IF SalHeader_GTT."From Contact" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:contactPerson',SalHeader_GTT."From Contact");
+      ValueNode(Buffer_PTT,'cis:phone',SalHeader_GTT."From Phone");
+      EndinNode(Buffer_PTT,'Communication');
+      EndinNode(Buffer_PTT,'Shipper');
+      StartNode(Buffer_PTT,'Receiver');
+      StartNode(Buffer_PTT,'Company');
+      //StartNode(Buffer_PTT,'cis:Person');
+      //ValueNode(Buffer_PTT,'cis:firstname','Markus');
+      //ValueNode(Buffer_PTT,'cis:lastname' ,'Meier');
+      //EndinNode(Buffer_PTT,'cis:Person');
+      StartNode(Buffer_PTT,'cis:Company');
+      ValueNode(Buffer_PTT,'cis:name1',SalHeader_GTT."To Name");
+      IF SalHeader_GTT."To Name 2" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:name2',SalHeader_GTT."To Name 2");
+      EndinNode(Buffer_PTT,'cis:Company');
+      EndinNode(Buffer_PTT,'Company');
+
+      CASE SalHeader_GTT."DHL Receiver Type" OF
+        SalHeader_GTT."DHL Receiver Type"::Address :
+          BEGIN
+            StartNode(Buffer_PTT,'Address');
+            IF SalHeader_GTT."To Address 2" <> '' THEN
+              ValueNode(Buffer_PTT,'cis:streetName',SalHeader_GTT."To Address" + ' ' +
+                SalHeader_GTT."To Address 2")
+            ELSE
+              ValueNode(Buffer_PTT,'cis:streetName',SalHeader_GTT."To Address");
+            ValueNode(Buffer_PTT,'cis:streetNumber',SalHeader_GTT."To Street No.");
+            StartNode(Buffer_PTT,'cis:Zip');
+            ValueNode(Buffer_PTT,'cis:other',SalHeader_GTT."To Post Code");
+            EndinNode(Buffer_PTT,'cis:Zip');
+            ValueNode(Buffer_PTT,'cis:city',SalHeader_GTT."To City");
+            StartNode(Buffer_PTT,'cis:Origin');
+            ValueNode(Buffer_PTT,'cis:countryISOCode',SalMgt_LC.GetCountryIsoCode(SalHeader_GTT."To Country/Region Code"));
+            EndinNode(Buffer_PTT,'cis:Origin');
+            EndinNode(Buffer_PTT,'Address');
+          END;
+        SalHeader_GTT."DHL Receiver Type"::Packstation :
+          BEGIN
+            StartNode(Buffer_PTT,'Packstation');
+            ValueNode(Buffer_PTT,'PackstationNumber',SalHeader_GTT."DHL Packstation No.");
+            ValueNode(Buffer_PTT,'PostNumber'       ,SalHeader_GTT."DHL Post No.");
+            ValueNode(Buffer_PTT,'Zip'              ,SalHeader_GTT."To Post Code");
+            ValueNode(Buffer_PTT,'City'             ,SalHeader_GTT."To City");
+            EndinNode(Buffer_PTT,'Packstation');
+          END;
+        SalHeader_GTT."DHL Receiver Type"::"Post Office" :
+          BEGIN
+            StartNode(Buffer_PTT,'Postfiliale');
+            ValueNode(Buffer_PTT,'PostfilialNumber',SalHeader_GTT."DHL Shop No.");
+            ValueNode(Buffer_PTT,'PostNumber'      ,SalHeader_GTT."DHL Post No.");
+            ValueNode(Buffer_PTT,'Zip'             ,SalHeader_GTT."To Post Code");
+            ValueNode(Buffer_PTT,'City'            ,SalHeader_GTT."To City");
+            EndinNode(Buffer_PTT,'Postfiliale');
+          END;
+      END;
+
+      StartNode(Buffer_PTT,'Communication');
+      IF SalHeader_GTT."To Email" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:email',SalHeader_GTT."To Email")
+      ELSE IF SalHeader_GTT."To Contact" <> '' THEN
+        ValueNode(Buffer_PTT,'cis:contactPerson',SalHeader_GTT."To Contact")
+      ELSE
+        ValueNode(Buffer_PTT,'cis:phone',SalHeader_GTT."To Phone");
+      EndinNode(Buffer_PTT,'Communication');
+
+      EndinNode(Buffer_PTT,'Receiver');
+      EndinNode(Buffer_PTT,'Shipment');
+      EndinNode(Buffer_PTT,'ShipmentOrder');
+    END;
+
+    LOCAL PROCEDURE BuildTagShipmentItem@63007(VAR Buffer_PTT@63000 : TEMPORARY Record 5232730);
+    VAR
+      SalMgt_LC@63001 : Codeunit 5232715;
+    BEGIN
+      StartNode(Buffer_PTT,'ShipmentItem');
+      ValueNode(Buffer_PTT,'WeightInKG',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Weight"));
+      IF SalLine_GTT."Pack. Length" > 0 THEN
+        ValueNode(Buffer_PTT,'LengthInCM',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Length" ));
+      IF SalLine_GTT."Pack. Width" > 0 THEN
+        ValueNode(Buffer_PTT,'WidthInCM',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Width"));
+      IF SalLine_GTT."Pack. Height" > 0 THEN
+        ValueNode(Buffer_PTT,'HeightInCM',SalMgt_LC.DecUsFormat(SalLine_GTT."Pack. Height"));
+      ValueNode(Buffer_PTT,'PackageType','PK');
+      EndinNode(Buffer_PTT,'ShipmentItem');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_GetLabelDD@66007(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63000 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope"');
+      SetAttrib(Buffer_PTT,'xmlns:de="http://de.ws.intraship"');
+      SetAttrib(Buffer_PTT,'xmlns:cis="http://dhl.de/webservice/cisbase"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'cis:Authentification');
+      ValueNode(Buffer_PTT,'cis:user'     ,SalSetup_PT."DHL Cis User Intras.");         // geschaeftskunden_api
+      ValueNode(Buffer_PTT,'cis:signature',SalSetup_PT."DHL Cis Signature Intras.");    // Dhl_ep_test1
+      ValueNode(Buffer_PTT,'cis:type'     ,'0');
+      EndinNode(Buffer_PTT,'cis:Authentification');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'de:GetLabelDDRequest');
+      StartNode(Buffer_PTT,'cis:Version');
+      ValueNode(Buffer_PTT,'cis:majorRelease','1');
+      ValueNode(Buffer_PTT,'cis:minorRelease','0');
+      EndinNode(Buffer_PTT,'cis:Version');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      REPEAT
+        IF SalLine_GTT."Shipment Number" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'ShipmentNumber');
+          ValueNode(Buffer_PTT,'cis:shipmentNumber',SalLine_GTT."Shipment Number");
+          EndinNode(Buffer_PTT,'ShipmentNumber');
+        END;
+      UNTIL SalLine_GTT.NEXT=0;
+
+      EndinNode(Buffer_PTT,'de:GetLabelDDRequest');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE CreateReqest_DeleteShipmentDD@66031(VAR Buffer_PTT@66000 : TEMPORARY Record 5232730;SalSetup_PT@63000 : Record 5232727);
+    BEGIN
+      StartNode(Buffer_PTT,'soapenv:Envelope');
+      SetAttrib(Buffer_PTT,'xmlns:soapenv="http://www.w3.org/2003/05/soap-envelope"');
+      SetAttrib(Buffer_PTT,'xmlns:de="http://de.ws.intraship"');
+      SetAttrib(Buffer_PTT,'xmlns:cis="http://dhl.de/webservice/cisbase"');
+      StartNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'cis:Authentification');
+      ValueNode(Buffer_PTT,'cis:user'     ,SalSetup_PT."DHL Cis User Intras.");         // geschaeftskunden_api
+      ValueNode(Buffer_PTT,'cis:signature',SalSetup_PT."DHL Cis Signature Intras.");    // Dhl_ep_test1
+      ValueNode(Buffer_PTT,'cis:type'     ,'0');
+      EndinNode(Buffer_PTT,'cis:Authentification');
+      EndinNode(Buffer_PTT,'soapenv:Header');
+      StartNode(Buffer_PTT,'soapenv:Body');
+      StartNode(Buffer_PTT,'de:DeleteShipmentDDRequest');
+      StartNode(Buffer_PTT,'cis:Version');
+      ValueNode(Buffer_PTT,'cis:majorRelease','1');
+      ValueNode(Buffer_PTT,'cis:minorRelease','0');
+      EndinNode(Buffer_PTT,'cis:Version');
+
+      SalLine_GTT.RESET;
+      SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+      SalLine_GTT.FINDSET;
+      REPEAT
+        IF SalLine_GTT."Shipment Number" <> '' THEN BEGIN
+          StartNode(Buffer_PTT,'ShipmentNumber');
+          ValueNode(Buffer_PTT,'cis:shipmentNumber',SalLine_GTT."Shipment Number");
+          EndinNode(Buffer_PTT,'ShipmentNumber');
+        END;
+      UNTIL SalLine_GTT.NEXT=0;
+
+      EndinNode(Buffer_PTT,'de:DeleteShipmentDDRequest');
+      EndinNode(Buffer_PTT,'soapenv:Body');
+      EndinNode(Buffer_PTT,'soapenv:Envelope');
+    END;
+
+    LOCAL PROCEDURE "---Response---"@66049();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE SaveResponseToFile@66001(SalSetup_PT@63000 : Record 5232727;FileNamePart_P@66002 : Text;ResponseText_P@66003 : BigText;MsgType_P@63001 : Text) FileName_R : Text;
+    VAR
+      FileMgt_LC@66001 : Codeunit 419;
+      Text001_L@1117300012 : TextConst 'DEU=Datei bereits vorhanden.\\%1;ENU=File already exists.\\%1';
+      Text002_L@1117300016 : TextConst 'DEU=Drucke Etikett %1\;ENU=Print label %1\';
+      SalMgt_LC@63004 : Codeunit 5232715;
+      TempFileName_L@66005 : Text;
+      Window_L@66007 : Dialog;
+      File_L@66008 : File;
+      OutStream_L@66010 : OutStream;
+      LabelFileName_L@66025 : Text;
+      XML_L@66013 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      InStream_L@66000 : InStream;
+      Text004_L@66036 : TextConst 'DEU=Konnte Standarddrucker nicht ändern.\\%1\%2;ENU=Can not change default printer.\\%1\%2';
+      Text006_L@66039 : TextConst 'DEU=Paket %1 (%2 von %3);ENU=Package %1 (%2 von %3)';
+      Text007_L@66043 : TextConst 'DEU=DHL Versandlabel für Paket %1;ENU=DHL label for package %1';
+      DoArchive_L@63002 : Boolean;
+      ErrorMsg_L@63003 : Text;
+    BEGIN
+      FileName_R := '';
+      SalSetup_PT.TESTFIELD("DHL Archive Response Intras.");
+      IF GUIALLOWED THEN
+        Window_L.OPEN(STRSUBSTNO(Text002_L,FORMAT(SalHeader_GTT."Interface Type")) + '#1###############################');
+      FileName_R := SalMgt_LC.GetFileName(SalMgt_LC.GetSalUrl(SalSetup_PT."DHL Archive Response Intras."),FileNamePart_P,'',TRUE);
+
+      CASE MsgType_P OF
+        'createShipmentDD','getLabelDD' : LabelFileName_L := FileName_R;
+      END;
+
+      FileName_R     := FileName_R + '.' + GetFileExt(SalSetup_PT);
+      TempFileName_L := TEMPORARYPATH + FileMgt_LC.GetFileName(FileName_R);
+      File_L.WRITEMODE(TRUE);
+      File_L.TEXTMODE(TRUE);
+      File_L.CREATE(TempFileName_L,TEXTENCODING::UTF8);
+      File_L.CREATEOUTSTREAM(OutStream_L);
+
+      SalMgt_LC.DelFromBigText('soap:',ResponseText_P);
+      SalMgt_LC.DelFromBigText('env:' ,ResponseText_P);
+      SalMgt_LC.DelFromBigText('ns1:' ,ResponseText_P);
+      SalMgt_LC.DelFromBigText('ns4:' ,ResponseText_P);
+      ResponseText_P.WRITE(OutStream_L);
+
+      CASE MsgType_P OF
+        'createShipmentDD' :                                                        // im XML nach Sendungsverfolungsnr. und Label suchen
+          BEGIN
+            File_L.CREATEINSTREAM(InStream_L);
+            XML_L := XML_L.XmlDocument;
+            XML_L.Load(InStream_L);
+
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.FINDSET(TRUE);
+            IF NOT SalHeader_GTT."DHL Multipack" THEN BEGIN
+              REPEAT
+                GetRespValues_CreateShipmentDD(XML_L,SalSetup_PT,LabelFileName_L,ErrorMsg_L);
+              UNTIL SalLine_GTT.NEXT=0;
+             END ELSE
+               GetRespValues_CreateShipmentDD(XML_L,SalSetup_PT,LabelFileName_L,ErrorMsg_L);
+          END;
+        'getLabelDD' :                                                              // im XML nach Label suchen
+          BEGIN
+            File_L.CREATEINSTREAM(InStream_L);
+            XML_L := XML_L.XmlDocument;
+            XML_L.Load(InStream_L);
+
+            SalLine_GTT.RESET;
+            SalLine_GTT.SETRANGE("Entry No.",SalHeader_GTT."Entry No.");
+            SalLine_GTT.FINDSET(TRUE);
+            REPEAT
+              GetRespValues_GetLabelDD(XML_L,SalSetup_PT,LabelFileName_L);
+            UNTIL SalLine_GTT.NEXT=0;
+          END;
+      END;
+
+      File_L.CLOSE;
+
+      DoArchive_L := SalSetup_PT."Archive Reponse Files";
+      IF (ErrorMsg_L = '') AND SalSetup_PT."Archive Reponse only Errors" THEN
+        DoArchive_L := FALSE;
+      IF DoArchive_L THEN BEGIN
+        IF GUIALLOWED THEN BEGIN
+          FileMgt_LC.DownloadToFile(TempFileName_L,FileName_R);
+          ERASE(TempFileName_L);
+        END ELSE
+          RENAME(TempFileName_L,FileName_R);
+      END ELSE
+        ERASE(TempFileName_L);
+
+      IF GUIALLOWED THEN
+        Window_L.CLOSE;
+
+      IF ErrorMsg_L <> '' THEN
+        ERROR(ErrorMsg_L);
+    END;
+
+    LOCAL PROCEDURE GetRespValues_GetLabelDD@63015(VAR XML_P@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";SalSetup_PT@63009 : Record 5232727;LabelFileName_P@63005 : Text);
+    VAR
+      SalMgt_LC@63003 : Codeunit 5232715;
+      Node_L@63001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      xPath_L@63002 : Text;
+      Text003_L@63004 : TextConst 'DEU=Node %1 nicht gefunden.;ENU=Node %1 not found.';
+    BEGIN
+      xPath_L := '//shipmentNumber[text()=''' + SalLine_GTT."Shipment Number" + ''']/following::Labelurl[1]';
+      IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN BEGIN
+        SalLine_GTT."Label Url"  := Node_L.InnerText;
+        SalLine_GTT."Label Path" := LabelFileName_P + FORMAT(SalLine_GTT."Line No.") + '.' + FORMAT(SalSetup_PT."DHL Label File Type Intras.");
+        SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
+        IF SalHeader_GTT."Print Label" THEN
+          SalMgt_LC.PrintFile(SalSetup_PT,SalLine_GTT."Label Path",
+                              SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                              SalSetup_PT."DHL Label File Type Intras.",
+                              SalSetup_PT."Interface Type"::"DHL Intraship",FALSE);
+      END ELSE
+        MESSAGE(Text003_L,'Labelurl');
+      SalLine_GTT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE GetRespValues_CreateShipmentDD@63014(VAR XML_P@63000 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";SalSetup_PT@63009 : Record 5232727;LabelFileName_P@63005 : Text;VAR ErrorMsg_P@63007 : Text) : Boolean;
+    VAR
+      SalMgt_LC@63003 : Codeunit 5232715;
+      SalLine_LTT@63013 : TEMPORARY Record 5232729;
+      Node_L@63001 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      NodeList_L@63011 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNodeList";
+      xPath_L@63002 : Text;
+      Text003_L@63004 : TextConst 'DEU=Node %1 nicht gefunden.;ENU=Node %1 not found.';
+      Loop_L@63012 : Integer;
+      Loop2_L@63014 : Integer;
+    BEGIN
+      ErrorMsg_P := '';
+
+      xPath_L := '//SequenceNumber[text()=' + FORMAT(SalLine_GTT."Line No.") + ']/following-sibling::ShipmentNumber/shipmentNumber';
+      IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN
+        SalLine_GTT."Shipment Number" := Node_L.InnerText
+      ELSE BEGIN
+        ErrorMsg_P := STRSUBSTNO(Text003_L,'shipmentNumber');
+        EXIT(ErrorMsg_P = '');
+      END;
+      xPath_L := '//SequenceNumber[text()=' + FORMAT(SalLine_GTT."Line No.") + ']/following-sibling::PieceInformation/PieceNumber/licensePlate';
+      IF SalHeader_GTT."DHL Multipack" THEN BEGIN
+        SalMgt_LC.FindNodeList(XML_P,xPath_L,NodeList_L);
+        IF NOT ISNULL(NodeList_L) THEN BEGIN
+          Loop2_L := 0;
+          FOR Loop_L := NodeList_L.Count DOWNTO 1 DO BEGIN
+            Node_L := NodeList_L.Item(Loop_L - 1);
+            Loop2_L += 1;
+            IF Loop2_L > 1 THEN BEGIN
+              SalLine_LTT.COPY(SalLine_GTT,TRUE);
+              SalLine_LTT.NEXT(Loop2_L - 1);
+              SalLine_LTT."Tracking-ID" := Node_L.InnerText;
+              SalLine_LTT.MODIFY;
+            END ELSE
+              SalLine_GTT."Tracking-ID" := Node_L.InnerText;
+          END;
+        END ELSE BEGIN
+          ErrorMsg_P := STRSUBSTNO(Text003_L,'licensePlate');
+          EXIT(ErrorMsg_P = '');
+        END;
+      END ELSE BEGIN
+        IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN
+          SalLine_GTT."Tracking-ID" := Node_L.InnerText
+        ELSE BEGIN
+          ErrorMsg_P := STRSUBSTNO(Text003_L,'licensePlate');
+          EXIT(ErrorMsg_P = '');
+        END;
+      END;
+
+      xPath_L := '//SequenceNumber[text()=' + FORMAT(SalLine_GTT."Line No.") + ']/following-sibling::Labelurl';
+      IF SalMgt_LC.FindNode(XML_P,xPath_L,Node_L) THEN BEGIN
+        SalLine_GTT."Label Url" := Node_L.InnerText;
+        SalLine_GTT."Label Path" := LabelFileName_P + FORMAT(SalLine_GTT."Line No.") + '.' + FORMAT(SalSetup_PT."DHL Label File Type Intras.");
+        SalMgt_LC.DownloadFile(SalLine_GTT."Label Url",SalLine_GTT."Label Path");
+
+        IF SalHeader_GTT."Print Label" THEN
+          SalMgt_LC.PrintFile(SalSetup_PT,SalLine_GTT."Label Path",
+                              SalMgt_LC.GetPrinter(SalSetup_PT,SalHeader_GTT."Interface Type"),
+                              SalSetup_PT."DHL Label File Type Intras.",
+                              SalSetup_PT."Interface Type"::"DHL Intraship",FALSE);
+
+      END ELSE BEGIN
+        ErrorMsg_P := STRSUBSTNO(Text003_L,'Labelurl');
+        EXIT(ErrorMsg_P = '');
+      END;
+      SalLine_GTT.MODIFY;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "--Misc---"@66050();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetSetup@63000(VAR SalSetup_PT@63000 : Record 5232727;VAR URL_P@5079200 : Text);
+    VAR
+      ShipAgLabelURL_LT@5079201 : Record 5079266;
+    BEGIN
+      CLEAR(URL_P);
+
+      SalSetup_PT.GET;
+
+      IF SalSetup_PT."DHL Test Mode Intras." THEN BEGIN
+        SalSetup_PT.TESTFIELD("DHL Test Url Intras.");
+        SalSetup_PT.TESTFIELD("DHL Developer ID Intras.");
+        SalSetup_PT.TESTFIELD("DHL Dev. Password Intras.");
+        SalSetup_PT.TESTFIELD("DHL Test Cis User Intras.");
+        SalSetup_PT.TESTFIELD("DHL Test Cis Signature Intras.");
+        SalSetup_PT.TESTFIELD("DHL Test Cis EKP Intras.");
+        SalSetup_PT.TESTFIELD("DHL Test Cis Partner ID Intras");
+
+        SalSetup_PT."DHL Application ID Intras."    := SalSetup_PT."DHL Developer ID Intras.";
+        SalSetup_PT."DHL Application Token Intras." := SalSetup_PT."DHL Dev. Password Intras.";
+        SalSetup_PT."DHL Url Intras."               := SalSetup_PT."DHL Test Url Intras.";
+        SalSetup_PT."DHL Cis User Intras."          := SalSetup_PT."DHL Test Cis User Intras.";
+        SalSetup_PT."DHL Cis Signature Intras."     := SalSetup_PT."DHL Test Cis Signature Intras.";
+        SalSetup_PT."DHL Cis EKP Intras."           := SalSetup_PT."DHL Test Cis EKP Intras.";
+        SalSetup_PT."DHL Cis Partner ID Intras."    := SalSetup_PT."DHL Test Cis Partner ID Intras";
+      END;
+
+      SalSetup_PT.TESTFIELD("DHL Archive Request Intras.");
+      SalSetup_PT.TESTFIELD("DHL Archive Response Intras.");
+      SalSetup_PT.TESTFIELD("DHL Application ID Intras.");
+      SalSetup_PT.TESTFIELD("DHL Application Token Intras.");
+      SalSetup_PT.TESTFIELD("DHL Url Intras.");
+      SalSetup_PT.TESTFIELD("DHL Cis User Intras.");
+      SalSetup_PT.TESTFIELD("DHL Cis Signature Intras.");
+      SalSetup_PT.TESTFIELD("DHL Cis EKP Intras.");
+      SalSetup_PT.TESTFIELD("DHL Cis Partner ID Intras.");
+
+      ShipAgLabelURL_LT.GET(SalSetup_PT."DHL Url Intras.");
+      URL_P := ShipAgLabelURL_LT.URL;
+    END;
+
+    LOCAL PROCEDURE GetFileExt@66008(SalSetup_PT@66000 : Record 5232727) : Text;
+    BEGIN
+      WITH SalSetup_PT DO BEGIN
+        EXIT('xml');
+        {
+        CASE "DHL File Extension" OF
+         "DHL File Extension"::XML : EXIT('xml');
+         "DHL File Extension"::TXT : EXIT('txt');
+        END;
+        }
+      END;
+    END;
+
+    LOCAL PROCEDURE GetDate@63020(Date_P@63000 : Date) : Text;
+    BEGIN
+      EXIT(FORMAT(Date_P,0,'<Year4>-<Month,2>-<Day,2>'));
+    END;
+
+    LOCAL PROCEDURE CopyLabelBufferToGlobal@63002(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      SalHeader_GTT.RESET;
+      SalHeader_GTT.DELETEALL;
+      SalLine_GTT.RESET;
+      SalLine_GTT.DELETEALL;
+
+      SalHeader_PTT.RESET;
+      IF SalHeader_PTT.FINDSET THEN REPEAT
+        SalHeader_GTT.INIT;
+        SalHeader_GTT := SalHeader_PTT;
+        SalHeader_GTT.INSERT;
+      UNTIL SalHeader_PTT.NEXT=0;
+
+      SalLine_PTT.RESET;
+      IF SalLine_PTT.FINDSET THEN REPEAT
+        SalLine_GTT.INIT;
+        SalLine_GTT := SalLine_PTT;
+        SalLine_GTT.INSERT;
+      UNTIL SalLine_PTT.NEXT=0;
+    END;
+
+    PROCEDURE GetResponseLabelBuffer@63016(VAR SalHeader_PTT@63001 : TEMPORARY Record 5232728;VAR SalLine_PTT@63000 : TEMPORARY Record 5232729);
+    BEGIN
+      SalHeader_PTT.RESET;
+      SalHeader_PTT.DELETEALL;
+      SalLine_PTT.RESET;
+      SalLine_PTT.DELETEALL;
+
+      SalHeader_GTT.RESET;
+      IF SalHeader_GTT.FINDSET THEN REPEAT
+        SalHeader_PTT.INIT;
+        SalHeader_PTT := SalHeader_GTT;
+        SalHeader_PTT.INSERT;
+      UNTIL SalHeader_GTT.NEXT=0;
+
+      SalLine_GTT.RESET;
+      IF SalLine_GTT.FINDSET THEN REPEAT
+        SalLine_PTT.INIT;
+        SalLine_PTT := SalLine_GTT;
+        SalLine_PTT.INSERT;
+      UNTIL SalLine_GTT.NEXT=0;
+    END;
+
+    LOCAL PROCEDURE "---XML---"@66004();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE StartNode@63006(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Start,NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE EndinNode@63008(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::"End",NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE EmptNode@63009(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Empty,NodeName_P,'');
+    END;
+
+    LOCAL PROCEDURE ValueNode@63011(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NodeName_P@66003 : Text;Value_P@66004 : Text);
+    BEGIN
+      InsNode(Buffer_PTT,Buffer_PTT."Line Type"::Value,NodeName_P,Value_P);
+    END;
+
+    LOCAL PROCEDURE InsNode@66026(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;LineType_P@66002 : Integer;NodeName_P@66003 : Text;Value_P@66004 : Text);
+    VAR
+      SalMgt_LC@63000 : Codeunit 5232715;
+    BEGIN
+      Value_P := CONVERTSTR(Value_P,'&','u');    // ... BEDAV BG 07.04.2015 ...
+
+      SalMgt_LC.InsNode(Buffer_PTT,LineType_P,NodeName_P,Value_P);
+    END;
+
+    LOCAL PROCEDURE SetAttrib@66012(VAR Buffer_PTT@66001 : TEMPORARY Record 5232730;NewAttribute_P@66000 : Text[250]);
+    VAR
+      Text001_L@66002 : TextConst 'DEU=Es können max. %1 Attribute je Knoten gespeichert werden.\\Knoten %2\Attrribut %3;ENU=A maximum %1 attributes can be stored per node.\\ Node %2 \Attrribut %3';
+    BEGIN
+      WITH Buffer_PTT DO BEGIN
+        CASE "Attribute Count" OF
+          0 : "Attribute 1" := NewAttribute_P;
+          1 : "Attribute 2" := NewAttribute_P;
+          2 : "Attribute 3" := NewAttribute_P;
+          3 : "Attribute 4" := NewAttribute_P;
+          4 : "Attribute 5" := NewAttribute_P;
+          5 : "Attribute 6" := NewAttribute_P;
+        ELSE
+          ERROR(Text001_L,"Attribute Count","Node Name",NewAttribute_P);
+        END;
+        "Attribute Count" += 1;
+        MODIFY;
+      END;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

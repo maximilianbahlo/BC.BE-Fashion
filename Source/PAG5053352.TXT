@@ -1,0 +1,70 @@
+﻿OBJECT Page 5053352 Tender Denomination List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsmittel-Stückelung;
+               ENU=Tender Denomination List;
+               ESP=Cash-denominación;
+               FRA=Cash-dénomination;
+               ITA=Cash-denominazione;
+               DES=Zahlungsmittel-Stückelung;
+               DEA=Zahlungsmittel-Stückelung];
+    SourceTable=Table5053279;
+    PageType=List;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location;
+                Editable=False }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS;
+                Editable=False }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="POS Process No.";
+                Editable=False }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Tender Code";
+                Editable=False }
+
+    { 1117300006;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Currency Code" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Amount Expected" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Actual Amount" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

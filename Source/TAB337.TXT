@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783,FN8.02;
   }
   PROPERTIES
   {
@@ -179,6 +179,24 @@
                                                                     ENU=None,Lot No.,Lot and Serial No.,Serial No.];
                                                    OptionString=None,Lot No.,Lot and Serial No.,Serial No.;
                                                    Editable=No }
+    { 5079205;;Size Run            ;Code10        ;TableRelation="Size Runs Total";
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code];
+                                                   Description=FN }
+    { 5079207;;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size];
+                                                   Description=FN }
+    { 5079215;;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=FN BEDAV USC 15.10.15 Code10 => Code35 }
+    { 5079315;;Gross Sales Price (LCY);Decimal    ;CaptionML=[DEU=Brutto-VK (MW);
+                                                              ENU=Gross Sales Price (LCY)];
+                                                   Description=FN }
+    { 5079340;;Printed             ;Integer       ;CaptionML=[DEU=Gedruckt;
+                                                              ENU=Printed];
+                                                   Description=FN }
   }
   KEYS
   {
@@ -200,6 +218,10 @@
     { No ;Lot No.                                  }
     { No ;Serial No.                               }
     {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No. }
+    {    ;Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date }
+    {    ;Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date }
+    {    ;Lot No.,Serial No.                       }
+    {    ;Reservation Status,Item No.,Variant Code,Location Code }
   }
   FIELDGROUPS
   {
@@ -606,6 +628,14 @@
     END;
 
     BEGIN
+    {
+      Fashion Keys:  Source Type,Source Subtype,Source ID,Source Batch Name,Source Prod. Order Line,Source Ref. No.,Reservation Status,Expected Receipt Date  => CU 5079304
+                     Item No.,Variant Code,Location Code,Source Type,Source Subtype,Reservation Status,Expected Receipt Date  => CU 5079303
+                     Lot No.,Serial No.
+                     Reservation Status,Item No.,Variant Code,Location Code
+
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
     END.
   }
 }

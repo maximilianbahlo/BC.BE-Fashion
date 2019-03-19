@@ -1,0 +1,75 @@
+﻿OBJECT Page 5407638 Master Data Cons. Check
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Stammdatenkonsistenzprüfung;
+               ENU=Master Data Consistency Check];
+    SourceTable=Table5407630;
+    PageType=List;
+    OnInit=VAR
+             MasterDataMgt_LC@5407620 : Codeunit 5407620;
+           BEGIN
+             MasterDataMgt_LC.TestCompany();
+           END;
+
+    OnAfterGetRecord=VAR
+                       Object_LT@5407621 : Record 2000000001;
+                     BEGIN
+                       IF Object_LT.GET(Object_LT.Type::Table,'',"Table No") THEN BEGIN
+                          Object_LT.CALCFIELDS(Object_LT.Caption);
+                          TableCaption_G := Object_LT.Caption;
+                       END;
+                     END;
+
+  }
+  CONTROLS
+  {
+    { 5407627;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5407626;1;Group     ;
+                Editable=FALSE;
+                GroupType=Repeater }
+
+    { 5407625;2;Field     ;
+                SourceExpr=Database }
+
+    { 5407624;2;Field     ;
+                SourceExpr=Company }
+
+    { 5407623;2;Field     ;
+                SourceExpr="Table No" }
+
+    { 5407622;2;Field     ;
+                SourceExpr="Table Name" }
+
+    { 5407621;2;Field     ;
+                Name=Table Caption;
+                CaptionML=[DEU=Tabellenbezeichnung;
+                           ENU=Table Caption];
+                SourceExpr=TableCaption_G;
+                Editable=FALSE }
+
+    { 5407620;2;Field     ;
+                SourceExpr=State }
+
+  }
+  CODE
+  {
+    VAR
+      TableCaption_G@5407620 : Text[80] INDATASET;
+
+    BEGIN
+    {
+      BEDAV RK 28.05.2014 : TestCompany
+    }
+    END.
+  }
+}
+

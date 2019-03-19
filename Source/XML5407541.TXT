@@ -1,0 +1,608 @@
+﻿OBJECT XMLport 5407541 Item Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Artikelexport;
+               ENU=Item Export];
+    Direction=Export;
+    Encoding=UTF-8;
+    Format/Evaluate=XML Format/Evaluate;
+    UseDefaultNamespace=Yes;
+    OnPreXMLport=BEGIN
+                   CLEAR(WebshopEventJournal_GT);
+                   WebshopMgt_GC.CreateWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,6,XMLPORT::"Item Export",WebshopChannel_G);
+                   WebshopSetup_GT.GET;
+                 END;
+
+    OnPostXMLport=BEGIN
+                    DialogMgt_GC.CloseDialog;
+                    WebshopMgt_GC.FinishWebshopEventJournalEntry(WebshopEventJournal_GT,FALSE,'');
+                  END;
+
+  }
+  ELEMENTS
+  {
+    { [{159C54D1-13A4-4D1A-8D8D-4F437D4E8068}];  ;items               ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{4B26AF90-B042-464C-8CD7-349C8B4E08EC}];1 ;item                ;Element ;Table   ;
+                                                  ReqFilterFields=Field1,Field3;
+                                                  SourceTable=Table5407555;
+                                                  SourceTableView=WHERE(Field2=CONST(27));
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         Text01_L@1117300000 : TextConst 'DEU=Exportiere Artikel;ENU=Export Items';
+                                                                       BEGIN
+                                                                         WebshopEventJournal_GT.Filter := "Webshop Item Selection".GETFILTERS;
+                                                                         DialogMgt_GC.OpenDialog("Webshop Item Selection".COUNT,Text01_L);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                             WebshopItemSelectionVariant_LT@50001 : Record 5407555;
+                                                                             WebshopItemSelectionItem_LT@50002 : Record 5407555;
+                                                                           BEGIN
+                                                                             DialogMgt_GC.UpdateDialog(0);
+                                                                             Item_GT.GET("Webshop Item Selection"."Source Code 1");
+                                                                             ItemNo_G := Item_GT."No.";
+                                                                             Brand_G := Item_GT.Brand;
+                                                                             Season_G := Item_GT.Season;
+                                                                             VendorNo_G := Item_GT."Vendor No.";
+                                                                             Item_GT.CALCFIELDS("Vendor Name");
+                                                                             VendorName_G := Item_GT."Vendor Name";
+                                                                             ItemDescriptions_G := Item_GT.Description;
+
+                                                                             WebshopItemSelectionVariant_LT.RESET;
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Webshop Channel Code","Webshop Item Selection"."Webshop Channel Code");
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Source Type",DATABASE::"Item Variant");
+                                                                             WebshopItemSelectionVariant_LT.SETRANGE("Source Code 1","Webshop Item Selection"."Source Code 1");
+                                                                             WebshopItemSelectionVariant_LT.SETFILTER("First Released Date",'<>%1',0D);
+                                                                             IF WebshopItemSelectionVariant_LT.ISEMPTY THEN
+                                                                               currXMLport.SKIP;
+
+                                                                             IF CallFromWebservice_G THEN BEGIN
+                                                                               WebshopItemSelectionItem_LT.GET("Webshop Item Selection"."Webshop Channel Code",
+                                                                                                               "Webshop Item Selection"."Source Type",
+                                                                                                               "Webshop Item Selection"."Source Code 1",
+                                                                                                               "Webshop Item Selection"."Source Code 2",
+                                                                                                               "Webshop Item Selection"."Source Code 3");
+                                                                               WebshopItemSelectionItem_LT."Sent to Webshop" := TRUE;
+                                                                               WebshopItemSelectionItem_LT.MODIFY;
+                                                                             END;
+                                                                           END;
+                                                                            }
+
+    { [{ED069451-30EA-4945-954F-B7E78542E77F}];2 ;no                  ;Attribute;Text   ;
+                                                  VariableName=ItemNo_G;
+                                                  DataType=Code }
+
+    { [{22B32972-6469-46A4-9BA5-7053F9324A32}];2 ;brand               ;Element ;Text    ;
+                                                  VariableName=Brand_G;
+                                                  DataType=Code }
+
+    { [{7303B7C9-73BF-4156-B993-463B72B28121}];2 ;season              ;Element ;Text    ;
+                                                  VariableName=Season_G;
+                                                  DataType=Code }
+
+    { [{1824E17C-18D9-460C-86EA-CF730172DC71}];2 ;vendor              ;Element ;Text    ;
+                                                  VariableName=VendorNo_G;
+                                                  DataType=Code }
+
+    { [{254935DD-1872-46B3-8F5D-5678B85187B6}];2 ;vendorName          ;Element ;Text    ;
+                                                  VariableName=VendorName_G;
+                                                  DataType=Text }
+
+    { [{C311CE0D-DECE-47FD-BCF1-6A5D148E35D2}];2 ;WashingLabels       ;Element ;Text     }
+
+    { [{6493AD5F-D2E2-4832-A7CA-B3131C98076D}];3 ;washingLabel        ;Element ;Table   ;
+                                                  SourceTable=Table5138714;
+                                                  LinkFields=Field1=FIELD(Field10);
+                                                  LinkTable=Webshop Item Selection }
+
+    { [{13C79607-C263-410C-B375-58CFFD31380B}];4 ;value               ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Washing Labels assigned::Washing Label Code }
+
+    { [{4B5EFAB7-E90D-4D75-A5F4-53307B3A9912}];2 ;description         ;Element ;Text    ;
+                                                  VariableName=ItemDescriptions_G }
+
+    { [{CF6C0905-A40C-4B57-9A6C-ADCDAA8E4AF7}];2 ;itemDescriptions    ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{77816F79-4C33-4E44-B9C7-509FEC757C00}];3 ;language            ;Element ;Table   ;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         "Webshop Properties Assigned".SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         "Webshop Properties Assigned".SETRANGE("Source Code 1","Webshop Item Selection"."Webshop Channel Code");
+                                                                         "Webshop Properties Assigned".SETRANGE("Destination Type",DATABASE::Language);
+                                                                         "Webshop Properties Assigned".SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             CLEAR(TableTranslationDescriptions_GTT);
+                                                                             TableTranslationDescriptions_GTT.DELETEALL;
+                                                                             // Meta Titel ...
+                                                                             MetaTitle_G := WebshopTextMgt_LC.GetMetaTitle(Item_GT,"Webshop Properties Assigned"."Destination Code 1","Webshop Item Selection"."Webshop Channel Code");
+                                                                             // ... Meta Titel
+                                                                           END;
+                                                                            }
+
+    { [{526AB2A1-3626-4F3B-A5FF-AE8C46950A6A}];4 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Properties Assigned::Destination Code 1 }
+
+    { [{6614C90E-F827-42C3-8326-8FFC3D559C6A}];4 ;metaTitle           ;Element ;Text    ;
+                                                  VariableName=MetaTitle_G;
+                                                  DataType=Text }
+
+    { [{74143FE8-5D8D-4154-A6C9-F89D2C3C20AC}];4 ;descriptions        ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{F8F038CA-666D-472A-B11E-5DF90E3534AA}];5 ;description         ;Element ;Table   ;
+                                                  SourceTable=Table2000000026;
+                                                  SourceTableView=SORTING(Field1);
+                                                  MinOccurs=Zero;
+                                                  Export::OnPreXMLItem=VAR
+                                                                         WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                       BEGIN
+                                                                         WebshopTextMgt_LC.GetTexts(Item_GT,'',"Webshop Properties Assigned"."Destination Code 1","Webshop Item Selection"."Webshop Channel Code",TableTranslationDescriptions_GTT);
+                                                                         Integer.SETRANGE(Number,1,TableTranslationDescriptions_GTT.COUNT);
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             ExtendedTextLine_LT@1117300000 : Record 280;
+                                                                             RecRef_LRR@1117300001 : RecordRef;
+                                                                             BLOBTextEditMgt_LC@1117300002 : Codeunit 5407543;
+                                                                             TempBlob_LTT@50000 : TEMPORARY Record 99008535;
+                                                                           BEGIN
+                                                                             IF Integer.Number = 1 THEN BEGIN
+                                                                               TableTranslationDescriptions_GTT.FIND('-');
+                                                                             END ELSE BEGIN
+                                                                               TableTranslationDescriptions_GTT.NEXT;
+                                                                             END;
+
+                                                                             TableTranslationDescriptions_GTT.CALCFIELDS("Formatted Text");
+                                                                             TempBlob_LTT.INIT;
+                                                                             TempBlob_LTT."Primary Key" := TableTranslationDescriptions_GTT."Line Type";
+                                                                             TempBlob_LTT.Blob := TableTranslationDescriptions_GTT."Formatted Text";
+                                                                             TempBlob_LTT.INSERT;
+                                                                             DescrType_G := FORMAT(TableTranslationDescriptions_GTT."Line Type");
+
+                                                                             RecRef_LRR.GETTABLE(TempBlob_LTT);
+                                                                             BLOBTextEditMgt_LC.BLOBtoText(DescrText_G,RecRef_LRR,TempBlob_LTT.FIELDNO(Blob),FALSE);
+                                                                           END;
+                                                                            }
+
+    { [{CDACD4B4-30D5-42B2-8A40-56BD8B87DDA0}];6 ;type                ;Attribute;Text   ;
+                                                  VariableName=DescrType_G }
+
+    { [{684CE72A-BA22-4935-B561-624FED2A34E4}];6 ;channel             ;Attribute;Text   ;
+                                                  VariableName=WebshopChannel_G }
+
+    { [{6046B4B8-D71B-49D4-B8A4-2C6E12AC2A1D}];6 ;text                ;Element ;Text    ;
+                                                  VariableName=DescrText_G;
+                                                  TextType=BigText;
+                                                  MaxOccurs=Once }
+
+    { [{268272F4-76B9-4887-A24B-98D385E72D82}];2 ;categories          ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{A70B6BF1-3A90-42C1-A197-02C530B87FF9}];3 ;category            ;Element ;Table   ;
+                                                  SourceTable=Table5407547;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3);
+                                                  LinkFields=Field1=FIELD(Field3),
+                                                             Field2=FIELD(Field1);
+                                                  LinkTable=Webshop Item Selection;
+                                                  MinOccurs=Zero }
+
+    { [{BAB42740-7E45-407A-9A86-A4D699F03C81}];4 ;code                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Webshop Category Assigned::Webshop Category Code }
+
+    { [{C6BEE293-8498-483C-80FA-F333CA137491}];4 ;main                ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=Webshop Category Assigned::Main Category }
+
+    { [{51F3C163-5E7E-444B-970F-DFD441AEF1BF}];2 ;dynamicAttributes   ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{01DB1338-DDAC-4DCB-B47B-1FA926E1BF11}];3 ;dynamicAttribute    ;Element ;Table   ;
+                                                  SourceTable=Table5407550;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5);
+                                                  LinkFields=Field1=FIELD(Field3),
+                                                             Field3=FIELD(Field1);
+                                                  LinkTable=Webshop Item Selection;
+                                                  MinOccurs=Zero }
+
+    { [{D823E3EB-C0FB-4B80-AB56-77D9537BB47C}];4 ;code                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Dynamic Attribute Assigned::Dynamic Attribute Code }
+
+    { [{E15DEA3F-9EE8-4C5E-829E-446C266554C9}];4 ;value               ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Dynamic Attribute Assigned::Dynamic Attribute Value Code }
+
+    { [{98135A76-C756-4E6B-80F2-DF89B3D32E64}];2 ;freeTextAttributes  ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{A47211F5-1719-4860-AC92-4922AA7CAA5E}];3 ;freeTextAttribute   ;Element ;Table   ;
+                                                  SourceTable=Table5407553;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3);
+                                                  LinkFields=Field1=FIELD(Field3),
+                                                             Field2=FIELD(Field1);
+                                                  LinkTable=Webshop Item Selection;
+                                                  MinOccurs=Zero }
+
+    { [{334D2ECC-28CE-4FB5-9BCA-B60BBD5258CB}];4 ;code                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Free Text Attribute Assigned::Free Text Attribute Code }
+
+    { [{EBF46F85-4834-44FA-9C5B-AB2BCFE04FE2}];4 ;language            ;Element ;Table   ;
+                                                  VariableName=FreeTextLanguage;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         FreeTextLanguage.SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         FreeTextLanguage.SETRANGE("Source Code 1","Webshop Item Selection"."Webshop Channel Code");
+                                                                         FreeTextLanguage.SETRANGE("Destination Type",DATABASE::Language);
+                                                                         FreeTextLanguage.SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             FreeTextValue_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE::"Free Text Attribute Assigned",
+                                                                                                                                        "Webshop Item Selection"."Source Code 1",
+                                                                                                                                        "Webshop Item Selection"."Webshop Channel Code",
+                                                                                                                                        "Free Text Attribute Assigned"."Free Text Attribute Code",
+                                                                                                                                        FreeTextLanguage."Destination Code 1",
+                                                                                                                                        "Free Text Attribute Assigned".FIELDNO("Free Text"));
+                                                                           END;
+                                                                            }
+
+    { [{DDC7B489-CFEA-4912-8A6C-13D0D91D7ED7}];5 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=FreeTextLanguage::Destination Code 1 }
+
+    { [{CD669C62-F438-47BF-B2A5-828C9B1BADA4}];5 ;value               ;Element ;Text    ;
+                                                  VariableName=FreeTextValue_G }
+
+    { [{6D7BD298-B397-4E76-92F4-6E69958176A4}];2 ;crossSellingItems   ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{617FB505-C905-4D72-B741-DB6735267C31}];3 ;crossSellingItem    ;Element ;Table   ;
+                                                  SourceTable=Table5407554;
+                                                  SourceTableView=SORTING(Field1,Field2)
+                                                                  WHERE(Field11=CONST(0),
+                                                                        Field20=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field10),
+                                                             Field10=FIELD(Field1);
+                                                  LinkTable=Webshop Item Selection }
+
+    { [{694095EA-AE63-42AB-B23F-1FA30523EDA0}];4 ;crossItemNo         ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Cross Selling Item::Cross Item No. }
+
+    { [{00416596-C70E-4CD6-BDBA-26AA6FC773D6}];2 ;itemVariants        ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{EFCDB96D-1D5E-40F7-A8E5-8B26B8F3AD1B}];3 ;itemVariant         ;Element ;Table   ;
+                                                  VariableName=WebshopItemSelectionVariant;
+                                                  SourceTable=Table5407555;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5)
+                                                                  WHERE(Field2=CONST(5401),
+                                                                        Field23=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field1),
+                                                             Field3=FIELD(Field3);
+                                                  LinkTable=Webshop Item Selection;
+                                                  Export::OnAfterGetRecord=BEGIN
+                                                                             ItemVariant_GT.GET(WebshopItemSelectionVariant."Source Code 1",WebshopItemSelectionVariant."Source Code 2");
+                                                                             ItemVariantCode_G := ItemVariant_GT.Code;
+                                                                             SizeRunCode_G := ItemVariant_GT."Size Run";
+                                                                             Released_G := FORMAT(WebshopItemSelectionVariant.Released);
+                                                                             FirstReleasedDate_G := GetXMLDate(WebshopItemSelectionVariant."First Released Date");
+                                                                           END;
+                                                                            }
+
+    { [{85259784-87BE-4EF1-98BE-1C7E59F7B541}];4 ;code                ;Attribute;Text   ;
+                                                  VariableName=ItemVariantCode_G }
+
+    { [{DA2E9008-A6DE-40B2-81BD-7B314F04EBFB}];4 ;sizeRun             ;Element ;Text    ;
+                                                  VariableName=SizeRunCode_G }
+
+    { [{548BFA78-9181-467E-B5DE-9B6ABFAE2278}];4 ;released            ;Element ;Text    ;
+                                                  VariableName=Released_G }
+
+    { [{99866531-02E8-4B6F-94AC-B88891FC1F0F}];4 ;firstReleasedDate   ;Element ;Text    ;
+                                                  VariableName=FirstReleasedDate_G }
+
+    { [{E48115BC-199E-42B8-9C40-126BC0D1EE68}];4 ;crossSellingVariants;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{63B991B7-E7F6-4BC5-B065-DC03AB9E8205}];5 ;crossSellingVariant ;Element ;Table   ;
+                                                  VariableName=<Cross Selling Variant>;
+                                                  SourceTable=Table5407554;
+                                                  SourceTableView=SORTING(Field1,Field2)
+                                                                  WHERE(Field11=CONST(3),
+                                                                        Field20=FILTER(<>''),
+                                                                        Field24=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field10),
+                                                             Field10=FIELD(Field1),
+                                                             Field15=FIELD(Field16);
+                                                  LinkTable=WebshopItemSelectionVariant;
+                                                  MinOccurs=Zero }
+
+    { [{688F5C04-7561-4AFA-89A8-601D2F1728F7}];6 ;crossSellingItemNo  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Variant>::Cross Item No. }
+
+    { [{BEDDF576-16F9-4EA7-9015-BCD8F07D60DE}];6 ;crossSellingColourCode;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Variant>::Cross Colour Code }
+
+    { [{DF6FC952-5B1A-4590-BA4F-AC5C443B0F77}];6 ;crossSellingSizeRun ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Variant>::Cross Size Run }
+
+    { [{721FBA38-8492-4A22-916E-1CA4C0F3FB49}];6 ;crossSellingSize    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Variant>::Cross Size }
+
+    { [{D35F2F04-4E81-4A8B-95BB-B30E0766BE71}];6 ;crossSellingVariantCode;Element;Field ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Variant>::Cross Variant Code }
+
+    { [{DB778312-F295-4FDB-B5C3-DA3127A0CD5F}];4 ;size                ;Element ;Table   ;
+                                                  SourceTable=Table5079208;
+                                                  SourceTableView=SORTING(Field1,Field2);
+                                                  LinkFields=Field1=FIELD(Field12),
+                                                             Field2=FIELD(Field13);
+                                                  LinkTable=WebshopItemSelectionVariant }
+
+    { [{D4FACF58-5180-4A91-BAFA-4719E5264536}];5 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Sizes Assigned::Size }
+
+    { [{03EC5B83-88E6-4752-B249-E2320871366E}];5 ;statisticSize       ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Sizes Assigned::Statistic Size }
+
+    { [{0ECA815C-60B9-4BDC-852E-27DFF1D9F1FB}];5 ;sequence            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Sizes Assigned::Sequence }
+
+    { [{8BBD677D-1CF2-413C-8BD4-EA27B5341981}];5 ;crossSellingSizes   ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{5F067CFA-B518-4307-91D5-1A8C2AE2151A}];6 ;crossSellingSize    ;Element ;Table   ;
+                                                  VariableName=<Cross Selling Size>;
+                                                  SourceTable=Table5407554;
+                                                  SourceTableView=SORTING(Field1,Field2)
+                                                                  WHERE(Field11=CONST(2),
+                                                                        Field20=FILTER(<>''),
+                                                                        Field22=FILTER(<>''),
+                                                                        Field23=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field10),
+                                                             Field10=FIELD(Field1),
+                                                             Field13=FIELD(Field12),
+                                                             Field14=FIELD(Field13);
+                                                  LinkTable=WebshopItemSelectionVariant;
+                                                  MinOccurs=Zero }
+
+    { [{A809A8C9-088C-4D64-8714-B49EC9810D10}];7 ;crossSellingItemNo  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Size>::Cross Item No. }
+
+    { [{4387198F-2EA7-4A9E-A438-EAA8C81F2992}];7 ;crossSellingSizeRun ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Size>::Cross Size Run }
+
+    { [{9071041B-60DE-413F-9C70-34B04302ADCF}];7 ;crossSellingSize    ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Size>::Cross Size }
+
+    { [{C9197572-8DC1-48E7-AA03-AFCEE72F5A0A}];4 ;colour              ;Element ;Table   ;
+                                                  SourceTable=Table5079216;
+                                                  SourceTableView=SORTING(Field1,Field2);
+                                                  LinkFields=Field1=FIELD(Field10),
+                                                             Field2=FIELD(Field14);
+                                                  LinkTable=WebshopItemSelectionVariant }
+
+    { [{C7613B47-BAE0-450C-80E0-446623FBBD3A}];5 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=Colours Assigned::Colour Code }
+
+    { [{5F9B61A9-7CA6-4DF8-83CC-3226CACA88A2}];5 ;language            ;Element ;Table   ;
+                                                  VariableName=ColourLanguage;
+                                                  SourceTable=Table5407557;
+                                                  SourceTableView=SORTING(Field1,Field2,Field3,Field4,Field5,Field6,Field7,Field8);
+                                                  Export::OnPreXMLItem=BEGIN
+                                                                         ColourLanguage.SETRANGE("Source Type",DATABASE::"Webshop Channel");
+                                                                         ColourLanguage.SETRANGE("Source Code 1","Webshop Item Selection"."Webshop Channel Code");
+                                                                         ColourLanguage.SETRANGE("Destination Type",DATABASE::Language);
+                                                                         ColourLanguage.SETFILTER("Destination Code 1",'<>%1','');
+                                                                       END;
+
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopTextMgt_LC@50000 : Codeunit 5407544;
+                                                                           BEGIN
+                                                                             WebshopColourDescription_G := WebshopTextMgt_LC.GetWebshopDescription(DATABASE::"Colours Assigned",
+                                                                                                                                                   "Webshop Item Selection"."Source Code 1",
+                                                                                                                                                   "Colours Assigned"."Colour Code",
+                                                                                                                                                   '',
+                                                                                                                                                   ColourLanguage."Destination Code 1",
+                                                                                                                                                   "Colours Assigned".FIELDNO("Colour Description"));
+                                                                           END;
+                                                                            }
+
+    { [{EE2F52E2-3C77-493F-8BDE-9A002BA89834}];6 ;language            ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=ColourLanguage::Destination Code 1 }
+
+    { [{9991C3EE-B25E-4BFC-9198-69C6C23C67FF}];6 ;description         ;Element ;Text    ;
+                                                  VariableName=WebshopColourDescription_G }
+
+    { [{8F2DA636-B7F4-40AF-A331-5F58773BF586}];5 ;crossSellingColors  ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{223BA456-738B-4734-8F0A-CA014548AEF5}];6 ;crossSellingColor   ;Element ;Table   ;
+                                                  VariableName=<Cross Selling Color>;
+                                                  SourceTable=Table5407554;
+                                                  SourceTableView=SORTING(Field1,Field2)
+                                                                  WHERE(Field11=CONST(1),
+                                                                        Field20=FILTER(<>''),
+                                                                        Field21=FILTER(<>''));
+                                                  LinkFields=Field1=FIELD(Field10),
+                                                             Field10=FIELD(Field1),
+                                                             Field12=FIELD(Field14);
+                                                  LinkTable=WebshopItemSelectionVariant;
+                                                  MinOccurs=Zero }
+
+    { [{0DEAEBA9-D0B4-41A8-8E1C-BC1EB0646BAE}];7 ;crossSellingItemNo  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Color>::Cross Item No. }
+
+    { [{90A98C80-1D0E-4777-A908-F625782864D9}];7 ;crossSellingColourCode;Element;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=<Cross Selling Color>::Cross Colour Code }
+
+    { [{4BEDE8CD-FB15-44A8-B948-ACA6761816B4}];4 ;ean                 ;Element ;Table   ;
+                                                  SourceTable=Table5079220;
+                                                  SourceTableView=SORTING(Field2,Field3,Field4);
+                                                  LinkFields=Field2=FIELD(Field10),
+                                                             Field3=FIELD(Field16);
+                                                  LinkTable=WebshopItemSelectionVariant }
+
+    { [{6AC72E08-8F8B-4495-BA7E-0E3D74627004}];5 ;code                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=EAN::Code }
+
+    { [{3343B701-D9B7-4B1F-B75F-891295E82702}];4 ;attachmentsVariant  ;Element ;Text    ;
+                                                  MaxOccurs=Once }
+
+    { [{FCF42C71-92F1-49E1-901D-071B97570CD6}];5 ;attachmentVariant   ;Element ;Table   ;
+                                                  VariableName=AttachmentVariant;
+                                                  SourceTable=Table5232722;
+                                                  SourceTableView=SORTING(Field10,Field11,Field12,Field13,Field14)
+                                                                  WHERE(Field10=CONST(5079216));
+                                                  LinkFields=Field11=FIELD(Field10),
+                                                             Field12=FIELD(Field14);
+                                                  LinkTable=WebshopItemSelectionVariant;
+                                                  MinOccurs=Zero;
+                                                  Export::OnAfterGetRecord=VAR
+                                                                             WebshopPropertiesAssigned_LT@50000 : Record 5407557;
+                                                                           BEGIN
+                                                                             IF NOT WebshopPropertiesAssigned_LT.GET(DATABASE::"Webshop Channel",
+                                                                                                                     "Webshop Item Selection"."Webshop Channel Code",
+                                                                                                                     '',
+                                                                                                                     '',
+                                                                                                                     DATABASE::"Attachment Type",
+                                                                                                                     AttachmentVariant."Attachment Type",
+                                                                                                                     '',
+                                                                                                                     '')
+                                                                             THEN
+                                                                               currXMLport.SKIP;
+                                                                           END;
+                                                                            }
+
+    { [{0C0095AC-9126-4EBA-A513-C143ECCA3D0B}];6 ;type                ;Attribute;Field  ;
+                                                  DataType=Code;
+                                                  SourceField=AttachmentVariant::Attachment Type }
+
+    { [{17A43C1B-4DB9-472E-BCDD-C8D4F70EF6BD}];6 ;path                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=AttachmentVariant::Storage Pointer }
+
+    { [{E4F5E2F6-6A4C-4F06-8FF1-CE21537B6024}];6 ;file                ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=AttachmentVariant::File Name }
+
+    { [{8A94882F-142F-49E5-996B-39FE0865F837}];6 ;masterImage         ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=AttachmentVariant::Show on Card }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+    VAR
+      WebshopEventJournal_GT@5079207 : Record 5407551;
+      WebshopSetup_GT@5079205 : Record 5407541;
+      TableTranslationDescriptions_GTT@5079204 : TEMPORARY Record 5407544;
+      Item_GT@5079203 : Record 27;
+      ItemVariant_GT@5079202 : Record 5401;
+      DialogMgt_GC@5079201 : Codeunit 5232540;
+      WebshopMgt_GC@5079200 : Codeunit 5407541;
+      CallFromWebservice_G@5079208 : Boolean;
+
+    PROCEDURE SetWebshopChannel@5079202(WebshopChannel_P@5079200 : Code[10]);
+    BEGIN
+      WebshopChannel_G := WebshopChannel_P;
+    END;
+
+    PROCEDURE FormatAmount@5079201(Amount_P@5079201 : Decimal;CurrencyCode_P@5079200 : Code[10]) : Text[30];
+    VAR
+      Currency_LT@5079204 : Record 4;
+      GeneralLedgerSetup_LT@5079203 : Record 98;
+      Rounding_L@5079202 : Decimal;
+    BEGIN
+      // Preis in Cent formatieren
+      IF CurrencyCode_P <> '' THEN BEGIN
+        Currency_LT.GET(CurrencyCode_P); // muss existieren
+        Rounding_L := Currency_LT."Amount Rounding Precision";
+      END ELSE BEGIN
+        GeneralLedgerSetup_LT.GET;
+        Rounding_L := GeneralLedgerSetup_LT."Amount Rounding Precision";
+      END;
+
+      EXIT(FORMAT(Amount_P / Rounding_L,0,'<Precision,0:0><Standard Format,1>'));
+    END;
+
+    PROCEDURE GetXMLDate@5079200(Date_P@5079200 : Date) : Text[30];
+    BEGIN
+      // XML-Datum ermitteln um leere Datumstags zu vermeiden
+      IF Date_P <> 0D THEN BEGIN
+        EXIT(FORMAT(Date_P,0,9));
+      END;
+      EXIT('0001-01-01');
+    END;
+
+    PROCEDURE SetCalledFromWebservice@5079203(CallFromWebservice_P@5079200 : Boolean);
+    BEGIN
+      //BEDAV SF 27.04.15
+      CallFromWebservice_G := CallFromWebservice_P;
+    END;
+
+    BEGIN
+    {
+      BEDAV BE.Commerce CW  22.11.13 Objekt angelegt
+      TODO and Sortierung auf Item SORTING(Field70900) WHERE(Field70900=CONST(Yes))
+      BEDAV BE.Commerce ROP 15.12.14 CrossSelling auf Farbe, Größe und Variante erweitert
+                                    Für Kategorie, dynamic Attribute, AttachmentVariant und FreeTextAttribute das Attribut "MinOccurs" auf Zero
+                                    itemVariant -- Filter erweitert --  "First Released Date"
+      BEDAV BE.Commerce SF 26.01.15 Washing Labels
+    }
+    END.
+  }
+}
+

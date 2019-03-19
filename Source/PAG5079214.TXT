@@ -1,0 +1,87 @@
+﻿OBJECT Page 5079214 Vendor Colours
+{
+  OBJECT-PROPERTIES
+  {
+    Date=10.12.17;
+    Time=12:00:00;
+    Version List=FN10.06;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kreditorenfarben;
+               ENU=Vendor Colours];
+    SourceTable=Table5079214;
+    PageType=List;
+    OnInit=VAR
+             FashionSetup_LT@5079200 : Record 5079200;
+           BEGIN
+             FashionSetup_LT.GET;
+             UseVendorColourInternal_G := FashionSetup_LT."Use Vendor Colour as Internal";
+           END;
+
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Vendor No.";
+                Visible=FALSE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Vendor Colour Code" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Vendor Colour Description" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Colour Code" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Statistic Colour Code";
+                Visible=(NOT UseVendorColourInternal_G) }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Edit Statistic Colour Code";
+                Visible=UseVendorColourInternal_G;
+                OnValidate=BEGIN
+                             CurrPage.UPDATE(TRUE);
+                           END;
+                            }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Statistic Colour Description";
+                Visible=UseVendorColourInternal_G }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      UseVendorColourInternal_G@5079200 : Boolean;
+
+    BEGIN
+    {
+      BEDAV USC 14.10.15
+      beterna DAN 09.11.17 #1024 Kreditorfarbe als Interne Farbe
+    }
+    END.
+  }
+}
+

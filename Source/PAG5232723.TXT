@@ -1,0 +1,73 @@
+﻿OBJECT Page 5232723 Fashion Doc. Types Assigned
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,FDOC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Fashion Dokumentarten zugeordnet;
+               ENU=Fashion Document Types Assigned];
+    SourceTable=Table5232723;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 5079209;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079208;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Source Table";
+                Visible=false;
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Attachment Type";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Attachment Type Description";
+                Importance=Additional }
+
+    { 5079205;2;Field     ;
+                SourceExpr=Description }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Output Sequence" }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Set Use for Scrolling" }
+
+    { 5079202;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079201;1;Part      ;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Erstellt für FDOC
+      beterna DAN 18.05.17 #896 Vorgabe für Blättern anzeigen
+    }
+    END.
+  }
+}
+

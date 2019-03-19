@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00,OPP11.00.02;
   }
   PROPERTIES
   {
@@ -17,6 +17,10 @@
   {
     VAR
       HideDialog@1008 : Boolean;
+      "+++Oplus+++"@5157802 : Integer;
+      GlobalReportUsage@5157803 : Integer;
+      GlobalDocumentVariant@5157805 : Variant;
+      OPPLicInfo@5157804 : Codeunit 5158000;
 
     [Internal]
     PROCEDURE VANDocumentReport@5(HeaderDoc@1000 : Variant;TempDocumentSendingProfile@1002 : TEMPORARY Record 60);
@@ -187,6 +191,14 @@
         EXIT;
       END;
 
+      // gbedv OPP ------------------------------------------------- BEGIN
+      // CHG_001794 -
+      IF (GlobalReportUsage IN [OPPLicInfo.WhatIsAdviceReport,OPPLicInfo.WhatAreBalAckReports(0),OPPLicInfo.WhatAreBalAckReports(1),
+                                OPPLicInfo.WhatIsMandateReport]) AND (GlobalReportUsage <> 0)
+      // CHG_001794 +
+      THEN
+        DocumentMailing.SetGlobalRec(GlobalDocumentVariant);
+      // gbedv OPP ------------------------------------------------- END
       DocumentMailing.EmailFile(
         AttachmentFilePath,AttachmentFileName,ServerEmailBodyFilePath,PostedDocumentNo,
         SendEmailAddress,DocumentType,HideDialog,ReportUsage);
@@ -203,12 +215,30 @@
       XMLPath@1006 : Text[250];
       ClientFileName@1003 : Text[250];
       ReportUsage@1010 : Integer;
+      "+++OPplus+++"@5157802 : Integer;
+      DocumentText@5157803 : Text;
     BEGIN
       GetBillToCustomer(Customer,DocumentVariant);
 
       IF SendToEmailAddress = '' THEN
         SendToEmailAddress := DocumentMailing.GetToAddressFromCustomer(Customer."No.");
 
+      // gbedv OPP ------------------------------------------------- BEGIN
+      // CHG_001794 -
+      IF (GlobalReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (GlobalReportUsage <> 0) THEN BEGIN
+      // CHG_001794 +
+        CreateHTMLFile(DocumentVariant,ReportUsage,ClientFileName,XMLPath,DocumentText,'');
+        GlobalDocumentVariant := DocumentVariant;
+        SendAttachment(
+          DocumentText,
+          SendToEmailAddress,
+          XMLPath,
+          ClientFileName,
+          'HTML',
+          DocumentSendingProfile."Send To"::"Electronic Document",
+          ServerEmailBodyFilePath,ReportUsage);
+      END ELSE BEGIN
+      // gbedv OPP ------------------------------------------------- END
       DocumentSendingProfile.GET(Customer."Document Sending Profile");
       IF DocumentSendingProfile.Usage = DocumentSendingProfile.Usage::"Job Quote" THEN
         ReportUsage := ReportSelections.Usage::JQ;
@@ -223,6 +253,9 @@
         GetDocumentType(DocumentVariant),
         DocumentSendingProfile."Send To"::"Electronic Document",
         ServerEmailBodyFilePath,ReportUsage);
+      // gbedv OPP ------------------------------------------------- BEGIN
+      END;
+      // gbedv OPP ------------------------------------------------- END
     END;
 
     [Internal]
@@ -236,12 +269,30 @@
       XMLPath@1006 : Text[250];
       ClientFileName@1005 : Text[250];
       ReportUsage@1004 : Integer;
+      "+++OPplus+++"@5157803 : Integer;
+      DocumentText@5157802 : Text;
     BEGIN
       GetBuyFromVendor(Vendor,DocumentVariant);
 
       IF SendToEmailAddress = '' THEN
         SendToEmailAddress := DocumentMailing.GetToAddressFromVendor(Vendor."No.");
 
+      // gbedv OPP ------------------------------------------------- BEGIN
+      // CHG_001794 -
+      IF (GlobalReportUsage = OPPLicInfo.WhatIsAdviceReport) AND (GlobalReportUsage <> 0) THEN BEGIN
+      // CHG_001794 +
+        CreateHTMLFile(DocumentVariant,ReportUsage,ClientFileName,XMLPath,DocumentText,'');
+        GlobalDocumentVariant := DocumentVariant;
+        SendAttachment(
+          DocumentText,
+          SendToEmailAddress,
+          XMLPath,
+          ClientFileName,
+          'HTML',
+          DocumentSendingProfile."Send To"::"Electronic Document",
+          ServerEmailBodyFilePath,ReportUsage);
+      END ELSE BEGIN
+      // gbedv OPP ------------------------------------------------- END
       DocumentSendingProfile.GET(Vendor."Document Sending Profile");
 
       IF DocumentSendingProfile.Usage = DocumentSendingProfile.Usage::"Job Quote" THEN
@@ -257,6 +308,9 @@
         GetDocumentType(DocumentVariant),
         DocumentSendingProfile."Send To"::"Electronic Document",
         ServerEmailBodyFilePath,ReportUsage);
+      // gbedv OPP ------------------------------------------------- BEGIN
+      END;
+      // gbedv OPP ------------------------------------------------- END
     END;
 
     [Internal]
@@ -279,7 +333,177 @@
       CancelArchiving := TRUE;
     END;
 
+    LOCAL PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetGlobalReportUsage@5157803(ReportUsage@5157802 : Integer);
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      GlobalReportUsage := ReportUsage;
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    PROCEDURE CreateHTMLFile@5157804(VAR DocumentVariant@5157813 : Variant;VAR ReportUsage@5157814 : Integer;VAR ClientFileName@5157815 : Text[250];VAR XMLPath@5157816 : Text[250];VAR DocumentText@5157818 : Text;PDFFileName@5157820 : Text);
+    VAR
+      PaymentAdvice@5157810 : Report 5157893;
+      PaymentProposalHead@5157809 : Record 5157896;
+      OPplusPaymentSetup@5157807 : Record 5157892;
+      TierMgt@5157802 : Codeunit 419;
+      GenJnlTemplate@5157805 : Code[10];
+      GenJnlBatch@5157804 : Code[10];
+      GenJnlLine@5157803 : Integer;
+      RecRef@5157811 : RecordRef;
+      PaymentProposalHeadRecFieldRef@5157806 : FieldRef;
+      DocTxt@5157812 : TextConst 'DEU=Avis %1;ENU=Advice %1';
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      RecRef.GETTABLE(DocumentVariant);
+
+      // General Journal Template
+      IF RecRef.FIELDEXIST(28) THEN BEGIN
+        PaymentProposalHeadRecFieldRef := RecRef.FIELD(28);
+        GenJnlTemplate := PaymentProposalHeadRecFieldRef.VALUE;
+      END;
+      // General Journal Batch
+      IF RecRef.FIELDEXIST(30) THEN BEGIN
+        PaymentProposalHeadRecFieldRef := RecRef.FIELD(30);
+        GenJnlBatch := FORMAT(PaymentProposalHeadRecFieldRef.VALUE);
+      END;
+      // General Journal Line
+      IF RecRef.FIELDEXIST(29) THEN BEGIN
+        PaymentProposalHeadRecFieldRef := RecRef.FIELD(29);
+        GenJnlLine := PaymentProposalHeadRecFieldRef.VALUE;
+      END;
+      PaymentProposalHead.SETRANGE("Gen. Journal Template",GenJnlTemplate);
+      PaymentProposalHead.SETRANGE("Gen. Journal Batch",GenJnlBatch);
+      PaymentProposalHead.SETRANGE("Gen. Journal Line",GenJnlLine);
+      PaymentProposalHead.GET(GenJnlTemplate,GenJnlBatch,GenJnlLine);
+      ReportUsage := GlobalReportUsage + 1;
+      OPplusPaymentSetup.GET;
+      IF PaymentProposalHead.COUNT > 1 THEN
+        ClientFileName := OPplusPaymentSetup."Pmt. Advice File Path" + COPYSTR(FORMAT(PaymentProposalHead."Account Type"),1,1) +
+          PaymentProposalHead."Account No." + '_' + FORMAT(PaymentProposalHead."Gen. Journal Line") + '.HTML'
+      ELSE
+        ClientFileName := OPplusPaymentSetup."Pmt. Advice File Path" + COPYSTR(FORMAT(PaymentProposalHead."Account Type"),1,1) +
+          PaymentProposalHead."Account No." + '.HTML';
+
+      XMLPath := TierMgt.ServerTempFileName('HTML');
+
+      CLEAR(PaymentAdvice);
+      PaymentAdvice.SetHTMLOutput(TRUE);
+      PaymentAdvice.SETTABLEVIEW(PaymentProposalHead);
+      PaymentAdvice.USEREQUESTPAGE(FALSE);
+      IF PDFFileName = '' THEN
+       PDFFileName := TierMgt.ServerTempFileName('PDF');
+
+      PaymentAdvice.SAVEASPDF(PDFFileName);
+
+      COMMIT;
+      TierMgt.UploadFileSilentToServerPath(ClientFileName,XMLPath);
+
+      DocumentText := STRSUBSTNO(DocTxt,PaymentProposalHead."Account No.");
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    PROCEDURE CreateBalAckPDFFile@5157805(VAR DocumentVariant@5157813 : Variant;VAR ReportUsage@5157814 : Integer;VAR DocumentText@5157818 : Text;PDFFileName@5157820 : Text);
+    VAR
+      TierMgt@5157802 : Codeunit 419;
+      RecRef@5157811 : RecordRef;
+      AccountFieldRef@5157806 : FieldRef;
+      DocTxt@5157812 : TextConst 'DEU=Saldenbestätigung %1;ENU=Bal. Ack. %1';
+      CustBalanceAcknowledgement@5157803 : Report 5157870;
+      VendBalanceAcknowledgement@5157804 : Report 5157871;
+      Customer@5157805 : Record 18;
+      Vendor@5157807 : Record 23;
+      AccNo@5157808 : Code[20];
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      RecRef.GETTABLE(DocumentVariant);
+
+      IF RecRef.FIELDEXIST(1) THEN BEGIN
+        AccountFieldRef := RecRef.FIELD(1);
+        AccNo := AccountFieldRef.VALUE;
+      END;
+
+      IF ReportUsage = OPPLicInfo.WhatAreBalAckReports(0) THEN BEGIN
+        Customer.SETRANGE("No.",AccNo);
+        Customer.GET(AccNo);
+        ReportUsage := GlobalReportUsage + 5;
+        CLEAR(CustBalanceAcknowledgement);
+        CustBalanceAcknowledgement.PreSetValues;
+        CustBalanceAcknowledgement.SETTABLEVIEW(Customer);
+        CustBalanceAcknowledgement.USEREQUESTPAGE(FALSE);
+        IF PDFFileName = '' THEN
+         PDFFileName := TierMgt.ServerTempFileName('PDF');
+        CustBalanceAcknowledgement.SAVEASPDF(PDFFileName);
+      END ELSE IF ReportUsage = OPPLicInfo.WhatAreBalAckReports(1) THEN BEGIN
+        Vendor.SETRANGE("No.",AccNo);
+        Vendor.GET(AccNo);
+        ReportUsage := GlobalReportUsage + 5;
+        CLEAR(VendBalanceAcknowledgement);
+        VendBalanceAcknowledgement.PreSetValues;
+        VendBalanceAcknowledgement.SETTABLEVIEW(Vendor);
+        VendBalanceAcknowledgement.USEREQUESTPAGE(FALSE);
+        IF PDFFileName = '' THEN
+         PDFFileName := TierMgt.ServerTempFileName('PDF');
+        VendBalanceAcknowledgement.SAVEASPDF(PDFFileName);
+      END;
+
+      COMMIT;
+      DocumentText := STRSUBSTNO(DocTxt,AccNo);
+      // gbedv OPP ------------------------------------------------- END
+    END;
+
+    PROCEDURE CreateMandatePDFFile@5157807(VAR DocumentVariant@5157813 : Variant;VAR ReportUsage@5157814 : Integer;VAR DocumentText@5157818 : Text;PDFFileName@5157820 : Text);
+    VAR
+      TierMgt@5157802 : Codeunit 419;
+      RecRef@5157811 : RecordRef;
+      AccountFieldRef@5157806 : FieldRef;
+      DocTxt@5157812 : TextConst 'DEU=Mandat %1;ENU=Mandate %1';
+      SEPADDMandate@5157803 : Report 5157898;
+      AccNo@5157808 : Code[20];
+      BankAccMandate@5157804 : Record 5157913;
+    BEGIN
+      // gbedv OPP ------------------------------------------------- BEGIN
+      RecRef.GETTABLE(DocumentVariant);
+
+      IF RecRef.FIELDEXIST(1) THEN BEGIN
+        AccountFieldRef := RecRef.FIELD(1);
+        AccNo := AccountFieldRef.VALUE;
+      END;
+
+      IF ReportUsage = OPPLicInfo.WhatIsMandateReport THEN BEGIN
+        BankAccMandate.SETRANGE("Mandate ID",AccNo);
+        BankAccMandate.GET(AccNo);
+        ReportUsage := GlobalReportUsage + 5;
+        CLEAR(SEPADDMandate);
+        SEPADDMandate.SETTABLEVIEW(BankAccMandate);
+        SEPADDMandate.USEREQUESTPAGE(FALSE);
+        IF PDFFileName = '' THEN
+         PDFFileName := TierMgt.ServerTempFileName('PDF');
+        SEPADDMandate.SAVEASPDF(PDFFileName);
+      END;
+
+      COMMIT;
+      DocumentText := STRSUBSTNO(DocTxt,AccNo);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+      VAL  24.11.17   Views and Lists
+      -----------------------------------------------------
+
+      Change-ID   Date        Developer   Description
+      ==============================================================================================================================
+      CHG_001794  02.01.2017  gbedv.ast   check if what is report <> 0
+    }
     END.
   }
 }

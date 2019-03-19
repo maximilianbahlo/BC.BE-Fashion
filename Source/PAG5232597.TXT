@@ -1,0 +1,88 @@
+﻿OBJECT Page 5232597 IN REMADV Archive Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN7.01;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN REMADV Archiv Subform;
+               ENU=IN REMADV Archive Subform];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5232535;
+    PageType=ListPart;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300000;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="REMADV Document Type" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="REMADV Document No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Amount Due/Amount payable" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Position Amount" }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Discount }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Commission }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="REMADV Document Date" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="REMADV Valuta Date" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Payment Reference" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="ILN Customer" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="ILN Invoice Recipient" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Customer No. Vendor" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Customer No. Association" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV FLB 29.03.11 Objekt angelegt
+      BEDAV USC 27.05.13 in NAV 2013 eingebaut und im Nummernereich verschoben
+    }
+    END.
+  }
+}
+

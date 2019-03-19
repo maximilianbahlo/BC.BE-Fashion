@@ -1,0 +1,33 @@
+﻿OBJECT Table 50508 SQL_Trace_ViewBLOB
+{
+  OBJECT-PROPERTIES
+  {
+    Date=11.04.13;
+    Time=07:54:13;
+    Version List=PSR.022;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    LinkedObject=Yes;
+  }
+  FIELDS
+  {
+    { 10  ;   ;RowNumber           ;Integer       ;AutoIncrement=Yes }
+    { 30  ;   ;TextBlob            ;BLOB          ;Compressed=No }
+  }
+  KEYS
+  {
+    {    ;RowNumber                               ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

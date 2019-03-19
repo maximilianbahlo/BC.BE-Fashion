@@ -1,0 +1,195 @@
+﻿OBJECT Table 5053550 DataTransferXML_Trans
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    LookupPageID=Page5053550;
+    DrillDownPageID=Page5053550;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennummer;
+                                                              ENU=Line No.;
+                                                              ESP=Número de línea;
+                                                              FRA=Numéro de ligne;
+                                                              ITA=Numero di riga;
+                                                              DES=Zeilennummer;
+                                                              DEA=Zeilennummer] }
+    { 4   ;   ;Data                ;BLOB          ;CaptionML=[DEU=Daten;
+                                                              ENU=Data;
+                                                              ESP=datos;
+                                                              FRA=données;
+                                                              ITA=dati;
+                                                              DES=Daten;
+                                                              DEA=Daten] }
+    { 5   ;   ;Error Message       ;Text250       ;CaptionML=[DEU=Fehlermeldung;
+                                                              ENU=Error Message;
+                                                              ESP=mensaje de error;
+                                                              FRA=message d'erreur;
+                                                              ITA=messaggio di errore;
+                                                              DES=Fehlermeldung;
+                                                              DEA=Fehlermeldung] }
+    { 10  ;   ;Imported            ;Boolean       ;CaptionML=[DEU=Importiert;
+                                                              ENU=Imported;
+                                                              ESP=importado;
+                                                              FRA=importé;
+                                                              ITA=importati;
+                                                              DES=Importiert;
+                                                              DEA=Importiert] }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Imported;
+                                                              ESP=Importado;
+                                                              FRA=Importé;
+                                                              ITA=Importato;
+                                                              DES=Verarbeitet;
+                                                              DEA=Verarbeitet] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,Line No.                   ;Clustered=Yes }
+    {    ;SQLarchived                              }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      XmlManagement_GC@1117300000 : Codeunit 5053551;
+
+    PROCEDURE LoadData@1117300001(VAR Target_P@1117300000 : BigText);
+    VAR
+      InStream_L@1117300001 : InStream;
+    BEGIN
+      CALCFIELDS(Data);
+      Data.CREATEINSTREAM(InStream_L);
+
+      CLEAR(Target_P);
+      Target_P.READ(InStream_L);
+    END;
+
+    PROCEDURE ResetData@1117300000();
+    VAR
+      OutStream_L@1117300002 : OutStream;
+      BigText_L@5079200 : BigText;
+    BEGIN
+      LoadXmlDocument;
+      // Mit BigText-Variable in Stream schreiben, zwecks Abwärtskompatibilität zu NAV 2013 R2 +++
+      CLEAR(BigText_L);
+      BigText_L.ADDTEXT(XmlManagement_GC.GetOriginalXml);
+
+      CALCFIELDS(Data);
+      CLEAR(Data);
+      Data.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+      // Mit BigText-Variable in Stream schreiben, zwecks Abwärtskompatibilität zu NAV 2013 R2 ---
+      MODIFY;
+    END;
+
+    PROCEDURE LoadXmlDocument@1117300004();
+    VAR
+      BigText_L@1117300000 : BigText;
+      Text_L@1117300001 : Text;
+    BEGIN
+      LoadData(BigText_L);
+      BigText_L.GETSUBTEXT(Text_L,1);
+      XmlManagement_GC.LoadXml(Text_L);
+    END;
+
+    PROCEDURE GetXmlDocumentRecordType@1117300005(VAR RecordType_P@1117300000 : Text;VAR RecordType2_P@1117300001 : Text);
+    BEGIN
+      RecordType_P := XmlManagement_GC.GetLineTypeName;
+      RecordType2_P := XmlManagement_GC.GetLineTypeId;
+    END;
+
+    PROCEDURE GetCurrentValue@1117300006(Name_P@1117300000 : Text) : Text;
+    BEGIN
+      EXIT(XmlManagement_GC.GetCurrentValue(Name_P));
+    END;
+
+    PROCEDURE GetOriginalValue@1117300007(Name_P@1117300000 : Text) : Text;
+    BEGIN
+      EXIT(XmlManagement_GC.GetOriginalValue(Name_P));
+    END;
+
+    PROCEDURE FillXmlLinesByXmlDocument@1117300003(VAR XmlLines_P@1117300004 : Record 5053552);
+    VAR
+      LineNo_L@1117300003 : Integer;
+    BEGIN
+      XmlLines_P.DELETEALL;
+
+      LineNo_L := 1;
+      XmlManagement_GC.ResetChildPosition;
+      WHILE XmlManagement_GC.MoveToNextChild DO BEGIN
+        XmlLines_P.INIT;
+        XmlLines_P."Line No." := LineNo_L;
+        XmlManagement_GC.GetChildData(XmlLines_P.Tag,XmlLines_P."Value Type",XmlLines_P.Value,XmlLines_P."Original Value");
+        XmlLines_P.INSERT;
+
+        LineNo_L += 1;
+      END;
+    END;
+
+    PROCEDURE ModifyXmlDocumentByXmlLines@1117300002(VAR XmlLines_P@1117300003 : Record 5053552);
+    VAR
+      LocalXmlManagement_LC@1117300000 : Codeunit 5053551;
+      OutStream_L@1117300002 : OutStream;
+      Xml_L@1117300001 : Text;
+      BigText_L@5079200 : BigText;
+    BEGIN
+      LocalXmlManagement_LC.OpenXmlDocument(Xml_L,XmlManagement_GC.GetLineTypeName,XmlManagement_GC.GetLineTypeId);
+      IF XmlLines_P.FINDSET THEN
+        REPEAT
+          LocalXmlManagement_LC.AppendChildToXmlDocument(Xml_L,XmlLines_P.Tag,XmlLines_P."Value Type",XmlLines_P.Value,XmlLines_P."Original Value");
+        UNTIL XmlLines_P.NEXT = 0;
+      LocalXmlManagement_LC.CloseXmlDocument(Xml_L);
+      // Mit BigText-Variable in Stream schreiben, zwecks Abwärtskompatibilität zu NAV 2013 R2 +++
+      CLEAR(BigText_L);
+      BigText_L.ADDTEXT(Xml_L);
+
+      CALCFIELDS(Data);
+      CLEAR(Data);
+      Data.CREATEOUTSTREAM(OutStream_L);
+      BigText_L.WRITE(OutStream_L);
+      // Mit BigText-Variable in Stream schreiben, zwecks Abwärtskompatibilität zu NAV 2013 R2 ---
+      MODIFY;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

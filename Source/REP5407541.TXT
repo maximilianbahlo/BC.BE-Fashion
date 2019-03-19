@@ -1,0 +1,102 @@
+﻿OBJECT Report 5407541 Calc Item Check Properties
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,BC;
+  }
+  PROPERTIES
+  {
+    ProcessingOnly=Yes;
+    OnPreReport=BEGIN
+                  Item.SETFILTER("Webshop Item",'%1',TRUE);
+                END;
+
+    OnPostReport=VAR
+                   ItemPropertiesCockpit_LP@50000 : Page 5407598;
+                 BEGIN
+                   //DialogMgt_GC.CloseDialog;
+
+                   IF NOT ItemPropertiesCheckBuffer_GTT.ISEMPTY THEN BEGIN
+                     CLEAR(ItemPropertiesCockpit_LP);
+                     ItemPropertiesCockpit_LP.SetTempRecord(ItemPropertiesCheckBuffer_GTT);
+                     ItemPropertiesCockpit_LP.RUN;
+                   END;
+                 END;
+
+    UseRequestPage=Yes;
+  }
+  DATASET
+  {
+    { 50001;   ;DataItem;                    ;
+               DataItemTable=Table5407543;
+               OnPreDataItem=VAR
+                               DialogArray_L@50000 : ARRAY [5] OF Text[100];
+                               Text001_L@50001 : TextConst 'DEU=Berechne Daten;ENU=Calculate Data';
+                             BEGIN
+                               ItemPropertiesCheckBuffer_GTT.RESET;
+                               ItemPropertiesCheckBuffer_GTT.DELETEALL;
+
+                               //CLEAR(DialogMgt_GC);
+
+                               //CLEAR(DialogArray_L);
+                               //DialogArray_L[1] := TABLECAPTION;
+                               //DialogArray_L[2] := Item.TABLECAPTION;
+
+                               //DialogMgt_GC.OpenDialogMultiLine(2,DialogArray_L,Text001_L);
+                               //DialogMgt_GC.UpdateCountArray(1,COUNT,FALSE);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  //DialogMgt_GC.UpdateDialogMultiLine(1,0);
+                                END;
+
+               ReqFilterFields=Code }
+
+    { 50000;1  ;DataItem;                    ;
+               DataItemTable=Table27;
+               OnPreDataItem=BEGIN
+                               //DialogMgt_GC.UpdateCountArray(2,COUNT,FALSE);
+                             END;
+
+               OnAfterGetRecord=BEGIN
+                                  DialogMgt_GC.UpdateDialogMultiLine(2,0);
+                                  IF ItemPropertiesCheckBuffer_GTT.GET("Webshop Channel".Code,Item."No.") THEN
+                                    ERROR('Schweigen');
+                                  ItemPropertiesCheckBuffer_GTT.INIT;
+                                  ItemPropertiesCheckBuffer_GTT."Webshop Channel Code" := "Webshop Channel".Code;
+                                  ItemPropertiesCheckBuffer_GTT."Item No." := Item."No.";
+                                  ItemPropertiesCheckBuffer_GTT."Item No. 2" := Item."No. 2";
+                                  ItemPropertiesCheckBuffer_GTT.INSERT;
+                                END;
+
+               ReqFilterFields=Webshop Item,Item Category Code,Main Waregroup,No.,No. 2 }
+
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  LABELS
+  {
+  }
+  CODE
+  {
+    VAR
+      ItemPropertiesCheckBuffer_GTT@50000 : TEMPORARY Record 5407574;
+      DialogMgt_GC@50001 : Codeunit 5232540;
+
+    BEGIN
+    END.
+  }
+  RDLDATA
+  {
+  }
+}
+

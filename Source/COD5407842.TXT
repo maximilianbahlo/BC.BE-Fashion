@@ -1,0 +1,35 @@
+﻿OBJECT Codeunit 5407842 C_408_DimensionManagement_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=04.02.18;
+    Time=12:00:00;
+    Version List=FN11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Codeunit,408,OnAfterSetupObjectNoList)]
+    LOCAL PROCEDURE OnAfterSetupObjectNoList_FN@5079201(VAR TempAllObjWithCaption@5079200 : TEMPORARY Record 2000000058);
+    VAR
+      DimensionMgtFunctions_LC@5079201 : Codeunit 5079409;
+    BEGIN
+      DimensionMgtFunctions_LC.SetupObjectNoList_FN(TempAllObjWithCaption);  // beterna USC 07.02.2018
+    END;
+
+    BEGIN
+    {
+      BE-Fashion
+      beterna USC 07.02.2018 - Objekt angelegt
+                             - Auslagerung Quellcode aus CU408
+    }
+    END.
+  }
+}
+

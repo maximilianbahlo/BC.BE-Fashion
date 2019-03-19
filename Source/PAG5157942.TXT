@@ -1,0 +1,48 @@
+﻿OBJECT Page 5157942 CH Payment Supp. Code
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,CH;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Bankzahlungs-Instruktionen (CH/LI);
+               ENU=Bank Pmt. Instructions (CH/LI);
+               DES=Bankzahlungs-Instruktionen (CH/LI)];
+    SourceTable=Table5157941;
+  }
+  CONTROLS
+  {
+    { 5157804;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157802;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157803;2;Field     ;
+                SourceExpr=Type }
+
+    { 5157805;2;Field     ;
+                SourceExpr=Code }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      CH   20.05.10   OPplus Payment CH
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

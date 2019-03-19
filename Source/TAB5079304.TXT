@@ -1,0 +1,94 @@
+﻿OBJECT Table 5079304 Sales Price Liste Export
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=VK Preisliste Export;
+               ENU=Sales Price Export];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 10  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   CaptionML=[DEU=Artikelnr.;
+                                                              ENU=Item No.] }
+    { 11  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Variantencode;
+                                                              ENU=Variant Code];
+                                                   Editable=No }
+    { 12  ;   ;Size Run            ;Code10        ;TableRelation="Size Runs Assigned"."Size Run" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Größengangcode;
+                                                              ENU=Size Run Code] }
+    { 13  ;   ;Size                ;Code10        ;TableRelation="Sizes Assigned".Size WHERE (Size Run=FIELD(Size Run));
+                                                   CaptionML=[DEU=Größe;
+                                                              ENU=Size] }
+    { 14  ;   ;Colour              ;Code35        ;TableRelation="Colours Assigned"."Colour Code" WHERE (Item No.=FIELD(Item No.));
+                                                   CaptionML=[DEU=Farbcode;
+                                                              ENU=Colour Code];
+                                                   Description=BEDAV USC 15.10.15 Code10 => Code35 }
+    { 20  ;   ;EAN-Code            ;Code20        ;TableRelation=EAN.Code WHERE (Item No.=FIELD(Item No.),
+                                                                                 Colour Code=FIELD(Colour),
+                                                                                 Size Run=FIELD(Size Run),
+                                                                                 Size=FIELD(Size));
+                                                   CaptionML=[DEU=EAN-Code;
+                                                              ENU=EAN Code] }
+    { 21  ;   ;Item Description    ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Item No.)));
+                                                   CaptionML=[DEU=Artikel Beschreibung;
+                                                              ENU=Item Description];
+                                                   Editable=No }
+    { 22  ;   ;Colour Description  ;Text50        ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Colours Assigned"."Colour Description" WHERE (Item No.=FIELD(Item No.),
+                                                                                                                     Colour Code=FIELD(Colour)));
+                                                   CaptionML=[DEU=Farbbeschreibung;
+                                                              ENU=Colour Description];
+                                                   Editable=No }
+    { 24  ;   ;Item No. 2          ;Code20        ;CaptionML=[DEU=Artikelnr. 2;
+                                                              ENU=Item No. 2] }
+    { 25  ;   ;Sequence Size       ;Integer       ;CaptionML=[DEU=Größenreihenfolge;
+                                                              ENU=Sequence Size] }
+    { 100 ;   ;Cust. Price Group 1 ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Debitorenpreisgruppe 1;
+                                                              ENU=Cust. Price Group 1] }
+    { 101 ;   ;Cust. Price Group 1 Currency;Code10;TableRelation=Currency;
+                                                   CaptionML=[DEU=Debitorenpreisgruppe 1 Währung;
+                                                              ENU=Cust. Price Group 1 Currency] }
+    { 102 ;   ;Cust. Price Group 1 Price;Decimal  ;CaptionML=[DEU=Debitorenpreisgruppe 1 Preis;
+                                                              ENU=Cust. Price Group 1 Price];
+                                                   BlankZero=Yes }
+    { 103 ;   ;Cust. Price Group 2 ;Code10        ;TableRelation="Customer Price Group";
+                                                   CaptionML=[DEU=Debitorenpreisgruppe 2;
+                                                              ENU=Cust. Price Group 2] }
+    { 104 ;   ;Cust. Price Group 2 Currency;Code10;TableRelation=Currency;
+                                                   CaptionML=[DEU=Debitorenpreisgruppe 2 Währung;
+                                                              ENU=Cust. Price Group 2 Currency] }
+    { 105 ;   ;Cust. Price Group 2 Price;Decimal  ;CaptionML=[DEU=Debitorenpreisgruppe 2 Preis;
+                                                              ENU=Cust. Price Group 2 Price];
+                                                   BlankZero=Yes }
+  }
+  KEYS
+  {
+    {    ;Entry No.                               ;Clustered=Yes }
+    {    ;Item No. 2,Size Run,Colour,Sequence Size }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BEDAV USC 13.05.14 Colour Text => Colour Description
+      BEDAV USC 15.10.15 Anpassungen an neues Farbdatenmodell
+    }
+    END.
+  }
+}
+

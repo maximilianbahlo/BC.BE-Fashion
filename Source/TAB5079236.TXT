@@ -1,0 +1,48 @@
+﻿OBJECT Table 5079236 Rounded Prices Line
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Rounded Price Code;
+    CaptionML=[DEU=Währung Eckpreiszeilen;
+               ENU=Rounded Prices Line];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Rounded Price Code  ;Code10        ;TableRelation="Rounded Prices Header".Code;
+                                                   ValidateTableRelation=Yes;
+                                                   TestTableRelation=Yes;
+                                                   CaptionML=[DEU=Eckpreiscode;
+                                                              ENU=Rounded Price Code] }
+    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 4   ;   ;Price To            ;Decimal       ;CaptionML=[DEU=Preis bis;
+                                                              ENU=Price To];
+                                                   BlankZero=Yes;
+                                                   AutoFormatType=2 }
+    { 5   ;   ;Price On Label      ;Decimal       ;CaptionML=[DEU=Auszeichnungspreis;
+                                                              ENU=Price On Label];
+                                                   AutoFormatType=2 }
+  }
+  KEYS
+  {
+    {    ;Rounded Price Code,Line No.             ;Clustered=Yes }
+    {    ;Rounded Price Code,Price To              }
+    {    ;Rounded Price Code,Price On Label        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

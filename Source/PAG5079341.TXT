@@ -1,0 +1,36 @@
+﻿OBJECT Page 5079341 Material Description
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Material Beschreibung;
+               ENU=Material Description];
+    SourceTable=Table5138703;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Text }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

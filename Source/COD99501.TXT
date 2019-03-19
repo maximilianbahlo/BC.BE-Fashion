@@ -1,0 +1,756 @@
+﻿OBJECT Codeunit 99501 Process Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=26.02.16;
+    Time=15:16:04;
+    Version List=[BenchMark1.00;JF nicht kompiliert];
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UserProfile@1000 : Record 99505;
+      TestProfile@1001 : Record 99501;
+      JobProfile@1034 : Record 99502;
+      TempUserProfileLine@1002 : TEMPORARY Record 99506;
+      TempJobProfile@1033 : TEMPORARY Record 99502;
+      TempTransLog@1003 : TEMPORARY Record 99511;
+      BenchmarkSetup@1004 : Record 99500;
+      Client@1005 : Record 99509;
+      Date@1006 : Record 2000000007;
+      RandomMgt@1007 : Codeunit 99503;
+      LogProcessMgt@1008 : Codeunit 99504;
+      ProcessDialog@1035 : Codeunit 99507;
+      TransactionMgt@1036 : Codeunit 99505;
+      Window@1009 : Dialog;
+      SessionId_G@1010 : Integer;
+      SessionIdCode@1011 : Code[10];
+      I@1012 : Integer;
+      Loop@1013 : Integer;
+      TestId@1014 : Code[20];
+      ContinueLoop@1015 : Boolean;
+      ExitLoop@1016 : Boolean;
+      LogProcess@1017 : Boolean;
+      StartTime@1018 : Time;
+      EndTime@1019 : Time;
+      EndWorkDate@1020 : Date;
+      NextChangeOfWorkdate@1021 : Time;
+      NextChangeOfWorkdate2@1022 : Time;
+      ClientConfigured@1023 : Boolean;
+      ClientStart@1024 : Boolean;
+      AllowClientTermination@1025 : Boolean;
+      SkipJobInitialize@1026 : Boolean;
+      TotalEntryDelay@1027 : Integer;
+      text000@1028 : TextConst 'ENU=The Benchmark Tool has not been Initialized.';
+      text001@1029 : TextConst 'ENU=Initializing Client';
+      text002@1030 : TextConst 'ENU=Waiting for server to start';
+      text003@1031 : TextConst 'ENU=Client starts at';
+      text004@1032 : TextConst 'ENU=Waiting for server';
+      text005@1037 : TextConst 'ENU=Not assigned';
+      text006@1038 : TextConst 'ENU=Executing Business Logic';
+
+    PROCEDURE ProcessStart@5();
+    BEGIN
+      CheckIfInitialized;
+      SessionInitialize;
+      StartBenchmark;
+    END;
+
+    PROCEDURE CheckIfInitialized@2();
+    BEGIN
+      IF (NOT BenchmarkSetup.GET) OR
+         (BenchmarkSetup."Benchmark Tool Initialized" = FALSE)
+        THEN
+          ERROR(text000);
+    END;
+
+    PROCEDURE SessionInitialize@4();
+    VAR
+      JnlBatchOld@1001 : Record 232;
+      JnlBatchNew@1002 : Record 232;
+      ItemJnlBatchOld@1006 : Record 233;
+      ItemJnlBatchNew@1007 : Record 233;
+      JnlTempName@1003 : ARRAY [3] OF Code[10];
+      JnlBatchName@1004 : ARRAY [3] OF Code[10];
+      I@1005 : Integer;
+    BEGIN
+      // Log time for Session Initialization
+      LogProcessMgt.InitializeEntry(SessionId_G,'',6,'System');
+
+      // Initialize Global Variables
+      EndTime := 0T;
+
+      // Random Initialize
+      RANDOMIZE;
+
+      // Get Current Session
+      // Session.RESET;
+      // Session.SETRANGE(Session."My Session",TRUE);
+      // Session.FIND('-');
+      SessionId_G := SESSIONID;  // USC 06.01.12  Session."Connection ID";
+      SessionIdCode := FORMAT(SessionId_G);
+
+      // Create GL Journal Batch name for Session
+      JnlTempName[1] := BenchmarkSetup."G/L Journal Template Name";
+      JnlTempName[2] := BenchmarkSetup."S&R Journal Template Name";
+      JnlTempName[3] := BenchmarkSetup."P&P Journal Template Name";
+      JnlBatchName[1] := BenchmarkSetup."G/L Journal Batch Name";
+      JnlBatchName[2] := BenchmarkSetup."S&R Journal Batch Name";
+      JnlBatchName[3] := BenchmarkSetup."P&P Journal Batch Name";
+
+      FOR I := 1 TO 3 DO BEGIN
+        IF JnlBatchNew.GET(JnlTempName[I],SessionIdCode) THEN
+          DeleteJnlLines(JnlTempName[I],SessionIdCode)
+        ELSE BEGIN
+          JnlBatchOld.GET(JnlTempName[I],JnlBatchName[I]);
+          JnlBatchNew.INIT;
+          JnlBatchNew := JnlBatchOld;
+          JnlBatchNew.Name := SessionIdCode;
+          JnlBatchNew.INSERT;
+        END;
+      END;
+
+      // Create ITEM Journal Batch name for Session
+      JnlTempName[1] := BenchmarkSetup."Item Jnl Template Name";
+      JnlTempName[2] := BenchmarkSetup."Warehouse Jnl. Template Name";
+      JnlBatchName[1] := BenchmarkSetup."Item Jnl. Batch Name";
+      JnlBatchName[2] := BenchmarkSetup."Warehouse Jnl. Batch Name";
+
+      FOR I := 1 TO 2 DO BEGIN
+        IF ItemJnlBatchNew.GET(JnlTempName[I],SessionIdCode) THEN
+          DeleteJnlLines(JnlTempName[I],SessionIdCode)
+        ELSE BEGIN
+          ItemJnlBatchOld.GET(JnlTempName[I],JnlBatchName[I]);
+          ItemJnlBatchNew.INIT;
+          ItemJnlBatchNew := ItemJnlBatchOld;
+          ItemJnlBatchNew.Name := SessionIdCode;
+          ItemJnlBatchNew.INSERT;
+        END;
+      END;
+
+      COMMIT;
+
+      ProcessDialog.CleanupValues;
+      ProcessDialog.OpenDialog;
+
+
+      // Create "Initialized" log entry for session
+      LogProcessMgt.CreateTempLogEntry(0);
+      LogProcessMgt.WriteLogEntry
+    END;
+
+    PROCEDURE StartBenchmark@7();
+    BEGIN
+      ExitLoop := FALSE;
+      ClientSessionMgt;
+    END;
+
+    PROCEDURE ClientSessionMgt@15();
+    BEGIN
+      // Initialize Dialog
+
+      Loop := 0;
+      ProcessDialog.UpdateDialog(SessionId_G,TIME,text005,text004,0D,Loop,' ');
+
+      // Client waiting for Client.Configured=Yes
+      REPEAT
+        ProcessDialog.UpdateDialog(0,TIME,'','',0D,-1,'');
+        SLEEP(1000);
+        SELECTLATESTVERSION;
+        IF Client.GET(SessionId_G) THEN BEGIN
+          ClientConfigured := Client.Configured;
+          IF ClientConfigured = FALSE THEN
+            BEGIN
+              SkipJobInitialize := FALSE;
+              IF NOT GUIALLOWED THEN
+                EXIT;
+            END;
+        END ELSE
+          ClientConfigured := FALSE;
+      UNTIL ClientConfigured = TRUE;
+
+      SELECTLATESTVERSION;
+      BenchmarkSetup.GET;
+      UserProfile.GET(Client."User Profile No.");
+      IF Client."Test Profile No." <> '' THEN BEGIN
+        TestProfile.GET(Client."Test Profile No.");
+        TestProfile.TESTFIELD(Status,TestProfile.Status::Running);
+      END;
+
+
+      // Initialize UserProfiles
+      IF SkipJobInitialize = FALSE THEN BEGIN
+        ProcessDialog.UpdateDialog(0,0T,'',text001,0D,-1,'');
+        JobInitialize;
+        SkipJobInitialize := TRUE;
+      END;
+
+      ProcessDialog.UpdateDialog(0,0T,Client."User Profile No.",text002,0D,-1,'');
+
+      // Client waiting for server to start
+      REPEAT
+        ProcessDialog.UpdateDialog(0,TIME,'','',0D,-1,'');
+        SLEEP(1000);
+        SELECTLATESTVERSION;
+        IF (NOT Client.GET(SessionId_G)) OR
+           (Client.Configured = FALSE) THEN BEGIN
+          ExitLoop := TRUE;
+          ClientStart := TRUE;
+        END ELSE
+          ClientStart := Client.Started;
+      UNTIL ClientStart = TRUE;
+
+      IF ExitLoop=FALSE THEN BEGIN
+        WORKDATE := Client."Starting Workdate";
+        StartTime := TIME + (Client."Start Delay (sec)" * 1000);
+        IF Client."Duration in minutes" <> 0 THEN
+          EndTime := StartTime + (Client."Duration in minutes" * 60000);
+        EndWorkDate := Client."Ending Workdate";
+        NextChangeOfWorkdate := Client."Next Change Of Workdate";
+        UpdateNextWorkdateChange;
+        AllowClientTermination := Client."Terminate Client during Run";
+        LogProcess := Client."Log Process";
+
+        IF LogProcess THEN BEGIN
+          // Create start session log entry
+          TestId := Client."Test Profile No.";
+          LogProcessMgt.InitializeEntry(SessionId_G,UserProfile."No.",1,TestId);
+          LogProcessMgt.CreateTempLogEntry(0);
+        END;
+
+        //Process Loop
+        REPEAT
+          ContinueLoop := JobProcessStart;
+        UNTIL ContinueLoop = FALSE;
+
+        IF LogProcess THEN BEGIN
+          // Create end session log entry
+          LogProcessMgt.InitializeEntry(SessionId_G,UserProfile."No.",2,TestId);
+          LogProcessMgt.CreateTempLogEntry(0);
+
+          // Write LogEntries to Db
+          LogProcessMgt.InitializeEntry(SessionId_G,UserProfile."No.",3,TestId);
+          LogProcessMgt.CreateTempLogEntry(0);
+          LogProcessMgt.WriteLogEntry
+        END;
+
+        ProcessEnd;
+      END;
+
+      // Restart Loop
+      StartBenchmark;
+    END;
+
+    PROCEDURE JobInitialize@9();
+    VAR
+      UserProfileLine@1000 : Record 99506;
+    BEGIN
+      // Log time for Job Initialization per session
+      LogProcessMgt.InitializeEntry(SessionId_G,'',7,'System');
+
+      //Initialize temp-table for User Profiles
+      TempUserProfileLine.DELETEALL;
+      UserProfileLine.RESET;
+      UserProfileLine.SETRANGE("User Profile No.",UserProfile."No.");
+      IF UserProfileLine.FIND('-') THEN
+        REPEAT
+          TempUserProfileLine.INIT;
+          TempUserProfileLine := UserProfileLine;
+          IF TempUserProfileLine.INSERT THEN;
+        UNTIL UserProfileLine.NEXT = 0;
+      TempUserProfileLine.RESET;
+
+      //Initialize temp-table for Job Profiles
+      TempJobProfile.DELETEALL;
+      JobProfile.RESET;
+      IF JobProfile.FIND('-') THEN
+        REPEAT
+          TempJobProfile.INIT;
+          TempJobProfile := JobProfile;
+          IF TempJobProfile.INSERT THEN;
+        UNTIL JobProfile.NEXT = 0;
+      TempJobProfile.RESET;
+
+      //Initialized Random Mgt
+      RandomMgt.GLInitialize(Client."Random Profile No.",UserProfileLine."User Profile No.");
+      RandomMgt.CustInitialize(Client."Random Profile No.",UserProfileLine."User Profile No.");
+      RandomMgt.VendInitialize(Client."Random Profile No.",UserProfileLine."User Profile No.");
+      RandomMgt.ItemInitialize(Client."Random Profile No.",UserProfileLine."User Profile No.");
+
+      // Create "Initialized" log entry for session
+      LogProcessMgt.CreateTempLogEntry(0);
+      LogProcessMgt.WriteLogEntry
+    END;
+
+    PROCEDURE JobProcessStart@3() : Boolean;
+    VAR
+      DialogText@1000 : Text[100];
+    BEGIN
+      IF StartTime > TIME THEN BEGIN
+        ProcessDialog.UpdateDialog(0,0T,'',text003 +' ' + FORMAT(StartTime),0D,-1,'');
+        SLEEP(1000);
+        EXIT(TRUE)
+      END;
+
+      // Handle Midnight
+      StartTime := 0T;
+
+      IF (EndWorkDate <> 0D) AND (WORKDATE > EndWorkDate) THEN
+        EXIT(FALSE);
+
+      TempUserProfileLine.FIND('-');
+      REPEAT
+        TempUserProfileLine.CALCFIELDS(Description);
+        TempJobProfile.GET(TempUserProfileLine."Job Profile No.");
+
+        FOR I := 1 TO TempUserProfileLine."Number of Repetitions" DO BEGIN
+          //Assign standard TransactParameter values
+          TempTransLog.INIT;
+          TempTransLog."Session Id Code" := SessionIdCode;
+          TempTransLog."Session Id" := SessionId_G;
+          TempTransLog."Job Profile No" := TempUserProfileLine."Job Profile No.";
+          TempTransLog."User Profile No" := TempUserProfileLine."User Profile No.";
+          TempTransLog."Test Profile No" := Client."Test Profile No.";
+          TempTransLog.SleepValue := TempUserProfileLine."Entry Delay (msec)";
+          TempTransLog."Parameter I" := TempJobProfile."Parameter I";
+          TempTransLog."Parameter II" := TempJobProfile."Parameter II";
+          TempTransLog."Parameter III" := TempJobProfile."Parameter III";
+          TempTransLog."Parameter IV" := TempJobProfile."Parameter IV";
+          TempTransLog."Parameter V" := TempJobProfile."Parameter V";
+          TempTransLog."Transaction Type" := TempJobProfile."Transaction Type";
+          TempTransLog."Account Type" := TempJobProfile."Account Type";
+          TempTransLog."Master Entry Fields" :=TempJobProfile."No. of Master Entry Fields";
+          TempTransLog."Sub Entry Fields" := TempJobProfile."No. of Sub Entry Fields";
+          TempTransLog."Get next Master Account" := TempJobProfile."Get next Master Account";
+          TempTransLog."Get Item Array" := TempJobProfile."Get Item Array";
+          TempTransLog."Run Object" := TempJobProfile."Object Number";
+          TempTransLog."HTML Filename" := BenchmarkSetup."HTML Filename";
+          TempTransLog.BalAccNo := BenchmarkSetup."G/L Bal. Account No.";
+          TempTransLog."Do not Write Log Entry" := FALSE;
+
+          DialogText :=
+            TempUserProfileLine.Description + ' ' +
+            FORMAT(I) + ' of ' +
+            FORMAT(TempUserProfileLine."Number of Repetitions");
+          ProcessDialog.UpdateDialog(0,0T,'',DialogText,0D,Loop,text006);
+
+          CASE TempTransLog."Transaction Type" OF
+
+            TempTransLog."Transaction Type"::" ":
+              BEGIN
+                TotalEntryDelay := 0;
+              END;
+
+            TempTransLog."Transaction Type"::Master:
+              BEGIN
+                TotalEntryDelay :=
+                  TempUserProfileLine."Entry Delay (msec)" *
+                  TempJobProfile."No. of Master Entry Fields";
+
+                CASE TempTransLog."Account Type" OF
+                  TempTransLog."Account Type"::"G/L Account":
+                    BEGIN
+                      TempTransLog."Accounts to Lookup" := UserProfile."G/L Lines to Lookup";
+                      TempTransLog."Accounts to Simulate" := UserProfile."G/L Lines to Simulate";
+                    END;
+
+                  TempTransLog."Account Type"::"Bank Account":
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::Customer:
+                    BEGIN
+                      TempTransLog."Accounts to Lookup" := UserProfile."Sales Lines to Lookup";
+                    END;
+
+                  TempTransLog."Account Type"::Vendor:
+                    BEGIN
+                      TempTransLog."Accounts to Lookup" := UserProfile."Purchases Lines to Lookup";
+                    END;
+
+                  TempTransLog."Account Type"::Item:
+                    BEGIN
+                      TempTransLog."Accounts to Lookup" := UserProfile."Items to Lookup";
+                    END;
+
+                  TempTransLog."Account Type"::"Service Item":
+                    BEGIN
+
+                    END;
+
+                  TempTransLog."Account Type"::Resource:
+                    BEGIN
+                    END;
+                END;
+              END;
+
+            TempTransLog."Transaction Type"::Document:
+              BEGIN
+
+                CASE TempTransLog."Account Type" OF
+                  TempTransLog."Account Type"::"G/L Account":
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::"Bank Account":
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::Customer:
+                    BEGIN
+                      IF UserProfile."Sales Line Allocation Method" = UserProfile."Sales Line Allocation Method"::Max THEN
+                          TempTransLog.NoOfLines := RANDOM(UserProfile."Number of Sales Lines")
+                        ELSE
+                          TempTransLog.NoOfLines := UserProfile."Number of Sales Lines";
+
+                      TempTransLog.AccType := TempTransLog.AccType::Customer;
+                      TempTransLog."Accounts to Lookup" := UserProfile."Sales Lines to Lookup";
+                      IF TempJobProfile."Get next Master Account" = TRUE THEN
+                        TempTransLog.AccNo := RandomMgt.CustGetNo;
+                      IF TempJobProfile."Get Item Array" = TRUE THEN
+                        GetItemNoArray(TempTransLog.NoOfLines);
+                    END;
+
+                  TempTransLog."Account Type"::Vendor:
+                    BEGIN
+                      IF UserProfile."Purch. Line Allocation Method" = UserProfile."Purch. Line Allocation Method"::Max THEN
+                        TempTransLog.NoOfLines := RANDOM(UserProfile."Number of Purchases Lines")
+                      ELSE
+                        TempTransLog.NoOfLines := UserProfile."Number of Purchases Lines";
+
+                      TempTransLog.AccType := TempTransLog.AccType::Vendor;
+                      TempTransLog."Accounts to Lookup" := UserProfile."Purchases Lines to Lookup";
+                      IF TempJobProfile."Get next Master Account" = TRUE THEN
+                        TempTransLog.AccNo := RandomMgt.VendGetNo;
+                      IF TempJobProfile."Get Item Array" = TRUE THEN
+                        GetItemNoArray(TempTransLog.NoOfLines);
+                    END;
+
+                  TempTransLog."Account Type"::Item:
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::"Service Item":
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::Resource:
+                    BEGIN
+                    END;
+                END;
+
+                //Calculate Total Entry Delay
+                TotalEntryDelay :=
+                  (TempUserProfileLine."Entry Delay (msec)" * TempJobProfile."No. of Master Entry Fields") +
+                  ((TempUserProfileLine."Entry Delay (msec)" * TempJobProfile."No. of Sub Entry Fields") *
+                  TempTransLog.NoOfLines);
+
+              END;
+
+            TempTransLog."Transaction Type"::Journal:
+              BEGIN
+                TotalEntryDelay :=
+                  TempUserProfileLine."Entry Delay (msec)" *
+                  TempJobProfile."No. of Master Entry Fields";
+
+                CASE TempTransLog."Account Type" OF
+                  TempTransLog."Account Type"::"G/L Account":
+                    BEGIN
+                      TempTransLog.JnlTempName := BenchmarkSetup."G/L Journal Template Name";
+                      TempTransLog.JnlBatchName := BenchmarkSetup."G/L Journal Batch Name";
+                      TempTransLog.Amount := UserProfile."Max G/L Amount";
+                      TempTransLog.AccType := TempTransLog.AccType::"G/L Account";
+                      IF TempJobProfile."Get next Master Account" = TRUE THEN
+                        TempTransLog.AccNo := RandomMgt.GLGetNo;
+                    END;
+
+                  TempTransLog."Account Type"::"Bank Account":
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::Customer:
+                    BEGIN
+                      TempTransLog.JnlTempName := BenchmarkSetup."S&R Journal Template Name";
+                      TempTransLog.JnlBatchName := BenchmarkSetup."S&R Journal Batch Name";
+                      TempTransLog.Amount := UserProfile."Max Sales Amount";
+                      TempTransLog.AccType := TempTransLog.AccType::Customer;
+                      IF TempJobProfile."Get next Master Account" = TRUE THEN
+                        TempTransLog.AccNo := RandomMgt.CustGetNo;
+                    END;
+
+                  TempTransLog."Account Type"::Vendor:
+                    BEGIN
+                      TempTransLog.JnlTempName := BenchmarkSetup."P&P Journal Template Name";
+                      TempTransLog.JnlBatchName := BenchmarkSetup."P&P Journal Batch Name";
+                      TempTransLog.Amount := UserProfile."Max Purchases Amount";
+                      TempTransLog.AccType := TempTransLog.AccType::Vendor;
+                      IF TempJobProfile."Get next Master Account" = TRUE THEN
+                        TempTransLog.AccNo := RandomMgt.VendGetNo;
+                    END;
+
+                  TempTransLog."Account Type"::Item:
+                    BEGIN
+                      TempTransLog.JnlTempName := BenchmarkSetup."Item Jnl Template Name";
+                      TempTransLog.JnlBatchName := BenchmarkSetup."Item Jnl. Batch Name";
+                      IF UserProfile."Journal Line Allocation Method" = UserProfile."Journal Line Allocation Method"::Max THEN
+                          TempTransLog.NoOfLines := RANDOM(UserProfile."Number of Item Journal Lines")
+                        ELSE
+                          TempTransLog.NoOfLines := UserProfile."Number of Item Journal Lines";
+
+                      TempTransLog."Accounts to Lookup" := UserProfile."Items to Lookup";
+                      IF TempJobProfile."Get Item Array" = TRUE THEN
+                        GetItemNoArray(TempTransLog.NoOfLines);
+                    END;
+
+                  TempTransLog."Account Type"::"Service Item":
+                    BEGIN
+                    END;
+
+                  TempTransLog."Account Type"::Resource:
+                    BEGIN
+                    END;
+                END;
+              END;
+          END;
+
+         // Only enable this code to DEBUG transactions log entries AND if the client crashs during runtime
+         // IF TempTransLog."Test Profile No" <> '' THEN BEGIN
+         //  LogProcessMgt.InitializeEntry(SessionId_G,UserProfile."No.",8,TestId);
+         //  LogProcessMgt.CreateTransLogEntry(TempTransLog,TempTransLog."Transaction Status"::Debug);
+         //  LogProcessMgt.CreateTempLogEntry(0);
+         //  LogProcessMgt.WriteLogEntry;
+         //END;
+
+          IF LogProcess THEN
+            LogProcessMgt.InitializeEntry(
+              SessionId_G,UserProfile."No.",TempUserProfileLine."Job Profile No.",TestId);
+
+          IF Client."Display Runtime Errors" = FALSE THEN
+            IF NOT CODEUNIT.RUN(TempJobProfile."Object Number",TempTransLog) THEN BEGIN
+              COMMIT;
+              IF LogProcess THEN BEGIN
+                LogProcessMgt.CreateTransLogEntry(TempTransLog,TempTransLog."Transaction Status"::Error);
+                LogProcessMgt.CreateTempLogEntry(0);
+              END;
+            END ELSE BEGIN
+              COMMIT;
+
+              IF LogProcess AND NOT TempTransLog."Do not Write Log Entry" THEN BEGIN
+                IF TestProfile."Log Error Transactions Only" = FALSE THEN
+                  LogProcessMgt.CreateTransLogEntry
+                    (TempTransLog,
+                     TempTransLog."Transaction Status"::Completed);
+                LogProcessMgt.CreateTempLogEntry(TotalEntryDelay);
+              END;
+            END
+          ELSE
+            CODEUNIT.RUN(TempJobProfile."Object Number",TempTransLog);
+
+          IF NOT UserProfile."Run Indefinitely" AND TempTransLog."Do not Write Log Entry" THEN
+            I := I - 1;
+
+          IF (TempUserProfileLine."Job Profile No." = 3) AND (LogProcess = TRUE) THEN
+            LogProcessMgt.WriteLogEntry;
+
+          IF (EndTime <> 0T) AND (EndTime < TIME) THEN
+            EXIT(FALSE);
+
+          IF AllowClientTermination THEN BEGIN
+            SELECTLATESTVERSION;
+            IF (Client.GET(SessionId_G)) AND (Client.Started = FALSE) THEN
+              EXIT(FALSE);
+          END;
+
+          UpdateNextWorkdateChange;
+        END;
+
+        // Handle Next Activity Delay
+          TransactionMgt.CalculateDelay(TempUserProfileLine."Next Activity Delay (msec)");
+
+      UNTIL TempUserProfileLine.NEXT = 0;
+
+      IF UserProfile."Run Indefinitely" THEN BEGIN
+        Loop := Loop + 1;
+        EXIT(TRUE)
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE ProcessEnd@8();
+    BEGIN
+      // Clean Up Client
+      SELECTLATESTVERSION;
+      Client.GET(SessionId_G);
+      Client."Starting Workdate" := 0D;
+      Client."Ending Workdate" := 0D;
+      Client."Ending Time" := 0T;
+      Client.Started := FALSE;
+      Client."Terminate Client during Run" := FALSE;
+      Client.MODIFY;
+      COMMIT;
+    END;
+
+    PROCEDURE GetItemNoArray@25(NoOfLines2@1000 : Integer);
+    VAR
+      I@1001 : Integer;
+    BEGIN
+      FOR I := 1 TO NoOfLines2 DO BEGIN
+        CASE I OF
+          1: BEGIN
+            TempTransLog.Item1 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante1 := RandomMgt.GetItemVariant(TempTransLog.Item1);
+             END;
+          2: BEGIN
+
+            TempTransLog.Item2 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante2 := RandomMgt.GetItemVariant(TempTransLog.Item2);
+             END;
+          3: BEGIN
+            TempTransLog.Item3 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante3 := RandomMgt.GetItemVariant(TempTransLog.Item3);
+             END;
+
+          4: BEGIN
+            TempTransLog.Item4 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante4 := RandomMgt.GetItemVariant(TempTransLog.Item4);
+            END;
+          5: BEGIN
+            TempTransLog.Item5 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante5 := RandomMgt.GetItemVariant(TempTransLog.Item5);
+             END;
+          6: BEGIN
+            TempTransLog.Item6 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante6 := RandomMgt.GetItemVariant(TempTransLog.Item6);
+             END;
+          7: BEGIN
+            TempTransLog.Item7 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante7 := RandomMgt.GetItemVariant(TempTransLog.Item7);
+             END;
+
+          8: BEGIN
+            TempTransLog.Item8 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante8 := RandomMgt.GetItemVariant(TempTransLog.Item8);
+             END;
+          9: BEGIN
+            TempTransLog.Item9 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante9 := RandomMgt.GetItemVariant(TempTransLog.Item9);
+             END;
+         10: BEGIN
+            TempTransLog.Item10 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante10 := RandomMgt.GetItemVariant(TempTransLog.Item10);
+             END;
+         11: BEGIN
+            TempTransLog.Item11 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante11 := RandomMgt.GetItemVariant(TempTransLog.Item11);
+             END;
+         12: BEGIN
+            TempTransLog.Item12 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante12 := RandomMgt.GetItemVariant(TempTransLog.Item12);
+             END;
+         13: BEGIN
+            TempTransLog.Item13 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante13 := RandomMgt.GetItemVariant(TempTransLog.Item13);
+             END;
+         14: BEGIN
+            TempTransLog.Item14 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante14 := RandomMgt.GetItemVariant(TempTransLog.Item14);
+             END;
+         15: BEGIN
+            TempTransLog.Item15 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante15 := RandomMgt.GetItemVariant(TempTransLog.Item15);
+             END;
+         16: BEGIN
+            TempTransLog.Item16 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante16 := RandomMgt.GetItemVariant(TempTransLog.Item16);
+             END;
+         17: BEGIN
+            TempTransLog.Item17 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante17 := RandomMgt.GetItemVariant(TempTransLog.Item17);
+             END;
+         18: BEGIN
+            TempTransLog.Item18 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante18 := RandomMgt.GetItemVariant(TempTransLog.Item18);
+             END;
+         19: BEGIN
+            TempTransLog.Item19 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante19 := RandomMgt.GetItemVariant(TempTransLog.Item19);
+             END;
+         20: BEGIN
+            TempTransLog.Item20 := RandomMgt.ItemGetNo;
+            TempTransLog.Variante20 := RandomMgt.GetItemVariant(TempTransLog.Item20);
+             END;
+        END;
+      END;
+    END;
+
+    PROCEDURE ChangeWorkdate@53();
+    BEGIN
+      IF BenchmarkSetup."Only Weekdays" THEN BEGIN
+        Date.GET(Date."Period Type"::Date,WORKDATE);
+        IF Date."Period No." = 5 THEN //Freitag
+          WORKDATE := CALCDATE('3T',WORKDATE)
+        ELSE
+          WORKDATE := CALCDATE('1T',WORKDATE);
+      END ELSE
+        WORKDATE := CALCDATE('1T',WORKDATE);
+    END;
+
+    PROCEDURE UpdateNextWorkdateChange@12();
+    BEGIN
+      IF (UserProfile."Change Workdate") AND (NextChangeOfWorkdate < TIME) THEN BEGIN
+        IF LogProcess THEN
+          LogProcessMgt.InitializeEntry(SessionId_G,UserProfile."No.",10,TestId);
+        WHILE NextChangeOfWorkdate < TIME DO BEGIN
+          NextChangeOfWorkdate2 := NextChangeOfWorkdate;
+          ChangeWorkdate;
+          NextChangeOfWorkdate := NextChangeOfWorkdate2 + (BenchmarkSetup."Change Workdate Every (min)" * 60000);
+        END;
+        ProcessDialog.UpdateDialog(0,0T,'','',WORKDATE,-1,'');
+        IF LogProcess THEN
+          LogProcessMgt.CreateTempLogEntry(0);
+      END;
+    END;
+
+    PROCEDURE SetClientWorkdate@1();
+    VAR
+      GLEntry@1006 : Record 17;
+      OK@1000 : Boolean;
+    BEGIN
+      IF GLEntry.READPERMISSION THEN BEGIN
+        GLEntry.SETCURRENTKEY("G/L Account No.","Posting Date");
+        OK := TRUE;
+        REPEAT
+          GLEntry.SETFILTER("G/L Account No.",'>%1',GLEntry."G/L Account No.");
+          GLEntry.SETFILTER("Posting Date",'>%1',GLEntry."Posting Date");
+          IF GLEntry.FIND('-') THEN BEGIN
+            GLEntry.SETRANGE("G/L Account No.",GLEntry."G/L Account No.");
+            GLEntry.SETRANGE("Posting Date");
+            GLEntry.FIND('+');
+          END ELSE
+            OK := FALSE
+        UNTIL NOT OK;
+        WORKDATE := NORMALDATE(GLEntry."Posting Date");
+      END;
+    END;
+
+    PROCEDURE DeleteJnlLines@27(JnlTempName@1000 : Code[20];JnlBatchName@1001 : Code[20]);
+    VAR
+      GenJnlLine@1002 : Record 81;
+    BEGIN
+      GenJnlLine.RESET;
+      GenJnlLine.SETRANGE("Journal Template Name",JnlTempName);
+      GenJnlLine.SETRANGE("Journal Batch Name",JnlBatchName);
+      GenJnlLine.DELETEALL;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

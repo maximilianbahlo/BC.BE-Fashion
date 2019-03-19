@@ -1,0 +1,85 @@
+﻿OBJECT Page 5053415 POS Omnichannel Sub
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.09.17;
+    Time=10:37:43;
+    Version List=BE.POS 10.00 SIL,OMNI;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table5053367;
+    DelayedInsert=Yes;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079201;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Item No.";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 50000;2  ;Field     ;
+                SourceExpr="Item Description" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Variant Code" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 50001;2  ;Field     ;
+                SourceExpr=Status }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Text For Store" }
+
+    { 5079206;2;Field     ;
+                SourceExpr=Price }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Webshop Order Line No." }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Confirmation From Store";
+                Editable=FALSE }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Confirmed Quantity";
+                Editable=FALSE }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Package Picked Up By Customer";
+                Editable=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Goods Return To Inventory";
+                Editable=FALSE }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Additional Customer Purchase";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100068
+    }
+    END.
+  }
+}
+

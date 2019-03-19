@@ -1,0 +1,156 @@
+﻿OBJECT Page 5079364 Replenishment Line Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02,NOS;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    SourceTable=Table5079397;
+    PageType=ListPart;
+    AutoSplitKey=Yes;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Keep in Stock / Sales Quantity }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Item No.";
+                Editable=false }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Item Description";
+                Visible=false;
+                Editable=false }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Size Run";
+                Editable=false }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size;
+                Editable=false }
+
+    { 5079214;2;Field     ;
+                SourceExpr="Size Sequence";
+                Visible=false;
+                Editable=false }
+
+    { 5079203;2;Field     ;
+                SourceExpr=Colour;
+                Editable=false }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Colour Description";
+                Editable=false }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=false;
+                Editable=false }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Location Code";
+                Editable=false }
+
+    { 5079225;2;Field     ;
+                SourceExpr="Location Name";
+                Visible=false;
+                Editable=false }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Ranking Location";
+                Editable=false }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Restocking by";
+                Editable=false }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Replenishment from Location";
+                Editable=false }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Correction Factor";
+                Editable=false }
+
+    { 5079226;2;Field     ;
+                SourceExpr="NOS Order Limit Quantity";
+                Editable=false }
+
+    { 5079227;2;Field     ;
+                SourceExpr="NOS Pick Quantity";
+                Editable=false }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Keep in Stock / Sales Quantity";
+                Editable=false }
+
+    { 5079229;2;Field     ;
+                SourceExpr="Intentory Qty. Repl. Loc.";
+                Editable=false }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Qty. Not repl. from Last Doc.";
+                Editable=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Inventory Quantity";
+                Editable=false }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Purchase Order Quantity";
+                Editable=false }
+
+    { 5079220;2;Field     ;
+                SourceExpr="Quantity in Transfer Order";
+                Editable=false }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Quantity in Transit Location";
+                Editable=false }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Quantity not possible to repl.";
+                Editable=false }
+
+    { 5079228;2;Field     ;
+                SourceExpr="Qty. Surcharge Corr.Fact.";
+                Editable=false }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Source Quantity";
+                Editable=false }
+
+    { 5079224;2;Field     ;
+                SourceExpr=Quantity }
+
+    { 5079215;2;Field     ;
+                SourceExpr="Not to Replenish" }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Document Created";
+                Editable=false }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      Fashion NOS
+    }
+    END.
+  }
+}
+

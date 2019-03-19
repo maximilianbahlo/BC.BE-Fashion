@@ -1,0 +1,533 @@
+﻿OBJECT Codeunit 5053553 POS Fashion Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=12.09.17;
+    Time=12:37:05;
+    Version List=BE.POS 10.00 SIL,FASHION!;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    PROCEDURE SetReceiptLineFieldsForItem@1117300000(VAR ReceiptLine_PT@1117300000 : Record 5053251;Item_PT@1117300001 : Record 27);
+    BEGIN
+      IF NOT Item_PT.ISEMPTY THEN BEGIN
+        ReceiptLine_PT.Division := Item_PT.Division;
+        ReceiptLine_PT."Main Waregroup" := Item_PT."Main Waregroup";
+        ReceiptLine_PT.Brand := Item_PT.Brand;
+        ReceiptLine_PT.Season := Item_PT.Season;
+        ReceiptLine_PT."Sales Zone" := Item_PT."Sales Zone";
+        ReceiptLine_PT."Season Type" := Item_PT."Season Type";
+        ReceiptLine_PT.FDim1 := Item_PT.FDim1;
+        ReceiptLine_PT.FDim2 := Item_PT.FDim2;
+        ReceiptLine_PT.FDim3 := Item_PT.FDim3;
+        ReceiptLine_PT.FDim4 := Item_PT.FDim4;
+        ReceiptLine_PT.FDim5 := Item_PT.FDim5;
+        ReceiptLine_PT.FDim6 := Item_PT.FDim6;
+        ReceiptLine_PT.FDim7 := Item_PT.FDim7;
+        ReceiptLine_PT.FDim8 := Item_PT.FDim8;
+        ReceiptLine_PT.FDim9 := Item_PT.FDim9;
+        ReceiptLine_PT.FDim10 := Item_PT.FDim10;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineFieldsForVariantCode@1117300005(VAR ReceiptLine_PT@1117300001 : Record 5053251;ItemVariant_PT@1117300000 : Record 5401);
+    BEGIN
+      IF NOT ItemVariant_PT.ISEMPTY THEN BEGIN
+        ReceiptLine_PT.Size := ItemVariant_PT.Size;
+        ReceiptLine_PT.Colour := ItemVariant_PT.Colour;
+      END;
+    END;
+
+    PROCEDURE SetWSCollectiveSaleFieldsForItemNo@5079200(VAR POSWSCollectiveSale_PT@5079201 : Record 5053323;Item_PT@5079202 : Record 27);
+    VAR
+      Brand_LT@5079200 : Record 5079226;
+    BEGIN
+      IF NOT Item_PT.ISEMPTY THEN BEGIN
+        IF Item_PT.Brand <> '' THEN BEGIN
+          Brand_LT.RESET();
+          IF Brand_LT.GET(Item_PT.Brand) THEN BEGIN
+            IF Brand_LT.Description <> '' THEN
+              POSWSCollectiveSale_PT.Brand := Brand_LT.Description
+            ELSE
+              POSWSCollectiveSale_PT.Brand := Brand_LT.Code;
+          END;
+        END;
+      END;
+    END;
+
+    PROCEDURE SetWSCollectiveSaleFieldsForVariantCode@5079202(VAR POSWSCollectiveSale_PT@5079200 : Record 5053323;ItemVariant_PT@5079202 : Record 5401);
+    BEGIN
+      IF NOT ItemVariant_PT.ISEMPTY THEN BEGIN
+        POSWSCollectiveSale_PT.Colour := ItemVariant_PT.Colour;
+        POSWSCollectiveSale_PT.Size := ItemVariant_PT.Size;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForItem@5079209(VAR ReceiptLineNew_PT@1117300000 : Record 5053501;Item_PT@1117300001 : Record 27);
+    BEGIN
+      IF NOT Item_PT.ISEMPTY THEN BEGIN
+        ReceiptLineNew_PT.Division := Item_PT.Division;
+        ReceiptLineNew_PT."Main Waregroup" := Item_PT."Main Waregroup";
+        ReceiptLineNew_PT.Brand := Item_PT.Brand;
+        ReceiptLineNew_PT.Season := Item_PT.Season;
+        ReceiptLineNew_PT."Sales Zone" := Item_PT."Sales Zone";
+        ReceiptLineNew_PT."Season Type" := Item_PT."Season Type";
+        ReceiptLineNew_PT.FDim1 := Item_PT.FDim1;
+        ReceiptLineNew_PT.FDim2 := Item_PT.FDim2;
+        ReceiptLineNew_PT.FDim3 := Item_PT.FDim3;
+        ReceiptLineNew_PT.FDim4 := Item_PT.FDim4;
+        ReceiptLineNew_PT.FDim5 := Item_PT.FDim5;
+        ReceiptLineNew_PT.FDim6 := Item_PT.FDim6;
+        ReceiptLineNew_PT.FDim7 := Item_PT.FDim7;
+        ReceiptLineNew_PT.FDim8 := Item_PT.FDim8;
+        ReceiptLineNew_PT.FDim9 := Item_PT.FDim9;
+        ReceiptLineNew_PT.FDim10 := Item_PT.FDim10;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForVariantCode@5079208(VAR ReceiptLineNew_PT@5079200 : Record 5053501;ItemVariant_PT@1117300000 : Record 5401);
+    BEGIN
+      IF NOT ItemVariant_PT.ISEMPTY THEN BEGIN
+        ReceiptLineNew_PT.Size := ItemVariant_PT.Size;
+        ReceiptLineNew_PT.Colour := ItemVariant_PT.Colour;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForEAN@5079216(VAR ReceiptLineNew_PT@5079203 : Record 5053501;EAN_P@5079200 : Code[50]) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+      Item_LT@5079202 : Record 27;
+    BEGIN
+      IF EAN_LT.GET(EAN_P) THEN BEGIN
+        IF Item_LT.GET(EAN_LT."Item No.") THEN BEGIN
+          ReceiptLineNew_PT."Identification No." := EAN_P;
+          ReceiptLineNew_PT."Item No." := EAN_LT."Item No.";
+          ReceiptLineNew_PT.VALIDATE("Variant Code",EAN_LT."Variant Code");
+          ReceiptLineNew_PT.VALIDATE("Item Category",Item_LT."Item Category Code");
+          ReceiptLineNew_PT.EAN := EAN_LT.Code;
+          EXIT(TRUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE SetReceiptLineNewFieldsForBrand@5079222(VAR ReceiptLineNew_PT@5079201 : Record 5053501;Item_PT@5079200 : Record 27);
+    VAR
+      Brand_LT@5079202 : Record 5079226;
+    BEGIN
+      IF (Item_PT.Brand <> '') THEN BEGIN
+        IF Brand_LT.GET(Item_PT.Brand) THEN
+          ReceiptLineNew_PT."Description 2" :=  Brand_LT.Description;
+      END;
+    END;
+
+    PROCEDURE ScanEAN@5079247(CampaignNo_P@5079200 : Code[50];Price_P@5079201 : Boolean);
+    VAR
+      EAN_LT@5079204 : Record 5079220;
+      EAN2_LT@5079203 : Record 5079220;
+      PricesAssignedPOSCampaign_LT@5079202 : Record 5053393;
+      ItemAssignedPOSCampaign_LT@5079205 : Record 5053399;
+      Text001_L@5079206 : TextConst 'DEU=EAN konnte nicht gefunden werden!;ENU=This EAN don''t exist!;ESP=EAN no se pudo encontrar!;FRA=EAN n''a pu être trouvée!;ITA=EAN non è stato trovato!;DES=EAN konnte nicht gefunden werden!;DEA=EAN konnte nicht gefunden werden!';
+      POSCampaignRequest_LT@5079207 : Record 5053384;
+      EANCode_L@5079209 : Code[50];
+      FilterColor_L@5079208 : Boolean;
+    BEGIN
+      IF POSCampaignRequest_LT.GET(1) THEN BEGIN
+        EANCode_L := POSCampaignRequest_LT.EAN;
+        FilterColor_L := POSCampaignRequest_LT.ColorFilter;
+      END;
+
+      IF NOT EAN_LT.GET(EANCode_L) THEN
+        ERROR(Text001_L);
+
+      IF NOT Price_P THEN BEGIN
+        IF FilterColor_L THEN BEGIN
+          EAN2_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+          EAN2_LT.SETRANGE("Vendor Colour",EAN_LT."Vendor Colour");
+          IF EAN2_LT.FINDSET THEN BEGIN
+            REPEAT
+              ItemAssignedPOSCampaign_LT.INIT;
+              ItemAssignedPOSCampaign_LT."Item No." := EAN2_LT."Item No.";
+              ItemAssignedPOSCampaign_LT.Campaign := CampaignNo_P;
+              ItemAssignedPOSCampaign_LT."Variant Code" := EAN2_LT."Variant Code";
+              IF NOT ItemAssignedPOSCampaign_LT.INSERT THEN
+                ItemAssignedPOSCampaign_LT.MODIFY;
+            UNTIL EAN2_LT.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          ItemAssignedPOSCampaign_LT.INIT;
+          ItemAssignedPOSCampaign_LT."Item No." := EAN_LT."Item No.";
+          ItemAssignedPOSCampaign_LT.Campaign := CampaignNo_P;
+          IF NOT ItemAssignedPOSCampaign_LT.INSERT THEN
+            ItemAssignedPOSCampaign_LT.MODIFY;
+        END;
+      END ELSE BEGIN
+        IF FilterColor_L THEN BEGIN
+          EAN2_LT.SETRANGE("Item No.",EAN_LT."Item No.");
+          EAN2_LT.SETRANGE("Vendor Colour",EAN_LT."Vendor Colour");
+          IF EAN2_LT.FINDSET THEN BEGIN
+            REPEAT
+              PricesAssignedPOSCampaign_LT.INIT;
+              PricesAssignedPOSCampaign_LT."Item No." := EAN_LT."Item No.";
+              PricesAssignedPOSCampaign_LT."Variant Code" := EAN2_LT."Variant Code";
+              PricesAssignedPOSCampaign_LT."POS Campaign" := CampaignNo_P;
+              PricesAssignedPOSCampaign_LT."Unit Price" := POSCampaignRequest_LT."Unit Price";
+              IF NOT PricesAssignedPOSCampaign_LT.INSERT THEN
+                PricesAssignedPOSCampaign_LT.MODIFY;
+            UNTIL EAN2_LT.NEXT = 0;
+          END;
+        END ELSE BEGIN
+          PricesAssignedPOSCampaign_LT."Item No." := EAN_LT."Item No.";
+          PricesAssignedPOSCampaign_LT."POS Campaign" := CampaignNo_P;
+          PricesAssignedPOSCampaign_LT."Unit Price" := POSCampaignRequest_LT."Unit Price";
+          IF NOT PricesAssignedPOSCampaign_LT.INSERT THEN
+            PricesAssignedPOSCampaign_LT.MODIFY;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetAssignedColour@5079212(ReceiptLine_PT@5079201 : Record 5053251) : Text;
+    VAR
+      ColoursAssigned_LT@5079200 : Record 5079216;
+    BEGIN
+      IF ColoursAssigned_LT.GET(ReceiptLine_PT."Item No.",ReceiptLine_PT.Colour) THEN
+        EXIT(ColoursAssigned_LT."Colour Description")
+      ELSE
+        EXIT(ReceiptLine_PT.Colour);
+    END;
+
+    PROCEDURE GetHouseColour@5079232(ReceiptLine_PT@5079200 : Record 5053251) : Text;
+    VAR
+      ColoursAssigned_LT@5079201 : Record 5079216;
+    BEGIN
+      IF ColoursAssigned_LT.GET(ReceiptLine_PT."Item No.",ReceiptLine_PT.Colour) THEN
+        // BE-POS +++
+        //EXIT(ColoursAssigned_LT."House Colour");
+        EXIT(ColoursAssigned_LT."Colour Code");
+        // BE-POS ---
+    END;
+
+    PROCEDURE GetEAN@5079214(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      IF STRLEN(Code_P) <= MAXSTRLEN(EAN_LT.Code) THEN BEGIN
+        IF EAN_LT.GET(Code_P) THEN
+          EXIT(EAN_LT.Code);
+      END;
+    END;
+
+    PROCEDURE SearchEAN@5079235(ItemNo_P@5079201 : Code[50];VariantCode_P@5079202 : Code[50];VAR EANCode_P@5079203 : Code[50]) : Boolean;
+    VAR
+      EAN_LT@5079200 : Record 5079220;
+    BEGIN
+      EAN_LT.SETRANGE("Item No.",ItemNo_P);
+      EAN_LT.SETRANGE("Variant Code",VariantCode_P);
+      IF EAN_LT.FINDFIRST() THEN BEGIN
+        EANCode_P := EAN_LT.Code;
+        EXIT(TRUE);
+      END;
+    END;
+
+    PROCEDURE CheckEAN@5079256(Code_P@5079200 : Code[50]) : Boolean;
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      EXIT(EAN_LT.GET(Code_P));
+    END;
+
+    PROCEDURE Get_EAN_ItemNo@5079293(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      IF EAN_LT.GET(Code_P) THEN
+        EXIT(EAN_LT."Item No.");
+    END;
+
+    PROCEDURE Get_EAN_VariantCode@5079294(Code_P@5079200 : Code[50]) : Code[50];
+    VAR
+      EAN_LT@5079201 : Record 5079220;
+    BEGIN
+      IF EAN_LT.GET(Code_P) THEN
+        EXIT(EAN_LT."Variant Code");
+    END;
+
+    PROCEDURE Get_SalesPrice_SuggestedRetailPrice@5079224(VAR SalesPrice_PT@5079200 : Record 7002) : Decimal;
+    BEGIN
+      EXIT(SalesPrice_PT."Suggested Retail Price");
+    END;
+
+    PROCEDURE Get_Item_Brand@5079229(Item_PT@5079200 : Record 27) : Text;
+    BEGIN
+      EXIT(Item_PT.Brand);
+    END;
+
+    PROCEDURE Get_Brand_Description@5079230(Item_PT@5079201 : Record 27) : Text;
+    VAR
+      Brand_LT@5079200 : Record 5079226;
+    BEGIN
+      IF Brand_LT.GET(Item_PT.Brand) THEN
+        EXIT(Brand_LT.Description);
+    END;
+
+    PROCEDURE Get_BOMComponent_ParentVariantCode@5079253(VAR BOMComponent_PT@5079200 : Record 90) : Code[50];
+    BEGIN
+
+      EXIT(BOMComponent_PT."Parent Variant Code");
+    END;
+
+    PROCEDURE SetRange_BOMComponent_ParentVariantCode@5079254(VAR BOMComponent_PT@5079200 : Record 90;Filter_P@5079201 : Code[50]);
+    BEGIN
+
+      BOMComponent_PT.SETRANGE("Parent Variant Code", Filter_P);
+    END;
+
+    PROCEDURE SetRange_Location_MainWarehouse@5079259(VAR Location_PT@5079200 : Record 14;Value_P@5079201 : Boolean);
+    BEGIN
+
+      Location_PT.SETRANGE("Main Warehouse", Value_P);
+    END;
+
+    PROCEDURE SetRange_Location_Shop@5079260(VAR Location_PT@5079201 : Record 14;Value_P@5079200 : Boolean);
+    BEGIN
+
+      Location_PT.SETRANGE(Shop, Value_P);
+    END;
+
+    PROCEDURE SetRange_Item_Season@1117300001(VAR Item_PT@5079201 : Record 27;Filter_P@1117300000 : Code[50]);
+    BEGIN
+      Item_PT.SETRANGE(Season, Filter_P);
+    END;
+
+    PROCEDURE SetRange_Item_Division@1117300002(VAR Item_PT@5079201 : Record 27;Filter_P@1117300000 : Code[50]);
+    BEGIN
+      Item_PT.SETRANGE(Division, Filter_P);
+    END;
+
+    PROCEDURE SetRange_Item_MainWaregroup@1117300003(VAR Item_PT@5079201 : Record 27;Filter_P@1117300000 : Code[50]);
+    BEGIN
+      Item_PT.SETRANGE("Main Waregroup", Filter_P);
+    END;
+
+    PROCEDURE SetRange_SalesHeader_ReserveStatus@1117300012(VAR SalesHeader_PT@1117300001 : Record 36;Filter_P@1117300000 : Integer);
+    BEGIN
+      // Feld <"Reserve Status"> muss angelegt werden in Tabelle <Sales Haeder>
+
+      // SalesHeader_PT.SETRANGE("Reserve Status",Filter_P);    // TC100019
+    END;
+
+    PROCEDURE Get_ItemVariant_SequenceSize@5079263(VAR ItemVariant_PT@5079200 : Record 5401) : Integer;
+    BEGIN
+
+      EXIT(ItemVariant_PT."Sequence Size");
+    END;
+
+    PROCEDURE Set_ItemJournaLine_VATBusPostingGroupPrice@5079267(VAR ItemJournalLine_PT@5079201 : Record 83;VATBusinessPostingGroup_P@5079200 : Code[50]);
+    BEGIN
+      ItemJournalLine_PT.VALIDATE("VAT Bus. Posting Gr. (Price)",VATBusinessPostingGroup_P);
+    END;
+
+    PROCEDURE Set_ItemJournalLine_GrossSalesPriceLCY@5079269(VAR ItemJournalLine_PT@5079201 : Record 83;PLU_P@5079200 : Decimal);
+    BEGIN
+      ItemJournalLine_PT.VALIDATE("Gross Sales Price (LCY)",PLU_P);
+    END;
+
+    PROCEDURE Set_ItemJournalLine_RealisedGrossSalesPriceL@5079271(VAR ItemJournalLine_PT@5079201 : Record 83;PayPrice_P@5079200 : Decimal);
+    BEGIN
+      ItemJournalLine_PT.VALIDATE("Realized Gross Sales Price (L.",PayPrice_P);
+    END;
+
+    PROCEDURE Set_ItemJournalLine_GrossStaffDiscGrLCY@5079272(VAR ItemJournalLine_PT@5079201 : Record 83;EmployeeDiscountAmount_P@5079200 : Decimal);
+    BEGIN
+      ItemJournalLine_PT."Gross Staff Disc. Gr. (LCY)" := EmployeeDiscountAmount_P;
+    END;
+
+    PROCEDURE Set_ItemJournalLine_ReceiptFields_FromXml@5079276(VAR ItemJournalLine_PT@5079200 : Record 83;CashRegisterNo_P@5079201 : Text;SaleTime_P@5079202 : Text;ProcessNo_P@5079203 : Text;ReceiptNo_P@5079204 : Text;ReceiptLineNo_P@5079205 : Integer;CampaignNo_P@5079206 : Text);
+    BEGIN
+      ItemJournalLine_PT."Cash Register No." := CashRegisterNo_P;
+      IF EVALUATE(ItemJournalLine_PT."Sale Time",SaleTime_P) THEN;
+      IF EVALUATE(ItemJournalLine_PT."POS Process No.",ProcessNo_P) THEN;
+      IF EVALUATE(ItemJournalLine_PT."Receipt No.",ReceiptNo_P) THEN;
+      ItemJournalLine_PT."Receipt Line No." := ReceiptLineNo_P;
+      ItemJournalLine_PT."Campaign No." := CampaignNo_P;
+    END;
+
+    PROCEDURE Set_ResJournalLine_TotalPriceGross@5079279(VAR ResJournalLine_PT@5079200 : Record 207;Amount_P@5079201 : Decimal);
+    BEGIN
+      ResJournalLine_PT.VALIDATE("Total Price Gross", Amount_P);
+    END;
+
+    PROCEDURE Set_ResJournalLine_TotalPrice@5079280(VAR ResJournalLine_PT@5079200 : Record 207;Currency_PT@5079201 : Record 4;CurrencyExchangeRate_PT@5079202 : Record 330);
+    BEGIN
+      ResJournalLine_PT."Total Price" := ROUND(CurrencyExchangeRate_PT.ExchangeAmtFCYToLCY(WORKDATE,
+                                         Currency_PT.Code,ResJournalLine_PT."Total Price Gross",
+                                         CurrencyExchangeRate_PT.ExchangeRate(WORKDATE,Currency_PT.Code)),
+                                         Currency_PT."Unit-Amount Rounding Precision");
+      ResJournalLine_PT.VALIDATE("Total Price Gross");
+    END;
+
+    PROCEDURE Set_ResJournalLine_UnitPriceGross_Absolute@5079281(VAR ResJournalLine_PT@5079200 : Record 207);
+    BEGIN
+      ResJournalLine_PT."Unit Price Gross" := ABS(ResJournalLine_PT."Unit Price Gross");
+    END;
+
+    PROCEDURE Set_ResJournaLine_VATBusPostingGroupPrice@5079285(VAR ResJournalLine_PT@5079200 : Record 207;VATBusinessPostingGroup_P@5079201 : Code[50]);
+    BEGIN
+      ResJournalLine_PT.VALIDATE("VAT Bus. Posting Gr. (Price)",VATBusinessPostingGroup_P);
+    END;
+
+    PROCEDURE Set_ResJournaLine_SalespersonPurchaserCode@5079289(VAR ResJournalLine_PT@5079200 : Record 207;SalespersonPurchaserCode_P@5079201 : Code[50]);
+    BEGIN
+      ResJournalLine_PT.VALIDATE("Salespers./Purch. Code",SalespersonPurchaserCode_P);
+    END;
+
+    PROCEDURE Set_SalesPrice_OriginSalesPrice@1117300004(VAR SalesPrice_PTT@1117300000 : TEMPORARY Record 7002;PricesAssignedPOSCampaign_PT@1117300001 : Record 5053393);
+    BEGIN
+      SalesPrice_PTT."Origin Price incl. VAT" := PricesAssignedPOSCampaign_PT."Origin Price incl. VAT";
+      SalesPrice_PTT."Suggested Retail Price" := PricesAssignedPOSCampaign_PT."Origin Price incl. VAT";
+    END;
+
+    PROCEDURE Set_SalesInvoiceLineQuantity@1117300006(VAR SalesInvoiceLine_PT@1117300000 : Record 113) : Boolean;
+    BEGIN
+      // @Set_SalesInvoiceLineQuantity()     TC100015
+
+      // !!! Feld <"Posted Return Quantity"> muss angelegt werden in Tabelle <Sales Invoice Line>
+      EXIT(TRUE);      // Wenn Feld angelegt auskommentieren / entfernen
+
+      // IF (SalesInvoiceLine_PT.Quantity - SalesInvoiceLine_PT."Posted Return Quantity") > 0 THEN
+      //   EXIT(TRUE)
+      // ELSE
+      //   EXIT(FALSE);
+    END;
+
+    PROCEDURE Get_SalesInvoiceLineQuantity@1117300007(VAR SalesInvoiceLine_PT@1117300000 : Record 113) : Integer;
+    BEGIN
+      // @Get_SalesInvoiceLineQuantity()     TC100015
+
+      // !!! Feld <"Posted Return Quantity"> muss angelegt werden in Tabelle <Sales Invoice Line>
+      // EXIT(SalesInvoiceLine_PT."Posted Return Quantity");
+
+      EXIT(0);      // Wenn Feld angelegt auskommentieren/ entfernen
+    END;
+
+    PROCEDURE Set_SalesInvoiceLineRetoureQuantity@1117300008(ReturnReceiptArchive_PT@1117300000 : Record 5053277) : Boolean;
+    VAR
+      SalesInvoiceLine_LT@1117300002 : Record 113;
+      InvoiceNo_L@1117300001 : Code[20];
+    BEGIN
+      // @Set_SalesInvoiceLineRetoureQuantity()       TC100015
+
+      // !!! Feld <"Posted Return Quantity"> muss angelegt werden in Tabelle <Sales Invoice Line>
+      EXIT(TRUE);      // Wenn Feld angelegt auskommentieren / entfernen
+
+      CLEAR(InvoiceNo_L);
+      InvoiceNo_L := DELCHR(ReturnReceiptArchive_PT."Retoure Location" + ReturnReceiptArchive_PT."Retoure POS",'<>',' ');
+      SalesInvoiceLine_LT.RESET();
+      SalesInvoiceLine_LT.SETRANGE("Document No.",InvoiceNo_L);
+      SalesInvoiceLine_LT.SETRANGE("Line No.",ReturnReceiptArchive_PT."Retoure Line No.");
+      IF SalesInvoiceLine_LT.FINDFIRST() THEN BEGIN
+      //  SalesInvoiceLine_LT."Posted Return Quantity" := ABS(SalesInvoiceLine_LT."Posted Return Quantity" + ABS(ReturnReceiptArchive_PT.Quantity));
+        SalesInvoiceLine_LT.MODIFY();
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE Get_ReceiptDataRetoureFromSalesInvoiceLine@1117300009(VAR POSWSReceiptRetoure_PT@1117300000 : Record 5053321;SalesInvoiceLine_PT@1117300001 : Record 113);
+    BEGIN
+      // @Get_ReceiptDataRetoureFromSalesInvoiceLine()  TC100015
+
+      POSWSReceiptRetoure_PT.Colour := SalesInvoiceLine_PT.Colour;
+      POSWSReceiptRetoure_PT.Size := SalesInvoiceLine_PT.Size;
+    END;
+
+    PROCEDURE Get_ReceiptDataSelectionFromOnlineOrder@1117300010(VAR POSWSSelectionSale_PT@1117300000 : Record 5053322;SalesLine_PT@1117300001 : Record 37;SalesHeader_PT@1117300002 : Record 36);
+    BEGIN
+      // @Get_ReceiptDataSelectionFromOnlineOrder()  TC100019
+
+      POSWSSelectionSale_PT.Colour := SalesLine_PT.Colour;
+      POSWSSelectionSale_PT.Size := SalesLine_PT.Size;
+      POSWSSelectionSale_PT.EAN := SalesLine_PT."EAN-Code";
+      POSWSSelectionSale_PT."Selection Location" := SalesHeader_PT."Transfer Cust. Location Code";
+    END;
+
+    PROCEDURE Set_SaleQuantity_SalesLine@1117300011(ReturnReceiptArchive_PT@1117300001 : Record 5053277) : Boolean;
+    VAR
+      SalesLine_LT@1117300000 : Record 37;
+    BEGIN
+      // @Set_SaleQuantity_SalesLine()  TC100019
+
+      EXIT(TRUE);      // Wenn Felder angelegt auskommentieren / entfernen
+
+      // Feld <"POS Location"> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <POS> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"POS Process No."> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"Receipt No."> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"Receipt Line No."> muss angelegt werden in Tabelle <Sales Line>
+      // Feld <"POS Sale Quantity (Base)"> muss angelegt werden in Tabelle <Sales Line>
+
+      SalesLine_LT.RESET();
+      SalesLine_LT.SETRANGE("Document Type",SalesLine_LT."Document Type"::Order);
+      SalesLine_LT.SETRANGE("Document No.",ReturnReceiptArchive_PT."Order No.");
+      SalesLine_LT.SETRANGE("Line No.",ReturnReceiptArchive_PT."Order Line");
+      IF SalesLine_LT.FINDFIRST() THEN BEGIN
+      //  SalesLine_LT."POS Location" := ReturnReceiptArchive_PT.Location;
+      //  SalesLine_LT.POS := ReturnReceiptArchive_PT.POS;
+      //  SalesLine_LT."POS Process No." := ReturnReceiptArchive_PT."POS Process No.";
+      //  SalesLine_LT."Receipt No." := ReturnReceiptArchive_PT."Receipt No.";
+      //  SalesLine_LT."Receipt Line No." := ReturnReceiptArchive_PT."Line No.";
+      //  SalesLine_LT."POS Sale Quantity (Base)" := ABS(ReturnReceiptArchive_PT.Quantity);
+      //  SalesLine_LT.MODIFY();
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE Set_ReserveStatus_SalesHeader@1117300014(ReturnReceiptArchive_PT@1117300000 : Record 5053277) : Boolean;
+    VAR
+      SalesHeader_LT@1117300001 : Record 36;
+    BEGIN
+      // @Set_ReserveStatus_SalesHeader()  TC100019
+
+      // Feld <"Reserve Status"> muss angelegt werden in Tabelle <Sales Haeder>
+      EXIT(TRUE);      // Wenn Feld angelegt auskommentieren / entfernen
+
+      SalesHeader_LT.RESET();
+      SalesHeader_LT.SETRANGE("Document Type",SalesHeader_LT."Document Type"::Order);
+      SalesHeader_LT.SETRANGE("No.",ReturnReceiptArchive_PT."Order No.");
+      IF SalesHeader_LT.FINDFIRST() THEN BEGIN
+      //  SalesHeader_LT."Reserve Status" := SalesHeader_LT."Reserve Status"::"POS finished";
+      //  SalesHeader_LT.MODIFY();
+        // Evtl. Webshopfunktionen für Synchronisation hier aufrufen (s.BR)
+        EXIT(TRUE);
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE RegisterWSOnlineOrder@1117300013(VAR SalesHeader_PT@1117300000 : Record 36);
+    BEGIN
+      // @RegisterWSOnlineOrder()  TC100019
+
+      // Feld <"Reserve Status"> muss angelegt werden in Tabelle <Sales Haeder>
+
+      // SalesHeader_PT.VALIDATE("Reserve Status",SalesHeader_PT."Reserve Status"::"POS processed");
+    END;
+
+    BEGIN
+    {
+      TC100015
+      TC100019
+    }
+    END.
+  }
+}
+

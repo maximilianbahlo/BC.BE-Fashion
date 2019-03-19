@@ -1,0 +1,146 @@
+﻿OBJECT Page 5232700 Posted Gratification Document
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02,Bonus;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Gebuchter Bonusbeleg;
+               ENU=Posted Gratification Document];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table5079242;
+    DataCaptionFields=No.,Description;
+    PageType=Document;
+    ActionList=ACTIONS
+    {
+      { 1900000003;0 ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 62004   ;1   ;ActionGroup;
+                      CaptionML=[DEU=Bonus;
+                                 ENU=Gratification] }
+      { 1117300013;2 ;Action    ;
+                      CaptionML=[DEU=Bonusposten;
+                                 ENU=Gratification Entries];
+                      RunObject=Page 5232702;
+                      RunPageLink=Document No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=Entries;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 1117300010;2;Group   }
+
+    { 1117300016;3;Field  ;
+                SourceExpr="No." }
+
+    { 1117300015;3;Field  ;
+                SourceExpr=Description }
+
+    { 1117300014;3;Field  ;
+                SourceExpr="Evaluation Period";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300012;3;Field  ;
+                SourceExpr="Starting Date" }
+
+    { 1117300011;3;Field  ;
+                SourceExpr="Ending Date" }
+
+    { 1117300009;3;Field  ;
+                SourceExpr="Gratification Type";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300008;2;Group   }
+
+    { 1117300007;3;Field  ;
+                SourceExpr="Created by" }
+
+    { 1117300006;3;Field  ;
+                SourceExpr="Creation Date";
+                Editable=FALSE }
+
+    { 1117300004;3;Field  ;
+                SourceExpr="No. Lines" }
+
+    { 1117300003;3;Field  ;
+                SourceExpr="No. with Gratification";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300002;3;Field  ;
+                SourceExpr="No. without Gratification";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 1117300001;3;Field  ;
+                SourceExpr="Calculated Grat. Amount (LCY)" }
+
+    { 1117300000;3;Field  ;
+                SourceExpr="Create Voucher";
+                Visible=FALSE;
+                Enabled=FALSE }
+
+    { 7   ;1   ;Part      ;
+                Name=SubForm;
+                SubPageView=SORTING(Document No.,Contact No.);
+                SubPageLink=Document No.=FIELD(No.);
+                PagePartID=Page5232701 }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      GratificationHeader_GT@1000 : Record 5079247;
+      GratificationLine_GT@1001 : Record 5079248;
+      ItemLedgerEntry_GT@1117300001 : Record 32;
+      GratificationEntry_GT@1117300000 : Record 5079249;
+      WithBonus_G@1003 : Integer;
+      WithOutBonus_G@1004 : Integer;
+      CountPos_G@1007 : Integer;
+      Text001_G@1008 : TextConst 'DEU=Alle Kundenkarten mit Bonusbetrag größer als Null werden jetzt als abgerechnet markiert.\;ENU=All customers with bonus amount bigger than zero will be marked as cleared.';
+      Text002_G@1009 : TextConst 'DEU=Eine wiederholte Abrechnung ist dann für die zugehörigen Posten nicht mehr möglich.\;ENU=Another clearing will not be possible for the related entries.';
+      Text003_G@1010 : TextConst 'DEU=Verarbeitung jetzt starten ?;ENU=Start process now?';
+      DialWindow_G@1117300002 : Dialog;
+      Text004_G@1117300003 : TextConst 'DEU=Kundenkarte : #1##################\;ENU=Customer Card : #1##################\';
+      Text005_G@1117300004 : TextConst 'DEU=mit Bonus   : #2##################\;ENU=With bonus   : #2##################\';
+      Text006_G@1117300005 : TextConst 'DEU=Anzahl Käufe: #3##################\;ENU=Nos. of purchases: #3##################\';
+      Text007_G@1117300006 : TextConst 'DEU=ohne Bonus  : #4##################;ENU=Without bonus   : #2##################\';
+
+    BEGIN
+    {
+      BEDAV THK 23.04.14 - komplett überarbeitet
+      BEDAV USC 22.09.15 - PageProperty "DeleteAllowed" auf "No" gesetzt (Sharepoint FehlerID 530)
+    }
+    END.
+  }
+}
+

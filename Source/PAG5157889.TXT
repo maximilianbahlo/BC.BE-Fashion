@@ -1,0 +1,214 @@
+﻿OBJECT Page 5157889 G/L Entries Accounting Proof
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Sachposten Kontennachweis;
+               ENU=G/L Entries Accounting Proof];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5157886;
+    PageType=List;
+    ActionList=ACTIONS
+    {
+      { 5157827 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157826 ;1   ;Action    ;
+                      CaptionML=[DEU=&Drucken;
+                                 ENU=&Print];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Print;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 REPORT.RUN(REPORT::"G/L Check");
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157825 ;1   ;Action    ;
+                      CaptionML=[DEU=Tabelle &aktualisieren;
+                                 ENU=&Refresh Table];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CopyGLtoBuffer.RUNMODAL;
+                                 CLEAR(CopyGLtoBuffer);
+                                 CurrPage.UPDATE;
+                               END;
+                                }
+      { 5157828 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zuordnung;
+                                 ENU=&Mapping] }
+      { 5157829 ;2   ;Action    ;
+                      CaptionML=[DEU=Zuordnung &erstellen;
+                                 ENU=Create Mapping];
+                      Promoted=Yes;
+                      Image=CreateForm;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CreateMapping;
+                               END;
+                                }
+      { 5157830 ;2   ;Action    ;
+                      CaptionML=[DEU=Zuordnung &pflegen;
+                                 ENU=Show Mapping];
+                      RunObject=Page 5157890;
+                      Promoted=Yes;
+                      Image=EditList;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 5157802;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157803;1;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5157804;2;Field     ;
+                SourceExpr=Company }
+
+    { 5157805;2;Field     ;
+                SourceExpr="G/L Account No." }
+
+    { 5157806;2;Field     ;
+                SourceExpr=Name }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Beginning Balance" }
+
+    { 5157808;2;Field     ;
+                SourceExpr=Amount;
+                OnDrillDown=BEGIN
+                              ShowGLEntries;
+                            END;
+                             }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Debit Amount";
+                OnDrillDown=BEGIN
+                              ShowGLEntries;
+                            END;
+                             }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Credit Amount";
+                OnDrillDown=BEGIN
+                              ShowGLEntries;
+                            END;
+                             }
+
+    { 5157811;2;Field     ;
+                SourceExpr="VAT Amount";
+                OnDrillDown=BEGIN
+                              ShowGLEntries;
+                            END;
+                             }
+
+    { 5157812;2;Field     ;
+                SourceExpr="Global Dimension 1 Code" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Global Dimension 2 Code" }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Job No." }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Reason Code" }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Gen. Posting Type" }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Gen. Bus. Posting Group" }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Gen. Prod. Posting Group" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="VAT Bus. Posting Group" }
+
+    { 5157820;2;Field     ;
+                SourceExpr="VAT Prod. Posting Group" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Date Range" }
+
+    { 5157824;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157823;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157822;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      CopyGLtoBuffer@5157802 : Report 5157887;
+      GLEntries@5157803 : Record 17;
+
+    LOCAL PROCEDURE ShowGLEntries@5157802();
+    BEGIN
+      IF Company <> '' THEN
+        GLEntries.CHANGECOMPANY(Company);
+
+      GLEntries.RESET;
+      GLEntries.SETCURRENTKEY("G/L Account No.","Posting Date");
+      GLEntries.SETRANGE("G/L Account No.","G/L Account No.");
+      GLEntries.SETFILTER("Posting Date","Date Range");
+      GLEntries.SETRANGE("G/L Account No.","G/L Account No.");
+      IF "Grouped by Posting Groups" THEN BEGIN
+        GLEntries.SETRANGE("Gen. Posting Type","Gen. Posting Type");
+        GLEntries.SETRANGE("Gen. Bus. Posting Group","Gen. Bus. Posting Group");
+        GLEntries.SETRANGE("Gen. Prod. Posting Group","Gen. Prod. Posting Group");
+      END;
+      IF "Grouped by VAT Posting Groups" THEN BEGIN
+        GLEntries.SETRANGE("Gen. Posting Type","Gen. Posting Type");
+        GLEntries.SETRANGE("VAT Bus. Posting Group","VAT Bus. Posting Group");
+        GLEntries.SETRANGE("VAT Prod. Posting Group","VAT Prod. Posting Group");
+      END;
+      IF "Grouped by JobNo" THEN
+        GLEntries.SETRANGE("Job No.","Job No.");
+      IF "Grouped by Reason Code" THEN
+        GLEntries.SETRANGE("Reason Code","Reason Code");
+      IF "Grouped by glob. Dim. Code 1" THEN
+        GLEntries.SETRANGE("Global Dimension 1 Code","Global Dimension 1 Code");
+      IF "Grouped by glob. Dim. Code 2" THEN
+        GLEntries.SETRANGE("Global Dimension 2 Code","Global Dimension 2 Code");
+
+      PAGE.RUN(PAGE::"General Ledger Entries",GLEntries);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      TAX  01.11.08   Balance and Taxes
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

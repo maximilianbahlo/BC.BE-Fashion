@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=08.11.15;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW17.00,FN8.02;
   }
   PROPERTIES
   {
@@ -22,17 +22,51 @@
       WhseActivHeader@1002 : Record 5766;
       WhseReceiptLine@1003 : Record 7317;
       PrintedDocuments@1004 : Integer;
+      Text000@5079200 : TextConst 'DEU=Möchten Sie den Wareneingang buchen und drucken?;ENU=Do you want to post and print the receipt?';
 
     LOCAL PROCEDURE Code@1();
     VAR
       WhsePostReceipt@1000 : Codeunit 5760;
+      Selection_L@5079202 : Integer;
+      Ship_L@5079201 : Boolean;
+      CreateInvoice_L@5079200 : Boolean;
+      Text001_L@5079203 : TextConst 'DEU=&Liefern,Liefern &und Rechnung errichten;ENU=&Ship,Ship &and Create Invoice';
+      WarehouseReceiptHeader_LT@5079204 : Record 7316;
     BEGIN
       WITH WhseReceiptLine DO BEGIN
+        // Fashion...
+        IF FIND THEN BEGIN
+          WarehouseReceiptHeader_LT.GET("No.");
+          IF (WarehouseReceiptHeader_LT."Source Type" <> DATABASE::"Advice Line") AND
+             (WarehouseReceiptHeader_LT."Source Type" <>  DATABASE::"Transfer Line") //BEDAV TK 09.07.2015
+          THEN BEGIN
+            Selection_L := STRMENU(Text001_L,1);
+          END ELSE BEGIN
+            // ..Fashion
+            IF NOT CONFIRM(Text000,FALSE) THEN
+              EXIT;
+            // Fashion...
+            Selection_L := 1;
+          END;
+
+          IF Selection_L = 0 THEN
+            EXIT;
+          Ship_L := Selection_L IN [1,2];
+          CreateInvoice_L := Selection_L IN [2];
+        END; //Fashion IC
+
+
+
+
+        WhsePostReceipt.SetCreateInvoice_FN(CreateInvoice_L);
+        // ...Fashion
+
         WhsePostReceipt.RUN(WhseReceiptLine);
         WhsePostReceipt.GetResultMessage;
 
         PrintedDocuments := 0;
         IF WhsePostReceipt.GetFirstPutAwayDocument(WhseActivHeader) THEN BEGIN
+          COMMIT; //BEDAV TK 16.10.2016 Ticket 559
           REPEAT
             WhseActivHeader.SETRECFILTER;
             REPORT.RUN(REPORT::"Put-away List",FALSE,FALSE,WhseActivHeader);
@@ -45,6 +79,9 @@
     END;
 
     BEGIN
+    {
+      BEDAV TK 16.10.2016 Ticket 559
+    }
     END.
   }
 }

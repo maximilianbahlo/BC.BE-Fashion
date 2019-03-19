@@ -1,4 +1,4 @@
-﻿OBJECT Table 99000789 Production Matrix  BOM Entry
+﻿OBJECT Table 99000789 Production Matrix BOM Entry
 {
   OBJECT-PROPERTIES
   {

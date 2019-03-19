@@ -1,0 +1,40 @@
+﻿OBJECT Codeunit 5407810 T_23_Vendor_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"Vendor Type")]
+    LOCAL PROCEDURE OnAfterValidateVendorType_FN@5079200(VAR Rec@5079200 : Record 23;VAR xRec@5079201 : Record 23;CurrFieldNo@5079202 : Integer);
+    VAR
+      Text001_L@5079205 : TextConst 'DEU=%1 kann nicht geändert werden. Es wurde mindestens ein abhängiger Eintrag in der Tabelle "%2" gefunden.;ENU=%1 cannot be changed. Found at least one relating entry in table %2.';
+      VendorTypeMgt_LC@5079203 : Codeunit 5407718;
+    BEGIN
+      VendorTypeMgt_LC.OnAfterValidateVendorType(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,23,OnAfterValidateEvent,"Factory Certified")]
+    LOCAL PROCEDURE OnAfterValidateFactoryCertified_FN@5079213(VAR Rec@5079200 : Record 23;VAR xRec@5079201 : Record 23;CurrFieldNo@5079202 : Integer);
+    VAR
+      Text001_L@5079203 : TextConst 'DEU=Es können nur Kreditoren vom Type Werk zertifiziert werden.;ENU=Only vendors of type factory can be certified.';
+      VendorTypeMgt_LC@5079204 : Codeunit 5407718;
+    BEGIN
+      VendorTypeMgt_LC.OnAfterValidateFactoryCertified(Rec,xRec,CurrFieldNo);
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

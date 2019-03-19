@@ -1,0 +1,37 @@
+﻿OBJECT XMLport 55991 Anwendungsobjekte exportieren
+{
+  OBJECT-PROPERTIES
+  {
+    Date=29.05.12;
+    Time=10:22:51;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+  }
+  ELEMENTS
+  {
+    { [{6DCFAC69-3887-46D0-8591-B821049D321B}];  ;Anwendungsobjekte   ;Element ;Table   ;
+                                                  SourceTable=Table55991 }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

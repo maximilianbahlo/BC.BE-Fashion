@@ -1,0 +1,1781 @@
+﻿OBJECT Codeunit 5232724 Fashion Document Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,FDOC,SAL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      CalledFromItemDelete_G@5079200 : Boolean;
+      FileDropInProgress_G@5079201 : Boolean;
+      CurrentFilename_G@5079202 : Text;
+      TempBlob_GTT@5079203 : TEMPORARY Record 99008535;
+      Data_G@5079205 : Text;
+
+    PROCEDURE "###Page Functions###"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE EditFashionDocuments@5079200(RecRef_PRR@5079200 : RecordRef);
+    VAR
+      FashionDocuments_LP@5079201 : Page 5138707;
+      Text001_L@5079207 : TextConst 'DEU=Text ist derzeit nur für %1 Schlüsselfelder ausgelegt!';
+    BEGIN
+      //Aufruffunktion zur Anzeige der Fashion Documents
+      FashionDocuments_LP.EditFashionDocuments(RecRef_PRR);
+      FashionDocuments_LP.ManageColumns(RecRef_PRR);
+      FashionDocuments_LP.RUN;
+    END;
+
+    PROCEDURE FillFashionDocumentsArray@50005(RecRef_PRR@50000 : RecordRef;VAR FashionDocumentsArray_P@50002 : ARRAY [4,3] OF Text;VAR OptionValueCaption_P@5079202 : ARRAY [4] OF Text);
+    VAR
+      KeyRef_LKR@50001 : KeyRef;
+      FieldRef_LFR@50003 : FieldRef;
+      Text001_L@50004 : TextConst 'DEU=Text ist derzeit nur für %1 Schlüsselfelder ausgelegt!;ENU=Fashion Extended Text is currently designed only for% 1 key fields!';
+      i@50005 : Integer;
+      OptionValue_L@5079200 : Integer;
+      ConfigValidateManagement_LC@5079201 : Codeunit 8617;
+    BEGIN
+      //Text-Array befüllen inkl. Feld-Name und Caption
+      CLEAR(FashionDocumentsArray_P);
+      CLEAR(OptionValueCaption_P);
+
+      KeyRef_LKR := RecRef_PRR.KEYINDEX(1);
+      IF ARRAYLEN(FashionDocumentsArray_P) < KeyRef_LKR.FIELDCOUNT THEN
+        ERROR(Text001_L,ARRAYLEN(FashionDocumentsArray_P));
+
+      FOR i := 1 TO KeyRef_LKR.FIELDCOUNT DO BEGIN
+        FieldRef_LFR := KeyRef_LKR.FIELDINDEX(i);
+        FashionDocumentsArray_P[i][1] := FieldRef_LFR.NAME;
+        FashionDocumentsArray_P[i][2] := FieldRef_LFR.CAPTION;
+        CASE FORMAT(FieldRef_LFR.TYPE) OF
+          'Option':
+            BEGIN
+              OptionValue_L := ConfigValidateManagement_LC.GetOptionNo(FORMAT(FieldRef_LFR.VALUE),FieldRef_LFR.OPTIONCAPTION);
+              FashionDocumentsArray_P[i][3] := FORMAT(OptionValue_L);
+            END
+          ELSE
+            FashionDocumentsArray_P[i][3] := FORMAT(FieldRef_LFR.VALUE);
+        END;
+        OptionValueCaption_P[i] := FORMAT(FieldRef_LFR.VALUE);
+      END;
+    END;
+
+    PROCEDURE FillFashionDocumentsArrayPK@5079206(RecRef_PRR@50000 : RecordRef;VAR PK_P@50002 : ARRAY [4] OF Text);
+    VAR
+      KeyRef_LKR@50001 : KeyRef;
+      FieldRef_LFR@50003 : FieldRef;
+      Text001_L@50004 : TextConst 'DEU=Text ist derzeit nur für %1 Schlüsselfelder ausgelegt!;ENU=Fashion Extended Text is currently designed only for% 1 key fields!';
+      i@50005 : Integer;
+      OptionValue_L@5079200 : Integer;
+      ConfigValidateManagement_LC@5079201 : Codeunit 8617;
+    BEGIN
+      //Text-Array befüllen - nur PK-Felder
+      CLEAR(PK_P);
+
+      KeyRef_LKR := RecRef_PRR.KEYINDEX(1);
+      IF ARRAYLEN(PK_P) < KeyRef_LKR.FIELDCOUNT THEN
+        ERROR(Text001_L,ARRAYLEN(PK_P));
+
+      FOR i := 1 TO KeyRef_LKR.FIELDCOUNT DO BEGIN
+        FieldRef_LFR := KeyRef_LKR.FIELDINDEX(i);
+        CASE FORMAT(FieldRef_LFR.TYPE) OF
+          'Option':
+            BEGIN
+              OptionValue_L := ConfigValidateManagement_LC.GetOptionNo(FORMAT(FieldRef_LFR.VALUE),FieldRef_LFR.OPTIONCAPTION);
+              PK_P[i] := FORMAT(OptionValue_L);
+            END
+          ELSE
+            PK_P[i] := FORMAT(FieldRef_LFR.VALUE);
+        END;
+      END;
+    END;
+
+    PROCEDURE CheckHasDocument@5079204(RecRef_PRR@5079200 : RecordRef) : Boolean;
+    VAR
+      FashionDocument_LT@70200 : Record 5232722;
+      i@5079202 : Integer;
+      PK_L@5079203 : ARRAY [4] OF Text;
+    BEGIN
+      //Prüfe, ob Dokumente existieren
+      FashionDocument_LT.RESET;
+      FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_LT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+
+      FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+
+      FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_LT.SETRANGE("Source Field 1",PK_L[i]);
+          2 : FashionDocument_LT.SETRANGE("Source Field 2",PK_L[i]);
+          3 : FashionDocument_LT.SETRANGE("Source Field 3",PK_L[i]);
+          4 : FashionDocument_LT.SETRANGE("Source Field 4",PK_L[i]);
+        END;
+      END;
+
+      EXIT(NOT FashionDocument_LT.ISEMPTY);
+    END;
+
+    PROCEDURE GetShowOnCardDocument@70200(RecRef_PRR@5079200 : RecordRef;VAR FashionDocument_PT@70200 : Record 5232722) : Boolean;
+    VAR
+      i@5079202 : Integer;
+      PK_L@5079203 : ARRAY [4] OF Text;
+    BEGIN
+      //Hole Dokument zur Anzeige
+      FashionDocument_PT.RESET;
+      FashionDocument_PT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_PT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+      FashionDocument_PT.SETRANGE("Show on Card",TRUE);
+
+      FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+
+      FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_PT.SETRANGE("Source Field 1",PK_L[i]);
+          2 : FashionDocument_PT.SETRANGE("Source Field 2",PK_L[i]);
+          3 : FashionDocument_PT.SETRANGE("Source Field 3",PK_L[i]);
+          4 : FashionDocument_PT.SETRANGE("Source Field 4",PK_L[i]);
+        END;
+      END;
+
+      IF FashionDocument_PT.FINDFIRST THEN BEGIN
+        FashionDocument_PT.SETRECFILTER;
+        EXIT(TRUE);
+      END ELSE
+        EXIT(FALSE);
+    END;
+
+    PROCEDURE GetNoOfDocuments@70201(RecRef_PRR@5079200 : RecordRef) : Integer;
+    VAR
+      FashionDocument_LT@70200 : Record 5232722;
+      i@5079202 : Integer;
+      PK_L@5079203 : ARRAY [4] OF Text;
+    BEGIN
+      //Hole Anzahl Dokumente
+      FashionDocument_LT.RESET;
+      FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_LT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+
+      FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+
+      FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_LT.SETRANGE("Source Field 1",PK_L[i]);
+          2 : FashionDocument_LT.SETRANGE("Source Field 2",PK_L[i]);
+          3 : FashionDocument_LT.SETRANGE("Source Field 3",PK_L[i]);
+          4 : FashionDocument_LT.SETRANGE("Source Field 4",PK_L[i]);
+        END;
+      END;
+
+      IF NOT FashionDocument_LT.ISEMPTY THEN
+        EXIT(FashionDocument_LT.COUNT);
+    END;
+
+    PROCEDURE GetNoOfScrollDocuments@5079228(RecRef_PRR@5079200 : RecordRef) : Integer;
+    VAR
+      FashionDocument_LT@70200 : Record 5232722;
+      FashionDocument2_LT@5079204 : Record 5232722;
+      i@5079202 : Integer;
+      PK_L@5079203 : ARRAY [4] OF Text;
+      ShowOnCardCount_L@5079201 : Integer;
+    BEGIN
+      //beterna DAN 27.07.17 Holt Anzahl der zug. Bilder für einen RecRef
+
+      //Hole Anzahl Dokumente
+      FashionDocument_LT.RESET;
+      FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+
+      //Abweichende Verarbeitung, wenn RecRef = Fashion Document Record
+      IF RecRef_PRR.NUMBER = DATABASE::"Fashion Document" THEN BEGIN
+        RecRef_PRR.SETTABLE(FashionDocument2_LT);
+        FashionDocument_LT.SETRANGE("Source Table",FashionDocument2_LT."Source Table");
+        FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+        FashionDocument_LT.SETRANGE("Source Field 1",FashionDocument2_LT."Source Field 1");
+        FashionDocument_LT.SETRANGE("Source Field 2",FashionDocument2_LT."Source Field 2");
+        FashionDocument_LT.SETRANGE("Source Field 3",FashionDocument2_LT."Source Field 3");
+        FashionDocument_LT.SETRANGE("Source Field 4",FashionDocument2_LT."Source Field 4");
+      END ELSE BEGIN
+        FashionDocument_LT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+        FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+
+        FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+
+        FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+          CASE i OF
+            1 : FashionDocument_LT.SETRANGE("Source Field 1",PK_L[i]);
+            2 : FashionDocument_LT.SETRANGE("Source Field 2",PK_L[i]);
+            3 : FashionDocument_LT.SETRANGE("Source Field 3",PK_L[i]);
+            4 : FashionDocument_LT.SETRANGE("Source Field 4",PK_L[i]);
+          END;
+        END;
+      END;
+
+      //Holt zuerst den Anhang mit "Auf Karte anzeigen"
+      IF FashionDocument_LT.FINDFIRST THEN BEGIN
+        ShowOnCardCount_L := 1;
+        FashionDocument_LT.SETFILTER("Entry No.",'<>%1',FashionDocument_LT."Entry No.");
+      END;
+
+      FashionDocument_LT.SETRANGE("Show on Card");
+      FashionDocument_LT.SETRANGE("Use for Scrolling",TRUE);
+
+      //Holt dann die restlichen zum Blättern markierten Anhänge
+      IF NOT FashionDocument_LT.ISEMPTY THEN
+        EXIT(FashionDocument_LT.COUNT + ShowOnCardCount_L)
+      ELSE
+        EXIT(ShowOnCardCount_L);
+    END;
+
+    PROCEDURE GetTempScrollDocuments@5079233(RecRef_PRR@5079200 : RecordRef;VAR FashionDocuments_PTT@5079204 : Record 5232722);
+    VAR
+      FashionDocument_LT@70200 : Record 5232722;
+      FashionDocument2_LT@5079205 : Record 5232722;
+      i@5079202 : Integer;
+      PK_L@5079203 : ARRAY [4] OF Text;
+      ShowOnCardCount_L@5079201 : Integer;
+      Sequence_L@50000 : Integer;
+    BEGIN
+      //beterna DAN 27.07.17 Überführt Anzahl der zug. Bilder in temp. Tabelle
+      IF NOT FashionDocuments_PTT.ISTEMPORARY THEN
+        EXIT;
+
+      FashionDocuments_PTT.RESET;
+      FashionDocuments_PTT.DELETEALL;
+
+      //Hole Anzahl Dokumente
+      FashionDocument_LT.RESET;
+      FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+
+      //Unterschiedlicher Filter, wenn RecRef = Fashion Document
+      IF RecRef_PRR.NUMBER = DATABASE::"Fashion Document" THEN BEGIN
+        RecRef_PRR.SETTABLE(FashionDocument2_LT);
+        FashionDocument_LT.SETRANGE("Source Table",FashionDocument2_LT."Source Table");
+        FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+        FashionDocument_LT.SETRANGE("Source Field 1",FashionDocument2_LT."Source Field 1");
+        FashionDocument_LT.SETRANGE("Source Field 2",FashionDocument2_LT."Source Field 2");
+        FashionDocument_LT.SETRANGE("Source Field 3",FashionDocument2_LT."Source Field 3");
+        FashionDocument_LT.SETRANGE("Source Field 4",FashionDocument2_LT."Source Field 4");
+      END ELSE BEGIN
+        FashionDocument_LT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+        FashionDocument_LT.SETRANGE("Show on Card",TRUE);
+
+        FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+
+        FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+          CASE i OF
+            1 : FashionDocument_LT.SETRANGE("Source Field 1",PK_L[i]);
+            2 : FashionDocument_LT.SETRANGE("Source Field 2",PK_L[i]);
+            3 : FashionDocument_LT.SETRANGE("Source Field 3",PK_L[i]);
+            4 : FashionDocument_LT.SETRANGE("Source Field 4",PK_L[i]);
+          END;
+        END;
+      END;
+
+      //Holt zuerst den Anhang mit "Auf Karte anzeigen"
+      IF FashionDocument_LT.FINDFIRST THEN BEGIN
+        ShowOnCardCount_L := 1;
+        FashionDocuments_PTT.INIT;
+        FashionDocuments_PTT.TRANSFERFIELDS(FashionDocument_LT);
+        Sequence_L := 1;
+        FashionDocuments_PTT."Output Sequence" := Sequence_L;
+        FashionDocuments_PTT.INSERT;
+        FashionDocument_LT.SETFILTER("Entry No.",'<>%1',FashionDocument_LT."Entry No.");
+      END;
+
+      FashionDocument_LT.SETRANGE("Show on Card");
+      FashionDocument_LT.SETRANGE("Use for Scrolling",TRUE);
+
+      //Holt dann die restlichen zum Blättern markierten Anhänge
+      IF FashionDocument_LT.FINDSET THEN BEGIN
+        REPEAT
+          FashionDocuments_PTT.INIT;
+          FashionDocuments_PTT.TRANSFERFIELDS(FashionDocument_LT);
+          Sequence_L += 1;
+          FashionDocuments_PTT."Output Sequence" := Sequence_L;
+          FashionDocuments_PTT.INSERT;
+        UNTIL FashionDocument_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetTempScrollDocItemColour@50003(ItemNo_P@50002 : Code[20];ColourCode_P@50001 : Code[10];VAR FashionDocument_PT@50000 : Record 5232722) : Boolean;
+    VAR
+      FashionDocument_LT@50003 : Record 5232722;
+      RecRef_LRR@50004 : RecordRef;
+    BEGIN
+      IF NOT FashionDocument_PT.ISTEMPORARY THEN
+        EXIT;
+
+      FashionDocument_PT.RESET;
+      FashionDocument_PT.DELETEALL;
+
+      GetColourPicture(ItemNo_P,ColourCode_P,FashionDocument_LT);
+      RecRef_LRR.GETTABLE(FashionDocument_LT);
+      IF RecRef_LRR.NUMBER <> 0 THEN BEGIN
+        GetTempScrollDocuments(RecRef_LRR,FashionDocument_PT);
+        FashionDocument_PT.SETRANGE("Show on Card",TRUE);
+        IF FashionDocument_PT.FINDFIRST THEN;
+        FashionDocument_PT.SETRANGE("Show on Card");
+      END;
+
+      EXIT(NOT FashionDocument_PT.ISEMPTY);
+    END;
+
+    PROCEDURE IsFlowFilterMode@50004(VAR FashionDocument_PT@50000 : Record 5232722) : Boolean;
+    VAR
+      IsFlowfiltermode_L@50001 : Boolean;
+    BEGIN
+      WITH FashionDocument_PT DO BEGIN
+        FILTERGROUP(4);
+        IsFlowfiltermode_L := GETFILTER("Item Filter") <> '';
+        FILTERGROUP(0);
+        EXIT(IsFlowfiltermode_L);
+      END;
+    END;
+
+    PROCEDURE IsFromExternalDocuments@50006(VAR FashionDocument_PT@50000 : Record 5232722) : Boolean;
+    VAR
+      IsExternalDocumentMode_L@50001 : Boolean;
+    BEGIN
+      WITH FashionDocument_PT DO BEGIN
+        FILTERGROUP(4);
+        IsExternalDocumentMode_L := GETFILTER("Entry No.") <> '';
+        FILTERGROUP(0);
+        EXIT(IsExternalDocumentMode_L);
+      END;
+    END;
+
+    PROCEDURE "###Import###"@5079202();
+    BEGIN
+    END;
+
+    PROCEDURE ImportNewFileWithSourceArray@5079203(SourceArray_P@5079201 : ARRAY [4,3] OF Text;TableNo_P@5079200 : Integer;Filename_P@5079205 : Text);
+    VAR
+      FashionDocument_LT@5079202 : Record 5232722;
+      i@5079203 : Integer;
+      Text001_L@5079204 : TextConst 'DEU=Fehler beim Erstellen des neuen Dokuments.;ENU=Error creating new document.';
+    BEGIN
+      //Anlage neues Dokument und Aufruf der Upload-Funktion
+      FashionDocument_LT.INIT;
+      FashionDocument_LT."Entry No." := 0;
+
+      FashionDocument_LT."Source Table" := TableNo_P;
+      FOR i := 1 TO ARRAYLEN(SourceArray_P) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_LT."Source Field 1" := SourceArray_P[i][3];
+          2 : FashionDocument_LT."Source Field 2" := SourceArray_P[i][3];
+          3 : FashionDocument_LT."Source Field 3" := SourceArray_P[i][3];
+          4 : FashionDocument_LT."Source Field 4" := SourceArray_P[i][3];
+        END;
+      END;
+
+      FashionDocument_LT.INSERT(TRUE);
+      IF NOT ImportNewFile(FashionDocument_LT,Filename_P,FALSE,'','',FALSE) THEN //BEDAV DAN 08.11.16 3 neue Parameter am Ende ergänzt
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE MultiImportNewFileWithSourceArray@63000(SourceArray_P@5079201 : ARRAY [4,3] OF Text;TableNo_P@5079200 : Integer;Filename_P@5079205 : Text);
+    VAR
+      FashionDocument_LT@5079202 : Record 5232722;
+      i@5079203 : Integer;
+      Text001_L@5079204 : TextConst 'DEU=Fehler beim Erstellen des neuen Dokuments.;ENU=Error creating new document.';
+      FileArray_LDN@63001 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList" RUNONCLIENT;
+      I_L@63002 : Integer;
+    BEGIN
+      //BEDAV SF 19.02.16..MULTI Auswahl
+      //Anlage neues Dokument und Aufruf der Upload-Funktion
+      FileArray_LDN := FileArray_LDN.ArrayList;
+      OpenFileDialog('','',TRUE,FileArray_LDN);
+
+      I_L := 0;
+      WHILE I_L <= FileArray_LDN.Count -1 DO BEGIN
+        FashionDocument_LT.INIT;
+        FashionDocument_LT."Entry No." := 0;
+
+        FashionDocument_LT."Source Table" := TableNo_P;
+        FOR i := 1 TO ARRAYLEN(SourceArray_P) DO BEGIN
+          CASE i OF
+            1 : FashionDocument_LT."Source Field 1" := SourceArray_P[i][3];
+            2 : FashionDocument_LT."Source Field 2" := SourceArray_P[i][3];
+            3 : FashionDocument_LT."Source Field 3" := SourceArray_P[i][3];
+            4 : FashionDocument_LT."Source Field 4" := SourceArray_P[i][3];
+          END;
+        END;
+
+        FashionDocument_LT.INSERT(TRUE);
+
+        Filename_P := FileArray_LDN.Item(I_L);
+        IF NOT ImportNewFile(FashionDocument_LT,Filename_P,FALSE,'','',FALSE) THEN  //BEDAV DAN 08.11.16 3 neue Parameter am Ende ergänzt
+          ERROR(Text001_L);
+
+        I_L := I_L + 1;
+      END;
+    END;
+
+    PROCEDURE OpenFileDialog@5079216(StartPath_P@1117300000 : Text[1024];Filter_P@1117300001 : Text[100];MultipleSelection_P@1117300002 : Boolean;VAR FileArray_P@1117300003 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.ArrayList" RUNONCLIENT);
+    VAR
+      FileDialog_LDN@1117300007 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.OpenFileDialog" RUNONCLIENT SUPPRESSDISPOSE;
+      RetVal_L@1117300006 : Integer;
+      I_L@1117300004 : Integer;
+      FileEnum_LDN@1117300005 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.IEnumerator`1" RUNONCLIENT;
+    BEGIN
+      // BEDAV SF 19.02.16
+      FileDialog_LDN := FileDialog_LDN.OpenFileDialog;
+      FileDialog_LDN.Multiselect(MultipleSelection_P);
+      FileDialog_LDN.Filter(Filter_P);
+      IF StartPath_P <> '' THEN
+        FileDialog_LDN.InitialDirectory(StartPath_P);
+      RetVal_L := FileDialog_LDN.ShowDialog();
+
+      IF RetVal_L = 1 THEN BEGIN
+        I_L := 0;
+        WHILE I_L <= FileDialog_LDN.FileNames.GetUpperBound(0) DO BEGIN
+          FileArray_P.Add(FORMAT(FileDialog_LDN.FileNames.GetValue(I_L)));
+          I_L := I_L + 1;
+        END;
+      END;
+    END;
+
+    PROCEDURE ImportNewFile@5079205(VAR FashionDocument_PT@5079200 : Record 5232722;ImportFromFile_P@5079203 : Text;Overwrite_P@5079213 : Boolean;PictureName_P@5079217 : Text;ServerFileName_P@5079216 : Text;FromCamera_P@5079220 : Boolean) : Boolean;
+    VAR
+      FashionDocumentSourceTables_LT@5079207 : Record 5232724;
+      TempBlob_LT@5079210 : Record 99008535;
+      FileMgt_LC@5079211 : Codeunit 419;
+      DotNetFunctions_LC@5079212 : Codeunit 5232533;
+      ServerFileName_L@5079201 : Text;
+      FileName_L@5079202 : Text;
+      Text006_L@5079206 : TextConst 'DEU=Dateianhang importieren;ENU=Import Attachment';
+      Text007_L@5079205 : TextConst 'DEU=Alle Dateien (*.*)|*.*;ENU=All Files (*.*)|*.*';
+      Text008_L@5079204 : TextConst 'DEU=Fehler beim Kopieren der Datei: %1.;ENU=Error during copying file: %1.';
+      DiskFileName_L@5079214 : Text;
+      AttachmentStorageType_L@5079209 : 'Embedded,Disk File';
+      AttachmentStorageLocation_L@5079208 : Text[250];
+      Text009_L@5079215 : TextConst 'DEU=Keine Datei gewählt.;ENU=No File found for upload.';
+      File_L@5079218 : File;
+      InStream_L@5079219 : InStream;
+    BEGIN
+      //Upload neuer oder bearbeiteter Dokumente
+      //Wenn ImportFromFile_P gefüllt, dann wird diese Datei hochgeladenm ansonsten erfolgt Auswahldialog für die Datei
+      //Wenn PictureName übergeben, wird dieser als Dateiname verwendet (damit kann ein Standardname übersteuert werden)
+      //wenn Serverfile übergeben, dann wird der Zwischen-Upload übersprungen
+      //wenn FromCamera = ja dann wird der Upload über eigene Funktionen ausgeführt, da die Pfade und Dateinamen anders gehandhabt werden
+
+      FashionDocument_PT.TESTFIELD("Read Only",FALSE);
+
+      //Hole Steuertabelle
+      FashionDocumentSourceTables_LT.GET(FashionDocument_PT."Source Table");
+
+      // //Hole Ursprungsnamen
+      // //BEDAV DAN 08.11.16..
+      // IF (PictureName_P <> '') AND (FashionDocument_PT."Original File Name" = '') THEN
+      //  FashionDocument_PT."Original File Name" := PictureName_P;
+      // //..BEDAV DAN 08.11.16
+      // IF (ImportFromFile_P <> '') AND (FashionDocument_PT."Original File Name" = '') THEN
+      //  FashionDocument_PT."Original File Name" := FileMgt_LC.GetFileName(ImportFromFile_P);
+
+      //Upload Datei auf Server zur weiteren Verarbeitung (wenn keine Serverdatei übergeben wurde
+      //BEDAV DAN 08.11.16..
+      IF ServerFileName_P <> '' THEN BEGIN
+        ServerFileName_L := ServerFileName_P;
+      END ELSE BEGIN
+      //..BEDAV DAN 08.11.16
+        // passing to UPLOAD function when only server path is specified, not ALSO the file name,
+        // then function updates the server file path with the actual client name
+        ServerFileName_L := TEMPORARYPATH;
+        FileName_L := ImportFromFile_P;
+
+        IF FileName_L <> '' THEN BEGIN
+          //beterna KWE 12.06.18 ..
+          //switched file upload method for drag and drop compatibility
+          IF TempBlob_GTT.Blob.HASVALUE THEN BEGIN
+            CLEAR(TempBlob_LT);
+            TempBlob_LT := TempBlob_GTT;
+            ServerFileName_L := ServerFileName_L + FileName_L;
+
+            //beterna KWE 12.06.18 Löschen der Serverdatei..
+            IF (ServerFileName_L <> '') AND ERASE(ServerFileName_L) THEN;
+            //..beterna KWE 12.06.18 Löschen der Serverdatei
+
+            FileMgt_LC.BLOBExportToServerFile(TempBlob_LT,ServerFileName_L);
+            CLEAR(TempBlob_GTT);
+          END ELSE
+            ServerFileName_L := FileMgt_LC.UploadFileSilent(FileName_L);
+
+          //..beterna KWE 12.06.18
+        END ELSE
+          ServerFileName_L := FileMgt_LC.UploadFile(Text006_L,FileName_L);
+
+        IF ServerFileName_L = '' THEN
+          ERROR(Text009_L);
+      //BEDAV DAN 08.11.16..
+      END;
+      //..BEDAV DAN 08.11.16
+
+      //Anhangsart
+      AttachmentStorageType_L := FashionDocumentSourceTables_LT."Document Storage Type";
+      FashionDocument_PT."Storage Type" := AttachmentStorageType_L;
+
+      //Ermittle Zielpfad und lege ggf. Verzeichnisse an
+      IF FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::"Disk File" THEN BEGIN
+        FashionDocumentSourceTables_LT.TESTFIELD("Path for Attachments");
+        AttachmentStorageLocation_L := FashionDocumentSourceTables_LT."Path for Attachments";
+        IF (STRLEN(AttachmentStorageLocation_L) > 0) AND
+          (COPYSTR(AttachmentStorageLocation_L,STRLEN(AttachmentStorageLocation_L),1) <> '\')
+        THEN
+          AttachmentStorageLocation_L := AttachmentStorageLocation_L + '\';
+
+        //Pfad je PK-Schlüssel, Prüfung der Pfadanlage je PK-Feld
+        IF FashionDocumentSourceTables_LT."Path per Record Key" THEN BEGIN
+          AttachmentStorageLocation_L := AttachmentStorageLocation_L + FashionDocument_PT."Source Field 1" + '\';
+          CreateSourcePath(AttachmentStorageLocation_L);
+          IF FashionDocument_PT."Source Field 2" <> '' THEN BEGIN
+            AttachmentStorageLocation_L := AttachmentStorageLocation_L + FashionDocument_PT."Source Field 2" + '\';
+            CreateSourcePath(AttachmentStorageLocation_L);
+          END;
+          IF FashionDocument_PT."Source Field 3" <> '' THEN BEGIN
+            AttachmentStorageLocation_L := AttachmentStorageLocation_L + FashionDocument_PT."Source Field 3" + '\';
+            CreateSourcePath(AttachmentStorageLocation_L);
+          END;
+          IF FashionDocument_PT."Source Field 4" <> '' THEN BEGIN
+            AttachmentStorageLocation_L := AttachmentStorageLocation_L + FashionDocument_PT."Source Field 4" + '\';
+            CreateSourcePath(AttachmentStorageLocation_L);
+          END;
+        END;
+
+        FashionDocument_PT."Storage Pointer" := AttachmentStorageLocation_L;
+      END;
+
+      //Originaldateiname und Dateinamenerweiterung
+      //PictureName wird u.a. übergeben bei Kameraaufnahmen. In diesen Fällen ist der ServerFileName kryptisch
+      IF PictureName_P <> '' THEN BEGIN
+        IF FashionDocument_PT."Original File Name" = '' THEN
+          FashionDocument_PT."Original File Name" := PictureName_P;
+        FashionDocument_PT."File Extension" := COPYSTR(FileMgt_LC.GetExtension(PictureName_P),1,250);
+      END ELSE BEGIN
+        IF FashionDocument_PT."Original File Name" = '' THEN BEGIN
+          IF ImportFromFile_P <> '' THEN
+            FashionDocument_PT."Original File Name" := DotNetFunctions_LC.GetFilenameFromName(ImportFromFile_P)
+          ELSE
+            FashionDocument_PT."Original File Name" := DotNetFunctions_LC.GetFilenameFromName(ServerFileName_L);
+        END;
+      END;
+      FashionDocument_PT."File Extension" := COPYSTR(FileMgt_LC.GetExtension(FashionDocument_PT."Original File Name"),1,250);
+      IF FashionDocument_PT.Description = '' THEN
+        FashionDocument_PT.Description := FashionDocument_PT."Original File Name";
+
+      //Speichern der Datei
+      CASE FashionDocument_PT."Storage Type" OF                                                  // Fashion
+        FashionDocument_PT."Storage Type"::Embedded:
+          BEGIN
+            CLEAR(TempBlob_LT);
+            FileMgt_LC.BLOBImportFromServerFile(TempBlob_LT,ServerFileName_L); // Copy from file on server (UNC location also)
+
+            FashionDocument_PT."File Name" := FashionDocument_PT."Original File Name";
+            FashionDocument_PT.Attachment := TempBlob_LT.Blob;
+            FashionDocument_PT."Storage Pointer" := '';
+            FashionDocument_PT.MODIFY(TRUE);
+
+            //BEDAV DAN 08.11.16 Löschen der Serverdatei
+            IF (FromCamera_P OR (ImportFromFile_P <> '')) AND (ServerFileName_L <> '') THEN
+              IF ERASE(ServerFileName_L) THEN;
+            //..BEDAV DAN 08.11.16
+
+            EXIT(TRUE);
+          END;
+        FashionDocument_PT."Storage Type"::"Disk File":
+          BEGIN
+            IF FashionDocumentSourceTables_LT."Save with original file name" THEN
+              FashionDocument_PT."File Name" := FashionDocument_PT."Original File Name"
+            ELSE
+              FashionDocument_PT."File Name" := FORMAT(FashionDocument_PT."Entry No.") + '.' + FashionDocument_PT."File Extension";
+
+            IF FORMAT(FashionDocument_PT."Storage Pointer"[STRLEN(FashionDocument_PT."Storage Pointer")]) = '\' THEN
+              DiskFileName_L := FashionDocument_PT."Storage Pointer" + FashionDocument_PT."File Name"
+            ELSE
+              DiskFileName_L := FashionDocument_PT."Storage Pointer" + '\' + FashionDocument_PT."File Name";
+
+            //Bei Kameraaufnahme wird ein Serverfilename übergeben, der per CopyServerFile verarbeitet werden kann
+            IF FromCamera_P THEN BEGIN
+              FileMgt_LC.BLOBImportFromServerFile(TempBlob_LT,ServerFileName_L); // Copy from file on server (UNC location also)
+              FileMgt_LC.BLOBExportToServerFile(TempBlob_LT,DiskFileName_L);
+            END ELSE BEGIN
+              FileMgt_LC.CopyServerFile(ServerFileName_L,DiskFileName_L,Overwrite_P); // Copy from UNC location to another UNC location
+            END;
+            FashionDocument_PT.MODIFY(TRUE);
+
+            //BEDAV DAN 08.11.16 Löschen der Serverdatei
+            IF (FromCamera_P OR (ImportFromFile_P <> '')) AND (ServerFileName_L <> '') THEN
+              IF ERASE(ServerFileName_L) THEN;
+            //..BEDAV DAN 08.11.16
+
+            EXIT(TRUE);
+          END;
+      END;
+
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE CreateSourcePath@1119402005(Path_P@1119402000 : Text);
+    VAR
+      DotNetFunctions_LC@1117300000 : Codeunit 5232533;
+      StoragePointer_L@5079201 : Text;
+    BEGIN
+      //Errichte gewünschten Pfad
+      IF COPYSTR(Path_P,STRLEN(Path_P),1) = '\' THEN
+        Path_P := COPYSTR(Path_P,1,STRLEN(Path_P) - 1);
+      IF NOT DotNetFunctions_LC.DirectoryExistsServer(Path_P) THEN
+        DotNetFunctions_LC.CreateDirectoryServer(Path_P);
+    END;
+
+    PROCEDURE CreateNewFashionDocFromRecRef@5079213(RecRef_PRR@5079200 : RecordRef;VAR FashionDocument_PT@5079201 : Record 5232722);
+    VAR
+      PK_L@5079202 : ARRAY [4] OF Text;
+      i@5079203 : Integer;
+    BEGIN
+      //Anlage neues Dokument aus RecRef
+      FashionDocument_PT.INIT;
+      FashionDocument_PT."Entry No." := 0;
+
+      FashionDocument_PT."Source Table" := RecRef_PRR.NUMBER;
+
+      FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+      FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_PT."Source Field 1" := PK_L[i];
+          2 : FashionDocument_PT."Source Field 2" := PK_L[i];
+          3 : FashionDocument_PT."Source Field 3" := PK_L[i];
+          4 : FashionDocument_PT."Source Field 4" := PK_L[i];
+        END;
+      END;
+
+      FashionDocument_PT.INSERT(TRUE);
+    END;
+
+    PROCEDURE ImportFolderFromDocumentPage@5079212(SourceArray_P@5079202 : ARRAY [4,3] OF Text;TableNo_P@5079201 : Integer);
+    VAR
+      FashionDocument_LT@5079205 : Record 5232722;
+      FileEnum_LDN@5079204 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Collections.Generic.IEnumerator`1" RUNONCLIENT;
+      DirectoryHelper_LDN@5079203 : DotNet "'mscorlib, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Directory" RUNONCLIENT;
+      ImportPath_L@5079200 : Text;
+      i@5079206 : Integer;
+      Text001_L@5079207 : TextConst 'DEU=Fehler beim Erstellen des neuen Dokuments.;ENU=Error creating new document.';
+      Text002_L@5079209 : TextConst 'DEU="Verzeichnis wählen ";ENU=Select Folder';
+    BEGIN
+      // BEDAV THK 29.01.16 DotNet-Vars mit Eigenschaft RunOnClient = Yes belegt
+      ImportPath_L := BrowseForFolder('');
+
+      IF ImportPath_L = '' THEN
+        EXIT;
+
+      FileEnum_LDN := DirectoryHelper_LDN.EnumerateFiles(ImportPath_L, '*.*').GetEnumerator;
+      WHILE FileEnum_LDN.MoveNext DO BEGIN
+        FashionDocument_LT.INIT;
+        FashionDocument_LT."Entry No." := 0;
+
+        FashionDocument_LT."Source Table" := TableNo_P;
+        FOR i := 1 TO ARRAYLEN(SourceArray_P) DO BEGIN
+          CASE i OF
+            1 : FashionDocument_LT."Source Field 1" := SourceArray_P[i][3];
+            2 : FashionDocument_LT."Source Field 2" := SourceArray_P[i][3];
+            3 : FashionDocument_LT."Source Field 3" := SourceArray_P[i][3];
+            4 : FashionDocument_LT."Source Field 4" := SourceArray_P[i][3];
+          END;
+        END;
+
+        FashionDocument_LT.INSERT(TRUE);
+        IF NOT ImportNewFile(FashionDocument_LT,FileEnum_LDN.Current,FALSE,'','',FALSE) THEN //BEDAV DAN 08.11.16 3 neue Parameter am Ende ergänzt
+          ERROR(Text001_L);
+      END;
+    END;
+
+    PROCEDURE BrowseForFolder@1117300000(StartPath_P@1117300002 : Text[1024]) FolderName : Text[1024];
+    VAR
+      BrowseForFolder_LDN@1117300000 : DotNet "'System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.FolderBrowserDialog" RUNONCLIENT;
+      Text001_L@1117300001 : TextConst 'ENU=''Verzeichnis auswählen''';
+    BEGIN
+
+      BrowseForFolder_LDN := BrowseForFolder_LDN.FolderBrowserDialog;
+      BrowseForFolder_LDN.ShowNewFolderButton(FALSE);
+      BrowseForFolder_LDN.Description(Text001_L);
+      IF StartPath_P <> '' THEN
+        BrowseForFolder_LDN.SelectedPath := StartPath_P;
+      BrowseForFolder_LDN.ShowDialog();
+
+      EXIT(BrowseForFolder_LDN.SelectedPath);
+    END;
+
+    PROCEDURE ImportBlob@5079234(TempBlob_P@5079200 : Record 99008535);
+    BEGIN
+      // beterna KWE 12.06.18 Drag and drop file assignment
+      TempBlob_GTT := TempBlob_P;
+    END;
+
+    LOCAL PROCEDURE "###Hyperlink###"@50009();
+    BEGIN
+    END;
+
+    PROCEDURE CreateNewDocWithSourceArrayForHyperlink@50010(SourceArray_P@5079201 : ARRAY [4,3] OF Text;TableNo_P@5079200 : Integer;Hyperlink_P@5079205 : Text);
+    VAR
+      FashionDocument_LT@5079202 : Record 5232722;
+      i@5079203 : Integer;
+      Text001_L@5079204 : TextConst 'DEU=Fehler beim Erstellen des neuen Dokuments.;ENU=Error creating new document.';
+    BEGIN
+      //Anlage neues Dokument und Aufruf der Upload-Funktion
+      FashionDocument_LT.INIT;
+      FashionDocument_LT."Entry No." := 0;
+
+      FashionDocument_LT."Source Table" := TableNo_P;
+      FOR i := 1 TO ARRAYLEN(SourceArray_P) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_LT."Source Field 1" := SourceArray_P[i][3];
+          2 : FashionDocument_LT."Source Field 2" := SourceArray_P[i][3];
+          3 : FashionDocument_LT."Source Field 3" := SourceArray_P[i][3];
+          4 : FashionDocument_LT."Source Field 4" := SourceArray_P[i][3];
+        END;
+      END;
+
+      FashionDocument_LT.INSERT(TRUE);
+      IF NOT AddHyperlink(FashionDocument_LT,Hyperlink_P) THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE AddHyperlink@50012(VAR FashionDocument_PT@50000 : Record 5232722;Hyperlink_P@50001 : Text) : Boolean;
+    BEGIN
+      FashionDocument_PT."Storage Type" := FashionDocument_PT."Storage Type"::Hyperlink;
+      FashionDocument_PT."Storage Pointer" := Hyperlink_P;
+      FashionDocument_PT.MODIFY;
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE "###Export###"@5079207();
+    BEGIN
+    END;
+
+    PROCEDURE ExportDocumentToClientFile@5079208(FashionDocument_PT@5079201 : Record 5232722;ExportToFile_P@5079200 : Text;ExportToPath_P@5079208 : Text) : Boolean;
+    VAR
+      TempBlob_LT@5079204 : Record 99008535;
+      FileMgt_LC@5079202 : Codeunit 419;
+      ServerFileName_L@5079203 : Text;
+      FileName_L@5079205 : Text;
+      FileFilter_L@5079206 : Text;
+      Text005_L@5079207 : TextConst 'DEU=Dateianhang exportieren;ENU=Export Attachment';
+      ExportToFile_L@5079209 : Text;
+      ExportToPath_L@5079210 : Text;
+    BEGIN
+      //Dokument exportieren
+      ServerFileName_L := FileMgt_LC.ServerTempFileName(FashionDocument_PT."File Extension");
+
+      CASE FashionDocument_PT."Storage Type" OF
+        FashionDocument_PT."Storage Type"::Embedded:
+          BEGIN
+            IF FashionDocument_PT.Attachment.HASVALUE THEN BEGIN
+              TempBlob_LT.Blob := FashionDocument_PT.Attachment;
+              IF ServerFileName_L = '' THEN
+                ServerFileName_L := FileMgt_LC.ServerTempFileName(FashionDocument_PT."File Extension");
+              FileMgt_LC.BLOBExportToServerFile(TempBlob_LT,ServerFileName_L); // export BLOB to file on server (UNC location also)
+            END ELSE
+              EXIT(FALSE);
+          END;
+        FashionDocument_PT."Storage Type"::"Disk File":
+          BEGIN
+            IF FORMAT(FashionDocument_PT."Storage Pointer"[STRLEN(FashionDocument_PT."Storage Pointer")]) = '\' THEN
+              FileName_L := FashionDocument_PT."Storage Pointer" + FashionDocument_PT."File Name"
+            ELSE
+              FileName_L := FashionDocument_PT."Storage Pointer" + '\' + FashionDocument_PT."File Name";
+            IF ServerFileName_L = '' THEN
+              ServerFileName_L := TEMPORARYPATH + FileMgt_LC.GetFileName(FileName_L);
+            FileMgt_LC.CopyServerFile(FileName_L,ServerFileName_L,FALSE); // Copy from server location to another location (UNC location also)
+          END;
+
+        ELSE
+          EXIT(FALSE);
+      END;
+
+      ExportToFile_L := ExportToFile_P;
+      ExportToPath_L := ExportToPath_P;
+
+      IF CURRENTCLIENTTYPE = CLIENTTYPE::Windows THEN
+        ExportToFile_P := FileMgt_LC.GetFileName(FileMgt_LC.ClientTempFileName(FashionDocument_PT."File Extension"));
+
+      IF ExportToFile_L <> '' THEN
+        ExportToFile_P := ExportToFile_L
+      ELSE BEGIN
+        IF FashionDocument_PT."Original File Name" <> '' THEN
+          ExportToFile_P := FashionDocument_PT."Original File Name";
+      END;
+
+      FileFilter_L := UPPERCASE(FashionDocument_PT."File Extension") + ' (*.' + FashionDocument_PT."File Extension" + ')|*.' + FashionDocument_PT."File Extension";
+
+      EXIT(DOWNLOAD(ServerFileName_L,Text005_L,ExportToPath_L,FileFilter_L,ExportToFile_P));
+    END;
+
+    PROCEDURE "###Löschen###"@5079209();
+    BEGIN
+    END;
+
+    PROCEDURE RemoveDocument@7(VAR FashionDocument_PT@5079201 : Record 5232722;Prompt_P@1001 : Boolean) DeleteOK_R@1000 : Boolean;
+    VAR
+      FileMgt_LC@5079202 : Codeunit 419;
+      DeleteYesNo_L@1002 : Boolean;
+      Text009_L@5079200 : TextConst 'DEU=Möchten Sie %1 entfernen?;ENU=Do you want to remove %1?';
+      FileName_L@5079203 : Text;
+      Text010_L@5079204 : TextConst 'DEU=Externe Datei konnte nicht entfernt werden.;ENU=External file could not be removed.';
+    BEGIN
+      //Entfernen der Datei und des Fashion Documents
+      FashionDocument_PT.TESTFIELD("Delete Not Allowed",FALSE);
+
+      DeleteOK_R := FALSE;
+      DeleteYesNo_L := TRUE;
+      IF Prompt_P THEN
+        IF NOT CONFIRM(
+             Text009_L,FALSE,FashionDocument_PT.TABLECAPTION)
+        THEN
+          DeleteYesNo_L := FALSE;
+
+      IF DeleteYesNo_L THEN BEGIN
+        IF FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::"Disk File" THEN BEGIN
+          IF FORMAT(FashionDocument_PT."Storage Pointer"[STRLEN(FashionDocument_PT."Storage Pointer")]) = '\' THEN
+            FileName_L := FashionDocument_PT."Storage Pointer" + FashionDocument_PT."File Name"
+          ELSE
+            FileName_L := FashionDocument_PT."Storage Pointer" + '\' + FashionDocument_PT."File Name";
+
+          IF NOT FileMgt_LC.DeleteServerFile(FileName_L) THEN
+            MESSAGE(Text010_L);
+        END;
+
+        // BEDAV DAN 17.11.16..
+        // BEDAV DAN 06.12.16..
+        //IF FashionDocument_PT."Show on Card" THEN
+        IF FashionDocument_PT."Show on Card" AND NOT CalledFromItemDelete_G THEN
+        // ..BEDAV DAN 06.12.16
+          DeleteMediaOnSourceTable(FashionDocument_PT);
+        // ..BEDAV DAN 17.11.16
+
+        FashionDocument_PT.DELETE(TRUE);
+        DeleteOK_R := TRUE;
+      END;
+    END;
+
+    PROCEDURE RemoveDocumentsforRec@5079211(RecRef_PRR@5079203 : RecordRef;ShowWarning_P@5079204 : Boolean);
+    VAR
+      FashionDocument_LT@5079202 : Record 5232722;
+      i@5079201 : Integer;
+      PK_L@5079200 : ARRAY [4] OF Text;
+      Text001_L@5079205 : TextConst 'DEU=Fashion-Dokumente gefunden. Datensatz und Dokumente wirklich löschen?;ENU=Fashion Document found. Delete Record and Attachments?';
+      Text002_L@5079206 : TextConst 'DEU=Abbruch wg. vorhandener Dokumente.;ENU=Cancel due to existing documents.';
+      Text003_L@5079207 : TextConst 'DEU=Fehler beim Löschen der Dokumente.;ENU=Error while deleting document.';
+    BEGIN
+      //Entfernen aller Dateien und Fashion Dokumente
+      FashionDocument_LT.RESET;
+      FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_LT.SETRANGE("Source Table",RecRef_PRR.NUMBER);
+
+      FillFashionDocumentsArrayPK(RecRef_PRR,PK_L);
+
+      FOR i := 1 TO ARRAYLEN(PK_L) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_LT.SETRANGE("Source Field 1",PK_L[i]);
+          2 : FashionDocument_LT.SETRANGE("Source Field 2",PK_L[i]);
+          3 : FashionDocument_LT.SETRANGE("Source Field 3",PK_L[i]);
+          4 : FashionDocument_LT.SETRANGE("Source Field 4",PK_L[i]);
+        END;
+      END;
+
+      IF NOT FashionDocument_LT.ISEMPTY THEN BEGIN
+        IF ShowWarning_P THEN BEGIN
+          IF NOT CONFIRM(Text001_L,FALSE) THEN
+            ERROR(Text002_L);
+        END;
+
+        FashionDocument_LT.FINDSET(TRUE,FALSE);
+        REPEAT
+          IF NOT RemoveDocument(FashionDocument_LT,FALSE) THEN
+            ERROR(Text003_L);
+        UNTIL FashionDocument_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE SetCalledFromItemDelete@5079226(CalledFromItemDelete_P@5079200 : Boolean);
+    BEGIN
+      //BEDAV DAN 06.12.16 erstellt
+      CalledFromItemDelete_G := CalledFromItemDelete_P;
+    END;
+
+    PROCEDURE "###Öffnen_Bearbeiten###"@5079210();
+    BEGIN
+    END;
+
+    PROCEDURE OpenDocument@1(FashionDocument_PT@5079203 : Record 5232722);
+    VAR
+      FashionDocumentSourceTables_LT@5079200 : Record 5232724;
+      Language_LT@5079207 : Record 8;
+      WordManagement_LC@1002 : Codeunit 5054;
+      FileMgt_LC@5079208 : Codeunit 419;
+      FileName_L@1004 : Text;
+      FileNameDelete_L@5079210 : Text;
+      Path_L@5079206 : Text;
+      Text002_L@5079204 : TextConst 'DEU=Der Dateianhang ist leer.;ENU=The attachment is empty.';
+      Text003_L@5079205 : TextConst 'DEU=Der Dateianhang wird auf diesem Computer bereits verwendet.;ENU=Attachment is already in use on this machine.';
+      IsTemporary_L@5079201 : Boolean;
+      Text004_L@5079202 : TextConst 'DEU=Nachdem Sie Ihr Dokument gespeichert haben, klicken Sie auf Ja, um das Dokument zu importieren.;ENU=When you have saved your document, click Yes to import the document.';
+      Text016_L@5079209 : TextConst 'DEU=Wenn Sie die Arbeit an einem Dokument beendet haben, sollten Sie die zugehörige temporäre Datei löschen. Beachten Sie, dass das Dokument dabei nicht gelöscht wird.\\Möchten Sie die temporäre Datei löschen?;ENU=When you have finished working with a document, you should delete the associated temporary file. Please note that this will not delete the document.\\Do you want to delete the temporary file?';
+    BEGIN
+      //beterna DAN 29.03.18..
+      IF FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::Hyperlink THEN BEGIN
+        IF FashionDocument_PT."Storage Pointer" <> '' THEN
+          HYPERLINK(FashionDocument_PT."Storage Pointer");
+        EXIT;
+      END;
+      //..beterna DAN 29.03.18
+
+      //Dokument zum Bearbeiten öffnen
+      IF FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::Embedded THEN BEGIN
+        FashionDocument_PT.CALCFIELDS(Attachment);
+        IF NOT FashionDocument_PT.Attachment.HASVALUE THEN
+          ERROR(Text002_L);
+      END;
+
+      FileName_L := FileMgt_LC.ClientTempFileName(FashionDocument_PT."File Extension");
+
+      FashionDocumentSourceTables_LT.GET(FashionDocument_PT."Source Table");
+
+      //Lösche Client File für neues Öffnen
+      IF NOT DeleteClientFileForOpen(FileName_L) THEN
+        ERROR(Text003_L);
+
+      Path_L := FileMgt_LC.Magicpath;
+      ExportDocumentToClientFile(FashionDocument_PT,FileName_L,Path_L);
+
+      IF WordManagement_LC.IsWordDocumentExtension(FashionDocument_PT."File Extension") THEN BEGIN
+        IsTemporary_L := FALSE;
+        Language_LT.SETRANGE("Windows Language ID",GLOBALLANGUAGE);
+        IF NOT Language_LT.FINDFIRST THEN
+          CLEAR(Language_LT);
+
+        WordManagement_LC.OpenWordFashionDocument_FN(FashionDocument_PT,FileName_L,FashionDocument_PT.Description,IsTemporary_L,Language_LT.Code);
+      END ELSE BEGIN
+        HYPERLINK(FileName_L);
+        IF NOT FashionDocument_PT."Read Only" THEN BEGIN
+          IF CONFIRM(Text004_L,TRUE) THEN BEGIN
+            ImportNewFile(FashionDocument_PT,'',TRUE,'',FileName_L,FALSE);  //BEDAV DAN 08.11.16 kein doppeltes Kopieren, da geöffnet als Serverfile
+          END;
+          DeleteClientFileForOpen(FileName_L);
+        END ELSE
+          IF CONFIRM(Text016_L,TRUE) THEN
+            DeleteClientFileForOpen(FileName_L);
+      END;
+    END;
+
+    PROCEDURE GetDocument@5079217(FashionDocument_PT@5079203 : Record 5232722;VAR ExportFilePath_P@5079211 : Text) ExportFilePath_RP : Text;
+    VAR
+      FashionDocumentSourceTables_LT@5079200 : Record 5232724;
+      Language_LT@5079207 : Record 8;
+      WordManagement_LC@1002 : Codeunit 5054;
+      FileMgt_LC@5079208 : Codeunit 419;
+      FileName_L@1004 : Text;
+      FileNameDelete_L@5079210 : Text;
+      Path_L@5079206 : Text;
+      Text002_L@5079204 : TextConst 'DEU=Der Dateianhang ist leer.;ENU=The attachment is empty.';
+      Text003_L@5079205 : TextConst 'DEU=Der Dateianhang wird auf diesem Computer bereits verwendet.;ENU=Attachment is already in use on this machine.';
+      IsTemporary_L@5079201 : Boolean;
+      Text004_L@5079202 : TextConst 'DEU=Nachdem Sie Ihr Dokument gespeichert haben, klicken Sie auf Ja, um das Dokument zu importieren.;ENU=When you have saved your document, click Yes to import the document.';
+      Text016_L@5079209 : TextConst 'DEU=Wenn Sie die Arbeit an einem Dokument beendet haben, sollten Sie die zugehörige temporäre Datei löschen. Beachten Sie, dass das Dokument dabei nicht gelöscht wird.\\Möchten Sie die temporäre Datei löschen?;ENU=When you have finished working with a document, you should delete the associated temporary file. Please note that this will not delete the document.\\Do you want to delete the temporary file?';
+    BEGIN
+      //Dokument zum weiteren Bearbeiten holen...
+      IF FashionDocument_PT."Storage Type" = FashionDocument_PT."Storage Type"::Embedded THEN BEGIN
+        FashionDocument_PT.CALCFIELDS(Attachment);
+        IF NOT FashionDocument_PT.Attachment.HASVALUE THEN
+          ERROR(Text002_L);
+      END;
+
+      FileName_L := FileMgt_LC.ClientTempFileName(FashionDocument_PT."File Extension");
+
+      FashionDocumentSourceTables_LT.GET(FashionDocument_PT."Source Table");
+
+      //Lösche Client File für neues Öffnen
+      IF NOT DeleteClientFileForOpen(FileName_L) THEN
+        ERROR(Text003_L);
+
+      Path_L := FileMgt_LC.Magicpath;
+      ExportDocumentToClientFile(FashionDocument_PT,FileName_L,Path_L);
+
+      ExportFilePath_P := FileName_L;
+    END;
+
+    PROCEDURE DeleteClientFileForOpen@10(FileName_P@1001 : Text) : Boolean;
+    VAR
+      FileMgt_LC@5079200 : Codeunit 419;
+      I@1002 : Integer;
+    BEGIN
+      //Löschen des Clientfile, damit Bearbeitung des Dokuments funktioniert
+      IF FileName_P = '' THEN
+        EXIT(FALSE);
+
+      IF NOT FileMgt_LC.ClientFileExists(FileName_P) THEN
+        EXIT(TRUE);
+
+      REPEAT
+        SLEEP(250);
+        I := I + 1;
+      UNTIL FileMgt_LC.DeleteClientFile(FileName_P) OR (I = 25);
+      EXIT(NOT FileMgt_LC.ClientFileExists(FileName_P));
+    END;
+
+    PROCEDURE "###Bildanzeige###"@5079214();
+    BEGIN
+    END;
+
+    PROCEDURE GetPictureForRecord@5079215(VAR TempBlob_PT@5079200 : Record 99008535;SourceRecRef_PTR@5079201 : RecordRef) : Boolean;
+    VAR
+      FashionDocument_LT@5079202 : Record 5232722;
+      FileManagement_LC@5079203 : Codeunit 419;
+      FullPictureFileName_L@5079204 : Text;
+    BEGIN
+      // FN TB 12.08.14 ...
+      // gleiches Bild andrucken, das auf der Karte angezeigt wird
+      IF NOT GetShowOnCardDocument(SourceRecRef_PTR,FashionDocument_LT) THEN BEGIN
+        // BEDAV USC 14.09.16 Artikelbild prüfen
+        IF SourceRecRef_PTR.NUMBER = DATABASE::Item THEN BEGIN
+          GetPictureFromItem(SourceRecRef_PTR,TempBlob_PT);
+          EXIT(TempBlob_PT.Blob.HASVALUE);
+        END ELSE
+        // ...BEDAV USC 14.09.16
+          EXIT(FALSE);
+      END;
+
+      GetPictureFromFDocInBlob(FashionDocument_LT,TempBlob_PT);   //BEDAV DAN 08.11.16 eine Standardfunktion verwenden
+
+      EXIT(TempBlob_PT.Blob.HASVALUE);
+      // ... FN TB 12.08.14
+    END;
+
+    PROCEDURE CopyFashionDocuments@66000(SourceTable_P@66000 : Integer;SourceField1_P@66001 : Text[30];SourceField2_P@66002 : Text[30];SourceField3_P@66003 : Text[30];SourceField4_P@66004 : Text[30];DestinationTable_P@66009 : Integer;DestinationField1_P@66008 : Text[30];DestinationField2_P@66007 : Text[30];DestinationField3_P@66006 : Text[30];DestinationField4_P@66005 : Text[30];DeleteSourceDocuments_P@63000 : Boolean;Overwrite_P@63003 : Boolean);
+    VAR
+      FashionDocument_LT@66010 : Record 5232722;
+      InsertFashionDocument_LT@66011 : Record 5232722;
+      NextEntryNo_L@66012 : Integer;
+      SourceFashionDocumentSourceTables_LT@63001 : Record 5232724;
+      InsertFashionDocumentSourceTables_LT@63002 : Record 5232724;
+      TempBlob_LT@5079200 : Record 99008535;
+      ServerFileName_L@5079201 : Text;
+      FileMgt_LC@5079202 : Codeunit 419;
+    BEGIN
+      //BEDAV SF 09.03.16
+      FashionDocument_LT.RESET;
+      FashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_LT.SETRANGE("Source Table"   ,SourceTable_P);
+      FashionDocument_LT.SETRANGE("Source Field 1" ,SourceField1_P);
+      FashionDocument_LT.SETRANGE("Source Field 2" ,SourceField2_P);
+      FashionDocument_LT.SETRANGE("Source Field 3" ,SourceField3_P);
+      FashionDocument_LT.SETRANGE("Source Field 4" ,SourceField4_P);
+      IF FashionDocument_LT.FINDSET THEN BEGIN
+        REPEAT
+          //Prüfung ob Datei schon vorhanden!?
+          InsertFashionDocument_LT.RESET;
+          InsertFashionDocument_LT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+          InsertFashionDocument_LT.SETRANGE("Source Table"   ,DestinationTable_P);
+          InsertFashionDocument_LT.SETRANGE("Source Field 1" ,DestinationField1_P);
+          InsertFashionDocument_LT.SETRANGE("Source Field 2" ,DestinationField2_P);
+          InsertFashionDocument_LT.SETRANGE("Source Field 3" ,DestinationField3_P);
+          InsertFashionDocument_LT.SETRANGE("Source Field 4" ,DestinationField4_P);
+          InsertFashionDocument_LT.SETRANGE("File Name",FashionDocument_LT."File Name");
+          IF InsertFashionDocument_LT.ISEMPTY THEN BEGIN
+
+            InsertFashionDocument_LT.RESET;
+            IF InsertFashionDocument_LT.FINDLAST THEN
+              NextEntryNo_L := InsertFashionDocument_LT."Entry No." +1
+            ELSE
+              NextEntryNo_L := 1;
+
+            InsertFashionDocument_LT.INIT;
+            InsertFashionDocument_LT.TRANSFERFIELDS(FashionDocument_LT);
+            InsertFashionDocument_LT."Entry No." := NextEntryNo_L;
+            InsertFashionDocument_LT."Source Table"  := DestinationTable_P;
+            InsertFashionDocument_LT."Source Field 1":= DestinationField1_P;
+            InsertFashionDocument_LT."Source Field 2":= DestinationField2_P;
+            InsertFashionDocument_LT."Source Field 3":= DestinationField3_P;
+            InsertFashionDocument_LT."Source Field 4":= DestinationField4_P;
+            InsertFashionDocument_LT.INSERT;
+
+            //BEDAV DAN 18.11.16 Kopieren abhängig der Speicherart (Blob/Blob, Blob/File, File/Blob, File/File)
+            InsertFashionDocumentSourceTables_LT.GET(DestinationTable_P);
+            //Blob auf Blob
+            IF (FashionDocument_LT."Storage Type" = FashionDocument_LT."Storage Type"::Embedded) AND
+               (InsertFashionDocumentSourceTables_LT."Document Storage Type" = InsertFashionDocumentSourceTables_LT."Document Storage Type"::Embedded) THEN BEGIN
+              IF FashionDocument_LT.Attachment.HASVALUE THEN BEGIN
+                FashionDocument_LT.CALCFIELDS(Attachment);
+                InsertFashionDocument_LT.Attachment := FashionDocument_LT.Attachment;
+                InsertFashionDocument_LT.MODIFY;
+              END;
+            END ELSE BEGIN
+              //Blob auf File
+              IF (FashionDocument_LT."Storage Type" = FashionDocument_LT."Storage Type"::Embedded) AND
+                 (InsertFashionDocumentSourceTables_LT."Document Storage Type" = InsertFashionDocumentSourceTables_LT."Document Storage Type"::"Disk File") THEN BEGIN
+
+                IF FashionDocument_LT.Attachment.HASVALUE THEN BEGIN
+                  FashionDocument_LT.CALCFIELDS(Attachment);
+                  TempBlob_LT.Blob := FashionDocument_LT.Attachment;
+                  ServerFileName_L := FileMgt_LC.ServerTempFileName(FashionDocument_LT."File Extension");
+                  FileMgt_LC.BLOBExportToServerFile(TempBlob_LT,ServerFileName_L); // export BLOB to file on server (UNC location also)
+                  ImportNewFile(InsertFashionDocument_LT,'',Overwrite_P,InsertFashionDocument_LT."Original File Name",ServerFileName_L,FALSE);
+                END;
+              END ELSE BEGIN
+                //File auf Blob, File auf File -> zusammen, da sich die Importfunktion um die passende Speicherung kümmert
+                IF FORMAT(FashionDocument_LT."Storage Pointer"[STRLEN(FashionDocument_LT."Storage Pointer")]) = '\' THEN
+                  ServerFileName_L := FashionDocument_LT."Storage Pointer" + FashionDocument_LT."File Name"
+                ELSE
+                  ServerFileName_L := FashionDocument_LT."Storage Pointer" + '\' + FashionDocument_LT."File Name";
+                ImportNewFile(InsertFashionDocument_LT,'',Overwrite_P,InsertFashionDocument_LT."Original File Name",ServerFileName_L,FALSE);
+              END;
+            END;
+
+            //statt:
+            {
+            //Vergleichen ob Speicherverweise verschieden sind!
+            SourceFashionDocumentSourceTables_LT.GET(SourceTable_P);
+            InsertFashionDocumentSourceTables_LT.GET(DestinationTable_P);
+            IF SourceFashionDocumentSourceTables_LT."Path for Attachments" <> InsertFashionDocumentSourceTables_LT."Path for Attachments" THEN
+              ImportNewFile(InsertFashionDocument_LT,FashionDocument_LT."Storage Pointer"+FashionDocument_LT."Original File Name",Overwrite_P,'',''); //BEDAV DAN 08.11.16 2 neue Parameter am Ende ergänzt
+            }
+
+            IF DeleteSourceDocuments_P THEN BEGIN
+              RemoveDocument(FashionDocument_LT,FALSE);
+              //FashionDocument_LT.DELETE(TRUE);
+            END;
+          END;
+        UNTIL FashionDocument_LT.NEXT = 0;
+      END;
+    END;
+
+    PROCEDURE GetPictureFromItem@5079218(RecRef_PTR@5079200 : RecordRef;VAR TempBlob_PTT@5079202 : TEMPORARY Record 99008535) : Boolean;
+    VAR
+      TenantMediaSet_LT@5079201 : Record 2000000183;
+      TenantMedia_LT@5079203 : Record 2000000184;
+      GUID_L@5079204 : GUID;
+      Item_LT@5079205 : Record 27;
+    BEGIN
+      //BEDAV HW 12.09.16
+      RecRef_PTR.SETTABLE(Item_LT);
+      IF Item_LT.Picture.COUNT <> 0 THEN BEGIN
+        //BEDAV DAN 08.11.16..
+        {statt
+        GUID_L := Item_LT.Picture.MEDIAID;
+        IF TenantMedia_LT.GET(GUID_L) THEN BEGIN
+          TemBlob_PTT.Blob := TenantMedia_LT.Content;
+          EXIT(TRUE);
+        END;
+        }
+        TenantMediaSet_LT.SETRANGE(ID,Item_LT.Picture.MEDIAID);
+        IF TenantMediaSet_LT.FINDFIRST THEN BEGIN
+          IF TenantMedia_LT.GET(TenantMediaSet_LT."Media ID".MEDIAID) THEN BEGIN
+            TenantMedia_LT.CALCFIELDS(Content);
+            IF NOT TenantMedia_LT.Content.HASVALUE THEN
+              EXIT(FALSE);
+            TempBlob_PTT.Blob := TenantMedia_LT.Content;
+            EXIT(TRUE);
+          END;
+        END;
+        //..BEDAV DAN 08.11.16
+      END;
+    END;
+
+    PROCEDURE GetPictureFromFDocInBlob@5079222(FashionDocument_PT@5079202 : Record 5232722;VAR TempBlob_PT@5079200 : Record 99008535);
+    VAR
+      TenantMedia_LT@5079207 : Record 2000000184;
+      TenantMediaSet_LT@5079206 : Record 2000000183;
+      DotNetFunctions_LC@5079205 : Codeunit 5232533;
+      FileManagement_LC@5079203 : Codeunit 419;
+      FullPictureFileName_L@5079208 : Text;
+      OutStream_L@5079201 : OutStream;
+    BEGIN
+      //BEDAV DAN 08.11.16 Kopiert aus P5232588 ergänzt um MediaSet
+      CLEAR(TempBlob_PT);
+
+      CASE FashionDocument_PT."Storage Type" OF
+        FashionDocument_PT."Storage Type"::Embedded:
+          BEGIN
+            FashionDocument_PT.CALCFIELDS(Attachment);
+            IF NOT FashionDocument_PT.Attachment.HASVALUE THEN
+              EXIT;
+            TempBlob_PT.Blob := FashionDocument_PT.Attachment;
+          END;
+        FashionDocument_PT."Storage Type"::"Disk File":
+          BEGIN
+            IF FORMAT(FashionDocument_PT."Storage Pointer"[STRLEN(FashionDocument_PT."Storage Pointer")]) = '\' THEN
+              FullPictureFileName_L := FashionDocument_PT."Storage Pointer" + FashionDocument_PT."File Name"
+            ELSE
+              FullPictureFileName_L := FashionDocument_PT."Storage Pointer" + '\' + FashionDocument_PT."File Name";
+
+            IF UPPERCASE(FashionDocument_PT."File Extension") IN ['JPG','JPEG','PNG','GIF','BMP'] THEN BEGIN
+              IF EXISTS(FullPictureFileName_L) THEN // um Fehlermeldung aus File Management zu vermeiden
+                FileManagement_LC.BLOBImportFromServerFile(TempBlob_PT,FullPictureFileName_L);
+            END ELSE BEGIN
+              TempBlob_PT.Blob.CREATEOUTSTREAM(OutStream_L);
+              DotNetFunctions_LC.ExtractAssociatedIconServer(FullPictureFileName_L,OutStream_L);
+            END;
+          END;
+      END;
+    END;
+
+    PROCEDURE GetNextPicture@5079232(VAR TempBlob_PT@5079201 : Record 99008535;SourceRecRef_PTR@5079200 : RecordRef;VAR EntryNo_P@5079202 : Integer;PrevPic_P@5079203 : Boolean);
+    VAR
+      FashionDocument_LT@5079205 : Record 5232722;
+      FashionDocument_LTT@5079204 : TEMPORARY Record 5232722;
+    BEGIN
+      //beterna DAN 27.07.17 Sucht das vorherige oder nächste Bild, wenn geblättert werden kann, füllt TempBlob
+      //EntryNo_P wird ausgetauscht, damit die aufrufende Page das aktuelle Bild kennt
+
+      //Holen der möglichen Bilder in Temp. Record
+      GetTempScrollDocuments(SourceRecRef_PTR,FashionDocument_LTT);
+      IF FashionDocument_LTT.COUNT <= 1 THEN
+        EXIT;
+
+      IF EntryNo_P = 0 THEN BEGIN
+        //Noch nicht geblättert, holt Vorgänger oder Nachfolger des Anhangs mit "Auf Karte anzeigen"
+        FashionDocument_LTT.SETRANGE("Show on Card",TRUE);
+        FashionDocument_LTT.FINDFIRST;
+        FashionDocument_LTT.SETRANGE("Show on Card");
+        IF NOT PrevPic_P THEN BEGIN
+          IF FashionDocument_LTT.NEXT = 0 THEN
+            FashionDocument_LTT.FINDFIRST;
+        END ELSE BEGIN
+          IF FashionDocument_LTT.NEXT(-1) = 0 THEN
+            FashionDocument_LTT.FINDLAST;
+        END;
+      END ELSE BEGIN
+        //wurde bereits geblättert, wird der Vorgänger oder Nachfolger des übergebenen Anhangs gesucht
+        IF NOT FashionDocument_LTT.GET(EntryNo_P) THEN
+          FashionDocument_LTT.FINDFIRST
+        ELSE BEGIN
+          IF NOT PrevPic_P THEN BEGIN
+            IF FashionDocument_LTT.NEXT = 0 THEN
+              FashionDocument_LTT.FINDFIRST;
+          END ELSE BEGIN
+            IF FashionDocument_LTT.NEXT(-1) = 0 THEN
+              FashionDocument_LTT.FINDLAST;
+          END;
+        END;
+      END;
+
+      //Schreiben des Bildes in den TempBlob und Rückgabe der neuen lfd. Nr.
+      FashionDocument_LT.GET(FashionDocument_LTT."Entry No.");
+      GetPictureFromFDocInBlob(FashionDocument_LT,TempBlob_PT);
+      EntryNo_P := FashionDocument_LT."Entry No.";
+    END;
+
+    PROCEDURE GetColourPicture@5079231(ItemNo_P@5079200 : Code[20];ColourCode_P@5079201 : Code[10];VAR FashionDocument_PT@50000 : Record 5232722) : Boolean;
+    VAR
+      FashionDocumentSourceTables_LT@5079203 : Record 5232724;
+    BEGIN
+      //beterna DAN 27.07.17 Sucht bestes Bild für Artikelfarbe und gibt die Lfd. Nr. zurück
+
+      IF (ItemNo_P = '') AND (ColourCode_P = '') THEN
+        EXIT(FALSE);
+
+      IF ColourCode_P = '' THEN
+        EXIT(GetItemPicture(ItemNo_P,FashionDocument_PT));
+
+      //Prüft, ob Bilder an der Zug. Farbtabelle erfasst werden
+      IF FashionDocumentSourceTables_LT.GET(DATABASE::"Colours Assigned") THEN BEGIN
+        FashionDocument_PT.RESET;
+        FashionDocument_PT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+        FashionDocument_PT.SETRANGE("Source Table",DATABASE::"Colours Assigned");
+        FashionDocument_PT.SETRANGE("Source Field 1",ItemNo_P);
+        FashionDocument_PT.SETRANGE("Source Field 2",ColourCode_P);
+        FashionDocument_PT.SETRANGE("Show on Card",TRUE);
+        IF FashionDocument_PT.FINDFIRST THEN
+          EXIT(TRUE);
+      END;
+
+      //Prüft dann, ob Bilder an der Artikeltabelle mit Farbcode erfasst werden, wenn nicht, wird das Artikelbild geholt
+      FashionDocument_PT.RESET;
+      FashionDocument_PT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_PT.SETRANGE("Source Table",DATABASE::Item);
+      FashionDocument_PT.SETRANGE("Source Field 1",ItemNo_P);
+      FashionDocument_PT.SETRANGE("Colour Code",ColourCode_P);
+      FashionDocument_PT.SETRANGE("Show in Colours Assigned",TRUE);
+      IF FashionDocument_PT.FINDFIRST THEN
+        EXIT(TRUE)
+      ELSE
+        EXIT(GetItemPicture(ItemNo_P,FashionDocument_PT));
+    END;
+
+    PROCEDURE GetItemPicture@5079235(ItemNo_P@5079200 : Code[20];VAR FashionDocument_PT@50000 : Record 5232722) : Boolean;
+    BEGIN
+      //beterna DAN 27.07.17 Sucht bestes Bild für Artikel und gibt die Lfd. Nr. zurück
+      IF (ItemNo_P = '') THEN
+        EXIT(FALSE);
+
+      FashionDocument_PT.RESET;
+      FashionDocument_PT.SETCURRENTKEY("Source Table","Source Field 1","Source Field 2","Source Field 3","Source Field 4");
+      FashionDocument_PT.SETRANGE("Source Table",DATABASE::Item);
+      FashionDocument_PT.SETRANGE("Source Field 1",ItemNo_P);
+      FashionDocument_PT.SETRANGE("Show on Card",TRUE);
+      IF FashionDocument_PT.FINDFIRST THEN
+        EXIT(TRUE)
+      ELSE BEGIN
+        CLEAR(FashionDocument_PT);
+        EXIT(FALSE);
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Aufnahme Foto###"@5079219();
+    BEGIN
+    END;
+
+    PROCEDURE TakeNewPictureWithSourceArray@5079221(SourceArray_P@5079201 : ARRAY [4,3] OF Text;TableNo_P@5079200 : Integer;PictureName_P@5079206 : Text;PictureFilePath_P@5079205 : Text);
+    VAR
+      FashionDocument_LT@5079202 : Record 5232722;
+      i@5079203 : Integer;
+      Text001_L@5079204 : TextConst 'DEU=Fehler beim Erstellen des neuen Dokuments.;ENU=Error creating new document.';
+    BEGIN
+      //BEDAV DAN 08.11.16 angelegt
+      //Anlage neues Dokument und Aufruf der Upload-Funktion
+      FashionDocument_LT.INIT;
+      FashionDocument_LT."Entry No." := 0;
+
+      FashionDocument_LT."Source Table" := TableNo_P;
+      FOR i := 1 TO ARRAYLEN(SourceArray_P) DO BEGIN
+        CASE i OF
+          1 : FashionDocument_LT."Source Field 1" := SourceArray_P[i][3];
+          2 : FashionDocument_LT."Source Field 2" := SourceArray_P[i][3];
+          3 : FashionDocument_LT."Source Field 3" := SourceArray_P[i][3];
+          4 : FashionDocument_LT."Source Field 4" := SourceArray_P[i][3];
+        END;
+      END;
+
+      FashionDocument_LT.INSERT(TRUE);
+      IF NOT ImportNewFile(FashionDocument_LT,'',FALSE,PictureName_P,PictureFilePath_P,TRUE) THEN
+        ERROR(Text001_L);
+    END;
+
+    PROCEDURE CreateFromNewTakenPicture@5079220(RecRef_PRR@5079202 : RecordRef;VAR FashionDocument_PT@5079201 : Record 5232722;PictureName_P@5079200 : Text;PictureFilePath_P@5079203 : Text);
+    BEGIN
+      //BEDAV DAN 08.11.16 angelegt
+      CreateNewFashionDocFromRecRef(RecRef_PRR,FashionDocument_PT);
+      ImportNewFile(FashionDocument_PT,'',FALSE,PictureName_P,PictureFilePath_P,TRUE);
+    END;
+
+    LOCAL PROCEDURE "###MediaSet Artikel###"@5079223();
+    BEGIN
+    END;
+
+    PROCEDURE UpdateMediaOnSourceTable@5079224(FashionDocument_PT@5079200 : Record 5232722);
+    VAR
+      Item_LT@5079201 : Record 27;
+      ColoursAssigned_LT@5079204 : Record 5079216;
+      TempBlob_LTT@5079202 : TEMPORARY Record 99008535;
+      FashionDocumentSourceTables_LT@50000 : Record 5232724;
+      InStream_L@5079203 : InStream;
+    BEGIN
+      // beterna DAN 05.04.18 Nur, wenn eingerichtet..
+      FashionDocumentSourceTables_LT.GET(FashionDocument_PT."Source Table");
+      IF NOT FashionDocumentSourceTables_LT."Use Media on Source Table" THEN
+        EXIT;
+      // ..beterna DAN 05.04.18
+
+      // beterna DAN 18.05.17..
+      //IF FashionDocument_PT."Source Table" <> 27 THEN
+      IF NOT (FashionDocument_PT."Source Table" IN [DATABASE::Item,DATABASE::"Colours Assigned"]) THEN
+      // ..beterna DAN 18.05.17
+        EXIT;
+
+      GetPictureFromFDocInBlob(FashionDocument_PT,TempBlob_LTT);
+      TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+
+      CASE FashionDocument_PT."Source Table" OF
+        DATABASE::Item:
+          BEGIN
+            Item_LT.GET(FashionDocument_PT."Source Field 1");
+            // beterna DAN 18.05.17..
+            IF NOT ISNULLGUID(Item_LT.Picture.MEDIAID) THEN
+              DeleteTenantMediaSet(Item_LT.Picture.MEDIAID);
+            // ..beterna DAN 18.05.17
+            CLEAR(Item_LT.Picture);
+            IF FashionDocument_PT."Show on Card" THEN
+              Item_LT.Picture.IMPORTSTREAM(InStream_L,FashionDocument_PT."Original File Name");
+            Item_LT.MODIFY;
+            //  beterna DAN 05.04.18..
+            IF FashionDocumentSourceTables_LT."Delete Tenant Media Blob" AND FashionDocument_PT."Show on Card" THEN
+              ShrinkTenantMedia(Item_LT.Picture.MEDIAID);
+            //  ..beterna DAN 05.04.18
+          END;
+        // beterna DAN 18.05.17..
+        DATABASE::"Colours Assigned":
+          BEGIN
+            ColoursAssigned_LT.GET(FashionDocument_PT."Source Field 1",FashionDocument_PT."Source Field 2");
+            IF NOT ISNULLGUID(ColoursAssigned_LT."Picture (Media)".MEDIAID) THEN
+              DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MEDIAID);
+            CLEAR(ColoursAssigned_LT."Picture (Media)");
+            IF FashionDocument_PT."Show on Card" THEN
+              ColoursAssigned_LT."Picture (Media)".IMPORTSTREAM(InStream_L,FashionDocument_PT."Original File Name");
+            ColoursAssigned_LT.MODIFY;
+            //  beterna DAN 05.04.18..
+            IF FashionDocumentSourceTables_LT."Delete Tenant Media Blob" AND FashionDocument_PT."Show on Card" THEN
+              ShrinkTenantMedia(ColoursAssigned_LT."Picture (Media)".MEDIAID);
+            //  ..beterna DAN 05.04.18
+          END;      //  beterna DAN 05.04.2018..
+        // ..beterna DAN 18.05.17
+      END;
+    END;
+
+    PROCEDURE DeleteMediaOnSourceTable@5079225(FashionDocument_PT@5079200 : Record 5232722);
+    VAR
+      Item_LT@5079201 : Record 27;
+      ColoursAssigned_LT@5079204 : Record 5079216;
+    BEGIN
+      // beterna DAN 18.05.17..
+      //IF FashionDocument_PT."Source Table" <> 27 THEN
+      IF NOT (FashionDocument_PT."Source Table" IN [DATABASE::Item,DATABASE::"Colours Assigned"]) THEN
+      // ..beterna DAN 18.05.17
+
+      CASE FashionDocument_PT."Source Table" OF
+        DATABASE::Item:
+          BEGIN
+            Item_LT.GET(FashionDocument_PT."Source Field 1");
+            // beterna DAN 18.05.17..
+            IF NOT ISNULLGUID(Item_LT.Picture.MEDIAID) THEN BEGIN
+              DeleteTenantMediaSet(Item_LT.Picture.MEDIAID);
+            // ..beterna DAN 18.05.17
+              CLEAR(Item_LT.Picture);
+              Item_LT.MODIFY;
+            END;  // beterna DAN 18.05.17
+          END;
+        DATABASE::"Colours Assigned":
+          BEGIN
+            ColoursAssigned_LT.GET(FashionDocument_PT."Source Field 1",FashionDocument_PT."Source Field 2");
+            IF NOT ISNULLGUID(ColoursAssigned_LT."Picture (Media)".MEDIAID) THEN BEGIN
+              DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MEDIAID);
+              CLEAR(ColoursAssigned_LT."Picture (Media)");
+              ColoursAssigned_LT.MODIFY;
+            END;
+          END;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteTenantMediaSet@5079229(MediaSetID_P@5079200 : GUID);
+    VAR
+      TenantMediaSet_LT@5079203 : Record 2000000183;
+    BEGIN
+      TenantMediaSet_LT.RESET;
+      TenantMediaSet_LT.SETRANGE(ID,MediaSetID_P);
+      IF TenantMediaSet_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+        REPEAT
+          DeleteTenantMedia(TenantMediaSet_LT."Media ID".MEDIAID);
+          TenantMediaSet_LT.DELETE;
+        UNTIL TenantMediaSet_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE DeleteTenantMedia@5079230(MediaID_P@5079202 : GUID);
+    VAR
+      TenantMedia_LT@5079200 : Record 2000000184;
+      TenantMediaThumbnails_LT@5079201 : Record 2000000185;
+    BEGIN
+      TenantMediaThumbnails_LT.RESET;
+      TenantMediaThumbnails_LT.SETCURRENTKEY("Media ID");
+      TenantMediaThumbnails_LT.SETRANGE("Media ID",MediaID_P);
+      IF NOT TenantMediaThumbnails_LT.ISEMPTY THEN
+        TenantMediaThumbnails_LT.DELETEALL;
+
+      IF TenantMedia_LT.GET(MediaID_P) THEN
+        TenantMedia_LT.DELETE;
+    END;
+
+    PROCEDURE UpdateMediaItemColour@5079227(FashionDocument_PT@5079200 : Record 5232722);
+    VAR
+      ColoursAssigned_LT@5079204 : Record 5079216;
+      TempBlob_LTT@5079202 : TEMPORARY Record 99008535;
+      InStream_L@5079203 : InStream;
+    BEGIN
+      // beterna DAN 18.05.17
+      IF NOT (FashionDocument_PT."Source Table" = DATABASE::Item) OR (FashionDocument_PT."Colour Code" = '') THEN
+        EXIT;
+
+      GetPictureFromFDocInBlob(FashionDocument_PT,TempBlob_LTT);
+      TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+
+      ColoursAssigned_LT.GET(FashionDocument_PT."Source Field 1",FashionDocument_PT."Colour Code");
+      IF NOT ISNULLGUID(ColoursAssigned_LT."Picture (Media)".MEDIAID) THEN
+        DeleteTenantMediaSet(ColoursAssigned_LT."Picture (Media)".MEDIAID);
+      CLEAR(ColoursAssigned_LT."Picture (Media)");
+      IF FashionDocument_PT."Show in Colours Assigned" THEN
+        ColoursAssigned_LT."Picture (Media)".IMPORTSTREAM(InStream_L,FashionDocument_PT."Original File Name");
+      ColoursAssigned_LT.MODIFY;
+    END;
+
+    LOCAL PROCEDURE GetBase64StringFromFashionDocument@73703();
+    BEGIN
+    END;
+
+    PROCEDURE ConvertFashionDocImageToBase64BigText@71004(FashionDocument_PT@71000 : Record 5232722;VAR BigText_P@71001 : BigText;VAR Width_P@71012 : Integer;VAR Height_P@71013 : Integer) : Boolean;
+    VAR
+      InStream_L@71011 : InStream;
+      BeFashionEncoder_LDNET@71010 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.Encoder";
+      MemoryStream_LDNET@71009 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+      Stream_LDNET@71008 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      Stream2_LDNET@71007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      TempBlob_LTT@71006 : TEMPORARY Record 99008535;
+      FileManagement_LC@71005 : Codeunit 419;
+      DiskFileName_L@71004 : Text;
+      Width_L@71003 : Integer;
+      Height_L@71002 : Integer;
+      FashionDocumentSourceTables_LT@71014 : Record 5232724;
+    BEGIN
+      // beterna KWE 16.08.17
+      FashionDocumentSourceTables_LT.GET(FashionDocument_PT."Source Table");
+      IF (NOT (UPPERCASE(FashionDocument_PT."File Extension") IN ['BMP','JPG','PNG','TIFF','ICON'])) THEN BEGIN
+        CLEAR(BigText_P);
+        EXIT(FALSE);
+      END;
+
+      CASE FashionDocument_PT."Storage Type" OF
+        FashionDocument_PT."Storage Type"::Embedded:
+          BEGIN
+            CLEAR(TempBlob_LTT);
+            TempBlob_LTT.INIT;
+            FashionDocument_PT.CALCFIELDS(Attachment);
+            TempBlob_LTT.Blob := FashionDocument_PT.Attachment;
+          END;
+        FashionDocument_PT."Storage Type"::"Disk File":
+          BEGIN
+            CLEAR(TempBlob_LTT);
+            TempBlob_LTT.INIT;
+            IF FORMAT(FashionDocument_PT."Storage Pointer"[STRLEN(FashionDocument_PT."Storage Pointer")]) = '\' THEN
+              DiskFileName_L := FashionDocument_PT."Storage Pointer" + FashionDocument_PT."File Name"
+            ELSE
+              DiskFileName_L := FashionDocument_PT."Storage Pointer" + '\' + FashionDocument_PT."File Name";
+            IF FILE.EXISTS(DiskFileName_L) THEN
+              FileManagement_LC.BLOBImportFromServerFile(TempBlob_LTT,DiskFileName_L)
+            ELSE BEGIN
+              CLEAR(BigText_P);
+              EXIT(FALSE);
+            END;
+          END;
+        ELSE BEGIN
+          CLEAR(BigText_P);
+          EXIT(FALSE);
+        END;
+      END;
+
+      CLEAR(BigText_P);
+      IF TempBlob_LTT.Blob.HASVALUE THEN BEGIN
+        BeFashionEncoder_LDNET := BeFashionEncoder_LDNET.Encoder(); //Cons.
+        MemoryStream_LDNET := MemoryStream_LDNET.MemoryStream(); //Cons.
+
+        TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+        Stream_LDNET := InStream_L;
+        Stream_LDNET.CopyTo(MemoryStream_LDNET);
+        Stream2_LDNET := BeFashionEncoder_LDNET.ConvertImageToBase64(MemoryStream_LDNET,Width_L,Height_L);
+        Width_P := Width_L;
+        Height_P := Height_L;
+
+        BigText_P.READ(Stream2_LDNET);
+
+        CASE UPPERCASE(FashionDocument_PT."File Extension") OF
+          'BMP' : BigText_P.ADDTEXT('data:image/bmp;base64,',1);
+          'JPG' : BigText_P.ADDTEXT('data:image/jpeg;base64,',1);
+          'PNG' : BigText_P.ADDTEXT('data:image/png;base64,',1);
+          'TIFF' : BigText_P.ADDTEXT('data:image/tiff;base64,',1);
+          'ICON' : BigText_P.ADDTEXT('data:image/icon;base64,',1);
+        END;
+
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    PROCEDURE ConvertFashionDocPDFToBase64BigText@71005(FashionDocument_PT@73701 : Record 5232722;VAR BigText_P@71001 : BigText) : Boolean;
+    VAR
+      InStream_L@71011 : InStream;
+      BeFashionEncoder_LDNET@73700 : DotNet "'Beterna.NavAddins, Version=2.0.0.1, Culture=neutral, PublicKeyToken=b43dcd1e9b11a8fc'.Beterna.NavAddins.Encoder" RUNONCLIENT;
+      MemoryStream_LDNET@71009 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.MemoryStream";
+      Stream_LDNET@71008 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      Stream2_LDNET@71007 : DotNet "'mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.IO.Stream";
+      TempBlob_LTT@71006 : Record 99008535;
+      FileManagement_LC@71005 : Codeunit 419;
+      DiskFileName_L@71004 : Text;
+      Width_L@71003 : Integer;
+      Height_L@71002 : Integer;
+      ImportFile_L@71012 : File;
+      Text001_L@71013 : TextConst 'DEU=Datei konnte nicht geöffnet werden: %1.;ENU=File cannot be opened: %1.';
+      FashionDocumentSourceTables_LT@71014 : Record 5232724;
+    BEGIN
+      // beterna KWE 16.08.17
+      FashionDocumentSourceTables_LT.GET(FashionDocument_PT."Source Table");
+      IF (NOT (UPPERCASE(FashionDocument_PT."File Extension") IN ['PDF'])) THEN BEGIN
+        CLEAR(BigText_P);
+        EXIT(FALSE);
+      END;
+
+      CASE FashionDocument_PT."Storage Type" OF
+        FashionDocument_PT."Storage Type"::Embedded:
+          BEGIN
+            CLEAR(TempBlob_LTT);
+            TempBlob_LTT.INIT;
+            FashionDocument_PT.CALCFIELDS(Attachment);
+            TempBlob_LTT.Blob := FashionDocument_PT.Attachment;
+          END;
+        FashionDocument_PT."Storage Type"::"Disk File":
+          BEGIN
+            CLEAR(TempBlob_LTT);
+            TempBlob_LTT.INIT;
+            IF FORMAT(FashionDocument_PT."Storage Pointer"[STRLEN(FashionDocument_PT."Storage Pointer")]) = '\' THEN
+              DiskFileName_L := FashionDocument_PT."Storage Pointer" + FashionDocument_PT."File Name"
+            ELSE
+              DiskFileName_L := FashionDocument_PT."Storage Pointer" + '\' + FashionDocument_PT."File Name";
+            IF FILE.EXISTS(DiskFileName_L) THEN BEGIN
+              // FileManagement_LC.BLOBImportFromServerFile(TempBlob_LTT,DiskFileName_L)
+              IF NOT ImportFile_L.OPEN(DiskFileName_L) THEN BEGIN
+                ERROR(Text001_L,FashionDocument_PT."File Name");
+              END;
+            END ELSE BEGIN
+              ERROR(Text001_L,FashionDocument_PT."File Name"); //HB SKe 28.10.16
+              CLEAR(BigText_P);
+              EXIT(FALSE);
+            END;
+          END;
+        ELSE BEGIN
+          CLEAR(BigText_P);
+          EXIT(FALSE);
+        END;
+      END;
+
+      CLEAR(BigText_P);
+      IF TempBlob_LTT.Blob.HASVALUE THEN BEGIN
+        BeFashionEncoder_LDNET := BeFashionEncoder_LDNET.Encoder(); //Cons.
+        MemoryStream_LDNET := MemoryStream_LDNET.MemoryStream(); //Cons.
+
+        //TempBlob_LTT.Blob.CREATEINSTREAM(InStream_L);
+        ImportFile_L.CREATEINSTREAM(InStream_L);
+
+        Stream_LDNET := InStream_L;
+        Stream_LDNET.CopyTo(MemoryStream_LDNET);
+
+        Stream2_LDNET := BeFashionEncoder_LDNET.ConvertPDFToBase64(MemoryStream_LDNET);
+
+        BigText_P.READ(Stream2_LDNET);
+
+        //MIME Tag
+        BigText_P.ADDTEXT('data:application/pdf;base64,',1);
+        EXIT(TRUE);
+      END;
+      EXIT(FALSE);
+    END;
+
+    LOCAL PROCEDURE "###Hilfsfunktionen für Bildanzeige###"@50002();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ShrinkTenantMedia@50017(GUID_P@50000 : GUID);
+    VAR
+      TenantMediaSet_LT@50002 : Record 2000000183;
+      TenantMedia_LT@50001 : Record 2000000184;
+      TenantMediaThumbnails_LT@50003 : Record 2000000185;
+    BEGIN
+      TenantMediaSet_LT.RESET;
+      TenantMediaSet_LT.SETRANGE(ID,GUID_P);
+      IF TenantMediaSet_LT.FINDSET THEN BEGIN
+        REPEAT
+          IF TenantMedia_LT.GET(TenantMediaSet_LT."Media ID".MEDIAID) THEN BEGIN
+            TenantMediaThumbnails_LT.RESET;
+            TenantMediaThumbnails_LT.SETCURRENTKEY("Media ID",Height);
+            TenantMediaThumbnails_LT.SETRANGE("Media ID",TenantMedia_LT.ID);
+            IF TenantMediaThumbnails_LT.FINDFIRST THEN BEGIN
+              TenantMediaThumbnails_LT.CALCFIELDS(Content);
+              TenantMedia_LT.Content := TenantMediaThumbnails_LT.Content;
+              TenantMedia_LT.MODIFY;
+            END ELSE BEGIN
+              CLEAR(TenantMedia_LT.Content);
+              TenantMedia_LT.MODIFY;
+            END;
+          END;
+        UNTIL TenantMediaSet_LT.NEXT = 0;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Dateiupload###"@5079236();
+    BEGIN
+    END;
+
+    PROCEDURE FileDropBegin@1000000002(Filename_P@1000000000 : Text) : Boolean;
+    BEGIN
+      // beterna KWE 12.06.18
+      FileDropInProgress_G := TRUE;
+      CurrentFilename_G := Filename_P;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE FileDrop@1000000001(Data_P@1000000000 : Text) : Boolean;
+    VAR
+      Text000_L@50000 : TextConst 'DEU=data:;ENU=data:';
+    BEGIN
+      // beterna KWE 12.06.18
+      IF STRPOS(Data_P, Text000_L) <> 0 THEN
+        Data_P := COPYSTR(Data_P, STRPOS(Data_P, ',') + 1);
+
+      Data_G := Data_P;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE FileDropEnd@1000000000(SourceArray_P@5079201 : ARRAY [4,3] OF Text;TableNo_P@5079207 : Integer) : Boolean;
+    VAR
+      TempBlob_LT@5079206 : Record 99008535;
+    BEGIN
+      // beterna KWE 12.06.18
+
+      TempBlob_LT.FromBase64String(Data_G);
+      ImportBlob(TempBlob_LT);
+      ImportNewFileWithSourceArray(SourceArray_P,TableNo_P,GetCurrentFilename);
+
+      CLEAR(CurrentFilename_G);
+
+      FileDropInProgress_G := FALSE;
+
+      EXIT(TRUE);
+    END;
+
+    PROCEDURE IsFileDropInProgress@1000000003() : Boolean;
+    BEGIN
+      // beterna KWE 12.06.18
+      EXIT(FileDropInProgress_G);
+    END;
+
+    PROCEDURE GetCurrentFilename@1000000004() : Text;
+    BEGIN
+      // beterna KWE 12.06.18
+      EXIT(CurrentFilename_G);
+    END;
+
+    BEGIN
+    {
+      BEDAV DAN 15.04.2014 Neu erstellt für FDOC
+      FN TB 12.08.14 neue Funktion GetPictureForRecord um Artikelbilder für Reports zu holen
+      BEDAV THK 29.01.16 - Ticket 598: Fkt. ImportFolderFromDocumentPage() -> DotNet-Vars mit Eigenschaft RunOnClient = Yes belegt
+      BEDAV SF 19.02.16 new fkt MultiImportNewFileWithSourceArray
+      BEDAV SF 09.03.16 new fkt. CopyFashionDocuments
+      BEDAV HW 12.09.16 new fkt. GetPictureFromItem + Aufruf in GetPictureForRecord
+      BEDAV DAN 08.11.16 Erweiterung Fashion Documents um MediaSet/Kamera + Löschen der Serverdatei
+      BEDAV DAN 17.11.16 Funktionen für Artikelbild
+      BEDAV DAN 18.11.16 #772 Anpassung Kopieren Fashion Documents, Datei immer einfügen, ohne Pfadprüfung
+      BEDAV DAN 06.12.16 Löschen von Dokumenten beim Löschen des Artikels darf nicht auf den Artikel schreiben
+      beterna DAN 27.07.17 #896 Überarbeitung FN-Dokumentverwaltung
+      beterna KWE 16.08.17 Funktionen GetBase64StringFromFashionDocument, ConvertFashionDocImageToBase64BigText und ConvertFashionDocPDFToBase64BigText aus ZN uebernommen
+      beterna DAN 29.03.18 http-Links
+      beterna DAN 05.04.18 Beachten der Felder Use Media on Source Table und Delete Tenant Media Blob der Tabelle Fashion Document Source Tables
+      beterna KWE 12.06.18 #Dateiupload, ImportBlob hinzugefügt
+    }
+    END.
+  }
+}
+

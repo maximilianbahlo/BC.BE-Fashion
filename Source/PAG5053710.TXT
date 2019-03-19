@@ -1,0 +1,55 @@
+﻿OBJECT Page 5053710 POS Publication Setup List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Veröffentlichungseinrichtung;
+               ENU=Publication Setup;
+               ESP=dispositivo de desbloqueo;
+               FRA=Dispositif de déverrouillage;
+               ITA=dispositivo di sblocco;
+               DES=Veröffentlichungseinrichtung;
+               DEA=Veröffentlichungseinrichtung];
+    SourceTable=Table5053710;
+    PageType=List;
+    CardPageID=POS Publication Setup Card;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Publisher }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Database }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Publication }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="Distribution Server" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr=Monitoring }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

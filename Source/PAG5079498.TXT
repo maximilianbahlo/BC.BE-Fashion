@@ -1,0 +1,149 @@
+﻿OBJECT Page 5079498 OUT DESADV List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=OUT DESADV Übersicht;
+               ENU=OUT DESADV List];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079485;
+    PageType=List;
+    CardPageID=OUT DESADV;
+    ActionList=ACTIONS
+    {
+      { 1900000004;0 ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1119402000;1 ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unctions] }
+      { 1119402001;2 ;Action    ;
+                      CaptionML=[DEU=Selektierte Zeilen &Exportiere in Datei;
+                                 ENU=Selected Lines &Export to file];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Export;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 OUTDESADVHeader_LT@1119402002 : Record 5079485;
+                                 EDIMgt_LC@5079200 : Codeunit 5079459;
+                                 OUTDESADVMgt_LC@1119402000 : Codeunit 5079460;
+                                 Text001_L@1119402001 : TextConst 'DEU=Sollen die selektierten OUT DESADV als Datei exportiert werden?;ENU=Should selected OUT DESADV be exported to file?';
+                               BEGIN
+                                 IF CONFIRM(Text001_L,FALSE) THEN BEGIN
+                                   CurrPage.SETSELECTIONFILTER(OUTDESADVHeader_LT);
+                                   OUTDESADVHeader_LT.FINDSET;
+                                   REPEAT
+                                     OUTDESADVMgt_LC.AddDESADVToGlobalTempRec(OUTDESADVHeader_LT);
+                                   UNTIL OUTDESADVHeader_LT.NEXT = 0;
+                                   OUTDESADVMgt_LC.ExportGlobalTempRecToFile(EDIMgt_LC.CheckSummarizedExportPerReceiverID(DATABASE::"IN DESADV Header"));
+                                 END;
+                               END;
+                                }
+      { 5079201 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079200 ;1   ;Action    ;
+                      Name=OUT VERPAC;
+                      CaptionML=[DEU=OUT VERPAC;
+                                 ENU=OUT VERPAC];
+                      RunObject=Page 5407787;
+                      RunPageLink=Document No.=FIELD(No.);
+                      Promoted=Yes;
+                      Image=List;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="No." }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Description }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="No. Series" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="Has Error" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Error Text" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Source No." }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Source Type" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Source Subtype" }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Creation Date" }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Creation Time" }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="File created" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="File Creation Date" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="File Creation Time" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="File Name" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Event No." }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Message Name" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="ID Receiver" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="ID Sender" }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

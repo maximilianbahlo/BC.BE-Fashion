@@ -1,0 +1,80 @@
+﻿OBJECT Codeunit 5157805 Pmt. Interface via CSV Port
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+            CLEAR(Show);
+
+            OPplusSetup.GET;
+            Interface.SETRANGE(Code,OPplusSetup."Bank Import Interface");
+            IF Interface.FINDFIRST THEN BEGIN
+              Interface.TESTFIELD(BankImport,TRUE);
+              ImportPath := OPplusSetup."Filename Pmt. Interface File";
+              IF NOT FinanceTools.fsExists(ImportPath) THEN BEGIN
+                ImportPath := Interface."File Name";
+                IF NOT FinanceTools.fsExists(ImportPath) THEN
+                  Show := TRUE;
+              END ELSE BEGIN
+                Interface."File Name" := ImportPath;
+                Interface.MODIFY;
+              END;
+            END ELSE
+              Show := TRUE;
+
+            IF NOT Show THEN
+              Show := NOT CONFIRM(STRSUBSTNO(Text001,Interface.Code),TRUE);
+
+            IF NOT Show THEN
+              InterfaceProc.Import(Interface.Code,ImportPath,FALSE)
+            ELSE
+              ShowForm(Interface);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      OPplusSetup@5157804 : Record 5157802;
+      Interface@5157805 : Record 5157805;
+      Text001@5157806 : TextConst 'DEU=Standard-CSV-Port %1 verwenden?;ENU=Use Default CSV Interface %1?';
+      InterfacePage@5157803 : Page 5157816;
+      InterfaceProc@5157807 : Codeunit 5157804;
+      FinanceTools@5157802 : Codeunit 5157802;
+      ImportPath@5157808 : Text[255];
+      Text002@5157809 : TextConst 'DEU=Keinen CSV-Port für den Bankimport gefunden.;ENU=No CSV Interface found for Bank Import.';
+      Show@5157810 : Boolean;
+
+    LOCAL PROCEDURE ShowForm@5157802(GenInterface@5157802 : Record 5157805);
+    BEGIN
+      GenInterface.RESET;
+      GenInterface.SETRANGE(BankImport,TRUE);
+      IF GenInterface.FINDFIRST THEN BEGIN;
+        CLEAR(InterfacePage);
+        InterfacePage.SETRECORD(GenInterface);
+        InterfacePage.SETTABLEVIEW(GenInterface);
+        InterfacePage.RUN;
+      END ELSE
+        MESSAGE(Text002);
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

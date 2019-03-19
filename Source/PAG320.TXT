@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00,NAVDACH11.00,OPP10.00;
   }
   PROPERTIES
   {
@@ -19,6 +19,9 @@
 
     OnOpenPage=BEGIN
                  VATStmtManagement.OpenStmtBatch(Rec);
+                 // gbedv TAX ------------------------------------------------- BEGIN
+                 SetupOPplus;
+                 // gbedv TAX ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -90,6 +93,11 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Sales VAT Adv. Notification" }
 
+    { 5157802;2;Field     ;
+                SourceExpr=Affiliation;
+                Visible=OPplusTaxEnabled;
+                Enabled=OPplusTaxEnabled }
+
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
 
@@ -109,6 +117,8 @@
     VAR
       ReportPrint@1000 : Codeunit 228;
       VATStmtManagement@1001 : Codeunit 340;
+      "+++OPplus+++"@5157805 : Integer;
+      OPplusTAXEnabled@5157804 : Boolean INDATASET;
 
     LOCAL PROCEDURE DataCaption@1() : Text[250];
     VAR
@@ -121,7 +131,30 @@
               EXIT(VATStmtTmpl.Name + ' ' + VATStmtTmpl.Description);
     END;
 
+    PROCEDURE "++++OPplus++++"@5157802();
     BEGIN
+    END;
+
+    PROCEDURE SetupOPplus@5157803();
+    VAR
+      OPPLicenseInfo@5157803 : Codeunit 5158000;
+    BEGIN
+      // gbedv TAX ------------------------------------------------- BEGIN
+      OPplusTAXEnabled := OPPLicenseInfo.IsAnalysis;
+      // gbedv TAX ------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      AFF  01.11.08   Affiliation VAT Statement
+                      - New Fields added
+      -----------------------------------------------------
+    }
     END.
   }
 }

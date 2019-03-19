@@ -1,0 +1,60 @@
+﻿OBJECT Query 5157821 Association CLE Remain. Amt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Restbetrag Debitorenposten Verband;
+               ENU=Cust. Ledg. Entry Remain. Amt. Association];
+  }
+  ELEMENTS
+  {
+    { 5157810; ;DataItem;                    ;
+               DataItemTable=Table21 }
+
+    { 5157809;1;Filter  ;                    ;
+               DataSource=Document Type }
+
+    { 5157808;1;Filter  ;IsOpen              ;
+               DataSource=Open }
+
+    { 5157807;1;Filter  ;                    ;
+               DataSource=Due Date }
+
+    { 5157806;1;Filter  ;                    ;
+               DataSource=Association No. }
+
+    { 5157805;1;Filter  ;                    ;
+               DataSource=Customer No. }
+
+    { 5157804;1;Filter  ;                    ;
+               DataSource=Customer Posting Group }
+
+    { 5157803;1;Column  ;                    ;
+               DataSource=Remaining Amt. (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EXT  11.05.17   Extended Application (Extension)
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

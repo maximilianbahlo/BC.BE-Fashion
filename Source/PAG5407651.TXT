@@ -1,0 +1,187 @@
+﻿OBJECT Page 5407651 Master Data Server
+{
+  OBJECT-PROPERTIES
+  {
+    Date=05.09.17;
+    Time=12:00:00;
+    Version List=FN,MDM4.0.7;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Stammdaten Server;
+               ENU=Master Data Server];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5407642;
+    SourceTableView=SORTING(is_local);
+    PageType=List;
+    RefreshOnActivate=Yes;
+    OnAfterGetRecord=BEGIN
+                       //BEDAV-GH 25.08.15..
+                       MasterDataServer_GTT := Rec;
+                       IsReachable_G := (MasterDataServer_GTT.FIND AND MasterDataServer_GTT.MARK);
+                       //..BEDAV-GH 25.08.15
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300012;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300013;1 ;Action    ;
+                      CaptionML=[DEU=Server Verfügbarkeit prüfen (Ping);
+                                 ENU=Check Server Availability];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=CheckRulesSyntax;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 //BEDAV-GH 25.08.15..
+                                 CheckServerAvailability(FALSE);
+                                 //..BEDAV-GH 25.08.15
+                               END;
+                                }
+      { 1117300014;1 ;Action    ;
+                      CaptionML=[DEU=Server Version anzeigen;
+                                 ENU=Show Server Version];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Server;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 MasterDataMgt_LC@1117300000 : Codeunit 5407620;
+                               BEGIN
+                                 //BEDAV-GH 26.08.15..
+                                 MESSAGE(MasterDataMgt_LC.GetSQLServerVersion(data_source));
+                                 //..BEDAV-GH 26.08.15
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 1117300003;2;Field  ;
+                CaptionML=[DEU=Name;
+                           ENU=Name];
+                SourceExpr=name;
+                Style=Favorable;
+                StyleExpr=IsReachable_G }
+
+    { 1117300004;2;Field  ;
+                CaptionML=[DEU=Produkt;
+                           ENU=Product];
+                SourceExpr=product;
+                Visible=FALSE }
+
+    { 1117300005;2;Field  ;
+                CaptionML=[DEU=Datenquelle;
+                           ENU=Data Source];
+                SourceExpr=data_source;
+                Visible=FALSE }
+
+    { 1117300002;2;Field  ;
+                CaptionML=[DEU=ID;
+                           ENU=ID];
+                SourceExpr=server_id;
+                Visible=FALSE }
+
+    { 1117300006;2;Field  ;
+                CaptionML=ENU=Is Linked;
+                SourceExpr=is_linked;
+                Visible=FALSE }
+
+    { 1117300007;2;Field  ;
+                CaptionML=ENU=Is Local Server Self;
+                SourceExpr=is_localserver;
+                Visible=FALSE }
+
+    { 1117300008;2;Field  ;
+                CaptionML=ENU=Is Other Local Instance;
+                SourceExpr=is_other_local_instance;
+                Visible=FALSE }
+
+    { 1117300009;2;Field  ;
+                CaptionML=[DEU=Lokal;
+                           ENU=Local];
+                SourceExpr=is_local }
+
+    { 1117300011;2;Field  ;
+                CaptionML=[DEU=Verteilte Transaktionen (DTC/RPC);
+                           ENU=DTC with RPC enabled];
+                SourceExpr="DTC with RPC enabled" }
+
+    { 1117300010;2;Field  ;
+                CaptionML=ENU=Last Modify Date;
+                SourceExpr=modify_date;
+                Visible=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      MasterDataServer_GTT@1117300000 : TEMPORARY Record 5407642;
+      IsReachable_G@1117300001 : Boolean;
+
+    PROCEDURE CheckServerAvailability@1117300000(HideMessage_P@1117300004 : Boolean);
+    VAR
+      MasterDataServer_LT@1117300000 : Record 5407642;
+      MasterDataMgt_LC@1117300002 : Codeunit 5407620;
+      HostName_L@1117300001 : Text;
+      IsReachable_L@1117300003 : Boolean;
+      Text001_L@1117300005 : TextConst 'DEU=Host "%1" ist%2 erreichbar.;ENU=Host "%1" is%2 reachable.';
+      Text002_L@1117300006 : TextConst 'DEU=" nicht";ENU=" not"';
+    BEGIN
+      //BEDAV-GH 25.08.15..
+      MasterDataServer_LT.COPY(Rec);
+      CurrPage.SETSELECTIONFILTER(MasterDataServer_LT);
+      IF NOT MasterDataServer_LT.ISEMPTY THEN BEGIN
+        MasterDataServer_LT.FINDSET;
+        REPEAT
+          HostName_L := MasterDataServer_LT.data_source;
+
+          IsReachable_L := FALSE;
+          IF MasterDataServer_LT.is_local THEN
+            IsReachable_L := TRUE
+          ELSE BEGIN
+            IF HostName_L = '' THEN
+              HostName_L := MasterDataServer_LT.name;
+            IF STRPOS(HostName_L,'\') > 1 THEN
+              HostName_L := COPYSTR(HostName_L,1,STRPOS(HostName_L,'\')-1);
+            IF HostName_L <> '' THEN BEGIN
+              IsReachable_L := MasterDataMgt_LC.IsRemoteServerReachable(HostName_L);
+      {
+              if not IsReachable_L then
+                if MasterDataMgt_LC.HostNameDNSLookup(HostName_L,1) then
+                  IsReachable_L := MasterDataMgt_LC.IsRemoteServerReachable(HostName_L);
+      }
+            END;
+          END;
+
+          IF NOT HideMessage_P THEN
+            IF IsReachable_L THEN
+              MESSAGE(Text001_L,HostName_L,'')
+            ELSE
+              MESSAGE(Text001_L,HostName_L,Text002_L);
+
+          MasterDataServer_GTT := MasterDataServer_LT;
+          IF MasterDataServer_GTT.INSERT THEN;
+          MasterDataServer_GTT.MARK(IsReachable_L);
+        UNTIL MasterDataServer_LT.NEXT = 0;
+        CurrPage.UPDATE;
+      END;
+      //..BEDAV-GH 25.08.15
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

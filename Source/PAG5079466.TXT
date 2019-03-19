@@ -1,0 +1,418 @@
+﻿OBJECT Page 5079466 IN PRICAT Line Archive
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.05.17;
+    Time=12:00:00;
+    Version List=FN10.04,EDI;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=IN PRICAT Zeilenarchiv;
+               ENU=IN PRICAT Line Archive];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    ModifyAllowed=No;
+    SourceTable=Table5079452;
+    SourceTableView=SORTING(Date Archived,Time Archived)
+                    ORDER(Descending);
+    PageType=List;
+    OnOpenPage=VAR
+                 Found_L@1117300000 : Boolean;
+               BEGIN
+                 Found_L := FINDFIRST;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 71501   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 71502   ;1   ;Action    ;
+                      CaptionML=[DEU=EANs;
+                                 ENU=EANs];
+                      RunObject=Page 5079221;
+                      RunPageLink=Item No.=FIELD("Item No. (internal)"),
+                                  Variant Code=FIELD("Variant Code (internal)");
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ListPage;
+                      PromotedCategory=Process }
+      { 72300   ;1   ;Action    ;
+                      CaptionML=[DEU=Artikel;
+                                 ENU=Item];
+                      RunObject=Page 5079203;
+                      RunPageLink=No.=FIELD("Item No. (internal)");
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Item;
+                      PromotedCategory=Process }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 71500;2  ;Field     ;
+                SourceExpr="Manual Archived" }
+
+    { 5079204;2;Field     ;
+                SourceExpr="Version No." }
+
+    { 1117300208;2;Field  ;
+                SourceExpr="Archived By" }
+
+    { 1117300206;2;Field  ;
+                SourceExpr="Date Archived" }
+
+    { 1117300204;2;Field  ;
+                SourceExpr="Time Archived" }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Error Text" }
+
+    { 5079205;2;Field     ;
+                SourceExpr="No Process" }
+
+    { 5079202;2;Field     ;
+                SourceExpr="EAN created" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="EAN Creation Date" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="EAN Creation Time" }
+
+    { 72304;2  ;Field     ;
+                SourceExpr="Vendor Item No." }
+
+    { 72303;2  ;Field     ;
+                SourceExpr="Vendor Item Description" }
+
+    { 72307;2  ;Field     ;
+                SourceExpr=Colour }
+
+    { 72305;2  ;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 72302;2  ;Field     ;
+                SourceExpr="Size 1" }
+
+    { 72301;2  ;Field     ;
+                SourceExpr="Size 2" }
+
+    { 72306;2  ;Field     ;
+                SourceExpr=EAN }
+
+    { 72314;2  ;Field     ;
+                SourceExpr="Brand/Division" }
+
+    { 72315;2  ;Field     ;
+                SourceExpr=Season }
+
+    { 72308;2  ;Field     ;
+                SourceExpr="EAN (internal)" }
+
+    { 72309;2  ;Field     ;
+                SourceExpr="Item No. (internal)" }
+
+    { 72310;2  ;Field     ;
+                SourceExpr="Variant Code (internal)" }
+
+    { 72311;2  ;Field     ;
+                SourceExpr="Catalog Price Purchase (int.)" }
+
+    { 72312;2  ;Field     ;
+                SourceExpr="Suggested Retail Price (int.)" }
+
+    { 72313;2  ;Field     ;
+                SourceExpr="Label Price (LCY) (internal)" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="New Vendor Item No." }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="EAN existing" }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="New internal EAN-Code";
+                Visible=False }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="Vendor No." }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="Vendor Item No. (internal)" }
+
+    { 1117300026;2;Field  ;
+                SourceExpr="Record Key" }
+
+    { 1117300028;2;Field  ;
+                SourceExpr="Catalog Document No." }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Message Function Code" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Document Date" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="GLN Vendor" }
+
+    { 1117300036;2;Field  ;
+                SourceExpr="Additional Partner ID Vendor" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="GLN Customer" }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Additional Partner ID Customer" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Product Group Type Code" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Product Group Code" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Product Group Text" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Position No." }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Action Request Code" }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Availability Advice Code" }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Customer Item No." }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Form-/Model Code" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Tariff No." }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Serial No." }
+
+    { 1117300074;2;Field  ;
+                SourceExpr="Origin Country Code" }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Starting Date Availability" }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Finish Date Availability" }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Catalog Price Purchase" }
+
+    { 1117300082;2;Field  ;
+                SourceExpr="Currency Code (Purch.)" }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Suggested Retail Price" }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="Currency Code (Sales)" }
+
+    { 1117300088;2;Field  ;
+                SourceExpr="Label Price (LCY)" }
+
+    { 1117300090;2;Field  ;
+                SourceExpr="Currency Code (Label)" }
+
+    { 1117300092;2;Field  ;
+                SourceExpr="Minimum Order Quantity" }
+
+    { 1117300094;2;Field  ;
+                SourceExpr="Maximum Order Quantity" }
+
+    { 1117300096;2;Field  ;
+                SourceExpr="Measuring Unit of Order Qty." }
+
+    { 1117300098;2;Field  ;
+                SourceExpr="No. of Consumer Units" }
+
+    { 1117300100;2;Field  ;
+                SourceExpr="Packing Type" }
+
+    { 1117300102;2;Field  ;
+                SourceExpr="EAN of Substitutes" }
+
+    { 1117300106;2;Field  ;
+                SourceExpr="Form-/Model Description" }
+
+    { 1117300108;2;Field  ;
+                SourceExpr="Product Group Code Vendor" }
+
+    { 1117300110;2;Field  ;
+                SourceExpr="Product Group Code Customer" }
+
+    { 1117300112;2;Field  ;
+                SourceExpr="Product Group Code DTB" }
+
+    { 1117300114;2;Field  ;
+                SourceExpr="Purchasing Dept. Code" }
+
+    { 1117300116;2;Field  ;
+                SourceExpr="PLU Text" }
+
+    { 1117300118;2;Field  ;
+                SourceExpr="First Possible Order Date" }
+
+    { 1117300120;2;Field  ;
+                SourceExpr="Last Possible Order Date" }
+
+    { 1117300122;2;Field  ;
+                SourceExpr="Earliest Delivery Date" }
+
+    { 1117300124;2;Field  ;
+                SourceExpr="Latest Delivery Date" }
+
+    { 1117300126;2;Field  ;
+                SourceExpr="Sales Campaign Code" }
+
+    { 1117300128;2;Field  ;
+                SourceExpr="Sales Campaign Price" }
+
+    { 1117300130;2;Field  ;
+                SourceExpr="First Validity Date (Cmp. Pr.)" }
+
+    { 1117300132;2;Field  ;
+                SourceExpr="Last Validity Date (Cmp. Pr.)" }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="Collection Code" }
+
+    { 1117300140;2;Field  ;
+                SourceExpr=Gender }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="Special Item" }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="Area Item" }
+
+    { 1117300146;2;Field  ;
+                SourceExpr=NOS }
+
+    { 1117300148;2;Field  ;
+                SourceExpr=Consignment }
+
+    { 1117300150;2;Field  ;
+                SourceExpr="Private Brand" }
+
+    { 1117300152;2;Field  ;
+                SourceExpr=Present }
+
+    { 1117300154;2;Field  ;
+                SourceExpr=Length }
+
+    { 1117300156;2;Field  ;
+                SourceExpr=Width }
+
+    { 1117300158;2;Field  ;
+                SourceExpr=Height }
+
+    { 1117300160;2;Field  ;
+                SourceExpr="Measuring Unit of Dimensions" }
+
+    { 1117300162;2;Field  ;
+                SourceExpr="Gross Weight" }
+
+    { 1117300164;2;Field  ;
+                SourceExpr="Net Weight" }
+
+    { 1117300166;2;Field  ;
+                SourceExpr="Measuring Unit of Weights" }
+
+    { 1117300168;2;Field  ;
+                SourceExpr="Handling Instruction Code" }
+
+    { 1117300170;2;Field  ;
+                SourceExpr="Handling Instruction Descr." }
+
+    { 1117300172;2;Field  ;
+                SourceExpr="Image No." }
+
+    { 1117300174;2;Field  ;
+                SourceExpr=Material }
+
+    { 1117300176;2;Field  ;
+                SourceExpr="Function" }
+
+    { 1117300178;2;Field  ;
+                SourceExpr="Care Instruction Code" }
+
+    { 1117300180;2;Field  ;
+                SourceExpr=Design }
+
+    { 1117300182;2;Field  ;
+                SourceExpr="Product Group Code BTE" }
+
+    { 1117300184;2;Field  ;
+                SourceExpr="GLN Manufacturer" }
+
+    { 1117300186;2;Field  ;
+                SourceExpr="Manufacturer Item No." }
+
+    { 1117300188;2;Field  ;
+                SourceExpr="Manufacturer Colour" }
+
+    { 1117300190;2;Field  ;
+                SourceExpr="Manufacturer Size" }
+
+    { 1117300192;2;Field  ;
+                SourceExpr="Manufacturer Purch. Price" }
+
+    { 1117300194;2;Field  ;
+                SourceExpr="Base Price Group" }
+
+    { 1117300196;2;Field  ;
+                SourceExpr="Base Price Group, Descr." }
+
+    { 1117300198;2;Field  ;
+                SourceExpr="Rounding rule" }
+
+    { 1117300200;2;Field  ;
+                SourceExpr=Area }
+
+    { 1117300202;2;Field  ;
+                SourceExpr=Responsibility }
+
+    { 1119402000;2;Field  ;
+                SourceExpr=VAT }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna BL 10.05.2017 : "No Process" eingefügt (#820)
+    }
+    END.
+  }
+}
+

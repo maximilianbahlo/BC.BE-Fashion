@@ -1,0 +1,592 @@
+﻿OBJECT Page 5079336 Prod. BOM Colour Matrix
+{
+  OBJECT-PROPERTIES
+  {
+    Date=08.11.15;
+    Time=12:00:00;
+    Version List=FN8.02;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Modellstückliste Farbmatrix;
+               ENU=Prod. BOM Colour Matrix];
+    InsertAllowed=No;
+    DeleteAllowed=No;
+    SourceTable=Table99000772;
+    SourceTableView=SORTING(Type,No.)
+                    WHERE(Type=CONST(Item));
+    PageType=Worksheet;
+    OnOpenPage=BEGIN
+                 IF ProdBomHeader_GT."No." <> '' THEN BEGIN
+                   FILTERGROUP(10);
+                   SETRANGE("Production BOM No.",ProdBomHeader_GT."No.");
+                   SETRANGE("Base BOM",TRUE);
+                   FILTERGROUP(0);
+                   MATRIX_SetColumns(MATRIX_SetWanted::Initial);
+                 END;
+               END;
+
+    OnAfterGetRecord=VAR
+                       MATRIX_CurrentColumnOrdinal_L@50000 : Integer;
+                     BEGIN
+                       ProdBomHeader_GT.CALCFIELDS("Model Description");
+                       CurrPage.ItemPicturePart.PAGE.SetItemFilter(ProdBomHeader_GT."Model No.");
+
+                       FOR MATRIX_CurrentColumnOrdinal_L := 1 TO MATRIX_ColCount DO
+                         MATRIX_OnAfterGetRecord(MATRIX_CurrentColumnOrdinal_L);
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079229 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079228 ;1   ;Action    ;
+                      CaptionML=[DEU=Vorheriger Satz;
+                                 ENU=Previous Set];
+                      ToolTipML=ENU=Previous Set;
+                      Promoted=Yes;
+                      Enabled=Prev_Enabled_G;
+                      PromotedIsBig=Yes;
+                      Image=PreviousSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_SetColumns(MATRIX_SetWanted::Previous);
+                               END;
+                                }
+      { 5079227 ;1   ;Action    ;
+                      CaptionML=[DEU=Vorherige Spalte;
+                                 ENU=Previous Column];
+                      Promoted=Yes;
+                      Enabled=Prev_Enabled_G;
+                      PromotedIsBig=Yes;
+                      Image=PreviousRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_SetColumns(MATRIX_SetWanted::PreviousColumn);
+                               END;
+                                }
+      { 5079226 ;1   ;Action    ;
+                      CaptionML=[DEU=Nächste Spalte;
+                                 ENU=Next Column];
+                      Promoted=Yes;
+                      Enabled=Next_Enabled_G;
+                      PromotedIsBig=Yes;
+                      Image=NextRecord;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_SetColumns(MATRIX_SetWanted::NextColumn);
+                               END;
+                                }
+      { 5079225 ;1   ;Action    ;
+                      CaptionML=[DEU=Nächster Satz;
+                                 ENU=Next Set];
+                      ToolTipML=ENU=Next Set;
+                      Promoted=Yes;
+                      Enabled=Next_Enabled_G;
+                      PromotedIsBig=Yes;
+                      Image=NextSet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 MATRIX_SetColumns(MATRIX_SetWanted::Next);
+                               END;
+                                }
+      { 5079232 ;1   ;Action    ;
+                      CaptionML=[DEU=Initialisieren (wenn nur eine Farbe pro Material);
+                                 ENU=Initialize (if only one colour for ingredient)];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Insert;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 ProductionBOMMgt_LC@5079200 : Codeunit 5138650;
+                               BEGIN
+                                 IF ProdBomHeader_GT.Status = ProdBomHeader_GT.Status::Certified THEN
+                                   ERROR(Text001,ProdBomHeader_GT."No.");
+                                 ProductionBOMMgt_LC.InitializeColour(ProdBomHeader_GT,Rec);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079224;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079223;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079222;2;Field     ;
+                CaptionML=[DEU=Stücklistennr.;
+                           ENU=" BOM No."];
+                SourceExpr=ProdBomHeader_GT."No.";
+                Editable=FALSE }
+
+    { 5079221;2;Field     ;
+                CaptionML=[DEU=Modell Nr.;
+                           ENU=Modell No.];
+                SourceExpr=ProdBomHeader_GT."Model No.";
+                Editable=FALSE }
+
+    { 5079230;2;Field     ;
+                CaptionML=[DEU=Modell Nr. 2;
+                           ENU=Modell No.];
+                SourceExpr=ProdBomHeader_GT."Model No. 2";
+                Editable=FALSE }
+
+    { 5079220;2;Field     ;
+                CaptionML=[DEU=Artikel Beschreibung;
+                           ENU=Item Description];
+                SourceExpr=ProdBomHeader_GT.Description;
+                Editable=FALSE }
+
+    { 5079219;1;Group     ;
+                GroupType=Repeater;
+                FreezeColumnID=Unit of Measure Code }
+
+    { 5079218;2;Field     ;
+                SourceExpr="No.";
+                Editable=FALSE }
+
+    { 5079231;2;Field     ;
+                SourceExpr="No. 2";
+                Editable=false }
+
+    { 5079217;2;Field     ;
+                SourceExpr=Description;
+                Editable=FALSE }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Unit of Measure Code";
+                Editable=FALSE }
+
+    { 5079215;2;Field     ;
+                Name=Column1;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[1][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[1];
+                Visible=MATRIX_CellEditable1;
+                Editable=MATRIX_CellEditable1;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(1);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(1);
+                         END;
+                          }
+
+    { 5079214;2;Field     ;
+                Name=Column2;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[2][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[2];
+                Visible=MATRIX_CellEditable2;
+                Editable=MATRIX_CellEditable2;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(2);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(2);
+                         END;
+                          }
+
+    { 5079213;2;Field     ;
+                Name=Column3;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[3][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[3];
+                Visible=MATRIX_CellEditable3;
+                Editable=MATRIX_CellEditable3;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(3);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(3);
+                         END;
+                          }
+
+    { 5079212;2;Field     ;
+                Name=Column4;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[4][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[4];
+                Visible=MATRIX_CellEditable4;
+                Editable=MATRIX_CellEditable4;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(4);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(4);
+                         END;
+                          }
+
+    { 5079211;2;Field     ;
+                Name=Column5;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[5][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[5];
+                Visible=MATRIX_CellEditable5;
+                Editable=MATRIX_CellEditable5;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(5);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(5);
+                         END;
+                          }
+
+    { 5079210;2;Field     ;
+                Name=Column6;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[6][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[6];
+                Visible=MATRIX_CellEditable6;
+                Editable=MATRIX_CellEditable6;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(6);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(6);
+                         END;
+                          }
+
+    { 5079209;2;Field     ;
+                Name=Column7;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[7][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[7];
+                Visible=MATRIX_CellEditable7;
+                Editable=MATRIX_CellEditable7;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(7);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(7);
+                         END;
+                          }
+
+    { 5079208;2;Field     ;
+                Name=Column8;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[8][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[8];
+                Visible=MATRIX_CellEditable8;
+                Editable=MATRIX_CellEditable8;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(8);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(8);
+                         END;
+                          }
+
+    { 5079207;2;Field     ;
+                Name=Column9;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[9][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[9];
+                Visible=MATRIX_CellEditable9;
+                Editable=MATRIX_CellEditable9;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(9);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(9);
+                         END;
+                          }
+
+    { 5079206;2;Field     ;
+                Name=Column10;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[10][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[10];
+                Visible=MATRIX_CellEditable10;
+                Editable=MATRIX_CellEditable10;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(10);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(10);
+                         END;
+                          }
+
+    { 5079205;2;Field     ;
+                Name=Column11;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[11][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[11];
+                Visible=MATRIX_CellEditable11;
+                Editable=MATRIX_CellEditable11;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(11);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(11);
+                         END;
+                          }
+
+    { 5079204;2;Field     ;
+                Name=Column12;
+                BlankZero=Yes;
+                SourceExpr=MATRIX_CellData[12][1];
+                CaptionClass='3,' + MATRIX_ColumnCaption[12];
+                Visible=MATRIX_CellEditable12;
+                Editable=MATRIX_CellEditable12;
+                OnValidate=BEGIN
+                             MATRIX_OnValidate(12);
+                           END;
+
+                OnLookup=BEGIN
+                           MATRIX_OnLookUp(12);
+                         END;
+                          }
+
+    { 5079203;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5079202;1;Part      ;
+                Name=ItemPicturePart;
+                SubPageView=SORTING(No.);
+                PagePartID=Page5232583;
+                PartType=Page }
+
+    { 5079201;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5079200;1;Part      ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      ProdBOMMgt_GC@5079225 : Codeunit 5138650;
+      ProdBomHeader_GT@5079224 : Record 99000771;
+      IngredientColour_G@5079223 : Code[35];
+      xColour_G@5079222 : Code[35];
+      MATRIX_SetWanted@5079221 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn';
+      MATRIX_ColumnCaption@5079220 : ARRAY [12] OF Text[80];
+      MATRIX_CellData@5079219 : ARRAY [12,2] OF Code[35];
+      MATRIX_FirstCode@5079218 : Code[35];
+      MATRIX_LastCode@5079217 : Code[35];
+      MATRIX_LeftCode@5079216 : Code[35];
+      MATRIX_RightCode@5079215 : Code[35];
+      MATRIX_ColCount@5079214 : Integer;
+      Prev_Enabled_G@5079213 : Boolean;
+      Next_Enabled_G@5079212 : Boolean;
+      MATRIX_CellEditable1@5079211 : Boolean;
+      MATRIX_CellEditable2@5079210 : Boolean;
+      MATRIX_CellEditable3@5079209 : Boolean;
+      MATRIX_CellEditable4@5079208 : Boolean;
+      MATRIX_CellEditable5@5079207 : Boolean;
+      MATRIX_CellEditable6@5079206 : Boolean;
+      MATRIX_CellEditable7@5079205 : Boolean;
+      MATRIX_CellEditable8@5079204 : Boolean;
+      MATRIX_CellEditable9@5079203 : Boolean;
+      MATRIX_CellEditable10@5079202 : Boolean;
+      MATRIX_CellEditable11@5079201 : Boolean;
+      MATRIX_CellEditable12@5079200 : Boolean;
+      Text001@5079226 : TextConst 'DEU=Stückliste %1 mit Status zertifiziert kann nicht geändert werden;ENU=BOM %1 has status certified and can not  be changed.';
+
+    PROCEDURE SetProdBom@1117300000(VAR ProdHeader_PT@1117300000 : Record 99000771);
+    BEGIN
+      ProdBomHeader_GT := ProdHeader_PT;
+    END;
+
+    LOCAL PROCEDURE MATRIX_OnValidate@50000(ColumnID_P@1000 : Integer);
+    BEGIN
+      IF ColumnID_P > MATRIX_ColCount THEN BEGIN
+        MATRIX_CellData[ColumnID_P][1] := '';
+        EXIT;
+      END;
+      ProdBomHeader_GT.TESTFIELD("Model No.");
+      xColour_G := MATRIX_CellData[ColumnID_P][1];
+      ProdBOMMgt_GC.MatrixColourInsertColour(Rec,MATRIX_CellData[ColumnID_P][1],ProdBomHeader_GT."Model No.",MATRIX_CellData[ColumnID_P][2],xColour_G);
+    END;
+
+    LOCAL PROCEDURE MATRIX_OnLookUp@3(ColumnID_P@1000 : Integer);
+    VAR
+      ColoursAssigned_LT@50001 : Record 5079216;
+    BEGIN
+      IF ColumnID_P > MATRIX_ColCount THEN
+        EXIT;
+      xColour_G := MATRIX_CellData[ColumnID_P][1];
+      ColoursAssigned_LT.RESET;
+      ColoursAssigned_LT.SETRANGE("Item No.","No.");
+      IF PAGE.RUNMODAL(0,ColoursAssigned_LT) = ACTION::LookupOK THEN BEGIN
+        MATRIX_CellData[ColumnID_P][1] := ColoursAssigned_LT."Colour Code";
+        ProdBOMMgt_GC.MatrixColourInsertColour(Rec,MATRIX_CellData[ColumnID_P][1],ProdBomHeader_GT."Model No.",MATRIX_CellData[ColumnID_P][2],xColour_G);
+      END;
+    END;
+
+    LOCAL PROCEDURE MATRIX_OnAfterGetRecord@4(ColumnID_P@1000 : Integer);
+    VAR
+      ProdBOMCol_LT@50000 : Record 5138662;
+    BEGIN
+      IF ColumnID_P > MATRIX_ColCount THEN
+        EXIT;
+      MATRIX_CellData[ColumnID_P][1] := '';
+
+      ProdBOMCol_LT.RESET;
+      ProdBOMCol_LT.SETRANGE("Production BOM No."     ,"Production BOM No.");
+      ProdBOMCol_LT.SETRANGE("Prod. BOM Line No. Base","Line No.");
+      ProdBOMCol_LT.SETRANGE("Model Colour"           ,MATRIX_CellData[ColumnID_P][2]);
+      IF ProdBOMCol_LT.FINDFIRST THEN
+        MATRIX_CellData[ColumnID_P][1] := ProdBOMCol_LT."Ingredient Colour";
+    END;
+
+    LOCAL PROCEDURE MATRIX_SetColumns@6(SetWanted_P@1002 : 'Initial,Previous,Same,Next,PreviousColumn,NextColumn');
+    VAR
+      MATRIX_Rec_LT@50000 : Record 5079216;
+      i@50001 : Integer;
+    BEGIN
+      IF ProdBomHeader_GT."Model No." = '' THEN
+        EXIT;
+      FOR i := 1 TO ARRAYLEN(MATRIX_ColumnCaption) DO
+        MATRIX_SetCellEditable(i,FALSE);
+      i := 0;
+      CLEAR(MATRIX_ColumnCaption);
+      CLEAR(MATRIX_CellData);
+      MATRIX_Rec_LT.SETRANGE("Item No.",ProdBomHeader_GT."Model No.");
+      CASE SetWanted_P OF
+        SetWanted_P::Initial :
+          BEGIN
+            MATRIX_FirstCode := '';
+            MATRIX_LastCode  := '';
+            IF MATRIX_Rec_LT.FINDSET THEN BEGIN
+              MATRIX_FirstCode := MATRIX_Rec_LT."Colour Code";
+              MATRIX_LeftCode  := MATRIX_Rec_LT."Colour Code";
+              REPEAT
+                IF (i+1) <= ARRAYLEN(MATRIX_ColumnCaption) THEN BEGIN
+                  MATRIX_SetCell(i,MATRIX_Rec_LT."Colour Code",MATRIX_Rec_LT."Colour Description");
+                  IF i = ARRAYLEN(MATRIX_ColumnCaption) THEN
+                    MATRIX_RightCode := MATRIX_Rec_LT."Colour Code";
+                END;
+              UNTIL MATRIX_Rec_LT.NEXT=0;
+              MATRIX_LastCode := MATRIX_Rec_LT."Colour Code";
+              IF MATRIX_RightCode = '' THEN
+                MATRIX_RightCode := MATRIX_LastCode;
+
+            END;
+          END;
+        SetWanted_P::Previous :
+          BEGIN
+            MATRIX_Rec_LT.GET(ProdBomHeader_GT."Model No.",MATRIX_LeftCode);
+            IF MATRIX_Rec_LT.NEXT(-ARRAYLEN(MATRIX_ColumnCaption)-1) = 0 THEN
+              MATRIX_Rec_LT.FINDFIRST;
+            MATRIX_LeftCode := MATRIX_Rec_LT."Colour Code";
+            IF MATRIX_Rec_LT.NEXT(ARRAYLEN(MATRIX_ColumnCaption)-1) = 0 THEN
+              MATRIX_Rec_LT.FINDLAST;
+            MATRIX_RightCode := MATRIX_Rec_LT."Colour Code";
+            MATRIX_Rec_LT.SETRANGE("Colour Code",MATRIX_LeftCode,MATRIX_RightCode);
+            IF MATRIX_Rec_LT.FINDSET THEN REPEAT
+              MATRIX_SetCell(i,MATRIX_Rec_LT."Colour Code",MATRIX_Rec_LT."Colour Description");
+            UNTIL MATRIX_Rec_LT.NEXT=0;
+          END;
+        SetWanted_P::PreviousColumn :
+          BEGIN
+            MATRIX_Rec_LT.GET(ProdBomHeader_GT."Model No.",MATRIX_LeftCode);
+            IF MATRIX_Rec_LT.NEXT(-1) = 0 THEN
+              MATRIX_Rec_LT.FINDFIRST;
+            MATRIX_LeftCode := MATRIX_Rec_LT."Colour Code";
+            IF MATRIX_Rec_LT.NEXT(ARRAYLEN(MATRIX_ColumnCaption)-1) = 0 THEN
+              MATRIX_Rec_LT.FINDLAST;
+            MATRIX_RightCode := MATRIX_Rec_LT."Colour Code";
+            MATRIX_Rec_LT.SETRANGE("Colour Code",MATRIX_LeftCode,MATRIX_RightCode);
+            IF MATRIX_Rec_LT.FINDSET THEN REPEAT
+              MATRIX_SetCell(i,MATRIX_Rec_LT."Colour Code",MATRIX_Rec_LT."Colour Description");
+            UNTIL MATRIX_Rec_LT.NEXT=0;
+          END;
+        SetWanted_P::Next :
+          BEGIN
+            MATRIX_Rec_LT.GET(ProdBomHeader_GT."Model No.",MATRIX_LeftCode);
+            IF MATRIX_Rec_LT.NEXT(ARRAYLEN(MATRIX_ColumnCaption)+1) = 0 THEN
+              MATRIX_Rec_LT.FINDFIRST;
+            MATRIX_LeftCode := MATRIX_Rec_LT."Colour Code";
+            IF MATRIX_Rec_LT.NEXT(ARRAYLEN(MATRIX_ColumnCaption)-1) = 0 THEN
+              MATRIX_Rec_LT.FINDLAST;
+            MATRIX_RightCode := MATRIX_Rec_LT."Colour Code";
+            MATRIX_Rec_LT.SETRANGE("Colour Code",MATRIX_LeftCode,MATRIX_RightCode);
+            IF MATRIX_Rec_LT.FINDSET THEN REPEAT
+              MATRIX_SetCell(i,MATRIX_Rec_LT."Colour Code",MATRIX_Rec_LT."Colour Description");
+            UNTIL MATRIX_Rec_LT.NEXT=0;
+          END;
+        SetWanted_P::NextColumn :
+          BEGIN
+            MATRIX_Rec_LT.GET(ProdBomHeader_GT."Model No.",MATRIX_LeftCode);
+            IF MATRIX_Rec_LT.NEXT = 0 THEN
+              MATRIX_Rec_LT.FINDFIRST;
+            MATRIX_LeftCode := MATRIX_Rec_LT."Colour Code";
+            IF MATRIX_Rec_LT.NEXT(ARRAYLEN(MATRIX_ColumnCaption)-1) = 0 THEN
+              MATRIX_Rec_LT.FINDLAST;
+            MATRIX_RightCode := MATRIX_Rec_LT."Colour Code";
+            MATRIX_Rec_LT.SETRANGE("Colour Code",MATRIX_LeftCode,MATRIX_RightCode);
+            IF MATRIX_Rec_LT.FINDSET THEN REPEAT
+              MATRIX_SetCell(i,MATRIX_Rec_LT."Colour Code",MATRIX_Rec_LT."Colour Description");
+            UNTIL MATRIX_Rec_LT.NEXT=0;
+          END;
+      END;
+
+      MATRIX_Rec_LT.SETRANGE("Item No.",ProdBomHeader_GT."Model No.");
+      MATRIX_Rec_LT.SETRANGE("Colour Code",MATRIX_LeftCode,MATRIX_RightCode);
+      MATRIX_ColCount := MATRIX_Rec_LT.COUNT;
+      Prev_Enabled_G  := MATRIX_FirstCode <> MATRIX_LeftCode;
+      Next_Enabled_G  := MATRIX_LastCode  <> MATRIX_RightCode;
+      CurrPage.UPDATE(FALSE);
+    END;
+
+    PROCEDURE MATRIX_SetCell@50008(VAR i_P@50000 : Integer;ColourCode_P@50001 : Code[35];ColourText_P@50002 : Text);
+    BEGIN
+      // BEDAV USC 04.11.15 ColourCode_P Code10=>Code35
+      i_P += 1;
+      MATRIX_SetCellEditable(i_P,TRUE);
+      MATRIX_CellData[i_P][2]   := ColourCode_P;
+      MATRIX_ColumnCaption[i_P] := ColourCode_P + '  ' + ColourText_P;
+      IF MATRIX_ColumnCaption[i_P] = '' THEN
+        MATRIX_ColumnCaption[i_P] := ' ';
+    END;
+
+    LOCAL PROCEDURE MATRIX_SetCellEditable@50024(ColumnID_P@50000 : Integer;NewEditable_P@50001 : Boolean);
+    BEGIN
+      CASE ColumnID_P OF
+        1  : MATRIX_CellEditable1  := NewEditable_P;
+        2  : MATRIX_CellEditable2  := NewEditable_P;
+        3  : MATRIX_CellEditable3  := NewEditable_P;
+        4  : MATRIX_CellEditable4  := NewEditable_P;
+        5  : MATRIX_CellEditable5  := NewEditable_P;
+        6  : MATRIX_CellEditable6  := NewEditable_P;
+        7  : MATRIX_CellEditable7  := NewEditable_P;
+        8  : MATRIX_CellEditable8  := NewEditable_P;
+        9  : MATRIX_CellEditable9  := NewEditable_P;
+        10 : MATRIX_CellEditable10 := NewEditable_P;
+        11 : MATRIX_CellEditable11 := NewEditable_P;
+        12 : MATRIX_CellEditable12 := NewEditable_P;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV LT 24.03.15 Modelno.2
+      BEDAV LT 24.03.15 Fkt. Initialisieren (wenn nur eine Farbe pro Material)
+      BEDAV USC 04.11.15 Anpassung an neues Farbdatenmodell (xColour_G, IngredientColour_G, MATRIX_CellData, ... Code10 => Code35)
+    }
+    END.
+  }
+}
+

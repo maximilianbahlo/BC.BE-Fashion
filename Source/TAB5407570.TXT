@@ -1,0 +1,301 @@
+﻿OBJECT Table 5407570 HTTP Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.09.17;
+    Time=12:00:00;
+    Version List=FN10.05,BC;
+  }
+  PROPERTIES
+  {
+    OnRename=VAR
+               Text001_L@50000 : TextConst 'DEU=Umbenennen ist nicht erlaubt.;ENU=Renaming is not allowed.';
+             BEGIN
+               ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=HTTP Einrichtung;
+               ENU=HTTP Setup];
+    LookupPageID=Page5407604;
+    DrillDownPageID=Page5407604;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Code                ;Code20        ;TableRelation="Webshop Channel";
+                                                   OnValidate=BEGIN
+                                                                IF CALCFIELDS("Webchannel Description") THEN ;
+                                                              END;
+
+                                                   CaptionML=[DEU=Code;
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
+    { 10  ;   ;HTTP-Request Password;Text30       ;CaptionML=[DEU=HTTP-Request Passwort;
+                                                              ENU=HTTP-Request Password] }
+    { 11  ;   ;HTTP-Request Url    ;Text250       ;CaptionML=[DEU=HTTP-Request Url;
+                                                              ENU=HTTP-Request Url] }
+    { 12  ;   ;HTTP-Request User   ;Text30        ;CaptionML=[DEU=HTTP-Request Benutzer;
+                                                              ENU=HTTP-Request User] }
+    { 13  ;   ;HTTP-Request BasicAuth;Boolean     ;CaptionML=[DEU=HTTP-Request BasicAuth;
+                                                              ENU=HTTP-Request BasicAuth] }
+    { 14  ;   ;HTTP-Request Module ;Text30        ;InitValue=DynamicsGate;
+                                                   CaptionML=[DEU=HTTP-Request Modul;
+                                                              ENU=HTTP-Request Module] }
+    { 15  ;   ;Response Filename   ;Text250       ;CaptionML=[DEU=Antwort-Dateiname;
+                                                              ENU=Response Filename] }
+    { 1000;   ;Send HTTP-Requests  ;Boolean       ;CaptionML=[DEU=HTTP-Requests senden;
+                                                              ENU=Send HTTP-Requests];
+                                                   Editable=Yes }
+    { 1002;   ;COMMIT Befor Send   ;Boolean       ;CaptionML=[DEU=COMMIT vorm Senden;
+                                                              ENU=COMMIT Befor Send] }
+    { 1003;   ;Sleep Time between requests;Integer;CaptionML=[DEU=Pause zwischen Requests (ms);
+                                                              ENU=Sleep Time between requests (ms)];
+                                                   BlankZero=Yes }
+    { 1004;   ;Max No.of http request channel;Integer;
+                                                   CaptionML=ENU=Max No. of http request per channel }
+    { 1005;   ;Webchannel Description;Text50      ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("Webshop Channel".Description WHERE (Code=FIELD(Code)));
+                                                   CaptionML=[DEU=Webshopkanal Beschreibung;
+                                                              ENU=Webshop Channel Description] }
+    { 70900;  ;Update Item Command ;Text50        ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Artikelaktualisierung;
+                                                              ENU=Update Item Command] }
+    { 70901;  ;Update Item Command LU;Text250     ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Item Command)));
+                                                   CaptionML=[DEU=Artikelaktualisierung;
+                                                              ENU=Update Item Command];
+                                                   Editable=No }
+    { 70902;  ;Update Stock Command;Text50        ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Bestandsaktualisierung;
+                                                              ENU=Update Stock Command] }
+    { 70903;  ;Update Stock Command LU;Text250    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Stock Command)));
+                                                   CaptionML=[DEU=Bestandsaktualisierung;
+                                                              ENU=Update Stock Command];
+                                                   Editable=No }
+    { 70904;  ;Update Price Command;Text50        ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Preissaktualisierung;
+                                                              ENU=Update Price Command] }
+    { 70905;  ;Update Price Command LU;Text250    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Price Command)));
+                                                   CaptionML=[DEU=Preisaktualisierung;
+                                                              ENU=Update Price Command LU];
+                                                   Editable=No }
+    { 70906;  ;Update Dyn.Attribute Command;Text50;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Attributaktualisierung;
+                                                              ENU=Update Dyn.Attribute Command] }
+    { 70907;  ;Update DynAttribute Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Dyn.Attribute Command)));
+                                                   CaptionML=[DEU=Attributaktualisierung;
+                                                              ENU=Update DynAttribute Command LU];
+                                                   Editable=No }
+    { 70908;  ;Update Brand Command;Text50        ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Markenaktualisierung;
+                                                              ENU=Update Brand Command] }
+    { 70909;  ;Update Brand Command LU;Text250    ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Brand Command)));
+                                                   CaptionML=[DEU=Markenaktualisierung;
+                                                              ENU=Update Brand Command LU];
+                                                   Editable=No }
+    { 70910;  ;Update Store Category Command;Text50;
+                                                   TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Storekategorienaktualisierung;
+                                                              ENU=Update Store Category Command] }
+    { 70911;  ;Update Store Cat. Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Store Category Command)));
+                                                   CaptionML=[DEU=Storekategorienaktualisierung;
+                                                              ENU=Update Store Cat. Command LU];
+                                                   Editable=No }
+    { 70912;  ;Update Contact Command;Text50      ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Kontaktaktualisierung;
+                                                              ENU=Update Contact Command] }
+    { 70913;  ;Update Contact Command LU;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Contact Command)));
+                                                   CaptionML=[DEU=Kontaktaktualisierung;
+                                                              ENU=Update Contact Command LU];
+                                                   Editable=No }
+    { 70914;  ;Update Sale Cancel Command;Text50  ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Auftragsstornozeilenaktualisierung;
+                                                              ENU=Update Sale Cancel Command] }
+    { 70915;  ;Update Sale Cancel Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Sale Cancel Command)));
+                                                   CaptionML=[DEU=Auftragsstornozeilenaktualisierung;
+                                                              ENU=Update Sale Cancel Command LU];
+                                                   Editable=No }
+    { 70916;  ;Update Sale Cancel Res.Command;Text50;
+                                                   TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Auftragszeilenaktualisierung;
+                                                              ENU=Update Sale Cancel Res.Command] }
+    { 70917;  ;Update Sale Canc.ResCommand LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Sale Cancel Res.Command)));
+                                                   CaptionML=[DEU=Auftragszeilenaktualisierung;
+                                                              ENU=Update Sale Canc.ResCommand LU];
+                                                   Editable=No }
+    { 70918;  ;Update Sale Shipped Command;Text50 ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Auftragslieferungaktualisierung;
+                                                              ENU=Update Sale Shipped Command] }
+    { 70919;  ;Update Sale Shipped Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Sale Shipped Command)));
+                                                   CaptionML=[DEU=Auftragslieferungaktualisierung;
+                                                              ENU=Update Sale Shipped Command LU];
+                                                   Editable=No }
+    { 70920;  ;Update Sale Return Command;Text50  ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Auftragsreklamationaktualisierung;
+                                                              ENU=Update Sale Return Command] }
+    { 70921;  ;Update Sale Return Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Sale Return Command)));
+                                                   CaptionML=[DEU=Auftragsreklamationaktualisierung;
+                                                              ENU=Update Sale Return Command LU];
+                                                   Editable=No }
+    { 70922;  ;Update Voucher Command;Text50      ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Gutscheinaktualisierung;
+                                                              ENU=Update Voucher Command] }
+    { 70923;  ;Update Voucher Command LU;Text250  ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Voucher Command)));
+                                                   CaptionML=[DEU=Gutscheinaktualisierung;
+                                                              ENU=Update Voucher Command LU];
+                                                   Editable=No }
+    { 70924;  ;Update Discount Reason Command;Text50;
+                                                   TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Rabattaktualisierung;
+                                                              ENU=Update Discount Reason Command] }
+    { 70925;  ;Update Disc. Reason Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Discount Reason Command)));
+                                                   CaptionML=[DEU=Rabattaktualisierung;
+                                                              ENU=Update Disc. Reason Command LU];
+                                                   Editable=No }
+    { 70926;  ;Update CreditMemo Post Command;Text50;
+                                                   TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Gutschriftsbuchungaktualisierung;
+                                                              ENU=Update CreditMemo Post Command] }
+    { 70927;  ;Update Cred.MemoPostCommand LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update CreditMemo Post Command)));
+                                                   CaptionML=[DEU=Gutschriftsbuchungaktualisierung;
+                                                              ENU=Update Cred.MemoPostCommand LU];
+                                                   Editable=No }
+    { 70928;  ;Activate Item Request;Boolean      ;CaptionML=[DEU=Aktivere Artikelrequest;
+                                                              ENU=Activate Item Request] }
+    { 70929;  ;Activate Stock Request;Boolean     ;CaptionML=[DEU=Aktivere Bestandsrequest;
+                                                              ENU=Activate Stock Request] }
+    { 70930;  ;Activate Price Request;Boolean     ;CaptionML=[DEU=Aktivere Preisrequest;
+                                                              ENU=Activate Price Request] }
+    { 70931;  ;Activate Dyn.Attribute Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Attributrequest;
+                                                              ENU=Activate Dyn.Attribute Request] }
+    { 70932;  ;Activate Brand Request;Boolean     ;CaptionML=[DEU=Aktivere Markenrequest;
+                                                              ENU=Activate Brand Request] }
+    { 70933;  ;Activate StoreCategory Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Storekategorienrequest;
+                                                              ENU=Activate StoreCategory Request] }
+    { 70934;  ;Activate Contact Request;Boolean   ;CaptionML=[DEU=Aktivere Kontaktrequest;
+                                                              ENU=Activate Contact Request] }
+    { 70935;  ;Activate Sales Cancel Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Auftragsstornozeilenrequest;
+                                                              ENU=Activate Sales Cancel Request] }
+    { 70936;  ;Activate SaleCancReset Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Auftragszeilenrequest;
+                                                              ENU=Activate SaleCancReset Request] }
+    { 70937;  ;Activate Sale Shipped Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Auftragslieferungrequest;
+                                                              ENU=Activate Sale Shipped Request] }
+    { 70938;  ;Activate Sale Return Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Auftragsreklamationrequest;
+                                                              ENU=Activate Sale Return Request] }
+    { 70939;  ;Activate Voucher Request;Boolean   ;CaptionML=[DEU=Aktivere Gutscheinrequest;
+                                                              ENU=Activate Voucher Request] }
+    { 70940;  ;Activate Disc.Reason Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Rabattrequest;
+                                                              ENU=Activate Disc.Reason Request] }
+    { 70941;  ;Activate Credit Memo Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Gutschriftsbuchungsrequest;
+                                                              ENU=Activate Credit Memo Request] }
+    { 70942;  ;Send Request by EasyLog Import;Boolean;
+                                                   CaptionML=[DEU=Sende Request bei Import Easy Log;
+                                                              ENU=Send Request by EasyLog Import] }
+    { 70943;  ;Update Stock Doc. Command;Text50   ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Dokumentenbestandsaktualisierung;
+                                                              ENU=Update Stock Doc. Command] }
+    { 70944;  ;Update Stock Doc. Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Stock Doc. Command)));
+                                                   CaptionML=[DEU=Dokumentenbestandsaktualisierung;
+                                                              ENU=Update Stock Doc. Command LU];
+                                                   Editable=No }
+    { 70945;  ;Activate Stock Doc. Request;Boolean;CaptionML=[DEU=Aktivere Dokumentenbestandsrequest;
+                                                              ENU=Activate Stock Doc. Request] }
+    { 70946;  ;Update Freetext Attr. Command;Text50;
+                                                   TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Freitextattributaktualisierung;
+                                                              ENU=Update Freetext Attr. Command] }
+    { 70947;  ;Update FreetextAttr.Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Freetext Attr. Command)));
+                                                   CaptionML=[DEU=Freitextattributaktualisierung;
+                                                              ENU=Update FreetextAttr.Command LU];
+                                                   Editable=No }
+    { 70948;  ;Activate Freetext Attr.Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Freitextrequest;
+                                                              ENU=Activate Freetext Attr.Request] }
+    { 70949;  ;Update Web Doc Process Command;Text50;
+                                                   TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Webshopbeleg verarbeitet;
+                                                              ENU=Update Web Doc Process Command] }
+    { 70950;  ;Update Web Doc Process Com. LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Web Doc Process Command)));
+                                                   CaptionML=[DEU=Webshopbeleg verarbeitet;
+                                                              ENU=Update Web Doc Process Com. LU];
+                                                   Editable=No }
+    { 70951;  ;Activate Web Doc Process Req.;Boolean;
+                                                   CaptionML=[DEU=Aktivere Webshopbeleg verarbeitet;
+                                                              ENU=Activate Web Doc Process Req.] }
+    { 70952;  ;Update Location Command;Text50     ;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Lagerortaktualisierung;
+                                                              ENU=Update Location Command] }
+    { 70953;  ;Update Location Command LU;Text250 ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Location Command)));
+                                                   CaptionML=[DEU=Lagerortaktualisierung;
+                                                              ENU=Update Location Command LU];
+                                                   Editable=No }
+    { 70954;  ;Activate Location Request;Boolean  ;CaptionML=[DEU=Aktivere Lagerort Request;
+                                                              ENU=Activate Location Request] }
+    { 70955;  ;Update Sale Invoiced Command;Text50;TableRelation="HTTP Request Command".Request;
+                                                   CaptionML=[DEU=Auftragsrechnungaktualisierung;
+                                                              ENU=Update Sale Invoiced Command] }
+    { 70956;  ;Update SaleInvoiced Command LU;Text250;
+                                                   FieldClass=FlowField;
+                                                   CalcFormula=Lookup("HTTP Request Command"."Request Command" WHERE (Request=FIELD(Update Sale Invoiced Command)));
+                                                   CaptionML=[DEU=Auftragsrechnungaktualisierung;
+                                                              ENU=Update SaleInvoiced Command LU];
+                                                   Editable=No }
+    { 70957;  ;Activate Sale Invoiced Request;Boolean;
+                                                   CaptionML=[DEU=Aktivere Auftragsrechnungrequest;
+                                                              ENU=Activate Sale Invoiced Request] }
+  }
+  KEYS
+  {
+    {    ;Code                                    ;Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      BE.Commerce
+
+      beterna USC 03.07.17 Feld 70953 TableFilter korrigiert (#948)
+    }
+    END.
+  }
+}
+

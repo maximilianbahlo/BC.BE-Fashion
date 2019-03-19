@@ -1,0 +1,2703 @@
+﻿OBJECT Codeunit 5053284 POS Button Management
+{
+  OBJECT-PROPERTIES
+  {
+    Date=18.09.17;
+    Time=12:38:08;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@5079200 : TextConst 'DEU=Zahlung;ENU=Payment;ESP=Pago;FRA=Paiement;HUN=Fizetés;ITA=Pagamento;NLD=Betaling;DES=Zahlung;DEA=Zahlung';
+      Text002_G@5079201 : TextConst 'DEU=Bonende;ENU=Receipt;ESP=Finalización Tiquet;FRA=fin de réception;HUN=Nyugta végén;ITA=Fine Ricevuta;NLD=Ontvangst end;DES=Bonende;DEA=Bonende';
+      Text003_G@5079202 : TextConst 'DEU=Summe;ENU=Total;ESP=Suma;FRA=Somme;HUN=Összeg;ITA=Somma;NLD=Som;DES=Summe;DEA=Summe';
+      Text004_G@5079203 : TextConst 'DEU=Kassen;ENU=POS;ESP=Caja;FRA=Espèces;HUN=Készpénz;ITA=Contanti;NLD=Geld;DES=Kassen;DEA=Kassen';
+      Text005_G@5079204 : TextConst 'DEU=Start;ENU=Start;ESP=Inicio;FRA=Début;HUN=Kezdet;ITA=Inizio;NLD=Begin;DES=Start;DEA=Start';
+      Text006_G@5079205 : TextConst 'DEU=Bar;ENU=Cash;ESP=Efectivo;FRA=Liquide;HUN=készpénz;ITA=contante;NLD=geld;DES=Bar;DEA=Bar';
+      Text007_G@5079206 : TextConst 'DEU=Artikel;ENU=Item;ESP=Artículo;FRA=Article;HUN=Cikk;ITA=Articolo;NLD=Artikel;DES=Artikel;DEA=Artikel';
+      Text008_G@5079207 : TextConst 'DEU=Abschöpfung;ENU=Withdrawal;ESP=Retirada de dinero;FRA=Absorption;HUN=Abszorpció;ITA=Assorbimento;NLD=Absorptie;DES=Abschöpfung;DEA=Abschöpfung';
+      Text009_G@5079208 : TextConst 'DEU=Total;ENU=Total;ESP=Total;FRA=Totalement;HUN=Teljesen;ITA=Totalmente;NLD=Helemaal;DES=Total;DEA=Total';
+      Text010_G@5079209 : TextConst 'DEU=Bon;ENU=Receipt;ESP=tiquet;FRA=Réception;HUN=Nyugta;ITA=Ricevuta;NLD=Ontvangst;DES=Bon;DEA=Bon';
+      Text011_G@5079210 : TextConst 'DEU=Retoure;ENU=Return;ESP=Cambio/Devolución;FRA=Résultats;HUN=Visszatér;ITA=Restituisce;NLD=Opbrengst;DES=Retoure;DEA=Retoure';
+      Text012_G@5079213 : TextConst 'DEU=Funktionen;ENU=Functions;ESP=Funciones;FRA=Caractéristiques;HUN=JellemzΣk;ITA=Caratteristiche;NLD=Kenmerken;DES=Funktionen;DEA=Funktionen';
+      Text013_G@5079211 : TextConst 'DEU=Karte;ENU=Card;ESP=Tarjeta;FRA=Carte;HUN=Térkép;ITA=Carta;NLD=Kaart;DES=Karte;DEA=Karte';
+      Text014_G@5079212 : TextConst 'DEU=Bonart;ENU=Receipt;ESP=Tipo de tiquet;FRA=Réception;HUN=Myugta;ITA=Ricevuta;NLD=Ontvangst;DES=Bonart;DEA=Bonart';
+      Text015_G@5079214 : TextConst 'DEU=Kassierer;ENU=Cashier;ESP=Cajero;FRA=Caissier;HUN=Pénztáros;ITA=Cassiere;NLD=Kassier;DES=Kassierer;DEA=Kassierer';
+      Text016_G@5079215 : TextConst 'DEU=Verkäufer;ENU=Sales;ESP=Vendedor;FRA=Vendeur;HUN=Eladó;ITA=Venditore;NLD=Verkoper;DES=Verkäufer;DEA=Verkäufer';
+      Text017_G@5079216 : TextConst 'DEU=Menge;ENU=Quantity;ESP=Cantidad;FRA=Quantité;HUN=Mennyiség;ITA=Quantità;NLD=Hoeveelheid;DES=Menge;DEA=Menge';
+      Text018_G@1117300017 : TextConst 'DEU=Discount1;ENU=Discount1;ESP=Discount1;FRA=Discount1;HUN=Discount1;ITA=Discount1;NLD=Discount1;DES=Discount1;DEA=Discount1';
+      Text019_G@5079261 : TextConst 'DEU=Discount2;ENU=Discount2;ESP=Discount2;FRA=Discount2;HUN=Discount2;ITA=Discount2;NLD=Discount2;DES=Discount2;DEA=Discount2';
+      Text020_G@1117300019 : TextConst 'DEU=Discount3;ENU=Discount3;ESP=Discount3;FRA=Discount3;HUN=Discount3;ITA=Discount3;NLD=Discount3;DES=Discount3;DEA=Discount3';
+      Text021_G@1117300020 : TextConst 'DEU=Discount4;ENU=Discount4;ESP=Discount4;FRA=Discount4;HUN=Discount4;ITA=Discount4;NLD=Discount4;DES=Discount4;DEA=Discount4';
+      Text022_G@1117300021 : TextConst 'DEU=Discount5;ENU=Discount5;ESP=Discount5;FRA=Discount5;HUN=Discount5;ITA=Discount5;NLD=Discount5;DES=Discount5;DEA=Discount5';
+      Text023_G@1117300022 : TextConst 'DEU=Discount6;ENU=Discount6;ESP=Discount6;FRA=Discount6;HUN=Discount6;ITA=Discount6;NLD=Discount6;DES=Discount6;DEA=Discount6';
+      Text024_G@1117300023 : TextConst 'DEU=Discount7;ENU=Discount7;ESP=Discount7;FRA=Discount7;HUN=Discount7;ITA=Discount7;NLD=Discount7;DES=Discount7;DEA=Discount7';
+      Text025_G@1117300024 : TextConst 'DEU=Discount8;ENU=Discount8;ESP=Discount8;FRA=Discount8;HUN=Discount8;ITA=Discount8;NLD=Discount8;DES=Discount8;DEA=Discount8';
+      Text026_G@1117300025 : TextConst 'DEU=Masters;ENU=Masters;ESP=Masters;FRA=Masters;HUN=Masters;ITA=Masters;NLD=Masters;DES=Masters;DEA=Masters';
+      Text027_G@5079217 : TextConst 'DEU=Verkauf;ENU=Sale;ESP=Rebaja;FRA=Vente;HUN=Eladás;ITA=Vendita;NLD=Verkoop;DES=Verkauf;DEA=Verkauf';
+      Text028_G@5079218 : TextConst 'DEU=Gutschein;ENU=Voucher;ESP=Vale de Descuento;FRA=Bon;HUN=Utalvány;ITA=Buono;NLD=Bon;DES=Gutschein;DEA=Gutschein';
+      Text029_G@5079219 : TextConst 'DEU=Restgutschein;ENU=Rest voucher;ESP=Cantidad abierta del;FRA=Bon repos;HUN=Rest utalvány;ITA=Buono Riposo;NLD=Rest bon;DES=Restgutschein;DEA=Restgutschein';
+      Text030_G@5079220 : TextConst 'DEU=Anzahlung;ENU=Deposit;ESP=Entrada;FRA=Dépôt;HUN=Betét;ITA=Deposito;NLD=Storting;DES=Anzahlung;DEA=Anzahlung';
+      Text031_G@5079221 : TextConst 'DEU=Text;ENU=Text;ESP=Texto;FRA=Texte;HUN=Szöveg;ITA=Testo;NLD=Tekst;DES=Text;DEA=Text';
+      Text032_G@5079222 : TextConst 'DEU=Zählung;ENU=Count;ESP=Contar;FRA=Compter;HUN=Számolás;ITA=Contare;NLD=Tellen;DES=Zählung;DEA=Zählung';
+      Text033_G@1117300032 : TextConst 'DEU=VISA;ENU=VISA;ESP=VISA;FRA=VISA;HUN=VISA;ITA=VISA;NLD=VISA;DES=VISA;DEA=VISA';
+      Text034_G@5079223 : TextConst 'DEU=Service;ENU=Service;ESP=Servicio;FRA=Service;HUN=Szolgáltatás;ITA=Servizio;NLD=Service;DES=Service;DEA=Service';
+      Text035_G@5079224 : TextConst 'DEU=Anfangsbestand;ENU=Start amount;ESP=Inicio cantidad;FRA=Initiale stock;HUN=Kezdeti készlet;ITA=Iniziale stock;NLD=Eerste Voorraad;DES=Anfangsbestand;DEA=Anfangsbestand';
+      Text036_G@5079225 : TextConst 'DEU=Umlagerung;ENU=Transfer;ESP=Traspaso;FRA=Réarrangement;HUN=╡trendezΣdés;ITA=Riordinamento;NLD=Herschikking;DES=Umlagerung;DEA=Umlagerung';
+      Text037_G@1117300036 : TextConst 'DEU=AMEX;ENU=AMEX;ESP=AMEX;FRA=AMEX;HUN=AMEX;ITA=AMEX;NLD=AMEX;DES=AMEX;DEA=AMEX';
+      Text038_G@5079226 : TextConst 'DEU=Kassenbuch;ENU=Cash Account;ESP=Libro de Caja;FRA=Cashbook;HUN=Pénztárkönyv;ITA=Cashbook;NLD=Kasboek;DES=Kassenbuch;DEA=Kassenbuch';
+      Text039_G@5079227 : TextConst 'DEU=Lade öffnen;ENU=Open Drawer;ESP=Abrir cajón;FRA=Ouvrir le chargement;HUN=Nyílt loading;ITA=Aperto caricamento;NLD=Open laden;DES=Lade öffnen;DEA=Lade öffnen';
+      Text040_G@5079228 : TextConst 'DEU=Rechnung;ENU=Invoice;ESP=Factura;FRA=Projet de loi;HUN=Számla;ITA=Fattura;NLD=Bill;DES=Rechnung;DEA=Rechnung';
+      Text041_G@5079229 : TextConst 'DEU=Kunde;ENU=Customer;ESP=Cliente;FRA=Client;HUN=Vásárló;ITA=Cliente;NLD=Klant;DES=Kunde;DEA=Kunde';
+      Text042_G@5079230 : TextConst 'DEU=Komplett;ENU=Complete;ESP=Completo;FRA=Complet;HUN=Teljes;ITA=Completo;NLD=Compleet;DES=Komplett;DEA=Komplett';
+      Text043_G@5079231 : TextConst 'DEU=Zurück;ENU=return;ESP=atrás;FRA=dos;HUN=vissza;ITA=indietro;NLD=terug;DES=Zurück;DEA=Zurück';
+      Text044_G@1117300043 : TextConst 'DEU=DINERS;ENU=DINERS;ESP=DINERS;FRA=DINERS;HUN=DINERS;ITA=DINERS;NLD=DINERS;DES=DINERS;DEA=DINERS';
+      Text045_G@1117300044 : TextConst 'DEU=Offene Posten;ENU=Open entries;ESP=Pago de cuentas;FRA=Masse;HUN=Nyílt bejegyzés;ITA=pagare il conto;NLD=factuur te betalen;DES=Offene Posten;DEA=Offene Posten';
+      Text046_G@1117300045 : TextConst 'DEU=Ausgleich;ENU=Balance;ESP=Equilibrar;FRA=Salariale;HUN=Egyensúly;ITA=Bilancio;NLD=Saldo;DES=Ausgleich;DEA=Ausgleich';
+      Text047_G@5079232 : TextConst 'DEU=Einzahlung;ENU=Income;ESP=Pago;FRA=Dépôt;HUN=Betét;ITA=Deposito;NLD=Storting;DES=Einzahlung;DEA=Einzahlung';
+      Text048_G@5079233 : TextConst 'DEU=Nachlass ░;ENU=Reduce;ESP=Dto. en ░;FRA=Propriété ░;HUN=Birtok ░;ITA=Tenuta ░;NLD=Landgoed ░;DES=Nachlass ░;DEA=Nachlass ░';
+      Text049_G@5079234 : TextConst 'DEU=Rabatt %;ENU=Discount %;ESP=Dto. en %;FRA=Rabais %;HUN=Kedvezmény %;ITA=Sconto %;NLD=Korting %;DES=Rabatt %;DEA=Rabatt %';
+      Text050_G@1117300049 : TextConst 'DEU=Neupreis;ENU=New price;ESP=Nuevo presio;FRA=Nouveau prix;HUN=Ωj ár;ITA=Nuovo prezzo;NLD=Nieuwe Prijs;DES=Neupreis;DEA=Neupreis';
+      Text051_G@5079235 : TextConst 'DEU=Auswahl;ENU=Selection;ESP=Selección;FRA=Sélection;HUN=Kiválasztás;ITA=Selezione;NLD=Selectie;DES=Auswahl;DEA=Auswahl';
+      Text052_G@5079236 : TextConst 'DEU=Auszahlung;ENU=Expense;ESP=Cobro;FRA=Payer sur;HUN=Kifizetése;ITA=Pagare fuori;NLD=Uit te betalen;DES=Auszahlung;DEA=Auszahlung';
+      Text053_G@1117300052 : TextConst 'DEU=Dollar;ENU=Dollar;ESP=Dólar;FRA=Dollar;HUN=Dollár;ITA=Dollaro;NLD=Dollar;DES=Dollar;DEA=Dollar';
+      Text054_G@1117300053 : TextConst 'DEU=Franken;ENU=Franken;ESP=Franken;FRA=Franken;HUN=Franken;ITA=Franken;NLD=Franken;DES=Franken;DEA=Franken';
+      Text055_G@1117300054 : TextConst 'DEU=Euro;ENU=Euro;ESP=Euro;FRA=Euro;HUN=Euro;ITA=Euro;NLD=Euro;DES=Euro;DEA=Euro';
+      Text056_G@5079237 : TextConst 'DEU=Zahlungsmittel;ENU=Tender;ESP=Forma de Pago;FRA=Monnaie;HUN=Valuta;ITA=Valuta;NLD=Valuta;DES=Zahlungsmittel;DEA=Zahlungsmittel';
+      Text057_G@5079238 : TextConst 'DEU=umbuchen;ENU=transfer;ESP=transferencia;FRA=relouer;HUN=rebook;ITA=riprenotare;NLD=omboeken;DES=umbuchen;DEA=umbuchen';
+      Text058_G@1117300057 : TextConst 'DEU=Unbekannter;ENU=Unknown;ESP=Desconocida;FRA=Inconnue;HUN=Ismeretlen;ITA=Sconosciuto;NLD=Onbekend;DES=Unbekannter;DEA=Unbekannter';
+      Text059_G@5079239 : TextConst 'DEU=Kassenschluss;ENU=End;ESP=Cierre de caja;FRA=Fermeture de la billetterie;HUN=Jegyirodában bezárja;ITA=La biglietteria chiude;NLD=Ticket kantoor sluit;DES=Kassenschluss;DEA=Kassenschluss';
+      Text060_G@5079240 : TextConst 'DEU=Abschluss;ENU=End;ESP=Graduación;FRA=Graduation;HUN=Fokozatokra osztás;ITA=Graduazione;NLD=Graduatie;DES=Abschluss;DEA=Abschluss';
+      Text061_G@5079241 : TextConst 'DEU=Storno;ENU=Reversal;ESP=Anulación;FRA=Annulation;HUN=Törlés;ITA=Cancellazione;NLD=Annulering;DES=Storno;DEA=Storno';
+      Text062_G@5079242 : TextConst 'DEU=Scheck;ENU=Check;ESP=Cheque;FRA=Chèque;HUN=Check;ITA=Controllare;NLD=Controleer;DES=Scheck;DEA=Scheck';
+      Text063_G@1117300062 : TextConst 'DEU=CABButton[1];ENU=CABButton[1];ESP=CABButton[1];FRA=CABButton[1];HUN=CABButton[1];ITA=CABButton[1];NLD=CABButton[1];DES=CABButton[1];DEA=CABButton[1]';
+      Text064_G@1117300063 : TextConst 'DEU=CABButton[2];ENU=CABButton[2];ESP=CABButton[2];FRA=CABButton[2];HUN=CABButton[2];ITA=CABButton[2];NLD=CABButton[2];DES=CABButton[2];DEA=CABButton[2]';
+      Text065_G@1117300064 : TextConst 'DEU=CABButton[3];ENU=CABButton[3];ESP=CABButton[3];FRA=CABButton[3];HUN=CABButton[3];ITA=CABButton[3];NLD=CABButton[3];DES=CABButton[3];DEA=CABButton[3]';
+      Text066_G@1117300065 : TextConst 'DEU=CABButton[4];ENU=CABButton[4];ESP=CABButton[4];FRA=CABButton[4];HUN=CABButton[4];ITA=CABButton[4];NLD=CABButton[4];DES=CABButton[4];DEA=CABButton[4]';
+      Text067_G@1117300095 : TextConst 'DEU=CABButton[5];ENU=CABButton[5];ESP=CABButton[5];FRA=CABButton[5];HUN=CABButton[5];ITA=CABButton[5];NLD=CABButton[5];DES=CABButton[5];DEA=CABButton[5]';
+      Text068_G@1117300096 : TextConst 'DEU=CABButton[6];ENU=CABButton[6];ESP=CABButton[6];FRA=CABButton[6];HUN=CABButton[6];ITA=CABButton[6];NLD=CABButton[6];DES=CABButton[6];DEA=CABButton[6]';
+      Text069_G@1117300097 : TextConst 'DEU=CABButton[7];ENU=CABButton[7];ESP=CABButton[7];FRA=CABButton[7];HUN=CABButton[7];ITA=CABButton[7];NLD=CABButton[7];DES=CABButton[7];DEA=CABButton[7]';
+      Text070_G@1117300098 : TextConst 'DEU=CABButton[8];ENU=CABButton[8];ESP=CABButton[8];FRA=CABButton[8];HUN=CABButton[8];ITA=CABButton[8];NLD=CABButton[8];DES=CABButton[8];DEA=CABButton[8]';
+      Text071_G@1117300099 : TextConst 'DEU=CABButton[9];ENU=CABButton[9];ESP=CABButton[9];FRA=CABButton[9];HUN=CABButton[9];ITA=CABButton[9];NLD=CABButton[9];DES=CABButton[9];DEA=CABButton[9]';
+      Text072_G@1117300100 : TextConst 'DEU=CABButton[10];ENU=CABButton[10];ESP=CABButton[10];FRA=CABButton[10];HUN=CABButton[10];ITA=CABButton[10];NLD=CABButton[10];DES=CABButton[10];DEA=CABButton[10]';
+      Text073_G@1117300101 : TextConst 'DEU=CABButton[11];ENU=CABButton[11];ESP=CABButton[11];FRA=CABButton[11];HUN=CABButton[11];ITA=CABButton[11];NLD=CABButton[11];DES=CABButton[11];DEA=CABButton[11]';
+      Text074_G@1117300102 : TextConst 'DEU=CABButton[12];ENU=CABButton[12];ESP=CABButton[12];FRA=CABButton[12];HUN=CABButton[12];ITA=CABButton[12];NLD=CABButton[12];DES=CABButton[12];DEA=CABButton[12]';
+      Text075_G@1117300103 : TextConst 'DEU=CABButton[13];ENU=CABButton[13];ESP=CABButton[13];FRA=CABButton[13];HUN=CABButton[13];ITA=CABButton[13];NLD=CABButton[13];DES=CABButton[13];DEA=CABButton[13]';
+      Text076_G@1117300104 : TextConst 'DEU=CABButton[14];ENU=CABButton[14];ESP=CABButton[14];FRA=CABButton[14];HUN=CABButton[14];ITA=CABButton[14];NLD=CABButton[14];DES=CABButton[14];DEA=CABButton[14]';
+      Text077_G@1117300105 : TextConst 'DEU=CABButton[15];ENU=CABButton[15];ESP=CABButton[15];FRA=CABButton[15];HUN=CABButton[15];ITA=CABButton[15];NLD=CABButton[15];DES=CABButton[15];DEA=CABButton[15]';
+      Text078_G@1117300106 : TextConst 'DEU=CABButton[16];ENU=CABButton[16];ESP=CABButton[16];FRA=CABButton[16];HUN=CABButton[16];ITA=CABButton[16];NLD=CABButton[16];DES=CABButton[16];DEA=CABButton[16]';
+      Text079_G@1117300066 : TextConst 'DEU=QuickDiscount[1];ENU=QuickDiscount[1];ESP=QuickDiscount[1];FRA=QuickDiscount[1];HUN=QuickDiscount[1];ITA=QuickDiscount[1];NLD=QuickDiscount[1];DES=QuickDiscount[1];DEA=QuickDiscount[1]';
+      Text080_G@1117300067 : TextConst 'DEU=QuickDiscount[2];ENU=QuickDiscount[2];ESP=QuickDiscount[2];FRA=QuickDiscount[2];HUN=QuickDiscount[2];ITA=QuickDiscount[2];NLD=QuickDiscount[2];DES=QuickDiscount[2];DEA=QuickDiscount[2]';
+      Text081_G@1117300068 : TextConst 'DEU=QuickDiscount[3];ENU=QuickDiscount[3];ESP=QuickDiscount[3];FRA=QuickDiscount[3];HUN=QuickDiscount[3];ITA=QuickDiscount[3];NLD=QuickDiscount[3];DES=QuickDiscount[3];DEA=QuickDiscount[3]';
+      Text082_G@1117300069 : TextConst 'DEU=QuickDiscount[4];ENU=QuickDiscount[4];ESP=QuickDiscount[4];FRA=QuickDiscount[4];HUN=QuickDiscount[4];ITA=QuickDiscount[4];NLD=QuickDiscount[4];DES=QuickDiscount[4];DEA=QuickDiscount[4]';
+      Text083_G@1117300070 : TextConst 'DEU=Service1;ENU=Service1;ESP=Service1;FRA=Service1;HUN=Service1;ITA=Service1;NLD=Service1;DES=Service1;DEA=Service1';
+      Text084_G@1117300071 : TextConst 'DEU=Service2;ENU=Service2;ESP=Service2;FRA=Service2;HUN=Service2;ITA=Service2;NLD=Service2;DES=Service2;DEA=Service2';
+      Text085_G@1117300072 : TextConst 'DEU=Service3;ENU=Service3;ESP=Service3;FRA=Service3;HUN=Service3;ITA=Service3;NLD=Service3;DES=Service3;DEA=Service3';
+      Text086_G@1117300073 : TextConst 'DEU=Service4;ENU=Service4;ESP=Service4;FRA=Service4;HUN=Service4;ITA=Service4;NLD=Service4;DES=Service4;DEA=Service4';
+      Text087_G@1117300074 : TextConst 'DEU=Service5;ENU=Service5;ESP=Service5;FRA=Service5;HUN=Service5;ITA=Service5;NLD=Service5;DES=Service5;DEA=Service5';
+      Text088_G@1117300075 : TextConst 'DEU=Service6;ENU=Service6;ESP=Service6;FRA=Service6;HUN=Service6;ITA=Service6;NLD=Service6;DES=Service6;DEA=Service6';
+      Text089_G@1117300076 : TextConst 'DEU=Service7;ENU=Service7;ESP=Service7;FRA=Service7;HUN=Service7;ITA=Service7;NLD=Service7;DES=Service7;DEA=Service7';
+      Text090_G@1117300077 : TextConst 'DEU=Service8;ENU=Service8;ESP=Service8;FRA=Service8;HUN=Service8;ITA=Service8;NLD=Service8;DES=Service8;DEA=Service8';
+      Text091_G@1117300078 : TextConst 'DEU=Set;ENU=Set;ESP=Conjunto;FRA=Ensemble;HUN=Készlet;ITA=Impostato;NLD=Set;DES=Set;DEA=Set';
+      Text092_G@1117300079 : TextConst 'DEU=Tastatur;ENU=Keyboard;ESP=Teclado;FRA=Clavier;HUN=Billentyuzet;ITA=Tastiera;NLD=Toetsenbord;DES=Tastatur;DEA=Tastatur';
+      Text093_G@5079243 : TextConst 'DEU=Wechsel;ENU=Cashier;ESP=Cambio;FRA=Échange;HUN=Csere;ITA=Scambio;NLD=Uitwisseling;DES=Wechsel;DEA=Wechsel';
+      Text094_G@5079244 : TextConst 'DEU=Drucke;ENU=Reprint;ESP=Imprimir;FRA=Pression;HUN=Nyomás;ITA=Pressione;NLD=Druk;DES=Drucke;DEA=Drucke';
+      Text095_G@5079245 : TextConst 'DEU=Umsatz;ENU=Turnover;ESP=Caja del día;FRA=Chiffre d''affaires;HUN=Forgalom;ITA=Turnover;NLD=Omzet;DES=Umsatz;DEA=Umsatz';
+      Text096_G@5079246 : TextConst 'DEU=Information;ENU=Information;ESP=Información;FRA=Informations;HUN=Információ;ITA=Informazioni;NLD=Informatie;DES=Information;DEA=Information';
+      Text097_G@5079247 : TextConst 'DEU=Zurück in;ENU=Back to;ESP=Espalda de;FRA=Dos de;HUN=Vissza;ITA=Indietro de;NLD=Terug to;DES=Zurück in;DEA=Zurück in';
+      Text098_G@1117300085 : TextConst 'DEU=Parken;ENU=Park;ESP=Aparcar;FRA=Se garer;HUN=Park;ITA=Parcheggiare;NLD=Parkeren;DES=Parken;DEA=Parken';
+      Text099_G@1117300086 : TextConst 'DEU=Geparkten;ENU=Parked;ESP=Estacionado;FRA=Garé;HUN=Parkolt;ITA=Parcheggiata;NLD=Geparkeerde;DES=Geparkten;DEA=Geparkten';
+      Text100_G@5079248 : TextConst 'DEU=Preis;ENU=Price;ESP=Precio;FRA=Prix;HUN=╡r;ITA=Prezzo;NLD=Prijs;DES=Preis;DEA=Preis';
+      Text101_G@5079249 : TextConst 'DEU=Registrierung;ENU=Customer;ESP=Registro;FRA=Inscription;HUN=Bejegyzés;ITA=Registrazione;NLD=Registratie;DES=Registrierung;DEA=Registrierung';
+      Text102_G@5079250 : TextConst 'DEU=Nachträgliches;ENU=Subsequent;ESP=Anulación de tiquet;FRA=Ultérieur;HUN=KésΣbbi;ITA=Successivo;NLD=Volgend;DES=Nachträgliches;DEA=Nachträgliches';
+      Text103_G@5079251 : TextConst 'DEU=Supervisor;ENU=Supervisor;ESP=Encargado;FRA=Superviseur;HUN=FelügyelΣ;ITA=Supervisore;NLD=Opzichter;DES=Supervisor;DEA=Supervisor';
+      Text104_G@5079252 : TextConst 'DEU=Teilbetrag;ENU=Installment;ESP=Cantidad fraccionada;FRA=Tranche;HUN=Részlet;ITA=Tranche;NLD=Tranche;DES=Teilbetrag;DEA=Teilbetrag';
+      Text105_G@5079253 : TextConst 'DEU=Weiter;ENU=Next;ESP=Más;FRA=Autre;HUN=Más;ITA=Altro;NLD=Ander;DES=Weiter;DEA=Weiter';
+      Text106_G@5079254 : TextConst 'DEU=Pause;ENU=Break;ESP=Pausa/ Descanso;FRA=Pause;HUN=Szünet;ITA=Pausa;NLD=Pauzeren;DES=Pause;DEA=Pause';
+      Text107_G@5079255 : TextConst 'DEU=Aktion;ENU=Campaign;ESP=Acción;FRA=Action;HUN=Akció;ITA=Azione;NLD=Actie;DES=Aktion;DEA=Aktion';
+      Text108_G@1117300107 : TextConst 'DEU=CashButtonAmount[1];ENU=CashButtonAmount[1];ESP=CashButtonAmount[1];FRA=CashButtonAmount[1];HUN=CashButtonAmount[1];ITA=CashButtonAmount[1];NLD=CashButtonAmount[1];DES=CashButtonAmount[1];DEA=CashButtonAmount[1]';
+      Text109_G@1117300108 : TextConst 'DEU=CashButtonAmount[2];ENU=CashButtonAmount[2];ESP=CashButtonAmount[2];FRA=CashButtonAmount[2];HUN=CashButtonAmount[2];ITA=CashButtonAmount[2];NLD=CashButtonAmount[2];DES=CashButtonAmount[2];DEA=CashButtonAmount[2]';
+      Text110_G@1117300109 : TextConst 'DEU=CashButtonAmount[3];ENU=CashButtonAmount[3];ESP=CashButtonAmount[3];FRA=CashButtonAmount[3];HUN=CashButtonAmount[3];ITA=CashButtonAmount[3];NLD=CashButtonAmount[3];DES=CashButtonAmount[3];DEA=CashButtonAmount[3]';
+      Text111_G@1117300110 : TextConst 'DEU=CashButtonAmount[4];ENU=CashButtonAmount[4];ESP=CashButtonAmount[4];FRA=CashButtonAmount[4];HUN=CashButtonAmount[4];ITA=CashButtonAmount[4];NLD=CashButtonAmount[4];DES=CashButtonAmount[4];DEA=CashButtonAmount[4]';
+      Text112_G@1117300111 : TextConst 'DEU=CashButtonAmount[5];ENU=CashButtonAmount[5];ESP=CashButtonAmount[5];FRA=CashButtonAmount[5];HUN=CashButtonAmount[5];ITA=CashButtonAmount[5];NLD=CashButtonAmount[5];DES=CashButtonAmount[5];DEA=CashButtonAmount[5]';
+      Text113_G@1117300112 : TextConst 'DEU=CashButtonAmount[6];ENU=CashButtonAmount[6];ESP=CashButtonAmount[6];FRA=CashButtonAmount[6];HUN=CashButtonAmount[6];ITA=CashButtonAmount[6];NLD=CashButtonAmount[6];DES=CashButtonAmount[6];DEA=CashButtonAmount[6]';
+      Text114_G@1117300113 : TextConst 'DEU=CashButtonAmount[7];ENU=CashButtonAmount[7];ESP=CashButtonAmount[7];FRA=CashButtonAmount[7];HUN=CashButtonAmount[7];ITA=CashButtonAmount[7];NLD=CashButtonAmount[7];DES=CashButtonAmount[7];DEA=CashButtonAmount[7]';
+      Text115_G@1117300114 : TextConst 'DEU=CashButtonAmount[8];ENU=CashButtonAmount[8];ESP=CashButtonAmount[8];FRA=CashButtonAmount[8];HUN=CashButtonAmount[8];ITA=CashButtonAmount[8];NLD=CashButtonAmount[8];DES=CashButtonAmount[8];DEA=CashButtonAmount[8]';
+      Text116_G@1117300115 : TextConst 'DEU=CashButtonAmount[9];ENU=CashButtonAmount[9];ESP=CashButtonAmount[9];FRA=CashButtonAmount[9];HUN=CashButtonAmount[9];ITA=CashButtonAmount[9];NLD=CashButtonAmount[9];DES=CashButtonAmount[9];DEA=CashButtonAmount[9]';
+      Text117_G@1117300116 : TextConst 'DEU=CashButtonAmount[10];ENU=CashButtonAmount[10];ESP=CashButtonAmount[10];FRA=CashButtonAmount[10];HUN=CashButtonAmount[10];ITA=CashButtonAmount[10];NLD=CashButtonAmount[10];DES=CashButtonAmount[10];DEA=CashButtonAmount[10]';
+      Text118_G@1117300117 : TextConst 'DEU=CashButtonAmount[11];ENU=CashButtonAmount[11];ESP=CashButtonAmount[11];FRA=CashButtonAmount[11];HUN=CashButtonAmount[11];ITA=CashButtonAmount[11];NLD=CashButtonAmount[11];DES=CashButtonAmount[11];DEA=CashButtonAmount[11]';
+      Text119_G@1117300118 : TextConst 'DEU=CashButtonAmount[12];ENU=CashButtonAmount[12];ESP=CashButtonAmount[12];FRA=CashButtonAmount[12];HUN=CashButtonAmount[12];ITA=CashButtonAmount[12];NLD=CashButtonAmount[12];DES=CashButtonAmount[12];DEA=CashButtonAmount[12]';
+      Text120_G@5079256 : TextConst 'DEU=Kassensturz;ENU=Cash Counting;ESP=Recuento de fondo;FRA=Les compteurs des billets;HUN=készpénz számolás;ITA=conteggio Cash;NLD=Cash tellen;DES=Kassensturz;DEA=Kassensturz';
+      Text121_G@1117300120 : TextConst 'DEU=Personal;ENU=Employee;ESP=Empleado;FRA=Employé;HUN=Munkavállaló;ITA=Dipendente;NLD=Werknemer;DES=Personal;DEA=Personal';
+      Text133_G@5079258 : TextConst 'DEU=Ende;ENU=End;ESP=Fin;FRA=Fin;HUN=Vég;ITA=Fine;NLD=Einde;DES=Ende;DEA=Ende';
+      Text135_G@5079259 : TextConst 'DEU=Druck;ENU=Invoice;ESP=Imprimir;FRA=Pression;HUN=Nyomás;ITA=Pressione;NLD=Druk;DES=Druck;DEA=Druck';
+      Text134_G@5079260 : TextConst 'DEU=Anzeige;ENU=Informations;ESP=Información del;FRA=Exposition;HUN=KijelzΣ;ITA=Display;NLD=Tonen;DES=Anzeige;DEA=Anzeige';
+      Text136_G@5079257 : TextConst 'DEU=Tagesbericht;ENU=Daily Report;ESP=Cierre de dia;FRA=Fin de la journée;HUN=End of Day;ITA=Fine giornata;NLD=Eind van de Dag;DES=Tagesbericht;DEA=Tagesbericht';
+      Text137_G@72301 : TextConst 'DEU=Zwischen;ENU=Intermediate;ESP=Actual;FRA=Intérimaire;HUN=Közbülso;ITA=Intermedia;NLD=Tussentijds;DES=Zwischen;DEA=Zwischen';
+      Text138_G@72302 : TextConst 'DEU=Bericht (Tag);ENU=Report (Day);ESP=Información (Día);FRA=Rapport (Jour);HUN=Jelentés (Nap);ITA=Relazione (Giorno);NLD=Verslag (Dag);DES=Bericht (Tag);DEA=Bericht (Tag)';
+      Text140_G@72304 : TextConst 'DEU=Button [3-3] Service;ENU=Button [3-3] Service;ESP=Button [3-3] Service;FRA=Button [3-3] Service;HUN=Button [3-3] Service;ITA=Button [3-3] Service;NLD=Button [3-3] Service;DES=Button [3-3] Service;DEA=Button [3-3] Service';
+      Text141_G@72305 : TextConst 'DEU=Button [3-4] Service;ENU=Button [3-4] Service;ESP=Button [3-4] Service;FRA=Button [3-4] Service;HUN=Button [3-4] Service;ITA=Button [3-4] Service;NLD=Button [3-4] Service;DES=Button [3-4] Service;DEA=Button [3-4] Service';
+      Text142_G@72306 : TextConst 'DEU=Button [4-1] Service;ENU=Button [4-1] Service;ESP=Button [4-1] Service;FRA=Button [4-1] Service;HUN=Button [4-1] Service;ITA=Button [4-1] Service;NLD=Button [4-1] Service;DES=Button [4-1] Service;DEA=Button [4-1] Service';
+      Text143_G@72307 : TextConst 'DEU=Button [4-2] Service;ENU=Button [4-2] Service;ESP=Button [4-2] Service;FRA=Button [4-2] Service;HUN=Button [4-2] Service;ITA=Button [4-2] Service;NLD=Button [4-2] Service;DES=Button [4-2] Service;DEA=Button [4-2] Service';
+      Text144_G@72308 : TextConst 'DEU=Button [4-3] Service;ENU=Button [4-3] Service;ESP=Button [4-3] Service;FRA=Button [4-3] Service;HUN=Button [4-3] Service;ITA=Button [4-3] Service;NLD=Button [4-3] Service;DES=Button [4-3] Service;DEA=Button [4-3] Service';
+      Text145_G@72309 : TextConst 'DEU=Button [4-4] Service;ENU=Button [4-4] Service;ESP=Button [4-4] Service;FRA=Button [4-4] Service;HUN=Button [4-4] Service;ITA=Button [4-4] Service;NLD=Button [4-4] Service;DES=Button [4-4] Service;DEA=Button [4-4] Service';
+      Text146_G@5079262 : TextConst 'DEU=Paket;ENU=Package;ESP=paquete;FRA=paquet;ITA=pacchetto;DES=Paket;DEA=Paket';
+      Text147_G@5079264 : TextConst 'DEU=Waren;ENU=Warehouse;ESP=bienes;FRA=marchandises;ITA=merce;DES=Waren;DEA=Waren';
+      Text148_G@5079263 : TextConst 'DEU=Eingang;ENU=Receipt;ESP=entrada;FRA=apport;ITA=input;DES=Eingang;DEA=Eingang';
+      Text149_G@1117300000 : TextConst 'DEU=E-Bon;ENU=E-Receipt;ESP=E-Tiquet;FRA=E-Réception;HUN=E-Nyugta;ITA=E-Ricevuta;NLD=E-Ontvangst;DES=E-Bon;DEA=E-Bon';
+      Text150_G@1117300001 : TextConst 'DEU=Ändern;ENU=Change;ESP=Cambio;FRA=Changement;HUN=Változás;ITA=Cambiamento;NLD=Verandering;DES=Ändern;DEA=Ändern';
+      Text151_G@1117300002 : TextConst 'DEU=Kassenabschluss;ENU=Retry;ESP=Repita el saldo;FRA=Kassenabschluss;HUN=Kassenabschluss;ITA=Kassenabschluss;NLD=Kassenabschluss;DES=Kassenabschluss;DEA=Kassenabschluss';
+      Text152_G@1117300003 : TextConst 'DEU=EC wiederholen;ENU=cash balance;ESP=de efectivo;FRA=EC wiederholen;HUN=EC wiederholen;ITA=EC wiederholen;NLD=EC wiederholen;DES=EC wiederholen;DEA=EC wiederholen';
+      Text153_G@1117300004 : TextConst 'DEU=Bonkopie;ENU=Copy Receipt;ESP=Copia recibo;FRA=copie réception;ITA=copia ricevimento;DES=Bonkopie;DEA=Bonkopie';
+      Text154_G@1117300005 : TextConst 'DEU=Schnellauswahl 1;ENU=Quick Selection 1;ESP=La selección rápida 1;FRA=Sélection rapide 1;ITA=La selezione breve 1;DES=Schnellauswahl 1;DEA=Schnellauswahl 1';
+      Text155_G@1117300006 : TextConst 'DEU=Zahlungsmittel;ENU=Tender;ESP=Medio pago;FRA=Moyens de paiement;ITA=Mezzo di pagamento;DES=Zahlungsmittel;DEA=Zahlungsmittel';
+      Text156_G@1117300007 : TextConst 'DEU=Schnellauswahl 2;ENU=Quick Selection 2;ESP=La selección rápida 2;FRA=Sélection rapide 2;ITA=La selezione breve 2;DES=Schnellauswahl 2;DEA=Schnellauswahl 2';
+      Text157_G@1117300008 : TextConst 'DEU=Zwischensumme;ENU=Subtotal;ESP=Total parcial;FRA=Total;ITA=Subtotale;DES=Zwischensumme;DEA=Zwischensumme';
+      Text158_G@1117300009 : TextConst 'DEU=Mitarbeiter;ENU=Employee;ESP=empleado;FRA=employé;ITA=dipendente;DES=Mitarbeiter;DEA=Mitarbeiter';
+      Text159_G@1117300010 : TextConst 'DEU=Click & Reserve;ENU=Click & Reserve;ESP=Click & Reserve;FRA=Click & Reserve;ITA=Click & Reserve;DES=Click & Reserve;DEA=Click & Reserve';
+      Text160_G@1117300011 : TextConst 'DEU=Tax Free;ENU=Tax Free;ESP=Tax Free;FRA=Tax Free;ITA=Tax Free;DES=Tax Free;DEA=Tax Free';
+      Text161_G@50000 : TextConst 'DEU=Omnichannel;ENU=Omnichannel;DES=Omnichannel;DEA=Omnichannel';
+      Text162_G@50001 : TextConst 'DEU=Übersicht;ENU=Overview;DES=Übersicht;DEA=Übersicht';
+      Text163_G@50002 : TextConst 'DEU=Bestätigung;ENU=Confirmation;DES=Bestätigung;DEA=Bestätigung';
+      Text164_G@50003 : TextConst 'DEU=Abholung;ENU=Collection;DES=Abholung;DEA=Abholung';
+
+    LOCAL PROCEDURE "#####TRANSLATION#####"@1117300034();
+    BEGIN
+    END;
+
+    PROCEDURE StartButtonTranslation@1117300012(Template_P@1000000000 : Code[20]);
+    VAR
+      ButtonTranslation_LT@1117300001 : Record 5053291;
+      CurrLanguage_L@1117300000 : Integer;
+    BEGIN
+      // @StartButtonTranslation
+      // TC100006
+
+      ButtonTranslation_LT.SETRANGE("POS Template", Template_P);
+      ButtonTranslation_LT.DELETEALL;
+
+      CurrLanguage_L := GLOBALLANGUAGE;
+
+      GLOBALLANGUAGE(1031);
+      CreateButtonTranslation(Template_P, 'DEU');
+      GLOBALLANGUAGE(1033);
+      CreateButtonTranslation(Template_P, 'ENU');
+      GLOBALLANGUAGE(1040);
+      CreateButtonTranslation(Template_P, 'ITA');
+      GLOBALLANGUAGE(1034);
+      CreateButtonTranslation(Template_P, 'ESP');
+      GLOBALLANGUAGE(1036);
+      CreateButtonTranslation(Template_P, 'FRA');
+      GLOBALLANGUAGE(2055);
+      CreateButtonTranslation(Template_P, 'DES');
+      GLOBALLANGUAGE(3079);
+      CreateButtonTranslation(Template_P, 'DEA');
+
+      GLOBALLANGUAGE(CurrLanguage_L);
+    END;
+
+    PROCEDURE CreateButtonTranslation@1117300000(Template_P@1000000000 : Code[20];Language_P@1117300000 : Code[10]);
+    VAR
+      Tender_LT@1117300001 : Record 5053256;
+    BEGIN
+      // @CreateButtonTranslation
+      // TC100006
+
+      InsertButtonTranslation(Template_P,   1, Language_P, Text001_G, '');
+      InsertButtonTranslation(Template_P,   2, Language_P, Text002_G, '');
+      InsertButtonTranslation(Template_P,   3, Language_P, Text003_G, '');
+      InsertButtonTranslation(Template_P,   4, Language_P, Text004_G, Text005_G);
+      InsertButtonTranslation(Template_P,   5, Language_P, Text005_G, '');
+      InsertButtonTranslation(Template_P,   6, Language_P, Text006_G, '');
+      InsertButtonTranslation(Template_P,   7, Language_P, Text007_G, '');
+      InsertButtonTranslation(Template_P,   8, Language_P, Text008_G, '');
+      InsertButtonTranslation(Template_P,   9, Language_P, Text009_G, '');
+      InsertButtonTranslation(Template_P,  10, Language_P, Text010_G, Text011_G);
+      InsertButtonTranslation(Template_P,  11, Language_P, Text012_G, '');
+      InsertButtonTranslation(Template_P,  12, Language_P, Text013_G, '');
+      InsertButtonTranslation(Template_P,  13, Language_P, Text013_G, '');
+      InsertButtonTranslation(Template_P,  14, Language_P, Text014_G, '');
+      InsertButtonTranslation(Template_P,  15, Language_P, Text015_G, '');
+      InsertButtonTranslation(Template_P,  16, Language_P, Text016_G, '');
+      InsertButtonTranslation(Template_P,  17, Language_P, Text017_G, '');
+      InsertButtonTranslation(Template_P,  18, Language_P, Text018_G, '');
+      InsertButtonTranslation(Template_P,  19, Language_P, Text019_G, '');
+      InsertButtonTranslation(Template_P,  20, Language_P, Text020_G, '');
+      InsertButtonTranslation(Template_P,  21, Language_P, Text021_G, '');
+      InsertButtonTranslation(Template_P,  22, Language_P, Text022_G, '');
+      InsertButtonTranslation(Template_P,  23, Language_P, Text023_G, '');
+      InsertButtonTranslation(Template_P,  24, Language_P, Text024_G, '');
+      InsertButtonTranslation(Template_P,  25, Language_P, Text025_G, '');
+      InsertButtonTranslation(Template_P,  26, Language_P, Text026_G, '');
+      InsertButtonTranslation(Template_P,  27, Language_P, Text027_G, '');
+      InsertButtonTranslation(Template_P,  28, Language_P, Text028_G, '');
+      InsertButtonTranslation(Template_P,  29, Language_P, Text029_G, '');
+      InsertButtonTranslation(Template_P,  30, Language_P, Text011_G, '');
+      InsertButtonTranslation(Template_P,  31, Language_P, Text030_G, '');
+      InsertButtonTranslation(Template_P,  32, Language_P, Text031_G, '');
+      InsertButtonTranslation(Template_P,  33, Language_P, Text032_G, '');
+      InsertButtonTranslation(Template_P,  34, Language_P, Text007_G, '');
+      InsertButtonTranslation(Template_P,  35, Language_P, Text033_G, '');
+      InsertButtonTranslation(Template_P,  36, Language_P, Text034_G, '');
+      InsertButtonTranslation(Template_P,  37, Language_P, Text035_G, '');
+      InsertButtonTranslation(Template_P,  38, Language_P, Text036_G, '');
+      InsertButtonTranslation(Template_P,  39, Language_P, Text037_G, '');
+      InsertButtonTranslation(Template_P,  40, Language_P, Text038_G, '');
+      InsertButtonTranslation(Template_P,  41, Language_P, Text028_G, '');
+      InsertButtonTranslation(Template_P,  42, Language_P, Text039_G, '');
+      InsertButtonTranslation(Template_P,  43, Language_P, Text040_G, '');
+      InsertButtonTranslation(Template_P,  44, Language_P, Text041_G, '');
+      InsertButtonTranslation(Template_P,  45, Language_P, Text042_G, Text043_G);
+      InsertButtonTranslation(Template_P,  46, Language_P, Text044_G, '');
+      InsertButtonTranslation(Template_P,  47, Language_P, Text045_G, Text046_G);
+      InsertButtonTranslation(Template_P,  48, Language_P, Text047_G, '');
+      InsertButtonTranslation(Template_P,  49, Language_P, Text048_G, '');
+      InsertButtonTranslation(Template_P,  50, Language_P, Text049_G, '');
+      InsertButtonTranslation(Template_P,  51, Language_P, Text050_G, '');
+      InsertButtonTranslation(Template_P,  52, Language_P, Text051_G, '');
+      InsertButtonTranslation(Template_P,  53, Language_P, Text052_G, '');
+      InsertButtonTranslation(Template_P,  54, Language_P, Text154_G, '');
+      InsertButtonTranslation(Template_P,  55, Language_P, Text156_G, '');
+      InsertButtonTranslation(Template_P,  56, Language_P, Text055_G, '');
+      InsertButtonTranslation(Template_P,  57, Language_P, Text031_G, '');
+      InsertButtonTranslation(Template_P,  58, Language_P, Text005_G, Text091_G);
+      InsertButtonTranslation(Template_P,  59, Language_P, Text056_G, Text057_G);
+      InsertButtonTranslation(Template_P,  60, Language_P, Text058_G, Text028_G);
+      InsertButtonTranslation(Template_P,  61, Language_P, Text059_G, '');
+      InsertButtonTranslation(Template_P,  62, Language_P, Text004_G, Text060_G);
+      InsertButtonTranslation(Template_P,  63, Language_P, Text061_G, '');
+      InsertButtonTranslation(Template_P,  64, Language_P, Text062_G, '');
+      InsertButtonTranslation(Template_P,  65, Language_P, Text063_G, '');
+      InsertButtonTranslation(Template_P,  66, Language_P, Text064_G, '');
+      InsertButtonTranslation(Template_P,  67, Language_P, Text065_G, '');
+      InsertButtonTranslation(Template_P,  68, Language_P, Text066_G, '');
+      InsertButtonTranslation(Template_P,  69, Language_P, Text079_G, '');
+      InsertButtonTranslation(Template_P,  70, Language_P, Text080_G, '');
+      InsertButtonTranslation(Template_P,  71, Language_P, Text081_G, '');
+      InsertButtonTranslation(Template_P,  72, Language_P, Text082_G, '');
+      InsertButtonTranslation(Template_P,  73, Language_P, Text083_G, '');
+      InsertButtonTranslation(Template_P,  74, Language_P, Text084_G, '');
+      InsertButtonTranslation(Template_P,  75, Language_P, Text085_G, '');
+      InsertButtonTranslation(Template_P,  76, Language_P, Text086_G, '');
+      InsertButtonTranslation(Template_P,  77, Language_P, Text087_G, '');
+      InsertButtonTranslation(Template_P,  78, Language_P, Text088_G, '');
+      InsertButtonTranslation(Template_P,  79, Language_P, Text089_G, '');
+      InsertButtonTranslation(Template_P,  80, Language_P, Text090_G, '');
+      InsertButtonTranslation(Template_P,  81, Language_P, Text051_G, Text027_G);
+      InsertButtonTranslation(Template_P,  82, Language_P, Text091_G, Text133_G);
+      InsertButtonTranslation(Template_P,  83, Language_P, Text007_G, '');
+      InsertButtonTranslation(Template_P,  84, Language_P, Text092_G, '');
+      InsertButtonTranslation(Template_P,  85, Language_P, Text015_G, Text093_G);
+      InsertButtonTranslation(Template_P,  86, Language_P, Text153_G, '');
+      InsertButtonTranslation(Template_P,  87, Language_P, Text095_G, Text096_G);
+      InsertButtonTranslation(Template_P,  88, Language_P, Text097_G, Text027_G);
+      InsertButtonTranslation(Template_P,  89, Language_P, Text010_G, Text134_G);
+      InsertButtonTranslation(Template_P,  90, Language_P, Text010_G, Text098_G);
+      InsertButtonTranslation(Template_P,  91, Language_P, Text099_G, Text010_G);
+      //InsertButtonTranslation(Template_P,  92, Language_P, Text100_G, Text096_G); // TC100014
+      InsertButtonTranslation(Template_P,  93, Language_P, Text092_G, '');
+      InsertButtonTranslation(Template_P,  94, Language_P, Text028_G, Text052_G);
+      InsertButtonTranslation(Template_P,  95, Language_P, Text041_G, Text134_G);
+      InsertButtonTranslation(Template_P,  96, Language_P, Text041_G, Text101_G);
+      InsertButtonTranslation(Template_P,  97, Language_P, Text091_G, Text011_G);
+      InsertButtonTranslation(Template_P,  98, Language_P, Text061_G, Text001_G);
+      InsertButtonTranslation(Template_P,  99, Language_P, Text102_G, Text010_G + ' ' + Text061_G);
+      InsertButtonTranslation(Template_P, 100, Language_P, Text043_G, '');
+      InsertButtonTranslation(Template_P, 101, Language_P, Text016_G, Text093_G);
+      InsertButtonTranslation(Template_P, 102, Language_P, Text103_G, '');
+      InsertButtonTranslation(Template_P, 103, Language_P, Text061_G, '');
+      InsertButtonTranslation(Template_P, 104, Language_P, Text028_G, Text027_G);
+      InsertButtonTranslation(Template_P, 105, Language_P, Text040_G, Text135_G);
+      InsertButtonTranslation(Template_P, 106, Language_P, Text028_G, Text027_G);
+      InsertButtonTranslation(Template_P, 107, Language_P, Text052_G, '');
+      InsertButtonTranslation(Template_P, 108, Language_P, Text104_G, '');
+      InsertButtonTranslation(Template_P, 109, Language_P, Text105_G, '');
+      InsertButtonTranslation(Template_P, 110, Language_P, Text105_G, '');
+      InsertButtonTranslation(Template_P, 111, Language_P, Text106_G, '');
+      InsertButtonTranslation(Template_P, 112, Language_P, Text107_G, '');
+      InsertButtonTranslation(Template_P, 113, Language_P, Text067_G, '');
+      InsertButtonTranslation(Template_P, 114, Language_P, Text068_G, '');
+      InsertButtonTranslation(Template_P, 115, Language_P, Text069_G, '');
+      InsertButtonTranslation(Template_P, 116, Language_P, Text070_G, '');
+      InsertButtonTranslation(Template_P, 117, Language_P, Text071_G, '');
+      InsertButtonTranslation(Template_P, 118, Language_P, Text072_G, '');
+      InsertButtonTranslation(Template_P, 119, Language_P, Text073_G, '');
+      InsertButtonTranslation(Template_P, 120, Language_P, Text074_G, '');
+      InsertButtonTranslation(Template_P, 121, Language_P, Text075_G, '');
+      InsertButtonTranslation(Template_P, 122, Language_P, Text076_G, '');
+      InsertButtonTranslation(Template_P, 123, Language_P, Text077_G, '');
+      InsertButtonTranslation(Template_P, 124, Language_P, Text078_G, '');
+      InsertButtonTranslation(Template_P, 125, Language_P, Text043_G, '');
+      InsertButtonTranslation(Template_P, 126, Language_P, Text108_G, '');
+      InsertButtonTranslation(Template_P, 127, Language_P, Text109_G, '');
+      InsertButtonTranslation(Template_P, 128, Language_P, Text110_G, '');
+      InsertButtonTranslation(Template_P, 129, Language_P, Text111_G, '');
+      InsertButtonTranslation(Template_P, 130, Language_P, Text112_G, '');
+      InsertButtonTranslation(Template_P, 131, Language_P, Text113_G, '');
+      InsertButtonTranslation(Template_P, 132, Language_P, Text114_G, '');
+      InsertButtonTranslation(Template_P, 133, Language_P, Text115_G, '');
+      InsertButtonTranslation(Template_P, 134, Language_P, Text116_G, '');
+      InsertButtonTranslation(Template_P, 135, Language_P, Text117_G, '');
+      InsertButtonTranslation(Template_P, 136, Language_P, Text118_G, '');
+      InsertButtonTranslation(Template_P, 137, Language_P, Text119_G, '');
+      InsertButtonTranslation(Template_P, 138, Language_P, Text043_G, '');
+      InsertButtonTranslation(Template_P, 139, Language_P, Text120_G, '');
+      InsertButtonTranslation(Template_P, 140, Language_P, Text048_G, '');
+      InsertButtonTranslation(Template_P, 141, Language_P, Text136_G, '');
+      InsertButtonTranslation(Template_P, 142, Language_P, Text013_G, '');
+      InsertButtonTranslation(Template_P, 143, Language_P, Text137_G, Text138_G);
+      InsertButtonTranslation(Template_P, 144, Language_P, Text146_G, '');
+      InsertButtonTranslation(Template_P, 145, Language_P, Text147_G, Text148_G);
+      InsertButtonTranslation(Template_P, 146, Language_P, Text140_G, '');
+      InsertButtonTranslation(Template_P, 147, Language_P, Text141_G, '');
+      InsertButtonTranslation(Template_P, 148, Language_P, Text142_G, '');
+      InsertButtonTranslation(Template_P, 149, Language_P, Text143_G, '');
+      InsertButtonTranslation(Template_P, 150, Language_P, Text144_G, '');
+      InsertButtonTranslation(Template_P, 151, Language_P, Text145_G, '');
+      InsertButtonTranslation(Template_P, 153, Language_P, Text149_G, '');
+      InsertButtonTranslation(Template_P, 154, Language_P, Text016_G, Text150_G);
+      InsertButtonTranslation(Template_P, 155, Language_P, Text151_G, Text152_G);
+      InsertButtonTranslation(Template_P, 156, Language_P, Text157_G, '');
+      InsertButtonTranslation(Template_P, 157, Language_P, Text158_G, '');
+      InsertButtonTranslation(Template_P, 184, Language_P, Text159_G, '');         // TC100019
+      InsertButtonTranslation(Template_P, 185, Language_P, Text160_G, '');         // TC100022
+
+      // TC100068 +++
+      InsertButtonTranslation(Template_P, 186, Language_P, Text161_G, Text162_G);
+      InsertButtonTranslation(Template_P, 187, Language_P, Text161_G, Text163_G);
+      InsertButtonTranslation(Template_P, 188, Language_P, Text161_G, Text164_G);
+      // TC100068 ---
+    END;
+
+    PROCEDURE InsertButtonTranslation@1117300001(Template_P@1117300000 : Code[10];ButtonNo_P@1117300001 : Integer;LanguageCode_P@1117300002 : Code[10];ButtonLine1_P@1117300003 : Text;ButtonLine2_P@1117300004 : Text);
+    VAR
+      ButtonTranslation_LT@1117300006 : Record 5053291;
+    BEGIN
+      // @InsertButtonTranslation
+
+      ButtonTranslation_LT.INIT();
+      ButtonTranslation_LT."POS Template" := Template_P;
+      ButtonTranslation_LT."Button No." := ButtonNo_P;
+      ButtonTranslation_LT."Language Code" := LanguageCode_P;
+      ButtonTranslation_LT."Button Line 1" := ButtonLine1_P;
+      ButtonTranslation_LT."Button Line 2" := ButtonLine2_P;
+      ButtonTranslation_LT.INSERT();
+    END;
+
+    PROCEDURE GetButtonTranslation@1000000000(Template_P@1117300000 : Code[20];ButtonNo_P@1000000001 : Integer;Language_P@1117300001 : Code[10];VAR Line1_R@1000000002 : Text;VAR Line2_R@1000000003 : Text);
+    VAR
+      CashRegisterSetup_LT@1000000004 : Record 5053250;
+      ButtonTranslation_LT@1000000000 : Record 5053291;
+      Language_LT@1000000006 : Record 8;
+      Management_LT@1000000005 : Codeunit 5053250;
+    BEGIN
+      // @GetButtonTranslation
+
+      Line1_R := '';
+      Line2_R := '';
+
+      IF ButtonTranslation_LT.GET(Template_P, ButtonNo_P, Language_P) THEN BEGIN
+        Line1_R := ButtonTranslation_LT."Button Line 1";
+        Line2_R := ButtonTranslation_LT."Button Line 2";
+      END;
+    END;
+
+    PROCEDURE GetTranslation@1117300044(TableNo_P@1117300004 : Integer;Description_P@1117300003 : Text;Language_P@1117300002 : Code[10];VAR Line1_R@1117300001 : Text;VAR Line2_R@1117300000 : Text);
+    VAR
+      Translation_LT@1117300005 : Record 5053396;
+    BEGIN
+      // @GetTranslation
+      // TC100044
+
+      Translation_LT.SETRANGE("Table No.", TableNo_P);
+      Translation_LT.SETRANGE("Code 1", Description_P);
+      Translation_LT.SETRANGE("Language Code", Language_P);
+
+      IF Translation_LT.FINDFIRST THEN BEGIN
+        Line1_R := Translation_LT."Description Button Line 1";
+        Line2_R := Translation_LT."Description Button Line 2";
+      END;
+    END;
+
+    LOCAL PROCEDURE "#####INSERT#####"@1117300040();
+    BEGIN
+    END;
+
+    PROCEDURE InsertFormButton1@1117300003(ButtonStatus_PT@1117300000 : Record 5053607);
+    VAR
+      Blob_LT@1117300001 : Record 99008535;
+    BEGIN
+      // @InsertFormButton1
+
+      Blob_LT.DELETEALL;
+      InsertFormButton4(ButtonStatus_PT, '', '', Blob_LT);
+    END;
+
+    PROCEDURE InsertFormButton2@1117300004(ButtonStatus_PT@1117300000 : Record 5053607;Line1_P@1117300005 : Text;Line2_P@1117300006 : Text);
+    VAR
+      Blob_LT@1117300002 : Record 99008535;
+    BEGIN
+      // @InsertFormButton2
+
+      Blob_LT.DELETEALL;
+      InsertFormButton4(ButtonStatus_PT, Line1_P, Line2_P, Blob_LT);
+    END;
+
+    PROCEDURE InsertFormButton3@1117300036(ButtonStatus_PT@1117300000 : Record 5053607;Blob_PT@1117300001 : Record 99008535);
+    BEGIN
+      // @InsertFormButton3
+      // TC100006
+
+      InsertFormButton4(ButtonStatus_PT, '', '', Blob_PT);
+    END;
+
+    PROCEDURE InsertFormButton4@1117300045(ButtonStatus_PT@1117300003 : Record 5053607;Line1_P@1117300002 : Text;Line2_P@1117300001 : Text;Blob_PT@1117300000 : Record 99008535);
+    VAR
+      Button_LT@1117300007 : Record 5053606;
+      FormButtonInfo_LT@1117300006 : Record 5053503;
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+      TableInstanceMgt_LC@1117300004 : Codeunit 5053348;
+    BEGIN
+      // @InsertFormButton4
+      // TC100006
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+
+      FormButtonInfo_LT.INIT;
+      FormButtonInfo_LT.Location := CashRegisterSetup_LT.Location;
+      FormButtonInfo_LT.POS := CashRegisterSetup_LT.POS;
+      FormButtonInfo_LT."Button No." := ButtonStatus_PT."Button No.";
+      FormButtonInfo_LT.Colour := ButtonStatus_PT.Background;
+      FormButtonInfo_LT."Font Color" := ButtonStatus_PT.Foreground;
+      FormButtonInfo_LT.Level := ButtonStatus_PT.Level;
+      FormButtonInfo_LT.Position := ButtonStatus_PT.Position;
+
+      Button_LT.GET(ButtonStatus_PT."Button No.");
+      FormButtonInfo_LT.Keyboard := Button_LT.Keyboard;
+
+      Blob_PT.CALCFIELDS(Blob);
+      IF Blob_PT.Blob.HASVALUE THEN BEGIN
+        FormButtonInfo_LT."Show Picture" := TRUE;
+        FormButtonInfo_LT."Button Picture" := Blob_PT.Blob;
+      END;
+
+      GetButtonTranslation(CashRegisterSetup_LT."Template Code", Button_LT."No.", CashRegisterSetup_LT."Language Code", FormButtonInfo_LT."Caption Line 1", FormButtonInfo_LT."Caption Line 2");
+      IF Line1_P <> '' THEN
+        FormButtonInfo_LT."Caption Line 1" := Line1_P;
+
+      IF Line2_P <> '' THEN
+        FormButtonInfo_LT."Caption Line 2" := Line2_P;
+
+      FormButtonInfo_LT.INSERT;
+    END;
+
+    LOCAL PROCEDURE "#####SHORTCUT#####"@1117300039();
+    BEGIN
+    END;
+
+    PROCEDURE ProceedShortcut@1117300006(Shortcut_P@1117300000 : Code[20]) : Boolean;
+    VAR
+      CashRegisterSetup_LT@1117300004 : Record 5053250;
+      Button_LT@1117300001 : Record 5053606;
+      FormFunction_LC@1117300002 : Codeunit 5053281;
+    BEGIN
+      // @ProceedShortcut
+
+      Button_LT.SETRANGE(Shortcut, Shortcut_P);
+      IF Button_LT.FINDFIRST THEN BEGIN
+        // TC100004 +++
+        IF IsButtonInCurrentProcess(Button_LT) THEN BEGIN
+        // TC100004 ---
+          FormFunction_LC.ProceedFunctionNo(Button_LT."Function No.");
+          EXIT(TRUE);
+        // TC100004 +++
+        END;
+        // TC100004 ---
+      END;
+    END;
+
+    PROCEDURE IsButtonInCurrentProcess@1117300007(Button_PT@1117300000 : Record 5053606) : Boolean;
+    VAR
+      ButtonStatus_LT@1117300001 : Record 5053607;
+    BEGIN
+      // @IsButtonInCurrentProcess
+      // TC100004
+      // TC100006
+
+      GetButtonStatus(ButtonStatus_LT);
+      ButtonStatus_LT.SETRANGE("Button No.", Button_PT."No.");
+      EXIT(ButtonStatus_LT.FINDFIRST);
+    END;
+
+    LOCAL PROCEDURE "#####UPDATE#####"@1117300041();
+    BEGIN
+    END;
+
+    PROCEDURE UpdateFormButton@1117300013() : Boolean;
+    VAR
+      CashRegisterSetup_LT@1117300002 : Record 5053250;
+      Process_LT@1117300004 : Record 5053253;
+      Receipt_LT@1117300003 : Record 5053252;
+      ButtonStatus_LT@1117300005 : Record 5053607;
+      FormButtonInfo_LT@1117300000 : Record 5053503;
+      FormTextInfo_LT@1117300006 : Record 5053500;
+      TableInstanceMgt_LC@1117300001 : Codeunit 5053348;
+    BEGIN
+      // @UpdateFormButton
+      // TC100006
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      TableInstanceMgt_LC.GetFormTextInfo(FormTextInfo_LT);
+      TableInstanceMgt_LC.GetProcess(Process_LT);
+      TableInstanceMgt_LC.GetReceipt(Receipt_LT);
+
+      FormButtonInfo_LT.SETRANGE(Location, CashRegisterSetup_LT.Location);
+      FormButtonInfo_LT.SETRANGE(POS, CashRegisterSetup_LT.POS);
+      FormButtonInfo_LT.DELETEALL;
+
+      GetButtonStatus(ButtonStatus_LT);
+
+      // TC100034 +++
+      DisableInactiveButtons(ButtonStatus_LT, CashRegisterSetup_LT, Process_LT, FormTextInfo_LT);
+      // TC100034 ---
+
+      IF FormTextInfo_LT."Function Button on" THEN BEGIN
+        FunctionButtonOn(ButtonStatus_LT, CashRegisterSetup_LT);
+      END ELSE BEGIN
+        //DisableInactiveButtons(ButtonStatus_LT, CashRegisterSetup_LT, Process_LT, FormTextInfo_LT); // TC100034
+        DefaultButtonOn(ButtonStatus_LT);
+
+        DiscountReasonButtonOn(ButtonStatus_LT, CashRegisterSetup_LT, Receipt_LT); // TC100044
+        ServiceButtonOn(ButtonStatus_LT, CashRegisterSetup_LT); // TC100044
+        CABButtonOn(ButtonStatus_LT, CashRegisterSetup_LT); // TC100044
+        TenderButtonOn(ButtonStatus_LT, CashRegisterSetup_LT, Receipt_LT);
+        SelectionButtonOn(ButtonStatus_LT, CashRegisterSetup_LT, Receipt_LT);
+        ReceiptTypeButtonOn(ButtonStatus_LT, Receipt_LT);
+        SetButtonOn(ButtonStatus_LT, CashRegisterSetup_LT, Receipt_LT);
+        CashButtonOn(ButtonStatus_LT, CashRegisterSetup_LT, Receipt_LT, FormTextInfo_LT);
+        StartButtonOn(ButtonStatus_LT, FormTextInfo_LT);
+        CustomerButtonOn(ButtonStatus_LT, CashRegisterSetup_LT, Receipt_LT);
+
+        QuickCustomerButtonOn(ButtonStatus_LT, Receipt_LT);
+        QuickTenderButtonOn(ButtonStatus_LT, Receipt_LT);
+        QuickDiscountButtonOn(ButtonStatus_LT, Receipt_LT);
+        QuickItemButtonOn(ButtonStatus_LT, Receipt_LT); // TC100013
+      END;
+
+      FormButtonInfo_LT.RESET;
+      FormButtonInfo_LT.SETRANGE(Location, CashRegisterSetup_LT.Location);
+      FormButtonInfo_LT.SETRANGE(POS, CashRegisterSetup_LT.POS);
+      EXIT(FormButtonInfo_LT.COUNT > 0);
+    END;
+
+    LOCAL PROCEDURE FunctionButtonOn@1117300047(VAR ButtonStatus_PT@1117300004 : Record 5053607;CashRegisterSetup_PT@1117300001 : Record 5053250);
+    VAR
+      CombineFilter_L@1117300002 : Text;
+    BEGIN
+      // @FunctionButtonOn
+      // TC100006
+
+      CombineFilter_L := '<>%1';
+
+      IF NOT CashRegisterSetup_PT."Set Sale Active" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Bundle Type", '<> %1', ButtonStatus_PT."Bundle Type"::Set);
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF CashRegisterSetup_PT."Select Customer" = CashRegisterSetup_PT."Select Customer"::None THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Bundle Type", ButtonStatus_PT.GETFILTER("Bundle Type") + CombineFilter_L, ButtonStatus_PT."Bundle Type"::Customer);
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF CashRegisterSetup_PT."Voucher Management" = CashRegisterSetup_PT."Voucher Management"::No THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Bundle Type", ButtonStatus_PT.GETFILTER("Bundle Type") + CombineFilter_L, ButtonStatus_PT."Bundle Type"::Voucher);
+        CombineFilter_L := '&<>%1';
+      END;
+
+      // TC100019+++
+      IF NOT CashRegisterSetup_PT."Click and Reserve" THEN  BEGIN
+        ButtonStatus_PT.SETFILTER("Bundle Type", ButtonStatus_PT.GETFILTER("Bundle Type") + CombineFilter_L, ButtonStatus_PT."Bundle Type"::OnlineReserve);
+        CombineFilter_L := '&<>%1';
+      END;
+      // TC100019---
+
+      IF ButtonStatus_PT.FINDSET(TRUE, FALSE) THEN BEGIN
+        REPEAT
+          InsertFormButton1(ButtonStatus_PT);
+        UNTIL ButtonStatus_PT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE DefaultButtonOn@1117300080(VAR ButtonStatus_PT@1117300002 : Record 5053607);
+    BEGIN
+      // @ DefaultButtonOn
+      // TC100006
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::" ");
+      IF ButtonStatus_PT.FINDSET(TRUE, FALSE) THEN REPEAT
+        InsertFormButton1(ButtonStatus_PT);
+      UNTIL ButtonStatus_PT.NEXT = 0;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE QuickCustomerButtonOn@1117300059(VAR ButtonStatus_PT@1117300008 : Record 5053607;Receipt_PT@1117300000 : Record 5053252);
+    VAR
+      QuickCustomer_LT@1117300005 : Record 5053522;
+    BEGIN
+      // @QuickCustomerButtonOn
+      // TC100006
+
+      QuickCustomer_LT.SETRANGE(Type,QuickCustomer_LT.Type::Customer);
+      QuickCustomer_LT.SETRANGE(Location, Receipt_PT.Location);
+      QuickCustomer_LT.SETRANGE(POS, Receipt_PT.POS);
+      IF QuickCustomer_LT.FINDSET THEN BEGIN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::QuickCust);
+        REPEAT
+          ButtonStatus_PT.SETRANGE("Bundle Position", QuickCustomer_LT.Position);
+          IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+            InsertFormButton2(ButtonStatus_PT, QuickCustomer_LT.Code, QuickCustomer_LT.Description);
+          END;
+        UNTIL QuickCustomer_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE QuickTenderButtonOn@1117300061(VAR ButtonStatus_PT@1117300007 : Record 5053607;Receipt_PT@1117300000 : Record 5053252);
+    VAR
+      QuickTender_LT@1117300005 : Record 5053522;
+    BEGIN
+      // @QuickTenderButtonOn()
+      // TC100006
+
+      QuickTender_LT.SETRANGE(Type, QuickTender_LT.Type::Tender);
+      QuickTender_LT.SETRANGE(Location, Receipt_PT.Location);
+      QuickTender_LT.SETRANGE(POS, Receipt_PT.POS);
+      IF QuickTender_LT.FINDSET THEN BEGIN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::QuickTender);
+        REPEAT
+          ButtonStatus_PT.SETRANGE("Bundle Position",QuickTender_LT.Position);
+          IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+            InsertFormButton2(ButtonStatus_PT, QuickTender_LT.Description, '');
+          END;
+        UNTIL QuickTender_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE QuickDiscountButtonOn@1117300329(VAR ButtonStatus_PT@1117300008 : Record 5053607;Receipt_PT@1117300000 : Record 5053252);
+    VAR
+      QuickDiscount_LT@1117300005 : Record 5053522;
+      DiscountReason_LT@1117300007 : Record 5053258;
+    BEGIN
+      // @QuickDiscountButtonOn
+      // TC100006
+
+      QuickDiscount_LT.SETRANGE(Type, QuickDiscount_LT.Type::Discount);
+      QuickDiscount_LT.SETRANGE(Location, Receipt_PT.Location);
+      QuickDiscount_LT.SETRANGE(POS, Receipt_PT.POS);
+      QuickDiscount_LT.SETRANGE("Starting Date", 0D, TODAY);
+      QuickDiscount_LT.SETFILTER("Ending Date", '%1|>=%2', 0D, TODAY);
+      IF QuickDiscount_LT.FINDSET THEN BEGIN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::QuickDisc);
+        REPEAT
+          IF DiscountReason_LT.GET(QuickDiscount_LT.Code) THEN BEGIN
+            IF ((Receipt_PT."Receipt Mode" = Receipt_PT."Receipt Mode"::Sale) AND
+               (DiscountReason_LT."Discount Usage" IN [DiscountReason_LT."Discount Usage"::Lines, DiscountReason_LT."Discount Usage"::"Lines+Receipt"])) OR
+               ((Receipt_PT."Receipt Mode" = Receipt_PT."Receipt Mode"::Total) AND
+               (DiscountReason_LT."Discount Usage" IN [DiscountReason_LT."Discount Usage"::Receipt, DiscountReason_LT."Discount Usage"::"Lines+Receipt"])) THEN BEGIN
+
+              ButtonStatus_PT.SETRANGE("Bundle Position", QuickDiscount_LT.Position);
+              IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+                InsertFormButton2(ButtonStatus_PT, QuickDiscount_LT.Description, '');
+              END;
+            END;
+          END;
+        UNTIL QuickDiscount_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE QuickItemButtonOn@1117300022(VAR ButtonStatus_PT@1117300008 : Record 5053607;Receipt_PT@1117300000 : Record 5053252);
+    VAR
+      QuickItem_LT@1117300005 : Record 5053522;
+    BEGIN
+      // @QuickItemButtonOn
+      // TC100013
+
+      QuickItem_LT.SETRANGE(Type,QuickItem_LT.Type::Item);
+      QuickItem_LT.SETRANGE(Location,Receipt_PT.Location);
+      QuickItem_LT.SETRANGE(POS,Receipt_PT.POS);
+      IF QuickItem_LT.FINDSET THEN BEGIN
+        ButtonStatus_PT.SETRANGE("Bundle Type",ButtonStatus_PT."Bundle Type"::QuickItem);
+        REPEAT
+          ButtonStatus_PT.SETRANGE("Bundle Position",QuickItem_LT.Position);
+          IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+            InsertFormButton2(ButtonStatus_PT,QuickItem_LT.Code,QuickItem_LT.Description);
+          END;
+        UNTIL QuickItem_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE DiscountReasonButtonOn@1117300043(VAR ButtonStatus_PT@1117300002 : Record 5053607;CashRegisterSetup_PT@1117300003 : Record 5053250;Receipt_PT@1117300000 : Record 5053252);
+    VAR
+      DiscountReason_LT@1117300001 : Record 5053258;
+    BEGIN
+      // @DiscountReasonButtonOn
+      // TC100006
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Discount);
+
+      CASE Receipt_PT."Line Type" OF
+        Receipt_PT."Line Type"::"Discount Code" : DiscountReason_LT.SETRANGE("Price Change Type", DiscountReason_LT."Price Change Type"::Discount);
+        Receipt_PT."Line Type"::"Reduce Code" : DiscountReason_LT.SETRANGE("Price Change Type", DiscountReason_LT."Price Change Type"::Reduce);
+      END;
+
+      CASE Receipt_PT."Receipt Mode" OF
+        Receipt_PT."Receipt Mode"::Sale:
+        BEGIN
+          DiscountReason_LT.SETFILTER("Discount Usage", '%1|%2', DiscountReason_LT."Discount Usage"::Lines, DiscountReason_LT."Discount Usage"::"Lines+Receipt");
+          IF (Receipt_PT."Action Type" <> Receipt_PT."Action Type"::Discount)
+            AND (Receipt_PT."Action Type" <> Receipt_PT."Action Type"::Reduce) // BGF00001
+            THEN
+            DiscountReason_LT.SETRANGE("Price Change Type", DiscountReason_LT."Price Change Type"::"New Sales Price");
+        END;
+        Receipt_PT."Receipt Mode"::Total:
+        BEGIN
+          DiscountReason_LT.SETFILTER("Discount Usage", '%1|%2', DiscountReason_LT."Discount Usage"::Receipt, DiscountReason_LT."Discount Usage"::"Lines+Receipt");
+        END;
+      END;
+
+      IF DiscountReason_LT.FINDSET(TRUE, FALSE) THEN BEGIN
+        REPEAT
+          ButtonStatus_PT.SETRANGE("Bundle Position", DiscountReason_LT."Button No.");
+          IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+            // TC100044 +++
+            GetTranslation(5053258, DiscountReason_LT."Discount Code", CashRegisterSetup_PT."Language Code", DiscountReason_LT."Button Caption", DiscountReason_LT."Button Caption 2");
+            // TC100044 ---
+            InsertFormButton2(ButtonStatus_PT, DiscountReason_LT."Button Caption", DiscountReason_LT."Button Caption 2");
+          END;
+        UNTIL DiscountReason_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE ServiceButtonOn@1117300089(VAR ButtonStatus_PT@1117300006 : Record 5053607;CashRegisterSetup_PT@1117300007 : Record 5053250);
+    VAR
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+      ButtonStatus_LT@1117300004 : Record 5053607;
+      Process_LT@1117300003 : Record 5053253;
+      Receipt_LT@1117300002 : Record 5053252;
+      Service_LT@1117300001 : Record 5053267;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // @ServiceButtonOn
+      // TC100006
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Service);
+
+      Service_LT.SETFILTER("Button No.",'<>%1', 0);
+      IF Service_LT.FINDSET THEN BEGIN
+        REPEAT
+          ButtonStatus_PT.SETRANGE("Bundle Position", Service_LT."Button No.");
+          IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+            // TC100044 +++
+            GetTranslation(5053267, Service_LT.Code, CashRegisterSetup_PT."Language Code", Service_LT."Button Caption", Service_LT."Button Caption 2");
+            // TC100044 ---
+            InsertFormButton2(ButtonStatus_PT, Service_LT."Button Caption", Service_LT."Button Caption 2");
+          END;
+        UNTIL Service_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE CABButtonOn@1117300096(VAR ButtonStatus_PT@1117300006 : Record 5053607;CashRegisterSetup_PT@1117300007 : Record 5053250);
+    VAR
+      CashRegisterSetup_LT@1117300005 : Record 5053250;
+      ButtonStatus_LT@1117300004 : Record 5053607;
+      Process_LT@1117300003 : Record 5053253;
+      Receipt_LT@1117300002 : Record 5053252;
+      CAB_LT@1117300001 : Record 5053303;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // @CABButtonOn
+      // TC100006
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::CAB);
+
+      CAB_LT.SETFILTER("Button No.",'<>%1', 0);
+      IF CAB_LT.FINDSET THEN BEGIN
+        REPEAT
+          ButtonStatus_PT.SETRANGE("Bundle Position", CAB_LT."Button No.");
+          IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+            // TC100044 +++
+            GetTranslation(5053303, CAB_LT.Code, CashRegisterSetup_PT."Language Code", CAB_LT."Button Caption", CAB_LT."Button Caption 2");
+            // TC100044 ---
+            InsertFormButton2(ButtonStatus_PT, CAB_LT."Button Caption", CAB_LT."Button Caption 2");
+          END;
+        UNTIL CAB_LT.NEXT = 0;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE TenderButtonOn@1117300103(VAR ButtonStatus_PT@1117300008 : Record 5053607;CashRegisterSetup_PT@1117300009 : Record 5053250;Receipt_PT@1117300001 : Record 5053252);
+    VAR
+      EftCashRegisterSetup_LT@1117300006 : Record 5053268;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+      VoucherMgt_LC@1117300002 : Codeunit 5053264;
+      CombineFilter_L@1117300007 : Text;
+    BEGIN
+      // @TenderButtonOn
+      // TC100006
+
+      CombineFilter_L := '%1';
+
+      IF CashRegisterSetup_PT."Allow Tender Card" THEN BEGIN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Card);
+        CombineFilter_L := '|%1';
+
+        TableInstanceMgt_LC.GetEftCashRegisterSetup(EftCashRegisterSetup_LT);
+        IF EftCashRegisterSetup_LT."Terminal Connected" THEN
+          ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::"Uni Card")
+      END;
+
+      IF CashRegisterSetup_PT."Allow Tender Voucher" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Bundle Type", ButtonStatus_PT.GETFILTER("Bundle Type") + CombineFilter_L, ButtonStatus_PT."Bundle Type"::Voucher);
+        CombineFilter_L := '|%1';
+
+        Receipt_PT.CALCFIELDS("Only Sale Sum#","Balance (LCY)#");
+        IF (Receipt_PT."Only Sale Sum#" < 0) OR (Receipt_PT."Balance (LCY)#" < 0) THEN BEGIN
+          IF VoucherMgt_LC.CheckRestVoucherButtonOn(Receipt_PT) THEN BEGIN
+            ButtonStatus_PT.SETFILTER("Bundle Type", ButtonStatus_PT.GETFILTER("Bundle Type") + CombineFilter_L, ButtonStatus_PT."Bundle Type"::ReturnVoucher);
+          END;
+        END;
+      END;
+
+      IF CashRegisterSetup_PT."Allow Tender Invoice" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Bundle Type", ButtonStatus_PT.GETFILTER("Bundle Type") + CombineFilter_L, ButtonStatus_PT."Bundle Type"::Invoice);
+      END;
+
+      IF ButtonStatus_PT.GETFILTER("Bundle Type") <> '' THEN BEGIN
+        IF ButtonStatus_PT.FINDSET(TRUE, FALSE) THEN BEGIN
+          REPEAT
+            InsertFormButton1(ButtonStatus_PT);
+          UNTIL ButtonStatus_PT.NEXT = 0;
+        END;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE SelectionButtonOn@1117300060(VAR ButtonStatus_PT@1117300008 : Record 5053607;CashRegisterSetup_PT@1117300009 : Record 5053250;Receipt_PT@1117300007 : Record 5053252);
+    VAR
+      Tender_LT@1117300002 : Record 5053256;
+      EftCashRegisterSetup_LT@1117300001 : Record 5053268;
+      TableInstanceMgt_LC@1117300000 : Codeunit 5053348;
+    BEGIN
+      // @SelectionButtonOn
+      // TC100006
+
+      // TC100057 +++
+      //IF CashRegisterSetup_PT."Receipt Type Selection" THEN EXIT;
+      IF NOT CashRegisterSetup_PT."Receipt Type Selection" THEN EXIT;
+      // TC100057 ---
+
+      Receipt_PT.CALCFIELDS("Number of all Receipt Lines#");
+      IF NOT Receipt_PT."Selection Sale" AND (Receipt_PT."Number of all Receipt Lines#" > 0) THEN EXIT;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::ReturnSelection);
+      IF Receipt_PT."Number of all Receipt Lines#" = 0 THEN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Selection);
+
+      IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+        InsertFormButton1(ButtonStatus_PT);
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE ReceiptTypeButtonOn@1117300109(VAR ButtonStatus_PT@1117300002 : Record 5053607;Receipt_PT@1117300000 : Record 5053252);
+    BEGIN
+      // @ReceiptTypeButtonOn
+      // TC100006
+
+      Receipt_PT.CALCFIELDS("Number of all Receipt Lines#");
+      IF Receipt_PT."Number of all Receipt Lines#" > 0 THEN EXIT;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::ReceiptType);
+      IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+        InsertFormButton1(ButtonStatus_PT);
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE SetButtonOn@1117300116(VAR ButtonStatus_PT@1117300000 : Record 5053607;CashRegisterSetup_PT@1117300001 : Record 5053250;Receipt_PT@1117300002 : Record 5053252);
+    BEGIN
+      // @SetButtonOn
+      // TC100006
+
+      IF NOT CashRegisterSetup_PT."Set Sale Active" THEN EXIT;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Set);
+      IF Receipt_PT.Set  THEN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::EndSet);
+
+      IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+        InsertFormButton1(ButtonStatus_PT);
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE CashButtonOn@1117300019(VAR ButtonStatus_PT@1117300002 : Record 5053607;CashRegisterSetup_PT@1117300001 : Record 5053250;Receipt_PT@1117300000 : Record 5053252;FormTextInfo_PT@1117300004 : Record 5053500);
+    VAR
+      TenderButtonSetup_LT@1117300003 : Record 5053278;
+      Blob_LT@1117300005 : Record 99008535;
+    BEGIN
+      // @CashButtonOn
+      // TC100006
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Cash);
+
+      TenderButtonSetup_LT.SETRANGE(Tender, CashRegisterSetup_PT."Default Tender");
+      IF Receipt_PT."Line Type" = Receipt_PT."Line Type"::Cash THEN
+        TenderButtonSetup_LT.SETRANGE(Tender, FormTextInfo_PT.Tender);
+
+      TenderButtonSetup_LT.SETFILTER("Button No.", '<>%1', 0);
+      TenderButtonSetup_LT.SETRANGE(Blocked, FALSE);
+      IF TenderButtonSetup_LT.FINDSET(TRUE, FALSE) THEN REPEAT
+        ButtonStatus_PT.SETRANGE("Bundle Position", TenderButtonSetup_LT."Button No.");
+        IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+          TenderButtonSetup_LT.CALCFIELDS("Button Picture");
+          IF TenderButtonSetup_LT."Button Picture".HASVALUE THEN BEGIN
+            Blob_LT.DELETEALL;
+            Blob_LT.Blob := TenderButtonSetup_LT."Button Picture";
+            Blob_LT.INSERT;
+          END;
+
+          InsertFormButton4(ButtonStatus_PT, TenderButtonSetup_LT."Button Caption", TenderButtonSetup_LT."Button Caption 2", Blob_LT);
+        END;
+      UNTIL TenderButtonSetup_LT.NEXT = 0;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+      ButtonStatus_PT.SETRANGE("Bundle Position");
+    END;
+
+    LOCAL PROCEDURE StartButtonOn@1117300020(VAR ButtonStatus_PT@1117300001 : Record 5053607;FormTextInfo_PT@1117300000 : Record 5053500);
+    BEGIN
+      // @StartButtonOn
+      // TC100006
+
+      IF NOT FormTextInfo_PT."POS Start" THEN EXIT;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Start);
+      IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+        InsertFormButton1(ButtonStatus_PT);
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    LOCAL PROCEDURE CustomerButtonOn@1117300021(VAR ButtonStatus_PT@1117300002 : Record 5053607;CashRegisterSetup_PT@1117300001 : Record 5053250;Receipt_PT@1117300000 : Record 5053252);
+    BEGIN
+      // @CustomerButtonOn
+      // TC100006
+
+      IF (CashRegisterSetup_PT."Select Customer" <> CashRegisterSetup_PT."Select Customer"::None) AND (Receipt_PT."Customer No." = '') THEN BEGIN
+        ButtonStatus_PT.SETRANGE("Bundle Type", ButtonStatus_PT."Bundle Type"::Customer);
+        IF ButtonStatus_PT.FINDFIRST THEN BEGIN
+          InsertFormButton1(ButtonStatus_PT);
+        END;
+      END;
+
+      ButtonStatus_PT.SETRANGE("Bundle Type");
+    END;
+
+    PROCEDURE DisableInactiveButtons@1117300023(VAR ButtonStatus_PT@1117300006 : Record 5053607;CashRegisterSetup_PT@1117300005 : Record 5053250;Process_PT@1117300001 : Record 5053253;FormTextInfo_PT@1117300002 : Record 5053500);
+    VAR
+      TaxFreeSetup_LT@1117300003 : Record 5053735;
+      Tender_LT@1117300004 : Record 5053256;
+      CombineFilter_L@1117300000 : Text;
+    BEGIN
+      // @DisableInactiveButtons
+      // TC100006
+
+      CombineFilter_L := '<>%1';
+
+      CASE Process_PT."POS Mode" OF
+        Process_PT."POS Mode"::"Start Mode",
+        Process_PT."POS Mode"::"Closing Mode",
+        Process_PT."POS Mode"::Finished:
+        BEGIN
+          ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 143); // Zwischenbericht
+          CombineFilter_L := '&<>%1';
+        END;
+      END;
+
+      Tender_LT.SETRANGE(Branch, CashRegisterSetup_PT.Location);
+      Tender_LT.SETRANGE(POS, CashRegisterSetup_PT.POS);
+      Tender_LT.SETRANGE(Tender_LT."Unknown Voucher", TRUE);
+      IF NOT Tender_LT.FINDFIRST THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 60); // Unbekannter Gutschein
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF CashRegisterSetup_PT."Voucher Management" = CashRegisterSetup_PT."Voucher Management"::No THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 28); // Gutschein
+        CombineFilter_L := '&<>%1';
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 29); // Restgutschein
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 41); // Gutschein
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 60); // Unbekannter Gutschein
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 104); // Gutscheinverkauf
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 106); // Gutscheinverkauf
+      END;
+
+      IF NOT CashRegisterSetup_PT."Receipt Type Transfer" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 38); // Umlagerung
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF NOT CashRegisterSetup_PT."Receipt Type Warehouse Receipt" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 145); // Wareneingang
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF NOT CashRegisterSetup_PT."Receipt Type Withdrawal" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 53); // Auszahlung
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF NOT CashRegisterSetup_PT."Receipt Type Receive Cash" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 48); // Einzahlung
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF NOT CashRegisterSetup_PT."Receipt Type Selection" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 45); // Komplett zurück
+        CombineFilter_L := '&<>%1';
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 52); // Auswahl
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 81); // Auswahl Verkauf
+      END;
+
+      IF NOT CashRegisterSetup_PT."Receipt Type Open Item Balance" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 47); // OP-Ausgleich
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF NOT CashRegisterSetup_PT."Sale with Quantity" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 17); // Menge
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF CashRegisterSetup_PT."Change Price not allowed" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 51); // Neupreis
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF NOT CashRegisterSetup_PT."Set Sale Active" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 58); // Set Start
+        CombineFilter_L := '&<>%1';
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 82); // Set Ende
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 97); // Set Retoure
+      END;
+
+      IF NOT CashRegisterSetup_PT."Belated Receipt Reversal" THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 99); // Nachträgliches Bon-Storno
+        CombineFilter_L := '&<>%1';
+      END;
+
+      IF FormTextInfo_PT."Display Amount Left" <= 0 THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 9); // Total
+        CombineFilter_L := '&<>%1';
+      END;
+
+      // TC100022 +++
+      IF NOT TaxFreeSetup_LT.GET(CashRegisterSetup_PT.Location, CashRegisterSetup_PT.POS) THEN BEGIN
+        ButtonStatus_PT.SETFILTER("Button No.", ButtonStatus_PT.GETFILTER("Button No.") + CombineFilter_L, 185); // Tax-Free
+        CombineFilter_L := '&<>%1';
+      END;
+      // TC100022 ---
+    END;
+
+    LOCAL PROCEDURE "#####CREATE#####"@1117300042();
+    BEGIN
+    END;
+
+    PROCEDURE CreateButton@1117300008();
+    VAR
+      Button_LT@1117300000 : Record 5053606;
+    BEGIN
+      // @CreateButton
+      // TC100006
+
+      Button_LT.DELETEALL;
+
+      // "No.", "Function No.", "Position", "Level", "Bundle Position", "Bundle Type", "Keyboard", "Background", "Foreground", "Shortcut"
+
+      InsertButton(  1,  69, 19,  1,  0,  0, FALSE, GetColor(122), GetColor(  0), '');
+      InsertButton(  2,   5, 19,  1,  0,  0, FALSE, GetColor(122), GetColor(  0), '');
+      InsertButton(  3,  73, 19,  1,  0,  0, FALSE, GetColor(122), GetColor(  0), '');
+      InsertButton(  4,  31, 19,  1,  0,  3, FALSE, GetColor( 78), GetColor(  0), '');
+      InsertButton(  5,  27, 19,  1,  0,  0, FALSE, GetColor(120), GetColor(  0), '');
+      InsertButton(  6,  20,  5,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton(  7,  34,  1,  1,  0,  0, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(  8,  72, 15,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton(  9,  19,  1,  1,  0,  0, FALSE, GetColor(120), GetColor(  0), '');
+      InsertButton( 10,  30,  2,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 11,  85,  3,  1,  0,  0, FALSE, GetColor(126), GetColor(  0), '');
+      InsertButton( 12,  79,  4,  1,  0, 15, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 13,  78,  4,  1,  0, 14, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 14,  38,  1,  1,  0, 11, FALSE, GetColor( 87), GetColor(138), '');
+      InsertButton( 15,  53,  4,  1,  0,  0, FALSE, GetColor(126), GetColor(  0), '');
+      InsertButton( 16,  65,  4,  1,  0,  0, FALSE, GetColor(126), GetColor(  0), '');
+      InsertButton( 17,  66,  4,  1,  0,  0, FALSE, GetColor(141), GetColor(  0), '');
+      InsertButton( 18,   6,  4,  1,  1,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 19,   7,  5,  1,  2,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 20,   8,  6,  1,  3,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 21,   9,  7,  1,  4,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 22,  10,  8,  1,  5,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 23,  11,  9,  1,  6,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 24,  12, 10,  1,  7,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 25,  13, 11,  1,  8,  4, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 26,  81,  5,  1,  0, 14, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 27,  59,  5,  1,  0,  0, FALSE, GetColor( 73), GetColor(  0), '');
+      InsertButton( 28,  22,  8,  1,  0, 16, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 29,  62,  7,  1,  0,  7, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 30,  61,  6,  1,  0,  0, FALSE, GetColor(101), GetColor(  0), '');
+      InsertButton( 31,  21,  7,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 32,  32,  7,  1,  0,  0,  TRUE, GetColor(130), GetColor(  0), '');
+      InsertButton( 33,  33,  7,  1,  0,  0, FALSE, GetColor( 59), GetColor(  0), '');
+      InsertButton( 34,  29,  7,  1,  0,  0, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton( 35,  80,  8,  1,  0, 14, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 36,  68,  8,  1,  0,  0, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 37,  57,  8,  1,  0,  0, FALSE, GetColor( 59), GetColor(  0), '');
+      InsertButton( 38,  71,  8,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 39,  83,  9,  1,  0, 14, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 40,  52,  9,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 41,  24, 10,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 42,  23, 10,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 43,  28, 11,  1,  0, 17, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 44,  55, 11,  1,  0,  6, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton( 45,  37,  5,  1,  0, 10, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 46,  82, 12,  1,  0, 14, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 47,  58, 10,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 48,  51, 12,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 49,  60, 13,  1,  0,  0, FALSE, GetColor(114), GetColor(  0), '');
+      InsertButton( 50,  56, 12,  1,  0,  0, FALSE, GetColor(114), GetColor(  0), '');
+      InsertButton( 51,  54, 14,  1,  0,  0, FALSE, GetColor(114), GetColor(  0), '');
+      InsertButton( 52,  67, 13,  1,  0,  9, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 53,  50, 13,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 54, 148, 12,  1,  1, 20, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 55, 148, 16,  1,  2, 20, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 56,  77, 16,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 57,  74, 13,  1,  0,  0,  TRUE, GetColor(130), GetColor(  0), '');
+      InsertButton( 59,  70, 14,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 60,  25,  9,  1,  0, 16, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 61,  26, 15,  1,  0,  0, FALSE, GetColor( 87), GetColor(138), '');
+      InsertButton( 62,  18, 15,  1,  0,  0, FALSE, GetColor( 87), GetColor(138), '');
+      InsertButton( 63,  63, 15,  1,  0,  0, FALSE, GetColor( 20), GetColor(  0), '');
+      InsertButton( 64,  84, 18,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 65,   1,  4,  1,  1,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton( 66,   2,  5,  1,  2,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton( 67,   3,  6,  1,  3,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton( 68,   4,  7,  1,  4,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton( 69,  14, 16,  1,  1,  5, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 70,  15, 17,  1,  2,  5, FALSE, GetColor(118), GetColor(  0), '');
+      InsertButton( 71, 134, 12,  1,  9,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 72, 135, 13,  1, 10,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 73,  39,  4,  1,  1,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 74,  40,  5,  1,  2,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 75,  41,  6,  1,  3,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 76,  42,  7,  1,  4,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 77,  43,  8,  1,  5,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 78,  44,  9,  1,  6,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 79,  45, 10,  1,  7,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 80,  46, 11,  1,  8,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton( 81,  64,  5,  1,  0,  9, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton( 83,  34,  0,  1,  0,  0, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton( 84,   0,  2,  1,  0,  0,  TRUE, GetColor( 40), GetColor(  0), '');
+      InsertButton( 85,  53,  2,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 86,  90,  8,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 87,  88,  4,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 88,  34,  0,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 89,  89,  5,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 90,  91, 16,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 91,  92, 17,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      //InsertButton( 92, 146, 18,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), ''); // TC100014
+      InsertButton( 93,   0,  9,  1,  0,  0,  TRUE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 94,  94, 10,  1,  0, 16, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 95,   0,  6,  2,  0,  6, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 96,  55,  7,  1,  0,  6, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 97,  98, 12,  1,  0, 12, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 98,  86, 15,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton( 99,  97, 14,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(100,   0, 19,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(101,  87, 18,  1,  0,  0, FALSE, GetColor(130), GetColor(  0), '');
+      InsertButton(102, 101, 16,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(103,  63, 14,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(104,  93,  9,  1,  0,  0, FALSE, GetColor(120), GetColor(  0), '');
+      InsertButton(105,  95, 11,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(106,  93,  0,  1,  0,  0, FALSE, GetColor(120), GetColor(  0), '');
+      InsertButton(107,  96, 18,  1,  0,  0, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(108,  54, 13,  1,  0,  0, FALSE, GetColor(114), GetColor(  0), '');
+      InsertButton(109,  99,  3,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(110, 100,  3,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(111,  53,  1,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(112, 102,  5,  3,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(113, 103,  8,  1,  5,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(114, 104,  9,  1,  6,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(115, 105, 10,  1,  7,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(116, 106, 11,  1,  8,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(117, 107, 12,  1,  9,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(118, 108, 13,  1, 10,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(119, 109, 14,  1, 11,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(120, 110, 15,  1, 12,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(121, 111, 16,  1, 13,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(122, 112, 17,  1, 14,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(123, 113, 18,  1, 15,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(124, 114,  0,  1, 16,  2, FALSE, GetColor( 29), GetColor(  0), '');
+      InsertButton(125, 115,  1,  1,  0,  0, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(126, 116, 18,  1,  1, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(127, 117, 14,  1,  2, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(128, 118, 10,  1,  3, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(129, 119,  6,  1,  4, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(130, 120,  2,  1,  5, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(131, 121, 17,  1,  6, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(132, 122, 13,  1,  7, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(133, 123,  9,  1,  8, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(134, 124, 16,  1,  9, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(135, 125, 12,  1, 10, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(136, 126,  8,  1, 11, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(137, 127,  4,  1, 12, 18, FALSE, GetColor( 54), GetColor(  0), '');
+      InsertButton(138,  69,  7,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton(139, 128,  9,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton(140,  60, 13,  1,  0,  0, FALSE, GetColor(114), GetColor(  0), '');
+      InsertButton(141, 129, 18,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton(142, 130, 16,  1,  0,  0, FALSE, GetColor( 40), GetColor(  0), '');
+      InsertButton(143, 131,  5,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(144, 132,  7,  1,  0,  0,  TRUE, GetColor(130), GetColor(  0), '');
+      InsertButton(145, 133, 16,  1,  0,  0, FALSE, GetColor( 18), GetColor(  0), '');
+      InsertButton(146, 136, 14,  1, 11,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton(147, 137, 15,  1, 12,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton(148, 138, 16,  1, 13,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton(149, 139, 17,  1, 14,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton(150, 140, 18,  1, 15,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton(151, 141, 19,  1, 16,  1, FALSE, GetColor(140), GetColor(  0), '');
+      InsertButton(152, 142,  7,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(153, 143, 17,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(154, 144,  0,  1,  0,  0, FALSE, GetColor(130), GetColor(  0), '');
+      InsertButton(155, 145, 13,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(156, 149, 11,  1,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(157, 150, 14,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(160, 147,  4,  1,  1, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(161, 147,  5,  1,  2, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(162, 147,  6,  1,  3, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(163, 147,  7,  1,  4, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(164, 147,  8,  1,  5, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(165, 147,  9,  1,  6, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(166, 147, 10,  1,  7, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(167, 147, 11,  1,  8, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(168, 147, 12,  1,  9, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(169, 147, 13,  1, 10, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(170, 147, 14,  1, 11, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(171, 147, 15,  1, 12, 19, FALSE, GetColor( 42), GetColor(  0), '');
+      // TC100013 +++
+      InsertButton(172, 151,  4,  2,  1, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(173, 151,  5,  2,  2, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(174, 151,  6,  2,  3, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(175, 151,  7,  2,  4, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(176, 151,  8,  2,  5, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(177, 151,  9,  2,  6, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(178, 151, 10,  2,  7, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(179, 151, 11,  2,  8, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(180, 151, 12,  2,  9, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(181, 151, 13,  2, 10, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(182, 151, 14,  2, 11, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      InsertButton(183, 151, 15,  2, 12, 21, FALSE, GetColor( 42), GetColor(  0), '');
+      // TC100013 ---
+      InsertButton(184, 152,  1,  1,  0, 22, FALSE, GetColor(  0), GetColor(  0), '');             // TC100019
+      InsertButton(185, 153,  6,  1,  0,  0, FALSE, GetColor( 20), GetColor(  0), '');             // TC100022
+
+      // TC100068 +++
+      InsertButton(186, 154,  0,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(187, 155,  1,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      InsertButton(188, 156,  2,  2,  0,  0, FALSE, GetColor(  0), GetColor(  0), '');
+      // TC100068 ---
+    END;
+
+    PROCEDURE InsertButton@1117300009(No_P@1117300013 : Integer;FunctionNo_P@1117300011 : Integer;Position_P@1117300008 : Integer;Level_P@1117300009 : Integer;BundlePosition_P@1117300003 : Integer;BundleType_P@1117300002 : Integer;Keyboard_P@1117300005 : Boolean;Background_P@1117300000 : Text[30];Foreground_P@1117300006 : Text;Shortcut_P@1117300007 : Text);
+    VAR
+      Button_LT@1117300014 : Record 5053606;
+      Setup_LT@1117300010 : Record 5053260;
+    BEGIN
+      // @InsertButton
+      // TC100006
+
+      Setup_LT.GET;
+      IF Setup_LT."Single Coloured Button" THEN BEGIN
+        Background_P := '';
+        Foreground_P := '';
+      END;
+
+      Button_LT.INIT;
+      Button_LT."No." := No_P;
+      Button_LT."Function No." := FunctionNo_P;
+      Button_LT.Level := Level_P;
+      Button_LT.Position := Position_P;
+      Button_LT."Bundle Position" := BundlePosition_P;
+      Button_LT."Bundle Type" := BundleType_P;
+      Button_LT.Keyboard := Keyboard_P;
+      Button_LT.Background := Background_P;
+      Button_LT.Foreground := Foreground_P;
+
+      // TC100056 +++
+      //Button_LT.Shortcut := Shortcut_P;
+      Button_LT.VALIDATE(Shortcut, Shortcut_P);
+      // TC100056 ---
+
+      Button_LT.Active := TRUE;
+      Button_LT.INSERT;
+    END;
+
+    PROCEDURE CreateButtonStatus@1117300010(Template_P@1117300001 : Text);
+    VAR
+      ButtonStatus_LT@1117300000 : Record 5053607;
+    BEGIN
+      // @CreateButtonStatus
+      // TC100006
+
+      ButtonStatus_LT.SETRANGE("POS Template", Template_P);
+      ButtonStatus_LT.DELETEALL;
+
+      CreateFunctionMode(Template_P);
+      CreateStartMode(Template_P);
+      CreateSaleMode(Template_P);
+      CreateTotalMode(Template_P);
+      CreatePaymentMode(Template_P);
+      CreateCABMode(Template_P);
+      CreateTransferMode(Template_P);
+      CreateSelectionMode(Template_P);
+      CreateWarehouseMode(Template_P);
+      CreateClosingMode(Template_P);
+      CreateFinishedMode(Template_P);
+      CreatePauseMode(Template_P);
+    END;
+
+    PROCEDURE InsertButtonStatus@1117300014(ButtonStatus_PT@1117300003 : Record 5053607;ButtonNo_P@1117300001 : Integer);
+    BEGIN
+      // @InsertButtonStatus
+      // TC100006
+
+      ButtonStatus_PT.VALIDATE("Button No.", ButtonNo_P);
+      ButtonStatus_PT.INSERT;
+    END;
+
+    PROCEDURE CreateSimpleButton@1117300016();
+    VAR
+      Process_LT@1117300001 : Record 5053253;
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      // @CreateSimpleButton
+      // TC100006
+
+      InsertSimpleButton('STANDARD', 1488, 1488, 14, 3, 'Black', 'White', 'CTRL+ALT+H', 'DEU', 'Hallo', 'BE-POS',
+                         Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt",
+                         Receipt_LT."Receipt Mode"::Sale, Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::Idno);
+    END;
+
+    PROCEDURE InsertSimpleButton@1117300015(Template_P@1117300010 : Code[10];No_P@1117300000 : Integer;FunctionNo_P@1117300001 : Integer;Position_P@1117300002 : Integer;Level_P@1117300003 : Integer;Background_P@1117300004 : Text;Foreground_P@1117300005 : Text;Shortcut_P@1117300006 : Code[20];Language_P@1117300009 : Code[3];Caption1_P@1117300007 : Text[30];Caption2_P@1117300008 : Text[30];Mode_P@1117300012 : Integer;ReceiptType_P@1117300013 : Integer;ReceiptMode_P@1117300014 : Integer;ActionType_P@1117300015 : Integer;LineType_P@1117300016 : Integer);
+    VAR
+      Button_LT@1117300017 : Record 5053606;
+      ButtonTranslation_LT@1117300018 : Record 5053291;
+      ButtonStatus_LT@1117300011 : Record 5053607;
+    BEGIN
+      // @InsertSimpleButton
+      // TC100006
+
+      IF NOT Button_LT.GET(No_P) THEN BEGIN
+        InsertButton(No_P, FunctionNo_P, Position_P, Level_P, 0, 0, FALSE, Background_P, Foreground_P, Shortcut_P);
+      END;
+
+      IF NOT ButtonTranslation_LT.GET(Template_P, No_P, Language_P) THEN BEGIN
+        InsertButtonTranslation(Template_P, No_P, Language_P, Caption1_P, Caption2_P);
+      END;
+
+      GetButtonStatus(ButtonStatus_LT);
+      ButtonStatus_LT.SETRANGE("Button No.", No_P);
+      IF NOT ButtonStatus_LT.FINDFIRST THEN BEGIN
+        CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Mode_P, ReceiptType_P, ReceiptMode_P, ActionType_P, LineType_P);
+        InsertButtonStatus(ButtonStatus_LT, No_P);
+      END;
+    END;
+
+    PROCEDURE "#####MODE#####"@1117300025();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE CreateFunctionMode@1117300048(Template_P@1117300003 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300002 : Record 5053607;
+      Process_LT@1117300001 : Record 5053253;
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      // @CreateFunctionMode
+      // TC100006
+
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, -1, -1 , -1, -1, -1);
+      InsertButtonStatus(ButtonStatus_LT,  85);
+      InsertButtonStatus(ButtonStatus_LT,  86);
+      InsertButtonStatus(ButtonStatus_LT,  87);
+      InsertButtonStatus(ButtonStatus_LT,  88);
+      //InsertButtonStatus(ButtonStatus_LT,  89);
+      //InsertButtonStatus(ButtonStatus_LT,  90);
+      //InsertButtonStatus(ButtonStatus_LT,  91);
+      //InsertButtonStatus(ButtonStatus_LT,  92); // TC100014
+      InsertButtonStatus(ButtonStatus_LT,  93);
+      InsertButtonStatus(ButtonStatus_LT,  94);
+      //InsertButtonStatus(ButtonStatus_LT,  95);
+      InsertButtonStatus(ButtonStatus_LT,  96);
+      InsertButtonStatus(ButtonStatus_LT,  97);
+      InsertButtonStatus(ButtonStatus_LT,  98);
+      //InsertButtonStatus(ButtonStatus_LT,  99);
+      InsertButtonStatus(ButtonStatus_LT, 100);
+      InsertButtonStatus(ButtonStatus_LT, 102);
+      //InsertButtonStatus(ButtonStatus_LT, 103);
+      //InsertButtonStatus(ButtonStatus_LT, 105);
+      //InsertButtonStatus(ButtonStatus_LT, 109);
+      //InsertButtonStatus(ButtonStatus_LT, 110);
+      //InsertButtonStatus(ButtonStatus_LT, 111);
+      //InsertButtonStatus(ButtonStatus_LT, 112);
+      InsertButtonStatus(ButtonStatus_LT, 143);
+      InsertButtonStatus(ButtonStatus_LT, 153);
+      InsertButtonStatus(ButtonStatus_LT, 155);
+      InsertButtonStatus(ButtonStatus_LT, 156);
+      //InsertButtonStatus(ButtonStatus_LT, 157);
+      InsertButtonStatus(ButtonStatus_LT, 184);     // TC100019
+      InsertButtonStatus(ButtonStatus_LT, 185);     // TC100022
+
+      // TC100068 +++
+      InsertButtonStatus(ButtonStatus_LT, 186);
+      InsertButtonStatus(ButtonStatus_LT, 187);
+      InsertButtonStatus(ButtonStatus_LT, 188);
+      // TC100068 ---
+    END;
+
+    LOCAL PROCEDURE CreateStartMode@1117300055(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreateStartMode
+      // TC100006
+
+      // Login Cashier
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Start Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Cashier);
+      InsertButtonStatus(ButtonStatus_LT,   4);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+      InsertButtonStatus(ButtonStatus_LT,  37);
+
+      // Money at Start Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Start Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   4);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+      InsertButtonStatus(ButtonStatus_LT,  37);
+
+      // Money at Start Denomination
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Start Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Denomination);
+      InsertButtonStatus(ButtonStatus_LT,   4);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+      InsertButtonStatus(ButtonStatus_LT,  37);
+
+      // Login POS
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Start Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::POS);
+      InsertButtonStatus(ButtonStatus_LT,   4);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+      InsertButtonStatus(ButtonStatus_LT,  37);
+
+      // Login Password
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Start Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Password);
+      InsertButtonStatus(ButtonStatus_LT,   4);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+      InsertButtonStatus(ButtonStatus_LT,  37);
+    END;
+
+    LOCAL PROCEDURE CreateSaleMode@1117300018(Template_P@1117300003 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300002 : Record 5053607;
+      Process_LT@1117300001 : Record 5053253;
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      // @CreateStandardSaleMode
+      // TC100006
+
+      // Login Salesperson
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Salesperson);
+      InsertButtonStatus(ButtonStatus_LT, 11);
+      InsertButtonStatus(ButtonStatus_LT, 14);
+      InsertButtonStatus(ButtonStatus_LT, 62);
+
+      // Changing Salesperson
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Changing, Receipt_LT."Line Type"::Salesperson);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Login Password
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Password);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  62);
+
+      // Login Customer
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Customer);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT, 160);
+      InsertButtonStatus(ButtonStatus_LT, 161);
+      InsertButtonStatus(ButtonStatus_LT, 162);
+      InsertButtonStatus(ButtonStatus_LT, 163);
+      InsertButtonStatus(ButtonStatus_LT, 164);
+      InsertButtonStatus(ButtonStatus_LT, 165);
+      InsertButtonStatus(ButtonStatus_LT, 166);
+      InsertButtonStatus(ButtonStatus_LT, 167);
+      InsertButtonStatus(ButtonStatus_LT, 168);
+      InsertButtonStatus(ButtonStatus_LT, 169);
+      InsertButtonStatus(ButtonStatus_LT, 170);
+      InsertButtonStatus(ButtonStatus_LT, 171);
+
+      // Login Receipt
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Receipt);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  27);
+      InsertButtonStatus(ButtonStatus_LT,  38);
+      InsertButtonStatus(ButtonStatus_LT,  40);
+      InsertButtonStatus(ButtonStatus_LT,  52);
+      InsertButtonStatus(ButtonStatus_LT,  62);
+
+      // Selection Sale Receipt
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Selection Sale", Receipt_LT."Line Type"::Receipt);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  27);
+
+      // Sale Idno
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::Idno);
+      InsertButtonStatus(ButtonStatus_LT,   3);
+      InsertButtonStatus(ButtonStatus_LT,  10);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  14);
+      InsertButtonStatus(ButtonStatus_LT,  17);
+      InsertButtonStatus(ButtonStatus_LT,  30);
+      InsertButtonStatus(ButtonStatus_LT,  32);
+      InsertButtonStatus(ButtonStatus_LT,  36);
+      InsertButtonStatus(ButtonStatus_LT,  44);
+      InsertButtonStatus(ButtonStatus_LT,  47);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  51);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+      InsertButtonStatus(ButtonStatus_LT,  81);
+      InsertButtonStatus(ButtonStatus_LT, 101);
+      InsertButtonStatus(ButtonStatus_LT, 104);
+      InsertButtonStatus(ButtonStatus_LT, 154);
+      // TC100013 +++
+      InsertButtonStatus(ButtonStatus_LT, 172);
+      InsertButtonStatus(ButtonStatus_LT, 173);
+      InsertButtonStatus(ButtonStatus_LT, 174);
+      InsertButtonStatus(ButtonStatus_LT, 175);
+      InsertButtonStatus(ButtonStatus_LT, 176);
+      InsertButtonStatus(ButtonStatus_LT, 177);
+      InsertButtonStatus(ButtonStatus_LT, 178);
+      InsertButtonStatus(ButtonStatus_LT, 179);
+      InsertButtonStatus(ButtonStatus_LT, 180);
+      InsertButtonStatus(ButtonStatus_LT, 181);
+      InsertButtonStatus(ButtonStatus_LT, 182);
+      InsertButtonStatus(ButtonStatus_LT, 183);
+      // TC100013 ---
+
+      // Sale EANCode
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::EANCode);
+      InsertButtonStatus(ButtonStatus_LT,   3);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  14);
+      InsertButtonStatus(ButtonStatus_LT,  17);
+      InsertButtonStatus(ButtonStatus_LT,  30);
+      InsertButtonStatus(ButtonStatus_LT,  32);
+      InsertButtonStatus(ButtonStatus_LT,  36);
+      InsertButtonStatus(ButtonStatus_LT,  44);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  51);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+      InsertButtonStatus(ButtonStatus_LT,  81);
+      InsertButtonStatus(ButtonStatus_LT, 104);
+
+      // Sale Quantity
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::Quantity);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Changing Quantity
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Changing, Receipt_LT."Line Type"::Quantity);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Sale V-No.
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::"V-No.");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Sale Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Changing Discount Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Changing, Receipt_LT."Line Type"::"Discount Code");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+
+      // Changing Price
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Changing, Receipt_LT."Line Type"::Price);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Discount Discount Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Discount, Receipt_LT."Line Type"::"Discount Code");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+
+      // Discount Discount%
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Discount, Receipt_LT."Line Type"::"Discount%");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+
+      // Reduce Reduce Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Reduce, Receipt_LT."Line Type"::"Reduce Code");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+
+      // Discount Salesperson
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Discount, Receipt_LT."Line Type"::Salesperson);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+
+      // Reduce Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Reduce, Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Info Idno
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Info, Receipt_LT."Line Type"::Idno);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Return Receipt
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Return, Receipt_LT."Line Type"::Receipt);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Service Text
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Services, Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  71);
+      InsertButtonStatus(ButtonStatus_LT,  72);
+      InsertButtonStatus(ButtonStatus_LT,  73);
+      InsertButtonStatus(ButtonStatus_LT,  74);
+      InsertButtonStatus(ButtonStatus_LT,  75);
+      InsertButtonStatus(ButtonStatus_LT,  76);
+      InsertButtonStatus(ButtonStatus_LT,  77);
+      InsertButtonStatus(ButtonStatus_LT,  78);
+      InsertButtonStatus(ButtonStatus_LT,  79);
+      InsertButtonStatus(ButtonStatus_LT,  80);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+      InsertButtonStatus(ButtonStatus_LT, 106);
+
+      InsertButtonStatus(ButtonStatus_LT, 146);
+      InsertButtonStatus(ButtonStatus_LT, 147);
+      InsertButtonStatus(ButtonStatus_LT, 148);
+      InsertButtonStatus(ButtonStatus_LT, 149);
+      InsertButtonStatus(ButtonStatus_LT, 150);
+      InsertButtonStatus(ButtonStatus_LT, 151);
+
+      // Service Description
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Services, Receipt_LT."Line Type"::Description);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+
+      // Service Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Services, Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Service Invoice
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Services, Receipt_LT."Line Type"::Invoice);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // End Price
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"End", Receipt_LT."Line Type"::Price);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Print Receipt
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Print, Receipt_LT."Line Type"::Receipt);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  27);
+
+      // Reversal Receipt
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Reversal, Receipt_LT."Line Type"::Receipt);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Input Text (SeriesNo)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Input, Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Parked Receipt
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Parked, Receipt_LT."Line Type"::Receipt);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Login Cashier
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Cashier);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+
+      // Login Campaign
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Campaign);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Money at Start Denomination (Kassensturz)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Denomination);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Sale Text (Retouregrund)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Open Item Balance Text
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Open Item Balance", Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,   3);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+      InsertButtonStatus(ButtonStatus_LT, 107);
+
+      // Open Item Balance Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Open Item Balance", Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   3);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Open Item Balance Price (Teilzahlung)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Open Item Balance", Receipt_LT."Line Type"::Price);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Info Customer (Demoscopic)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Closing,
+                                 Receipt_LT."Action Type"::Info, Receipt_LT."Line Type"::Customer);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+
+      // TC100019+++
+      // Login Order (Click & Collect)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Order);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      // TC100019---
+    END;
+
+    LOCAL PROCEDURE CreateTotalMode@1117300027(Template_P@1117300003 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300002 : Record 5053607;
+      Process_LT@1117300001 : Record 5053253;
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      // @CreateStandardTotalMode
+      // TC100006
+
+      // Discount Salesperson
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Discount, Receipt_LT."Line Type"::Salesperson);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  68);
+
+      // Closing Total
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Closing, Receipt_LT."Line Type"::Total);
+      InsertButtonStatus(ButtonStatus_LT,   1);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+      InsertButtonStatus(ButtonStatus_LT, 140);
+
+      // Closing Discount Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Closing, Receipt_LT."Line Type"::"Discount Code");
+      InsertButtonStatus(ButtonStatus_LT,   1);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Closing Discount%
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Closing, Receipt_LT."Line Type"::"Discount%");
+      InsertButtonStatus(ButtonStatus_LT,   1);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Closing Reduce Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Closing, Receipt_LT."Line Type"::"Reduce Code");
+      InsertButtonStatus(ButtonStatus_LT,   1);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Closing Reduce
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Closing, Receipt_LT."Line Type"::Reduce);
+      InsertButtonStatus(ButtonStatus_LT,   1);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Login Customer
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Total,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Customer);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+    END;
+
+    LOCAL PROCEDURE CreatePaymentMode@1117300032(Template_P@1117300003 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300002 : Record 5053607;
+      Process_LT@1117300001 : Record 5053253;
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      // @CreatePaymentMode
+      // TC100006
+
+      // Login Customer
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Customer);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      // TC100031 +++
+      InsertButtonStatus(ButtonStatus_LT, 160);
+      InsertButtonStatus(ButtonStatus_LT, 161);
+      InsertButtonStatus(ButtonStatus_LT, 162);
+      InsertButtonStatus(ButtonStatus_LT, 163);
+      InsertButtonStatus(ButtonStatus_LT, 164);
+      InsertButtonStatus(ButtonStatus_LT, 165);
+      InsertButtonStatus(ButtonStatus_LT, 166);
+      InsertButtonStatus(ButtonStatus_LT, 167);
+      InsertButtonStatus(ButtonStatus_LT, 168);
+      InsertButtonStatus(ButtonStatus_LT, 169);
+      InsertButtonStatus(ButtonStatus_LT, 170);
+      InsertButtonStatus(ButtonStatus_LT, 171);
+      // TC100031 ---
+
+      // Sale RVNo.
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Sale, Receipt_LT."Line Type"::"RVNo.");
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 126);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+
+      // Payment Tender
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::Tender);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  43);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 126);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+      //InsertButtonStatus(ButtonStatus_LT, 152);
+
+      // Payment Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  43);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 126);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+      //InsertButtonStatus(ButtonStatus_LT, 152);
+
+      // Payment V-No.
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::"V-No.");
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  43);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+      //InsertButtonStatus(ButtonStatus_LT, 152);
+
+      // Payment UnknownV
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::UnknownV);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  43);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+      //InsertButtonStatus(ButtonStatus_LT, 152);
+
+      // Payment V-Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::"V-Amount");
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  43);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+      //InsertButtonStatus(ButtonStatus_LT, 152);
+
+      // Payment Cash
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::Cash);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,   9);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      InsertButtonStatus(ButtonStatus_LT,  28);
+      InsertButtonStatus(ButtonStatus_LT,  29);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+      InsertButtonStatus(ButtonStatus_LT,  60);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  83);
+      InsertButtonStatus(ButtonStatus_LT, 126);
+      InsertButtonStatus(ButtonStatus_LT, 127);
+      InsertButtonStatus(ButtonStatus_LT, 128);
+      InsertButtonStatus(ButtonStatus_LT, 129);
+      InsertButtonStatus(ButtonStatus_LT, 130);
+      InsertButtonStatus(ButtonStatus_LT, 131);
+      InsertButtonStatus(ButtonStatus_LT, 132);
+      InsertButtonStatus(ButtonStatus_LT, 133);
+      //InsertButtonStatus(ButtonStatus_LT, 134);
+      //InsertButtonStatus(ButtonStatus_LT, 135);
+      //InsertButtonStatus(ButtonStatus_LT, 136);
+      //InsertButtonStatus(ButtonStatus_LT, 137);
+      //InsertButtonStatus(ButtonStatus_LT, 152);
+
+      // Payment Service (Signpad)
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Payment,
+                                 Receipt_LT."Action Type"::Payment, Receipt_LT."Line Type"::Service);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+    END;
+
+    LOCAL PROCEDURE CreateCABMode@1117300035(Template_P@1117300003 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300002 : Record 5053607;
+      Process_LT@1117300001 : Record 5053253;
+      Receipt_LT@1117300000 : Record 5053252;
+    BEGIN
+      // @CreateCABMode
+      // TC100006
+
+      // Cash Account Book Pos.
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Cash Account Book", Receipt_LT."Line Type"::"Pos.");
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   8);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  34);
+      InsertButtonStatus(ButtonStatus_LT,  42);
+      InsertButtonStatus(ButtonStatus_LT,  48);
+      InsertButtonStatus(ButtonStatus_LT,  53);
+      InsertButtonStatus(ButtonStatus_LT,  59);
+      InsertButtonStatus(ButtonStatus_LT, 139);
+
+      // Cash Account Book Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Cash Account Book", Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  32);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Cash Account Book Text
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Cash Account Book", Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  65);
+      InsertButtonStatus(ButtonStatus_LT,  66);
+      InsertButtonStatus(ButtonStatus_LT,  67);
+      InsertButtonStatus(ButtonStatus_LT,  68);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+      InsertButtonStatus(ButtonStatus_LT, 113);
+      InsertButtonStatus(ButtonStatus_LT, 114);
+      InsertButtonStatus(ButtonStatus_LT, 115);
+      InsertButtonStatus(ButtonStatus_LT, 116);
+      InsertButtonStatus(ButtonStatus_LT, 117);
+      InsertButtonStatus(ButtonStatus_LT, 118);
+      InsertButtonStatus(ButtonStatus_LT, 119);
+      InsertButtonStatus(ButtonStatus_LT, 120);
+      InsertButtonStatus(ButtonStatus_LT, 121);
+      InsertButtonStatus(ButtonStatus_LT, 122);
+      InsertButtonStatus(ButtonStatus_LT, 123);
+      InsertButtonStatus(ButtonStatus_LT, 124);
+
+      // Cash Account Book Description
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Cash Account Book", Receipt_LT."Line Type"::Description);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT, 125);
+
+      // Cash Account Book Tender
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Cash Account Book", Receipt_LT."Line Type"::Tender);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  54);
+      InsertButtonStatus(ButtonStatus_LT,  55);
+
+      // Cash Account Book Withdrawal
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Cash Account Book", Receipt_LT."Line Type"::Withdrawal);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Diff Tender
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Diff, Receipt_LT."Line Type"::Tender);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      //InsertButtonStatus(ButtonStatus_LT,  26);
+      //InsertButtonStatus(ButtonStatus_LT,  35);
+      //InsertButtonStatus(ButtonStatus_LT,  39);
+      //InsertButtonStatus(ButtonStatus_LT,  46);
+      InsertButtonStatus(ButtonStatus_LT,  64);
+
+      // Diff Price
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Diff, Receipt_LT."Line Type"::Price);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   6);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  12);
+      InsertButtonStatus(ButtonStatus_LT,  13);
+      //InsertButtonStatus(ButtonStatus_LT,  26);
+      //InsertButtonStatus(ButtonStatus_LT,  35);
+      //InsertButtonStatus(ButtonStatus_LT,  39);
+      //InsertButtonStatus(ButtonStatus_LT,  46);
+      InsertButtonStatus(ButtonStatus_LT,  64);
+
+      // Diff Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Cash Account Book", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Diff, Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+    END;
+
+    LOCAL PROCEDURE CreateTransferMode@1117300046(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreateTransferMode
+      // TC100006
+
+      // Transfer Location
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::Transfer, Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Transfer, Receipt_LT."Line Type"::Location);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+
+      // Transfer Text
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::Transfer, Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Transfer, Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+
+      // Transfer Idno
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::Transfer, Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Transfer, Receipt_LT."Line Type"::Idno);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  17);
+      InsertButtonStatus(ButtonStatus_LT,  57);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Transfer EANCode
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::Transfer, Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Transfer, Receipt_LT."Line Type"::EANCode);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  17);
+      InsertButtonStatus(ButtonStatus_LT,  57);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Transfer Quantity
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::Transfer, Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Transfer, Receipt_LT."Line Type"::Quantity);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      InsertButtonStatus(ButtonStatus_LT,  84);
+    END;
+
+    LOCAL PROCEDURE CreateSelectionMode@1117300051(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreateSelectionMode
+      // TC100006
+
+      // Selection Slip Customer
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Selection Slip", Receipt_LT."Line Type"::Customer);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Selection Slip Idno
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Selection Slip", Receipt_LT."Line Type"::Idno);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      //InsertButtonStatus(ButtonStatus_LT,  49);
+      //InsertButtonStatus(ButtonStatus_LT,  50);
+      //InsertButtonStatus(ButtonStatus_LT,  51);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      //InsertButtonStatus(ButtonStatus_LT,  69);
+      //InsertButtonStatus(ButtonStatus_LT,  70);
+      InsertButtonStatus(ButtonStatus_LT, 101);
+
+      // Selection Slip EANCode
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Selection Slip", Receipt_LT."Line Type"::EANCode);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      //InsertButtonStatus(ButtonStatus_LT,  49);
+      //InsertButtonStatus(ButtonStatus_LT,  50);
+      //InsertButtonStatus(ButtonStatus_LT,  51);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+      //InsertButtonStatus(ButtonStatus_LT,  69);
+      //InsertButtonStatus(ButtonStatus_LT,  70);
+
+      // Changing Discount Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Changing, Receipt_LT."Line Type"::"Discount Code");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+
+      // Changing Price
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Changing, Receipt_LT."Line Type"::Price);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+
+      // Discount Discount Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Discount, Receipt_LT."Line Type"::"Discount Code");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+
+      // Discount Discount%
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Discount, Receipt_LT."Line Type"::"Discount%");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  49);
+
+      // Reduce Reduce Code
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Reduce, Receipt_LT."Line Type"::"Reduce Code");
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  18);
+      InsertButtonStatus(ButtonStatus_LT,  19);
+      InsertButtonStatus(ButtonStatus_LT,  20);
+      InsertButtonStatus(ButtonStatus_LT,  21);
+      InsertButtonStatus(ButtonStatus_LT,  22);
+      InsertButtonStatus(ButtonStatus_LT,  23);
+      InsertButtonStatus(ButtonStatus_LT,  24);
+      InsertButtonStatus(ButtonStatus_LT,  25);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+      InsertButtonStatus(ButtonStatus_LT,  69);
+      InsertButtonStatus(ButtonStatus_LT,  70);
+
+      // Reduce Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Selection Slip", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Reduce, Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  50);
+    END;
+
+    LOCAL PROCEDURE CreateWarehouseMode@1117300054(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreateWarehouseMode
+      // TC100006
+
+      // Warehouse-Receipt Pos.
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Ware Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Warehouse-Receipt", Receipt_LT."Line Type"::"Pos.");
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  32);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+
+      // Warehouse-Receipt Text
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Sales Mode", Receipt_LT."Receipt Type"::"Ware Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Warehouse-Receipt", Receipt_LT."Line Type"::Text);
+      InsertButtonStatus(ButtonStatus_LT,   2);
+      InsertButtonStatus(ButtonStatus_LT,   7);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  63);
+    END;
+
+    LOCAL PROCEDURE CreateClosingMode@1117300017(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreateClosingMode
+      // TC100006
+
+      // Money at Start Amount
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Closing Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Amount);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  33);
+      InsertButtonStatus(ButtonStatus_LT,  61);
+
+      // Money at Start Denomination
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Closing Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Denomination);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  33);
+      InsertButtonStatus(ButtonStatus_LT,  61);
+
+      // Money at Start Tender
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Closing Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Tender);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  33);
+      InsertButtonStatus(ButtonStatus_LT,  61);
+
+      // Closing POS
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Closing Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Closing, Receipt_LT."Line Type"::POS);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT,  33);
+      InsertButtonStatus(ButtonStatus_LT,  61);
+
+      // Money at Start Change
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Closing Mode", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::"Money at Start", Receipt_LT."Line Type"::Change);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+    END;
+
+    LOCAL PROCEDURE CreateFinishedMode@1117300026(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreateFinishedMode
+      // TC100006
+
+      // Login POS
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::Finished, Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::POS);
+      InsertButtonStatus(ButtonStatus_LT,   5);
+      InsertButtonStatus(ButtonStatus_LT,  11);
+      InsertButtonStatus(ButtonStatus_LT, 141);
+    END;
+
+    LOCAL PROCEDURE CreatePauseMode@1117300030(Template_P@1117300000 : Code[10]);
+    VAR
+      ButtonStatus_LT@1117300003 : Record 5053607;
+      Process_LT@1117300002 : Record 5053253;
+      Receipt_LT@1117300001 : Record 5053252;
+    BEGIN
+      // @CreatePauseMode
+      // TC100006
+
+      // Login Cashier
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Break", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Cashier);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+
+      // Login Password
+      CreateButtonStatusTemplate(ButtonStatus_LT, Template_P, Process_LT."POS Mode"::"Break", Receipt_LT."Receipt Type"::"Standard Receipt", Receipt_LT."Receipt Mode"::Sale,
+                                 Receipt_LT."Action Type"::Login, Receipt_LT."Line Type"::Password);
+      InsertButtonStatus(ButtonStatus_LT,  15);
+    END;
+
+    LOCAL PROCEDURE "#####MISC#####"@1117300029();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE GetColor@1117300011(Color_P@1117300000 : Integer) : Text;
+    VAR
+      Color_LT@1117300001 : Record 5053608;
+    BEGIN
+      // @GetColor
+      // TC100006
+
+      Color_LT.SETRANGE(ID, Color_P);
+      IF Color_LT.FINDFIRST THEN EXIT(Color_LT.Code);
+
+      // Ohne ID...
+      IF (Color_P > 0) AND (Color_P <= Color_LT.COUNT) THEN BEGIN
+        Color_LT.NEXT(Color_P);
+        EXIT(Color_LT.Code);
+      END;
+    END;
+
+    LOCAL PROCEDURE CreateButtonStatusTemplate@1117300028(VAR ButtonStatus_PT@1117300000 : Record 5053607;Template_P@1117300001 : Code[10];Mode_P@1117300002 : Integer;ReceiptType_P@1117300006 : Integer;ReceiptMode_P@1117300005 : Integer;ActionType_P@1117300004 : Integer;LineType_P@1117300003 : Integer);
+    VAR
+      Process_LT@1117300007 : Record 5053253;
+      Receipt_LT@1117300008 : Record 5053252;
+      Option_L@1117300009 : Integer;
+    BEGIN
+      // @CreateButtonStatusTemplate
+      // TC100006
+
+      ButtonStatus_PT.INIT;
+      ButtonStatus_PT."POS Template" := Template_P;
+      ButtonStatus_PT."POS Mode" := Mode_P + 1;
+      ButtonStatus_PT."POS Receipt Type" := ReceiptType_P + 1;
+      ButtonStatus_PT."POS Receipt Mode" := ReceiptMode_P + 1;
+      ButtonStatus_PT."POS Action Type" := ActionType_P + 1;
+      ButtonStatus_PT."POS Line Type" := LineType_P + 1;
+    END;
+
+    LOCAL PROCEDURE GetButtonStatus@1117300024(VAR ButtonStatus_PT@1117300000 : Record 5053607);
+    VAR
+      CashRegisterSetup_LT@1117300011 : Record 5053250;
+      FormTextInfo_LT@1117300010 : Record 5053500;
+      Process_LT@1117300009 : Record 5053253;
+      Receipt_LT@1117300008 : Record 5053252;
+      TableInstanceMgt_LC@1117300007 : Codeunit 5053348;
+    BEGIN
+      // @GetButtonStatus
+      // TC100006
+
+      TableInstanceMgt_LC.GetCashRegisterSetup(CashRegisterSetup_LT);
+      TableInstanceMgt_LC.GetFormTextInfo(FormTextInfo_LT);
+      TableInstanceMgt_LC.GetProcess(Process_LT);
+      TableInstanceMgt_LC.GetReceipt(Receipt_LT);
+
+      ButtonStatus_PT.SETRANGE("POS Template", CashRegisterSetup_LT."Template Code");
+
+      IF FormTextInfo_LT."Function Button on" THEN BEGIN
+        ButtonStatus_PT.SETRANGE("POS Mode", 0);
+        ButtonStatus_PT.SETRANGE("POS Receipt Type", 0);
+        ButtonStatus_PT.SETRANGE("POS Receipt Mode", 0);
+        ButtonStatus_PT.SETRANGE("POS Action Type", 0);
+        ButtonStatus_PT.SETRANGE("POS Line Type", 0);
+      END ELSE BEGIN
+        ButtonStatus_PT.SETRANGE("POS Mode", Process_LT."POS Mode" + 1);
+        ButtonStatus_PT.SETRANGE("POS Receipt Type", Receipt_LT."Receipt Type" + 1);
+        ButtonStatus_PT.SETRANGE("POS Receipt Mode", Receipt_LT."Receipt Mode" + 1);
+        ButtonStatus_PT.SETRANGE("POS Action Type", Receipt_LT."Action Type" + 1);
+        ButtonStatus_PT.SETRANGE("POS Line Type", Receipt_LT."Line Type" + 1);
+      END;
+
+      ButtonStatus_PT.SETRANGE(Active, TRUE);
+    END;
+
+    BEGIN
+    {
+      TC100004
+      TC100006
+      TC100013
+      TC100014
+      TC100019
+      TC100022
+      TC100031
+      TC100034
+      TC100044
+      TC100055
+      TC100056
+      TC100057
+      TC100068
+
+      BGF00001
+    }
+    END.
+  }
+}
+

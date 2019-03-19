@@ -1,0 +1,336 @@
+﻿OBJECT Codeunit 5407700 EDI Process Mgt.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=19.02.17;
+    Time=12:00:00;
+    Version List=FN10.03,EDI;
+  }
+  PROPERTIES
+  {
+    OnRun=VAR
+            Text001_L@71500 : TextConst 'DEU=Der Eingabeparameter Herkunftstyp %1 ist nicht definiert.;ENU=Input parameter Source Type %1 not defined.';
+          BEGIN
+            CASE SourceType_G OF
+              DATABASE::"IN PRICAT Line": ProcessInPricat(SourceType_G,SourceNo_G,FromImport_G,SourceLineEntryNo_G);
+              DATABASE::"IN ORDRSP Header": ProcessInOrdrsp(SourceType_G,SourceNo_G,FromImport_G);
+              DATABASE::"IN DESADV Header": ProcessInDesadv(SourceType_G,SourceNo_G,FromImport_G);
+              DATABASE::"IN SLSRPT Header": ProcessInSlsrpt(SourceType_G,SourceNo_G,FromImport_G);
+              DATABASE::"IN INVRPT Header": ProcessInInvrpt(SourceType_G,SourceNo_G,FromImport_G);
+              DATABASE::"IN INVOIC Header": ProcessInInvoic(SourceType_G,SourceNo_G,FromImport_G);
+              DATABASE::"IN ORDERS Header": ProcessInOrders(SourceType_G,SourceNo_G,FromImport_G);
+              DATABASE::"OUT ORDERS Header": ProcessOutOrders();
+              DATABASE::"OUT SLSRPT Header": ProcessOutSlsrpt();
+              DATABASE::"OUT INVRPT Header": ProcessOutInvrpt();
+              DATABASE::"OUT PRICAT Header": ProcessOutPricat();
+              DATABASE::"OUT ORDRSP Header": ProcessOutOrdrsp();
+              DATABASE::"OUT DESADV Header": ProcessOutDesadv();
+              DATABASE::"OUT INVOIC Header": ProcessOutInvoic();
+              DATABASE::"EDI Export Handler": ProcessEdiExportHandler(SourceType_G,SourceLineEntryNo_G);
+              DATABASE::"EDI File Browser": ProcessImportMessageType(SourceNo_G,SourceLineEntryNo_G);
+            ELSE
+              BEGIN
+                ERROR(STRSUBSTNO(Text001_L,SourceType_G));
+              END;
+            END;
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      SourceType_G@71502 : Integer;
+      SourceNo_G@71501 : Code[20];
+      FromImport_G@71500 : Boolean;
+      HideDialog_G@71503 : Boolean;
+      SourceLineEntryNo_G@5079200 : Integer;
+
+    LOCAL PROCEDURE "###InPricat###"@5079200();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInPricat@5079201(SourceType_P@71502 : Integer;SourceNo_P@71501 : Code[20];FromImport_P@71500 : Boolean;SourceLineNo_P@5079200 : Integer);
+    VAR
+      INPRICATLine_LT@71504 : Record 5079451;
+      INPRICATMgt_LC@71503 : Codeunit 5079464;
+    BEGIN
+      INPRICATLine_LT.GET(SourceNo_P,SourceLineNo_P);
+      INPRICATMgt_LC.SetHideDialog(HideDialog_G);
+      INPRICATMgt_LC.ProcessINPricatLineForItem(INPRICATLine_LT);
+    END;
+
+    LOCAL PROCEDURE "###InOrdrsp###"@71501();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInOrdrsp@71507(SourceType_P@71502 : Integer;SourceNo_P@71501 : Code[20];FromImport_P@71500 : Boolean);
+    VAR
+      INORDRSPHeader_LT@71504 : Record 5079469;
+      INORDRSPMgt_LC@71503 : Codeunit 5079466;
+    BEGIN
+      INORDRSPHeader_LT.GET(SourceNo_P);
+      INORDRSPMgt_LC.SetHideDialog(HideDialog_G);
+      IF INORDRSPMgt_LC.ProcessInORDRSP(INORDRSPHeader_LT,FromImport_P) THEN
+        INORDRSPHeader_LT.DELETE(TRUE);
+    END;
+
+    LOCAL PROCEDURE "###InDesadv###"@71502();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInDesadv@71508(SourceType_P@71502 : Integer;SourceNo_P@71501 : Code[20];FromImport_P@71500 : Boolean);
+    VAR
+      INDESADVHeader_LT@71503 : Record 5079481;
+      INDESADVMgt_LC@71504 : Codeunit 5079467;
+    BEGIN
+      INDESADVHeader_LT.GET(SourceNo_P);
+      INDESADVMgt_LC.SetHideDialog(HideDialog_G);
+      INDESADVMgt_LC.ProcessInDESADV(INDESADVHeader_LT,FromImport_P);
+    END;
+
+    LOCAL PROCEDURE "###InSlsrpt###"@71503();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInSlsrpt@71509(SourceType_P@71502 : Integer;SourceNo_P@71501 : Code[20];FromImport_P@71500 : Boolean);
+    VAR
+      INSLSRPTHeader_LT@71503 : Record 5079460;
+      INSLSRPTMgt_LC@71504 : Codeunit 5079462;
+    BEGIN
+      INSLSRPTHeader_LT.GET(SourceNo_P);
+      // BEDAV SCH BL 23.12.2016 ...
+      INSLSRPTMgt_LC.SetHideDialog(TRUE);
+      IF INSLSRPTMgt_LC.ProcessInSLSRPT(INSLSRPTHeader_LT,FromImport_P) THEN
+        INSLSRPTHeader_LT.DELETE(TRUE);
+      //statt: INSLSRPTMgt_LC.ProcessInSLSRPT(INSLSRPTHeader_LT,FromImport_P)
+      // ... BEDAV SCH BL 23.12.2016
+    END;
+
+    LOCAL PROCEDURE "###InInvrpt###"@71504();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInInvrpt@71510(SourceType_P@71502 : Integer;SourceNo_P@71501 : Code[20];FromImport_P@71500 : Boolean);
+    VAR
+      ININVRPTMgt_LC@71504 : Codeunit 5079463;
+      ININVRPTHeader_LT@71503 : Record 5079465;
+    BEGIN
+      ININVRPTHeader_LT.GET(SourceNo_P);
+      ININVRPTMgt_LC.SetHideDialog(HideDialog_G);
+      // BEDAV BL 23.12.2016 ...
+      IF ININVRPTMgt_LC.ProcessInInvrpt(ININVRPTHeader_LT,FromImport_P) THEN
+        ININVRPTHeader_LT.DELETE(TRUE);
+      //statt: ININVRPTMgt_LC.ProcessInInvrpt(ININVRPTHeader_LT,FromImport_P);
+      // ... BEDAV BL 23.12.2016
+    END;
+
+    LOCAL PROCEDURE "###InInvoic###"@71515();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInInvoic@71517(SourceType_P@71502 : Integer;SourceNo_P@71501 : Code[20];FromImport_P@71500 : Boolean);
+    VAR
+      ININVOICMgt_LC@71504 : Codeunit 5079468;
+      ININVOICHeader_LT@71503 : Record 5079475;
+    BEGIN
+      ININVOICHeader_LT.GET(SourceNo_P);
+      ININVOICMgt_LC.SetHideDialog(HideDialog_G);
+      ININVOICMgt_LC.ProcessInINVOIC(ININVOICHeader_LT,FromImport_P);
+    END;
+
+    LOCAL PROCEDURE "###InOrders###"@5079208();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessInOrders@5079209(SourceType_P@5079202 : Integer;SourceNo_P@5079201 : Code[20];FromImport_P@5079200 : Boolean);
+    VAR
+      INORDERSHeader_LT@5079203 : Record 5079456;
+      INORDERSMgt_LC@5079204 : Codeunit 5079458;
+    BEGIN
+      //BEDAV BL 07.06.2016
+      INORDERSHeader_LT.GET(SourceNo_P);
+      INORDERSMgt_LC.SetHideDialog(HideDialog_G);
+      IF INORDERSMgt_LC.ProcessInORDERS(INORDERSHeader_LT,FromImport_P) THEN
+        INORDERSHeader_LT.DELETE(TRUE);
+    END;
+
+    LOCAL PROCEDURE "###OutOrders###"@71506();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutOrders@71511();
+    VAR
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIExportMgt_LC@5079200 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT ORDERS");
+      EDIExportMgt_LC.ExportOutOrders(EDIExportHandler_LT);
+    END;
+
+    LOCAL PROCEDURE "###OutSlsrpt###"@71512();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutSlsrpt@71513();
+    VAR
+      EDIExportHandler_LT@5079200 : Record 5407710;
+      EDIExportMgt_LC@5079201 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT SLSRPT");
+      EDIExportMgt_LC.ExportOutSlsrpt(EDIExportHandler_LT);
+    END;
+
+    LOCAL PROCEDURE "###OutInvrpt###"@72300();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutInvrpt@72301();
+    VAR
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIExportMgt_LC@5079200 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT INVRPT");
+      EDIExportMgt_LC.ExportOutInvrpt(EDIExportHandler_LT);
+    END;
+
+    LOCAL PROCEDURE "###OutPricat###"@5079204();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutPricat@5079205();
+    VAR
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIExportMgt_LC@5079200 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT PRICAT");
+      EDIExportMgt_LC.ExportOutPricat(EDIExportHandler_LT);
+    END;
+
+    LOCAL PROCEDURE "###OutOrdrsp###"@5079215();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutOrdrsp@5079214();
+    VAR
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIExportMgt_LC@5079200 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT ORDRSP");
+      EDIExportMgt_LC.ExportOutOrdrsp(EDIExportHandler_LT); //BEDAV BL 23.12.2016 statt: ExportOutPricat
+    END;
+
+    LOCAL PROCEDURE "###OutDesadv###"@5079213();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutDesadv@5079212();
+    VAR
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIExportMgt_LC@5079200 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT DESADV");
+      EDIExportMgt_LC.ExportOutDesadv(EDIExportHandler_LT); //BEDAV BL 23.12.2016 statt: ExportOutPricat
+    END;
+
+    LOCAL PROCEDURE "###OutInvoic###"@5079211();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessOutInvoic@5079210();
+    VAR
+      EDIExportHandler_LT@5079201 : Record 5407710;
+      EDIExportMgt_LC@5079200 : Codeunit 5407707;
+    BEGIN
+      EDIExportHandler_LT.RESET;
+      EDIExportHandler_LT.SETRANGE(Status,EDIExportHandler_LT.Status::Export);
+      EDIExportHandler_LT.SETRANGE("EDI Document Type",EDIExportHandler_LT."EDI Document Type"::"OUT INVOIC");
+      EDIExportMgt_LC.ExportOutInvoic(EDIExportHandler_LT);
+    END;
+
+    LOCAL PROCEDURE "###EdiExportHandler###"@5079202();
+    BEGIN
+    END;
+
+    LOCAL PROCEDURE ProcessEdiExportHandler@5079203(SourceType_P@5079201 : Integer;SourceEntryNo_P@5079200 : Integer);
+    VAR
+      EDIExportHandler_LT@5079202 : Record 5407710;
+      EDIExportMgt_LC@5079203 : Codeunit 5407707;
+      Text001_L@5079204 : TextConst 'DEU=Nicht defnierter Status.;ENU=No valid Status.';
+    BEGIN
+      EDIExportHandler_LT.GET(SourceEntryNo_P);
+      CLEAR(EDIExportMgt_LC);
+
+      CASE EDIExportHandler_LT.Status OF
+        EDIExportHandler_LT.Status::Create: EDIExportMgt_LC.ProcessEntryForCreation(EDIExportHandler_LT);
+        ELSE ERROR(Text001_L);
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Import###"@5079206();
+    BEGIN
+    END;
+
+    PROCEDURE ProcessImportMessageType@5079207(MessageType_P@71500 : Text[6];FieldNo_P@71508 : Integer);
+    VAR
+      EDISetup_LT@71505 : Record 5079440;
+      EventJournalEntry_LT@71503 : Record 5079487;
+      RecordRef_LTR@71506 : RecordRef;
+      FieldRef_LFR@71507 : FieldRef;
+      EDIMgt_LC@71502 : Codeunit 5079459;
+      Text001_L@71504 : TextConst 'DEU=Fehler bei Verarbeitung von Nachrichtenart: %1;ENU=Error in Process Message Type: %1;ESP=Error al procesar tipo de noticia: %1;FRA=erreur dans le traitement du type de message: %1;HUN=Hiba az ⁿzenetfajta feldolgozásánál: %1;ITA=Errore durante l''elaborazione del tipo notizie: %1;NLD=Fout bij verwerking van berichttype: %1';
+    BEGIN
+      //Startet den Import eines Nachrichtentypes....
+
+      EDISetup_LT.GET;
+
+      CASE MessageType_P OF
+        EDISetup_LT."PRICAT Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."PRICAT Message Name");
+        EDISetup_LT."ORDRSP Message name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."ORDRSP Message name");
+        EDISetup_LT."DESADV Message name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."DESADV Message name");
+        EDISetup_LT."SLSRPT Message name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."SLSRPT Message name");
+        EDISetup_LT."INVRPT Message name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."INVRPT Message name");
+        EDISetup_LT."INVOIC Message name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."INVOIC Message name");
+        EDISetup_LT."ORDERS Message name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."ORDERS Message name"); //BEDAV BL 07.04.2016
+        // !! EDISetup_LT."REMADV Message Name": EDIMgt_LC.StartImportEdiFiles(EDISetup_LT."REMADV Message Name");
+      ELSE
+        BEGIN
+          EDIMgt_LC.StartImportEdiFiles('');
+        END;
+      END;
+    END;
+
+    LOCAL PROCEDURE "###Parameter###"@71505();
+    BEGIN
+    END;
+
+    PROCEDURE SetParameter@71500(SourceType_P@71500 : Integer;SourceNo_P@71501 : Code[20];SourceLineEntryNo_P@5079200 : Integer;FromImport_P@71502 : Boolean;HideDialog_P@71503 : Boolean);
+    BEGIN
+      SourceType_G := SourceType_P;
+      SourceNo_G   := SourceNo_P;
+      FromImport_G := FromImport_P;
+      HideDialog_G := HideDialog_P;
+      SourceLineEntryNo_G := SourceLineEntryNo_P;
+    END;
+
+    BEGIN
+    {
+      Erstellung einer möglichst generischen CU zur Verarbeitung aller EDI Nachrichtentypen
+      BEDAV BL 23.12.2016 : Exportfunktionsaufrufe korrigiert (#743)
+                            Archivierung nach erfolgreichem SLSRPT/INVRPT (#779)
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,142 @@
+﻿OBJECT Page 5079248 Gratification Lines Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=14.05.14;
+    Time=12:00:00;
+    Version List=FN7.03,Bonus;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    SourceTable=Table5079248;
+    DataCaptionFields=Document No.;
+    PageType=ListPart;
+    ActionList=ACTIONS
+    {
+      { 1117300000;  ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 1117300001;1 ;Action    ;
+                      CaptionML=[DEU=Detailzeilen;
+                                 ENU=Detail Lines];
+                      RunObject=Page 5079249;
+                      RunPageLink=Document No.=FIELD(Document No.),
+                                  Contact No.=FIELD(Contact No.);
+                      Promoted=Yes;
+                      Image=EntriesList;
+                      PromotedCategory=Process }
+      { 1117300002;1 ;Action    ;
+                      CaptionML=[DEU=Bonus neu berechnen;
+                                 ENU=Recalc Gratification];
+                      Promoted=Yes;
+                      Image=Recalculate;
+                      PromotedCategory=Process;
+                      OnAction=VAR
+                                 GratificationLine_LT@1117300000 : Record 5079248;
+                               BEGIN
+                                 TESTFIELD(Status,Status::Open);
+
+                                 GratificationLine_LT.RESET;
+                                 CurrPage.SETSELECTIONFILTER(GratificationLine_LT);
+                                 IF GratificationLine_LT.FINDSET(TRUE,FALSE) THEN BEGIN
+                                   REPEAT
+                                     RecalcGratification(GratificationLine_LT);
+                                   UNTIL GratificationLine_LT.NEXT = 0;
+                                 END;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Document No.";
+                Visible=FALSE }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Contact No." }
+
+    { 12  ;2   ;Field     ;
+                SourceExpr=Name }
+
+    { 14  ;2   ;Field     ;
+                SourceExpr=City;
+                Visible=FALSE }
+
+    { 31  ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="No. of Detail Lines" }
+
+    { 10  ;2   ;Field     ;
+                SourceExpr="Sales (LCY)" }
+
+    { 8   ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Gratification %";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 6   ;2   ;Field     ;
+                BlankZero=Yes;
+                SourceExpr="Gratification Amount (LCY)";
+                OnValidate=BEGIN
+                             CurrPage.UPDATE;
+                           END;
+                            }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Calculated Gratification %" }
+
+    { 1117300004;2;Field  ;
+                SourceExpr="Calculated Grat. Amount (LCY)" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Given Gratification (Expected)";
+                Editable=FALSE }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Given Gratification (Actual)";
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+
+    PROCEDURE RecalcGratification@1117300000(VAR GratificationLine_PT@1117300002 : Record 5079248);
+    VAR
+      GratificationDetailLines_LT@1117300001 : Record 5079249;
+      GratificationMgt_LC@1117300000 : Codeunit 5079246;
+    BEGIN
+      GratificationDetailLines_LT.RESET;
+      GratificationDetailLines_LT.SETCURRENTKEY("Document No.","Contact No.");
+      GratificationDetailLines_LT.SETRANGE("Document No.",GratificationLine_PT."Document No.");
+      GratificationDetailLines_LT.SETRANGE("Contact No.",GratificationLine_PT."Contact No.");
+      IF NOT GratificationDetailLines_LT.ISEMPTY THEN BEGIN
+        GratificationDetailLines_LT.MODIFYALL("Gratification %",0);
+        GratificationDetailLines_LT.MODIFYALL("Gratification Amount (LCY)",0);
+
+        GratificationMgt_LC.CalcGratification(GratificationLine_PT);
+        GratificationLine_PT."Gratification %" := 0;
+        GratificationLine_PT."Gratification Amount (LCY)" := 0;
+        CurrPage.UPDATE;
+      END;
+    END;
+
+    BEGIN
+    {
+      BEDAV THK 23.04.14 - komplett überarbeitet
+    }
+    END.
+  }
+}
+

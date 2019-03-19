@@ -1,0 +1,242 @@
+﻿OBJECT Codeunit 5157906 Create Payment Proposal
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    TableNo=5157901;
+    OnRun=VAR
+            TextStrLen@5157814 : TextConst 'DEU=Die Länge des Nummernkreises für Zahlungsvorschläge ist zu groß. Bitte kürzen Sie die Nummer auf %1 Zeichen.;ENU=The length of the payment number series in the payment setup is too high. Please decrease it to %1 characters.';
+            TextStrZero@5157813 : TextConst 'DEU=Es konnte kein gültiger Nummernkreis für den Zahlungsvorschlag gefunden werden.;ENU=No valid no. series for the payment proposal could be found.';
+            TextDescription@5157812 : TextConst 'DEU="Zahllauf vom ";ENU="Pmt. Proposal of "';
+            NoSeriesManagement@5157815 : Codeunit 396;
+            TestNo@5157811 : Text[30];
+            PaymentProposal@5157810 : Record 5157895;
+            PaymentSetup@5157809 : Record 5157892;
+            Vendor@5157808 : Record 23;
+            Customer@5157807 : Record 18;
+            CustLedgerEntries@5157806 : Record 21;
+            VendLedgerEntries@5157805 : Record 25;
+            VendorCreatePmtSuggestion@5157804 : Report 5157892;
+            GLAcc@5157816 : Record 15;
+            GLEntries@5157817 : Record 17;
+            CustomerCreatePmtSuggestion@5157803 : Report 5157895;
+            GLCreatePmtSuggestion@5157818 : Report 5157911;
+            PaymentProposalTemplate@5157802 : Record 5157901;
+            TargetCalendar@5157819 : Record 5157916;
+          BEGIN
+            PaymentProposalTemplate := Rec;
+            PaymentSetup.GET;
+            PaymentProposal.INIT;
+            PaymentProposal."Journal Template Name" := PaymentSetup.GetTemplateName;
+
+            IF FORMAT(PaymentProposalTemplate."Pmt. Interval Due Date") <> '' THEN
+              PaymentProposal."Due Date" := CALCDATE(PaymentProposalTemplate."Pmt. Interval Due Date",WORKDATE)
+            ELSE
+              PaymentProposal."Due Date" := CALCDATE(PaymentSetup."Pmt. Interval Due Date",WORKDATE);
+
+            IF FORMAT(PaymentProposalTemplate."Pmt. Interval Disc. Date") <> '' THEN
+              PaymentProposal."Discount Date" := CALCDATE(PaymentProposalTemplate."Pmt. Interval Disc. Date",WORKDATE)
+            ELSE
+              PaymentProposal."Discount Date" := CALCDATE(PaymentSetup."Pmt. Interval",WORKDATE);
+
+            IF FORMAT(PaymentProposalTemplate."Pmt. Interval Posting Date") <> '' THEN
+              PaymentProposal."Posting Date" := CALCDATE(PaymentProposalTemplate."Pmt. Interval Posting Date",WORKDATE)
+            ELSE
+              PaymentProposal."Posting Date" := WORKDATE;
+
+            IF FORMAT(PaymentProposalTemplate."Pmt. Interval Execution Date") <> '' THEN
+              PaymentProposal."Execution Date" := CALCDATE("Pmt. Interval Execution Date",WORKDATE)
+            ELSE
+              PaymentProposal."Execution Date" := WORKDATE;
+
+            PaymentProposalTemplate."Last Call" := CURRENTDATETIME;
+            IF PaymentProposalTemplate."Recurring Method" = PaymentProposalTemplate."Recurring Method"::"Date Formula" THEN
+              PaymentProposalTemplate."Next Call" :=
+                CALCDATE(PaymentProposalTemplate."Recurring Frequency",DT2DATE(PaymentProposalTemplate."Last Call"))
+            ELSE IF (PaymentProposalTemplate."Recurring Method" = PaymentProposalTemplate."Recurring Method"::"Target Calendar") AND
+                    (PaymentProposalTemplate.Type = PaymentProposalTemplate.Type::Customer)
+            THEN BEGIN
+              TargetCalendar.SETRANGE("Date Type",TargetCalendar."Date Type"::"DD Date");
+              TargetCalendar.SETFILTER(Date,'>%1',WORKDATE);
+              IF TargetCalendar.FINDFIRST THEN
+                PaymentProposalTemplate."Next Call" := TargetCalendar.Date
+              ELSE BEGIN
+                TargetCalendar.SETFILTER(Date,'');
+                IF TargetCalendar.FINDLAST THEN
+                  PaymentProposalTemplate."Next Call" := TargetCalendar.Date;
+              END;
+            END ELSE IF (PaymentProposalTemplate."Recurring Method" = PaymentProposalTemplate."Recurring Method"::"Target Calendar") AND
+              (PaymentProposalTemplate.Type IN [PaymentProposalTemplate.Type::Vendor,PaymentProposalTemplate.Type::"G/L Account"])
+            THEN BEGIN
+              TargetCalendar.SETRANGE("Date Type",TargetCalendar."Date Type"::"CT Date");
+              TargetCalendar.SETFILTER(Date,'>%1',WORKDATE);
+              IF TargetCalendar.FINDFIRST THEN
+                PaymentProposalTemplate."Next Call" := TargetCalendar.Date
+              ELSE BEGIN
+                TargetCalendar.SETFILTER(Date,'');
+                IF TargetCalendar.FINDLAST THEN
+                  PaymentProposalTemplate."Next Call" := TargetCalendar.Date;
+              END;
+            END;
+
+            PaymentProposalTemplate.MODIFY;
+            COMMIT;
+            PaymentProposal."User ID" := USERID;
+            PaymentProposal."Bal. Account Type" := PaymentProposalTemplate."Bal. Account Type";
+            PaymentProposal."Bal. Account No." := PaymentProposalTemplate."Bal. Account No.";
+            PaymentProposal."Include All" := PaymentProposalTemplate."Include All";
+            PaymentProposal."With Backlog" := PaymentProposalTemplate."With Backlog";
+            PaymentProposal."Association Payment" := PaymentProposalTemplate."Association Payment";
+            PaymentProposal."Pmt. CV Settling" := PaymentProposalTemplate."Cust. / Vend. Linking";
+            PaymentProposal."Pmt. Proposal Template Name" := PaymentProposalTemplate.Name;
+            PaymentProposal."Use Payment Type Code" := PaymentProposalTemplate."Use Payment Type Code";
+            PaymentProposal.DiscountOption := PaymentProposalTemplate.DiscountOption;
+            PaymentProposal."Summarize Per Pmt. Head" := PaymentProposalTemplate."Summarize Per Pmt. Head";
+            PaymentProposal."Only settled Accounts" := PaymentProposalTemplate."Only settled Accounts";
+            PaymentProposal."Attend SEPA Due Date at DD" := PaymentProposalTemplate."Attend SEPA Due Date at DD";
+            PaymentProposal."Include on Hold" := PaymentProposalTemplate."Include on Hold";
+            IF PaymentProposalTemplate."Pmt. Suggestion No. Series" <> '' THEN BEGIN
+              TestNo := NoSeriesManagement.TryGetNextNo(PaymentProposalTemplate."Pmt. Suggestion No. Series",WORKDATE);
+              IF STRLEN(TestNo) >= MAXSTRLEN(PaymentProposal."Journal Batch Name") THEN
+                ERROR(TextStrLen,MAXSTRLEN(PaymentProposal."Journal Batch Name"));
+              IF STRLEN(TestNo) = 0 THEN
+                ERROR(TextStrZero);
+              PaymentProposal."Journal Batch Name" :=
+                NoSeriesManagement.GetNextNo(PaymentProposalTemplate."Pmt. Suggestion No. Series",WORKDATE,TRUE);
+              PaymentProposal."No. Series" := PaymentProposalTemplate."Pmt. Suggestion No. Series";
+            END ELSE BEGIN
+              PaymentSetup.TESTFIELD("Pmt. Suggestion No. Series");
+              TestNo := NoSeriesManagement.TryGetNextNo(PaymentSetup."Pmt. Suggestion No. Series",WORKDATE);
+              IF STRLEN(TestNo) >= MAXSTRLEN(PaymentProposal."Journal Batch Name") THEN
+                ERROR(TextStrLen,MAXSTRLEN(PaymentProposal."Journal Batch Name") - 1);
+              IF STRLEN(TestNo) = 0 THEN
+                ERROR(TextStrZero);
+              PaymentProposal."Journal Batch Name" :=
+                NoSeriesManagement.GetNextNo(PaymentSetup."Pmt. Suggestion No. Series",WORKDATE,TRUE) + 'Z';
+              PaymentProposal."No. Series" := PaymentSetup."Pmt. Suggestion No. Series";
+            END;
+            PaymentProposalTemplate.TESTFIELD("Bal. Account No.");
+            PaymentProposal.VALIDATE("Bal. Account No.");
+            PaymentProposal.Description := TextDescription + FORMAT(PaymentProposal."Posting Date");
+            PaymentProposal.INSERT;
+            COMMIT;
+
+            CASE PaymentProposalTemplate.Type OF
+              PaymentProposalTemplate.Type::Vendor:
+                BEGIN
+                  Vendor.SETVIEW('');
+                  IF PaymentProposalTemplate."Account Filter 1" + PaymentProposalTemplate."Account Filter 2" + PaymentProposalTemplate."Account Filter 3" + PaymentProposalTemplate."Account Filter 4" <> '' THEN
+                    Vendor.SETVIEW(PaymentProposalTemplate."Account Filter 1" + PaymentProposalTemplate."Account Filter 2" + PaymentProposalTemplate."Account Filter 3" + PaymentProposalTemplate."Account Filter 4");
+                  IF PaymentProposalTemplate."Ledger Entry Filter 1" + PaymentProposalTemplate."Ledger Entry Filter 2" <> '' THEN
+                    VendLedgerEntries.SETVIEW(PaymentProposalTemplate."Ledger Entry Filter 1" + PaymentProposalTemplate."Ledger Entry Filter 2");
+                  VendorCreatePmtSuggestion.SETTABLEVIEW(Vendor);
+                  VendorCreatePmtSuggestion.SETTABLEVIEW(VendLedgerEntries);
+                  VendorCreatePmtSuggestion.SetAutomaticPara;
+                  VendorCreatePmtSuggestion.SetPmtHeader(PaymentProposal,TRUE);
+                  VendorCreatePmtSuggestion.USEREQUESTPAGE(UseRequestPage);
+                  VendorCreatePmtSuggestion.RUN;
+                  CLEAR(VendorCreatePmtSuggestion);
+                END;
+              PaymentProposalTemplate.Type::Customer:
+                BEGIN
+                  Customer.SETVIEW('');
+                  IF PaymentProposalTemplate."Account Filter 1" + PaymentProposalTemplate."Account Filter 2" + PaymentProposalTemplate."Account Filter 3" + PaymentProposalTemplate."Account Filter 4" <> '' THEN
+                    Customer.SETVIEW(PaymentProposalTemplate."Account Filter 1" + PaymentProposalTemplate."Account Filter 2" + PaymentProposalTemplate."Account Filter 3" + PaymentProposalTemplate."Account Filter 4");
+                  IF PaymentProposalTemplate."Ledger Entry Filter 1" + PaymentProposalTemplate."Ledger Entry Filter 2" <> '' THEN
+                    CustLedgerEntries.SETVIEW(PaymentProposalTemplate."Ledger Entry Filter 1" + PaymentProposalTemplate."Ledger Entry Filter 2");
+                  CustomerCreatePmtSuggestion.SETTABLEVIEW(Customer);
+                  CustomerCreatePmtSuggestion.SETTABLEVIEW(CustLedgerEntries);
+                  CustomerCreatePmtSuggestion.SetAutomaticPara;
+                  CustomerCreatePmtSuggestion.SetPmtHeader(PaymentProposal,TRUE);
+                  CustomerCreatePmtSuggestion.USEREQUESTPAGE(UseRequestPage);
+                  CustomerCreatePmtSuggestion.RUN;
+                  CLEAR(CustomerCreatePmtSuggestion);
+                END;
+              PaymentProposalTemplate.Type::"G/L Account":
+                BEGIN
+                  GLAcc.SETVIEW('');
+                  IF "Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4" <> '' THEN
+                    GLAcc.SETVIEW("Account Filter 1" + "Account Filter 2" + "Account Filter 3" + "Account Filter 4");
+                  IF "Ledger Entry Filter 1" + "Ledger Entry Filter 2" <> '' THEN
+                    GLEntries.SETVIEW("Ledger Entry Filter 1" + "Ledger Entry Filter 2");
+                  GLCreatePmtSuggestion.SETTABLEVIEW(GLAcc);
+                  GLCreatePmtSuggestion.SETTABLEVIEW(GLEntries);
+                  GLCreatePmtSuggestion.SetPmtHeader(PaymentProposal,TRUE);
+                  GLCreatePmtSuggestion.SetAutomaticPara;
+                  GLCreatePmtSuggestion.USEREQUESTPAGE(UseRequestPage);
+                  GLCreatePmtSuggestion.RUN;
+                  CLEAR(GLCreatePmtSuggestion);
+                END;
+            END;
+            IF PaymentProposalTemplate."Email Notification User" <> '' THEN
+              SendNotification(PaymentProposalTemplate,PaymentProposal);
+          END;
+
+  }
+  CODE
+  {
+    VAR
+      UseRequestPage@5157802 : Boolean;
+
+    PROCEDURE SetRequest@5157802();
+    BEGIN
+      UseRequestPage := TRUE;
+    END;
+
+    LOCAL PROCEDURE SendNotification@5157804(PaymentProposalTemplate@5157802 : Record 5157901;PaymentProposal@5157805 : Record 5157895);
+    VAR
+      SMTPMail@5157804 : Codeunit 400;
+      BodyLine@5157803 : ARRAY [1000] OF Text[1024];
+      PmtProposalSubTxt@5157808 : TextConst 'DEU=Zahlungsvorschlag %1 aus Vorlage %2 steht zur Verfügung;ENU=Payment porposal %1 from template %2 is available';
+      OPplusMailTxt@5157812 : TextConst 'DEU=OPplusPaymentProposal@System-Mail.de;ENU=OPplusPaymentProposal@System-Mail.de';
+      CRLF@5157809 : Text[2];
+      PropMailLine1Txt@5157810 : TextConst 'DEU=Guten Tag,;ENU=Hello,';
+      PropMailLine2Txt@5157813 : TextConst 'DEU=der Zahlungsvorschlag %1  aus der Zahlungsvorschlagsvorlage %2 steht nun für Sie zur Bearbeitung bereit.;ENU=The payment proposal %1 from the payment proposal template %2 is now ready for processing.';
+      PropMailLine3Txt@5157814 : TextConst 'DEU=Dies ist eine automatisch generierte Informations-E-Mail.;ENU=This is an automatically generated information Email.';
+      PropMailLine4Txt@5157815 : TextConst 'DEU=Bitte antworten Sie nicht auf diese E-Mail.;ENU=Please do not reply to this Email.';
+      User@5157806 : Record 2000000120;
+    BEGIN
+      CRLF[1] := 13;
+      CRLF[2] := 10;
+
+      User.SETRANGE("User Name",PaymentProposalTemplate."Email Notification User");
+      IF NOT User.FINDFIRST THEN
+        EXIT;
+      IF User."Contact Email" = '' THEN
+        EXIT;
+
+      BodyLine[1] := PropMailLine1Txt + CRLF;
+      BodyLine[2] := STRSUBSTNO(PropMailLine2Txt,PaymentProposal."Journal Batch Name",PaymentProposalTemplate.Name) + CRLF + CRLF + CRLF;
+      BodyLine[3] := PropMailLine3Txt + CRLF;
+      BodyLine[4] := PropMailLine4Txt + CRLF;
+
+      SMTPMail.CreateMessage(
+        'OPplus',
+        OPplusMailTxt,
+        User."Contact Email",
+        STRSUBSTNO(PmtProposalSubTxt,PaymentProposal."Journal Batch Name",PaymentProposalTemplate.Name),
+        BodyLine[1] + BodyLine[2] + BodyLine[3] + BodyLine[4],
+        FALSE);
+      SMTPMail.Send;
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  24.11.17   OPplus Payment
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=26.01.18;
+    Date=31.03.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20348;
+    Version List=NAVW111.00.00.20348,FN11.01;
   }
   PROPERTIES
   {
@@ -14,6 +14,11 @@
   }
   CODE
   {
+    VAR
+      WhseRcptLine_GT@5079200 : Record 7317;
+      WhseShpmtLine_GT@5079202 : Record 7321;
+      OutstandingQuantity_G@5079201 : Decimal;
+      OutstandingQuantityWasSet_G@5079203 : Boolean;
 
     [External]
     PROCEDURE FromSalesLine2ShptLine@9(WhseShptHeader@1000 : Record 7320;SalesLine@1001 : Record 37) : Boolean;
@@ -57,7 +62,19 @@
         SetItemData(
           SalesLine."No.",SalesLine.Description,SalesLine."Description 2",SalesLine."Location Code",
           SalesLine."Variant Code",SalesLine."Unit of Measure Code",SalesLine."Qty. per Unit of Measure");
+
+        // Fashion...
+        VALIDATE("Item No.",SalesLine."No.");
+        VALIDATE("Variant Code",SalesLine."Variant Code");
+        "EAN-Code":=SalesLine."EAN-Code";
+        // ...Fashion
+
         SetQtysOnShptLine(WhseShptLine,WhseShptLineQty,WhseShptLineQtyBase);
+        // Fashion...
+        IF OutstandingQuantityWasSet_G THEN
+          VALIDATE(Quantity,OutstandingQuantity_G);
+        VALIDATE("Qty. to Ship",0);
+        // ...Fashion
         "Assemble to Order" := AssembleToOrder;
         IF SalesLine."Document Type" = SalesLine."Document Type"::Order THEN
           "Due Date" := SalesLine."Planned Shipment Date";
@@ -74,8 +91,12 @@
           "Bin Code" := WhseShptHeader."Bin Code";
         IF "Bin Code" = '' THEN
           "Bin Code" := SalesLine."Bin Code";
+
+        FillWhseShpmtLineFields_FN(WhseShptLine,SalesLine);  // Fashion
+
         UpdateShptLine(WhseShptLine,WhseShptHeader);
         CreateShptLine(WhseShptLine);
+        WhseShpmtLine_GT := WhseShptLine;  // Fashion
         OnAfterCreateShptLineFromSalesLine(WhseShptLine,WhseShptHeader,SalesLine);
         EXIT(NOT HasErrorOccured);
       END;
@@ -93,6 +114,14 @@
         SetItemData(
           SalesLine."No.",SalesLine.Description,SalesLine."Description 2",SalesLine."Location Code",
           SalesLine."Variant Code",SalesLine."Unit of Measure Code",SalesLine."Qty. per Unit of Measure");
+
+        // Fashion...
+        VALIDATE("Item No.",SalesLine."No.");
+        VALIDATE("Variant Code",SalesLine."Variant Code");
+        "EAN-Code":=SalesLine."EAN-Code";
+        "Retail Consigment Type" := SalesLine."Retail Consigment Type";  // BEDAV CZ 12.02.16
+        // ...Fashion
+
         CASE SalesLine."Document Type" OF
           SalesLine."Document Type"::Order:
             BEGIN
@@ -166,6 +195,13 @@
         SetItemData(
           PurchLine."No.",PurchLine.Description,PurchLine."Description 2",PurchLine."Location Code",
           PurchLine."Variant Code",PurchLine."Unit of Measure Code",PurchLine."Qty. per Unit of Measure");
+
+        // Fashion...
+        VALIDATE("Item No.",PurchLine."No.");
+        VALIDATE("Variant Code",PurchLine."Variant Code");
+        "EAN-Code":=PurchLine."EAN-Code";
+        // ...Fashion
+
         SetQtysOnShptLine(WhseShptLine,ABS(PurchLine."Outstanding Quantity"),ABS(PurchLine."Outstanding Qty. (Base)"));
         IF PurchLine."Document Type" = PurchLine."Document Type"::Order THEN
           "Due Date" := PurchLine."Expected Receipt Date";
@@ -200,6 +236,17 @@
         SetItemData(
           PurchLine."No.",PurchLine.Description,PurchLine."Description 2",PurchLine."Location Code",
           PurchLine."Variant Code",PurchLine."Unit of Measure Code",PurchLine."Qty. per Unit of Measure");
+
+        // Fashion...
+        VALIDATE("Item No.",PurchLine."No.");
+        VALIDATE("Variant Code",PurchLine."Variant Code");
+        "EAN-Code":= PurchLine."EAN-Code";
+        //beterna MTH 15.02.17...
+        "Vendor Colour Code" := PurchLine."Vendor Colour Code";
+        "Vendor Colour Description" := PurchLine."Vendor Colour Description";
+        //...beterna MTH 15.02.17
+        // ...Fashion
+
         CASE PurchLine."Document Type" OF
           PurchLine."Document Type"::Order:
             BEGIN
@@ -218,8 +265,12 @@
           "Bin Code" := WhseReceiptHeader."Bin Code";
         IF "Bin Code" = '' THEN
           "Bin Code" := PurchLine."Bin Code";
+
+        FillWhseRcptLineFields_FN(WhseReceiptLine,PurchLine);  // Fashion
+
         UpdateReceiptLine(WhseReceiptLine,WhseReceiptHeader);
         CreateReceiptLine(WhseReceiptLine);
+        WhseRcptLine_GT := WhseReceiptLine;  // Fashion
         OnAfterCreateRcptLineFromPurchLine(WhseReceiptLine,WhseReceiptHeader,PurchLine);
         EXIT(NOT HasErrorOccured);
       END;
@@ -238,6 +289,13 @@
         SetItemData(
           TransLine."Item No.",TransLine.Description,TransLine."Description 2",TransLine."Transfer-from Code",
           TransLine."Variant Code",TransLine."Unit of Measure Code",TransLine."Qty. per Unit of Measure");
+
+        // Fashion...
+        VALIDATE("Item No.",TransLine."Item No.");
+        VALIDATE("Variant Code",TransLine."Variant Code");
+        "EAN-Code":=TransLine."EAN-Code";
+        // ...Fashion
+
         SetQtysOnShptLine(WhseShptLine,TransLine."Outstanding Quantity",TransLine."Outstanding Qty. (Base)");
         "Due Date" := TransLine."Shipment Date";
         IF WhseShptHeader."Shipment Date" = 0D THEN
@@ -273,6 +331,14 @@
         SetItemData(
           TransLine."Item No.",TransLine.Description,TransLine."Description 2",TransLine."Transfer-to Code",
           TransLine."Variant Code",TransLine."Unit of Measure Code",TransLine."Qty. per Unit of Measure");
+
+        // Fashion...
+        VALIDATE("Item No.",TransLine."Item No.");
+        VALIDATE("Variant Code",TransLine."Variant Code");
+        "EAN-Code" := TransLine."EAN-Code";
+        "Retail Consigment Type" := TransLine."Retail Consigment Type";    // BEDAV CZ 12.02.16
+        // ...Fashion
+
         VALIDATE("Qty. Received",TransLine."Quantity Received");
         TransLine.CALCFIELDS("Whse. Inbnd. Otsdg. Qty (Base)");
         WhseInbndOtsdgQty :=
@@ -441,6 +507,100 @@
       EXIT(TransLine."Qty. in Transit (Base)" > TransLine."Whse. Inbnd. Otsdg. Qty (Base)");
     END;
 
+    PROCEDURE "####Fashion####"@1119402000();
+    BEGIN
+    END;
+
+    PROCEDURE GetWhseRcptLine_FN@1140000(VAR WhseRcptLine_PT@1140000 : Record 7317);
+    BEGIN
+      WhseRcptLine_PT := WhseRcptLine_GT;  // Fashion
+    END;
+
+    PROCEDURE SetOutstandingQuantity_FN@1140003(OutstandingQuantity_P@1140000 : Decimal);
+    BEGIN
+      // Fashion...
+      OutstandingQuantity_G := OutstandingQuantity_P;
+      OutstandingQuantityWasSet_G := TRUE;
+      // ...Fashion
+    END;
+
+    PROCEDURE GetWhseShpmtLine_FN@1140002(VAR WhseShpmtLine_PT@1140000 : Record 7321);
+    BEGIN
+      // Fashion...
+      WhseShpmtLine_PT := WhseShpmtLine_GT;
+      // ...Fashion
+    END;
+
+    PROCEDURE CheckIfAdviceLine2RecptLine_FN@1119402001(AdviceLine@1119402000 : Record 5079407) : Boolean;
+    BEGIN
+      // Fashion...
+      AdviceLine.CALCFIELDS("Whse. Outstanding Qty. (Base)");
+      IF ABS(AdviceLine."Outstanding Quantity") <= ABS(AdviceLine."Whse. Outstanding Qty. (Base)") THEN
+        EXIT;
+      EXIT(TRUE);
+      // ...Fashion
+    END;
+
+    PROCEDURE AdviceLine2ReceiptLine_FN@1119402004(WhseReceiptHeader@1119402001 : Record 7316;AdviceLine@1119402000 : Record 5079407);
+    VAR
+      WhseReceiptLine@1119402004 : Record 7317;
+      PostedWhseReceiptLine_LT@1119402003 : Record 7319;
+      PurchLineBuffer_LT@1119402002 : Record 39;
+      WhseMgt_LC@5079200 : Codeunit 5775;
+    BEGIN
+      // Fashion...
+      WITH WhseReceiptLine DO BEGIN
+        RESET;
+        "No." := WhseReceiptHeader."No.";
+        SETRANGE("No.","No.");
+        LOCKTABLE;
+        IF FIND('+') THEN;
+
+        INIT;
+        "Line No." := "Line No." + 10000;
+        "Source Type" := DATABASE::"Advice Line";
+        "Source Subtype" := 0;
+        "Source No." := AdviceLine."Document No.";
+        "Source Line No." := AdviceLine."Line No.";
+        "Source Document" := WhseMgt_LC.GetSourceDocument("Source Type","Source Subtype");  // BEDAV FD 17.12.2015
+        "Location Code" := AdviceLine."Location Code";
+        VALIDATE("Item No.",AdviceLine."Item No.");
+        VALIDATE("Variant Code",AdviceLine."Variant Code");
+        "EAN-Code" := AdviceLine."EAN-Code";
+
+        PostedWhseReceiptLine_LT.GET(AdviceLine."Posted Whse. Receipt No.",AdviceLine."Posted Whse. Receipt Line No.");
+        "Unit of Measure Code" := PostedWhseReceiptLine_LT."Unit of Measure Code";
+        "Qty. per Unit of Measure" := PostedWhseReceiptLine_LT."Qty. per Unit of Measure";
+        Description := PostedWhseReceiptLine_LT.Description;
+        "Description 2" := PostedWhseReceiptLine_LT."Description 2";
+        VALIDATE("Qty. Received",ABS(AdviceLine."Quantity Received Total"));
+        "Due Date" := AdviceLine."Expected Receipt Date";
+        VALIDATE(Quantity,ABS(AdviceLine.Quantity));
+        "Starting Date" := AdviceLine."Expected Receipt Date";
+        "Bin Code" := PostedWhseReceiptLine_LT."Bin Code";
+
+        SetQtysOnRcptLine(WhseReceiptLine,ABS(AdviceLine.Quantity),ABS(AdviceLine.Quantity));  // BEDAV TK 30.06.2015 Ticket 458 Avis nicht mehrfach in WE holen
+
+        PurchLineBuffer_LT."Direct Unit Cost" := PostedWhseReceiptLine_LT."Direct Unit Cost";
+        PurchLineBuffer_LT."Line Discount %" := PostedWhseReceiptLine_LT."Line Discount %";
+        PurchLineBuffer_LT.Quantity := AdviceLine.Quantity;
+        PurchLineBuffer_LT.Amount := PostedWhseReceiptLine_LT.Amount;
+        PurchLineBuffer_LT."Amount (LCY)" := PostedWhseReceiptLine_LT."Amount (LCY)";
+        PurchLineBuffer_LT."Currency Code" := PostedWhseReceiptLine_LT."Currency Code";
+
+        FillWhseRcptLineFields_FN(WhseReceiptLine,PurchLineBuffer_LT);
+
+        "Order No." := AdviceLine."Source No.";
+        "Order Line No." := AdviceLine."Source Line No.";
+
+        UpdateReceiptLine(WhseReceiptLine,WhseReceiptHeader);
+        CreateReceiptLine(WhseReceiptLine);
+      END;
+
+      WhseRcptLine_GT := WhseReceiptLine;
+      // ...Fashion
+    END;
+
     [Integration]
     LOCAL PROCEDURE OnAfterCreateShptLineFromSalesLine@22(VAR WarehouseShipmentLine@1001 : Record 7321;WarehouseShipmentHeader@1000 : Record 7320;SalesLine@1002 : Record 37);
     BEGIN
@@ -487,6 +647,14 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV TK 30.06.2015 Ticket 458 Avis nicht mehrfach in WE holen
+      BEDAV FD 17.12.2015 Herkunftsbeleg bei Avis
+      BEDAV CZ 12.02.16 Konsignation
+      beterna MTH 15.02.17 Kreditorenfarbcode von Bestellzeile holen
+    }
     END.
   }
 }

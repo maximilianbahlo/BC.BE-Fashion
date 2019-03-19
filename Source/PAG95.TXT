@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.20783,FN9.02;
   }
   PROPERTIES
   {
@@ -221,6 +221,16 @@
                                  ShowNonstockItems;
                                END;
                                 }
+      { 5079300 ;2   ;Action    ;
+                      ShortCutKey=Alt+F7;
+                      CaptionML=[DEU=Matrixerfassung;
+                                 ENU=Matrix Input];
+                      Description=FN;
+                      Image=CalculateLines;
+                      OnAction=BEGIN
+                                 MatrixOpenPrefacing_FN(Rec);  // Fashion
+                               END;
+                                }
       { 15      ;2   ;ActionGroup;
                       CaptionML=[DEU=Auftragsmontage;
                                  ENU=Assemble to Order];
@@ -384,17 +394,6 @@
                          END;
                           }
 
-    { 30  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
-                           ENU=Specifies the variant of the item on the line.];
-                ApplicationArea=#Advanced;
-                SourceExpr="Variant Code";
-                Visible=FALSE;
-                OnValidate=BEGIN
-                             VariantCodeOnAfterValidate
-                           END;
-                            }
-
     { 32  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt an, dass ein Ersatzartikel für den Artikel in der Verkaufszeile verfügbar ist.;
                            ENU=Specifies that a substitute is available for the item on the sales line.];
@@ -437,6 +436,29 @@
                            END;
 
                 ShowMandatory=NOT IsCommentLine }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079202;2;Field     ;
+                SourceExpr=Size }
+
+    { 30  ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt die Variante des Artikels in der Zeile an.;
+                           ENU=Specifies the variant of the item on the line.];
+                ApplicationArea=#Advanced;
+                SourceExpr="Variant Code";
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             VariantCodeOnAfterValidate
+                           END;
+                            }
+
+    { 5079203;2;Field     ;
+                SourceExpr="EAN-Code" }
 
     { 24  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Position innerhalb des Lagers an, von der die verkauften Artikel entnommen sollen und wo die Bestandsminderung erfasst werden soll.;
@@ -547,6 +569,9 @@
                            END;
                             }
 
+    { 5079205;2;Field     ;
+                SourceExpr="Suggested Retail Price" }
+
     { 50  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Nettobetrag (abzüglich des Rechnungsrabattbetrags) an, der für die Produkte in der Zeile gezahlt werden muss.;
                            ENU=Specifies the net amount, excluding any invoice discount amount, that must be paid for products on the line.];
@@ -614,6 +639,9 @@
                 ApplicationArea=#ItemCharges;
                 SourceExpr="Allow Item Charge Assignment";
                 Visible=FALSE }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Shipment Date" }
 
     { 36  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Anzahl der Einheiten des Artikelzuschlags/-abschlags an, die einer Zeile zugeordnet werden.;
@@ -968,6 +996,22 @@
       SalesPriceCalcMgt.GetSalesLineLineDisc(SalesHeader,Rec);
     END;
 
+    PROCEDURE MatrixOpenPrefacing_FN@5079200();
+    VAR
+      MatrixLine_LT@5079200 : Record 5079331;
+      SalesLineMatrix_LP@5079201 : Page 5079331;
+    BEGIN
+      // Fashion...
+      TESTFIELD(Type,Type::Item);
+      TESTFIELD("No.");
+      MatrixLine_LT.CreateLines(Rec,TRUE);
+      COMMIT;
+      SalesLineMatrix_LP.DefPrefacing(Rec,TRUE);
+      SalesLineMatrix_LP.RUNMODAL;
+      CLEAR(SalesLineMatrix_LP);
+      // ...Fashion
+    END;
+
     LOCAL PROCEDURE ShowLineComments@11();
     BEGIN
       ShowLineComments;
@@ -1116,6 +1160,21 @@
     END;
 
     BEGIN
+    {
+      Fashion
+
+      BEDAV SF 23.04.15 Felder ein/aus
+      BEDAV BL 18.03.2016 Empf. VK Preis eingeblendet
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      MPS  01.12.06   Mixed Purchase/Sale
+                      - New Field:
+                        Gen. Posting Type
+      -----------------------------------------------------
+    }
     END.
   }
 }

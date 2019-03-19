@@ -2,17 +2,40 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=30.10.16;
     Time=12:00:00;
-    Version List=NAVDACH7.00;
+    Version List=NAVDACH7.00,FN10.00,INV;
   }
   PROPERTIES
   {
     TableNo=5005352;
-    OnRun=BEGIN
+    OnRun=VAR
+            "###OL###"@71503 : Integer;
+            PhysInventoryManagement_LT@5079200 : Record 5407531;
+            PhysInventoryOrderHeader_LT@5079201 : Record 5005350;
+            PhysInvtRecordingHeader_LT@5079202 : Record 5005352;
+          BEGIN
             PhysInvtRecordingHeader.COPY(Rec);
             Code;
             Rec := PhysInvtRecordingHeader;
+
+            // Fashion...
+            IF PhysInventoryOrderHeader_LT.GET("Order No.") AND
+               PhysInventoryOrderHeader_LT."Created by Phys. Inv. Mgt."
+            THEN BEGIN
+              PhysInvtRecordingHeader_LT.RESET;
+              PhysInvtRecordingHeader_LT.SETRANGE("Order No.","Order No.");
+              PhysInvtRecordingHeader_LT.SETFILTER(Status,'<>%1',PhysInvtRecordingHeader_LT.Status::Finished);
+
+
+              PhysInventoryManagement_LT.RESET;
+              PhysInventoryManagement_LT.SETRANGE("Document No.","Order No.");
+              IF PhysInventoryManagement_LT.FINDFIRST THEN BEGIN
+                PhysInventoryManagement_LT."POS Data imported" := PhysInvtRecordingHeader_LT.ISEMPTY;
+                PhysInventoryManagement_LT.MODIFY;
+              END;
+            END;
+            // ...Fashion
           END;
 
   }
@@ -32,6 +55,7 @@
       LineCount@1140010 : Integer;
       NextOrderLineNo@1140011 : Integer;
       NoOfOrderLines@1140012 : Integer;
+      HideDialog_G@5079200 : Boolean;
 
     PROCEDURE Code@1140000();
     BEGIN
@@ -49,10 +73,14 @@
           ERROR(
             Text1004);
 
-        Window.OPEN(
-          '#1#################################\\' +
-          Text1140000);
-        Window.UPDATE(1,STRSUBSTNO('%1 %2',TABLECAPTION,"Order No."));
+        IF NOT HideDialog_G THEN BEGIN  // Fashion
+
+          Window.OPEN(
+            '#1#################################\\' +
+            Text1140000);
+          Window.UPDATE(1,STRSUBSTNO('%1 %2',TABLECAPTION,"Order No."));
+
+        END;  // Fashion
 
         PhysInvtOrderHeader.LOCKTABLE;
         PhysInvtOrderLine.LOCKTABLE;
@@ -72,7 +100,8 @@
         IF PhysInvtRecordingLine.FIND('-') THEN
           REPEAT
             LineCount := LineCount + 1;
-            Window.UPDATE(2,LineCount);
+            IF NOT HideDialog_G THEN  // ... BEDAV OL BSF 14.10.2014 ...
+              Window.UPDATE(2,LineCount);
 
             IF NOT PhysInvtRecordingLine.EmptyLine THEN BEGIN
               PhysInvtRecordingLine.TESTFIELD("Item No.");
@@ -110,7 +139,8 @@
                 PhysInvtOrderLine.VALIDATE("Bin Code",PhysInvtRecordingLine."Bin Code");
                 PhysInvtOrderLine."Recorded without Order" := TRUE;
                 PhysInvtOrderLine.INSERT(TRUE);
-                PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
+                PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.",
+                                            DATABASE::Location,"Location Code",0,'');  // Fashion DIM vom Lagerort
                 PhysInvtOrderLine.MODIFY;
                 NextOrderLineNo := NextOrderLineNo + 10000;
               END;
@@ -124,14 +154,59 @@
               PhysInvtOrderLine."No. Finished Rec.-Lines" :=
                 PhysInvtOrderLine."No. Finished Rec.-Lines" + 1;
               PhysInvtOrderLine."In Recording Lines" := PhysInvtOrderLine."No. Finished Rec.-Lines" <> 0;
+
+
+              // Fashion...
+              // Neuberechnung der Sollmenge in den Zeilen..................
+              IF NOT PhysInvtOrderLine.EmptyLine THEN BEGIN
+                PhysInvtOrderLine.TESTFIELD("Item No.");
+                PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
+              END;
+              // Neuberechnung der Differenzen, aus CU 5005355 übernommen...........
+              IF PhysInvtOrderLine."Qty. Recorded (Base)" - PhysInvtOrderLine."Qty. Expected (Base)" >= 0 THEN BEGIN
+                PhysInvtOrderLine."Entry Type" := PhysInvtOrderLine."Entry Type"::"Positive Adjmt.";
+                PhysInvtOrderLine."Quantity (Base)" :=
+                  PhysInvtOrderLine."Qty. Recorded (Base)" - PhysInvtOrderLine."Qty. Expected (Base)";
+                PhysInvtOrderLine."Without difference" := PhysInvtOrderLine."Quantity (Base)" = 0;
+              END ELSE BEGIN
+                PhysInvtOrderLine."Entry Type" := PhysInvtOrderLine."Entry Type"::"Negative Adjmt.";
+                PhysInvtOrderLine."Quantity (Base)" :=
+                  PhysInvtOrderLine."Qty. Expected (Base)" - PhysInvtOrderLine."Qty. Recorded (Base)";
+              END;
+
+              // Fashion...
+              IF NOT PhysInvtOrderLine.EmptyLine THEN BEGIN
+                PhysInvtOrderLine.CalcCosts;
+              END;
+
+              PhysInvtOrderLine."Pos. Qty. (Base)" := 0;
+              PhysInvtOrderLine."Neg. Qty. (Base)" := 0;
+
+              IF NOT PhysInvtOrderLine."Use Tracking Lines" THEN BEGIN
+                IF PhysInvtOrderLine."Entry Type" = PhysInvtOrderLine."Entry Type"::"Positive Adjmt." THEN
+                  PhysInvtOrderLine."Pos. Qty. (Base)" := PhysInvtOrderLine."Quantity (Base)"
+                ELSE
+                  PhysInvtOrderLine."Neg. Qty. (Base)" := PhysInvtOrderLine."Quantity (Base)";
+              END;
+              // ...Fashion
+
               PhysInvtOrderLine.MODIFY;
             END;
           UNTIL PhysInvtRecordingLine.NEXT = 0;
 
+        // Fashion...
+        IF NOT HideDialog_G THEN
+          Window.CLOSE;
+        // ...Fashion
 
         Status := Status::Finished;
         MODIFY;
       END;
+    END;
+
+    PROCEDURE SetHideDialog@71509(HideDialog_P@71500 : Boolean);
+    BEGIN
+      HideDialog_G := HideDialog_P;
     END;
 
     BEGIN

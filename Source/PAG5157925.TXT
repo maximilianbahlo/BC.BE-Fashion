@@ -1,0 +1,120 @@
+﻿OBJECT Page 5157925 FR Payment Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,FR;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zahlungsverkehr Einrichtung FR;
+               ENU=Payment Setup FR];
+    InsertAllowed=No;
+    SourceTable=Table5157920;
+    ActionList=ACTIONS
+    {
+      { 5157820 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157816 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157818 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten erstellen;
+                                 ENU=Create Setup Data];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 SetupFR;
+                               END;
+                                }
+      { 5157817 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157810;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157811;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General] }
+
+    { 5157812;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="Country Code FR" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Currency Code Euro" }
+
+    { 5157804;2;Field     ;
+                SourceExpr=SIREN }
+
+    { 5157808;2;Field     ;
+                ExtendedDatatype=URL;
+                AssistEdit=Yes;
+                SourceExpr="URL National Bank" }
+
+    { 5157813;1;Group     ;
+                CaptionML=[DEU=ETEBAC;
+                           ENU=ETEBAC] }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Etebac Directory" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Etebac Filename" }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Etebac Extension" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Etebac Limit" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Etebac Linefeed" }
+
+    { 5157819;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157815;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157814;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      FR   01.02.10   OPplus Payment FR
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

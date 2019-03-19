@@ -1,0 +1,54 @@
+﻿OBJECT Page 55995 Standardmodulobjekte
+{
+  OBJECT-PROPERTIES
+  {
+    Date=13.01.09;
+    Time=19:22:30;
+    Version List=FN intern,Lizenz;
+  }
+  PROPERTIES
+  {
+    SourceTable=Table55994;
+    PageType=List;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr=Projekt }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=Granulenummer }
+
+    { 1117300005;2;Field  ;
+                SourceExpr=Unternummer }
+
+    { 1117300007;2;Field  ;
+                SourceExpr=Art }
+
+    { 1117300009;2;Field  ;
+                SourceExpr=Nummer }
+
+    { 1117300016;2;Field  ;
+                SourceExpr=Modul }
+
+    { 1117300014;2;Field  ;
+                SourceExpr=Funktionsbereich }
+
+    { 1117300018;2;Field  ;
+                SourceExpr=Rechte }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

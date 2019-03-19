@@ -1,0 +1,62 @@
+﻿OBJECT Page 5079399 Price Lists Whole Sale
+{
+  OBJECT-PROPERTIES
+  {
+    Date=22.06.13;
+    Time=12:00:00;
+    Version List=FN6.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Preislisten;
+               ENU=Price Lists Whole Sale];
+    SourceTable=Table5079392;
+    PageType=List;
+    CardPageID=Price List Whole Sale;
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1   ;1   ;Group     ;
+                GroupType=Repeater }
+
+    { 2   ;2   ;Field     ;
+                SourceExpr="Price List Code" }
+
+    { 1117300000;2;Field  ;
+                SourceExpr=Collection }
+
+    { 1117300002;2;Field  ;
+                SourceExpr="Price Group" }
+
+    { 4   ;2   ;Field     ;
+                SourceExpr="Start Date" }
+
+    { 6   ;2   ;Field     ;
+                SourceExpr=Description }
+
+    { 1900000007;0;Container;
+                ContainerType=FactBoxArea }
+
+    { 1900383207;1;Part   ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 1905767507;1;Part   ;
+                Visible=TRUE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,77 @@
+﻿OBJECT Query 5407546 Sales per Channel Statistic
+{
+  OBJECT-PROPERTIES
+  {
+    Date=01.05.16;
+    Time=12:00:00;
+    Version List=FN9.02,BC;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Verkauf per Webshop Channel Statisik;
+               ENU=Sales per Channel Statistic];
+  }
+  ELEMENTS
+  {
+    { 63000;   ;DataItem;                    ;
+               DataItemTable=Table36;
+               DataItemLinkType=Use Default Values if No Match }
+
+    { 63009;1  ;Filter  ;Document_Type_Filter;
+               DataSource=Document Type }
+
+    { 63011;1  ;Filter  ;Webshop_Channel_Code_Filter;
+               DataSource=Webshop Channel Code }
+
+    { 63012;1  ;Filter  ;Order_Date_Filter   ;
+               DataSource=Order Date }
+
+    { 63013;1  ;Filter  ;Location_Code_Filter;
+               DataSource=Location Code }
+
+    { 63001;1  ;Column  ;                    ;
+               DataSource=Webshop Channel Code }
+
+    { 63002;1  ;DataItem;                    ;
+               DataItemTable=Table37;
+               DataItemLink=Document Type=Sales_Header."Document Type",
+                            Document No.=Sales_Header."No." }
+
+    { 63003;2  ;Filter  ;No_Filter           ;
+               DataSource=No. }
+
+    { 63004;2  ;Filter  ;Type_Filter         ;
+               DataSource=Type }
+
+    { 63005;2  ;Filter  ;Item_Category_Code_Filter;
+               DataSource=Item Category Code }
+
+    { 63006;2  ;Column  ;                    ;
+               DataSource=Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 63010;2  ;Column  ;                    ;
+               DataSource=Amount (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+    { 63007;2  ;Column  ;                    ;
+               DataSource=Outstanding Quantity;
+               MethodType=Totals;
+               Method=Sum }
+
+    { 63008;2  ;Column  ;                    ;
+               DataSource=Outstanding Amount (LCY);
+               MethodType=Totals;
+               Method=Sum }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

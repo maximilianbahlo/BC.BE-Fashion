@@ -1,0 +1,87 @@
+﻿OBJECT Table 5053738 TaxFreeLog_Trans
+{
+  OBJECT-PROPERTIES
+  {
+    Date=07.09.17;
+    Time=08:59:43;
+    Version List=BE.POS 10.00 SIL,TAX;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Tax-Free Log;
+               ENU=Tax-Free Log];
+    LookupPageID=Page5053737;
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.] }
+    { 5   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Laufende Nr.;
+                                                              ENU=Entry No.];
+                                                   Description=TC100061 }
+    { 6   ;   ;URL                 ;Text250       ;CaptionML=[DEU=URL;
+                                                              ENU=URL] }
+    { 7   ;   ;Function            ;Text50        ;CaptionML=[DEU=Funktion;
+                                                              ENU=Function] }
+    { 8   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+                                                              EUQ=Date] }
+    { 9   ;   ;Time                ;Time          ;CaptionML=[DEU=Zeit;
+                                                              ENU=Time] }
+    { 10  ;   ;Request             ;BLOB          ;CaptionML=[DEU=XML-Anfrage;
+                                                              ENU=XML-Request] }
+    { 11  ;   ;Response            ;BLOB          ;CaptionML=[DEU=XML-Antwort;
+                                                              ENU=XML-Response] }
+    { 12  ;   ;Successfully        ;Boolean       ;CaptionML=[DEU=Erfolgreich;
+                                                              ENU=Successfully] }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL];
+                                                   Description=TC100061 }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert];
+                                                   Description=TC100061 }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=Verarbeitet;
+                                                              ENU=Imported;
+                                                              ESP=Importado;
+                                                              FRA=Importé;
+                                                              ITA=Importato;
+                                                              DES=Verarbeitet;
+                                                              DEA=Verarbeitet];
+                                                   Description=TC100061 }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+
+      TC100022
+      TC100061
+    }
+    END.
+  }
+}
+

@@ -1,0 +1,240 @@
+﻿OBJECT Table 90201 TableMapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=20.04.17;
+    Time=10:40:35;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    OnModify=VAR
+               SQLMigrationMgt_LC@5079200 : Codeunit 90201;
+             BEGIN
+             END;
+
+  }
+  FIELDS
+  {
+    { 1   ;   ;Target Company      ;Text30        ;OnValidate=VAR
+                                                                SQLMigrationSetup_LT@5079201 : Record 90203;
+                                                                ToChar_L@5079200 : Text;
+                                                              BEGIN
+                                                                SQLMigrationSetup_LT.GET;
+                                                                IF SQLMigrationSetup_LT."Target invalid Identifier Chr." <> '' THEN
+                                                                  ToChar_L := PADSTR('',STRLEN(SQLMigrationSetup_LT."Target invalid Identifier Chr."),'_');
+
+                                                                IF ToChar_L <> '' THEN
+                                                                  "SQL Target Company" := CONVERTSTR("Target Company",SQLMigrationSetup_LT."Target invalid Identifier Chr.",ToChar_L)
+                                                                ELSE
+                                                                  "SQL Target Company" := "Target Company";
+                                                              END;
+
+                                                   CaptionML=[DEU=Zielmandant;
+                                                              ENU=Target Company] }
+    { 2   ;   ;Target Table No.    ;Integer       ;TableRelation="Target Table".ID;
+                                                   OnValidate=VAR
+                                                                SQLMigrationMgt_LC@5079202 : Codeunit 90201;
+                                                                SQLMigrParameter_LTT@5079201 : TEMPORARY Record 90204;
+                                                                SQLMigrationSetup_LT@5079200 : Record 90203;
+                                                              BEGIN
+                                                                SQLMigrationSetup_LT.GET;
+                                                                IF "Source Server Database" = '' THEN
+                                                                  "Source Server Database" := SQLMigrationSetup_LT."Source Server Database";
+                                                                IF ("Target Company" = '') AND ("Target Table No." > 0) THEN
+                                                                  "Target Company" := SQLMigrationSetup_LT."Default Target Company";
+                                                                SQLMigrParameter_LTT.INIT;
+                                                                SQLMigrParameter_LTT."Target Company" := "Target Company";
+                                                                SQLMigrParameter_LTT."Target Table ID" := "Target Table No.";
+                                                                SQLMigrParameter_LTT."Target Company" := "Target Company";
+                                                                SQLMigrParameter_LTT."Target Table ID" := "Target Table No.";
+                                                                SQLMigrationMgt_LC.ParameterValidateTargetTableNo(SQLMigrParameter_LTT);
+                                                                "Target Company" := SQLMigrParameter_LTT."Target Company";
+                                                                "Target Table No." := SQLMigrParameter_LTT."Target Table ID";
+                                                                "Target Table Name" := SQLMigrParameter_LTT."Target Table Name";
+                                                                "Target Data per Company" := SQLMigrParameter_LTT."Target Data per Company";
+                                                                VALIDATE("Mapping Type");
+                                                              END;
+
+                                                   CaptionML=[DEU=Tabellennr. Ziel;
+                                                              ENU=Table No. Target];
+                                                   NotBlank=Yes;
+                                                   BlankZero=Yes }
+    { 3   ;   ;Part No.            ;Integer       ;CaptionML=[DEU=Teilnr.;
+                                                              ENU=Part No.];
+                                                   BlankZero=Yes }
+    { 9   ;   ;SQL Target Company  ;Text30        ;CaptionML=[DEU=SQL Zielmandant;
+                                                              ENU=SQL Target Company] }
+    { 10  ;   ;Source Company      ;Text30        ;OnValidate=VAR
+                                                                SQLMigrationSetup_LT@5079201 : Record 90203;
+                                                                ToChar_L@5079200 : Text;
+                                                              BEGIN
+                                                                SQLMigrationSetup_LT.GET;
+                                                                IF SQLMigrationSetup_LT."Source invalid Identifier Chr." <> '' THEN
+                                                                  ToChar_L := PADSTR('',STRLEN(SQLMigrationSetup_LT."Source invalid Identifier Chr."),'_');
+
+                                                                IF ToChar_L <> '' THEN
+                                                                  "SQL Source Company" := CONVERTSTR("Source Company",SQLMigrationSetup_LT."Source invalid Identifier Chr.",ToChar_L)
+                                                                ELSE
+                                                                  "SQL Source Company" := "Source Company";
+                                                              END;
+
+                                                   CaptionML=[DEU=Quellmandant;
+                                                              ENU=Source Company] }
+    { 11  ;   ;SQL Source Company  ;Text30        ;CaptionML=[DEU=SQL Quellmandant;
+                                                              ENU=SQL Source Company] }
+    { 20  ;   ;Source Table No.    ;Integer       ;TableRelation="Source Table".ID;
+                                                   OnValidate=VAR
+                                                                SQLMigrationMgt_LC@5079201 : Codeunit 90201;
+                                                                SQLMigrParameter_LTT@5079200 : TEMPORARY Record 90204;
+                                                                SQLMigrationSetup_LT@5079202 : Record 90203;
+                                                              BEGIN
+                                                                SQLMigrationSetup_LT.GET;
+                                                                IF "Source Server Database" = '' THEN
+                                                                  "Source Server Database" := SQLMigrationSetup_LT."Source Server Database";
+                                                                IF ("Source Company" = '') AND ("Source Table No." > 0) THEN
+                                                                  "Source Company" := SQLMigrationSetup_LT."Default Source Company";
+                                                                SQLMigrParameter_LTT.INIT;
+                                                                SQLMigrParameter_LTT."Target Company" := "Target Company";
+                                                                SQLMigrParameter_LTT."Target Table ID" := "Target Table No.";
+                                                                SQLMigrParameter_LTT."Source Company" := "Source Company";
+                                                                SQLMigrParameter_LTT."Source Table ID" := "Source Table No.";
+                                                                SQLMigrationMgt_LC.ParameterValidateSourceTableNo(SQLMigrParameter_LTT);
+                                                                "Source Company" := SQLMigrParameter_LTT."Source Company";
+                                                                "Source Table No." := SQLMigrParameter_LTT."Source Table ID";
+                                                                "Source Table Name" := SQLMigrParameter_LTT."Source Table Name";
+                                                                "Source Data per Company" := SQLMigrParameter_LTT."Source Data per Company";
+                                                                VALIDATE("Mapping Type");
+                                                              END;
+
+                                                   CaptionML=[DEU=Tabellennr. Quelle;
+                                                              ENU=Table No. Source];
+                                                   BlankZero=Yes }
+    { 30  ;   ;Source Server Database;Text30      ;CaptionML=[DEU=Quellserver_Datenbank;
+                                                              ENU=Source Server Database];
+                                                   Description=Quellserver.Datenbank }
+    { 31  ;   ;Source Table Name   ;Text30        ;CaptionML=[DEU=Quelltabellenname;
+                                                              ENU=Source Table Name] }
+    { 50  ;   ;Target Table Name   ;Text30        ;CaptionML=[DEU=Zieltabellenname;
+                                                              ENU=Target Table Name] }
+    { 60  ;   ;Master Data Table   ;Boolean       ;CaptionML=[DEU=Stammtabelle;
+                                                              ENU=Master Data Table] }
+    { 61  ;   ;Entry Table         ;Boolean       ;CaptionML=[DEU=Posten;
+                                                              ENU=Entry Table] }
+    { 62  ;   ;Operative Table     ;Boolean       ;CaptionML=[DEU=Operativ;
+                                                              ENU=Operative Table] }
+    { 70  ;   ;Use Field Mapping   ;Boolean       ;CaptionML=[DEU=Feld Mapping (manuell);
+                                                              ENU=Use Field Mapping] }
+    { 80  ;   ;Mapping Type        ;Option        ;OnValidate=BEGIN
+                                                                VALIDATE("Create Script","Mapping Type" = "Mapping Type"::"SQL-Script");
+                                                              END;
+
+                                                   CaptionML=[DEU=Mapping Art;
+                                                              ENU=Mapping Type];
+                                                   OptionCaptionML=[DEU=SQL-Script,Keine Migration,SSIS,Manuell;
+                                                                    ENU=SQL-Script,No Migration,SSIS,Manual];
+                                                   OptionString=SQL-Script,No Migration,SSIS,Manual }
+    { 100 ;   ;Create Script       ;Boolean       ;CaptionML=[DEU=Skript erstellen;
+                                                              ENU=Create Script] }
+    { 102 ;   ;No. of Records - Target;Decimal    ;CaptionML=[DEU=Ziel - Anzahl Datensätze;
+                                                              ENU=No. of Records - Target];
+                                                   DecimalPlaces=0:0;
+                                                   BlankZero=Yes;
+                                                   Editable=No }
+    { 103 ;   ;No. of Records - Source;Decimal    ;CaptionML=[DEU=Quelle - Anzahl Datensätze;
+                                                              ENU=No. of Records - Source];
+                                                   DecimalPlaces=0:0;
+                                                   BlankZero=Yes }
+    { 104 ;   ;No. of Records identical;Boolean   ;CaptionML=[DEU=Anzahl Datensätze gleich;
+                                                              ENU=No. of Records identical] }
+    { 111 ;   ;Check SQL           ;Boolean       ;CaptionML=[DEU=SQL Prüfen;
+                                                              ENU=Check SQL] }
+    { 112 ;   ;Comment             ;Text250       ;CaptionML=[DEU=Kommentar;
+                                                              ENU=Comment] }
+    { 200 ;   ;Source Data per Company;Boolean    ;CaptionML=[DEU=Quell-Tabelle Mandantenspezifisch;
+                                                              ENU=Source Data per Company] }
+    { 201 ;   ;Target Data per Company;Boolean    ;CaptionML=[DEU=Ziel-Tabelle Mandantenspezifisch;
+                                                              ENU=Target Data per Company] }
+    { 202 ;   ;SQL Script Generated;Boolean       ;CaptionML=[DEU=SQL Script Erstellt;
+                                                              ENU=SQL Script Generated];
+                                                   Editable=No }
+    { 203 ;   ;SQL Script Generated Datetime;DateTime;
+                                                   CaptionML=[DEU=SQL Script Erstellungsdatum;
+                                                              ENU=SQL Script Generated Datetime];
+                                                   Editable=No }
+    { 204 ;   ;Target Tbl. Deleted ;Boolean       ;CaptionML=[DEU=Zieltabelle gelöscht;
+                                                              ENU=Target Tbl. Deleted];
+                                                   Editable=No }
+    { 205 ;   ;Target Tbl. Deleted Start;DateTime ;CaptionML=[DEU=Start Löschen der Zieltabelle;
+                                                              ENU=Target Tbl. Deleted Start];
+                                                   Editable=No }
+    { 206 ;   ;Target Tbl. Deleted End;DateTime   ;CaptionML=[DEU=Ende Löschen der Zieltabelle;
+                                                              ENU=Target Tbl. Deleted End];
+                                                   Editable=No }
+    { 207 ;   ;Target Tbl. Migration Start;DateTime;
+                                                   CaptionML=[DEU=Start der Tabellen-Migration;
+                                                              ENU=Target Tbl. Migration Start];
+                                                   Editable=No }
+    { 208 ;   ;Target Tbl. Migration End;DateTime ;CaptionML=[DEU=Ende der Tabellen-Migration;
+                                                              ENU=Target Tbl. Migration End];
+                                                   Editable=No }
+    { 209 ;   ;Target Tbl. Migration Done;Boolean ;CaptionML=[DEU=Migration der Zieltabelle beendet;
+                                                              ENU=Target Tbl. Migration Done];
+                                                   Editable=No }
+    { 210 ;   ;Source Tbl. Condition SQL;Text100  ;CaptionML=[DEU=SQL- Bedingung für Quelltabelle;
+                                                              ENU=Source Tbl. Condition SQL] }
+    { 297 ;   ;SQL Migration Script 1;BLOB         }
+    { 298 ;   ;SQL Migration Script 2;BLOB         }
+    { 299 ;   ;SQL Migration Script 3;BLOB         }
+    { 300 ;   ;SQL Migration Script 4;BLOB         }
+    { 305 ;   ;SQL Migration Script 5;BLOB         }
+    { 310 ;   ;Keep Target Table   ;Boolean       ;CaptionML=[DEU=Erhalte Ziel-Tabelle;
+                                                              ENU=Delete Target Table] }
+    { 320 ;   ;Use Truncate Satement;Boolean      ;CaptionML=[DEU=Nutze Truncate im SQL-Statement;
+                                                              ENU=Use Truncate Satement] }
+    { 400 ;   ;Lookup Page No.     ;Integer        }
+    { 401 ;   ;Field Mapping Check ;Option        ;CaptionML=[DEU=Feld Mapping Prüfung;
+                                                              ENU=Field Mapping Check];
+                                                   OptionCaptionML=[DEU=" ,Kontrolle notwendig,In Ordnung";
+                                                                    ENU=" ,To Check,Checked"];
+                                                   OptionString=[ ,To Check,Checked] }
+    { 402 ;   ;Mapping Error Text  ;Text100       ;CaptionML=[DEU=Mapping Fehlertext;
+                                                              ENU=Mapping Error Text] }
+    { 500 ;   ;Container Code      ;Code20        ;TableRelation="SQL Migration Table".No.;
+                                                   CaptionML=DEU=Container Code }
+    { 600 ;   ;Migration Error     ;Boolean       ;CaptionML=[DEU=Fehler in Migration;
+                                                              ENU=Migration Error] }
+    { 610 ;   ;Error Area          ;Text30        ;CaptionML=[DEU=Fehler Bereich;
+                                                              ENU=Error Area] }
+    { 620 ;   ;Error Message       ;Text250       ;CaptionML=[DEU=Fehlermeldung;
+                                                              ENU=Error Message] }
+    { 630 ;   ;Migration Status    ;Option        ;CaptionML=[DEU=Status der Migration;
+                                                              ENU=Migration Status];
+                                                   OptionCaptionML=[DEU=" ,Skript erstellen,Skript errichtet,Lösche Daten,Daten gelöscht,Migriere Daten,Migration abgeschlossen";
+                                                                    ENU=" ,Create Script,Script created,Deletion,Deleted,Migration,Finished"];
+                                                   OptionString=[ ,Create Script,Script created,Deletion,Deleted,Migration,Finished] }
+    { 700 ;   ;Send E-Mail         ;Boolean       ;CaptionML=[DEU=E-Mail senden;
+                                                              ENU=Send E-Mail] }
+  }
+  KEYS
+  {
+    {    ;Target Company,Target Table No.,Part No.;Clustered=Yes }
+    {    ;Source Company,Source Table No.          }
+    {    ;Source Table Name                        }
+    {    ;Target Table Name                        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    {
+      beterna ROP 16.03.17 Felder 202..210
+    }
+    END.
+  }
+}
+

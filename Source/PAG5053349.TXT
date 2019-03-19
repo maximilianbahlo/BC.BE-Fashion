@@ -1,0 +1,103 @@
+﻿OBJECT Page 5053349 Salesperson/Cashier Factbox
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Rechte;
+               ENU=Permissions;
+               ESP=derechos;
+               FRA=droits;
+               ITA=diritti;
+               DES=Rechte;
+               DEA=Rechte];
+    SourceTable=Table5053305;
+    PageType=CardPart;
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Field  ;
+                SourceExpr="Discount allowed" }
+
+    { 1117300002;1;Field  ;
+                SourceExpr="Receipt/Costs allowed" }
+
+    { 1117300003;1;Field  ;
+                SourceExpr="Reduction allowed" }
+
+    { 1117300004;1;Field  ;
+                SourceExpr="Return allowed" }
+
+    { 1117300005;1;Field  ;
+                SourceExpr="Item choice allowed" }
+
+    { 1117300006;1;Field  ;
+                SourceExpr="Cancel allowed" }
+
+    { 1117300007;1;Field  ;
+                SourceExpr="Re-store allowed" }
+
+    { 1117300008;1;Field  ;
+                SourceExpr="Employee Sale allowed" }
+
+    { 1117300009;1;Field  ;
+                SourceExpr="Daily Closing allowed" }
+
+    { 1117300010;1;Field  ;
+                SourceExpr="Open Cash Drawer allowed" }
+
+    { 1117300011;1;Field  ;
+                SourceExpr="Voucher Return allowed" }
+
+    { 1117300012;1;Field  ;
+                SourceExpr=Supervisor }
+
+    { 1117300013;1;Field  ;
+                SourceExpr="Cash Check Allowed" }
+
+    { 1117300014;1;Field  ;
+                SourceExpr="Balance of cash" }
+
+    { 1117300015;1;Field  ;
+                ToolTipML=[DEU=Nur bei Kassenabschluss im Backoffice;
+                           ENU=Only for counting in back office;
+                           ESP=Sólo cuando arqueo en el back office;
+                           FRA=Seulement lors de l'encaissement dans le back-office;
+                           ITA=Solo quando incassare nel back office;
+                           DES=Nur bei Kassenabschluss im Backoffice;
+                           DEA=Nur bei Kassenabschluss im Backoffice];
+                SourceExpr="Opening Balance" }
+
+    { 1117300016;1;Field  ;
+                CaptionML=[DEU=Sachkonto für Bar;
+                           ENU=Account No. For Cash;
+                           ESP=Ledger para BAR;
+                           FRA=Ledger BAR;
+                           ITA=Ledger per la BAR;
+                           DES=Sachkonto für BAR;
+                           DEA=Sachkonto für BAR];
+                ToolTipML=[DEU=Für Schubladenverwaltung;
+                           ENU=For Cash Drawer Management;
+                           ESP=Para la gestión de cajón;
+                           FRA=Pour la gestion du tiroir;
+                           ITA=Per la gestione cassetto;
+                           DES=Für Schubladenverwaltung;
+                           DEA=Für Schubladenverwaltung];
+                SourceExpr="Account No. For Cash" }
+
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

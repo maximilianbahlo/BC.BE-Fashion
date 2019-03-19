@@ -1,0 +1,443 @@
+﻿OBJECT Table 5157900 Single Pmt. Bank Account
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00,11,CH,FR;
+  }
+  PROPERTIES
+  {
+    OnModify=VAR
+               PmtTools@5157802 : Codeunit 5157892;
+             BEGIN
+               // gbedv PMT -------------------------------------------------- BEGIN
+               IF "Mandate ID" <> '' THEN
+                 PmtTools.SingleBankMand2BankMand(Rec);
+               // gbedv PMT -------------------------------------------------- END
+             END;
+
+    CaptionML=[DEU=Bankkonto Einzelzahlung;
+               ENU=Single Pmt. Bank Account];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+                                                              ENU=Account Type];
+                                                   OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor;
+                                                                    ENU=G/L Account,Customer,Vendor];
+                                                   OptionString=G/L Account,Customer,Vendor }
+    { 2   ;   ;Entry No.           ;Integer       ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Entry"
+                                                                 ELSE IF (Account Type=CONST(Customer)) "Cust. Ledger Entry"
+                                                                 ELSE IF (Account Type=CONST(Vendor)) "Vendor Ledger Entry";
+                                                   OnValidate=BEGIN
+                                                                IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                  IF CustEntry.GET("Entry No.") THEN BEGIN
+                                                                    "Account No." := CustEntry."Customer No.";
+                                                                    "Posting Date" := CustEntry."Posting Date";
+                                                                    "Document Type" := CustEntry."Document Type";
+                                                                    "Document No." := CustEntry."Document No.";
+                                                                  END;
+                                                                END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                                                  IF VendEntry.GET("Entry No.") THEN BEGIN
+                                                                    "Account No." := VendEntry."Vendor No.";
+                                                                    "Posting Date" := VendEntry."Posting Date";
+                                                                    "Document Type" := VendEntry."Document Type";
+                                                                    "Document No." := VendEntry."Document No.";
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Lfd. Nr.;
+                                                              ENU=Entry No.] }
+    { 3   ;   ;Account No.         ;Code20        ;TableRelation=IF (Account Type=CONST(G/L Account)) "G/L Account"
+                                                                 ELSE IF (Account Type=CONST(Customer)) Customer
+                                                                 ELSE IF (Account Type=CONST(Vendor)) Vendor;
+                                                   CaptionML=[DEU=Kontonr.;
+                                                              ENU=Account No.];
+                                                   Editable=No }
+    { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+                                                              ENU=Posting Date];
+                                                   ClosingDates=Yes;
+                                                   Editable=No }
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+                                                              ENU=Document Type];
+                                                   OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
+                                                                    ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
+                                                   OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund];
+                                                   Editable=No }
+    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+                                                              ENU=Document No.];
+                                                   Editable=No }
+    { 10  ;   ;Bank Code           ;Code20        ;TableRelation=IF (Account Type=CONST(Customer)) "Customer Bank Account".Code WHERE (Customer No.=FIELD(Account No.))
+                                                                 ELSE IF (Account Type=CONST(Vendor)) "Vendor Bank Account".Code WHERE (Vendor No.=FIELD(Account No.));
+                                                   OnValidate=BEGIN
+                                                                IF "Account Type" = "Account Type"::Customer THEN BEGIN
+                                                                  CustBankAccount.GET("Account No.","Bank Code");
+                                                                  "Bank Code" := CustBankAccount.Code;
+                                                                  "Bank Name" := CustBankAccount.Name;
+                                                                  "Bank Branch No." := CustBankAccount."Bank Branch No.";
+                                                                  "Bank Account No." := CustBankAccount."Bank Account No.";
+                                                                  "Bank BIC Code" := CustBankAccount."SWIFT Code";
+                                                                  "Bank IBAN Code" := CustBankAccount.IBAN;
+                                                                  "Bank Country/Region Code" := CustBankAccount."Country/Region Code";
+                                                                  "Bank Account Owner" := CustBankAccount.Owner;
+                                                                  "Mandate ID" := CustBankAccount."Mandate ID";
+                                                                  "Mandate Date" := CustBankAccount."Mandate Date";
+                                                                  "Mandate Type" := CustBankAccount."Mandate Type";
+                                                                  "Mandate Frequency" := CustBankAccount."Mandate Frequency";
+                                                                  "Mandate On Behalf of Owner" := CustBankAccount."Mandate On Behalf of Owner";
+                                                                  "Mandate Status" := CustBankAccount."Mandate Status";
+                                                                END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+                                                                  VendBankAccount.GET("Account No.","Bank Code");
+                                                                  "Bank Code" := VendBankAccount.Code;
+                                                                  "Bank Name" := VendBankAccount.Name;
+                                                                  "Bank Branch No." := VendBankAccount."Bank Branch No.";
+                                                                  "Bank Account No." := VendBankAccount."Bank Account No.";
+                                                                  "Bank BIC Code" := VendBankAccount."SWIFT Code";
+                                                                  "Bank IBAN Code" := VendBankAccount.IBAN;
+                                                                  "Bank Country/Region Code" := VendBankAccount."Country/Region Code";
+                                                                  "Bank Account Owner" := VendBankAccount.Owner;
+                                                                  "Mandate ID" := VendBankAccount."Mandate ID";
+                                                                  "Mandate Date" := VendBankAccount."Mandate Date";
+                                                                  "Mandate Type" := VendBankAccount."Mandate Type";
+                                                                  "Mandate Frequency" := VendBankAccount."Mandate Frequency";
+                                                                  "Mandate On Behalf of Owner" := VendBankAccount."Mandate On Behalf of Owner";
+                                                                  "Mandate Status" := VendBankAccount."Mandate Status";
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Bank Code;
+                                                              ENU=Bank Code];
+                                                   NotBlank=Yes }
+    { 12  ;   ;Bank Name           ;Text50        ;CaptionML=[DEU=Bankname;
+                                                              ENU=Bank Name] }
+    { 13  ;   ;Bank Branch No.     ;Code20        ;OnValidate=VAR
+                                                                PmtInfoCode2@5157802 : Record 5157894;
+                                                                BankBranchCodes@5157803 : Page 5157900;
+                                                              BEGIN
+                                                                IF PmtInfoCode.READPERMISSION THEN BEGIN
+                                                                  PmtInfoCode.RESET;
+                                                                  PmtInfoCode.SETCURRENTKEY(Type,"Bank Branch Code");
+                                                                  PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Branch Code");
+                                                                  PmtInfoCode.SETRANGE("Bank Branch Code","Bank Branch No.");
+                                                                  IF PmtInfoCode.FINDFIRST THEN BEGIN
+                                                                    PmtInfoCode2.COPY(PmtInfoCode);
+                                                                    IF PmtInfoCode2.NEXT = 1 THEN BEGIN
+                                                                      BankBranchCodes.LOOKUPMODE(TRUE);
+                                                                      BankBranchCodes.SETTABLEVIEW(PmtInfoCode);
+                                                                      IF BankBranchCodes.RUNMODAL = ACTION::LookupOK THEN
+                                                                        BankBranchCodes.GETRECORD(PmtInfoCode)
+                                                                      ELSE
+                                                                        EXIT;
+                                                                    END;
+                                                                    "Bank Branch No." := PmtInfoCode."Bank Branch Code";
+                                                                    "Bank BIC Code" := PmtInfoCode."Bank Identifier Code";
+                                                                    "Bank Name" := PmtInfoCode."Short Description";
+                                                                    "Bank Country/Region Code" := PmtInfoCode."Country Code";
+                                                                  END;
+                                                                END;
+                                                                "Bank Account No." := '';
+                                                                "Bank IBAN Code" := '';
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              BankBranchCodes@5157802 : Page 5157900;
+                                                              "+++FR+++"@5157803 : Integer;
+                                                              FREvents@5157804 : Codeunit 5157921;
+                                                            BEGIN
+                                                              IF PmtInfoCode.READPERMISSION THEN BEGIN
+                                                                CLEAR(PmtInfoCode);
+                                                                PmtInfoCode.RESET;
+                                                                PmtInfoCode.SETCURRENTKEY(Type,"Bank Branch Code");
+                                                                PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Branch Code");
+                                                                BankBranchCodes.LOOKUPMODE(TRUE);
+                                                                BankBranchCodes.SETTABLEVIEW(PmtInfoCode);
+                                                                IF BankBranchCodes.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                  BankBranchCodes.GETRECORD(PmtInfoCode);
+                                                                  "Bank Branch No." := PmtInfoCode."Bank Branch Code";
+                                                                  "Bank BIC Code" := PmtInfoCode."Bank Identifier Code";
+                                                                  "Bank Name" := PmtInfoCode."Short Description";
+                                                                  "Bank Country/Region Code" := PmtInfoCode."Country Code";
+                                                                  // gbedv FR -------------------------------------------------- BEGIN
+                                                                  IF OPplicInfo.IsPmtFR THEN
+                                                                    IF FREvents.SinglePmtTestFrance(Rec) THEN;
+                                                                  // gbedv FR -------------------------------------------------- END
+                                                                END;
+                                                                CLEAR(BankBranchCodes);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=BLZ;
+                                                              ENU=Bank Branch No.] }
+    { 14  ;   ;Bank Account No.    ;Code34        ;CaptionML=[DEU=Bankkonto;
+                                                              ENU=Bank Account No.] }
+    { 15  ;   ;Bank BIC Code       ;Code20        ;OnValidate=BEGIN
+                                                                IF PmtInfoCode.READPERMISSION THEN BEGIN
+                                                                  PmtInfoCode.RESET;
+                                                                  PmtInfoCode.SETCURRENTKEY(Type,"Bank Identifier Code");
+                                                                  PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Identifier Code");
+                                                                  PmtInfoCode.SETRANGE("Bank Identifier Code","Bank BIC Code");
+                                                                  IF PmtInfoCode.FINDFIRST THEN BEGIN
+                                                                    "Bank Branch No." := PmtInfoCode."Bank Branch Code";
+                                                                    "Bank BIC Code" := PmtInfoCode."Bank Identifier Code";
+                                                                    "Bank Name" := PmtInfoCode."Short Description";
+                                                                    "Bank Country/Region Code" := PmtInfoCode."Country Code";
+                                                                  END;
+                                                                END;
+                                                              END;
+
+                                                   OnLookup=VAR
+                                                              BankIdentifierCodes@5157802 : Page 5157906;
+                                                              "+++FR+++"@5157804 : Integer;
+                                                              FREvents@5157803 : Codeunit 5157921;
+                                                            BEGIN
+                                                              IF PmtInfoCode.READPERMISSION THEN BEGIN
+                                                                CLEAR(PmtInfoCode);
+                                                                PmtInfoCode.RESET;
+                                                                PmtInfoCode.SETCURRENTKEY(Type,"Bank Identifier Code");
+                                                                PmtInfoCode.SETRANGE(Type,PmtInfoCode.Type::"Bank Identifier Code");
+                                                                BankIdentifierCodes.LOOKUPMODE(TRUE);
+                                                                BankIdentifierCodes.SETTABLEVIEW(PmtInfoCode);
+                                                                IF BankIdentifierCodes.RUNMODAL = ACTION::LookupOK THEN BEGIN
+                                                                  BankIdentifierCodes.GETRECORD(PmtInfoCode);
+                                                                  "Bank Branch No." := PmtInfoCode."Bank Branch Code";
+                                                                  "Bank BIC Code" := PmtInfoCode."Bank Identifier Code";
+                                                                  "Bank Name" := PmtInfoCode."Short Description";
+                                                                  "Bank Country/Region Code" := PmtInfoCode."Country Code";
+                                                                  // gbedv FR -------------------------------------------------- BEGIN
+                                                                  IF OPplicInfo.IsPmtFR THEN
+                                                                    IF FREvents.SinglePmtTestFrance(Rec) THEN;
+                                                                  // gbedv FR -------------------------------------------------- END
+                                                                END;
+                                                                CLEAR(BankIdentifierCodes);
+                                                              END;
+                                                            END;
+
+                                                   CaptionML=[DEU=BIC-Code;
+                                                              ENU=BIC-Code] }
+    { 16  ;   ;Bank IBAN Code      ;Code50        ;OnValidate=BEGIN
+                                                                CompanyInfo.CheckIBAN("Bank IBAN Code");
+                                                              END;
+
+                                                   CaptionML=[DEU=IBAN;
+                                                              ENU=IBAN] }
+    { 17  ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+                                                              ENU=Name] }
+    { 18  ;   ;Name 2              ;Text50        ;CaptionML=[DEU=Name 2;
+                                                              ENU=Name 2] }
+    { 19  ;   ;Address             ;Text50        ;CaptionML=[DEU=Adresse;
+                                                              ENU=Address] }
+    { 20  ;   ;Address 2           ;Text50        ;CaptionML=[DEU=Adresse 2;
+                                                              ENU=Address 2] }
+    { 21  ;   ;City                ;Text30        ;CaptionML=[DEU=Ort;
+                                                              ENU=City] }
+    { 22  ;   ;Post Code           ;Code20        ;TableRelation="Post Code";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Postleitzahl;
+                                                              ENU=Post Code] }
+    { 23  ;   ;Country/Region Code ;Code10        ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
+                                                              ENU=Country/Region Code] }
+    { 24  ;   ;Bank Country/Region Code;Code10    ;TableRelation=Country/Region;
+                                                   CaptionML=[DEU=Bank Länder-/Regionscode;
+                                                              ENU=Bank Country/Region Code] }
+    { 30  ;   ;Journal Template Name;Code10       ;TableRelation="Gen. Journal Template";
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Buch.-Blattvorlagenname;
+                                                              ENU=Journal Template Name] }
+    { 31  ;   ;Journal Batch Name  ;Code10        ;TableRelation="Gen. Journal Batch".Name WHERE (Journal Template Name=FIELD(Journal Template Name));
+                                                   ValidateTableRelation=No;
+                                                   TestTableRelation=No;
+                                                   CaptionML=[DEU=Buch.-Blattname;
+                                                              ENU=Journal Batch Name] }
+    { 32  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 33  ;   ;Bank Account Owner  ;Text50        ;CaptionML=[DEU=Abweichender Kontoinhaber;
+                                                              ENU=Alternative Account Owner] }
+    { 34  ;   ;Alt. Creditor Identifier;Code38    ;OnValidate=VAR
+                                                                PaymentTools@5157802 : Codeunit 5157892;
+                                                                TextInvalid@5157804 : TextConst 'DEU=Ungültige %1.;ENU=Invalid %1.';
+                                                              BEGIN
+                                                                // gbedv PMT -------------------------------------------------- BEGIN
+                                                                IF NOT PaymentTools.CheckCI("Alt. Creditor Identifier") THEN
+                                                                  ERROR(TextInvalid,FIELDCAPTION("Alt. Creditor Identifier"));
+                                                                // gbedv PMT -------------------------------------------------- END
+                                                              END;
+
+                                                   CaptionML=[DEU=Abw. Gläubiger-Identifikationsnummer;
+                                                              ENU=Alt. Creditor Identifier] }
+    { 78  ;   ;Mandate ID          ;Code40        ;OnValidate=VAR
+                                                                BankAccMandate@5157802 : Record 5157913;
+                                                              BEGIN
+                                                                IF ("Mandate ID" = '') AND (xRec."Mandate ID" <> '') THEN BEGIN
+                                                                  IF BankAccMandate.GET(xRec."Mandate ID") THEN
+                                                                    IF BankAccMandate."Single Payment" THEN
+                                                                      IF CONFIRM(Text002) THEN
+                                                                        BankAccMandate.DELETE
+                                                                      ELSE
+                                                                        ERROR(Text003);
+
+                                                                  "Mandate Type" := 0;
+                                                                  "Mandate Date" := 0D;
+                                                                  "Mandate Frequency" := 0;
+                                                                  "Mandate On Behalf of Owner" := FALSE;
+                                                                  "Mandate Status" := 0;
+                                                                END;
+                                                              END;
+
+                                                   CaptionML=[DEU=Mandatsreferenz;
+                                                              ENU=Mandate Id] }
+    { 79  ;   ;Mandate Date        ;Date          ;CaptionML=[DEU=Mandatsdatum;
+                                                              ENU=Mandate Date];
+                                                   Description=SEPA DD }
+    { 80  ;   ;Payment Type Code   ;Code10        ;TableRelation="Payment Type Code";
+                                                   CaptionML=[DEU=Zahlungsartencode;
+                                                              ENU=Payment Type Code] }
+    { 5157898;;Mandate Type        ;Option        ;CaptionML=[DEU=SEPA-Verfahren;
+                                                              ENU=SEPA Type];
+                                                   OptionCaptionML=[DEU=CORE,B2B;
+                                                                    ENU=CORE,B2B];
+                                                   OptionString=CORE,B2B;
+                                                   Description=PMT }
+    { 5157899;;Mandate Frequency   ;Option        ;InitValue=Recurrent Payment;
+                                                   OnValidate=BEGIN
+                                                                // gbedv PMT -------------------------------------------------- BEGIN
+                                                                IF "Mandate Frequency" = "Mandate Frequency"::"One-off Payment" THEN
+                                                                  "Mandate Status" := 0;
+                                                                // gbedv PMT -------------------------------------------------- END
+                                                              END;
+
+                                                   CaptionML=[DEU=Mandatsart;
+                                                              ENU=Type of Mandate];
+                                                   OptionCaptionML=[DEU=Einmalig,Wiederkehrend;
+                                                                    ENU=One-off Payment,Recurrent Payment];
+                                                   OptionString=One-off Payment,Recurrent Payment;
+                                                   Description=PMT }
+    { 5157900;;Mandate Is Electronic;Boolean      ;CaptionML=[DEU=Elektronisches Mandat;
+                                                              ENU=e-Mandate];
+                                                   Description=PMT }
+    { 5157901;;Mandate On Behalf of Owner;Boolean ;CaptionML=[DEU=Im Namen des abw. Kontoinhabers;
+                                                              ENU=On Behalf of Owner];
+                                                   Description=PMT }
+    { 5157902;;Mandate Last Used   ;Date          ;CaptionML=[DEU=Zuletzt benutzt;
+                                                              ENU=Last Used];
+                                                   Description=PMT }
+    { 5157903;;Mandate Status      ;Option        ;InitValue=FRST;
+                                                   OnValidate=BEGIN
+                                                                // gbedv PMT -------------------------------------------------- BEGIN
+                                                                IF "Mandate Status" > 0 THEN
+                                                                  TESTFIELD("Mandate Frequency","Mandate Frequency"::"Recurrent Payment");
+                                                                // gbedv PMT -------------------------------------------------- END
+                                                              END;
+
+                                                   CaptionML=[DEU=Mandatsstatus;
+                                                              ENU=Status of Mandate];
+                                                   OptionCaptionML=[DEU=" ,Erstmalig,Wiederkehrend,Letztmalig";
+                                                                    ENU=" ,First,Recurring,Final"];
+                                                   OptionString=[ ,FRST,RCUR,FNAL];
+                                                   BlankZero=Yes;
+                                                   Description=PMT }
+    { 5157920;;FR Agency Code      ;Code5         ;CaptionML=[DEU=Code agence;
+                                                              ENU=Agency Code;
+                                                              FRA=Code agence];
+                                                   Numeric=Yes;
+                                                   Description=PMT FR }
+    { 5157921;;FR RIB Key          ;Integer       ;CaptionML=[DEU=Clé RIB;
+                                                              ENU=RIB Key;
+                                                              FRA=Clé RIB];
+                                                   Description=PMT FR }
+    { 5157922;;FR RIB Checked      ;Boolean       ;CaptionML=[DEU=Vérification RIB;
+                                                              ENU=RIB Checked;
+                                                              FRA=Vérification RIB];
+                                                   Description=PMT FR;
+                                                   Editable=No }
+    { 5157940;;ESR ID              ;Code20        ;CaptionML=[DEU=ESR-Teilnehmernummer;
+                                                              ENU=ESR ID;
+                                                              DES=ESR-Teilnehmernummer];
+                                                   Description=PMT CH;
+                                                   Editable=No }
+  }
+  KEYS
+  {
+    {    ;Account Type,Entry No.,Journal Template Name,Journal Batch Name,Line No.,Document Type,Document No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+    VAR
+      CompanyInfo@5157802 : Record 79;
+      CustEntry@5157804 : Record 21;
+      VendEntry@5157803 : Record 25;
+      PmtInfoCode@5157805 : Record 5157894;
+      CustBankAccount@5157807 : Record 287;
+      VendBankAccount@5157808 : Record 288;
+      Text001@5157812 : TextConst 'DEU=Für die Kontoart %1 darf kein Mandat erzeugt werden.;ENU=For Account Type %1 a mandate must not be generated.';
+      Text002@5157813 : TextConst 'DEU=Möchten Sie das Mandat wirklich löschen?;ENU=Are you sure you want to delete the mandate?';
+      Text003@5157814 : TextConst 'DEU=Benutzerabbruch!;ENU=User Error!';
+      OPplicInfo@5157806 : Codeunit 5158000;
+
+    PROCEDURE CreateIBANSWIFT@5157803();
+    VAR
+      PmtTools@5157802 : Codeunit 5157892;
+      BankBranchCodes@5157803 : Record 5157894;
+      PmtSetup@5157804 : Record 5157892;
+    BEGIN
+      IF "Bank IBAN Code" = '' THEN BEGIN
+        "Bank IBAN Code" := PmtTools.MakeIBAN(PmtSetup.GetPmtCountry("Country/Region Code"),"Bank Branch No.",
+            "Bank Account No.",TRUE,"Bank BIC Code",TRUE);
+
+      END;
+      IF "Bank BIC Code" = '' THEN BEGIN
+        BankBranchCodes.SETRANGE(Type,BankBranchCodes.Type::"Bank Branch Code");
+        BankBranchCodes.SETRANGE("Country Code",PmtSetup.GetPmtCountry("Country/Region Code"));
+        BankBranchCodes.SETRANGE("Bank Branch Code","Bank Branch No.");
+        BankBranchCodes.SETFILTER("Bank Identifier Code",'<>%1','');
+        IF BankBranchCodes.FINDSET(FALSE,FALSE) THEN
+          IF BankBranchCodes.COUNT = 1 THEN
+            "Bank BIC Code" := BankBranchCodes."Bank Identifier Code";
+      END;
+      MODIFY;
+    END;
+
+    PROCEDURE AssistEdit@5157804() : Boolean;
+    VAR
+      PmtTools@5157806 : Codeunit 5157892;
+    BEGIN
+      // gbedv PMT -------------------------------------------------- BEGIN
+      IF "Account Type" = "Account Type"::Customer THEN BEGIN
+        IF PmtTools.CreateMandateID("Mandate ID","Bank IBAN Code",0,"Account No.","Bank Code",TRUE) THEN
+          "Mandate Date" := TODAY;
+      END ELSE IF "Account Type" = "Account Type"::Vendor THEN BEGIN
+        IF PmtTools.CreateMandateID("Mandate ID","Bank IBAN Code",1,"Account No.","Bank Code",TRUE) THEN
+          "Mandate Date" := TODAY;
+      END ELSE IF "Account Type" = "Account Type"::"G/L Account" THEN
+        ERROR(Text001,"Account Type");
+      // gbedv PMT -------------------------------------------------- END
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      PMT  01.11.08   OPplus Payment
+                      - Object created
+      CH   20.05.10   OPplus Payment CH
+                      - New field added
+      FR   11.05.11   OPplus Payment FR
+                      - New fields added
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

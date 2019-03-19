@@ -4,7 +4,7 @@
   {
     Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.20783;
+    Version List=NAVW111.00.00.20783,FN11.00,NOT;
   }
   PROPERTIES
   {
@@ -332,6 +332,51 @@
     { 51  ;   ;On Hold Due to Inactivity;Boolean  ;CaptionML=[DEU=Warten aufgrund von Inaktivität;
                                                               ENU=On Hold Due to Inactivity];
                                                    Editable=No }
+    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
+                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
+                                                              ENU=Error Notification];
+                                                   Description=FN NOT }
+    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
+                                                   CaptionML=[DEU=Erfolgsmeldung;
+                                                              ENU=Success Notification];
+                                                   Description=FN NOT }
+    { 5079302;;Next Start Calculation;DateFormula ;OnValidate=VAR
+                                                                EmptyDF_L@5079200 : DateFormula;
+                                                              BEGIN
+                                                                // Fashion NOT...
+                                                                IF "Next Start Calculation" <> EmptyDF_L THEN BEGIN
+                                                                  "Run on Mondays"    := FALSE;
+                                                                  "Run on Tuesdays"   := FALSE;
+                                                                  "Run on Wednesdays" := FALSE;
+                                                                  "Run on Thursdays"  := FALSE;
+                                                                  "Run on Fridays"    := FALSE;
+                                                                  "Run on Saturdays"  := FALSE;
+                                                                  "Run on Sundays"    := FALSE;
+                                                                  VALIDATE("No. of Minutes between Runs",0);
+                                                                  "Recurring Job"     := TRUE;
+                                                                END;
+                                                                // ...Fashion NOT
+                                                              END;
+
+                                                   CaptionML=[DEU=Startdatumsformel (ausgehend vom 1. des lfd. Monats);
+                                                              ENU=Next Start Calculation];
+                                                   Description=FN }
+    { 5079303;;No. of Seconds between Runs;Integer;OnValidate=BEGIN
+                                                                // Fashion...
+                                                                IF "No. of Seconds between Runs" <> 0 THEN
+                                                                  TESTFIELD("No. of Minutes between Runs",0);
+
+                                                                SetRecurringField;
+                                                                // ...Fashion
+                                                              END;
+
+                                                   CaptionML=[DEU=Anzahl der Sekunden zwischen Ausführungen;
+                                                              ENU=No. of Seconds between Runs];
+                                                   Description=FN }
+    { 5079304;;Delete Date Formular Job Q. L.;DateFormula;
+                                                   CaptionML=[DEU=Datumsformel Löschen alter Aufgabenwarteschlangen-Protokolleintrag;
+                                                              ENU=Delete Date Formular Job Queue Log Entry];
+                                                   Description=FN BEDAV SF 16.03.16 }
   }
   KEYS
   {
@@ -470,6 +515,12 @@
       JobQueueLogEntry.Status := JobQueueLogEntry.Status::"In Process";
       JobQueueLogEntry."Processed by User ID" := USERID;
       JobQueueLogEntry."Job Queue Category Code" := "Job Queue Category Code";
+
+      // Fashion beterna USC 10.11.17 #1025...
+      JobQueueLogEntry."Success Notification" := "Success Notification";
+      JobQueueLogEntry."Error Notification" := "Error Notification";
+      // ...Fashion beterna USC 10.11.17 #1025
+
       JobQueueLogEntry.INSERT(TRUE);
       LastJobQueueLogEntryNo := JobQueueLogEntry."Entry No.";
     END;
@@ -931,6 +982,53 @@
       EXIT(FINDFIRST);
     END;
 
+    PROCEDURE "#####Fashion#####"@5079201();
+    BEGIN
+    END;
+
+    PROCEDURE RunJobQueueManually_FN@5079200(VAR JobQueueEntry_PT@5079200 : Record 472);
+    VAR
+      AllObjWithCaption@5079204 : Record 2000000058;
+      WinAccControl@5079203 : Record 2000000053;
+      JobQueueStartCodeunit_LC@5079201 : Codeunit 449;
+      HasPermission@5079202 : Boolean;
+      Text001_L@5079205 : TextConst 'DEU=Aufgabenwarteschlangenposten ausgeführt.;ENU=Job Queue Entry started.';
+    BEGIN
+      // Fashion FN FL 24.04.15...
+      // Kopie der Fkt. aus C449 "Job Queue Start Codeunit", OnRun Trigger
+      // Auskommentierung nachfolgend... :
+
+      WITH JobQueueEntry_PT DO BEGIN
+      //!!  IF NOT "Run in User Session" THEN BEGIN
+      //!!    HasPermission := WinAccControl.ISEMPTY;
+      //!!    IF NOT HasPermission THEN
+      //!!      HasPermission := HasWinPermission("User ID","Object Type to Run","Object ID to Run");
+      //!!    IF NOT HasPermission THEN BEGIN
+      //!!      IF AllObjWithCaption.GET("Object Type to Run","Object ID to Run") THEN;
+      //!!      ERROR(Text001,"User ID","Object Type to Run","Object ID to Run",AllObjWithCaption."Object Caption");
+      //!!    END;
+      //!!  END;
+
+        CASE "Object Type to Run" OF
+          "Object Type to Run"::Codeunit:
+            CODEUNIT.RUN("Object ID to Run",JobQueueEntry_PT);
+          "Object Type to Run"::Report:
+            // Fashion FN TB 13.07.16 ...
+            JobQueueStartCodeunit_LC.RunReportManually("Object ID to Run",JobQueueEntry_PT);
+            //statt: REPORT.RUN("Object ID to Run",FALSE);
+            // ... Fashion FN TB 13.07.16
+        END;
+      END;
+
+      // Commit any remaining transactions from the target codeunit\report. This is necessary due
+      // to buffered record insertion which may not have surfaced errors in CODEUNIT.RUN above.
+      COMMIT;
+
+
+      MESSAGE(Text001_L);
+      // ...Fashion FN FL 24.04.15
+    END;
+
     [Internal]
     PROCEDURE GetDefaultDescription@28() : Text[250];
     VAR
@@ -1018,6 +1116,14 @@
     END;
 
     BEGIN
+    {
+      Fashion NOT (Benachrichtigung)
+
+      BEDAV FL 24.04.15 RunJobQueueManually
+      BEDAV SF 16.03.16 new field 5079304 -->Alte Daten löschen
+      BEDAV TB 13.07.16 #703 Anpassung Aufruf von Reports in RunJobQueueManually
+      beterna USC 10.11.17 #1025 Fehlerbenachrichtigung
+    }
     END.
   }
 }

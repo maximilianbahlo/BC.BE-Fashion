@@ -1,0 +1,123 @@
+﻿OBJECT Page 5079324 Prod. BOM Colour Variants Sub.
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.12.13;
+    Time=12:00:00;
+    Version List=FN7.02;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    SourceTable=Table5079216;
+    PopulateAllFields=Yes;
+    PageType=ListPart;
+    RefreshOnActivate=Yes;
+    OnAfterGetRecord=BEGIN
+                       I39OnFormat;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 50005   ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 50000   ;1   ;ActionGroup;
+                      Name=Action_Lines;
+                      CaptionML=[DEU=Zeile;
+                                 ENU=Line];
+                      ActionContainerType=NewDocumentItems;
+                      Image=Line }
+      { 50001   ;2   ;Action    ;
+                      Name=&Größenverbrauch;
+                      CaptionML=[DEU=&Größenverbrauch;
+                                 ENU=Sizes &Consumption];
+                      Image=ConsumptionJournal;
+                      OnAction=VAR
+                                 ProdBOMMatrixConsumption_LP@50000 : Page 5079427;
+                               BEGIN
+                                 IF BomNo_G = '' THEN
+                                   EXIT;
+                                 ProdBOMMatrixConsumption_LP.SetHeaderInfos(BomNo_G,"Item No.","Colour Code");
+                                 ProdBOMMatrixConsumption_LP.RUNMODAL;
+                               END;
+                                }
+      { 50002   ;1   ;ActionGroup;
+                      Name=Action_Functions;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=&Functions] }
+      { 50003   ;2   ;Action    ;
+                      CaptionML=[DEU=Mengenverteilung auf eine Farbe kopieren;
+                                 ENU=&Copy quantities to a colour];
+                      Image=CopyCostBudget;
+                      OnAction=VAR
+                                 ProdBOMMgt_LC@50000 : Codeunit 5138650;
+                               BEGIN
+                                 IF NOT CONFIRM(Text002) THEN
+                                   EXIT;
+                                 ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G,"Item No.","Colour Code",FALSE);
+                               END;
+                                }
+      { 50004   ;2   ;Action    ;
+                      CaptionML=[DEU=Mengenverteilung auf alle Farbe kopieren;
+                                 ENU=Copy quantities to &all colours];
+                      Image=CopyCosttoGLBudget;
+                      OnAction=VAR
+                                 ProdBOMMgt_LC@50000 : Codeunit 5138650;
+                               BEGIN
+                                 IF NOT CONFIRM(Text003) THEN
+                                   EXIT;
+
+                                 ProdBOMMgt_LC.CopyConsumptionToOtherColour(BomNo_G,"Item No.","Colour Code",TRUE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1900000001;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300000;1;Group  ;
+                GroupType=Repeater }
+
+    { 1117300001;2;Field  ;
+                SourceExpr="Colour Code" }
+
+    { 1117300007;2;Field  ;
+                Name=ColourValue;
+                CaptionML=DEU=Farbe;
+                SourceExpr=Picture;
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr="Colour Description" }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Item Description" }
+
+  }
+  CODE
+  {
+    VAR
+      BomNo_G@50000 : Code[10];
+      Text002@50001 : TextConst 'DEU=Wollen Sie den Verbrauch auf EINE andere Farbe kopieren?;ENU=Would you like to copy the consumption to ONE other colour?';
+      Text003@50002 : TextConst 'DEU=Wollen Sie den Verbrauch auf ALLE anderen Farben kopieren?;ENU=Would you like to copy the consumption to ALL other colours?';
+
+    LOCAL PROCEDURE I39OnFormat@19013803();
+    BEGIN
+      IF "RGB Value" <> 0 THEN;
+    END;
+
+    PROCEDURE SetBomNo@50000(BomNo_P@50000 : Code[10]);
+    BEGIN
+      BomNo_G := BomNo_P;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

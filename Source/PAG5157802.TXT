@@ -1,0 +1,689 @@
+﻿OBJECT Page 5157802 OPplus Setup
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=OPplus Einrichtung;
+               ENU=OPplus Setup];
+    InsertAllowed=No;
+    SourceTable=Table5157802;
+    OnOpenPage=BEGIN
+                 RESET;
+                 IF NOT GET THEN BEGIN
+                   INIT;
+                   INSERT(TRUE);
+                 END;
+
+                 OPPExtEnabled := OPplusLicenseInfo.IsExtended;
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 5157901 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157902 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktion;
+                                 ENU=F&unction] }
+      { 5157903 ;2   ;Action    ;
+                      CaptionML=[DEU=Einrichtungsdaten &OPplus erstellen;
+                                 ENU=&Generate OPplus Setup Entries];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Setup;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 FinanceTools.Installation_Initialize;
+                               END;
+                                }
+      { 5157829 ;2   ;Action    ;
+                      CaptionML=[DEU=Währungswechselkurse &importieren;
+                                 ENU=Currency Exchange Rates &Import];
+                      RunObject=Report 5157809;
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=Import;
+                      PromotedCategory=Process }
+      { 5157898 ;2   ;Action    ;
+                      CaptionML=[DEU=Aufgabenwarteschlange für Wechselkursimport;
+                                 ENU=Job Queue Entry for Currency Exchange Rates Import];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=JobTimeSheet;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 FinanceTools.InsertJobQueueEntry;
+                               END;
+                                }
+      { 5157826 ;2   ;Action    ;
+                      CaptionML=[DEU=Info Version;
+                                 ENU=Releaseinfo];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=OnlineHelp;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 GetVersion;
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157904;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157905;1;Group     ;
+                Name=OPplusSetup;
+                CaptionML=[DEU=Erw. Ausgleich;
+                           ENU=Ext. Application] }
+
+    { 5157906;2;Field     ;
+                SourceExpr="Limit Apply Pmt. Discount" }
+
+    { 5157803;2;Field     ;
+                SourceExpr="Association Nos.";
+                Importance=Additional;
+                Visible=OPPExtEnabled;
+                Enabled=OPPExtEnabled;
+                Editable=OPPExtEnabled }
+
+    { 5157857;2;Field     ;
+                SourceExpr="Search Cust./Vend. over Assoc.";
+                Importance=Additional;
+                Visible=OPPExtEnabled;
+                Enabled=OPPExtEnabled;
+                Editable=OPPExtEnabled }
+
+    { 5157866;2;Field     ;
+                SourceExpr="Action if Balance in Appl." }
+
+    { 5157850;2;Field     ;
+                SourceExpr="Def. Action if Bal. in Appl." }
+
+    { 5157865;2;Field     ;
+                SourceExpr="Def. Appl. Bal. Debit Acc." }
+
+    { 5157864;2;Field     ;
+                SourceExpr="Def. Appl. Bal. Credit Acc." }
+
+    { 5157872;2;Field     ;
+                ToolTipML=[DEU=Erweitert: Pro ausgeglichener Rechnung wird ein Zahlungsposten gebucht. Standard: Entspricht dem NAV-Standardverhalten, es wird immer nur ein Zahlungsposten gebucht.;
+                           ENU=Extended: One payment entry for each applied invoice is posted. Standard: Correlates to the NAV standard, here only one payment entry is posted.];
+                SourceExpr="Posting Method in Ext. App." }
+
+    { 5157818;2;Field     ;
+                SourceExpr="Split Posting with Ext. Appl." }
+
+    { 5157909;2;Field     ;
+                SourceExpr="Consider Payment Date";
+                Importance=Additional }
+
+    { 5157908;2;Field     ;
+                SourceExpr="Allow Multiple Payment";
+                Importance=Additional }
+
+    { 5157907;2;Field     ;
+                SourceExpr="Post Pmt. Sum" }
+
+    { 5157863;2;Field     ;
+                SourceExpr="Start EA editable";
+                Importance=Additional }
+
+    { 5157870;2;Field     ;
+                ToolTipML=[DEU=Diese Einstellung wirkt sich nur aus, wenn der Buch.-Blatt Zeile bereits ausgeglichene Posten zugeordnet sind.;
+                           ENU=This setting only has an effect, if applied entries are linked to the Gen.-Jnl. Line.];
+                SourceExpr="Open Ext. App. with Filter";
+                Importance=Additional }
+
+    { 5157910;1;Group     ;
+                Name=OPplusSetup2;
+                CaptionML=[DEU=Autom. Kontierung I;
+                           ENU=Auto Accounting I];
+                GroupType=Group }
+
+    { 5157911;2;Field     ;
+                SourceExpr="Min. Length Customer No." }
+
+    { 5157824;2;Field     ;
+                SourceExpr="Max. Length Customer No." }
+
+    { 5157912;2;Field     ;
+                SourceExpr="Min. Length Vendor No." }
+
+    { 5157825;2;Field     ;
+                SourceExpr="Max. Length Vendor No." }
+
+    { 5157913;2;Field     ;
+                SourceExpr="Min. Length Customer Doc. No." }
+
+    { 5157827;2;Field     ;
+                SourceExpr="Max. Length Customer Doc. No." }
+
+    { 5157914;2;Field     ;
+                SourceExpr="Min. Length Cust. Ext. Doc.";
+                Importance=Additional }
+
+    { 5157828;2;Field     ;
+                SourceExpr="Max. Length Cust. Ext. Doc.";
+                Importance=Additional }
+
+    { 5157915;2;Field     ;
+                SourceExpr="Min. Length Vendor Doc. No.";
+                Importance=Additional }
+
+    { 5157830;2;Field     ;
+                SourceExpr="Max. Length Vendor Doc. No.";
+                Importance=Additional }
+
+    { 5157916;2;Field     ;
+                SourceExpr="Min. Length Vendor Ext. Doc.";
+                Importance=Additional }
+
+    { 5157831;2;Field     ;
+                SourceExpr="Max. Length Vendor Ext. Doc.";
+                Importance=Additional }
+
+    { 5157851;2;Field     ;
+                SourceExpr="Customer Acc. without Entries" }
+
+    { 5157852;2;Field     ;
+                SourceExpr="Vendor Acc. without Entries";
+                Importance=Additional }
+
+    { 5157862;2;Field     ;
+                SourceExpr="Skip Leading Zero";
+                Importance=Additional }
+
+    { 5157917;2;Field     ;
+                SourceExpr="Valid Signs in Document" }
+
+    { 5157809;2;Field     ;
+                SourceExpr="Filter Customer No.";
+                Importance=Additional }
+
+    { 5157810;2;Field     ;
+                SourceExpr="Filter Vendor No.";
+                Importance=Additional }
+
+    { 5157811;2;Field     ;
+                SourceExpr="Filter Customer Document No.";
+                Importance=Additional }
+
+    { 5157892;2;Field     ;
+                SourceExpr="Priority Search Accounts" }
+
+    { 5157808;2;Field     ;
+                SourceExpr="Priority Search Bank Accounts" }
+
+    { 5157844;2;Field     ;
+                SourceExpr="Priority Search Pmt. Transact.";
+                Importance=Additional }
+
+    { 5157847;2;Field     ;
+                SourceExpr="Create Pmt. Import Logfile";
+                Importance=Additional }
+
+    { 5157855;2;Field     ;
+                SourceExpr="Logfile Path Name";
+                Importance=Additional;
+                OnAssistEdit=VAR
+                               FileMgt@5157805 : Codeunit 419;
+                               FileName@5157802 : Text[1024];
+                               Text500@5157803 : TextConst 'DEU=|Alle Dateien (*.*)|*.*;ENU=|All Files (*.*)|*.*';
+                               FileMask@5157804 : Text[1024];
+                               TextChoose@5157806 : TextConst 'DEU=Datei auswählen;ENU=Select File';
+                               TextSelect@5157807 : TextConst 'DEU=Textdatei (*.TXT)|*.TXT;ENU=Textfile (*.TXT)|*.TXT';
+                             BEGIN
+                               FileName := '';
+                               FileMask := TextSelect + Text500;
+                               FileName := FileMgt.SaveFileDialog(TextChoose,FileName,FileMask);
+
+                               IF (FileName <> '') AND (FileName <> "Logfile Path Name") THEN
+                                 "Logfile Path Name" := FileName;
+                             END;
+                              }
+
+    { 5157859;2;Field     ;
+                SourceExpr="Blocked Bank Acc. Nos.";
+                Importance=Additional }
+
+    { 5157812;1;Group     ;
+                Name=OPplusSetup3;
+                CaptionML=[DEU=Autom. Kontierung II;
+                           ENU=Auto Accounting II] }
+
+    { 5157923;2;Field     ;
+                SourceExpr="Analyze Cust. Doc. No." }
+
+    { 5157922;2;Field     ;
+                SourceExpr="Analyze Cust. Ext. Doc. No.";
+                Importance=Additional }
+
+    { 5157921;2;Field     ;
+                SourceExpr="Analyze Vend. Doc. No.";
+                Importance=Additional }
+
+    { 5157920;2;Field     ;
+                SourceExpr="Analyze Vend. Ext. Doc. No." }
+
+    { 5157919;2;Field     ;
+                SourceExpr="Analyze Customer Bank Acc. No." }
+
+    { 5157918;2;Field     ;
+                SourceExpr="Analyze Vendor Bank Acc. No." }
+
+    { 5157832;2;Field     ;
+                SourceExpr="Analyze Sales Orders" }
+
+    { 5157843;2;Field     ;
+                SourceExpr="Analyze Purch. Orders";
+                Importance=Additional }
+
+    { 5157845;2;Field     ;
+                SourceExpr="Analyze Pmt. Transactions";
+                Importance=Additional }
+
+    { 5157880;2;Field     ;
+                SourceExpr="Analyze Reminder/Fin. Charge" }
+
+    { 5157886;2;Field     ;
+                SourceExpr="Analyze Sales Shipment" }
+
+    { 5157804;2;Field     ;
+                SourceExpr="Insert Customer Bank Acc. No." }
+
+    { 5157802;2;Field     ;
+                SourceExpr="Insert Vendor Bank Acc. No." }
+
+    { 5157878;2;Field     ;
+                SourceExpr="Document Date filled by";
+                Importance=Additional }
+
+    { 5157895;1;Group     ;
+                Name=OPplusSetup31;
+                CaptionML=[DEU=Autom. Ausgleich;
+                           ENU=Auto Application];
+                GroupType=Group }
+
+    { 5157896;2;Field     ;
+                SourceExpr="Pmt. Discount Tolerance Amount" }
+
+    { 5157877;2;Field     ;
+                SourceExpr="Pmt. Discount Tolerance %" }
+
+    { 5157871;2;Field     ;
+                SourceExpr="Pmt. Disc. Tol. Multiple App." }
+
+    { 5157856;2;Field     ;
+                SourceExpr="Pmt. Discount if overpaid" }
+
+    { 5157807;2;Field     ;
+                SourceExpr="Analyze Cust. Ledger Amount" }
+
+    { 5157805;2;Field     ;
+                SourceExpr="Analyze Vendor Ledger Amount" }
+
+    { 5157897;2;Field     ;
+                SourceExpr="Poole Position Cust. Doc. No." }
+
+    { 5157833;2;Field     ;
+                SourceExpr="Cust. Document No. Length" }
+
+    { 5157861;2;Field     ;
+                SourceExpr="Regard On Hold on Cust. Ent.";
+                Importance=Additional }
+
+    { 5157815;2;Field     ;
+                SourceExpr="Regard On Hold on Vend. Ent.";
+                Importance=Additional }
+
+    { 5157817;2;Field     ;
+                SourceExpr="Customer Balance Application" }
+
+    { 5157814;2;Field     ;
+                SourceExpr="Vendor Balance Application" }
+
+    { 5157813;2;Field     ;
+                SourceExpr="Days Due Consideration";
+                Importance=Additional }
+
+    { 5157842;2;Field     ;
+                SourceExpr="Poole Pos. Cust. Ext. Doc. No.";
+                Importance=Additional }
+
+    { 5157841;2;Field     ;
+                SourceExpr="Ext. Cust. Document No. Length";
+                Importance=Additional }
+
+    { 5157840;2;Field     ;
+                SourceExpr="Poole Position Vend. Doc. No.";
+                Importance=Additional }
+
+    { 5157839;2;Field     ;
+                SourceExpr="Vend. Document No. Length";
+                Importance=Additional }
+
+    { 5157837;2;Field     ;
+                SourceExpr="Poole Pos. Vend. Ext. Doc. No.";
+                Importance=Additional }
+
+    { 5157836;2;Field     ;
+                SourceExpr="Ext. Vend. Document No. Length";
+                Importance=Additional }
+
+    { 5157835;2;Field     ;
+                SourceExpr="Always fill Application Info" }
+
+    { 5157924;1;Group     ;
+                Name=OPplusSetup4;
+                CaptionML=[DEU=Zlg. Import;
+                           ENU=Bank Import];
+                GroupType=Group }
+
+    { 5157926;2;Field     ;
+                SourceExpr="Bank Import Interface";
+                Importance=Additional }
+
+    { 5157925;2;Field     ;
+                SourceExpr="Pmt. Import Journal Nos.";
+                Importance=Additional }
+
+    { 5157806;2;Field     ;
+                SourceExpr="Pmt. Import Interface Nos.";
+                Importance=Additional }
+
+    { 5157927;2;Field     ;
+                SourceExpr="Filename Pmt. Interface File";
+                Importance=Additional;
+                OnAssistEdit=VAR
+                               LocalFile@5157802 : Text[1024];
+                               Text001@5157803 : TextConst 'DEU=Textdateien (*.txt)|*.TXT|Alle Dateien (*.*)|*.*;ENU=Textfiles (*.txt)|*.TXT|Alle Files (*.*)|*.*';
+                             BEGIN
+                               LocalFile := "Filename Pmt. Interface File";
+                               IF LocalFile = '' THEN
+                                 LocalFile := 'TEST.TXT';
+                               "Filename Pmt. Interface File" := OPPTriggerMgt.BrowseFolderFile(FIELDCAPTION("Filename Pmt. Interface File"),LocalFile,Text001,1,'');
+                             END;
+                              }
+
+    { 5157930;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="MT940 Import Path";
+                OnAssistEdit=BEGIN
+                               "MT940 Import Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("MT940 Import Path"),"MT940 Import Path",TRUE);
+                             END;
+                              }
+
+    { 5157929;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="MT940 Backup Path";
+                OnAssistEdit=BEGIN
+                               "MT940 Backup Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("MT940 Backup Path"),"MT940 Backup Path",TRUE);
+                             END;
+                              }
+
+    { 5157928;2;Field     ;
+                SourceExpr="MT940 File Extension" }
+
+    { 5157876;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="CAMT Import Path";
+                OnAssistEdit=BEGIN
+                               "CAMT Import Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("CAMT Import Path"),"CAMT Import Path",TRUE);
+                             END;
+                              }
+
+    { 5157875;2;Field     ;
+                AssistEdit=Yes;
+                SourceExpr="CAMT Backup Path";
+                OnAssistEdit=BEGIN
+                               "CAMT Backup Path" := OPPTriggerMgt.BrowseFolder(FIELDCAPTION("CAMT Backup Path"),"CAMT Backup Path",TRUE);
+                             END;
+                              }
+
+    { 5157873;2;Field     ;
+                SourceExpr="CAMT File Extension" }
+
+    { 5157890;2;Field     ;
+                SourceExpr="Unzip CAMT Archive" }
+
+    { 5157891;2;Field     ;
+                SourceExpr="CAMT Archive File Mask" }
+
+    { 5157834;2;Field     ;
+                SourceExpr="On Hold Returned Direct Debit";
+                Importance=Additional }
+
+    { 5157879;2;Field     ;
+                SourceExpr="Pmt. Method Code Returned DD";
+                Importance=Additional }
+
+    { 5157858;2;Field     ;
+                ToolTipML=[DEU=Hier können Sie eine Batch-Datei eintragen, die vor dem Import aufgerufen werden soll.;
+                           ENU=You can insert a batch file that will be called before the import.];
+                SourceExpr="Call before Directory Import";
+                Importance=Additional;
+                OnAssistEdit=VAR
+                               LocalFile@5157802 : Text[1024];
+                               Text001@5157803 : TextConst 'DEU=Batchdateien (*.Bat)|*.BAT|Alle Dateien (*.*)|*.*;ENU=Batchfiles (*.Bat)|*.BAT|All Files (*.*)|*.*';
+                             BEGIN
+                               LocalFile := "Call before Directory Import";
+                               IF LocalFile = '' THEN
+                                 LocalFile := 'CALL.BAT';
+                               "Call before Directory Import" := OPPTriggerMgt.BrowseFolderFile(FIELDCAPTION("Call before Directory Import"),LocalFile,Text001,0,'');
+                             END;
+                              }
+
+    { 5157854;2;Field     ;
+                SourceExpr="Commit after Entries";
+                Importance=Additional }
+
+    { 5157853;2;Field     ;
+                SourceExpr="Wait MS after Commit";
+                Importance=Additional }
+
+    { 5157874;2;Field     ;
+                SourceExpr="No. of Character Statement No.";
+                Importance=Additional }
+
+    { 5157889;2;Field     ;
+                SourceExpr="Codeunit Webservice";
+                Importance=Additional;
+                OnAssistEdit=BEGIN
+                               MESSAGE(WebServiceCodeunitMsg);
+                             END;
+                              }
+
+    { 5157931;1;Group     ;
+                Name=OPplusSetup5;
+                CaptionML=[DEU=Texte;
+                           ENU=Texts];
+                GroupType=Group }
+
+    { 5157937;2;Field     ;
+                SourceExpr="Text Pmt. Application Posting";
+                OnAssistEdit=BEGIN
+                               ShowPurposeText;
+                             END;
+                              }
+
+    { 5157936;2;Field     ;
+                SourceExpr="Text Application Posting";
+                OnAssistEdit=BEGIN
+                               ShowPurposeText;
+                             END;
+                              }
+
+    { 5157935;2;Field     ;
+                SourceExpr="Text Balance Posting" }
+
+    { 5157934;2;Field     ;
+                SourceExpr="Text Pmt. Sum Posting" }
+
+    { 5157933;2;Field     ;
+                SourceExpr="Text Rounding Posting" }
+
+    { 5157932;2;Field     ;
+                SourceExpr="Use Appl. Texts in Single App.";
+                MultiLine=Yes }
+
+    { 5157938;1;Group     ;
+                Name=OPplusSetup6;
+                CaptionML=[DEU=Währung;
+                           ENU=Currency];
+                GroupType=Group }
+
+    { 5157822;2;Field     ;
+                SourceExpr="URL latest Rates" }
+
+    { 5157838;2;Field     ;
+                SourceExpr="URL Rates latest 90 Days" }
+
+    { 5157823;2;Field     ;
+                SourceExpr="URL all previous Rates" }
+
+    { 5157819;2;Field     ;
+                SourceExpr="Default URL for ECB Import" }
+
+    { 5157821;2;Field     ;
+                SourceExpr="Exch. Rate LCY applies FCY";
+                Visible=FALSE }
+
+    { 5157846;2;Field     ;
+                SourceExpr="Exch. Rate FCY applies FCY";
+                Visible=FALSE }
+
+    { 5157820;2;Field     ;
+                SourceExpr="Calc Gain/Loss on G/L Account";
+                Visible=FALSE }
+
+    { 5157882;1;Group     ;
+                Name=OPplusSetup7;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5157883;2;Field     ;
+                CaptionML=[DEU=Release Nr.;
+                           ENU=Release No.];
+                SourceExpr=OPplusLicenseInfo.GetVersion2;
+                Importance=Promoted;
+                Editable=FALSE }
+
+    { 5157885;2;Field     ;
+                SourceExpr="Print Cash Report when Posting" }
+
+    { 5157860;2;Field     ;
+                SourceExpr="Cash Book Balance Check";
+                Importance=Additional }
+
+    { 5157849;2;Field     ;
+                SourceExpr="Allow Document Date From" }
+
+    { 5157848;2;Field     ;
+                SourceExpr="Allow Document Date To" }
+
+    { 5157816;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt wird, so wird in die Sachposten bei Buchungen aus Einkaufsbelegen der entsprechende Text des Feldes "Beschreibung" übernommen.;
+                           ENU=If this field is checked, the description of an G/L Account posting in purchase documents will be entered in the G/L Entry.];
+                SourceExpr="Use Account-Texts for Entries" }
+
+    { 5157884;2;Field     ;
+                ToolTipML=[DEU=Wenn dieser Haken gesetzt wird, so wird in die Sachposten bei Buchungen aus Verkaufsbelegen der entsprechende Text des Feldes "Beschreibung" übernommen.;
+                           ENU=If this field is checked, the description of an G/L Account posting in sales documents will be entered in the G/L Entry.];
+                SourceExpr="Use Acc.-Texts for Entries Sa." }
+
+    { 5157868;2;Field     ;
+                SourceExpr="Dim. for Pmt. Disc. Corr." }
+
+    { 5157867;2;Field     ;
+                SourceExpr="Dim. for Apply Line Details" }
+
+    { 5157881;2;Field     ;
+                SourceExpr="Keep Dim. Validating Bal. Acc.";
+                Importance=Additional }
+
+    { 5157887;2;Field     ;
+                SourceExpr="Default G/L Acc. for BC Code";
+                Importance=Additional }
+
+    { 5157869;2;Field     ;
+                ExtendedDatatype=URL;
+                CaptionML=[DEU=Handbuch im Internet;
+                           ENU=User Manual via Internet];
+                SourceExpr='www.OPplus.de';
+                Importance=Promoted }
+
+    { 5157939;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157941;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157940;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      FinanceTools@5157806 : Codeunit 5157802;
+      OPplusLicenseInfo@5157802 : Codeunit 5158000;
+      OPPExtEnabled@5157803 : Boolean INDATASET;
+      OPPTriggerMgt@5157804 : Codeunit 5158001;
+      WebServiceCodeunitMsg@5157805 : TextConst 'DEU=Im Standard-OPplus wird die Codeunit 5157811 zur Verfügung gestellt.;ENU=The Codeunit 5157811 is provided in the standard OPplus.';
+
+    LOCAL PROCEDURE ColorAppliedEntryOnAfterValidate@5157802();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorLocalApplicationOnAfterValidate@5157803();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorPartialApplicationOnAfterValidate@5157804();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusFinishedOnAfterValidate@5157805();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusAccountedOnAfterValidate@5157806();
+    BEGIN
+      // Not In Use
+    END;
+
+    LOCAL PROCEDURE ColorApplStatusOpenOnAfterValidate@5157807();
+    BEGIN
+      // Not In Use
+    END;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

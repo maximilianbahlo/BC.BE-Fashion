@@ -1,0 +1,90 @@
+﻿OBJECT Codeunit 5407811 T_38_PurchHeader_EH
+{
+  OBJECT-PROPERTIES
+  {
+    Date=31.03.18;
+    Time=12:00:00;
+    Version List=FN11.01;
+  }
+  PROPERTIES
+  {
+    OnRun=BEGIN
+          END;
+
+  }
+  CODE
+  {
+
+    [EventSubscriber(Table,38,OnAfterInsertEvent)]
+    LOCAL PROCEDURE OnAfterInsertEvent_FN@5079200(VAR Rec@5079200 : Record 38;RunTrigger@5079201 : Boolean);
+    VAR
+      PurchaseHeaderExtended_LT@5079202 : Record 5232545;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN
+        PurchaseHeaderExtended_LT.InsertPurchHeaderExtFromPurchHeader(Rec);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterDeleteEvent)]
+    LOCAL PROCEDURE OnAfterDeleteEvent_FN@5079205(VAR Rec@5079200 : Record 38;RunTrigger@5079201 : Boolean);
+    VAR
+      PurchaseHeaderExtended_LT@5079202 : Record 5232545;
+      CommissionMgt_LC@5079203 : Codeunit 5079326;
+    BEGIN
+      // beterna USC 28.04.2017 (#901)...
+      IF NOT Rec.ISTEMPORARY THEN BEGIN
+        PurchaseHeaderExtended_LT.DeletePurchHeaderExtFromPurchHeader(Rec);
+
+        // beterna MTH 12.03.18...
+        IF (Rec."Document Type" = Rec."Document Type"::Invoice) AND RunTrigger THEN BEGIN
+          CLEAR(CommissionMgt_LC);
+          CommissionMgt_LC.ResetCommissionHeaderClosed(1,Rec."No.");
+        END;
+        // ...beterna MTH 12.03.18
+      END;
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Buy-from Vendor No.")]
+    LOCAL PROCEDURE OnAfterValidateBuyFromVendor_FN@5079204(VAR Rec@5079200 : Record 38;VAR xRec@5079201 : Record 38;CurrFieldNo@5079202 : Integer);
+    VAR
+      VendorTypeMgt_LC@5079203 : Codeunit 5407718;
+    BEGIN
+      VendorTypeMgt_LC.OnAfterValidateBuyFromVendor(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Agency No.")]
+    LOCAL PROCEDURE OnAfterValidateAgencyNo_FN@5079201(VAR Rec@5079200 : Record 38;VAR xRec@5079201 : Record 38;CurrFieldNo@5079202 : Integer);
+    VAR
+      VendorTypeMgt_LC@5079203 : Codeunit 5407718;
+    BEGIN
+      VendorTypeMgt_LC.OnAfterValidateAgencyNo(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterValidateEvent,"Factory No.")]
+    LOCAL PROCEDURE OnAfterValidateFactoryNo_FN@5079211(VAR Rec@5079200 : Record 38;VAR xRec@5079201 : Record 38;CurrFieldNo@5079202 : Integer);
+    VAR
+      VendorTypeMgt_LC@5079203 : Codeunit 5407718;
+    BEGIN
+      VendorTypeMgt_LC.OnAfterValidateFactoryNo(Rec,xRec,CurrFieldNo);
+    END;
+
+    [EventSubscriber(Table,38,OnAfterInitRecord)]
+    LOCAL PROCEDURE OnAfterInitRecord_FN@50794300(VAR PurchHeader@5079200 : Record 38);
+    VAR
+      PurchaseHeaderFunctions_LC@5079201 : Codeunit 5079402;
+    BEGIN
+      // beterna USC 01.02.2018
+      PurchaseHeaderFunctions_LC.InitPurchaseHeader_FN(PurchHeader);
+    END;
+
+    BEGIN
+    {
+      beterna USC 28.04.2017 Datensätze in Purchase Header Extended-Tabelle mit anlegen und löschen (#901)
+      beterna FD 23.05.2017  Eventsubscriber OnAfterValidateAgencyCity_FN und OnAfterValidateAgencyPostCode_FN in COD5407821 ausgelagert (Purchase Header Extended)
+      beterna USC 01.02.2018 - Auslagerungen aus T36 im Rahmen des Upgrades auf NAV 2018
+      beterna MTH 12.03.18 Provisionsfunktionen
+    }
+    END.
+  }
+}
+

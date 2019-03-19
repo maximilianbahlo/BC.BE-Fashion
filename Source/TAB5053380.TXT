@@ -1,0 +1,214 @@
+﻿OBJECT Table 5053380 CouponAssigned_Trans
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.08.17;
+    Time=12:00:00;
+    Version List=BE.POS 10.00 SIL;
+  }
+  PROPERTIES
+  {
+    DataCaptionFields=Location,POS,POS Process No.,Receipt No.;
+    OnInsert=VAR
+               POSFunctions_LC@1119402000 : Codeunit 5053261;
+             BEGIN
+             END;
+
+    OnModify=VAR
+               POSFunctions_LC@1119402000 : Codeunit 5053261;
+             BEGIN
+             END;
+
+    CaptionML=[DEU=Coupon zugeordnet Transfer;
+               ENU=Coupon assigned transfer;
+               ESP=Transferencia asignada cupón;
+               FRA=Transfert coupon attribué;
+               ITA=Trasferimento coupon assegnato;
+               DES=Coupon zugeordnet Transfer;
+               DEA=Coupon zugeordnet Transfer];
+  }
+  FIELDS
+  {
+    { 1   ;   ;Location            ;Code10        ;CaptionML=[DEU=Lagerort;
+                                                              ENU=Location;
+                                                              ESP=Ubicación;
+                                                              FRA=Site;
+                                                              ITA=Ubicazione;
+                                                              DES=Lagerort;
+                                                              DEA=Lagerort] }
+    { 2   ;   ;POS                 ;Code10        ;CaptionML=[DEU=Kasse;
+                                                              ENU=POS;
+                                                              ESP=TPV;
+                                                              FRA=Caisse;
+                                                              ITA=POS;
+                                                              DES=Kasse;
+                                                              DEA=Kasse] }
+    { 3   ;   ;POS Process No.     ;Integer       ;CaptionML=[DEU=Kassenvorgangsnr.;
+                                                              ENU=POS Process No.;
+                                                              ESP=Nº proceso TPV;
+                                                              FRA=Nº processus caisse;
+                                                              ITA=Processo POS num.;
+                                                              DES=Kassenvorgangsnr.;
+                                                              DEA=Kassenvorgangsnr.] }
+    { 4   ;   ;Receipt No.         ;Integer       ;CaptionML=[DEU=Bonnummer;
+                                                              ENU=Receipt No.;
+                                                              ESP=Nº recibo;
+                                                              FRA=Nº bon;
+                                                              ITA=Num. scontrino;
+                                                              DES=Bonnummer;
+                                                              DEA=Bonnummer] }
+    { 5   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.;
+                                                              ESP=Nº línea;
+                                                              FRA=Nº ligne;
+                                                              ITA=Num. riga;
+                                                              DES=Zeilennr.;
+                                                              DEA=Zeilennr.] }
+    { 6   ;   ;Coupon ID           ;Code20        ;CaptionML=[DEU=Coupon ID;
+                                                              ENU=Coupon ID;
+                                                              ESP=Coupon ID;
+                                                              FRA=Coupon ID;
+                                                              ITA=Coupon ID;
+                                                              DES=Coupon ID;
+                                                              DEA=Coupon ID] }
+    { 7   ;   ;Amount (LCY)        ;Decimal       ;CaptionML=[DEU=Betrag (MW);
+                                                              ENU=Amount (LCY);
+                                                              ESP=Importe (LCY);
+                                                              FRA=Montant DS;
+                                                              ITA=Importo (VL);
+                                                              DES=Betrag (MW);
+                                                              DEA=Betrag (MW)];
+                                                   DecimalPlaces=2:2 }
+    { 8   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   CaptionML=[DEU=Währungscode;
+                                                              ENU=Currency Code;
+                                                              ESP=Código divisa;
+                                                              FRA=Code devise;
+                                                              ITA=Codice valuta;
+                                                              DES=Währungscode;
+                                                              DEA=Währungscode] }
+    { 9   ;   ;Campaign Type       ;Option        ;CaptionML=[DEU=Kampagnenart;
+                                                              ENU=Campaign Type;
+                                                              ESP=Tipo de campaña;
+                                                              FRA=Type campagne;
+                                                              ITA=Tipo campagna;
+                                                              DES=Kampagnenart;
+                                                              DEA=Kampagnenart];
+                                                   OptionCaptionML=[DEU=Coupon,Zugabe;
+                                                                    ENU=Coupon,Addition;
+                                                                    ESP=Cupón, añadido;
+                                                                    FRA=Coupon,ajout;
+                                                                    ITA=Coupon,aggiunta;
+                                                                    DES=Coupon,Zugabe;
+                                                                    DEA=Coupon,Zugabe];
+                                                   OptionString=Coupon,Addition }
+    { 10  ;   ;Campaign Code       ;Code20        ;TableRelation="POS Sale Campaign";
+                                                   CaptionML=[DEU=Kampagnencode;
+                                                              ENU=Campaign Code;
+                                                              ESP=Código campaña;
+                                                              FRA=Code campagne;
+                                                              ITA=Codice campagna;
+                                                              DES=Kampagnencode;
+                                                              DEA=Kampagnencode] }
+    { 20  ;   ;Addition Item No.   ;Code20        ;TableRelation=Item;
+                                                   OnValidate=VAR
+                                                                POSCampaign_LT@1117300000 : Record 5053397;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Zugabeartikelnr.;
+                                                              ENU=Addition Item No.;
+                                                              ESP=Añadido nº elemento;
+                                                              FRA=Nº article ajout;
+                                                              ITA=Num. articolo aggiuntivo;
+                                                              DES=Zugabeartikelnr.;
+                                                              DEA=Zugabeartikelnr.] }
+    { 21  ;   ;Addition Item Description;Text50   ;FieldClass=FlowField;
+                                                   CalcFormula=Lookup(Item.Description WHERE (No.=FIELD(Addition Item No.)));
+                                                   CaptionML=[DEU=Zugabeartikelbeschreibung;
+                                                              ENU=Addition Item Description;
+                                                              ESP=Añadido descripción elemento;
+                                                              FRA=Description article ajout;
+                                                              ITA=Descrizione articolo aggiuntivo;
+                                                              DES=Zugabeartikelbeschreibung;
+                                                              DEA=Zugabeartikelbeschreibung];
+                                                   Editable=No }
+    { 23  ;   ;Addition Item Text  ;Text200       ;OnValidate=VAR
+                                                                POSCampaign_LT@1117300000 : Record 5053397;
+                                                              BEGIN
+                                                              END;
+
+                                                   CaptionML=[DEU=Zugabeartikeltext;
+                                                              ENU=Addition Item Text;
+                                                              ESP=Añadido texto elemento;
+                                                              FRA=Texte article ajout;
+                                                              ITA=Testo articolo aggiuntivo;
+                                                              DES=Zugabeartikeltext;
+                                                              DEA=Zugabeartikeltext] }
+    { 24  ;   ;Addition Item Variant Code;Code10  ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Addition Item No.));
+                                                   CaptionML=[DEU=Zugabeartikelvariantencode;
+                                                              ENU=Addition Item Variant Code;
+                                                              ESP=Añadido código variante elemento;
+                                                              FRA=Code variante article ajout;
+                                                              ITA=Codice variante articolo aggiuntivo;
+                                                              DES=Zugabeartikelvariantencode;
+                                                              DEA=Zugabeartikelvariantencode] }
+    { 25  ;   ;Item registered     ;Boolean       ;CaptionML=[DEU=Artikel registriert;
+                                                              ENU=Item registered;
+                                                              ESP=Elemento registrado;
+                                                              FRA=Article enregistré;
+                                                              ITA=Articolo registrato;
+                                                              DES=Artikel registriert;
+                                                              DEA=Artikel registriert] }
+    { 90  ;   ;Receipt Text 1      ;Text40        ;CaptionML=[DEU=Bontext 1;
+                                                              ENU=Receipt Text 1;
+                                                              ESP=Texto recibo 1;
+                                                              FRA=Texte bon 1;
+                                                              ITA=Testo scontrino 1;
+                                                              DES=Bontext 1;
+                                                              DEA=Bontext 1] }
+    { 91  ;   ;Receipt Text 2      ;Text40        ;CaptionML=[DEU=Bontext 2;
+                                                              ENU=Receipt Text 2;
+                                                              ESP=Texto recibo 2;
+                                                              FRA=Texte bon 2;
+                                                              ITA=Testo scontrino 2;
+                                                              DES=Bontext 2;
+                                                              DEA=Bontext 2] }
+    { 5053398;;ExportToSQL         ;Boolean       ;CaptionML=[DEU=ZuExportierenSQL;
+                                                              ENU=ExportToSQL;
+                                                              ESP=ExportarASQL;
+                                                              FRA=ExportationVersSQL;
+                                                              ITA=Esportare a SQL;
+                                                              DES=ZuExportierenSQL;
+                                                              DEA=ZuExportierenSQL] }
+    { 5053399;;Exported            ;Boolean       ;CaptionML=[DEU=Exportiert;
+                                                              ENU=Exported;
+                                                              ESP=Exportado;
+                                                              FRA=Exporté;
+                                                              ITA=Esportato;
+                                                              DES=Exportiert;
+                                                              DEA=Exportiert] }
+    { 5053400;;SQLarchived         ;Boolean       ;CaptionML=[DEU=SQL archiviert;
+                                                              ENU=SQL archived;
+                                                              ESP=Archivado en SQL;
+                                                              FRA=SQL archivé;
+                                                              ITA=Archiviato SQL;
+                                                              DES=SQL archiviert;
+                                                              DEA=SQL archiviert] }
+  }
+  KEYS
+  {
+    {    ;Location,POS,POS Process No.,Receipt No.,Line No.;
+                                                   Clustered=Yes }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

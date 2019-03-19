@@ -1,0 +1,326 @@
+﻿OBJECT Page 99006 Cut Module
+{
+  OBJECT-PROPERTIES
+  {
+    Date=02.03.17;
+    Time=10:40:15;
+    Version List=FN,VL;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Versionsiste Vergleich;
+               ENU=New Version List Comparison];
+    InsertAllowed=No;
+    SourceTable=Table99001;
+    PageType=List;
+    OnAfterGetCurrRecord=BEGIN
+                           IF NOT Object_GT.GET(Type,"Company Name",ID) THEN
+                             CLEAR(Object_GT);
+                         END;
+
+    ActionList=ACTIONS
+    {
+      { 5079221 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079206 ;1   ;Action    ;
+                      CaptionML=[DEU=1. Versionsliste holen;
+                                 ENU=Get Version List];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ChangeToLines;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CutModule;
+                               END;
+                                }
+      { 5079212 ;1   ;Action    ;
+                      Name=CompareVersionList;
+                      CaptionML=[DEU=2. Vergleiche Versionsübersicht;
+                                 ENU=Compare Version List];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ViewDetails;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CompareVL;
+                               END;
+                                }
+      { 5079209 ;1   ;Action    ;
+                      Name=UpdateVersionList;
+                      CaptionML=[DEU=3. Aktualisiere Versionsübersicht;
+                                 ENU=Update Version List];
+                      Promoted=Yes;
+                      Image=UpdateDescription;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 UpdateVL
+                               END;
+                                }
+      { 5079227 ;    ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5079228 ;1   ;Action    ;
+                      Name=Modules;
+                      CaptionML=DEU=Module;
+                      RunObject=Page 99003;
+                      Image=Versions }
+      { 5079256 ;1   ;Action    ;
+                      Name=Setup;
+                      CaptionML=[DEU=Einrichtung;
+                                 ENU=Setup];
+                      RunObject=Page 99005;
+                      Image=Setup }
+      { 5079261 ;1   ;Action    ;
+                      Name=ShowCount;
+                      CaptionML=DEU=Zählen;
+                      Image=ElectronicNumber;
+                      OnAction=VAR
+                                 Text001_L@5079200 : TextConst 'DEU=Anazhl: %1';
+                               BEGIN
+                                 MESSAGE(Text001_L,COUNT);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079200;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079267;1;Group     ;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General];
+                GroupType=Group }
+
+    { 5079268;2;Field     ;
+                Name=Type_;
+                CaptionML=[DEU=Objekt Typ;
+                           ENU=Object Type];
+                SourceExpr=Type;
+                Editable=FALSE }
+
+    { 5079269;2;Field     ;
+                Name=ID_;
+                CaptionML=DEU=ID;
+                SourceExpr=ID;
+                Editable=FALSE }
+
+    { 5079273;2;Field     ;
+                CaptionML=DEU=Name;
+                SourceExpr=Object_GT.Name;
+                Editable=FALSE }
+
+    { 5079272;2;Field     ;
+                CaptionML=DEU=Versionsliste;
+                SourceExpr=Object_GT."Version List";
+                Editable=FALSE }
+
+    { 5079271;2;Field     ;
+                CaptionML=DEU=Datum;
+                SourceExpr=Object_GT.Date;
+                Editable=FALSE }
+
+    { 5079270;2;Field     ;
+                CaptionML=DEU=Zeit;
+                SourceExpr=Object_GT.Time;
+                Editable=FALSE }
+
+    { 5079257;1;Group     ;
+                CaptionML=[DEU=Vergleich;
+                           ENU=Compare];
+                GroupType=Group }
+
+    { 5079258;2;Group     ;
+                GroupType=FixedLayout }
+
+    { 5079252;3;Group     ;
+                CaptionML=DEU=Name;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5079247;4;Field     ;
+                Name=CUSTOM Name_;
+                CaptionML=[DEU=CUSTOM;
+                           ENU=CUSTOM Name];
+                SourceExpr="CUSTOM Name" }
+
+    { 5079242;4;Field     ;
+                Name=RESULT Name_;
+                CaptionML=[DEU=RESULT;
+                           ENU=RESULT Name];
+                SourceExpr="RESULT Name" }
+
+    { 5079263;4;Field     ;
+                CaptionML=DEU=ACTUAL;
+                SourceExpr=Object_GT.Name }
+
+    { 5079253;3;Group     ;
+                CaptionML=DEU=Version List;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5079246;4;Field     ;
+                Name=CUSTOM Version List_;
+                SourceExpr="CUSTOM Version List" }
+
+    { 5079239;4;Field     ;
+                Name=RESULT Version List_;
+                SourceExpr="RESULT Version List" }
+
+    { 5079264;4;Field     ;
+                SourceExpr=Object_GT."Version List" }
+
+    { 5079254;3;Group     ;
+                CaptionML=DEU=Date;
+                Editable=FALSE;
+                GroupType=Group }
+
+    { 5079244;4;Field     ;
+                Name=CUSTOM Date_;
+                SourceExpr="CUSTOM Date" }
+
+    { 5079238;4;Field     ;
+                Name=RESULT Date_;
+                SourceExpr="RESULT Date" }
+
+    { 5079265;4;Field     ;
+                SourceExpr=Object_GT.Date }
+
+    { 5079255;3;Group     ;
+                CaptionML=DEU=Time;
+                GroupType=Group }
+
+    { 5079240;4;Field     ;
+                Name=CUSTOM Time_;
+                SourceExpr="CUSTOM Time" }
+
+    { 5079236;4;Field     ;
+                Name=RESULT Time_;
+                SourceExpr="RESULT Time" }
+
+    { 5079266;4;Field     ;
+                SourceExpr=Object_GT.Time }
+
+    { 5079249;1;Group     ;
+                CaptionML=[DEU=Zeilen;
+                           ENU=Lines];
+                GroupType=Group }
+
+    { 5079201;2;Group     ;
+                Name=Group;
+                GroupType=Repeater }
+
+    { 5079202;3;Field     ;
+                SourceExpr=Type;
+                Editable=FALSE }
+
+    { 5079203;3;Field     ;
+                SourceExpr="Company Name";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079204;3;Field     ;
+                SourceExpr=ID;
+                Editable=FALSE }
+
+    { 5079205;3;Field     ;
+                SourceExpr="CUSTOM Name";
+                Editable=FALSE }
+
+    { 5079208;3;Field     ;
+                SourceExpr="CUSTOM Version List";
+                Editable=FALSE }
+
+    { 5079215;3;Field     ;
+                SourceExpr="CUSTOM modified";
+                Editable=FALSE }
+
+    { 5079211;3;Field     ;
+                SourceExpr="CUSTOM Date";
+                Editable=FALSE }
+
+    { 5079214;3;Field     ;
+                SourceExpr="CUSTOM Time";
+                Editable=FALSE }
+
+    { 5079207;3;Field     ;
+                SourceExpr="RESULT Name";
+                Editable=FALSE }
+
+    { 5079210;3;Field     ;
+                SourceExpr="RESULT Version List" }
+
+    { 5079213;3;Field     ;
+                SourceExpr="RESULT Date" }
+
+    { 5079216;3;Field     ;
+                SourceExpr="RESULT Time" }
+
+    { 5079275;3;Field     ;
+                SourceExpr="To Check";
+                Editable=FALSE }
+
+    { 5079274;3;Field     ;
+                SourceExpr="Change Option" }
+
+    { 5079262;3;Field     ;
+                SourceExpr="Object exists";
+                Editable=FALSE }
+
+    { 5079224;3;Field     ;
+                SourceExpr="Has Changes";
+                Editable=FALSE }
+
+    { 5079217;3;Field     ;
+                SourceExpr="Name changed";
+                Editable=FALSE }
+
+    { 5079218;3;Field     ;
+                SourceExpr="Version List changed";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079219;3;Field     ;
+                SourceExpr="Date changed";
+                Visible=FALSE;
+                Editable=FALSE }
+
+    { 5079220;3;Field     ;
+                SourceExpr="Time changed";
+                Visible=FALSE;
+                Editable=FALSE }
+
+  }
+  CODE
+  {
+    VAR
+      NewVersionListComparison_GC@5079200 : Codeunit 99001;
+      Object_GT@5079201 : Record 2000000001;
+
+    LOCAL PROCEDURE CompareVL@5079200();
+    VAR
+      NewVersionListComparison_LT@5079200 : Record 99001;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(NewVersionListComparison_LT);
+      CLEAR(NewVersionListComparison_GC);
+      NewVersionListComparison_GC.CompareFieldsCutModule(NewVersionListComparison_LT);
+    END;
+
+    LOCAL PROCEDURE UpdateVL@5079202();
+    VAR
+      NewVersionListComparison_LT@5079200 : Record 99001;
+    BEGIN
+      CurrPage.SETSELECTIONFILTER(NewVersionListComparison_LT);
+      CLEAR(NewVersionListComparison_GC);
+      NewVersionListComparison_GC.UpdateVersionHistory(NewVersionListComparison_LT);
+    END;
+
+    LOCAL PROCEDURE CutModule@5079201();
+    BEGIN
+      NewVersionListComparison_GC.FillTable99001CutMod;
+    END;
+
+    BEGIN
+    END.
+  }
+}
+

@@ -1,0 +1,209 @@
+﻿OBJECT Page 5157816 CSV Port List
+{
+  OBJECT-PROPERTIES
+  {
+    Date=24.11.17;
+    Time=12:00:00;
+    Version List=OPP11.00;
+  }
+  PROPERTIES
+  {
+    Editable=No;
+    CaptionML=[DEU=CSV Port Übersicht;
+               ENU=CSV Port List];
+    SourceTable=Table5157805;
+    PageType=List;
+    CardPageID=CSV Port Card;
+    PromotedActionCategoriesML=[DEU=Neu,Vorgang,,Journale,Extras;
+                                ENU=New,Process,,Journals,Extras];
+    OnInit=BEGIN
+             DirectionVisible := TRUE;
+             TableCaptionVisible := TRUE;
+             IsBankImport := TRUE;
+           END;
+
+    OnOpenPage=BEGIN
+                 TableCaptionVisible := GETFILTER(BankImport) = '';
+                 DirectionVisible := TableCaptionVisible;
+               END;
+
+    OnAfterGetRecord=BEGIN
+                       IsBankImport := BankImport;
+                       NotBankImport := NOT IsBankImport;
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5157810 ;0   ;ActionContainer;
+                      ActionContainerType=RelatedInformation }
+      { 5157809 ;1   ;ActionGroup;
+                      CaptionML=[DEU=C&SV-Port;
+                                 ENU=C&SV Port] }
+      { 5157804 ;2   ;Action    ;
+                      ShortCutKey=F7;
+                      CaptionML=[DEU=Protokoll;
+                                 ENU=Register];
+                      Promoted=Yes;
+                      Enabled=NotBankImport;
+                      Image=OpenJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Log@5157806 : Record 5157807;
+                                 LogPage@5157805 : Page 5157817;
+                               BEGIN
+                                 Log.RESET;
+                                 Log.SETRANGE("Port Code",Code);
+                                 IF Log.FINDLAST THEN;
+                                 LogPage.SETTABLEVIEW(Log);
+                                 LogPage.RUNMODAL;
+                                 CLEAR(LogPage);
+                               END;
+                                }
+      { 5157808 ;2   ;Action    ;
+                      CaptionML=[DEU=Zlg. Importjournal;
+                                 ENU=Pmt. Import Register];
+                      Promoted=Yes;
+                      Enabled=IsBankImport;
+                      Image=PaymentJournal;
+                      PromotedCategory=Category4;
+                      OnAction=VAR
+                                 Register@5157803 : Record 5157808;
+                                 RegisterPage@5157802 : Page 5157818;
+                               BEGIN
+                                 Register.RESET;
+                                 Register.SETRANGE("Port Code", Code);
+                                 IF Register.FINDLAST THEN;
+                                 RegisterPage.SETTABLEVIEW(Register);
+                                 RegisterPage.RUNMODAL;
+                                 CLEAR(RegisterPage);
+                               END;
+                                }
+      { 5157803 ;2   ;Action    ;
+                      CaptionML=[DEU=Kopie anlegen;
+                                 ENU=Copy];
+                      Promoted=Yes;
+                      Image=Copy;
+                      OnAction=VAR
+                                 NewCode@5157802 : Code[20];
+                               BEGIN
+                                 NewCode := Interface.CopyInterface(Rec);
+                                 IF NewCode <> '' THEN
+                                   IF Rec.GET(NewCode) THEN;
+                               END;
+                                }
+      { 5157812 ;0   ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5157811 ;1   ;ActionGroup;
+                      CaptionML=[DEU=F&unktionen;
+                                 ENU=F&unctions] }
+      { 5157813 ;2   ;Action    ;
+                      CaptionML=[DEU=Import / Export;
+                                 ENU=Import / Export];
+                      Promoted=Yes;
+                      PromotedIsBig=Yes;
+                      Image=ImportExport;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 CASE Direction OF
+                                   Direction::Export: Interface.Export(Code);
+                                   Direction::Import: Interface.Import(Code,'',FALSE);
+                                 END;
+                               END;
+                                }
+      { 5157806 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV-Ports exportieren;
+                                 ENU=Export CSV Ports];
+                      Image=Export;
+                      OnAction=BEGIN
+                                 Interface.CSVPortImpEx(Rec,'',TRUE);
+                               END;
+                                }
+      { 5157805 ;2   ;Action    ;
+                      Ellipsis=Yes;
+                      CaptionML=[DEU=CSV-Ports &importieren;
+                                 ENU=Import CSV Ports];
+                      Image=Import;
+                      OnAction=BEGIN
+                                 IF Interface.CSVPortImpEx(Rec,'',FALSE) > 0 THEN
+                                   CurrPage.UPDATE(FALSE);
+                               END;
+                                }
+      { 5157807 ;2   ;Action    ;
+                      CaptionML=[DEU=&Bankschnittstellen wiederherstellen;
+                                 ENU=Restore Standard &Bank Interfaces];
+                      Promoted=Yes;
+                      Image=Refresh;
+                      PromotedCategory=Process;
+                      OnAction=BEGIN
+                                 Interface.RestoreStandardInterfaces(FALSE);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5157815;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5157814;1;Group     ;
+                GroupType=Repeater }
+
+    { 5157817;2;Field     ;
+                SourceExpr=Code }
+
+    { 5157816;2;Field     ;
+                SourceExpr="Table Caption";
+                Visible=TableCaptionVisible }
+
+    { 5157802;2;Field     ;
+                SourceExpr=BankImport }
+
+    { 5157823;2;Field     ;
+                SourceExpr=Direction;
+                Visible=DirectionVisible }
+
+    { 5157822;2;Field     ;
+                SourceExpr=Description }
+
+    { 5157821;2;Field     ;
+                SourceExpr="File Name" }
+
+    { 5157820;0;Container ;
+                ContainerType=FactBoxArea }
+
+    { 5157819;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=RecordLinks }
+
+    { 5157818;1;Part      ;
+                Visible=FALSE;
+                PartType=System;
+                SystemPartID=Notes }
+
+  }
+  CODE
+  {
+    VAR
+      Interface@5157806 : Codeunit 5157804;
+      TableCaptionVisible@5157804 : Boolean INDATASET;
+      DirectionVisible@5157805 : Boolean INDATASET;
+      IsBankImport@5157802 : Boolean INDATASET;
+      NotBankImport@5157803 : Boolean INDATASET;
+
+    BEGIN
+    {
+      -----------------------------------------------------
+      (c) gbedv, OPplus, All rights reserved
+
+      No.  Date       changed
+      -----------------------------------------------------
+      EA   01.11.08   Extended Application
+                      - Object created
+      -----------------------------------------------------
+    }
+    END.
+  }
+}
+

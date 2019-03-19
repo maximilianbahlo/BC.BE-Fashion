@@ -1,0 +1,1253 @@
+﻿OBJECT Page 5053260 Cash Register Setup Card
+{
+  OBJECT-PROPERTIES
+  {
+    Date=30.08.17;
+    Time=16:13:22;
+    Version List=BE.POS 10.00 SIL,EFSTA;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Kassenstamm Karte;
+               ENU=Cash Register Card;
+               ESP=tarjeta de dinero en efectivo de la raíz;
+               FRA=Espèces Carte racine;
+               ITA=carta di radice Cash;
+               DES=Kassenstamm Karte;
+               DEA=Kassenstamm Karte];
+    SourceTable=Table5053250;
+    PageType=Card;
+    OnOpenPage=BEGIN
+                 SELECTLATESTVERSION();
+               END;
+
+    ActionList=ACTIONS
+    {
+      { 1117300232;  ;ActionContainer;
+                      Name=<Action1117300220>;
+                      ActionContainerType=ActionItems }
+      { 1117300228;1 ;Action    ;
+                      Name=<Action1117300226>;
+                      ShortCutKey=Ctrl+I;
+                      CaptionML=[DEU=&Initialisieren;
+                                 ENU=&Initialise;
+                                 ESP=inicializar;
+                                 FRA=initialiser;
+                                 ITA=inizializzare;
+                                 DES=&Initialisieren;
+                                 DEA=&Initialisieren];
+                      Image=ServiceZone;
+                      OnAction=VAR
+                                 POSMgmt_LC@1117300000 : Codeunit 5053250;
+                                 Resources_LC@1117300001 : Codeunit 5053332;
+                                 EfstaMgmt_LC@1117300002 : Codeunit 5053530;
+                                 StatusMessage_L@1117300003 : Text;
+                               BEGIN
+                                 TESTFIELD("POS active");
+
+                                 IF EfstaMgmt_LC.CheckEfsta() OR EfstaMgmt_LC.CheckEfsta2(Location, POS) THEN BEGIN
+                                   IF NOT EfstaMgmt_LC.CanBeInitialized(Location, POS, StatusMessage_L) THEN BEGIN
+                                     MESSAGE(StatusMessage_L);
+                                     EXIT;
+                                   END;
+                                 END;
+
+                                 IF CONFIRM(Text001_G, FALSE) THEN BEGIN
+                                   POSMgmt_LC.WriteToSession(Location, POS);
+                                   Resources_LC.InsertAddIn();
+                                 END;
+                               END;
+                                }
+      { 1117300242;1 ;Action    ;
+                      CaptionML=[DEU=&Kassenstamm II;
+                                 ENU=Cash &Register II;
+                                 ESP=tribu de caja II;
+                                 FRA=Argent comptant tribu II;
+                                 ITA=tribù Cash II;
+                                 DES=&Kassenstamm II;
+                                 DEA=&Kassenstamm II];
+                      RunObject=Page 5053251;
+                      RunPageView=SORTING(Location,POS);
+                      RunPageLink=Location=FIELD(Location),
+                                  POS=FIELD(POS);
+                      Image=List }
+      { 1117300229;1 ;Separator  }
+      { 1117300230;1 ;ActionGroup;
+                      Name=<Action1117300230>;
+                      CaptionML=[DEU=&Dimensionen;
+                                 ENU=&Dimensions;
+                                 ESP=dimensiones;
+                                 FRA=dimensions;
+                                 ITA=dimensioni;
+                                 DES=&Dimensionen;
+                                 DEA=&Dimensionen] }
+      { 1117300237;2 ;Action    ;
+                      Name=<Page Default Dimensions>;
+                      ShortCutKey=Shift+Ctrl+D;
+                      CaptionML=[DEU=Dimensionen;
+                                 ENU=Dimensions;
+                                 ESP=dimensiones;
+                                 FRA=dimensions;
+                                 ITA=dimensioni;
+                                 DES=Dimensionen;
+                                 DEA=Dimensionen];
+                      RunObject=Page 540;
+                      RunPageLink=Table ID=CONST(5053250),
+                                  No.=FIELD(Location);
+                      Image=Dimensions }
+      { 1117300227;1 ;ActionGroup;
+                      CaptionML=[DEU=Druck;
+                                 ENU=Print;
+                                 ESP=Imprenta;
+                                 FRA=Imprimer;
+                                 ITA=Stampa;
+                                 DES=Druck;
+                                 DEA=Druck];
+                      Description=TC100051 }
+      { 1117300234;2 ;Action    ;
+                      CaptionML=[DEU=Bon Werbetext;
+                                 ENU=Receipt Advertising Text;
+                                 ESP=Recibo texto publicidad;
+                                 FRA=Bon texte campagnenel;
+                                 ITA=Scontrino testo pubblicitario;
+                                 DES=Bon Werbetext;
+                                 DEA=Bon Werbetext];
+                      Description=TC100051;
+                      RunObject=Page 5053266;
+                      RunPageView=SORTING(Location,POS,Starting Date)
+                                  ORDER(Ascending);
+                      RunPageLink=Location=FIELD(Location),
+                                  POS=FIELD(POS);
+                      Image=PrintAttachment }
+      { 1117300244;1 ;ActionGroup;
+                      CaptionML=[DEU=Gerätetest;
+                                 ENU=Device test;
+                                 ESP=prueba del dispositivo;
+                                 FRA=Test de l'appareil;
+                                 ITA=Test dispositivo;
+                                 DES=Gerätetest;
+                                 DEA=Gerätetest] }
+      { 1117300245;2 ;Action    ;
+                      CaptionML=[DEU=Bontest;
+                                 ENU=Receipt test;
+                                 ESP=Bontest;
+                                 FRA=Bontest;
+                                 ITA=Bontest;
+                                 DES=Bontest;
+                                 DEA=Bontest];
+                      Image=TestFile;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@1117300000 : Codeunit 5053254;
+                               BEGIN
+
+                                 ReceiptPrint_LC.TestReceipt();
+                               END;
+                                }
+      { 1117300246;2 ;Action    ;
+                      CaptionML=[DEU=Ladetest;
+                                 ENU=Drawer test;
+                                 ESP=prueba de carga;
+                                 FRA=test de charge;
+                                 ITA=test di carico;
+                                 DES=Ladetest;
+                                 DEA=Ladetest];
+                      Image=MachineCenterLoad;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@5079200 : Codeunit 5053254;
+                               BEGIN
+
+                                 ReceiptPrint_LC.OpenDrawer();
+                               END;
+                                }
+      { 1117300247;2 ;Action    ;
+                      CaptionML=[DEU=Displaytest;
+                                 ENU=Display test;
+                                 ESP=prueba de la pantalla;
+                                 FRA=test d'affichage;
+                                 ITA=test del display;
+                                 DES=Displaytest;
+                                 DEA=Displaytest];
+                      Image=TestReport;
+                      OnAction=VAR
+                                 ReceiptPrint_LC@5079200 : Codeunit 5053254;
+                               BEGIN
+
+                                 ReceiptPrint_LC.TestDisplay();
+                               END;
+                                }
+      { 5079200 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Rechnung;
+                                 ENU=Invoice;
+                                 ESP=proyecto de ley;
+                                 FRA=facture;
+                                 ITA=fattura;
+                                 DES=Rechnung;
+                                 DEA=Rechnung];
+                      ActionContainerType=NewDocumentItems }
+      { 5079201 ;2   ;Action    ;
+                      CaptionML=[DEU=Rechnungstexte;
+                                 ENU=Invoice Texts;
+                                 ESP=textos de facturas;
+                                 FRA=textes de facture;
+                                 ITA=testi fattura;
+                                 DES=Rechnungstexte;
+                                 DEA=Rechnungstexte];
+                      RunObject=Page 5053259;
+                      RunPageLink=Location=FIELD(Location);
+                      Image=Text }
+      { 1117300158;1 ;ActionGroup;
+                      Name=Startvalues;
+                      CaptionML=[DEU=Startwerte;
+                                 ENU=Startvalues;
+                                 ESP=Valores iniciales;
+                                 FRA=Valeurs de démarrage;
+                                 ITA=Startvalues;
+                                 NLD=Waarden thuis;
+                                 DES=Startwerte;
+                                 DEA=Startwerte] }
+      { 1117300159;2 ;Action    ;
+                      Name=SetStartvalues;
+                      CaptionML=[DEU=Startwerte ermitteln;
+                                 ENU=Determine Startvalues;
+                                 ESP=Determinar los valores de inicio;
+                                 FRA=Déterminer les valeurs de départ;
+                                 ITA=Determinare i valori di inizio;
+                                 NLD=Bepalen startwaarden;
+                                 DES=Startwerte ermitteln;
+                                 DEA=Startwerte ermitteln];
+                      Image=Recalculate;
+                      OnAction=VAR
+                                 PosManagement_LC@1117300000 : Codeunit 5053250;
+                               BEGIN
+                                 // @SetStartvalues()
+                                 IF CONFIRM(Text002_G, FALSE) THEN BEGIN
+                                   PosManagement_LC.SetStartValues(Rec);
+                                 END;
+                               END;
+                                }
+      { 1117300155;1 ;ActionGroup;
+                      CaptionML=[DEU=EFSTA;
+                                 ENU=EFSTA;
+                                 ESP=EFSTA;
+                                 FRA=EFSTA;
+                                 ITA=EFSTA;
+                                 DES=EFSTA;
+                                 DEA=EFSTA] }
+      { 1117300157;2 ;Action    ;
+                      Name=EFSTA Setup;
+                      CaptionML=[DEU=EFSTA Einrichtung;
+                                 ENU=EFSTA Setup;
+                                 ESP=instalación EFSTA;
+                                 FRA=installation EFSTA;
+                                 ITA=impianto EFSTA;
+                                 DES=EFSTA Einrichtung;
+                                 DEA=EFSTA Einrichtung];
+                      Image=Setup;
+                      OnAction=VAR
+                                 EfstaManagement_LC@1117300000 : Codeunit 5053530;
+                               BEGIN
+                                 EfstaManagement_LC.OpenEfstaSetup(Location, POS);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 1117300000;0;Container;
+                ContainerType=ContentArea }
+
+    { 1117300001;1;Group  ;
+                Name=Allgemein;
+                CaptionML=[DEU=Allgemein;
+                           ENU=General;
+                           ESP=ALLGEMEIN;
+                           FRA=ALLGEMEIN;
+                           ITA=ALLGEMEIN;
+                           DES=Allgemein;
+                           DEA=Allgemein];
+                GroupType=Group }
+
+    { 1117300002;2;Field  ;
+                SourceExpr=Location;
+                Importance=Promoted;
+                Style=None;
+                StyleExpr=TRUE }
+
+    { 1117300003;2;Field  ;
+                SourceExpr=POS;
+                Importance=Promoted }
+
+    { 1117300004;2;Field  ;
+                SourceExpr=Type }
+
+    { 1117300005;2;Field  ;
+                SourceExpr="Last Receipt Number" }
+
+    { 1117300006;2;Field  ;
+                SourceExpr="Default VAT" }
+
+    { 1117300007;2;Field  ;
+                SourceExpr="POS Business Posting Group" }
+
+    { 1117300008;2;Field  ;
+                SourceExpr="POS VAT Business Posting Group" }
+
+    { 1117300009;2;Field  ;
+                SourceExpr="Selection Slip Inventory" }
+
+    { 1117300010;2;Field  ;
+                SourceExpr="Template Code";
+                Importance=Promoted }
+
+    { 1117300011;2;Field  ;
+                SourceExpr="Price Group" }
+
+    { 1117300226;2;Field  ;
+                SourceExpr="Language Code";
+                Importance=Standard }
+
+    { 1117300012;2;Field  ;
+                SourceExpr="Shortcut Dimension 1 Code" }
+
+    { 1117300013;2;Field  ;
+                SourceExpr="Customer No.";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300014;2;Field  ;
+                SourceExpr="POS Warehouse Receipt";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300015;2;Field  ;
+                SourceExpr="POS Whse Receipt completely";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300016;2;Field  ;
+                SourceExpr="POS Return Order";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300017;2;Field  ;
+                SourceExpr="Reclamation Location";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300196;2;Field  ;
+                SourceExpr="Transfer to Reclamation Loc.";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300197;2;Field  ;
+                SourceExpr="Location Code for Barcode";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300198;2;Field  ;
+                SourceExpr="Use Reclamation Item Barcode";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300018;2;Field  ;
+                SourceExpr="Use POS Inventory";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300248;2;Field  ;
+                SourceExpr="POS Mode";
+                Importance=Promoted;
+                StyleExpr=TRUE }
+
+    { 1117300144;2;Field  ;
+                SourceExpr="Standard Salesperson Code" }
+
+    { 1117300019;1;Group  ;
+                Name=Bontext;
+                CaptionML=[DEU=Bontext;
+                           ENU=Receipt Text;
+                           ESP=Bontext;
+                           FRA=Bontext;
+                           ITA=Bontext;
+                           DES=Bontext;
+                           DEA=Bontext];
+                GroupType=Group }
+
+    { 1117300020;2;Field  ;
+                SourceExpr="Header Message Line 1" }
+
+    { 1117300021;2;Field  ;
+                SourceExpr="Header Message Line 2" }
+
+    { 1117300022;2;Field  ;
+                SourceExpr="Header Message Line 3" }
+
+    { 1117300023;2;Field  ;
+                SourceExpr="Header Message Line 4" }
+
+    { 1117300024;2;Field  ;
+                SourceExpr="Header Message Line 5" }
+
+    { 1117300025;2;Field  ;
+                SourceExpr="Header Message Line 6" }
+
+    { 1117300030;2;Field  ;
+                SourceExpr="Footer Message Line 1" }
+
+    { 1117300031;2;Field  ;
+                SourceExpr="Footer Message Line 2" }
+
+    { 1117300032;2;Field  ;
+                SourceExpr="Footer Message Line 3" }
+
+    { 1117300033;2;Field  ;
+                SourceExpr="Footer Message Line 4" }
+
+    { 1117300034;2;Field  ;
+                SourceExpr="Footer Message Line 5" }
+
+    { 1117300035;2;Field  ;
+                SourceExpr="Footer Message Line 6" }
+
+    { 1117300036;1;Group  ;
+                Name=Einstellungen;
+                CaptionML=[DEU=Einstellungen;
+                           ENU=Settings;
+                           ESP=ajustes;
+                           FRA=paramètres;
+                           ITA=impostazioni;
+                           DES=Einstellungen;
+                           DEA=Einstellungen];
+                GroupType=Group }
+
+    { 1117300037;2;Field  ;
+                SourceExpr="Logging in Cashier" }
+
+    { 1117300128;2;Field  ;
+                SourceExpr="POS Close with Register" }
+
+    { 1117300127;2;Field  ;
+                ToolTipML=[DEU=ACHTUNG:\ Die Zeitzone der Webservice-Mittelschicht muss der Zeitzone der Kasse entsprechen!\Wenn kein Kassiererbezogenens Barkonto verwendet wird, müssen alle Kassen einer Filiale das selbe Sachkonto haben!\Der Kassenabschluss ist nur im Backoffice möglich!;
+                           ENU=ATTENTION:\ Time zone of service tier must be the same as time zone of the POS system!\If you dont have separrate G/L accounts per cashier, you have to use the same G/L account for all POS systems in one branch!\POS counting is only possible at backoffice.;
+                           ESP=NOTA: \ La zona horaria de la clase media en la web necesita la zona horaria del Fondo cumplan \ Si no se utiliza Kassiererbezogenens Barkonto, todo el efectivo una rama debe tener el mismo libro de contabilidad \ El saldo en efectivo sólo es posible en la oficina de vuelta!;
+                           FRA=NOTE: \ Le fuseau horaire de la classe moyenne web a besoin le fuseau horaire du fonds se conformer \ Si aucune Kassiererbezogenens Barkonto est utilisé, une branche doit avoir toutes les espèces du même livre \ Le solde de trésorerie est uniquement possible dans le back-office!;
+                           ITA=NOTA: \ Il fuso orario della classe medio-web ha bisogno il fuso orario del fondo rispetti \ Se non si utilizza Kassiererbezogenens Barkonto, tutti i contanti un ramo deve avere lo stesso registro \ Il saldo di cassa è possibile solo nel back office!;
+                           DES=ACHTUNG:\ Die Zeitzone der Webservice-Mittelschicht muss der Zeitzone der Kasse entsprechen!\Wenn kein Kassiererbezogenens Barkonto verwendet wird, müssen alle Kassen einer Filiale das selbe Sachkonto haben!\Der Kassenabschluss ist nur im Backoffice möglich!;
+                           DEA=ACHTUNG:\ Die Zeitzone der Webservice-Mittelschicht muss der Zeitzone der Kasse entsprechen!\Wenn kein Kassiererbezogenens Barkonto verwendet wird, müssen alle Kassen einer Filiale das selbe Sachkonto haben!\Der Kassenabschluss ist nur im Backoffice möglich!];
+                SourceExpr="Drawers Management" }
+
+    { 1117300038;2;Field  ;
+                SourceExpr="Permit Invalid Employee Number" }
+
+    { 1117300039;2;Field  ;
+                SourceExpr="Change Date at Start";
+                Visible=FALSE }
+
+    { 1117300040;2;Field  ;
+                SourceExpr="Open Cash Drawer After Income";
+                Visible=FALSE }
+
+    { 1117300041;2;Field  ;
+                SourceExpr="Print Old Price" }
+
+    { 1117300042;2;Field  ;
+                SourceExpr="Sale with Quantity" }
+
+    { 1117300043;2;Field  ;
+                SourceExpr="Allow Tender Cash" }
+
+    { 1117300044;2;Field  ;
+                SourceExpr="Preallocate Tender Cash" }
+
+    { 1117300045;2;Field  ;
+                SourceExpr="Allow Tender Voucher" }
+
+    { 1117300046;2;Field  ;
+                SourceExpr="Allow Tender Card" }
+
+    { 1117300047;2;Field  ;
+                SourceExpr="Allow Tender Invoice" }
+
+    { 1117300048;2;Field  ;
+                SourceExpr="Allow Tender Deposit";
+                Visible=false;
+                Enabled=false;
+                Editable=false }
+
+    { 1117300049;2;Field  ;
+                SourceExpr="Carryover Amount Left" }
+
+    { 1117300050;2;Field  ;
+                SourceExpr="Close Receipt Automatic" }
+
+    { 1117300051;2;Field  ;
+                SourceExpr="Find Price with Sales Line";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300052;2;Field  ;
+                SourceExpr="Receipt Type Withdrawal" }
+
+    { 1117300053;2;Field  ;
+                SourceExpr="Receipt Type Receive Cash" }
+
+    { 1117300054;2;Field  ;
+                SourceExpr="Allow Cash Withdrawal" }
+
+    { 1117300162;2;Field  ;
+                SourceExpr="Use Home Order" }
+
+    { 1117300187;2;Field  ;
+                SourceExpr="Click and Reserve" }
+
+    { 1117300055;2;Field  ;
+                SourceExpr="Receipt Type Open Item Balance" }
+
+    { 1117300056;2;Field  ;
+                SourceExpr="Receipt Type Transfer" }
+
+    { 1117300057;2;Field  ;
+                SourceExpr="Receipt Type Selection" }
+
+    { 1117300149;2;Field  ;
+                SourceExpr="Receipt Type Warehouse Receipt";
+                Visible=FALSE }
+
+    { 1117300058;2;Field  ;
+                SourceExpr="Post POS Difference" }
+
+    { 1117300059;2;Field  ;
+                SourceExpr="Calculate Customer Discount" }
+
+    { 1117300165;2;Field  ;
+                SourceExpr="Explode BOM" }
+
+    { 1117300060;2;Field  ;
+                SourceExpr="Post Receipt Online";
+                Importance=Promoted;
+                Visible=False }
+
+    { 1117300061;2;Field  ;
+                SourceExpr="Set Sale Active";
+                Visible=FALSE }
+
+    { 1117300062;2;Field  ;
+                SourceExpr="Set Sale n+1 for free";
+                Visible=FALSE }
+
+    { 1117300063;2;Field  ;
+                SourceExpr="Programming Infobar ON/OFF";
+                Visible=FALSE }
+
+    { 1117300069;2;Field  ;
+                SourceExpr="Price Discount by Salesprice" }
+
+    { 1117300064;1;Group  ;
+                Name=Vorgaben;
+                CaptionML=[DEU=Vorgaben;
+                           ENU=Guidelines;
+                           ESP=especificaciones;
+                           FRA=caractéristiques;
+                           ITA=specificazioni;
+                           DES=Vorgaben;
+                           DEA=Vorgaben];
+                GroupType=Group }
+
+    { 1117300065;2;Field  ;
+                SourceExpr="Cashier = Salesperson";
+                Importance=Promoted }
+
+    { 1117300066;2;Field  ;
+                SourceExpr="Print Cashier" }
+
+    { 1117300067;2;Field  ;
+                SourceExpr="Select Customer" }
+
+    { 1117300068;2;Field  ;
+                SourceExpr="Customer Type" }
+
+    { 1117300070;2;Field  ;
+                SourceExpr="Change Acquisition";
+                Importance=Promoted }
+
+    { 1117300071;2;Field  ;
+                ToolTipML=[DEU=keine: keine Wechselgelderfassung, Betrag: Betragserfassung ohne Abschöpfung am Kassenabschluss, Stückelung: Stückelungserfassung: Abschöpfung oder Wechselgeldvortrag für den nächsten Tag.;
+                           ENU=No Change reg., Register Amount, Denomination with Withdraw or Change Inventory.;
+                           ESP=NO: No detección de cambios, cantidad: cantidad detectar o impuestos sobre el saldo de caja, denominación: adquisición Denominación: gravamen o cambio de presentación para el día siguiente.;
+                           FRA=Non: Pas de détection de changement, le montant: le montant ou la détection de prélèvement sur le solde de trésorerie, dénomination: acquisition de Dénomination: prélèvement ou présentation de changement pour le lendemain.;
+                           ITA=No: No change detection, importo: importo rilevamento o prelievo saldo di cassa, denominazione: acquisizione Denominazione: prelievo o la presentazione cambiamento per il giorno successivo.;
+                           DES=keine: keine Wechselgelderfassung, Betrag: Betragserfassung ohne Abschöpfung am Kassenabschluss, Stückelung: Stückelungserfassung: Abschöpfung oder Wechselgeldvortrag für den nächsten Tag.;
+                           DEA=keine: keine Wechselgelderfassung, Betrag: Betragserfassung ohne Abschöpfung am Kassenabschluss, Stückelung: Stückelungserfassung: Abschöpfung oder Wechselgeldvortrag für den nächsten Tag.];
+                SourceExpr="Income Acquisition";
+                Importance=Promoted }
+
+    { 1117300163;2;Field  ;
+                SourceExpr="Warning Amount Absorption" }
+
+    { 1117300185;2;Field  ;
+                ToolTipML=[DEU=Anzeige der Sollbestände für den Kassierer.;
+                           ENU=Show suggested nominal balance for the cashier.;
+                           ESP=Visualización de las poblaciones objetivo para el cajero.;
+                           FRA=Affichage des stocks cibles pour le caissier.;
+                           ITA=Visualizzazione degli stock di destinazione per il cassiere.;
+                           DES=Anzeige der Sollbestände für den Kassierer.;
+                           DEA=Anzeige der Sollbestände für den Kassierer.];
+                SourceExpr="Suggest Nominal Balance" }
+
+    { 1117300073;2;Field  ;
+                ToolTipML=[DEU=Speicherung des Wechselgeldes vom Kassenabschluss für den nächsten Kassenvorgang.;
+                           ENU=Register Change for new POS Process.;
+                           ESP=Almacenamiento de la variación del saldo de efectivo para el siguiente proceso de pago.;
+                           FRA=Stockage du changement du solde de trésorerie pour le prochain processus de commande.;
+                           ITA=Stoccaggio del cambiamento del saldo di cassa per il prossimo processo di checkout.;
+                           DES=Speicherung des Wechselgeldes vom Kassenabschluss für den nächsten Kassenvorgang.;
+                           DEA=Speicherung des Wechselgeldes vom Kassenabschluss für den nächsten Kassenvorgang.];
+                SourceExpr="Transfer Change" }
+
+    { 1117300074;2;Field  ;
+                ToolTipML=[DEU=Erfassung des Wechselgeldvortrages für den nächsten Kassenvorgang, aut. Abschöpfung auf Wechselgeldbestand.;
+                           ENU=Register Change for the next POS Process. aut. withdraw on Change Inventory.;
+                           ESP=La detección de la conferencia de cambio para el siguiente proceso de pago, aut. Gravámenes sobre la memoria en efectivo.;
+                           FRA=La détection de la conférence de changement pour le prochain processus de commande, Aut. Mémoire sur les redevances à payer en espèces.;
+                           ITA=Rilevare la conferenza cambiamento per il prossimo processo di checkout, aut. Prelievi sulla memoria di cassa.;
+                           DES=Erfassung des Wechselgeldvortrages für den nächsten Kassenvorgang, aut. Abschöpfung auf Wechselgeldbestand.;
+                           DEA=Erfassung des Wechselgeldvortrages für den nächsten Kassenvorgang, aut. Abschöpfung auf Wechselgeldbestand.];
+                SourceExpr="Register Change Withdrawal" }
+
+    { 1117300072;2;Field  ;
+                CaptionML=[DEU=Wechselgeldbestand/Kassenstock;
+                           ENU=Change Inventory;
+                           ESP=Cambiar inventario;
+                           FRA=Stock monnaie;
+                           ITA=Modificare magazzino;
+                           DES=Wechselgeldbestand/Kassenstock;
+                           DEA=Wechselgeldbestand/Kassenstock];
+                ToolTipML=[DEU=Für automatische Abschöpfung bei Wechselregistierung.;
+                           ENU=Register aut. withdraw with register Change.;
+                           ESP=Para gravamen automática Wechselregistierung.;
+                           FRA=Pour prélèvement automatique Wechselregistierung.;
+                           ITA=Per prelievo automatico Wechselregistierung.;
+                           DES=Für automatische Abschöpfung bei Wechselregistierung.;
+                           DEA=Für automatische Abschöpfung bei Wechselregistierung.];
+                SourceExpr="Change Inventory" }
+
+    { 1117300075;2;Field  ;
+                SourceExpr="Cash Withdrawal at POS End";
+                Visible=False }
+
+    { 1117300076;2;Field  ;
+                SourceExpr="Belated Receipt Reversal";
+                Visible=false;
+                Enabled=false;
+                Editable=false }
+
+    { 1117300195;2;Field  ;
+                SourceExpr="Belated R. Reversal Transfer";
+                Visible=false;
+                Enabled=false;
+                Editable=false }
+
+    { 1117300077;2;Field  ;
+                SourceExpr="Cashier Per Receipt Position" }
+
+    { 1117300078;2;Field  ;
+                SourceExpr="Quantity per Receipt Position";
+                Visible=FALSE }
+
+    { 1117300079;2;Field  ;
+                SourceExpr="Item per Receipt Position";
+                Visible=FALSE }
+
+    { 1117300080;2;Field  ;
+                SourceExpr="Price per Receipt Position";
+                Visible=FALSE }
+
+    { 1117300081;2;Field  ;
+                SourceExpr="Discount per Position";
+                Visible=FALSE }
+
+    { 1117300206;2;Field  ;
+                SourceExpr="Rights to the Salesperson" }
+
+    { 62000;2  ;Field     ;
+                ToolTipML=[DEU=Keine komplette Rücknahme über Web Service wenn aktiviert;
+                           ENU=Return of all items with Web Service Return not possible;
+                           ESP=Sin retirada completa a través del servicio Web cuando se activa;
+                           FRA=Aucun retrait complet via le service Web lorsqu'il est activé;
+                           ITA=Nessun ritiro completo tramite il servizio Web quando attivato;
+                           DES=Keine komplette Rücknahme über Web Service wenn aktiviert;
+                           DEA=Keine komplette Rücknahme über Web Service wenn aktiviert];
+                SourceExpr="Use Return Reasons" }
+
+    { 72300;2  ;Field     ;
+                SourceExpr="Item Category unknown EAN";
+                Visible=FALSE }
+
+    { 1117300129;2;Field  ;
+                SourceExpr="Start with Process No." }
+
+    { 1117300130;2;Field  ;
+                SourceExpr="Start with Receipt No." }
+
+    { 1117300148;2;Field  ;
+                SourceExpr="Data Transfer Line No." }
+
+    { 1117300082;1;Group  ;
+                Name=Maxima;
+                CaptionML=[DEU=Maxima;
+                           ENU=Maxima;
+                           ESP=Maxima;
+                           FRA=Maxima;
+                           ITA=Maxima;
+                           DES=Maxima;
+                           DEA=Maxima];
+                GroupType=Group }
+
+    { 1117300083;2;Field  ;
+                SourceExpr="Verify Amount" }
+
+    { 1117300084;2;Field  ;
+                SourceExpr="Maximum Discount %" }
+
+    { 1117300085;2;Field  ;
+                SourceExpr="Maximum Item Discount %" }
+
+    { 1117300086;2;Field  ;
+                SourceExpr="Item Discount";
+                Importance=Promoted }
+
+    { 1117300087;2;Field  ;
+                SourceExpr="Maximum Total Sum Discount %" }
+
+    { 1117300088;2;Field  ;
+                SourceExpr="Receipt Discount";
+                Importance=Promoted }
+
+    { 1117300089;2;Field  ;
+                SourceExpr="Disc. only for non red. good" }
+
+    { 1117300090;2;Field  ;
+                SourceExpr="Use Discount Reasons" }
+
+    { 1117300243;2;Field  ;
+                SourceExpr="Change Price not allowed" }
+
+    { 1117300091;2;Field  ;
+                SourceExpr="Use Receipt Discount/Reduce" }
+
+    { 1117300092;2;Field  ;
+                SourceExpr="Use Reduce by New Price" }
+
+    { 1117300093;2;Field  ;
+                SourceExpr="Use Quick Discount Buttons" }
+
+    { 1117300094;2;Field  ;
+                SourceExpr="Allow Reduce After Discount %" }
+
+    { 1117300095;2;Field  ;
+                SourceExpr="Rounding Precision" }
+
+    { 1117300096;2;Field  ;
+                SourceExpr="Rounding Type" }
+
+    { 1117300097;2;Field  ;
+                SourceExpr="Use Customer Sales Prices" }
+
+    { 1117300098;2;Field  ;
+                SourceExpr="Campaign Code";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300099;1;Group  ;
+                Name=Drucker;
+                CaptionML=[DEU=Drucker;
+                           ENU=Printer;
+                           ESP=impresora;
+                           FRA=imprimeur;
+                           ITA=stampante;
+                           DES=Drucker;
+                           DEA=Drucker];
+                GroupType=Group }
+
+    { 1117300100;2;Field  ;
+                SourceExpr="Print Mode";
+                Importance=Promoted }
+
+    { 1117300160;2;Field  ;
+                SourceExpr="Print Receipt (optional)" }
+
+    { 1117300101;2;Field  ;
+                SourceExpr="Blank Lines At Receipt Footer" }
+
+    { 1117300102;2;Field  ;
+                SourceExpr="Print Without Discount" }
+
+    { 1117300103;2;Field  ;
+                SourceExpr="Print Transfer Slip" }
+
+    { 1117300104;2;Field  ;
+                SourceExpr="Print Transfer Slip doubly" }
+
+    { 1117300105;2;Field  ;
+                SourceExpr="Print Daily Closing Report" }
+
+    { 1117300106;2;Field  ;
+                SourceExpr="Number of Daily Closing Copies" }
+
+    { 1117300107;2;Field  ;
+                SourceExpr="Print Line 1" }
+
+    { 1117300108;2;Field  ;
+                SourceExpr="Print Line 2" }
+
+    { 1117300109;2;Field  ;
+                SourceExpr="Print Line 3" }
+
+    { 1117300143;2;Field  ;
+                SourceExpr="Print Quantity Line" }
+
+    { 1117300145;2;Field  ;
+                SourceExpr="Print Login Receipt" }
+
+    { 1117300146;2;Field  ;
+                SourceExpr="Print Reversal receipt" }
+
+    { 1117300161;2;Field  ;
+                SourceExpr="Print VAT Matrix" }
+
+    { 1117300111;2;Field  ;
+                SourceExpr="Connected to Receipt Printer";
+                Importance=Promoted }
+
+    { 1117300112;2;Field  ;
+                SourceExpr="Connected to Cash Drawer";
+                Importance=Promoted }
+
+    { 1117300114;2;Field  ;
+                SourceExpr="Connected to Slip Printer" }
+
+    { 1117300115;2;Field  ;
+                SourceExpr="Print Register";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300116;2;Field  ;
+                SourceExpr="Receipt Printer Control" }
+
+    { 1117300231;2;Field  ;
+                SourceExpr="Cash Drawer Control" }
+
+    { 1117300122;2;Field  ;
+                SourceExpr="Receipt Printer Baud Rate" }
+
+    { 1117300123;2;Field  ;
+                SourceExpr="Receipt Printer Data bits" }
+
+    { 1117300124;2;Field  ;
+                SourceExpr="Receipt Printer Parity" }
+
+    { 1117300125;2;Field  ;
+                SourceExpr="Receipt Printer Stop bit" }
+
+    { 1117300126;2;Field  ;
+                SourceExpr="Receipt Printer Flow Control";
+                Visible=False }
+
+    { 1117300233;2;Field  ;
+                SourceExpr="USB Receipt Printer Name" }
+
+    { 1117300152;1;Group  ;
+                Name=Display;
+                CaptionML=[DEU=Display;
+                           ENU=Display;
+                           ESP=Display;
+                           FRA=Display;
+                           ITA=Display;
+                           DES=Display;
+                           DEA=Display];
+                GroupType=Group }
+
+    { 1117300193;2;Field  ;
+                SourceExpr="Connected to Pole Display";
+                Importance=Promoted }
+
+    { 1117300120;2;Field  ;
+                SourceExpr="Pole Display Control";
+                Visible=true;
+                Enabled=true }
+
+    { 1117300117;2;Field  ;
+                SourceExpr="Pole Display Type" }
+
+    { 1117300203;2;Field  ;
+                SourceExpr="Printer for Display Name" }
+
+    { 1117300119;2;Field  ;
+                SourceExpr="Welcome Message1" }
+
+    { 1117300113;2;Field  ;
+                SourceExpr="Welcome Message 2" }
+
+    { 1117300110;2;Field  ;
+                SourceExpr="Display Font" }
+
+    { 1117300121;2;Field  ;
+                SourceExpr="Display Font Color" }
+
+    { 1117300194;2;Field  ;
+                SourceExpr="Display Font Size" }
+
+    { 1117300199;2;Field  ;
+                SourceExpr="Display Background" }
+
+    { 1117300192;2;Field  ;
+                SourceExpr="Display Receipt Preview" }
+
+    { 1117300164;2;Field  ;
+                SourceExpr="Picture Path";
+                OnAssistEdit=VAR
+                               POSManagement_LC@1117300002 : Codeunit 5053250;
+                             BEGIN
+                               // TC100030
+                               "Picture Path" := POSManagement_LC.GetFolder("Picture Path");
+                             END;
+                              }
+
+    { 1117300118;2;Field  ;
+                SourceExpr="Video Path";
+                OnAssistEdit=VAR
+                               Text001_L@1117300001 : TextConst 'DEU=Video-Datei auswählen';
+                               Text002_L@1117300000 : TextConst 'DEU="Video-Datei|*.wmv;*.swf;*.avi;*.mpg;*.mp4;*.mov|Alle Dateien|*.*"';
+                               FileManag_LC@1117300002 : Codeunit 419;
+                             BEGIN
+                               // TC100030
+                               "Video Path" := FileManag_LC.OpenFileDialog(Text001_L,"Video Path",Text002_L);
+                             END;
+                              }
+
+    { 1117300131;1;Group  ;
+                Name=Zahlung;
+                CaptionML=[DEU=Zahlung;
+                           ENU=Payment;
+                           ESP=PAGO;
+                           FRA=PAIEMENT;
+                           ITA=PAGAMENTO;
+                           DES=Zahlung;
+                           DEA=Zahlung];
+                GroupType=Group }
+
+    { 1117300132;2;Field  ;
+                SourceExpr="Cash Account Book";
+                Importance=Promoted }
+
+    { 1117300151;2;Field  ;
+                SourceExpr="Difference Account" }
+
+    { 1117300133;2;Field  ;
+                SourceExpr="Account Payables by Voucher" }
+
+    { 1117300134;2;Field  ;
+                SourceExpr="Default Tender" }
+
+    { 1117300135;2;Field  ;
+                SourceExpr=Currency;
+                Importance=Promoted }
+
+    { 1117300136;2;Field  ;
+                SourceExpr="Allow Change Tender";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300137;2;Field  ;
+                SourceExpr="Open Cash Drawer by Cash Paym." }
+
+    { 1117300138;2;Field  ;
+                SourceExpr="Allow Overpayment" }
+
+    { 1117300147;2;Field  ;
+                SourceExpr="Confirm Amount" }
+
+    { 1117300139;1;Group  ;
+                Name=DFÜ;
+                CaptionML=[DEU=DFÜ;
+                           ENU=RDT;
+                           ESP=marcar;
+                           FRA=cadran;
+                           ITA=comporre;
+                           DES=DFÜ;
+                           DEA=DFÜ];
+                GroupType=Group }
+
+    { 1117300140;2;Field  ;
+                SourceExpr="POS active";
+                Importance=Promoted }
+
+    { 1117300153;2;Field  ;
+                SourceExpr="Export Active";
+                Visible=FALSE }
+
+    { 1117300154;2;Field  ;
+                SourceExpr="Import active" }
+
+    { 1117300156;2;Field  ;
+                SourceExpr="No File Transfer";
+                Importance=Promoted;
+                Visible=False }
+
+    { 1117300166;1;Group  ;
+                Name=Buchung;
+                CaptionML=[DEU=Buchung;
+                           ENU=Posting;
+                           ESP=reserva;
+                           FRA=réservation;
+                           ITA=prenotazione;
+                           DES=Buchung;
+                           DEA=Buchung];
+                GroupType=Group }
+
+    { 1117300167;2;Field  ;
+                SourceExpr="Item Journal Template" }
+
+    { 1117300168;2;Field  ;
+                SourceExpr="Item Journal Batch" }
+
+    { 1117300169;2;Field  ;
+                SourceExpr="Gen. Journal Template" }
+
+    { 1117300170;2;Field  ;
+                SourceExpr="Gen. Journal Batch" }
+
+    { 1117300171;2;Field  ;
+                SourceExpr="Transfer Journal Template" }
+
+    { 1117300172;2;Field  ;
+                SourceExpr="Transfer Journal Batch" }
+
+    { 1117300173;2;Field  ;
+                SourceExpr="No. Series Journals" }
+
+    { 1117300174;2;Field  ;
+                SourceExpr="Res. Journal Template" }
+
+    { 1117300175;2;Field  ;
+                SourceExpr="Res. Journal Batch" }
+
+    { 1117300238;2;Field  ;
+                SourceExpr="Cust. Gen. Journal Template" }
+
+    { 1117300239;2;Field  ;
+                SourceExpr="Cust. Gen. Journal Batch" }
+
+    { 1117300176;2;Field  ;
+                SourceExpr="No. Series POS Invoice";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300177;2;Field  ;
+                SourceExpr="No. Series POS Credit Memo";
+                Visible=False;
+                Enabled=False }
+
+    { 1117300178;2;Field  ;
+                SourceExpr="Posting General Ledger Data" }
+
+    { 1117300179;2;Field  ;
+                SourceExpr="Item Journal automatic Posting" }
+
+    { 1117300182;2;Field  ;
+                SourceExpr="Compress Gen. Ledger Data" }
+
+    { 1117300141;2;Field  ;
+                SourceExpr="G/L Journal automatic Posting" }
+
+    { 1117300142;2;Field  ;
+                SourceExpr="Compensation Account" }
+
+    { 1117300180;2;Field  ;
+                SourceExpr="Fill Res. Journal" }
+
+    { 1117300181;2;Field  ;
+                SourceExpr="Ressource Automatic Posting" }
+
+    { 1117300183;2;Field  ;
+                SourceExpr="Generate Invoice";
+                Visible=true;
+                Enabled=true }
+
+    { 1117300184;2;Field  ;
+                SourceExpr="Post Invoice";
+                Visible=true;
+                Enabled=true }
+
+    { 1117300150;2;Field  ;
+                ToolTipML=[DEU=Für Gutschriften;
+                           ENU=For credit memo;
+                           ESP=para los créditos;
+                           FRA=pour les crédits;
+                           ITA=per i crediti;
+                           DES=Für Gutschriften;
+                           DEA=Für Gutschriften];
+                SourceExpr="Default Return Reason" }
+
+    { 1117300240;2;Field  ;
+                SourceExpr="Generate Customer Entry" }
+
+    { 1117300241;2;Field  ;
+                SourceExpr="Bal. Account No. Cust. Entry" }
+
+    { 1117300186;1;Group  ;
+                Name=Archiv;
+                CaptionML=[DEU=Archiv;
+                           ENU=Archive;
+                           ESP=archivo;
+                           FRA=archives;
+                           ITA=archivio;
+                           DES=Archiv;
+                           DEA=Archiv];
+                GroupType=Group }
+
+    { 1117300190;2;Field  ;
+                SourceExpr="Archive Receipts" }
+
+    { 1117300191;2;Field  ;
+                SourceExpr="Archive Receipts to" }
+
+    { 1117300188;1;Group  ;
+                Name=Statistik;
+                CaptionML=[DEU=Statistik;
+                           ENU=Statistic;
+                           ESP=estadística;
+                           FRA=statistiques;
+                           ITA=statistica;
+                           DES=Statistik;
+                           DEA=Statistik];
+                Visible=True;
+                Enabled=True;
+                GroupType=Group }
+
+    { 1117300200;2;Field  ;
+                SourceExpr="Print Turnover Report" }
+
+    { 1117300201;2;Field  ;
+                SourceExpr="Print Cashier Analysis" }
+
+    { 1117300202;2;Field  ;
+                SourceExpr="Print Hourly Frequence Report" }
+
+    { 1117300189;1;Group  ;
+                Name=Gutscheine;
+                CaptionML=[DEU=Gutscheine;
+                           ENU=Voucher;
+                           ESP=vales;
+                           FRA=bons;
+                           ITA=Buoni;
+                           DES=Gutscheine;
+                           DEA=Gutscheine];
+                GroupType=Group }
+
+    { 1117300205;2;Field  ;
+                SourceExpr="Voucher Management" }
+
+    { 1117300208;2;Field  ;
+                SourceExpr="Amount at Rest Voucher" }
+
+    { 1117300209;2;Field  ;
+                SourceExpr="Rest Voucher automatic" }
+
+    { 1117300210;2;Field  ;
+                SourceExpr="Use unknowed Voucher" }
+
+    { 1117300211;2;Field  ;
+                SourceExpr="Use Voucher List" }
+
+    { 1117300213;2;Field  ;
+                SourceExpr="Voucher Value amortise" }
+
+    { 1117300214;2;Field  ;
+                SourceExpr="Voucher Message Line 1";
+                Visible=False }
+
+    { 1117300215;2;Field  ;
+                SourceExpr="Voucher Message Line 2";
+                Visible=False }
+
+    { 1117300216;2;Field  ;
+                SourceExpr="Voucher Message Line 3";
+                Visible=False }
+
+    { 1117300217;2;Field  ;
+                SourceExpr="Voucher Message Line 4";
+                Visible=False }
+
+    { 1117300218;2;Field  ;
+                SourceExpr="Voucher Message Line 5";
+                Visible=False }
+
+    { 1117300219;2;Field  ;
+                SourceExpr="Voucher Message Line 6";
+                Visible=False }
+
+    { 1117300220;1;Group  ;
+                Name=SQL-Server;
+                CaptionML=[DEU=SQL-Server;
+                           ENU=SQL-Server;
+                           ESP=SQL-Server;
+                           FRA=SQL-Server;
+                           ITA=SQL-Server;
+                           DES=SQL-Server;
+                           DEA=SQL-Server];
+                GroupType=Group }
+
+    { 1117300221;2;Field  ;
+                SourceExpr="Server Name";
+                Importance=Promoted }
+
+    { 1117300222;2;Field  ;
+                SourceExpr="Database Name";
+                Importance=Promoted;
+                Visible=False }
+
+    { 1117300223;2;Field  ;
+                SourceExpr=Company;
+                Visible=False }
+
+    { 1117300224;2;Field  ;
+                SourceExpr="Database User" }
+
+    { 1117300225;2;Field  ;
+                ExtendedDatatype=Masked;
+                SourceExpr=Password;
+                Style=None;
+                StyleExpr=TRUE }
+
+    { 1117300204;1;Group  ;
+                CaptionML=[DEU=Automatische Pause;
+                           ENU=Automatic Pause;
+                           DES=Automatische Pause;
+                           DEA=Automatische Pause];
+                GroupType=Group }
+
+    { 1117300207;2;Field  ;
+                SourceExpr="Automatic Pause Allowed" }
+
+    { 1117300212;2;Field  ;
+                SourceExpr="Waiting Time Seconds" }
+
+  }
+  CODE
+  {
+    VAR
+      Text001_G@1117300000 : TextConst 'DEU=Kasse neu initialisieren?;ENU=New initialisation of the POS ?;ESP=reinicializar Pedido?;FRA=Commander ré-initialiser?;ITA=reinizializzare Checkout?;DES=Kasse neu initialisieren?;DEA=Kasse neu initialisieren?';
+      Text002_G@1117300002 : TextConst 'DEU=Bereits gesetzte Startwerte werden eventuell überschrieben. Fortfahren?;ENU=Already set start values can be overwritten. Continue?;ESP=Los valores iniciales ya establecidos pueden sobrescribirse. ¿Continuar?;FRA=Les valeurs de départ déjà définies peuvent être écrasées. Continuer?;ITA=Valori iniziali già impostati possono essere sovrascritti. Proseguire?;NLD=Al ingesteld beginwaarden worden uiteindelijk overschreven. Doorgaan?;DES=Bereits gesetzte Startwerte werden eventuell überschrieben. Fortfahren?;DEA=Bereits gesetzte Startwerte werden eventuell überschrieben. Fortfahren?';
+
+    BEGIN
+    {
+      TC100019
+      TC100030
+      TC100050
+      TC100051
+    }
+    END.
+  }
+}
+

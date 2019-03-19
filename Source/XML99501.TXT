@@ -1,0 +1,175 @@
+﻿OBJECT XMLport 99501 Im-/Export User Profiles
+{
+  OBJECT-PROPERTIES
+  {
+    Date=28.12.12;
+    Time=14:29:28;
+    Version List=BenchMark;
+  }
+  PROPERTIES
+  {
+    Direction=Both;
+    Encoding=UTF-16;
+    Format=Variable Text;
+    FieldDelimiter=";
+    FieldSeparator=[;];
+  }
+  ELEMENTS
+  {
+    { [{F627E866-2091-4163-A137-3DF5E94F660D}];  ;User_Profiles       ;Element ;Text    ;
+                                                  VariableName=User_Profiles }
+
+    { [{D954C35B-CC8A-4C89-B7AD-6D16224089C3}];1 ;User_Profile        ;Element ;Table   ;
+                                                  SourceTable=Table99505 }
+
+    { [{2E863435-A675-44EA-BBC9-87F0793804FF}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=User Profile::No. }
+
+    { [{828CBA29-9931-4188-992D-8FFB56DB5BDF}];2 ;Description         ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=User Profile::Description }
+
+    { [{A78A93D5-BA2F-4BD9-8356-F4C04E400B30}];2 ;Run_Idefinitely     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=User Profile::Run Indefinitely }
+
+    { [{7F77E8C9-3AD4-4CDF-B2AC-9CDD90B2DDDF}];2 ;Change_Workdate     ;Element ;Field   ;
+                                                  DataType=Boolean;
+                                                  SourceField=User Profile::Change Workdate }
+
+    { [{8C0E52E2-BF36-434B-A8E4-388EBEAD2B8B}];2 ;GL_Lines_to_Simulate;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::G/L Lines to Simulate }
+
+    { [{DA4C4042-7D52-4C56-B051-7700CE7AA499}];2 ;GL_Lines_to_Lookup  ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::G/L Lines to Lookup }
+
+    { [{0107FFA7-3BC6-45BF-9F68-73B32A89D3B8}];2 ;Max_GL_Amount       ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Max G/L Amount }
+
+    { [{9C98AF8F-EB9E-4489-9A6F-F618D66537BC}];2 ;Number_of_Sales_Lines;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Number of Sales Lines }
+
+    { [{B99DD681-A084-4091-828E-71461E3DA7F7}];2 ;Sales_Lines_to_Lookup;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Sales Lines to Lookup }
+
+    { [{784241DA-4370-4735-B964-2EC13586BA01}];2 ;Sales_Line_Allocation_Method;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=User Profile::Sales Line Allocation Method }
+
+    { [{4439C6FD-8119-41B3-BBFA-EE4A1AF08E75}];2 ;Max_Sales_Amount    ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Max Sales Amount }
+
+    { [{13769DD5-2B6C-408A-AA88-F7E2072BB0AE}];2 ;Number_of_Purchase_Lines;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Number of Purchases Lines }
+
+    { [{29B643DB-63EB-41DB-8236-256B84D2E42E}];2 ;Purchase_Lines_to_Lookup;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Purchases Lines to Lookup }
+
+    { [{8DA72D63-BB1A-4D3A-B8BE-F7DF2B6DFD63}];2 ;Max_Purchases_Amount;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Max Purchases Amount }
+
+    { [{36A1ADCC-E604-4CEA-A27F-27B2FB770E6F}];2 ;Purch_Line_Allocation_Method;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=User Profile::Purch. Line Allocation Method }
+
+    { [{231B5F92-25A0-4965-ADF7-09B2FC3714BF}];2 ;Items_to_Lookup     ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Items to Lookup }
+
+    { [{B7B425CA-5D08-4EEB-B1F6-30014CE9A3CB}];2 ;Number_of_Item_Journal_Lines;Element;Field;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile::Number of Item Journal Lines }
+
+    { [{7DD0EE6B-B4C2-4614-A5C3-118E9AB25B4C}];2 ;Journal_Line_Allocation_Method;Element;Field;
+                                                  DataType=Option;
+                                                  SourceField=User Profile::Journal Line Allocation Method }
+
+    { [{F3C036BA-6BF4-447C-B788-F83D0D383363}];2 ;No_Series           ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=User Profile::No. Series }
+
+    { [{6A50F7C4-FC23-4050-B4AB-27CC4B7FC456}];1 ;User_Profile_Line   ;Element ;Table   ;
+                                                  SourceTable=Table99506 }
+
+    { [{9730B810-6FF1-498A-9E4A-8ED08857B5DF}];2 ;User_Profile_No     ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=User Profile Line::User Profile No. }
+
+    { [{7D0153DD-6FDB-4E33-BED4-57EDED8DA9DC}];2 ;Priority            ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile Line::Priority }
+
+    { [{3963F3EA-9FD2-482D-BACC-AF8A86C4213A}];2 ;Job_Profile_No      ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile Line::Job Profile No. }
+
+    { [{1041482D-7B30-4450-9AEB-A8CA256AA876}];2 ;Number_of_Repetitions;Element;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile Line::Number of Repetitions }
+
+    { [{6A58E191-E282-4918-B9E4-D7BD858DFA88}];2 ;Entry_Delay         ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile Line::Entry Delay (msec) }
+
+    { [{1E1C517B-44A2-4470-AA9A-55B50D11E684}];2 ;Next_Activity_Delay ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=User Profile Line::Next Activity Delay (msec) }
+
+    { [{786034E4-9053-43C8-88BD-FE1D816149B8}];1 ;Benchmark_Comment_Line;Element;Table  ;
+                                                  SourceTable=Table99508 }
+
+    { [{08991493-E7F5-40E3-827F-4E8326D75DC7}];2 ;Table_Name          ;Element ;Field   ;
+                                                  DataType=Option;
+                                                  SourceField=Benchmark Comment Line::Table Name }
+
+    { [{21132C96-0C8F-45B3-A89C-88952A9C4B76}];2 ;No                  ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Benchmark Comment Line::No. }
+
+    { [{CFC17765-A538-4CAB-876D-9F7D8F4CC620}];2 ;Line_No             ;Element ;Field   ;
+                                                  DataType=Integer;
+                                                  SourceField=Benchmark Comment Line::Line No. }
+
+    { [{D5E32A9D-E478-43BA-94E9-945B021E0BE2}];2 ;Date                ;Element ;Field   ;
+                                                  DataType=Date;
+                                                  SourceField=Benchmark Comment Line::Date }
+
+    { [{A60EC88C-D054-4C58-A18F-C28812605A34}];2 ;Code                ;Element ;Field   ;
+                                                  DataType=Code;
+                                                  SourceField=Benchmark Comment Line::Code }
+
+    { [{88B486EC-CAE4-490A-B7BA-C9C78246B41B}];2 ;Comment             ;Element ;Field   ;
+                                                  DataType=Text;
+                                                  SourceField=Benchmark Comment Line::Comment }
+
+  }
+  EVENTS
+  {
+  }
+  REQUESTPAGE
+  {
+    PROPERTIES
+    {
+    }
+    CONTROLS
+    {
+    }
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+

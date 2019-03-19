@@ -1,0 +1,208 @@
+﻿OBJECT Page 5232712 Order Proposal Subform
+{
+  OBJECT-PROPERTIES
+  {
+    Date=15.07.18;
+    Time=12:00:00;
+    Version List=FN11.02,MBS,OV;
+  }
+  PROPERTIES
+  {
+    CaptionML=[DEU=Zeilen;
+               ENU=Lines];
+    InsertAllowed=No;
+    SourceTable=Table5232711;
+    PageType=ListPart;
+    OnAfterGetRecord=BEGIN
+                       IF Sum THEN
+                         Strong_G := 'Strong'
+                       ELSE
+                         Strong_G := '';
+                     END;
+
+    ActionList=ACTIONS
+    {
+      { 5079233 ;    ;ActionContainer;
+                      ActionContainerType=ActionItems }
+      { 5079232 ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line] }
+      { 5079231 ;2   ;Action    ;
+                      CaptionML=[DEU=Auftragszeilen;
+                                 ENU=Sales Orders];
+                      Image=ViewDocumentLine;
+                      OnAction=VAR
+                                 OrderProposalMgt_LC@5079200 : Codeunit 5232710;
+                               BEGIN
+                                 OrderProposalMgt_LC.ShowSalesOrderLines(Rec);
+                               END;
+                                }
+      { 5079230 ;2   ;Action    ;
+                      CaptionML=[DEU=Bestellzeilen;
+                                 ENU=Purchase Orders];
+                      Image=ViewDocumentLine;
+                      OnAction=VAR
+                                 OrderProposalMgt_LC@5079200 : Codeunit 5232710;
+                               BEGIN
+                                 OrderProposalMgt_LC.ShowPurchOrderLines(Rec);
+                               END;
+                                }
+      { 5079229 ;2   ;Action    ;
+                      CaptionML=[DEU=Aviszeilen;
+                                 ENU=Advice Lines];
+                      Image=ViewDocumentLine;
+                      OnAction=VAR
+                                 OrderProposalMgt_LC@5079200 : Codeunit 5232710;
+                               BEGIN
+                                 OrderProposalMgt_LC.ShowAdviceLines(Rec);
+                               END;
+                                }
+      { 5079228 ;1   ;ActionGroup;
+                      CaptionML=[DEU=Funktion;
+                                 ENU=Functions];
+                      ActionContainerType=ActionItems }
+      { 5079227 ;2   ;Action    ;
+                      CaptionML=[DEU=Markierte Zeilen löschen;
+                                 ENU=Delete marked Lines];
+                      Image=Delete;
+                      OnAction=VAR
+                                 OrderProposalLine_LC@5079200 : Record 5232711;
+                                 OrderProposalMgt_LC@5079201 : Codeunit 5232710;
+                               BEGIN
+                                 CurrPage.SETSELECTIONFILTER(OrderProposalLine_LC);
+                                 OrderProposalMgt_LC.DeleteLines(OrderProposalLine_LC);
+                               END;
+                                }
+    }
+  }
+  CONTROLS
+  {
+    { 5079226;0;Container ;
+                ContainerType=ContentArea }
+
+    { 5079225;1;Group     ;
+                Name=Group;
+                IndentationColumnName=Indention;
+                IndentationControls=Item No.,Item No. 2;
+                ShowAsTree=Yes;
+                GroupType=Repeater }
+
+    { 5079224;2;Field     ;
+                SourceExpr="Order Proposal No.";
+                Visible=FALSE }
+
+    { 5079223;2;Field     ;
+                SourceExpr="Line No.";
+                Visible=FALSE }
+
+    { 5079222;2;Field     ;
+                SourceExpr="Item No.";
+                StyleExpr=Strong_G }
+
+    { 5079221;2;Field     ;
+                SourceExpr="Item No. 2";
+                StyleExpr=Strong_G }
+
+    { 5079220;2;Field     ;
+                SourceExpr=Description;
+                StyleExpr=Strong_G }
+
+    { 5079219;2;Field     ;
+                SourceExpr="Description 2";
+                Visible=FALSE;
+                StyleExpr=Strong_G }
+
+    { 5079218;2;Field     ;
+                SourceExpr="Location Code" }
+
+    { 5079217;2;Field     ;
+                SourceExpr="Size Run" }
+
+    { 5079216;2;Field     ;
+                SourceExpr="Size Sequence";
+                Visible=FALSE }
+
+    { 5079215;2;Field     ;
+                SourceExpr=Size }
+
+    { 5079214;2;Field     ;
+                SourceExpr=Colour }
+
+    { 5079213;2;Field     ;
+                SourceExpr="Colour Description" }
+
+    { 5079212;2;Field     ;
+                SourceExpr="Variant Code";
+                Visible=FALSE }
+
+    { 5079211;2;Field     ;
+                SourceExpr="Item Category Code";
+                Visible=FALSE }
+
+    { 5079210;2;Field     ;
+                SourceExpr="Vendor No." }
+
+    { 5079209;2;Field     ;
+                SourceExpr="Vendor Name" }
+
+    { 5079208;2;Field     ;
+                SourceExpr="Inventory Quantity" }
+
+    { 5079207;2;Field     ;
+                SourceExpr="Outs. Qty. Sales Order";
+                OnLookup=VAR
+                           OrderProposalMgt_LC@62300 : Codeunit 5232710;
+                         BEGIN
+                           OrderProposalMgt_LC.ShowSalesOrderLines(Rec);
+                         END;
+                          }
+
+    { 5079206;2;Field     ;
+                SourceExpr="Outs. Qty. Purch. Order";
+                OnLookup=VAR
+                           OrderProposalMgt_LC@62300 : Codeunit 5232710;
+                         BEGIN
+                           OrderProposalMgt_LC.ShowPurchOrderLines(Rec);
+                         END;
+                          }
+
+    { 5079205;2;Field     ;
+                SourceExpr="Outs. Qty. Advice";
+                OnLookup=VAR
+                           OrderProposalMgt_LC@62300 : Codeunit 5232710;
+                         BEGIN
+                           OrderProposalMgt_LC.ShowAdviceLines(Rec);
+                         END;
+                          }
+
+    { 5079234;2;Field     ;
+                SourceExpr="Outs. Qty. To Provide" }
+
+    { 5079204;2;Field     ;
+                SourceExpr=Balance }
+
+    { 5079203;2;Field     ;
+                SourceExpr="Replenishment Qty.";
+                Style=Strong;
+                StyleExpr=TRUE }
+
+    { 5079202;2;Field     ;
+                SourceExpr="Create Replenishment" }
+
+    { 5079201;2;Field     ;
+                SourceExpr="Replenishment Created" }
+
+    { 5079200;2;Field     ;
+                SourceExpr="Replenishment No." }
+
+  }
+  CODE
+  {
+    VAR
+      Strong_G@62300 : Text;
+
+    BEGIN
+    END.
+  }
+}
+

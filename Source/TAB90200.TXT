@@ -1,0 +1,186 @@
+﻿OBJECT Table 90200 FieldMapping
+{
+  OBJECT-PROPERTIES
+  {
+    Date=03.05.17;
+    Time=09:17:02;
+    Version List=SQL Mig;
+  }
+  PROPERTIES
+  {
+    DataPerCompany=No;
+    OnInsert=VAR
+               Text001_L@5079200 : TextConst 'DEU=Geben Sie mindestens einen Feldnamen an.';
+             BEGIN
+               IF ("Target Field Name" = '') AND ("Source Field Name" = '') THEN
+                 ERROR(Text001_L);
+             END;
+
+    CaptionML=[DEU=Feld Mapping;
+               ENU=Field Mapping];
+    LookupPageID=Page90224;
+    DrillDownPageID=Page90224;
+  }
+  FIELDS
+  {
+    { 10  ;   ;Target Company      ;Text30        ;CaptionML=[DEU=Zielmandant;
+                                                              ENU=Target Company] }
+    { 20  ;   ;Target Table No.    ;Integer       ;CaptionML=[DEU=Tabelle Nr. Ziel;
+                                                              ENU=Target Table No.] }
+    { 30  ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+                                                              ENU=Line No.] }
+    { 100 ;   ;Source Company      ;Text30        ;TableRelation="Source Company"."Company Name";
+                                                   CaptionML=[DEU=Quellmandant;
+                                                              ENU=Source Company] }
+    { 110 ;   ;Source Table No.    ;Integer       ;CaptionML=[DEU=Tabelle Nr. Quelle;
+                                                              ENU=Source Table No.] }
+    { 120 ;   ;Source Table Name   ;Text30        ;CaptionML=[DEU=Quelltabellenname;
+                                                              ENU=Source Table Name] }
+    { 140 ;   ;Source Field Name   ;Text30        ;TableRelation="Source Table Field".Name WHERE (Table No.=FIELD(Source Table No.));
+                                                   OnValidate=VAR
+                                                                SQLMigrationMgt_LC@5079203 : Codeunit 90201;
+                                                                SQLMigrationSetup_LT@5079201 : Record 90203;
+                                                                SourceTableField_LT@5079200 : Record 90202;
+                                                                TableMapping_LT@5079202 : Record 90201;
+                                                              BEGIN
+                                                                IF "Source Field Name" <> '' THEN BEGIN
+                                                                  TableMapping_LT.GET("Target Company","Target Table No.");
+                                                                  SQLMigrationSetup_LT.GET;
+                                                                  SourceTableField_LT.SETCURRENTKEY("Table No.",Name);
+                                                                  SourceTableField_LT.SETRANGE("SQL Source DB",SQLMigrationSetup_LT."Source Server Database");
+                                                                  SourceTableField_LT.SETRANGE("Table No.","Source Table No.");
+                                                                  SourceTableField_LT.SETRANGE(Name,"Source Field Name");
+                                                                  SourceTableField_LT.FINDFIRST;
+                                                                END ELSE
+                                                                  CLEAR(SourceTableField_LT);
+
+                                                                "Source System Type Name" := SourceTableField_LT."System Type Name";
+                                                                "Source Max. Length" := SourceTableField_LT."Max. Length";
+                                                                "Source Table Name" := TableMapping_LT."Source Table Name";
+                                                                "Source Column ID" := SourceTableField_LT."Column ID";
+
+                                                                CASE SourceTableField_LT.Name OF
+                                                                  'Global Dimension 1 Code','Shortcut Dimension 1 Code','Dimension 1 Code','Dimension 1 Value Code' :
+                                                                     "Source Dimension No." := "Source Dimension No."::"Glob. Dim. 1";
+                                                                  'Global Dimension 2 Code','Shortcut Dimension 2 Code','Dimension 2 Code','Dimension 2 Value Code' :
+                                                                    "Source Dimension No." := "Source Dimension No."::"Glob. Dim. 2";
+                                                                ELSE
+                                                                  "Source Dimension No." := "Source Dimension No."::" ";
+                                                                END;
+
+                                                                SQLMigrationMgt_LC.CheckSetFieldMappingType(Rec,FALSE);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Quellfeldname;
+                                                              ENU=Source Field Name] }
+    { 150 ;   ;Source System Type Name;Text30      }
+    { 160 ;   ;Source Max. Length  ;Integer       ;BlankZero=Yes }
+    { 170 ;   ;Source Column ID    ;Integer       ;CaptionML=[DEU=Quell Spalte ID;
+                                                              ENU=Source Column ID] }
+    { 200 ;   ;Target Table Name   ;Text30        ;CaptionML=[DEU=Zieltabellenname;
+                                                              ENU=Target Table Name] }
+    { 210 ;   ;Target Field Name   ;Text30        ;TableRelation="Target Table Field".Name WHERE (Table No.=FIELD(Target Table No.));
+                                                   OnValidate=VAR
+                                                                SQLMigrationMgt_LC@5079204 : Codeunit 90201;
+                                                                TargetTableField_LT@5079200 : Record 90207;
+                                                                TableMapping_LT@5079201 : Record 90201;
+                                                                FieldMapping_LT@5079202 : Record 90200;
+                                                                Text001_L@5079203 : TextConst 'DEU=Das Zielfed %1 darf nur einmal je Feldmapping verwendet werden.';
+                                                              BEGIN
+                                                                IF "Target Field Name" <> '' THEN BEGIN
+                                                                  FieldMapping_LT.SETRANGE("Target Company","Target Company");
+                                                                  FieldMapping_LT.SETRANGE("Source Company","Source Company");
+                                                                  FieldMapping_LT.SETRANGE("Target Table No.","Target Table No.");
+                                                                  FieldMapping_LT.SETRANGE("Source Table No.","Source Table No.");
+                                                                  FieldMapping_LT.SETRANGE("Target Field Name","Target Field Name");
+                                                                  FieldMapping_LT.SETFILTER("Line No.",'<>%1',"Line No.");
+                                                                  IF NOT FieldMapping_LT.ISEMPTY THEN
+                                                                    ERROR(Text001_L,"Target Field Name");
+
+                                                                  TableMapping_LT.GET("Target Company","Target Table No.");
+                                                                  TargetTableField_LT.SETCURRENTKEY(Name);
+                                                                  TargetTableField_LT.SETRANGE("Table No.","Target Table No.");
+                                                                  TargetTableField_LT.SETRANGE(Name,"Target Field Name");
+                                                                  TargetTableField_LT.FINDFIRST;
+                                                                END ELSE
+                                                                  CLEAR(TargetTableField_LT);
+
+                                                                "Target System Type Name" := TargetTableField_LT."System Type Name";
+                                                                "Target Max. Length" := TargetTableField_LT."Max. Length";
+                                                                "Target Table Name" := TableMapping_LT."Target Table Name";
+                                                                "Target Column ID" := TargetTableField_LT."Column ID";
+
+                                                                CASE TargetTableField_LT.Name OF
+                                                                  'Global Dimension 1 Code','Shortcut Dimension 1 Code','Dimension 1 Code','Dimension 1 Value Code' :
+                                                                     "Target Dimension No." := "Target Dimension No."::"Glob. Dim. 1";
+                                                                  'Global Dimension 2 Code','Shortcut Dimension 2 Code','Dimension 2 Code','Dimension 2 Value Code' :
+                                                                    "Target Dimension No." := "Target Dimension No."::"Glob. Dim. 2";
+                                                                ELSE
+                                                                  "Target Dimension No." := "Target Dimension No."::" ";
+                                                                END;
+
+                                                                IF ("Target Field Name" = 'Dimension Set ID') AND
+                                                                   ("T-SQL Expression" = '') THEN
+                                                                  "T-SQL Expression" := '%DIM_SET_ID%';
+
+                                                                SQLMigrationMgt_LC.CheckSetFieldMappingType(Rec,FALSE);
+                                                              END;
+
+                                                   ValidateTableRelation=No;
+                                                   CaptionML=[DEU=Zielfeldname;
+                                                              ENU=Target Field Name] }
+    { 250 ;   ;Target System Type Name;Text30      }
+    { 260 ;   ;Target Max. Length  ;Integer       ;BlankZero=Yes }
+    { 270 ;   ;Target Column ID    ;Integer       ;CaptionML=[DEU=Ziel Spalte ID;
+                                                              ENU=Target Column ID] }
+    { 300 ;   ;Field Mapping Type  ;Option        ;CaptionML=[DEU=Feld Mapping Art;
+                                                              ENU=Field Mapping Type];
+                                                   OptionCaptionML=[DEU=Prüfen,Migrieren,Initialisieren,Keine Übernahme,Ausdruck,Daten Mapping;
+                                                                    ENU=Check,Migrate,Initialize,Skip,Expression,Datamapping];
+                                                   OptionString=Check,Migrate,Initialize,Skip,Expression,Datamapping }
+    { 310 ;   ;Init Value          ;Text50        ;OnValidate=VAR
+                                                                SQLMigrationMgt_LC@5079200 : Codeunit 90201;
+                                                              BEGIN
+                                                                SQLMigrationMgt_LC.CheckInitValue(Rec);
+                                                              END;
+
+                                                   CaptionML=[DEU=Init. Wert (optional);
+                                                              ENU=Init Value] }
+    { 320 ;   ;Target Skip duplicate Key;Boolean  ;CaptionML=[DEU=Doppelten Schlüssel überspringen;
+                                                              ENU=Skip duplicate Key] }
+    { 350 ;   ;Target Dimension No.;Option        ;CaptionML=[DEU=Ziel Dimensions Nr.;
+                                                              ENU=Target Dimension No.];
+                                                   OptionCaptionML=[DEU=" ,Glob. Dim. 1,Glob. Dim. 2,Neue Glob. Dim. 1,Neue Glob. Dim. 2";
+                                                                    ENU=" ,Glob. Dim. 1,Glob. Dim. 2,New Glob. Dim. 1,New Glob. Dim. 2"];
+                                                   OptionString=[ ,Glob. Dim. 1,Glob. Dim. 2,New Glob. Dim. 1,New Glob. Dim. 2] }
+    { 351 ;   ;Source Dimension No.;Option        ;CaptionML=[DEU=Quelle Dimensions Nr.;
+                                                              ENU=Source Dimension No.];
+                                                   OptionCaptionML=[DEU=" ,Glob. Dim. 1,Glob. Dim. 2,Neue Glob. Dim. 1,Neue Glob. Dim. 2";
+                                                                    ENU=" ,Glob. Dim. 1,Glob. Dim. 2,New Glob. Dim. 1,New Glob. Dim. 2"];
+                                                   OptionString=[ ,Glob. Dim. 1,Glob. Dim. 2,New Glob. Dim. 1,New Glob. Dim. 2] }
+    { 400 ;   ;T-SQL Expression    ;Text250       ;CaptionML=DEU=T-SQL Ausdruck }
+    { 401 ;   ;T-SQL Expression 2  ;Text250       ;CaptionML=DEU=T-SQL Ausdruck 2 }
+    { 500 ;   ;Data Mapping Code   ;Code20        ;TableRelation="SQL Mig. Data Mapping".Code;
+                                                   CaptionML=[DEU=Daten-Mapping Code;
+                                                              ENU=Data Mapping Code] }
+  }
+  KEYS
+  {
+    {    ;Target Company,Target Table No.,Line No.;Clustered=Yes }
+    {    ;Target Field Name                        }
+    {    ;Source Field Name                        }
+    {    ;Data Mapping Code,Field Mapping Type     }
+    {    ;Target Table No.,Target Column ID        }
+  }
+  FIELDGROUPS
+  {
+  }
+  CODE
+  {
+
+    BEGIN
+    END.
+  }
+}
+
