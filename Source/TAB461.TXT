@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN9.02;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,99 +14,117 @@
   FIELDS
   {
     { 1   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sachkontonr.;
                                                               ENU=G/L Account No.] }
-    { 2   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 2   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 3   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 3   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=2 }
-    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 5   ;   ;Gen. Bus. Posting Group;Code20     ;TableRelation="Gen. Business Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Geschäftsbuchungsgruppe;
                                                               ENU=Gen. Bus. Posting Group] }
     { 6   ;   ;Gen. Prod. Posting Group;Code20    ;TableRelation="Gen. Product Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Produktbuchungsgruppe;
                                                               ENU=Gen. Prod. Posting Group] }
     { 7   ;   ;VAT Bus. Posting Group;Code20      ;TableRelation="VAT Business Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=MwSt.-Geschäftsbuchungsgruppe;
                                                               ENU=VAT Bus. Posting Group] }
     { 8   ;   ;VAT Prod. Posting Group;Code20     ;TableRelation="VAT Product Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=MwSt.-Produktbuchungsgruppe;
                                                               ENU=VAT Prod. Posting Group] }
-    { 9   ;   ;VAT Amount          ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag;
+    { 9   ;   ;VAT Amount          ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Betrag;
                                                               ENU=VAT Amount];
                                                    AutoFormatType=1 }
-    { 10  ;   ;VAT Calculation Type;Option        ;CaptionML=[DEU=MwSt.-Berechnungsart;
+    { 10  ;   ;VAT Calculation Type;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Berechnungsart;
                                                               ENU=VAT Calculation Type];
                                                    OptionCaptionML=[DEU=Normale MwSt.,Erwerbsbesteuerung,Nur MwSt.,Verkaufssteuer;
                                                                     ENU=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax];
                                                    OptionString=Normal VAT,Reverse Charge VAT,Full VAT,Sales Tax }
-    { 11  ;   ;VAT Base Amount     ;Decimal       ;CaptionML=[DEU=MwSt.-Bemessungsgrundlage;
+    { 11  ;   ;VAT Base Amount     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Bemessungsgrundlage;
                                                               ENU=VAT Base Amount];
                                                    AutoFormatType=1 }
-    { 12  ;   ;Amount (ACY)        ;Decimal       ;CaptionML=[DEU=Betrag (BW);
+    { 12  ;   ;Amount (ACY)        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag (BW);
                                                               ENU=Amount (ACY)];
                                                    AutoFormatType=1 }
-    { 13  ;   ;VAT Amount (ACY)    ;Decimal       ;CaptionML=[DEU=MwSt.-Betrag (BW);
+    { 13  ;   ;VAT Amount (ACY)    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Betrag (BW);
                                                               ENU=VAT Amount (ACY)];
                                                    AutoFormatType=1 }
-    { 14  ;   ;VAT Base Amount (ACY);Decimal      ;CaptionML=[DEU=MwSt.-Bemessungsgrundlage (BW);
+    { 14  ;   ;VAT Base Amount (ACY);Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Bemessungsgrundlage (BW);
                                                               ENU=VAT Base Amount (ACY)];
                                                    AutoFormatType=1 }
-    { 15  ;   ;VAT Difference      ;Decimal       ;CaptionML=[DEU=MwSt.-Differenz;
+    { 15  ;   ;VAT Difference      ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Differenz;
                                                               ENU=VAT Difference];
                                                    AutoFormatType=1 }
-    { 16  ;   ;VAT %               ;Decimal       ;CaptionML=[DEU=MwSt. %;
+    { 16  ;   ;VAT %               ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt. %;
                                                               ENU=VAT %];
                                                    DecimalPlaces=1:1 }
-    { 17  ;   ;VAT Identifier      ;Code20        ;CaptionML=[DEU=MwSt.-Kennzeichen;
+    { 17  ;   ;VAT Identifier      ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=MwSt.-Kennzeichen;
                                                               ENU=VAT Identifier];
                                                    Editable=No }
     { 19  ;   ;Global Dimension 1 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(1));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 1;
                                                               ENU=Global Dimension 1 Code];
                                                    CaptionClass='1,1,1' }
     { 20  ;   ;Global Dimension 2 Code;Code20     ;TableRelation="Dimension Value".Code WHERE (Global Dimension No.=CONST(2));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Globaler Dimensionscode 2;
                                                               ENU=Global Dimension 2 Code];
                                                    CaptionClass='1,1,2' }
     { 21  ;   ;Job No.             ;Code20        ;TableRelation=Job;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektnr.;
                                                               ENU=Job No.] }
-    { 22  ;   ;Amount Incl. VAT    ;Decimal       ;CaptionML=[DEU=Betrag inkl. MwSt.;
+    { 22  ;   ;Amount Incl. VAT    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag inkl. MwSt.;
                                                               ENU=Amount Incl. VAT];
                                                    AutoFormatType=1 }
     { 24  ;   ;Tax Area Code       ;Code20        ;TableRelation="Tax Area";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuergebietscode;
                                                               ENU=Tax Area Code] }
-    { 25  ;   ;Tax Liable          ;Boolean       ;CaptionML=[DEU=Steuerpflichtig;
+    { 25  ;   ;Tax Liable          ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Steuerpflichtig;
                                                               ENU=Tax Liable] }
     { 26  ;   ;Tax Group Code      ;Code20        ;TableRelation="Tax Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Steuergruppencode;
                                                               ENU=Tax Group Code] }
-    { 27  ;   ;Invoice Rounding    ;Boolean       ;CaptionML=[DEU=Rechnungsrundung;
+    { 27  ;   ;Invoice Rounding    ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rechnungsrundung;
                                                               ENU=Invoice Rounding] }
-    { 28  ;   ;Adjustment          ;Boolean       ;CaptionML=[DEU=Regulierung;
+    { 28  ;   ;Adjustment          ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Regulierung;
                                                               ENU=Adjustment] }
     { 480 ;   ;Dimension Set ID    ;Integer       ;TableRelation="Dimension Set Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
     { 1001;   ;Job Task No.        ;Code20        ;TableRelation="Job Task";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Projektaufgabennr.;
                                                               ENU=Job Task No.] }
-    { 5079200;;Source Document No. ;Code20        ;CaptionML=[DEU=Herkunftsbelegnr.;
-                                                              ENU=Source Document No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079201;;Source Document Line No.;Integer   ;CaptionML=[DEU=Herkunftsbelegzeilennr.;
-                                                              ENU=Source Document Line No.];
-                                                   Description=FN BEDAV SF 15.03.16 }
-    { 5079202;;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
-                                                              ENU=Source Type];
-                                                   Description=FN BEDAV SF 15.03.16;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -319,11 +337,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 15.03.16 new fields 5079200..5079202
-    }
     END.
   }
 }

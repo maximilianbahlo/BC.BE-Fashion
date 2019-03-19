@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -19,9 +19,11 @@
                                                                   xlRowID := FORMAT("Row No.");
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zeilennr.;
                                                               ENU=Row No.] }
-    { 2   ;   ;xlRowID             ;Text10        ;CaptionML=[DEU=XlZeileID;
+    { 2   ;   ;xlRowID             ;Text10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=XlZeileID;
                                                               ENU=xlRowID] }
     { 3   ;   ;Column No.          ;Integer       ;OnValidate=VAR
                                                                 x@1000 : Integer;
@@ -50,36 +52,50 @@
                                                                   xlColID[x] := t[1 + i - x];
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Spaltennr.;
                                                               ENU=Column No.] }
-    { 4   ;   ;xlColID             ;Text10        ;CaptionML=[DEU=XlSpalteID;
+    { 4   ;   ;xlColID             ;Text10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=XlSpalteID;
                                                               ENU=xlColID] }
-    { 5   ;   ;Cell Value as Text  ;Text250       ;CaptionML=[DEU=Zellenwert als Text;
+    { 5   ;   ;Cell Value as Text  ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zellenwert als Text;
                                                               ENU=Cell Value as Text] }
-    { 6   ;   ;Comment             ;Text250       ;CaptionML=[DEU=Bemerkung;
+    { 6   ;   ;Comment             ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment] }
-    { 7   ;   ;Formula             ;Text250       ;CaptionML=[DEU=Formel;
+    { 7   ;   ;Formula             ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Formel;
                                                               ENU=Formula] }
-    { 8   ;   ;Bold                ;Boolean       ;CaptionML=[DEU=Fett;
+    { 8   ;   ;Bold                ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fett;
                                                               ENU=Bold] }
-    { 9   ;   ;Italic              ;Boolean       ;CaptionML=[DEU=Kursiv;
+    { 9   ;   ;Italic              ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kursiv;
                                                               ENU=Italic] }
-    { 10  ;   ;Underline           ;Boolean       ;CaptionML=[DEU=Unterstrichen;
+    { 10  ;   ;Underline           ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Unterstrichen;
                                                               ENU=Underline] }
-    { 11  ;   ;NumberFormat        ;Text30        ;CaptionML=[DEU=Nummernformat;
+    { 11  ;   ;NumberFormat        ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nummernformat;
                                                               ENU=NumberFormat] }
-    { 12  ;   ;Formula2            ;Text250       ;CaptionML=[DEU=Formel 2;
+    { 12  ;   ;Formula2            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Formel 2;
                                                               ENU=Formula2] }
-    { 13  ;   ;Formula3            ;Text250       ;CaptionML=[DEU=Formel 3;
+    { 13  ;   ;Formula3            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Formel 3;
                                                               ENU=Formula3] }
-    { 14  ;   ;Formula4            ;Text250       ;CaptionML=[DEU=Formel 4;
+    { 14  ;   ;Formula4            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Formel 4;
                                                               ENU=Formula4] }
-    { 15  ;   ;Cell Type           ;Option        ;CaptionML=[DEU=Zellentyp;
+    { 15  ;   ;Cell Type           ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zellentyp;
                                                               ENU=Cell Type];
                                                    OptionCaptionML=[DEU=Nummer,Text,Datum,Uhrzeit;
                                                                     ENU=Number,Text,Date,Time];
                                                    OptionString=Number,Text,Date,Time }
-    { 16  ;   ;Double Underline    ;Boolean       ;CaptionML=[DEU=Doppelt unterstrichen;
+    { 16  ;   ;Double Underline    ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Doppelt unterstrichen;
                                                               ENU=Double Underline] }
   }
   KEYS

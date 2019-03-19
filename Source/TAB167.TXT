@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -1026,7 +1026,7 @@
             2:
               JobTask.VALIDATE("Global Dimension 2 Code",ShortcutDimCode);
           END;
-          JobTask.MODIFY(TRUE);
+          JobTask.MODIFY;
         UNTIL JobTask.NEXT = 0;
     END;
 
@@ -1037,6 +1037,7 @@
       JobPlanningLine@1004 : Record 1003;
       UsageCost@1005 : Decimal;
       ScheduleCost@1006 : Decimal;
+      NewOverBudget@1000 : Boolean;
     BEGIN
       IF "No." <> JobNo THEN
         IF NOT GET(JobNo) THEN
@@ -1058,8 +1059,11 @@
         UsageCost += Cost
       ELSE
         ScheduleCost += Cost;
-      "Over Budget" := UsageCost > ScheduleCost;
-      MODIFY;
+      NewOverBudget := UsageCost > ScheduleCost;
+      IF NewOverBudget <> "Over Budget" THEN BEGIN
+        "Over Budget" := NewOverBudget;
+        MODIFY;
+      END;
     END;
 
     [External]
@@ -1125,7 +1129,7 @@
       ReportSelections@1001 : Record 77;
     BEGIN
       DocumentSendingProfile.TrySendToPrinter(
-        ReportSelections.Usage::JQ,Rec,"Bill-to Customer No.",ShowRequestForm);
+        ReportSelections.Usage::JQ,Rec,FIELDNO("Bill-to Customer No."),ShowRequestForm);
     END;
 
     [Internal]

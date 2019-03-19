@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -20,7 +20,7 @@
                                                               ENU=Employee No.] }
     { 4   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegtyp;
+    { 5   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
@@ -94,6 +94,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 28  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -22,9 +22,11 @@
                                                    OptionCaptionML=[DEU=Neuer Datensatz,Genehmigung,Überfällig;
                                                                     ENU=New Record,Approval,Overdue];
                                                    OptionString=New Record,Approval,Overdue }
-    { 4   ;   ;Recipient User ID   ;Code50        ;CaptionML=[DEU=Benutzer-ID des Empfängers;
+    { 4   ;   ;Recipient User ID   ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzer-ID des Empfängers;
                                                               ENU=Recipient User ID] }
-    { 5   ;   ;Triggered By Record ;RecordID      ;CaptionML=[DEU=Ausgelöst von Datensatz;
+    { 5   ;   ;Triggered By Record ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgelöst von Datensatz;
                                                               ENU=Triggered By Record] }
     { 6   ;   ;Link Target Page    ;Integer       ;TableRelation="Page Metadata".ID;
                                                    CaptionML=[DEU=Link zur Zielseite;
@@ -35,6 +37,7 @@
     { 9   ;   ;Created Date-Time   ;DateTime      ;CaptionML=[DEU=Datum/Uhrzeit der Erstellung;
                                                               ENU=Created Date-Time] }
     { 10  ;   ;Created By          ;Code50        ;TableRelation=User."User Name";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By] }
     { 11  ;   ;Sent Date-Time      ;DateTime      ;CaptionML=[DEU=Sendedatum/-uhrzeit;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,9 +13,11 @@
   }
   FIELDS
   {
-    { 1   ;   ;Session ID          ;Integer       ;CaptionML=[DEU=Session-ID;
+    { 1   ;   ;Session ID          ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Session-ID;
                                                               ENU=Session ID] }
-    { 3   ;   ;Object Type         ;Option        ;CaptionML=[DEU=Objektart;
+    { 3   ;   ;Object Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Objektart;
                                                               ENU=Object Type];
                                                    OptionCaptionML=[DEU=Tabellendaten,Tabelle,,Bericht,,Codeunit,XMLport,MenuSuite,Seite,Abfrage,System;
                                                                     ENU=Table Data,Table,,Report,,Codeunit,XMLport,MenuSuite,Page,Query,System];
@@ -29,6 +31,7 @@
                                                                  ELSE IF (Object Type=CONST(Page)) AllObj."Object ID" WHERE (Object Type=CONST(Page))
                                                                  ELSE IF (Object Type=CONST(Query)) AllObj."Object ID" WHERE (Object Type=CONST(Query))
                                                                  ELSE IF (Object Type=CONST(System)) AllObj."Object ID" WHERE (Object Type=CONST(System));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Objekt-ID;
                                                               ENU=Object ID] }
     { 5   ;   ;Object Name         ;Text249       ;FieldClass=FlowField;
@@ -37,30 +40,35 @@
                                                    CaptionML=[DEU=Objektname;
                                                               ENU=Object Name] }
     { 6   ;   ;Read Permission     ;Option        ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Leseberechtigung;
                                                               ENU=Read Permission];
                                                    OptionCaptionML=[DEU=" ,Ja,Indirekt";
                                                                     ENU=" ,Yes,Indirect"];
                                                    OptionString=[ ,Yes,Indirect] }
     { 7   ;   ;Insert Permission   ;Option        ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einfügeberechtigung;
                                                               ENU=Insert Permission];
                                                    OptionCaptionML=[DEU=" ,Ja,Indirekt";
                                                                     ENU=" ,Yes,Indirect"];
                                                    OptionString=[ ,Yes,Indirect] }
     { 8   ;   ;Modify Permission   ;Option        ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Bearbeitungsberechtigung;
                                                               ENU=Modify Permission];
                                                    OptionCaptionML=[DEU=" ,Ja,Indirekt";
                                                                     ENU=" ,Yes,Indirect"];
                                                    OptionString=[ ,Yes,Indirect] }
     { 9   ;   ;Delete Permission   ;Option        ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Löschberechtigung;
                                                               ENU=Delete Permission];
                                                    OptionCaptionML=[DEU=" ,Ja,Indirekt";
                                                                     ENU=" ,Yes,Indirect"];
                                                    OptionString=[ ,Yes,Indirect] }
     { 10  ;   ;Execute Permission  ;Option        ;InitValue=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ausführungsberechtigung;
                                                               ENU=Execute Permission];
                                                    OptionCaptionML=[DEU=" ,Ja,Indirekt";

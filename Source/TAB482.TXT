@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -25,6 +25,7 @@
                                                                 END;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionscode;
                                                               ENU=Dimension Code];
                                                    NotBlank=Yes }
@@ -33,18 +34,22 @@
                                                                 "Dimension Value ID" := GetDimValID("Dimension Code","Dimension Value Code");
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionswertcode;
                                                               ENU=Dimension Value Code] }
-    { 3   ;   ;Dimension Value ID  ;Integer       ;CaptionML=[DEU=Dimensionswert-ID;
+    { 3   ;   ;Dimension Value ID  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionswert-ID;
                                                               ENU=Dimension Value ID] }
     { 4   ;   ;New Dimension Value Code;Code20    ;TableRelation="Dimension Value".Code WHERE (Dimension Code=FIELD(Dimension Code));
                                                    OnValidate=BEGIN
                                                                 "New Dimension Value ID" := GetDimValID("Dimension Code","New Dimension Value Code");
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Neuer Dimensionswertcode;
                                                               ENU=New Dimension Value Code] }
-    { 5   ;   ;New Dimension Value ID;Integer     ;CaptionML=[DEU=Neue Dimensionswert-ID;
+    { 5   ;   ;New Dimension Value ID;Integer     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neue Dimensionswert-ID;
                                                               ENU=New Dimension Value ID] }
     { 6   ;   ;Dimension Name      ;Text30        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Dimension.Name WHERE (Code=FIELD(Dimension Code)));

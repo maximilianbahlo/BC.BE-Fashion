@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -15,9 +15,11 @@
   {
     { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;Supplied by         ;Text80        ;CaptionML=[DEU=Beliefert von;
+    { 2   ;   ;Supplied by         ;Text80        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Beliefert von;
                                                               ENU=Supplied by] }
-    { 3   ;   ;Demanded by         ;Text80        ;CaptionML=[DEU=Angefordert von;
+    { 3   ;   ;Demanded by         ;Text80        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Angefordert von;
                                                               ENU=Demanded by] }
     { 8   ;   ;Shipment Date       ;Date          ;CaptionML=[DEU=Warenausg.-Datum;
                                                               ENU=Shipment Date] }

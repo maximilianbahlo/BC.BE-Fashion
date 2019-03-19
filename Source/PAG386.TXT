@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846,FN7.00;
+    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
   }
   PROPERTIES
   {
@@ -14,44 +14,6 @@
     DataCaptionExpr=GetCaption;
     PopulateAllFields=Yes;
     PageType=ListPlus;
-    ActionList=ACTIONS
-    {
-      { 5079200 ;    ;ActionContainer;
-                      ActionContainerType=NewDocumentItems }
-      { 5079201 ;1   ;Action    ;
-                      ShortCutKey=Ctrl+E;
-                      CaptionML=[DEU=Text bearbeiten;
-                                 ENU=Edit Text];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=EditLines;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 // Fashion...
-                                 CurrPage.SAVERECORD;
-                                 IF "Text No." = 0 THEN BEGIN  // Page ist noch im Insert-Modus, DS noch nicht gespeichert -> erzwingen
-                                   "Starting Date" := TODAY;
-                                   CurrPage.UPDATE(TRUE);
-                                 END;
-                                 COMMIT;
-                                 EditTextLines_FN;
-                                 // ...Fashion
-                               END;
-                                }
-      { 5079202 ;1   ;Action    ;
-                      CaptionML=[DEU=Text übersetzen;
-                                 ENU=Translate Text];
-                      Description=FN;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
-                      Image=SNInfo;
-                      PromotedCategory=Process;
-                      OnAction=BEGIN
-                                 TranslateTextLines_FN;  // Fashion
-                               END;
-                                }
-    }
   }
   CONTROLS
   {

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -23,7 +23,8 @@
                                                               ENU=Field Number] }
     { 4   ;   ;Field Name          ;Text250       ;CaptionML=[DEU=Berichtsbezeichnung;
                                                               ENU=Report Caption] }
-    { 5   ;   ;TenantWebServiceID  ;RecordID      ;CaptionML=[DEU=TenantWebServiceID;
+    { 5   ;   ;TenantWebServiceID  ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=TenantWebServiceID;
                                                               ENU=TenantWebServiceID] }
     { 6   ;   ;Data Item Caption   ;Text250       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(AllObjWithCaption."Object Caption" WHERE (Object Type=CONST(Table),

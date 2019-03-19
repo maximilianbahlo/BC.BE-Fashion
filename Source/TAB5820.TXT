@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,41 +13,53 @@
   }
   FIELDS
   {
-    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 1   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Direkte Kosten,Neubewertung,Rundung,Indirekte Kosten,Abweichung,Gesamt;
                                                                     ENU=Direct Cost,Revaluation,Rounding,Indirect Cost,Variance,Total];
                                                    OptionString=Direct Cost,Revaluation,Rounding,Indirect Cost,Variance,Total }
-    { 2   ;   ;Variance Type       ;Option        ;CaptionML=[DEU=Abweichungsart;
+    { 2   ;   ;Variance Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abweichungsart;
                                                               ENU=Variance Type];
                                                    OptionCaptionML=[DEU=" ,Einkauf,Material,Kapazität,Kapazitätsgemeinkosten,Produktionsgemeinkosten,Fremdarbeitskosten";
                                                                     ENU=" ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead,Subcontracted"];
                                                    OptionString=[ ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead,Subcontracted] }
-    { 3   ;   ;Actual Cost         ;Decimal       ;CaptionML=[DEU=Ist-Kosten;
+    { 3   ;   ;Actual Cost         ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ist-Kosten;
                                                               ENU=Actual Cost];
                                                    AutoFormatType=1 }
-    { 4   ;   ;Actual Cost (ACY)   ;Decimal       ;CaptionML=[DEU=Ist-Kosten (BW);
+    { 4   ;   ;Actual Cost (ACY)   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ist-Kosten (BW);
                                                               ENU=Actual Cost (ACY)];
                                                    AutoFormatType=1 }
-    { 5   ;   ;Rounding Residual   ;Decimal       ;CaptionML=[DEU=Rundungsrestbetrag;
+    { 5   ;   ;Rounding Residual   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rundungsrestbetrag;
                                                               ENU=Rounding Residual];
                                                    AutoFormatType=1 }
-    { 6   ;   ;Rounding Residual (ACY);Decimal    ;CaptionML=[DEU=Rundungsrestbetrag (BW);
+    { 6   ;   ;Rounding Residual (ACY);Decimal    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rundungsrestbetrag (BW);
                                                               ENU=Rounding Residual (ACY)];
                                                    AutoFormatType=1 }
-    { 7   ;   ;Expected Cost       ;Decimal       ;CaptionML=[DEU=Soll-Kosten;
+    { 7   ;   ;Expected Cost       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Soll-Kosten;
                                                               ENU=Expected Cost];
                                                    AutoFormatType=1 }
-    { 8   ;   ;Expected Cost (ACY) ;Decimal       ;CaptionML=[DEU=Soll-Kosten (BW);
+    { 8   ;   ;Expected Cost (ACY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Soll-Kosten (BW);
                                                               ENU=Expected Cost (ACY)];
                                                    AutoFormatType=1 }
-    { 9   ;   ;Invoiced Quantity   ;Decimal       ;CaptionML=[DEU=Fakturierte Menge;
+    { 9   ;   ;Invoiced Quantity   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fakturierte Menge;
                                                               ENU=Invoiced Quantity] }
-    { 10  ;   ;Remaining Quantity  ;Decimal       ;CaptionML=[DEU=Restmenge;
+    { 10  ;   ;Remaining Quantity  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restmenge;
                                                               ENU=Remaining Quantity] }
-    { 11  ;   ;Inbound Completely Invoiced;Boolean;CaptionML=[DEU=Komplett fakturiert (eingeh.);
+    { 11  ;   ;Inbound Completely Invoiced;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Komplett fakturiert (eingeh.);
                                                               ENU=Inbound Completely Invoiced] }
-    { 12  ;   ;Last Valid Value Entry No;Integer  ;CaptionML=[DEU=Letzte gültige Wertpostennr.;
+    { 12  ;   ;Last Valid Value Entry No;Integer  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Letzte gültige Wertpostennr.;
                                                               ENU=Last Valid Value Entry No] }
   }
   KEYS

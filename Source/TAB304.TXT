@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -145,6 +145,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 37  ;   ;No. Series          ;Code20        ;TableRelation="No. Series";
@@ -204,7 +205,7 @@
           DummyReportSelections.Usage::"Fin.Charge",Rec,FIELDNO("No."),FinanceChargeTxt,FIELDNO("Customer No."),NOT HideDialog)
       ELSE
         DocumentSendingProfile.TrySendToPrinter(
-          DummyReportSelections.Usage::"Fin.Charge",Rec,"Customer No.",ShowRequestForm)
+          DummyReportSelections.Usage::"Fin.Charge",Rec,FIELDNO("Customer No."),ShowRequestForm)
     END;
 
     [External]

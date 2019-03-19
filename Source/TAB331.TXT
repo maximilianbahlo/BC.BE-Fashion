@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,32 +14,43 @@
   FIELDS
   {
     { 1   ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 2   ;   ;Posting Group       ;Code20        ;CaptionML=[DEU=Buchungsgruppe;
+    { 2   ;   ;Posting Group       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsgruppe;
                                                               ENU=Posting Group] }
-    { 3   ;   ;AdjBase             ;Decimal       ;CaptionML=[DEU=RegBasis;
+    { 3   ;   ;AdjBase             ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=RegBasis;
                                                               ENU=AdjBase];
                                                    AutoFormatType=1 }
-    { 4   ;   ;AdjBaseLCY          ;Decimal       ;CaptionML=[DEU=RegBasisMW;
+    { 4   ;   ;AdjBaseLCY          ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=RegBasisMW;
                                                               ENU=AdjBaseLCY];
                                                    AutoFormatType=1 }
-    { 5   ;   ;AdjAmount           ;Decimal       ;CaptionML=[DEU=RegBetrag;
+    { 5   ;   ;AdjAmount           ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=RegBetrag;
                                                               ENU=AdjAmount];
                                                    AutoFormatType=1 }
-    { 6   ;   ;TotalGainsAmount    ;Decimal       ;CaptionML=[DEU=TotalGewinnBetrag;
+    { 6   ;   ;TotalGainsAmount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=TotalGewinnBetrag;
                                                               ENU=TotalGainsAmount];
                                                    AutoFormatType=1 }
-    { 7   ;   ;TotalLossesAmount   ;Decimal       ;CaptionML=[DEU=TotalVerlustBetrag;
+    { 7   ;   ;TotalLossesAmount   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=TotalVerlustBetrag;
                                                               ENU=TotalLossesAmount];
                                                    AutoFormatType=1 }
-    { 8   ;   ;Dimension Entry No. ;Integer       ;CaptionML=[DEU=Dimension Lfd. Nr.;
+    { 8   ;   ;Dimension Entry No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimension Lfd. Nr.;
                                                               ENU=Dimension Entry No.] }
-    { 9   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 9   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 10  ;   ;IC Partner Code     ;Code20        ;CaptionML=[DEU=IC-Partnercode;
+    { 10  ;   ;IC Partner Code     ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=IC-Partnercode;
                                                               ENU=IC Partner Code] }
-    { 11  ;   ;Index               ;Integer       ;CaptionML=[DEU=Indexierung;
+    { 11  ;   ;Index               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Indexierung;
                                                               ENU=Index] }
   }
   KEYS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
                                                    CaptionML=[DEU=Fibu Buch.-Blattname;
                                                               ENU=General Journal Batch Name] }
     { 5   ;   ;Notification User ID;Code50        ;TableRelation="User Setup"."User ID";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benachrichtigungsbenutzer-ID;
                                                               ENU=Notification User ID] }
     { 6   ;   ;Notification User License Type;Option;
@@ -123,6 +124,7 @@
                                                                 VALIDATE("Approver User ID",UserSetup."User ID");
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID des Genehmigers;
                                                               ENU=Approver User ID] }
     { 23  ;   ;Response Type       ;Option        ;CaptionML=[DEU=Antworttyp;
@@ -138,6 +140,7 @@
                                                                 VALIDATE("Response User ID",UserSetup."User ID");
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Antwort-Benutzer-ID;
                                                               ENU=Response User ID] }
     { 100 ;   ;Response Option Group;Code20       ;FieldClass=FlowField;

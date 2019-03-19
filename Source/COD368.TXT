@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -18,8 +18,8 @@
       PurchaserTxt@1005 : TextConst 'DEU=Einkäufer;ENU=Purchaser';
       SalespersonTxt@1000 : TextConst 'DEU=Verkäufer;ENU=Salesperson';
       TotalTxt@1003 : TextConst '@@@="%1 = Currency Code";DEU=Total %1;ENU=Total %1';
-      TotalInclVATTxt@1002 : TextConst '@@@="%1 = Currency Code";DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
-      TotalExclVATTxt@1001 : TextConst '@@@="%1 = Currency Code";DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
+      TotalInclVATTxt@1002 : TextConst '@@@="%1 = Currency Code";DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      TotalExclVATTxt@1001 : TextConst '@@@="%1 = Currency Code";DEU=Gesamtbetrag %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
       GLSetup@1004 : Record 98;
       COPYTxt@1006 : TextConst '@@@=COPY;DEU=KOPIE;ENU=COPY';
       AutoFormatManagement@1007 : Codeunit 45;

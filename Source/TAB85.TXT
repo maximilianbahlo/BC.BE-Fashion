@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -21,8 +21,6 @@
 
     CaptionML=[DEU=Kontenschemazeile;
                ENU=Acc. Schedule Line];
-    LookupPageID=Page5157887;
-    DrillDownPageID=Page5157887;
   }
   FIELDS
   {
@@ -201,45 +199,6 @@
                                                    TableRelation="Cost Budget Name";
                                                    CaptionML=[DEU=Kostenbudgetfilter;
                                                               ENU=Cost Budget Filter] }
-    { 5157882;;Balance Position    ;Option        ;CaptionML=[DEU=Bilanzposition;
-                                                              ENU=Balance Position];
-                                                   OptionCaptionML=[DEU=" ,Aktiva Einzeln,Passiva Einzeln,Aktiva Gruppe,Passiva Gruppe";
-                                                                    ENU=" ,Assets Each,Liabilities Each,Assets Group,Liabilities Group"];
-                                                   OptionString=[ ,Assets Each,Liabilities Each,Assets Group,Liabilities Group];
-                                                   Description=TAX }
-    { 5157883;;Separate Recv. and Pay.;Boolean    ;CaptionML=[DEU=Sammelkonten nach Aktiva und Passiva trennen;
-                                                              ENU=Separate Receivables and Payables as Assets and Liabilities];
-                                                   Description=TAX }
-    { 5157884;;Detailed Export     ;Boolean       ;CaptionML=[DEU=Detailexport;
-                                                              ENU=Detailed Export];
-                                                   Description=TAX }
-    { 5157885;;Structure           ;Code10        ;CaptionML=[DEU=Gliederung;
-                                                              ENU=Structure];
-                                                   Description=TAX }
-    { 5157886;;Ext. Totaling Type  ;Option        ;CaptionML=[DEU=Erw. Zusammenzählungsart;
-                                                              ENU=Ext. Totaling Type];
-                                                   OptionCaptionML=[DEU=" ,Kontengruppe 1,Kontengruppe 2,Kontengruppe 3,Kontengruppe 4";
-                                                                    ENU=" ,G/L Account Group 1,G/L Account Group 2,G/L Account Group 3,G/L Account Group 4"];
-                                                   OptionString=[ ,G/L Account Group 1,G/L Account Group 2,G/L Account Group 3,G/L Account Group 4];
-                                                   Description=TAX }
-    { 5157887;;Ext. Totaling       ;Text250       ;TableRelation=IF (Ext. Totaling Type=CONST(G/L Account Group 1)) "G/L Account Group"
-                                                                 ELSE IF (Ext. Totaling Type=CONST(G/L Account Group 2)) "G/L Account Group"
-                                                                 ELSE IF (Ext. Totaling Type=CONST(G/L Account Group 3)) "G/L Account Group"
-                                                                 ELSE IF (Ext. Totaling Type=CONST(G/L Account Group 4)) "G/L Account Group";
-                                                   OnLookup=VAR
-                                                              "+++OPplus+++"@5157802 : Integer;
-                                                              AnaylsisTools@5157803 : Codeunit 5157882;
-                                                            BEGIN
-                                                              // gbedv TAX ------------------------------------------------- BEGIN
-                                                              AnaylsisTools.LookupExtTotaling(Rec);
-                                                              // gbedv TAX ------------------------------------------------- END
-                                                            END;
-
-                                                   ValidateTableRelation=No;
-                                                   TestTableRelation=No;
-                                                   CaptionML=[DEU=Erw. Zusammenzählung;
-                                                              ENU=Ext. Totaling];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -502,16 +461,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Fields added
-      -----------------------------------------------------
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW111.00.00.20348,NAVDE11.00.00.20348;
   }
   PROPERTIES
   {
@@ -569,13 +569,11 @@
       PostBufDimNo := PostBufDimNo + 1;
       SetAccNo(TempInvtPostBuf[PostBufDimNo],ValueEntry,AccType,BalAccType);
       SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo],CostToPost,CostToPostACY,InterimAccount);
-      TempInvtPostBuf[PostBufDimNo]."Job No." := ValueEntry."Job No.";
       TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
 
       PostBufDimNo := PostBufDimNo + 1;
       SetAccNo(TempInvtPostBuf[PostBufDimNo],ValueEntry,BalAccType,AccType);
       SetPostBufAmounts(TempInvtPostBuf[PostBufDimNo],-CostToPost,-CostToPostACY,InterimAccount);
-      TempInvtPostBuf[PostBufDimNo]."Job No." := ValueEntry."Job No.";
       TempInvtPostBuf[PostBufDimNo]."Dimension Set ID" := ValueEntry."Dimension Set ID";
     END;
 
@@ -859,7 +857,7 @@
         GetSourceCodeSetup;
         GenJnlLine."Source Code" := SourceCodeSetup."Inventory Post Cost";
         GenJnlLine."System-Created Entry" := TRUE;
-        GenJnlLine."Job No." := "Job No.";
+        GenJnlLine."Job No." := ValueEntry."Job No.";
         GenJnlLine."Reason Code" := ValueEntry."Reason Code";
         REPEAT
           GenJnlLine.VALIDATE("Posting Date","Posting Date");

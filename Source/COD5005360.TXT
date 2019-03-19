@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=08.11.15;
+    Date=01.10.04;
     Time=12:00:00;
-    Version List=NAVDACH4.00,FN8.02;
+    Version List=NAVDACH4.00;
   }
   PROPERTIES
   {
@@ -19,7 +19,6 @@
 
             PostedPhysInvtOrderHeader."No." := PhysInvtOrderHeader."Last Posting No.";
             PostedPhysInvtOrderHeader.SETRECFILTER;
-            COMMIT; //BEDAV TK 16.10.2016 Ticket 559
             PrintDocumentComfort.PostedPhysInvtOrderPrint(
               PostedPhysInvtOrderHeader,FALSE);
 
@@ -37,9 +36,6 @@
       PrintDocumentComfort@1140004 : Codeunit 5005396;
 
     BEGIN
-    {
-      BEDAV TK 16.10.2016 Ticket 559
-    }
     END.
   }
 }

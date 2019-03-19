@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,16 +13,21 @@
   }
   FIELDS
   {
-    { 1   ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Bestellnummer;
+    { 1   ;   ;Order No.           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bestellnummer;
                                                               ENU=Order No.] }
-    { 2   ;   ;Order Line No.      ;Integer       ;CaptionML=[DEU=Bestellzeilennr.;
+    { 2   ;   ;Order Line No.      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bestellzeilennr.;
                                                               ENU=Order Line No.] }
-    { 3   ;   ;Item Shpt. Entry No.;Integer       ;CaptionML=[DEU=Artikellief. Lfd. Nr.;
+    { 3   ;   ;Item Shpt. Entry No.;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikellief. Lfd. Nr.;
                                                               ENU=Item Shpt. Entry No.] }
-    { 4   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+    { 4   ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
                                                    DecimalPlaces=0:5 }
-    { 5   ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+    { 5   ;   ;Quantity (Base)     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge (Basis);
                                                               ENU=Quantity (Base)];
                                                    DecimalPlaces=0:5 }
   }

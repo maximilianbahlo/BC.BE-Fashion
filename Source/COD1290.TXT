@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -39,6 +39,7 @@
       TraceLogEnabled@1011 : Boolean;
       GlobalTimeout@1024 : Integer;
       InternalErr@1028 : TextConst 'DEU=Der Remoteservice hat folgende Fehlermeldung zurückgegeben:\\;ENU=The remote service has returned the following error message:\\';
+      GlobalContentType@1026 : Text;
       GlobalSkipCheckHttps@1018 : Boolean;
       GlobalProgressDialogEnabled@1023 : Boolean;
       InvalidTokenFormatErr@1025 : TextConst 'DEU=Das Token muss im kompakten Serialisierungsformat JWS oder JWE vorliegen.;ENU=The token must be in JWS or JWE Compact Serialization Format.';
@@ -72,7 +73,9 @@
       HttpWebRequest.KeepAlive := TRUE;
       HttpWebRequest.AllowAutoRedirect := TRUE;
       HttpWebRequest.UseDefaultCredentials := TRUE;
-      HttpWebRequest.ContentType := ContentTypeTxt;
+      IF GlobalContentType = '' THEN
+        GlobalContentType := ContentTypeTxt;
+      HttpWebRequest.ContentType := GlobalContentType;
       IF GlobalTimeout <= 0 THEN
         GlobalTimeout := 600000;
       HttpWebRequest.Timeout := GlobalTimeout;
@@ -224,6 +227,12 @@
     PROCEDURE SetTimeout@7(NewTimeout@1000 : Integer);
     BEGIN
       GlobalTimeout := NewTimeout;
+    END;
+
+    [External]
+    PROCEDURE SetContentType@20(NewContentType@1000 : Text);
+    BEGIN
+      GlobalContentType := NewContentType;
     END;
 
     LOCAL PROCEDURE CheckGlobals@14();

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -299,16 +299,21 @@
     END;
 
     PROCEDURE FindAttributeValue@3(VAR ItemAttributeValue@1000 : Record 7501) : Boolean;
+    BEGIN
+      EXIT(FindAttributeValueFromRecord(ItemAttributeValue,Rec));
+    END;
+
+    PROCEDURE FindAttributeValueFromRecord@9(VAR ItemAttributeValue@1000 : Record 7501;ItemAttributeValueSelection@1002 : Record 7504) : Boolean;
     VAR
       ValDecimal@1001 : Decimal;
     BEGIN
       ItemAttributeValue.RESET;
-      ItemAttributeValue.SETRANGE("Attribute ID","Attribute ID");
-      IF IsNotBlankDecimal(Value) THEN BEGIN
-        EVALUATE(ValDecimal,Value);
+      ItemAttributeValue.SETRANGE("Attribute ID",ItemAttributeValueSelection."Attribute ID");
+      IF IsNotBlankDecimal(ItemAttributeValueSelection.Value) THEN BEGIN
+        EVALUATE(ValDecimal,ItemAttributeValueSelection.Value);
         ItemAttributeValue.SETRANGE("Numeric Value",ValDecimal);
       END ELSE
-        ItemAttributeValue.SETRANGE(Value,Value);
+        ItemAttributeValue.SETRANGE(Value,ItemAttributeValueSelection.Value);
       EXIT(ItemAttributeValue.FINDFIRST);
     END;
 

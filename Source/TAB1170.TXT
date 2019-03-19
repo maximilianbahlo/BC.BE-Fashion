@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
     { 2   ;   ;Title               ;Text250       ;CaptionML=[DEU=Betreff;
                                                               ENU=Subject] }
     { 3   ;   ;Created By          ;GUID          ;TableRelation=User."User Security ID" WHERE (License Type=CONST(Full User));
+                                                   DataClassification=EndUserPseudonymousIdentifiers;
                                                    CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By];
                                                    Editable=No }
@@ -66,6 +67,7 @@
                                                                 END;
                                                               END;
 
+                                                   DataClassification=EndUserPseudonymousIdentifiers;
                                                    CaptionML=[DEU=Abgeschlossen von;
                                                               ENU=Completed By] }
     { 8   ;   ;Completed DateTime  ;DateTime      ;OnValidate=BEGIN
@@ -228,7 +230,7 @@
       CLEAR(Description);
       UserTaskRecRef.GETTABLE(Rec);
       DescriptionFieldRef := UserTaskRecRef.FIELD(FIELDNO(Description));
-      IF TypeHelper.WriteBlob(DescriptionFieldRef,StreamText) THEN BEGIN
+      IF TypeHelper.WriteBlobWithEncoding(DescriptionFieldRef,StreamText,TEXTENCODING::Windows) THEN BEGIN
         Description := DescriptionFieldRef.VALUE;
         IF MODIFY(TRUE) THEN;
       END;

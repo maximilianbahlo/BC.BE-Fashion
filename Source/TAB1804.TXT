@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
     { 2   ;   ;Approver ID         ;Code50        ;TableRelation="User Setup"."User ID";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmiger-ID;
                                                               ENU=Approver ID] }
     { 3   ;   ;Sales Invoice App. Workflow;Boolean;CaptionML=[DEU=Workflow Verkaufsrechnungsgenehmigung;

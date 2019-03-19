@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -177,7 +177,7 @@
 
     { 76  ;2   ;Field     ;
                 Name=Total Incl. VAT_General;
-                CaptionML=[DEU=Total inkl. MwSt.;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag des Servicebelegs (inkl. MwSt.) an. Dies ist der Betrag, der für alle Zeilen im Servicebeleg auf dem Konto des Debitors gebucht wird.;
                            ENU=Specifies the total amount on the service document, including VAT. This is the amount that will be posted to the customer's account for all the lines in the service document.];

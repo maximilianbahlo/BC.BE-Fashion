@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,9 +13,11 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Text30        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code] }
-    { 2   ;   ;Description         ;Text30        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Selected            ;Boolean       ;OnValidate=BEGIN
                                                                 "New Dimension Value Code" := '';
@@ -23,6 +25,7 @@
                                                                 Level := Level::" ";
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ausgewählt;
                                                               ENU=Selected] }
     { 4   ;   ;New Dimension Value Code;Code20    ;TableRelation=IF (Code=CONST(Item)) Item.No.
@@ -32,6 +35,7 @@
                                                                 Selected := TRUE;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Neuer Dimensionswertcode;
                                                               ENU=New Dimension Value Code] }
     { 5   ;   ;Dimension Value Filter;Code250     ;TableRelation=IF (Code=CONST(Item)) Item.No.
@@ -42,12 +46,14 @@
                                                               END;
 
                                                    ValidateTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionswertfilter;
                                                               ENU=Dimension Value Filter] }
     { 6   ;   ;Level               ;Option        ;OnValidate=BEGIN
                                                                 Selected := (Level <> Level::" ") OR ("Dimension Value Filter" <> '');
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Ebene;
                                                               ENU=Level];
                                                    OptionCaptionML=[DEU=" ,Ebene 1,Ebene 2,Ebene 3";

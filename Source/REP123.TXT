@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -682,7 +682,7 @@
       Text003@1003 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
       Text004@1004 : TextConst 'DEU=%1 ist nicht innerhalb des zugelassenen Buchungszeitraums.;ENU=%1 is not within your allowed range of posting dates.';
       Text005@1005 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text006@1006 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text006@1006 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
       Text007@1007 : TextConst 'DEU=Seite %1;ENU=Page %1';
       Text008@1008 : TextConst 'DEU=Zinsrechnung: %1;ENU=Finance Charge Memo: %1';
       Text009@1009 : TextConst 'DEU=%1 muss positiv oder 0 sein.;ENU=%1 must be positive or 0.';

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -34,7 +34,7 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Die eingegebene USt-IdNr. stimmt nicht mit dem angegebenen Format für den Länder-/Regionscode %1 überein.\;ENU=The entered VAT Registration number is not in agreement with the format specified for Country/Region Code %1.\';
-      Text001@1001 : TextConst 'DEU=Folgende Formate werden akzeptiert: %2;ENU=The following formats are acceptable: %2';
+      Text001@1001 : TextConst '@@@=1 - format list;DEU=Folgende Formate werden akzeptiert: %1;ENU=The following formats are acceptable: %1';
       Text002@1002 : TextConst 'DEU=Diese USt-IdNr. wurde bereits für die folgenden Debitoren eingegeben:\ %1;ENU=This VAT registration number has already been entered for the following customers:\ %1';
       Text003@1003 : TextConst 'DEU=Diese USt-IdNr. wurde bereits für die folgenden Kreditoren eingegeben:\ %1;ENU=This VAT registration number has already been entered for the following vendors:\ %1';
       Text004@1004 : TextConst 'DEU=Diese USt-IdNr. wurde bereits für die folgenden Kontakte eingegeben:\ %1;ENU=This VAT registration number has already been entered for the following contacts:\ %1';
@@ -47,7 +47,8 @@
     VAR
       CompanyInfo@1005 : Record 79;
       Check@1004 : Boolean;
-      t@1006 : Text[250];
+      Finish@1007 : Boolean;
+      t@1006 : Text;
     BEGIN
       VATRegNo := UPPERCASE(VATRegNo);
       IF VATRegNo = '' THEN
@@ -61,22 +62,16 @@
       END ELSE
         SETRANGE("Country/Region Code",CountryCode);
       SETFILTER(Format,'<> %1','');
-      IF FIND('-') THEN
+      IF FINDSET THEN
         REPEAT
-          IF t = '' THEN
-            t := Format
-          ELSE
-            IF STRLEN(t) + STRLEN(Format) + 5 <= MAXSTRLEN(t) THEN
-              t := t + ', ' + Format
-            ELSE
-              t := t + '...';
+          AppendString(t,Finish,Format);
           Check := Compare(VATRegNo,Format);
         UNTIL Check OR (NEXT = 0);
 
       IF NOT Check THEN BEGIN
         IF IdentityManagement.IsInvAppId THEN
           ERROR(InvalidVatNumberErr);
-        ERROR(Text000 + Text001,"Country/Region Code",t);
+        ERROR(STRSUBSTNO('%1%2',STRSUBSTNO(Text000,"Country/Region Code"),STRSUBSTNO(Text001,t)));
       END;
 
       CASE TableID OF
@@ -95,7 +90,7 @@
       Cust@1003 : Record 18;
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
-      t@1005 : Text[250];
+      t@1005 : Text;
       CustomerIdentification@1006 : Text[50];
     BEGIN
       Check := TRUE;
@@ -103,7 +98,7 @@
       Cust.SETCURRENTKEY("VAT Registration No.");
       Cust.SETRANGE("VAT Registration No.",VATRegNo);
       Cust.SETFILTER("No.",'<>%1',Number);
-      IF Cust.FIND('-') THEN BEGIN
+      IF Cust.FINDSET THEN BEGIN
         Check := FALSE;
         Finish := FALSE;
         REPEAT
@@ -112,20 +107,11 @@
           ELSE
             CustomerIdentification := Cust."No.";
 
-          IF Cust."No." <> Number THEN
-            IF t = '' THEN
-              t := CustomerIdentification
-            ELSE
-              IF STRLEN(t) + STRLEN(CustomerIdentification) + 5 <= MAXSTRLEN(t) THEN
-                t += ', ' + CustomerIdentification
-              ELSE BEGIN
-                t += '...';
-                Finish := TRUE;
-              END;
+          AppendString(t,Finish,CustomerIdentification);
         UNTIL (Cust.NEXT = 0) OR Finish;
       END;
       IF Check = FALSE THEN
-        MESSAGE(Text002,t);
+        MESSAGE(STRSUBSTNO(Text002,t));
     END;
 
     LOCAL PROCEDURE CheckVendor@4(VATRegNo@1000 : Text[20];Number@1002 : Code[20]);
@@ -133,31 +119,22 @@
       Vend@1003 : Record 23;
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
-      t@1005 : Text[250];
+      t@1005 : Text;
     BEGIN
       Check := TRUE;
       t := '';
       Vend.SETCURRENTKEY("VAT Registration No.");
       Vend.SETRANGE("VAT Registration No.",VATRegNo);
       Vend.SETFILTER("No.",'<>%1',Number);
-      IF Vend.FIND('-') THEN BEGIN
+      IF Vend.FINDSET THEN BEGIN
         Check := FALSE;
         Finish := FALSE;
         REPEAT
-          IF Vend."No." <> Number THEN
-            IF t = '' THEN
-              t := Vend."No."
-            ELSE
-              IF STRLEN(t) + STRLEN(Vend."No.") + 5 <= MAXSTRLEN(t) THEN
-                t := t + ', ' + Vend."No."
-              ELSE BEGIN
-                t := t + '...';
-                Finish := TRUE;
-              END;
+          AppendString(t,Finish,Vend."No.");
         UNTIL (Vend.NEXT = 0) OR Finish;
       END;
       IF Check = FALSE THEN
-        MESSAGE(Text003,t);
+        MESSAGE(STRSUBSTNO(Text003,t));
     END;
 
     LOCAL PROCEDURE CheckContact@5(VATRegNo@1000 : Text[20];Number@1002 : Code[20]);
@@ -165,31 +142,22 @@
       Cont@1003 : Record 5050;
       Check@1004 : Boolean;
       Finish@1001 : Boolean;
-      t@1005 : Text[250];
+      t@1005 : Text;
     BEGIN
       Check := TRUE;
       t := '';
       Cont.SETCURRENTKEY("VAT Registration No.");
       Cont.SETRANGE("VAT Registration No.",VATRegNo);
       Cont.SETFILTER("No.",'<>%1',Number);
-      IF Cont.FIND('-') THEN BEGIN
+      IF Cont.FINDSET THEN BEGIN
         Check := FALSE;
         Finish := FALSE;
         REPEAT
-          IF Cont."No." <> Number THEN
-            IF t = '' THEN
-              t := Cont."No."
-            ELSE
-              IF STRLEN(t) + STRLEN(Cont."No.") + 5 <= MAXSTRLEN(t) THEN
-                t := t + ', ' + Cont."No."
-              ELSE BEGIN
-                t := t + '...';
-                Finish := TRUE;
-              END;
+          AppendString(t,Finish,Cont."No.");
         UNTIL (Cont.NEXT = 0) OR Finish;
       END;
       IF Check = FALSE THEN
-        MESSAGE(Text004,t);
+        MESSAGE(STRSUBSTNO(Text004,t));
     END;
 
     [External]
@@ -220,6 +188,22 @@
       ELSE
         Check := FALSE;
       EXIT(Check);
+    END;
+
+    LOCAL PROCEDURE AppendString@6(VAR String@1000 : Text;VAR Finish@1001 : Boolean;AppendText@1002 : Text);
+    BEGIN
+      CASE TRUE OF
+        Finish:
+          EXIT;
+        String = '':
+          String := AppendText;
+        STRLEN(String) + STRLEN(AppendText) + 5 <= 250:
+          String += ', ' + AppendText;
+        ELSE BEGIN
+          String += '...';
+          Finish := TRUE;
+        END;
+      END;
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,OPP10.00,FA;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -250,12 +250,6 @@
     { 11103;  ;Prem. Depr. Amount  ;Decimal       ;CaptionML=[DEU=Vorz.-Abschr.-Betrag;
                                                               ENU=Prem. Depr. Amount];
                                                    Editable=No }
-    { 5483220;;With Quantity       ;Boolean       ;CaptionML=[DEU=Bestandsführung;
-                                                              ENU=With Quantity];
-                                                   Description=FA }
-    { 5483221;;Inserted by FAT     ;Boolean       ;CaptionML=[DEU=Eingefügt durch Anlagenvorlage;
-                                                              ENU=Inserted by FA Template];
-                                                   Description=FA }
   }
   KEYS
   {
@@ -290,14 +284,11 @@
       NoSeriesMgt@1010 : Codeunit 396;
       DimMgt@1011 : Codeunit 408;
       UnexpctedSubclassErr@1006 : TextConst 'DEU=Diese Anlagensachgruppe gehört zu einer anderen Anlagenklasse.;ENU=This fixed asset subclass belongs to a different fixed asset class.';
-      RunAcquisitionWizardFromNotificationTok@1019 : TextConst '@@@={Locked};DEU=RunAcquisitionWizardFromNotification;ENU=RunAcquisitionWizardFromNotification';
       DontAskAgainActionTxt@1018 : TextConst 'DEU=Meldung nicht mehr anzeigen;ENU=Don''t ask again';
-      DontAskAgainFunctionTxt@1017 : TextConst '@@@={Locked};DEU=HideNotificationForCurrentUser;ENU=HideNotificationForCurrentUser';
       NotificationNameTxt@1016 : TextConst '@@@={Locked};DEU=Fixed Asset Acquisition Wizard;ENU=Fixed Asset Acquisition Wizard';
       NotificationDescriptionTxt@1015 : TextConst '@@@={Locked};DEU=Notify when ready to acquire the fixed asset.;ENU=Notify when ready to acquire the fixed asset.';
       ReadyToAcquireMsg@1014 : TextConst 'DEU=Sie können die Anlage nun erwerben.;ENU=You are ready to acquire the fixed asset.';
       AcquireActionTxt@1013 : TextConst 'DEU=Erwerben;ENU=Acquire';
-      FixedAssetNoTok@1012 : TextConst '@@@={Locked};DEU=FixedAssetNo;ENU=FixedAssetNo';
 
     [External]
     PROCEDURE AssistEdit@2(OldFA@1000 : Record 5600) : Boolean;
@@ -331,17 +322,18 @@
     PROCEDURE ShowAcquireWizardNotification@3();
     VAR
       NotificationLifecycleMgt@1002 : Codeunit 1511;
+      FixedAssetAcquisitionWizard@1001 : Codeunit 5550;
       FAAcquireWizardNotification@1000 : Notification;
     BEGIN
       IF IsNotificationEnabledForCurrentUser THEN BEGIN
         FAAcquireWizardNotification.ID(GetNotificationID);
         FAAcquireWizardNotification.MESSAGE(ReadyToAcquireMsg);
         FAAcquireWizardNotification.SCOPE(NOTIFICATIONSCOPE::LocalScope);
-        FAAcquireWizardNotification.ADDACTION(AcquireActionTxt,CODEUNIT::"Fixed Asset Acquisition Wizard",
-          RunAcquisitionWizardFromNotificationTok);
         FAAcquireWizardNotification.ADDACTION(
-          DontAskAgainActionTxt,CODEUNIT::"Fixed Asset Acquisition Wizard",DontAskAgainFunctionTxt);
-        FAAcquireWizardNotification.SETDATA(FixedAssetNoTok,"No.");
+          AcquireActionTxt,CODEUNIT::"Fixed Asset Acquisition Wizard",'RunAcquisitionWizardFromNotification');
+        FAAcquireWizardNotification.ADDACTION(
+          DontAskAgainActionTxt,CODEUNIT::"Fixed Asset Acquisition Wizard",'HideNotificationForCurrentUser');
+        FAAcquireWizardNotification.SETDATA(FixedAssetAcquisitionWizard.GetNotificationFANoDataItemID,"No.");
         NotificationLifecycleMgt.SendNotification(FAAcquireWizardNotification,RECORDID);
       END
     END;
@@ -381,16 +373,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      FA   01.01.17   Fixed Asset
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

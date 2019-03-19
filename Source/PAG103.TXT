@@ -4,7 +4,7 @@
   {
     Date=25.10.16;
     Time=12:00:00;
-    Version List=NAVW110.00,OPP10.00;
+    Version List=NAVW110.00;
   }
   PROPERTIES
   {
@@ -12,13 +12,6 @@
                ENU=Account Schedule Names];
     SourceTable=Table84;
     PageType=List;
-    OnOpenPage=BEGIN
-                 // gbedv TAX --------------------------------------------------- BEGIN
-                 IF OPPLicenseInfo.IsAnalysis THEN
-                   OPplusLicensed := TRUE;
-                 // gbedv TAX --------------------------------------------------- END
-               END;
-
     ActionList=ACTIONS
     {
       { 1900000004;0 ;ActionContainer;
@@ -42,14 +35,6 @@
                                  AccSchedule.RUN;
                                END;
                                 }
-      { 5157802 ;1   ;Action    ;
-                      Name=EditExtAccountSchedule;
-                      CaptionML=[DEU=Erw. Kontenschema bearbeiten;
-                                 ENU=Edit Ext. Account Schedule];
-                      Promoted=Yes;
-                      Visible=OPplusLicensed;
-                      Image=Edit;
-                      PromotedCategory=Process }
       { 7       ;1   ;Action    ;
                       Name=EditColumnLayoutSetup;
                       Ellipsis=Yes;
@@ -135,10 +120,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=Description }
 
-    { 5157882;2;Field     ;
-                SourceExpr="Assets/Liab. Calc. Type";
-                Visible=FALSE }
-
     { 9   ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt einen Spaltenlayoutnamen an, den Sie als Vorgabe für dieses Kontenschema verwenden möchten.;
                            ENU=Specifies a column layout name that you want to use as a default for this account schedule.];
@@ -167,22 +148,8 @@
   }
   CODE
   {
-    VAR
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicenseInfo@5157802 : Codeunit 5158000;
-      OPplusLicensed@5157804 : Boolean INDATASET;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      TAX  01.11.08   Balance and Taxes
-                      - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

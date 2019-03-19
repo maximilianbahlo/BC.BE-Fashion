@@ -17,17 +17,18 @@
     {
       { 1900000003;0 ;ActionContainer;
                       ActionContainerType=RelatedInformation }
-      { 31      ;1   ;Action    ;
+      { 30      ;1   ;ActionGroup;
+                      CaptionML=[DEU=&Zeile;
+                                 ENU=&Line];
+                      Image=Line }
+      { 31      ;2   ;Action    ;
                       ShortCutKey=Shift+F7;
                       CaptionML=[DEU=&Logistikbeleg anzeigen;
                                  ENU=Show &Whse. Document];
                       ToolTipML=[DEU=Zeigt den zugehörigen Logistikbeleg an.;
                                  ENU=View the related warehouse document.];
                       ApplicationArea=#Warehouse;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ViewOrder;
-                      PromotedCategory=Process;
                       OnAction=VAR
                                  WhseRcptHeader@1000 : Record 7316;
                                BEGIN
@@ -35,16 +36,13 @@
                                  PAGE.RUN(PAGE::"Warehouse Receipt",WhseRcptHeader);
                                END;
                                 }
-      { 55      ;1   ;Action    ;
+      { 55      ;2   ;Action    ;
                       CaptionML=[DEU=&Herkunftsbeleg anzeigen;
                                  ENU=&Show Source Document Line];
                       ToolTipML=[DEU="Herkunftsbelegzeile anzeigen, der dem Eingang zugeordnet ist. ";
                                  ENU="View the source document line that the receipts is related to. "];
                       ApplicationArea=#Warehouse;
-                      Promoted=Yes;
-                      PromotedIsBig=Yes;
                       Image=ViewDocumentLine;
-                      PromotedCategory=Process;
                       OnAction=VAR
                                  WMSMgt@1000 : Codeunit 7302;
                                BEGIN
@@ -220,11 +218,6 @@
   {
 
     BEGIN
-    {
-      Fashion
-
-      beterna Actions modifiziert (ohne übergreordnete Gruppe)
-    }
     END.
   }
 }

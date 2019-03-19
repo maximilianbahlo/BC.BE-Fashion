@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -852,7 +852,14 @@
                            ENU=Specifies if the invoice line is included when the invoice discount is calculated.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Allow Invoice Disc.";
-                Visible=FALSE }
+                Visible=FALSE;
+                OnValidate=BEGIN
+                             CurrPage.SAVERECORD;
+                             AmountWithDiscountAllowed := DocumentTotals.CalcTotalSalesAmountOnlyDiscountAllowed(Rec);
+                             InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
+                             ValidateInvoiceDiscountAmount;
+                           END;
+                            }
 
     { 90  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt den Gesamt-Rechnungsrabattbetrag an, der für die Zeile berechnet wurde.;
@@ -1296,7 +1303,7 @@
                 SourceExpr=InvoiceDiscountPct;
                 Editable=InvDiscAmountEditable;
                 OnValidate=BEGIN
-                             InvoiceDiscountAmount := ROUND(TotalSalesLine."Line Amount" * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
+                             InvoiceDiscountAmount := ROUND(AmountWithDiscountAllowed * InvoiceDiscountPct / 100,Currency."Amount Rounding Precision");
                              ValidateInvoiceDiscountAmount;
                            END;
                             }
@@ -1361,6 +1368,7 @@
       SalesCalcDiscountByType@1008 : Codeunit 56;
       DocumentTotals@1007 : Codeunit 57;
       VATAmount@1005 : Decimal;
+      AmountWithDiscountAllowed@1026 : Decimal;
       ShortcutDimCode@1003 : ARRAY [8] OF Code[20];
       Text001@1004 : TextConst 'DEU=Die Funktion zum Entfalten von Stücklisten kann nicht verwendet werden, da eine Vorauszahlung des Verkaufsauftrags fakturiert wurde.;ENU=You cannot use the Explode BOM function because a prepayment of the sales order has been invoiced.';
       DocumentLineTracking@1140000 : Page 5005399;
@@ -1666,6 +1674,7 @@
           CalcInvDisc;
 
       DocumentTotals.CalculateSalesTotals(TotalSalesLine,VATAmount,Rec);
+      AmountWithDiscountAllowed := DocumentTotals.CalcTotalSalesAmountOnlyDiscountAllowed(Rec);
       InvoiceDiscountAmount := TotalSalesLine."Inv. Discount Amount";
       InvoiceDiscountPct := SalesCalcDiscountByType.GetCustInvoiceDiscountPct(Rec);
     END;

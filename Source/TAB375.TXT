@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,11 +13,14 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line Code           ;Code20        ;CaptionML=[DEU=Zeilencode;
+    { 1   ;   ;Line Code           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilencode;
                                                               ENU=Line Code] }
-    { 2   ;   ;Column Code         ;Code20        ;CaptionML=[DEU=Spaltencode;
+    { 2   ;   ;Column Code         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spaltencode;
                                                               ENU=Column Code] }
-    { 3   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 3   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1 }
   }

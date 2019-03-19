@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVDACH11.00,FN10.00;
+    Version List=NAVDACH11.00;
   }
   PROPERTIES
   {
@@ -190,13 +190,7 @@
       PhysInvtOrderLine."Recorded without Order" := FALSE;
       IF (QtyExp <> 0) OR ZeroQty THEN BEGIN
         PhysInvtOrderLine.INSERT(TRUE);
-        //  Fashion...
-        // statt: PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
-        PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.",
-                            DATABASE::Location,PhysInvtOrderLine."Location Code",
-                            0,'');
-
-        // ...Fashion
+        PhysInvtOrderLine.CreateDim(DATABASE::Item,PhysInvtOrderLine."Item No.");
         IF CalcQtyExpected THEN
           PhysInvtOrderLine.CalcQtyAndTrackLinesExpected;
         PhysInvtOrderLine.MODIFY;

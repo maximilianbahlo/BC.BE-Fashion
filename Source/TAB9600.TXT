@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -42,7 +42,8 @@
   FIELDS
   {
     { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
-                                                              ENU=Code] }
+                                                              ENU=Code];
+                                                   NotBlank=Yes }
     { 2   ;   ;Description         ;Text80        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 3   ;   ;Target Namespace    ;Text250       ;CaptionML=[DEU=Ziel-Namespace;

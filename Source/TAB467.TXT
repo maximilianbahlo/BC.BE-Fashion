@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                                               UserMgt.LookupUserID("Initiated By User ID");
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Initiiert von Benutzer-ID;
                                                               ENU=Initiated By User ID] }
     { 7   ;   ;Response            ;Option        ;CaptionML=[DEU=Antwort;
@@ -44,11 +45,13 @@
                                                               UserMgt.LookupUserID("Last Modified By User ID");
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zuletzt geändert von Benutzer-ID;
                                                               ENU=Last Modified By User ID] }
     { 15  ;   ;Data ID             ;GUID          ;CaptionML=[DEU=Daten-ID;
                                                               ENU=Data ID] }
-    { 17  ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 17  ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
   }
   KEYS

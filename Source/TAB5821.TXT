@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW19.00,NAVDACH9.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,7 +14,8 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Item Filter         ;Code20        ;FieldClass=FlowFilter;
@@ -152,38 +153,53 @@
                                                    OptionCaptionML=[DEU=" ,Einkauf,Material,Kapazität,Kapazitätsgemeinkosten,Produktionsgemeinkosten,Fremdarbeitskosten";
                                                                     ENU=" ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead,Subcontracted"];
                                                    OptionString=[ ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead,Subcontracted] }
-    { 20  ;   ;Sales (LCY)         ;Integer       ;CaptionML=[DEU=Verkauf (MW);
+    { 20  ;   ;Sales (LCY)         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkauf (MW);
                                                               ENU=Sales (LCY)] }
-    { 21  ;   ;COGS (LCY)          ;Integer       ;CaptionML=[DEU=Verbrauch (MW);
+    { 21  ;   ;COGS (LCY)          ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verbrauch (MW);
                                                               ENU=COGS (LCY)] }
-    { 22  ;   ;Profit (LCY)        ;Integer       ;CaptionML=[DEU=DB (MW);
+    { 22  ;   ;Profit (LCY)        ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DB (MW);
                                                               ENU=Profit (LCY)] }
-    { 23  ;   ;Profit %            ;Integer       ;CaptionML=[DEU=DB %;
+    { 23  ;   ;Profit %            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DB %;
                                                               ENU=Profit %] }
-    { 24  ;   ;Inventoriable Costs ;Integer       ;CaptionML=[DEU=Lagerkosten;
+    { 24  ;   ;Inventoriable Costs ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerkosten;
                                                               ENU=Inventoriable Costs] }
-    { 25  ;   ;Direct Cost (LCY)   ;Integer       ;CaptionML=[DEU=Direkte Kosten (MW);
+    { 25  ;   ;Direct Cost (LCY)   ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Direkte Kosten (MW);
                                                               ENU=Direct Cost (LCY)] }
-    { 26  ;   ;Revaluation (LCY)   ;Integer       ;CaptionML=[DEU=Neubewertung (MW);
+    { 26  ;   ;Revaluation (LCY)   ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Neubewertung (MW);
                                                               ENU=Revaluation (LCY)] }
-    { 27  ;   ;Rounding (LCY)      ;Integer       ;CaptionML=[DEU=Rundung (MW);
+    { 27  ;   ;Rounding (LCY)      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rundung (MW);
                                                               ENU=Rounding (LCY)] }
-    { 28  ;   ;Indirect Cost (LCY) ;Integer       ;CaptionML=[DEU=Indirekte Kosten (MW);
+    { 28  ;   ;Indirect Cost (LCY) ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Indirekte Kosten (MW);
                                                               ENU=Indirect Cost (LCY)] }
-    { 29  ;   ;Variance (LCY)      ;Integer       ;CaptionML=[DEU=Abweichung (MW);
+    { 29  ;   ;Variance (LCY)      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abweichung (MW);
                                                               ENU=Variance (LCY)] }
-    { 30  ;   ;Inventoriable Costs, Total;Integer ;CaptionML=[DEU=Lagerkosten, Total;
+    { 30  ;   ;Inventoriable Costs, Total;Integer ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerkosten, Total;
                                                               ENU=Inventoriable Costs, Total] }
-    { 31  ;   ;Inventory (LCY)     ;Integer       ;CaptionML=[DEU=Lagerbestand (MW);
+    { 31  ;   ;Inventory (LCY)     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerbestand (MW);
                                                               ENU=Inventory (LCY)] }
-    { 34  ;   ;Non-Invtbl. Costs (LCY);Integer    ;CaptionML=[DEU=Lagerwertunabh. Kosten (MW);
+    { 34  ;   ;Non-Invtbl. Costs (LCY);Integer    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerwertunabh. Kosten (MW);
                                                               ENU=Non-Invtbl. Costs (LCY)] }
-    { 40  ;   ;Line Option         ;Option        ;CaptionML=[DEU=Zeilenoption;
+    { 40  ;   ;Line Option         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenoption;
                                                               ENU=Line Option];
                                                    OptionCaptionML=[DEU=DB-Berechnung,Einstandspreisermittlung,Artikel Zu-/Abschlag EK Einst.-Preisermittlung,Artikel Zu-/Abschlag VK Einst.-Preisermittlung,Periode,Lagerort;
                                                                     ENU=Profit Calculation,Cost Specification,Purch. Item Charge Spec.,Sales Item Charge Spec.,Period,Location];
                                                    OptionString=Profit Calculation,Cost Specification,Purch. Item Charge Spec.,Sales Item Charge Spec.,Period,Location }
-    { 41  ;   ;Column Option       ;Option        ;CaptionML=[DEU=Spaltenoption;
+    { 41  ;   ;Column Option       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spaltenoption;
                                                               ENU=Column Option];
                                                    OptionCaptionML=[DEU=DB-Berechnung,Einstandspreisermittlung,Artikel Zu-/Abschlag EK Einst.-Preisermittlung,Artikel Zu-/Abschlag VK Einst.-Preisermittlung,Periode,Lagerort;
                                                                     ENU=Profit Calculation,Cost Specification,Purch. Item Charge Spec.,Sales Item Charge Spec.,Period,Location];
@@ -480,11 +496,14 @@
                                                               ENU=Analysis - Budgeted Cost Amt.];
                                                    Editable=No;
                                                    AutoFormatType=1 }
-    { 11500;  ;Inv. Valuation Actual;Decimal      ;CaptionML=[DEU=Lagerbewertung tatsächlich;
+    { 11500;  ;Inv. Valuation Actual;Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerbewertung tatsächlich;
                                                               ENU=Inv. Valuation Actual] }
-    { 11501;  ;Inv. Valuation Exp. ;Decimal       ;CaptionML=[DEU=Lagerwert (erw.);
+    { 11501;  ;Inv. Valuation Exp. ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerwert (erw.);
                                                               ENU=Inv. Valuation Exp.] }
-    { 11502;  ;Inv. Posted to GL   ;Decimal       ;CaptionML=[DEU=In FB gebuchter Lagerbest.;
+    { 11502;  ;Inv. Posted to GL   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=In FB gebuchter Lagerbest.;
                                                               ENU=Inv. Posted to GL] }
   }
   KEYS

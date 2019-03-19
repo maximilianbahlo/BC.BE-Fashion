@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=04.02.18;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN11.00,WHS;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -79,7 +79,7 @@
         WhseActivLine.SETRANGE("Activity Type",WhseActivLine."Activity Type");
         WhseActivLine.SETRANGE("No.",WhseActivLine."No.");
         WhseActivLine.SETFILTER("Qty. to Handle (Base)",'<>0');
-        IF NOT WhseActivLine.FIND('-') THEN
+        IF WhseActivLine.ISEMPTY THEN
           ERROR(Text003);
         CheckWhseItemTrkgLine(WhseActivLine);
 
@@ -191,11 +191,7 @@
         END;
         IF NOT HideDialog THEN
           Window.CLOSE;
-
-        // Fashion WHS...
-        // COMMIT;
-        // ...Fashion WHS
-
+        COMMIT;
         CLEAR(WhseJnlRegisterLine);
       END;
     END;
@@ -204,9 +200,6 @@
     VAR
       WhseJnlLine@1001 : Record 7311;
       WMSMgt@1002 : Codeunit 7302;
-      "---FN WHS---"@5232650 : Integer;
-      Item_LT@5232651 : Record 27;
-      "-----FN WHS-----"@5232652 : Integer;
     BEGIN
       WITH WhseActivLine DO BEGIN
         WhseJnlLine.INIT;
@@ -274,19 +267,6 @@
         IF "Serial No." <> '' THEN
           TESTFIELD("Qty. per Unit of Measure",1);
         WhseJnlLine.SetTracking("Serial No.","Lot No.","Warranty Date","Expiration Date");
-
-        // Fashion WHS...
-        Item_LT.GET(WhseJnlLine."Item No.");
-
-        WhseJnlLine."Item No. 2" := "Item No. 2";
-        WhseJnlLine.Description := Description;
-        WhseJnlLine."Vendor Item No." := Item_LT."Vendor Item No.";
-        WhseJnlLine."Size Run" := "Size Run";
-        WhseJnlLine.Size := Size;
-        WhseJnlLine.Colour := Colour;
-        WhseJnlLine."Item Category Code" := Item_LT."Item Category Code";
-        // ...Fashion WHS
-
         WhseJnlRegisterLine.RUN(WhseJnlLine);
       END;
     END;
@@ -299,9 +279,6 @@
       TableNameTo@1004 : Option;
       RegisteredType@1005 : Option;
       RegisteredNo@1006 : Code[20];
-      "----WHS----"@5079200 : Integer;
-      WarehouseActivityRequest_LT@5079201 : Record 5407674;
-      RegistWhseActivityRequest_LT@5079202 : Record 5407675;
     BEGIN
       TableNameFrom := WhseCommentLine."Table Name"::"Whse. Activity Header";
       IF WhseActivHeader.Type = WhseActivHeader.Type::"Invt. Movement" THEN BEGIN
@@ -321,12 +298,6 @@
         RegisteredWhseActivHeader."No." := WhseActivHeader."Registering No.";
         RegisteredWhseActivHeader."Whse. Activity No." := WhseActivHeader."No.";
         RegisteredWhseActivHeader."Registering Date" := WORKDATE;
-
-        // Fashion WHS...
-        RegisteredWhseActivHeader."Registering Time" := TIME;
-        RegisteredWhseActivHeader."Registering by User" := USERID;
-        // ...Fashion WHS
-
         RegisteredWhseActivHeader."No. Series" := WhseActivHeader."Registering No. Series";
         RegisteredWhseActivHeader.INSERT;
 
@@ -349,21 +320,6 @@
           WhseCommentLine2."No." := RegisteredNo;
           WhseCommentLine2.INSERT;
         UNTIL WhseCommentLine.NEXT = 0;
-
-      // Fashion BEDAV FL 14.04.16...
-      WarehouseActivityRequest_LT.RESET;
-      WarehouseActivityRequest_LT.SETRANGE("Activity Type",WhseActivHeader.Type);
-      WarehouseActivityRequest_LT.SETRANGE("No.",WhseActivHeader."No.");
-      IF WarehouseActivityRequest_LT.FINDSET(FALSE,FALSE) THEN
-        REPEAT
-          RegistWhseActivityRequest_LT.INIT;
-          RegistWhseActivityRequest_LT.TRANSFERFIELDS(WarehouseActivityRequest_LT);
-          RegistWhseActivityRequest_LT."Activity Type" := WhseActivHeader.Type;
-          RegistWhseActivityRequest_LT."No." := WhseActivHeader."Registering No.";
-          RegistWhseActivityRequest_LT."Whse. Activity No." := WhseActivHeader."No.";
-          RegistWhseActivityRequest_LT.INSERT;
-        UNTIL WarehouseActivityRequest_LT.NEXT = 0;
-      // ...Fashion BEDAV FL 14.04.16
     END;
 
     LOCAL PROCEDURE CreateRegActivLine@6(WhseActivLine@1000 : Record 5767);
@@ -1753,11 +1709,6 @@
     END;
 
     BEGIN
-    {
-      Fashion WHS
-
-      BEDAV FL 14.04.16 Whse. Activity Reuests in reservierte Zeilen überführen
-    }
     END.
   }
 }

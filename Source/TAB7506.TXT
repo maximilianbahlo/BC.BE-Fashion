@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -27,6 +27,7 @@
                                                                 AdjustAttributeName(ItemAttribute);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Attribut;
                                                               ENU=Attribute] }
     { 2   ;   ;Value               ;Text250       ;OnValidate=VAR
@@ -40,9 +41,11 @@
                                                                         AdjustAttributeValue(ItemAttributeValue);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Wert;
                                                               ENU=Value] }
-    { 3   ;   ;ID                  ;GUID          ;CaptionML=[DEU=ID;
+    { 3   ;   ;ID                  ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=ID] }
   }
   KEYS

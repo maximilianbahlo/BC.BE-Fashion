@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,INS;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -18,9 +18,6 @@
     OnOpenPage=BEGIN
                  SetAccountsVisibility(
                    PmtToleranceVisible,PmtDiscountVisible,SalesInvDiscVisible,SalesLineDiscVisible,PurchInvDiscVisible,PurchLineDiscVisible);
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseInfo.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
     ActionList=ACTIONS
@@ -149,10 +146,6 @@
                            ENU=Specifies the number of the general ledger account to post purchase prepayment amounts to.];
                 ApplicationArea=#Prepayments;
                 SourceExpr="Sales Prepayments Account" }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Account";
-                Enabled=INSEnabled }
 
     { 27  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Nummer des Sachkontos an, auf das die Einkaufserlöse (GuV) für diese Kombination aus Geschäfts- und Produktbuchungsgruppe gebucht werden sollen.;
@@ -298,19 +291,8 @@
       SalesInvDiscVisible@1003 : Boolean;
       PurchLineDiscVisible@1002 : Boolean;
       PurchInvDiscVisible@1000 : Boolean;
-      "+++OPplus+++"@5157804 : Integer;
-      INSEnabled@5157802 : Boolean INDATASET;
-      OPPLicenseInfo@5157803 : Codeunit 5158000;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  24.11.16   OPplus Installments
-      -----------------------------------------------------
-    }
     END.
   }
 }

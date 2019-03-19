@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN9.02,FDOC,MDE,MDM;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -48,6 +48,7 @@
                                                             END;
 
                                                    ValidateTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID];
                                                    NotBlank=Yes }
@@ -86,6 +87,7 @@
                                                                 VALIDATE("Approver ID",UserSetup."User ID");
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmiger-ID;
                                                               ENU=Approver ID] }
     { 12  ;   ;Sales Amount Approval Limit;Integer;OnValidate=BEGIN
@@ -137,6 +139,7 @@
                                                                 VALIDATE(Substitute,UserSetup."User ID");
                                                             END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Stellvertreter;
                                                               ENU=Substitute] }
     { 17  ;   ;E-Mail              ;Text100       ;OnValidate=VAR
@@ -201,29 +204,6 @@
     { 5900;   ;Service Resp. Ctr. Filter;Code10   ;TableRelation="Responsibility Center";
                                                    CaptionML=[DEU=Serv.-Zuständigk.-Einh. Filter;
                                                               ENU=Service Resp. Ctr. Filter] }
-    { 5079202;;Photo Camera Path   ;Text250       ;CaptionML=[DEU=Foto Kamerapfad;
-                                                              ENU=Photo Camera Path];
-                                                   Description=FN }
-    { 5079203;;Finish Advice       ;Boolean       ;CaptionML=[DEU=Avis abschließen;
-                                                              ENU=Finish Advice];
-                                                   Description=FN }
-    { 5079204;;Start Item Correction;Boolean      ;CaptionML=[DEU=Artikelkorrektur starten;
-                                                              ENU=Start Item Correction];
-                                                   Description=FN }
-    { 5079205;;Hide Fashion Documents;Boolean     ;CaptionML=[DEU=Fashion Dokumente nicht anzeigen;
-                                                              ENU=Hide Fashion Documents];
-                                                   Description=FN FDOC }
-    { 5079206;;Whse. Pos. & Neg. Adj. allowed;Boolean;
-                                                   CaptionML=[DEU=Logistik Entnahme / Zugang über Scanforms erlaubt;
-                                                              ENU=Whse. Pos. & Neg. Adj. allowed];
-                                                   Description=FN MDE }
-    { 5157802;;Payment Release allowed;Boolean    ;CaptionML=[DEU=Zahlungsverkehr Freigabe erlaubt;
-                                                              ENU=Payment Approval allowed];
-                                                   Description=PMT }
-    { 5407620;;Use Master Data Setup;Boolean      ;Description=FN MDM }
-    { 5407621;;Allow Post Log. Correction;Boolean ;CaptionML=[DEU=Erlaube Buchung Korrekturbeleg;
-                                                              ENU=Allow Post Log. Correction];
-                                                   Description=FN BEDAV ASH 160314 }
   }
   KEYS
   {
@@ -326,30 +306,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.05.12   OPplus Payment
-                      - New Field
-      -----------------------------------------------------
-
-      Fashion FDOC,MDE,MDM
-
-      BEDAV DAN 15.04.2014 Anpassung für FDOC
-      BEDAV FL 09.02.15 Feld 5079206
-      BEDAV ASH 160314  Feld 5407621 (Erlaube Buchung Korrekturbeleg)
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      PMT  01.05.12   OPplus Payment
-                      - Field deleted
-      -----------------------------------------------------
-    }
     END.
   }
 }

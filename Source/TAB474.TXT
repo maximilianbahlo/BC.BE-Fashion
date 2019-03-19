@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN7.04,NOT;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -20,6 +20,7 @@
                                                               ENU=ID] }
     { 3   ;   ;User ID             ;Text65        ;TableRelation=User."User Name";
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 4   ;   ;Start Date/Time     ;DateTime      ;CaptionML=[DEU=Startdatum/-uhrzeit;
@@ -53,27 +54,14 @@
                                                               ENU=Error Message 3] }
     { 14  ;   ;Error Message 4     ;Text250       ;CaptionML=[DEU=Fehlermeldung 4;
                                                               ENU=Error Message 4] }
-    { 16  ;   ;Processed by User ID;Text65        ;CaptionML=[DEU=Verarbeitet von Benutzer-ID;
+    { 16  ;   ;Processed by User ID;Text65        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Verarbeitet von Benutzer-ID;
                                                               ENU=Processed by User ID] }
     { 17  ;   ;Job Queue Category Code;Code10     ;TableRelation="Job Queue Category";
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Aufgabenwarteschlange - Kategoriencode;
                                                               ENU=Job Queue Category Code] }
-    { 5079300;;Error Notification  ;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Fehlerbenachrichtigung;
-                                                              ENU=Error Notification];
-                                                   Description=FN NOT }
-    { 5079301;;Success Notification;Code10        ;TableRelation="Notification Use Setup".Code WHERE (Type of Use=CONST(Job Queue));
-                                                   CaptionML=[DEU=Erfolgsmeldung;
-                                                              ENU=Success Notification];
-                                                   Description=FN NOT }
-    { 5079302;;Error Notification sent;Boolean    ;CaptionML=[DEU=Fehlermeldung gesendet;
-                                                              ENU=Error Notification sent];
-                                                   Description=FN NOT }
-    { 5079303;;Success Notification sent;Boolean  ;CaptionML=[DEU=Erfolgsmeldung gesendet;
-                                                              ENU=Success Notification sent];
-                                                   Description=FN NOT }
   }
   KEYS
   {
@@ -159,9 +147,6 @@
     END;
 
     BEGIN
-    {
-      Fashion NOT (Benachrichtigung)
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -38,7 +38,8 @@
                                                               ENU=Assisted Setup Page ID] }
     { 17  ;   ;External Assisted Setup;Boolean    ;CaptionML=[DEU=Externes, unterstütztes Setup;
                                                               ENU=External Assisted Setup] }
-    { 18  ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 18  ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
   }
   KEYS

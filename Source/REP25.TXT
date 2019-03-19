@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -347,6 +347,8 @@
                   OnValidate=BEGIN
                                ValidateAccSchedName;
                                AccSchedNameHidden := '';
+                               SetBudgetFilterEnable;
+                               RequestOptionsPage.UPDATE(FALSE);
                              END;
 
                   OnLookup=BEGIN
@@ -613,9 +615,9 @@
                   MultiLine=Yes }
 
       { 10  ;3   ;Field     ;
-                  CaptionML=[DEU=Zeilennummer anzeigen;
+                  CaptionML=[DEU=Rubrikennr. Anzeigen;
                              ENU=Show Row No.];
-                  ToolTipML=[DEU=Gibt an, ob im Bericht Zeilennummern angezeigt werden.;
+                  ToolTipML=[DEU=Gibt an, ob im Bericht Rubrikennummern angezeigt werden.;
                              ENU=Specifies if the report shows row numbers.];
                   ApplicationArea=#Basic,#Suite;
                   SourceExpr=ShowRowNo;

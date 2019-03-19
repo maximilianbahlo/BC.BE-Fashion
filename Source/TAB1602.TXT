@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -37,7 +37,8 @@
     { 8   ;   ;ViewLink            ;BLOB          ;CaptionML=[DEU=ViewLink;
                                                               ENU=ViewLink];
                                                    Description=A link to view the object in a browser. }
-    { 10  ;   ;Owner               ;GUID          ;CaptionML=[DEU=Besitzer;
+    { 10  ;   ;Owner               ;GUID          ;DataClassification=EndUserPseudonymousIdentifiers;
+                                                   CaptionML=[DEU=Besitzer;
                                                               ENU=Owner];
                                                    Description=Owner of the Exchange object. }
     { 11  ;   ;Selected            ;Boolean       ;CaptionML=[DEU=Ausgewählt;

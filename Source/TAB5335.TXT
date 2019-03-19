@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -29,7 +29,8 @@
   FIELDS
   {
     { 1   ;   ;Name                ;Code20        ;CaptionML=[DEU=Name;
-                                                              ENU=Name] }
+                                                              ENU=Name];
+                                                   NotBlank=Yes }
     { 2   ;   ;Table ID            ;Integer       ;TableRelation="Table Metadata".ID;
                                                    CaptionML=[DEU=Tabellen-ID;
                                                               ENU=Table ID] }

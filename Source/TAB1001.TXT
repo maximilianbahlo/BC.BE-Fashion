@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -28,16 +28,8 @@
                Job.UpdateOverBudgetValue("Job No.",FALSE,"Schedule (Total Cost)");
              END;
 
-    OnModify=VAR
-               JobWIPEntry@1000 : Record 1004;
-             BEGIN
-               JobWIPEntry.SETRANGE("Job No.","Job No.");
-               IF NOT JobWIPEntry.ISEMPTY THEN
-                 ERROR(CannotModifyAssociatedEntriesErr,TABLECAPTION);
-
-               CALCFIELDS(
-                 "Schedule (Total Cost)",
-                 "Usage (Total Cost)");
+    OnModify=BEGIN
+               CALCFIELDS("Schedule (Total Cost)","Usage (Total Cost)");
                Job.UpdateOverBudgetValue("Job No.",TRUE,"Usage (Total Cost)");
                Job.UpdateOverBudgetValue("Job No.",FALSE,"Schedule (Total Cost)");
              END;
@@ -383,7 +375,6 @@
       CannotChangeAssociatedEntriesErr@1002 : TextConst '@@@="%1 = The field name you are trying to change; %2 = The job task table name.";DEU=%1'' kann nicht geändert werden, da mindestens ein Posten mit dieser ''%2'' verknüpft ist.;ENU=You cannot change %1 because one or more entries are associated with this %2.';
       Job@1003 : Record 167;
       DimMgt@1001 : Codeunit 408;
-      CannotModifyAssociatedEntriesErr@1005 : TextConst '@@@="%1=The job task table name.";DEU=''%1'' kann nicht geändert werden, da dem Projekt WIP-Projektposten zugeordnet sind.;ENU=The %1 cannot be modified because the job has associated job WIP entries.';
 
     [External]
     PROCEDURE CalcEACTotalCost@6() : Decimal;

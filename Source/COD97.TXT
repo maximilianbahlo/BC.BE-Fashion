@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -159,6 +159,7 @@
         PurchOrderHeader."No. Printed" := 0;
         PurchOrderHeader.Status := PurchOrderHeader.Status::Open;
         PurchOrderHeader."No." := '';
+        PurchOrderHeader.InitRecord;
 
         PurchOrderLine.LOCKTABLE;
         PurchOrderHeader.INSERT(TRUE);

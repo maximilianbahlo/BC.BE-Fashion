@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -69,6 +69,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 12  ;   ;Interaction Group Code;Code10      ;TableRelation="Interaction Group";
@@ -626,29 +627,27 @@
     PROCEDURE ResumeInteraction@11();
     VAR
       TempSegLine@1000 : TEMPORARY Record 5077;
-      Cont@1006 : Record 5050;
-      Salesperson@1005 : Record 13;
-      Campaign@1004 : Record 5071;
-      Task@1003 : Record 5080;
-      Opportunity@1002 : Record 5092;
     BEGIN
-      TempSegLine.DELETEALL;
-      TempSegLine.INIT;
+      TempSegLine.CopyFromInteractLogEntry(Rec);
       TempSegLine.VALIDATE(Date,WORKDATE);
-      CopyFromSegment(TempSegLine);
 
-      IF Task.GET(GETFILTER("To-do No.")) THEN
-        TempSegLine.SETRANGE("To-do No.",Task."No.");
-      IF Cont.GET(GETFILTER("Contact Company No.")) THEN
-        TempSegLine.SETRANGE("Contact Company No.",Cont."No.");
-      IF Cont.GET(GETFILTER("Contact No.")) THEN
-        TempSegLine.SETRANGE("Contact No.",Cont."No.");
-      IF Salesperson.GET(GETFILTER("Salesperson Code")) THEN
-        TempSegLine.SETRANGE("Salesperson Code",Salesperson.Code);
-      IF Campaign.GET(GETFILTER("Campaign No.")) THEN
-        TempSegLine.SETRANGE("Campaign No.",Campaign."No.");
-      IF Opportunity.GET(GETFILTER("Opportunity No.")) THEN
-        TempSegLine.SETRANGE("Opportunity No.",Opportunity."No.");
+      IF TempSegLine."To-do No." <> '' THEN
+        TempSegLine.SETRANGE("To-do No.",TempSegLine."To-do No.");
+
+      IF TempSegLine."Contact Company No." <> '' THEN
+        TempSegLine.SETRANGE("Contact Company No.",TempSegLine."Contact Company No.");
+
+      IF TempSegLine."Contact No." <> '' THEN
+        TempSegLine.SETRANGE("Contact No.",TempSegLine."Contact No.");
+
+      IF TempSegLine."Salesperson Code" <> '' THEN
+        TempSegLine.SETRANGE("Salesperson Code",TempSegLine."Salesperson Code");
+
+      IF TempSegLine."Campaign No." <> '' THEN
+        TempSegLine.SETRANGE("Campaign No.",TempSegLine."Campaign No.");
+
+      IF TempSegLine."Opportunity No." <> '' THEN
+        TempSegLine.SETRANGE("Opportunity No.",TempSegLine."Opportunity No.");
 
       TempSegLine.StartWizard;
     END;

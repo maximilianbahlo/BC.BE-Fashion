@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -67,18 +67,6 @@
                                                               ENU=G/L Costs Applied Account] }
     { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 21  ;   ;Used in Jobs        ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Job WHERE (Job Posting Group=FIELD(Code)));
-                                                   CaptionML=[DEU=In Projekten verwendet;
-                                                              ENU=Used in Jobs];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
-    { 22  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Job Ledger Entry" WHERE (Job Posting Group=FIELD(Code)));
-                                                   CaptionML=[DEU=In Posten verwendet;
-                                                              ENU=Used in Ledger Entries];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
   }
   KEYS
   {
@@ -94,9 +82,16 @@
       YouCannotDeleteErr@1000 : TextConst '@@@="%1 = Code";DEU=Sie können %1 nicht löschen.;ENU=You cannot delete %1.';
 
     LOCAL PROCEDURE CheckGroupUsage@15();
+    VAR
+      Job@1000 : Record 167;
+      JobLedgerEntry@1001 : Record 169;
     BEGIN
-      CALCFIELDS("Used in Jobs","Used in Ledger Entries");
-      IF ("Used in Jobs" > 0) OR ("Used in Ledger Entries" > 0) THEN
+      Job.SETRANGE("Job Posting Group",Code);
+      IF NOT Job.ISEMPTY THEN
+        ERROR(YouCannotDeleteErr,Code);
+
+      JobLedgerEntry.SETRANGE("Job Posting Group",Code);
+      IF NOT JobLedgerEntry.ISEMPTY THEN
         ERROR(YouCannotDeleteErr,Code);
     END;
 

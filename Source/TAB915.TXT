@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,26 +13,35 @@
   }
   FIELDS
   {
-    { 1   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 1   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=,Verkauf,Gesamtverkauf,Montage,Gesamtmontage;
                                                                     ENU=,Sale,Total Sale,Assembly,Total Assembly];
                                                    OptionString=,Sale,Total Sale,Assembly,Total Assembly }
-    { 2   ;   ;Order No.           ;Code20        ;CaptionML=[DEU=Auftragsnr.;
+    { 2   ;   ;Order No.           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Auftragsnr.;
                                                               ENU=Order No.] }
-    { 3   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+    { 3   ;   ;Item No.            ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 4   ;   ;Parent Item No.     ;Code20        ;CaptionML=[DEU=Nr. übergeordneter Artikel;
+    { 4   ;   ;Parent Item No.     ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr. übergeordneter Artikel;
                                                               ENU=Parent Item No.] }
-    { 5   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+    { 5   ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
                                                               ENU=Quantity] }
-    { 6   ;   ;Sales Cost          ;Decimal       ;CaptionML=[DEU=Verkauf - Einstandspreis;
+    { 6   ;   ;Sales Cost          ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkauf - Einstandspreis;
                                                               ENU=Sales Cost] }
-    { 7   ;   ;Sales Amount        ;Decimal       ;CaptionML=[DEU=Verkaufsbetrag;
+    { 7   ;   ;Sales Amount        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verkaufsbetrag;
                                                               ENU=Sales Amount] }
-    { 8   ;   ;Profit %            ;Decimal       ;CaptionML=[DEU=DB %;
+    { 8   ;   ;Profit %            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=DB %;
                                                               ENU=Profit %] }
-    { 9   ;   ;Parent Description  ;Text50        ;CaptionML=[DEU=Übergeord. Element - Beschreibung;
+    { 9   ;   ;Parent Description  ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übergeord. Element - Beschreibung;
                                                               ENU=Parent Description] }
   }
   KEYS

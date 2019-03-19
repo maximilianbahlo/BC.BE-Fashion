@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -108,9 +108,9 @@
 
     { 30  ;2   ;Field     ;
                 Name=NoSeries;
-                CaptionML=[DEU=No. Series;
+                CaptionML=[DEU=Nummernserie;
                            ENU=No. Series];
-                ToolTipML=[DEU=Specifies the code for the number series that will be used to assign numbers to items.;
+                ToolTipML=[DEU=Gibt den Code der Nummernserie an, die zum Zuweisen von Nummern zu Artikeln verwendet wird.;
                            ENU=Specifies the code for the number series that will be used to assign numbers to items.];
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr=NoSeries;

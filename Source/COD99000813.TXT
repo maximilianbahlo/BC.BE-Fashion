@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -844,7 +844,7 @@
       IF PrintOrder THEN BEGIN
         TransHeader2 := TransHeader;
         TransHeader2.SETRECFILTER;
-        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::Inv1,TransHeader2,FALSE,'');
+        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::Inv1,TransHeader2,FALSE,0);
       END;
     END;
 
@@ -867,7 +867,8 @@
           CODEUNIT.RUN(CODEUNIT::"Purch.-Calc.Discount",PurchLine);
         END;
         PurchHeader2.SETRECFILTER;
-        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::"P.Order",PurchHeader2,FALSE,'');
+        ReportSelection.PrintWithGUIYesNoWithCheckVendor(
+          ReportSelection.Usage::"P.Order",PurchHeader2,FALSE,PurchHeader2.FIELDNO("Buy-from Vendor No."));
       END;
     END;
 
@@ -880,7 +881,7 @@
       IF PrintOrder AND (AsmHeader."Item No." <> '') THEN BEGIN
         AsmHeader2 := AsmHeader;
         AsmHeader2.SETRECFILTER;
-        ReportSelections.PrintWithGUIYesNoWithCheck(ReportSelections.Usage::"Asm. Order",AsmHeader2,FALSE,'');
+        ReportSelections.PrintWithGUIYesNoWithCheck(ReportSelections.Usage::"Asm. Order",AsmHeader2,FALSE,0);
       END;
     END;
 
@@ -892,7 +893,7 @@
       IF PrintOrder AND (ProdOrder."No." <> '') THEN BEGIN
         ProdOrder2 := ProdOrder;
         ProdOrder2.SETRECFILTER;
-        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::"Prod. Order",ProdOrder2,FALSE,'');
+        ReportSelection.PrintWithGUIYesNoWithCheck(ReportSelection.Usage::"Prod. Order",ProdOrder2,FALSE,0);
       END;
     END;
 

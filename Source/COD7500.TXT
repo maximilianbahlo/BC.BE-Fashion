@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -241,6 +241,11 @@
 
     [External]
     PROCEDURE DeleteItemAttributeValueMapping@29(Item@1002 : Record 27;VAR TempItemAttributeValueToRemove@1000 : TEMPORARY Record 7501);
+    BEGIN
+      DeleteItemAttributeValueMappingWithTriggerOption(Item,TempItemAttributeValueToRemove,TRUE);
+    END;
+
+    LOCAL PROCEDURE DeleteItemAttributeValueMappingWithTriggerOption@18(Item@1002 : Record 27;VAR TempItemAttributeValueToRemove@1000 : TEMPORARY Record 7501;RunTrigger@1004 : Boolean);
     VAR
       ItemAttributeValueMapping@1001 : Record 7505;
       ItemAttributeValuesToRemoveTxt@1003 : Text;
@@ -255,7 +260,7 @@
             ItemAttributeValuesToRemoveTxt := FORMAT(TempItemAttributeValueToRemove."Attribute ID");
         UNTIL TempItemAttributeValueToRemove.NEXT = 0;
         ItemAttributeValueMapping.SETFILTER("Item Attribute ID",ItemAttributeValuesToRemoveTxt);
-        ItemAttributeValueMapping.DELETEALL(TRUE);
+        ItemAttributeValueMapping.DELETEALL(RunTrigger);
       END;
     END;
 
@@ -298,11 +303,13 @@
     VAR
       Item@1003 : Record 27;
       ItemCategory@1004 : Record 5722;
+      ItemAttributeValueMapping@1001 : Record 7505;
+      ItemAttributeValue@1005 : Record 7501;
     BEGIN
       Item.SETRANGE("Item Category Code",CategoryCode);
       IF Item.FINDSET THEN
         REPEAT
-          DeleteItemAttributeValueMapping(Item,TempItemAttributeValueToRemove);
+          DeleteItemAttributeValueMappingWithTriggerOption(Item,TempItemAttributeValueToRemove,FALSE);
         UNTIL Item.NEXT = 0;
 
       ItemCategory.SETRANGE("Parent Category",CategoryCode);
@@ -310,6 +317,15 @@
         REPEAT
           DeleteCategoryItemsAttributeValueMapping(TempItemAttributeValueToRemove,ItemCategory.Code);
         UNTIL ItemCategory.NEXT = 0;
+
+      IF TempItemAttributeValueToRemove.FINDSET THEN
+        REPEAT
+          ItemAttributeValueMapping.SETRANGE("Item Attribute ID",TempItemAttributeValueToRemove."Attribute ID");
+          ItemAttributeValueMapping.SETRANGE("Item Attribute Value ID",TempItemAttributeValueToRemove.ID);
+          IF ItemAttributeValueMapping.ISEMPTY THEN
+            IF ItemAttributeValue.GET(TempItemAttributeValueToRemove."Attribute ID",TempItemAttributeValueToRemove.ID) THEN
+              ItemAttributeValue.DELETE;
+        UNTIL TempItemAttributeValueToRemove.NEXT = 0;
     END;
 
     [External]

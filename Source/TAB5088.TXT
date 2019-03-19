@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -77,7 +77,7 @@
                                                    OptionCaptionML=[DEU=Frage,Antwort;
                                                                     ENU=Question,Answer];
                                                    OptionString=Question,Answer }
-    { 4   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 4   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    NotBlank=Yes }
     { 5   ;   ;Multiple Answers    ;Boolean       ;OnValidate=BEGIN
@@ -290,7 +290,7 @@
                                                    OptionCaptionML=[DEU=MinMax,ABC,Benutzerdefiniert;
                                                                     ENU=HighLow,ABC,Custom];
                                                    OptionString=HighLow,ABC,Custom }
-    { 9504;   ;Answer Description  ;Text50        ;CaptionML=[DEU=Antwortbeschreibung;
+    { 9504;   ;Answer Description  ;Text250       ;CaptionML=[DEU=Antwortbeschreibung;
                                                               ENU=Answer Description] }
     { 9505;   ;Wizard From Value   ;Decimal       ;OnValidate=BEGIN
                                                                 IF "From Value" <> 0 THEN
@@ -393,7 +393,7 @@
     END;
 
     [External]
-    PROCEDURE Question@4() : Text[50];
+    PROCEDURE Question@4() : Text[250];
     BEGIN
       ProfileQuestnLine.RESET;
       ProfileQuestnLine.SETRANGE("Profile Questionnaire Code","Profile Questionnaire Code");
@@ -616,7 +616,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CreateAnswer@15(AnswerDescription@1000 : Text[50]);
+    LOCAL PROCEDURE CreateAnswer@15(AnswerDescription@1000 : Text[250]);
     BEGIN
       TempProfileQuestionnaireLine.INIT;
       TempProfileQuestionnaireLine."Line No." := (TempProfileQuestionnaireLine.COUNT + 1) * 10000;
@@ -663,7 +663,7 @@
     END;
 
     [External]
-    PROCEDURE GetProfileLineAnswerDesc@18() : Text[100];
+    PROCEDURE GetProfileLineAnswerDesc@18() : Text[250];
     BEGIN
       TempProfileQuestionnaireLine.SETFILTER("Line No.",'%1..',"Wizard From Line No.");
       TempProfileQuestionnaireLine.FIND('-');

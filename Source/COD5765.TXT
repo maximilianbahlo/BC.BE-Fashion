@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.15;
+    Date=15.09.15;
     Time=12:00:00;
-    Version List=NAVW19.00,FN8.02;
+    Version List=NAVW19.00;
   }
   PROPERTIES
   {
@@ -27,33 +27,14 @@
     LOCAL PROCEDURE Code@1();
     VAR
       Invoice@1000 : Boolean;
-      CreateInvoice_L@5079200 : Boolean;
-      WhsePostShipShipInvoic_LC@5079201 : Codeunit 5764;
-      Text002_L@5079202 : TextConst 'DEU=&Liefern,,Liefern und &Rechnung errichten;ENU=&Ship,,Ship and &Create Invoice';
-      Text003_L@5079203 : TextConst 'DEU=&Liefern,,;ENU=&Ship,,';
     BEGIN
       WITH WhseShipLine DO BEGIN
         IF FIND THEN BEGIN
-
-          // Fashion...
-          CASE TRUE OF
-            WhsePostShipShipInvoic_LC.IfCombineShipment_FN(WhseShipLine) :  Selection := STRMENU(Text003_L,1);
-            WhsePostShipShipInvoic_LC.IfTransferCustomer_FN(WhseShipLine) : Selection := STRMENU(Text003_L,1);
-            WhseShipLine."Source Type" = DATABASE::"Transfer Line" : Selection := STRMENU(Text003_L,1); //BEDAV TK 09.07.2015
-            ELSE                                                            Selection := STRMENU(Text002_L,3);
-          END;
-
+          Selection := STRMENU(Text000,2);
           IF Selection = 0 THEN
             EXIT;
-          CreateInvoice_L := Selection IN [3];
-          // statt:
-          // Selection := STRMENU(Text000,2);
-          // IF Selection = 0 THEN
-            // EXIT;
-          // ...Fashion
           Invoice := (Selection = 2);
         END;
-        WhsePostShipment.SetCreateInvoice_FN(CreateInvoice_L);   // Fashion
 
         WhsePostShipment.SetPostingSettings(Invoice);
         WhsePostShipment.SetPrint(TRUE);
@@ -64,9 +45,6 @@
     END;
 
     BEGIN
-    {
-      BEDAV TK 09.07.2015 Warenausgang aus Umlagerungsauftrag bucht keine Rechnung
-    }
     END.
   }
 }

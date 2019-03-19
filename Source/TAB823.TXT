@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,11 +14,14 @@
   FIELDS
   {
     { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=ID;
                                                               ENU=ID] }
-    { 2   ;   ;Name                ;Text250       ;CaptionML=[DEU=Name;
+    { 2   ;   ;Name                ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 3   ;   ;Value               ;Text250       ;CaptionML=[DEU=Wert;
+    { 3   ;   ;Value               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert;
                                                               ENU=Value] }
   }
   KEYS

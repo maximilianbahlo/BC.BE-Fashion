@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -2308,7 +2308,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!PmtDiscRcd2.Value)</Value>
+                                  <Value>=Sum(Fields!PmtDiscRcd.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!PmtDiscRcd_Control47Format.Value</Format>
@@ -2337,7 +2337,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!AmountLCY2.Value) - Last(Fields!PmtDiscRcd2.Value)</Value>
+                                  <Value>=Last(Fields!AmountLCY2.Value) - Sum(Fields!PmtDiscRcd.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Format>=Fields!ActualAmount_Control48Format.Value</Format>
@@ -2575,7 +2575,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!PmtDiscRcd3.Value)</Value>
+                                  <Value>=Sum(Fields!PmtDiscRcd.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2604,7 +2604,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!AmountLCY3.Value) - Last(Fields!PmtDiscRcd3.Value)</Value>
+                                  <Value>=Last(Fields!AmountLCY3.Value) - Sum(Fields!PmtDiscRcd.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2764,7 +2764,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!PmtDiscRcd4.Value)</Value>
+                                  <Value>=Sum(Fields!PmtDiscRcd.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
@@ -2794,7 +2794,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>=Last(Fields!AmountLCY4.Value) - Last(Fields!PmtDiscRcd4.Value)</Value>
+                                  <Value>=Last(Fields!AmountLCY4.Value) - Sum(Fields!PmtDiscRcd.Value)</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <FontWeight>Bold</FontWeight>

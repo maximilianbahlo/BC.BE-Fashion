@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -339,6 +339,66 @@
               ItemJnlLine."Journal Batch Name",0,ItemJnlLine."Line No.",
               ItemJnlLine."Qty. per Unit of Measure",OldReservEntry,TransferQty);
 
+        UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
+    END;
+
+    PROCEDURE TransferWhseShipmentToItemJnlLine@8(VAR TransLine@1000 : Record 5741;VAR ItemJnlLine@1001 : Record 83;VAR WhseShptHeader@1010 : Record 7320;TransferQty@1002 : Decimal);
+    VAR
+      OldReservEntry@1004 : Record 337;
+      WhseShptLine@1009 : Record 7321;
+      WarehouseEntry@1003 : Record 7312;
+      ItemTrackingMgt@1005 : Codeunit 6500;
+      WhseSNRequired@1006 : Boolean;
+      WhseLNRequired@1007 : Boolean;
+      QtyToHandleBase@1011 : Decimal;
+    BEGIN
+      IF TransferQty = 0 THEN
+        EXIT;
+      IF NOT FindReservEntry(TransLine,OldReservEntry,0) THEN
+        EXIT;
+
+      ItemJnlLine.TESTFIELD("Location Code",TransLine."Transfer-from Code");
+      ItemJnlLine.TESTFIELD("Item No.",TransLine."Item No.");
+      ItemJnlLine.TESTFIELD("Variant Code",TransLine."Variant Code");
+
+      WhseShptLine.GetWhseShptLine(
+        WhseShptHeader."No.",DATABASE::"Transfer Line",0,TransLine."Document No.",TransLine."Line No.");
+
+      OldReservEntry.Lock;
+      IF ReservEngineMgt.InitRecordSet(OldReservEntry) THEN
+        REPEAT
+          OldReservEntry.TestItemFields(TransLine."Item No.",TransLine."Variant Code",TransLine."Transfer-from Code");
+          ItemTrackingMgt.CheckWhseItemTrkgSetup(TransLine."Item No.",WhseSNRequired,WhseLNRequired,FALSE);
+
+          WarehouseEntry.SetSourceFilter(
+            OldReservEntry."Source Type",OldReservEntry."Source Subtype",
+            OldReservEntry."Source ID",OldReservEntry."Source Ref. No.",FALSE);
+          WarehouseEntry.SETRANGE("Whse. Document Type",WarehouseEntry."Whse. Document Type"::Shipment);
+          WarehouseEntry.SETRANGE("Whse. Document No.",WhseShptLine."No.");
+          WarehouseEntry.SETRANGE("Whse. Document Line No.",WhseShptLine."Line No.");
+          WarehouseEntry.SETRANGE("Bin Code",WhseShptHeader."Bin Code");
+          IF WhseSNRequired THEN
+            WarehouseEntry.SETRANGE("Serial No.",OldReservEntry."Serial No.");
+          IF WhseLNRequired THEN
+            WarehouseEntry.SETRANGE("Lot No.",OldReservEntry."Lot No.");
+          WarehouseEntry.CALCSUMS("Qty. (Base)");
+          QtyToHandleBase := -WarehouseEntry."Qty. (Base)";
+          IF ABS(QtyToHandleBase) > ABS(OldReservEntry."Qty. to Handle (Base)") THEN
+            QtyToHandleBase := OldReservEntry."Qty. to Handle (Base)";
+
+          IF QtyToHandleBase < 0 THEN BEGIN
+            OldReservEntry."New Serial No." := OldReservEntry."Serial No.";
+            OldReservEntry."New Lot No." := OldReservEntry."Lot No.";
+            OldReservEntry."Qty. to Handle (Base)" := QtyToHandleBase;
+            OldReservEntry."Qty. to Invoice (Base)" := QtyToHandleBase;
+
+            TransferQty :=
+              CreateReservEntry.TransferReservEntry(
+                DATABASE::"Item Journal Line",
+                ItemJnlLine."Entry Type",ItemJnlLine."Journal Template Name",
+                ItemJnlLine."Journal Batch Name",0,ItemJnlLine."Line No.",
+                ItemJnlLine."Qty. per Unit of Measure",OldReservEntry,TransferQty);
+          END;
         UNTIL (ReservEngineMgt.NEXTRecord(OldReservEntry) = 0) OR (TransferQty = 0);
     END;
 

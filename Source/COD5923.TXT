@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -179,7 +179,7 @@
       ServMgtSetup.TESTFIELD("Service Order Nos.");
     END;
 
-    LOCAL PROCEDURE GetNoSeriesCode@20() : Code[10];
+    LOCAL PROCEDURE GetNoSeriesCode@20() : Code[20];
     BEGIN
       EXIT(ServMgtSetup."Service Order Nos.");
     END;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -40,20 +40,26 @@
   }
   FIELDS
   {
-    { 1   ;   ;Data Exchange Def Code;Code20      ;CaptionML=[DEU=Datenaustausch-Definitionscode;
+    { 1   ;   ;Data Exchange Def Code;Code20      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datenaustausch-Definitionscode;
                                                               ENU=Data Exchange Def Code] }
-    { 2   ;   ;Data Exchange Line Def Code;Code20 ;CaptionML=[DEU=Datenaustausch-Zeilendefinitionscode;
+    { 2   ;   ;Data Exchange Line Def Code;Code20 ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datenaustausch-Zeilendefinitionscode;
                                                               ENU=Data Exchange Line Def Code] }
-    { 3   ;   ;Table ID            ;Integer       ;CaptionML=[DEU=Tabellen-ID;
+    { 3   ;   ;Table ID            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tabellen-ID;
                                                               ENU=Table ID] }
-    { 4   ;   ;Column No.          ;Integer       ;CaptionML=[DEU=Spaltennr.;
+    { 4   ;   ;Column No.          ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spaltennr.;
                                                               ENU=Column No.] }
-    { 5   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 5   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Feld,Tabelle;
                                                                     ENU=Field,Table];
                                                    OptionString=Field,Table }
-    { 10  ;   ;Field ID            ;Integer       ;CaptionML=[DEU=Feld-ID;
+    { 10  ;   ;Field ID            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feld-ID;
                                                               ENU=Field ID] }
     { 11  ;   ;Default Value       ;Text250       ;OnValidate=VAR
                                                                 DataExchFieldMapping@1000 : Record 1225;
@@ -64,6 +70,7 @@
                                                                 DataExchFieldMapping.MODIFY(TRUE);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Standardwert;
                                                               ENU=Default Value] }
     { 13  ;   ;Source              ;Text250       ;OnValidate=VAR
@@ -87,12 +94,15 @@
                                                                 END;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Herkunft;
                                                               ENU=Source] }
-    { 20  ;   ;Caption             ;Text250       ;CaptionML=[DEU=Caption;
+    { 20  ;   ;Caption             ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Caption;
                                                               ENU=Caption];
                                                    Editable=No }
-    { 22  ;   ;Depth               ;Integer       ;CaptionML=[DEU=Tiefe;
+    { 22  ;   ;Depth               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tiefe;
                                                               ENU=Depth] }
     { 23  ;   ;Transformation Rule ;Code20        ;TableRelation="Transformation Rule";
                                                    OnValidate=VAR
@@ -104,6 +114,7 @@
                                                                 DataExchFieldMapping.MODIFY(TRUE);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Transformationsregel;
                                                               ENU=Transformation Rule] }
   }

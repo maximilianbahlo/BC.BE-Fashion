@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -40,7 +40,8 @@
     { 10  ;   ;Incoming Entry No.  ;Integer       ;TableRelation="Incoming Document";
                                                    CaptionML=[DEU=Eingehende lfd. Nr.;
                                                               ENU=Incoming Entry No.] }
-    { 11  ;   ;Related Record      ;RecordID      ;CaptionML=[DEU=Verknüpfter Datensatz;
+    { 11  ;   ;Related Record      ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verknüpfter Datensatz;
                                                               ENU=Related Record] }
   }
   KEYS

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,14 +13,17 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Language Code       ;Code10        ;TableRelation=Language.Code;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code];
                                                    NotBlank=Yes }
-    { 3   ;   ;Caption             ;Text250       ;CaptionML=[DEU=Caption;
+    { 3   ;   ;Caption             ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Caption;
                                                               ENU=Caption] }
     { 4   ;   ;Language Name       ;Text50        ;FieldClass=FlowField;
                                                    CalcFormula=Lookup(Language.Name WHERE (Code=FIELD(Language Code)));

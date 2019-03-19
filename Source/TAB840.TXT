@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -68,7 +68,8 @@
                                                               ENU=Consider Discount] }
     { 6   ;   ;Creation Date       ;Date          ;CaptionML=[DEU=Erstellungsdatum;
                                                               ENU=Creation Date] }
-    { 7   ;   ;Created By          ;Code50        ;CaptionML=[DEU=Erstellt von;
+    { 7   ;   ;Created By          ;Code50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By] }
     { 8   ;   ;Manual Payments To  ;Date          ;CaptionML=[DEU=Manuelle Zahlungen bis;
                                                               ENU=Manual Payments To] }

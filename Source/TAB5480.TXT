@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -17,16 +17,21 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code20        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
-    { 2   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+    { 8000;   ;Id                  ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 8005;   ;Last Modified DateTime;DateTime    ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+    { 8005;   ;Last Modified DateTime;DateTime    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified DateTime] }
-    { 9600;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 9600;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Typ;
                                                               ENU=Type];
                                                    OptionCaptionML=[@@@={Locked};
                                                                     DEU=Sales Tax,VAT;

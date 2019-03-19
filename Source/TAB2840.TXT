@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,44 +13,60 @@
   }
   FIELDS
   {
-    { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
+    { 1   ;   ;Primary Key         ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;Currency Symbol     ;Text10        ;CaptionML=[DEU=Währungssymbol;
+    { 2   ;   ;Currency Symbol     ;Text10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungssymbol;
                                                               ENU=Currency Symbol] }
-    { 3   ;   ;Paypal Email Address;Text250       ;CaptionML=[DEU=Paypal-E-Mail-Adresse;
+    { 3   ;   ;Paypal Email Address;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Paypal-E-Mail-Adresse;
                                                               ENU=Paypal Email Address] }
-    { 4   ;   ;Country/Region Code ;Code10        ;CaptionML=[DEU=Länder-/Regionscode;
+    { 4   ;   ;Country/Region Code ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Länder-/Regionscode;
                                                               ENU=Country/Region Code] }
-    { 5   ;   ;Language Locale ID  ;Integer       ;CaptionML=[DEU=ID für Sprache/Gebietsschema;
+    { 5   ;   ;Language Locale ID  ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID für Sprache/Gebietsschema;
                                                               ENU=Language Locale ID] }
-    { 6   ;   ;Language Code       ;Text50        ;CaptionML=[DEU=Sprachcode;
+    { 6   ;   ;Language Code       ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code] }
-    { 7   ;   ;Language Display Name;Text80       ;CaptionML=[DEU=Anzeigename der Sprache;
+    { 7   ;   ;Language Display Name;Text80       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anzeigename der Sprache;
                                                               ENU=Language Display Name] }
-    { 50  ;   ;Default Tax ID      ;GUID          ;CaptionML=[DEU=ID für Standardsteuernummer;
+    { 50  ;   ;Default Tax ID      ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID für Standardsteuernummer;
                                                               ENU=Default Tax ID];
                                                    Editable=No }
-    { 51  ;   ;Defauilt Tax Description;Text50    ;CaptionML=[DEU=Beschreibung für Standardsteuer;
+    { 51  ;   ;Defauilt Tax Description;Text50    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung für Standardsteuer;
                                                               ENU=Defauilt Tax Description];
                                                    Editable=No }
-    { 52  ;   ;Default Payment Terms ID;GUID      ;CaptionML=[DEU=ID für Standardzahlungsbedingungen;
+    { 52  ;   ;Default Payment Terms ID;GUID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID für Standardzahlungsbedingungen;
                                                               ENU=Default Payment Terms ID];
                                                    Editable=No }
-    { 53  ;   ;Def. Pmt. Term Description;Text50  ;CaptionML=[DEU=Beschreibung für Standardzahlungsbedingungen;
+    { 53  ;   ;Def. Pmt. Term Description;Text50  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung für Standardzahlungsbedingungen;
                                                               ENU=Def. Pmt. Term Description];
                                                    Editable=No }
-    { 54  ;   ;Default Payment Method ID;GUID     ;CaptionML=[DEU=ID für Standardzahlungsmethode;
+    { 54  ;   ;Default Payment Method ID;GUID     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID für Standardzahlungsmethode;
                                                               ENU=Default Payment Method ID];
                                                    Editable=No }
-    { 55  ;   ;Def. Pmt. Method Description;Text50;CaptionML=[DEU=Beschreibung für Standardzahlungsmethode;
+    { 55  ;   ;Def. Pmt. Method Description;Text50;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung für Standardzahlungsmethode;
                                                               ENU=Def. Pmt. Method Description];
                                                    Editable=No }
-    { 56  ;   ;Amount Rounding Precision;Decimal  ;CaptionML=[DEU=Betragsrundungspräzision;
+    { 56  ;   ;Amount Rounding Precision;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betragsrundungspräzision;
                                                               ENU=Amount Rounding Precision];
                                                    Editable=No }
-    { 60  ;   ;EnableSync          ;Boolean       ;CaptionML=[DEU=EnableSync;
+    { 60  ;   ;EnableSync          ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EnableSync;
                                                               ENU=EnableSync] }
-    { 61  ;   ;EnableSyncCoupons   ;Boolean       ;CaptionML=[DEU=EnableSyncCoupons;
+    { 61  ;   ;EnableSyncCoupons   ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EnableSyncCoupons;
                                                               ENU=EnableSyncCoupons] }
   }
   KEYS

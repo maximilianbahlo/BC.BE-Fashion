@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -44,6 +44,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmiger-ID;
                                                               ENU=Approver ID] }
     { 9   ;   ;Status              ;Option        ;CaptionML=[DEU=Status;
@@ -95,7 +96,8 @@
     { 20  ;   ;Available Credit Limit (LCY);Decimal;
                                                    CaptionML=[DEU=Verfügbares Kreditlimit (MW);
                                                               ENU=Available Credit Limit (LCY)] }
-    { 22  ;   ;Posted Record ID    ;RecordID      ;CaptionML=[DEU=ID des gebuchten Datensatzes;
+    { 22  ;   ;Posted Record ID    ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID des gebuchten Datensatzes;
                                                               ENU=Posted Record ID] }
     { 23  ;   ;Delegation Date Formula;DateFormula;CaptionML=[DEU=Datumsformel Delegierung;
                                                               ENU=Delegation Date Formula] }

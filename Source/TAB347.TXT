@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,9 +13,11 @@
   }
   FIELDS
   {
-    { 1   ;   ;Closing Date        ;Date          ;CaptionML=[DEU=Ultimodatum;
+    { 1   ;   ;Closing Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ultimodatum;
                                                               ENU=Closing Date] }
     { 2   ;   ;G/L Account No.     ;Code20        ;TableRelation="G/L Account";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sachkontonr.;
                                                               ENU=G/L Account No.] }
   }

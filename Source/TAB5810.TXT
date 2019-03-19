@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,15 +13,20 @@
   }
   FIELDS
   {
-    { 1   ;   ;Item Ledger Entry No.;Integer      ;CaptionML=[DEU=Artikelposten Lfd. Nr.;
+    { 1   ;   ;Item Ledger Entry No.;Integer      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelposten Lfd. Nr.;
                                                               ENU=Item Ledger Entry No.] }
-    { 2   ;   ;Adjusted Cost       ;Decimal       ;CaptionML=[DEU=Lagerwert reguliert;
+    { 2   ;   ;Adjusted Cost       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerwert reguliert;
                                                               ENU=Adjusted Cost] }
-    { 3   ;   ;Adjusted Cost (ACY) ;Decimal       ;CaptionML=[DEU=Lagerwert reguliert (BW);
+    { 3   ;   ;Adjusted Cost (ACY) ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerwert reguliert (BW);
                                                               ENU=Adjusted Cost (ACY)] }
-    { 4   ;   ;Completely Invoiced ;Boolean       ;CaptionML=[DEU=Komplett fakturiert;
+    { 4   ;   ;Completely Invoiced ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Komplett fakturiert;
                                                               ENU=Completely Invoiced] }
-    { 5   ;   ;No. of Hits         ;Integer       ;CaptionML=[DEU=Trefferanzahl;
+    { 5   ;   ;No. of Hits         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Trefferanzahl;
                                                               ENU=No. of Hits] }
   }
   KEYS

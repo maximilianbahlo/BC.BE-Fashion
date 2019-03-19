@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,56 +13,73 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
     { 2   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 3   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 6   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 6   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
     { 8   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
     { 11  ;   ;Item Ledger Entry No.;Integer      ;TableRelation="Item Ledger Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelposten Lfd. Nr.;
                                                               ENU=Item Ledger Entry No.] }
-    { 13  ;   ;Item Ledger Entry Quantity;Decimal ;CaptionML=[DEU=Artikelpostenmenge;
+    { 13  ;   ;Item Ledger Entry Quantity;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelpostenmenge;
                                                               ENU=Item Ledger Entry Quantity];
                                                    DecimalPlaces=0:5 }
-    { 43  ;   ;Cost Amount (Actual);Decimal       ;CaptionML=[DEU=Einstandsbetrag (tatsächl.);
+    { 43  ;   ;Cost Amount (Actual);Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstandsbetrag (tatsächl.);
                                                               ENU=Cost Amount (Actual)];
                                                    AutoFormatType=1 }
-    { 68  ;   ;Cost Amount (Actual) (ACY);Decimal ;CaptionML=[DEU=Einst.-Betrag (tatsächl.) (BW);
+    { 68  ;   ;Cost Amount (Actual) (ACY);Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einst.-Betrag (tatsächl.) (BW);
                                                               ENU=Cost Amount (Actual) (ACY)];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
-    { 98  ;   ;Expected Cost       ;Boolean       ;CaptionML=[DEU=Soll-Kosten;
+    { 98  ;   ;Expected Cost       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Soll-Kosten;
                                                               ENU=Expected Cost] }
-    { 100 ;   ;Valued By Average Cost;Boolean     ;CaptionML=[DEU=Bew. z. Einst.-Pr. (durchschn.);
+    { 100 ;   ;Valued By Average Cost;Boolean     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bew. z. Einst.-Pr. (durchschn.);
                                                               ENU=Valued By Average Cost] }
-    { 104 ;   ;Valuation Date      ;Date          ;CaptionML=[DEU=Bewertungsdatum;
+    { 104 ;   ;Valuation Date      ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bewertungsdatum;
                                                               ENU=Valuation Date] }
-    { 105 ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+    { 105 ;   ;Entry Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];
                                                    OptionCaptionML=[DEU=EK-Preis,Neubewertung,Rundung,Indirekte Kosten,Abweichung;
                                                                     ENU=Direct Cost,Revaluation,Rounding,Indirect Cost,Variance];
                                                    OptionString=Direct Cost,Revaluation,Rounding,Indirect Cost,Variance }
-    { 106 ;   ;Variance Type       ;Option        ;CaptionML=[DEU=Abweichungsart;
+    { 106 ;   ;Variance Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Abweichungsart;
                                                               ENU=Variance Type];
                                                    OptionCaptionML=[DEU=" ,Einkauf,Material,Kapazität,Kapazitätsgemeinkosten,Produktionsgemeinkosten,Fremdarbeitskosten";
                                                                     ENU=" ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead,Subcontracted"];
                                                    OptionString=[ ,Purchase,Material,Capacity,Capacity Overhead,Manufacturing Overhead,Subcontracted] }
-    { 151 ;   ;Cost Amount (Expected);Decimal     ;CaptionML=[DEU=Einstandsbetrag (erwartet);
+    { 151 ;   ;Cost Amount (Expected);Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstandsbetrag (erwartet);
                                                               ENU=Cost Amount (Expected)];
                                                    AutoFormatType=1 }
     { 156 ;   ;Cost Amount (Expected) (ACY);Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einstandsbetrag (erw.) (BW);
                                                               ENU=Cost Amount (Expected) (ACY)];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr=GetCurrencyCode }
     { 5402;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -97,9 +97,7 @@
                                   FormatDocumentFields(Header);
 
                                   IF NOT CurrReport.PREVIEW AND ArchiveDocument THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,FALSE
-                                      ,FALSE  // Fashion
-                                      );
+                                    ArchiveManagement.StoreSalesDocument(Header,FALSE);
 
                                   TotalSubTotal := 0;
                                   TotalInvDiscAmount := 0;
@@ -472,8 +470,6 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  PostedShipmentDate := 0D;
-
                                   IF Type = Type::"G/L Account" THEN
                                     "No." := '';
 
@@ -556,7 +552,7 @@
                SourceExpr=FIELDCAPTION("No.") }
 
     { 167 ;2   ;Column  ;ShipmentDate_Line   ;
-               SourceExpr=FORMAT(PostedShipmentDate) }
+               SourceExpr=FORMAT("Shipment Date") }
 
     { 69  ;2   ;Column  ;ShipmentDate_Lbl    ;
                SourceExpr=PostedShipmentDateLbl }
@@ -914,9 +910,9 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnOpenPage=BEGIN
-                   ArchiveDocument := SalesSetup."Archive Quotes and Orders";
-                 END;
+      OnInit=BEGIN
+               ArchiveDocument := SalesSetup."Archive Quotes and Orders";
+             END;
 
     }
     CONTROLS
@@ -971,7 +967,7 @@
       ShiptoAddrLbl@1085 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       ShptMethodDescLbl@1086 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       SubtotalLbl@1087 : TextConst 'DEU=Zw.summe;ENU=Subtotal';
-      TotalLbl@1088 : TextConst 'DEU=Gesamt;ENU=Total';
+      TotalLbl@1088 : TextConst 'DEU=Gesamtbetrag;ENU=Total';
       VATAmtSpecificationLbl@1037 : TextConst 'DEU=MwSt.-Betrag - Spezifikation;ENU=VAT Amount Specification';
       VATAmtLbl@1091 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
       VATAmountLCYLbl@1027 : TextConst 'DEU=MwSt.-Betrag (MW);ENU=VAT Amount (LCY)';
@@ -994,7 +990,6 @@
       VATClause@1026 : Record 560;
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1058 : Codeunit 368;
-      PostedShipmentDate@1044 : Date;
       WorkDescriptionLine@1001 : Text;
       CustAddr@1021 : ARRAY [8] OF Text[50];
       ChecksPayableText@1103 : Text;

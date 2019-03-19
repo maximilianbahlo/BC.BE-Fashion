@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,11 +13,14 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;No. of Days in Period;Integer      ;CaptionML=[DEU=Anz. Tage i.d. Periode;
+    { 2   ;   ;No. of Days in Period;Integer      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anz. Tage i.d. Periode;
                                                               ENU=No. of Days in Period] }
-    { 3   ;   ;Period Depreciation %;Decimal      ;CaptionML=[DEU=Periodische AfA i. %;
+    { 3   ;   ;Period Depreciation %;Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Periodische AfA i. %;
                                                               ENU=Period Depreciation %];
                                                    DecimalPlaces=1:1 }
   }

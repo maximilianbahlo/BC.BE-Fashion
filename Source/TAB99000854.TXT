@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,26 +13,35 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 1   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 2   ;   ;Priority            ;Integer       ;CaptionML=[DEU=Priorität;
+    { 2   ;   ;Priority            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Priorität;
                                                               ENU=Priority] }
-    { 3   ;   ;Demand Line No.     ;Integer       ;CaptionML=[DEU=Bedarfszeilennr.;
+    { 3   ;   ;Demand Line No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bedarfszeilennr.;
                                                               ENU=Demand Line No.] }
-    { 4   ;   ;Sequence No.        ;Integer       ;CaptionML=[DEU=Reihenfolge;
+    { 4   ;   ;Sequence No.        ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Reihenfolge;
                                                               ENU=Sequence No.] }
-    { 21  ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+    { 21  ;   ;Source Type         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type] }
-    { 23  ;   ;Source ID           ;Code20        ;CaptionML=[DEU=Herkunfts-ID;
+    { 23  ;   ;Source ID           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunfts-ID;
                                                               ENU=Source ID] }
-    { 72  ;   ;Quantity Tracked    ;Decimal       ;CaptionML=[DEU=Verfolgte Menge;
+    { 72  ;   ;Quantity Tracked    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verfolgte Menge;
                                                               ENU=Quantity Tracked] }
-    { 73  ;   ;Surplus Type        ;Option        ;CaptionML=[DEU=Überschussart;
+    { 73  ;   ;Surplus Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Überschussart;
                                                               ENU=Surplus Type];
                                                    OptionCaptionML=[DEU=Kein,Planung,Rahmenauftrag,Sicherheitsbestand,Minimalbestand,Maximalbestand,Feste Bestellmenge,Max. Auftrag,Min. Auftrag,Losgrößenrundungsfaktor,Toleranzmenge,Planungsflexibilität,Undefiniert,Notfallbestellung;
                                                                     ENU=None,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder];
                                                    OptionString=None,Forecast,BlanketOrder,SafetyStock,ReorderPoint,MaxInventory,FixedOrderQty,MaxOrder,MinOrder,OrderMultiple,DampenerQty,PlanningFlexibility,Undefined,EmergencyOrder }
-    { 75  ;   ;Warning Level       ;Option        ;CaptionML=[DEU=Warnstufe;
+    { 75  ;   ;Warning Level       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Warnstufe;
                                                               ENU=Warning Level];
                                                    OptionCaptionML=[DEU=,Notfall,Ausnahme,Achtung;
                                                                     ENU=,Emergency,Exception,Attention];

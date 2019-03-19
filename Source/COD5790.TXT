@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -16,6 +16,7 @@
   {
     VAR
       ChangedSalesLine@1001 : Record 37;
+      ChangedAssemblyLine@1002 : Record 901;
       OldRecordExists@1000 : Boolean;
       ReqShipDate@1006 : Date;
 
@@ -411,6 +412,11 @@
       ChangedSalesLine := SalesLine;
     END;
 
+    PROCEDURE SetChangedAsmLine@20(AssemblyLine@1000 : Record 901);
+    BEGIN
+      ChangedAssemblyLine := AssemblyLine;
+    END;
+
     LOCAL PROCEDURE CalcReqShipDate@10(SalesLine@1000 : Record 37) : Date;
     BEGIN
       IF SalesLine."Requested Delivery Date" = 0D THEN
@@ -583,8 +589,10 @@
       WITH AsmLine DO
         IF FindLinesWithItemToPlan(Item,"Document Type"::Order) THEN
           REPEAT
-            CALCFIELDS("Reserved Qty. (Base)");
-            UpdateGrossRequirement(AvailabilityAtDate,"Due Date","Remaining Quantity (Base)" - "Reserved Qty. (Base)");
+            IF NOT IsAsmLineChanged(AsmLine) THEN BEGIN
+              CALCFIELDS("Reserved Qty. (Base)");
+              UpdateGrossRequirement(AvailabilityAtDate,"Due Date","Remaining Quantity (Base)" - "Reserved Qty. (Base)");
+            END;
           UNTIL NEXT = 0;
     END;
 
@@ -593,6 +601,14 @@
       EXIT((ChangedSalesLine."Document Type" = SalesLine."Document Type") AND
         (ChangedSalesLine."Document No." = SalesLine."Document No.") AND
         (ChangedSalesLine."Line No." = SalesLine."Line No."));
+    END;
+
+    LOCAL PROCEDURE IsAsmLineChanged@36(AssemblyLine@1000 : Record 901) : Boolean;
+    BEGIN
+      EXIT(
+        (ChangedAssemblyLine."Document Type" = AssemblyLine."Document Type") AND
+        (ChangedAssemblyLine."Document No." = AssemblyLine."Document No.") AND
+        (ChangedAssemblyLine."Line No." = AssemblyLine."Line No."));
     END;
 
     [Integration(TRUE)]

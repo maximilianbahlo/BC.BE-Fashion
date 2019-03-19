@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDE11.00;
+    Version List=NAVW111.00.00.20783,NAVDE11.00.00.20783;
   }
   PROPERTIES
   {
@@ -210,11 +210,7 @@
         NoOfGrTotal := NoOfGrTotal + 1;
 
         InternalReferenceNo := INCSTR(InternalReferenceNo);
-        SETRANGE("Country/Region Code","Country/Region Code");
-        SETRANGE("Bill-to/Pay-to No.","Bill-to/Pay-to No.");
-        MODIFYALL("Internal Ref. No.",InternalReferenceNo);
-        SETRANGE("Country/Region Code");
-        SETRANGE("Bill-to/Pay-to No.");
+        ModifyVATEntryInternalRefNo("Country/Region Code","Bill-to/Pay-to No.",InternalReferenceNo);
 
         IF HasItem THEN
           WriteLineToFile(-TotalValueofItemSupplies,'L');
@@ -251,6 +247,15 @@
           DELCHR(FORMAT(ROUND(ExportAmount,1)),'=','.,') + ',' +
           DLS);
       END;
+    END;
+
+    LOCAL PROCEDURE ModifyVATEntryInternalRefNo@7(CountryRegionCode@1001 : Code[10];BillToPayToNo@1002 : Code[20];InternalRefNo@1003 : Text[30]);
+    VAR
+      VATEntry@1000 : Record 254;
+    BEGIN
+      VATEntry.SETRANGE("Country/Region Code",CountryRegionCode);
+      VATEntry.SETRANGE("Bill-to/Pay-to No.",BillToPayToNo);
+      VATEntry.MODIFYALL("Internal Ref. No.",InternalRefNo);
     END;
 
     BEGIN

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,FN7.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -40,7 +40,7 @@
 
                                   IF NOT CurrReport.PREVIEW THEN BEGIN
                                     IF ArchiveDocument THEN
-                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction,FALSE);  // Fashion: last Parameter "FALSE" added
+                                      ArchiveManagement.StoreSalesDocument("Sales Header",LogInteraction);
 
                                     IF LogInteraction THEN BEGIN
                                       CALCFIELDS("No. of Archived Versions");
@@ -916,10 +916,10 @@
       SaveValues=Yes;
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
+               ArchiveDocument := SalesSetup."Archiving Blanket Sales Order";
              END;
 
       OnOpenPage=BEGIN
-                   ArchiveDocument := SalesSetup."Archiving Blanket Sales Order";
                    InitLogInteraction;
                    LogInteractionEnable := LogInteraction;
                  END;

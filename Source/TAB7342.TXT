@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -43,6 +43,7 @@
                                                               ENU=Location Code];
                                                    NotBlank=Yes }
     { 4   ;   ;Assigned User ID    ;Code50        ;TableRelation="Warehouse Employee" WHERE (Location Code=FIELD(Location Code));
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zugewiesene Benutzer-ID;
                                                               ENU=Assigned User ID] }
     { 5   ;   ;Assignment Date     ;Date          ;CaptionML=[DEU=Zuweisungsdatum;
@@ -128,7 +129,7 @@
       InvtSetup@1003 : Record 313;
       NoSeriesMgt@1002 : Codeunit 396;
 
-    LOCAL PROCEDURE GetNoSeriesCode@7() : Code[10];
+    LOCAL PROCEDURE GetNoSeriesCode@7() : Code[20];
     BEGIN
       InvtSetup.GET;
       EXIT(InvtSetup."Posted Invt. Pick Nos.");

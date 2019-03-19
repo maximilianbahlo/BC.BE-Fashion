@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -45,10 +45,12 @@
   FIELDS
   {
     { 1   ;   ;User Group Code     ;Code20        ;TableRelation="User Group";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzergruppencode;
                                                               ENU=User Group Code];
                                                    NotBlank=Yes }
     { 2   ;   ;User Security ID    ;GUID          ;TableRelation=User;
+                                                   DataClassification=EndUserPseudonymousIdentifiers;
                                                    CaptionML=[DEU=Benutzersicherheitskennung;
                                                               ENU=User Security ID];
                                                    NotBlank=Yes }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,23 +13,30 @@
   }
   FIELDS
   {
-    { 4   ;   ;Quantity (Base)     ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+    { 4   ;   ;Quantity (Base)     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge (Basis);
                                                               ENU=Quantity (Base)];
                                                    DecimalPlaces=0:5 }
-    { 10  ;   ;Source Type         ;Integer       ;CaptionML=[DEU=Herkunftsart;
+    { 10  ;   ;Source Type         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type] }
-    { 11  ;   ;Source Subtype      ;Option        ;CaptionML=[DEU=Herkunftsunterart;
+    { 11  ;   ;Source Subtype      ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsunterart;
                                                               ENU=Source Subtype];
                                                    OptionCaptionML=[DEU=0,1,2,3,4,5,6,7,8,9,10;
                                                                     ENU=0,1,2,3,4,5,6,7,8,9,10];
                                                    OptionString=0,1,2,3,4,5,6,7,8,9,10 }
-    { 12  ;   ;Source ID           ;Code20        ;CaptionML=[DEU=Herkunfts-ID;
+    { 12  ;   ;Source ID           ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunfts-ID;
                                                               ENU=Source ID] }
-    { 13  ;   ;Source Batch Name   ;Code10        ;CaptionML=[DEU=Herkunftsbuch.-Blattname;
+    { 13  ;   ;Source Batch Name   ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsbuch.-Blattname;
                                                               ENU=Source Batch Name] }
-    { 14  ;   ;Source Prod. Order Line;Integer    ;CaptionML=[DEU=Herkunfts-FA-Zeile;
+    { 14  ;   ;Source Prod. Order Line;Integer    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunfts-FA-Zeile;
                                                               ENU=Source Prod. Order Line] }
-    { 15  ;   ;Source Ref. No.     ;Integer       ;CaptionML=[DEU=Herkunftsref.-Nr.;
+    { 15  ;   ;Source Ref. No.     ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsref.-Nr.;
                                                               ENU=Source Ref. No.] }
   }
   KEYS

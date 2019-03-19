@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,17 +13,23 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 1   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 2   ;   ;Description         ;Text250       ;CaptionML=[DEU=Beschreibung;
+    { 2   ;   ;Description         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 3   ;   ;Balance             ;Decimal       ;CaptionML=[DEU=Bilanz;
+    { 3   ;   ;Balance             ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bilanz;
                                                               ENU=Balance] }
-    { 4   ;   ;Date Filter         ;Date          ;CaptionML=[DEU=Datumsfilter;
+    { 4   ;   ;Date Filter         ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datumsfilter;
                                                               ENU=Date Filter] }
-    { 6   ;   ;Line Type           ;Text30        ;CaptionML=[DEU=Zeilenart;
+    { 6   ;   ;Line Type           ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilenart;
                                                               ENU=Line Type] }
-    { 7   ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+    { 7   ;   ;Indentation         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation] }
   }
   KEYS

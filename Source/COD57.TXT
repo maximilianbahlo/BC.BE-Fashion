@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -16,8 +16,8 @@
   {
     VAR
       TotalVATLbl@1002 : TextConst 'DEU=MwSt. gesamt;ENU=Total VAT';
-      TotalAmountInclVatLbl@1001 : TextConst 'DEU=Total inkl. MwSt.;ENU=Total Incl. VAT';
-      TotalAmountExclVATLbl@1000 : TextConst 'DEU=Total ohne MwSt.;ENU=Total Excl. VAT';
+      TotalAmountInclVatLbl@1001 : TextConst 'DEU=Gesamtbetrag inkl. MwSt.;ENU=Total Incl. VAT';
+      TotalAmountExclVATLbl@1000 : TextConst 'DEU=Gesamtbetrag ohne MwSt.;ENU=Total Excl. VAT';
       InvoiceDiscountAmountLbl@1004 : TextConst 'DEU=Rechnungsrab.-Betrag;ENU=Invoice Discount Amount';
       RefreshMsgTxt@1005 : TextConst 'DEU=Summen oder Rabatte sind möglicherweise nicht auf dem aktuellen Stand. Klicken Sie zum Aktualisieren auf den Link.;ENU=Totals or discounts may not be up-to-date. Choose the link to update.';
       PreviousTotalSalesHeader@1006 : Record 36;
@@ -51,6 +51,34 @@
       IF SalesCrMemoHeader.GET(SalesCrMemoLine."Document No.") THEN BEGIN
         SalesCrMemoHeader.CALCFIELDS(Amount,"Amount Including VAT","Invoice Discount Amount");
         VATAmount := SalesCrMemoHeader."Amount Including VAT" - SalesCrMemoHeader.Amount;
+      END;
+    END;
+
+    [External]
+    PROCEDURE CalcTotalPurchAmountOnlyDiscountAllowed@33(PurchLine@1000 : Record 39) : Decimal;
+    VAR
+      TotalPurchLine@1001 : Record 39;
+    BEGIN
+      WITH TotalPurchLine DO BEGIN
+        SETRANGE("Document Type",PurchLine."Document Type");
+        SETRANGE("Document No.",PurchLine."Document No.");
+        SETRANGE("Allow Invoice Disc.",TRUE);
+        CALCSUMS("Line Amount");
+        EXIT("Line Amount");
+      END;
+    END;
+
+    [External]
+    PROCEDURE CalcTotalSalesAmountOnlyDiscountAllowed@30(SalesLine@1000 : Record 37) : Decimal;
+    VAR
+      TotalSalesLine@1001 : Record 37;
+    BEGIN
+      WITH TotalSalesLine DO BEGIN
+        SETRANGE("Document Type",SalesLine."Document Type");
+        SETRANGE("Document No.",SalesLine."Document No.");
+        SETRANGE("Allow Invoice Disc.",TRUE);
+        CALCSUMS("Line Amount");
+        EXIT("Line Amount");
       END;
     END;
 
@@ -101,12 +129,8 @@
 
       TotalControlsUpdateStyle(RefreshMessageEnabled,ControlStyle,RefreshMessageText);
 
-      IF RefreshMessageEnabled THEN BEGIN
-        TotalsSalesLine.Amount := 0;
-        TotalsSalesLine."Amount Including VAT" := 0;
-        VATAmount := 0;
-        CLEAR(PreviousTotalSalesHeader);
-      END;
+      IF RefreshMessageEnabled THEN
+        ClearSalesAmounts(TotalsSalesLine,VATAmount);
     END;
 
     LOCAL PROCEDURE SalesUpdateTotals@31(VAR SalesHeader@1000 : Record 36;CurrentSalesLine@1005 : Record 37;VAR TotalsSalesLine@1004 : Record 37;VAR VATAmount@1006 : Decimal) : Boolean;
@@ -181,6 +205,8 @@
     VAR
       PurchCalcDiscByType@1006 : Codeunit 66;
     BEGIN
+      ClearPurchaseAmounts(TotalsPurchaseLine,VATAmount);
+
       IF CurrentPurchaseLine."Document No." = '' THEN
         EXIT;
 
@@ -194,12 +220,8 @@
         (NOT RefreshMessageEnabled);
       TotalControlsUpdateStyle(RefreshMessageEnabled,ControlStyle,RefreshMessageText);
 
-      IF RefreshMessageEnabled THEN BEGIN
-        TotalsPurchaseLine.Amount := 0;
-        TotalsPurchaseLine."Amount Including VAT" := 0;
-        VATAmount := 0;
-        CLEAR(PreviousTotalPurchaseHeader);
-      END;
+      IF RefreshMessageEnabled THEN
+        ClearPurchaseAmounts(TotalsPurchaseLine,VATAmount);
     END;
 
     LOCAL PROCEDURE PurchaseUpdateTotals@24(VAR PurchaseHeader@1000 : Record 38;CurrentPurchaseLine@1005 : Record 39;VAR TotalsPurchaseLine@1004 : Record 39;VAR VATAmount@1006 : Decimal) : Boolean;
@@ -229,6 +251,7 @@
       VATAmountText@1006 : Text[30];
     BEGIN
       CLEAR(TempTotalPurchaseLine);
+
       IF PurchaseHeader.GET(TempCurrentPurchaseLine."Document Type",TempCurrentPurchaseLine."Document No.") THEN BEGIN
         PurchPost.GetPurchLines(PurchaseHeader,TempPurchaseLine,0);
         CLEAR(PurchPost);
@@ -287,6 +310,22 @@
         PurchCrMemoHdr.CALCFIELDS(Amount,"Amount Including VAT","Invoice Discount Amount");
         VATAmount := PurchCrMemoHdr."Amount Including VAT" - PurchCrMemoHdr.Amount;
       END;
+    END;
+
+    LOCAL PROCEDURE ClearSalesAmounts@19(VAR TotalsSalesLine@1000 : Record 37;VAR VATAmount@1001 : Decimal);
+    BEGIN
+      TotalsSalesLine.Amount := 0;
+      TotalsSalesLine."Amount Including VAT" := 0;
+      VATAmount := 0;
+      CLEAR(PreviousTotalSalesHeader);
+    END;
+
+    LOCAL PROCEDURE ClearPurchaseAmounts@29(VAR TotalsPurchaseLine@1000 : Record 39;VAR VATAmount@1001 : Decimal);
+    BEGIN
+      TotalsPurchaseLine.Amount := 0;
+      TotalsPurchaseLine."Amount Including VAT" := 0;
+      VATAmount := 0;
+      CLEAR(PreviousTotalPurchaseHeader);
     END;
 
     LOCAL PROCEDURE TotalControlsUpdateStyle@20(RefreshMessageEnabled@1000 : Boolean;VAR ControlStyle@1001 : Text;VAR RefreshMessageText@1002 : Text);

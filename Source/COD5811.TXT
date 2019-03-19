@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -58,7 +58,7 @@
       ValueEntry@1001 : Record 5802;
       PostValueEntryToGL@1006 : Record 5811;
       OldItemNo@1004 : Code[20];
-      LastUpdateTime@1005 : Time;
+      LastUpdateDateTime@1005 : DateTime;
       RecordNo@1002 : Integer;
       NoOfRecords@1003 : Integer;
     BEGIN
@@ -67,7 +67,7 @@
         Text005);
 
       ValueEntry.LOCKTABLE;
-      LastUpdateTime := TIME;
+      LastUpdateDateTime := CURRENTDATETIME;
 
       IF PostValueEntryToGL.FINDSET THEN
         REPEAT
@@ -88,9 +88,9 @@
               OldItemNo := "Item No.";
             END;
 
-            IF TIME - LastUpdateTime >= 1000 THEN BEGIN
+            IF CURRENTDATETIME - LastUpdateDateTime >= 1000 THEN BEGIN
               Window.UPDATE(2,ROUND(RecordNo / NoOfRecords * 10000,1));
-              LastUpdateTime := TIME;
+              LastUpdateDateTime := CURRENTDATETIME;
             END;
 
             IF (Quantity <> "Invoiced Quantity") AND (Quantity <> 0) THEN

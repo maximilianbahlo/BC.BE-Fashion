@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -24,7 +24,8 @@
                                                               ENU=Old Value] }
     { 5   ;   ;New Value           ;Text250       ;CaptionML=[DEU=Neuer Wert;
                                                               ENU=New Value] }
-    { 6   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 6   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
     { 7   ;   ;Workflow Step Instance ID;GUID     ;CaptionML=[DEU=ID der Workflowschritt-Instanz;
                                                               ENU=Workflow Step Instance ID] }

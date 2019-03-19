@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -125,7 +125,7 @@
 
                                                    CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 5   ;   ;Answer              ;Text50        ;FieldClass=FlowField;
+    { 5   ;   ;Answer              ;Text250       ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Profile Questionnaire Line".Description WHERE (Profile Questionnaire Code=FIELD(Profile Questionnaire Code),
                                                                                                                       Line No.=FIELD(Line No.)));
                                                    CaptionML=[DEU=Antwort;
@@ -179,7 +179,7 @@
       UpdateContactClassification@1007 : Report 5199;
 
     [External]
-    PROCEDURE Question@1() : Text[50];
+    PROCEDURE Question@1() : Text[250];
     VAR
       ProfileQuestnLine@1000 : Record 5088;
     BEGIN

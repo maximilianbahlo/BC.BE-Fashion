@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,24 +13,32 @@
   }
   FIELDS
   {
-    { 1   ;   ;Ledger Entry No.    ;Integer       ;CaptionML=[DEU=Postennr.;
+    { 1   ;   ;Ledger Entry No.    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postennr.;
                                                               ENU=Ledger Entry No.] }
-    { 2   ;   ;Source No.          ;Code20        ;CaptionML=[DEU=Herkunftsnr.;
+    { 2   ;   ;Source No.          ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.] }
-    { 3   ;   ;Document Type       ;Option        ;CaptionML=[DEU=Belegart;
+    { 3   ;   ;Document Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegart;
                                                               ENU=Document Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 4   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 4   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 6   ;   ;Due Date            ;Date          ;CaptionML=[DEU=Fälligkeitsdatum;
+    { 6   ;   ;Due Date            ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Fälligkeitsdatum;
                                                               ENU=Due Date] }
-    { 7   ;   ;Name                ;Text50        ;CaptionML=[DEU=Name;
+    { 7   ;   ;Name                ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Name;
                                                               ENU=Name] }
-    { 8   ;   ;Remaining Amount    ;Decimal       ;CaptionML=[DEU=Restbetrag;
+    { 8   ;   ;Remaining Amount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restbetrag;
                                                               ENU=Remaining Amount] }
     { 9   ;   ;Payment Made        ;Boolean       ;OnValidate=BEGIN
                                                                 IF NOT "Payment Made" THEN BEGIN
@@ -46,6 +54,7 @@
                                                                 UpdateRemainingAmount;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlung erfolgt;
                                                               ENU=Payment Made] }
     { 10  ;   ;Date Received       ;Date          ;OnValidate=BEGIN
@@ -53,6 +62,7 @@
                                                                   VALIDATE("Payment Made",TRUE);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Empfangsdatum;
                                                               ENU=Date Received] }
     { 11  ;   ;Amount Received     ;Decimal       ;OnValidate=VAR
@@ -69,31 +79,39 @@
                                                                 UpdateRemainingAmount;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Erhaltener Betrag;
                                                               ENU=Amount Received] }
-    { 12  ;   ;Original Remaining Amount;Decimal  ;CaptionML=[DEU=Ursprünglicher Restbetrag;
+    { 12  ;   ;Original Remaining Amount;Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ursprünglicher Restbetrag;
                                                               ENU=Original Remaining Amount] }
-    { 13  ;   ;Rem. Amt. after Discount;Decimal   ;CaptionML=[DEU=Restbetrag nach Rabatt;
+    { 13  ;   ;Rem. Amt. after Discount;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restbetrag nach Rabatt;
                                                               ENU=Rem. Amt. after Discount] }
     { 14  ;   ;Pmt. Discount Date  ;Date          ;OnValidate=BEGIN
                                                                 IF "Pmt. Discount Date" <> 0D THEN
                                                                   VALIDATE("Payment Made",TRUE);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Skontodatum;
                                                               ENU=Pmt. Discount Date] }
-    { 15  ;   ;Limit Amount Received;Boolean      ;CaptionML=[DEU=Erhaltenen Betrag einschränken;
+    { 15  ;   ;Limit Amount Received;Boolean      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erhaltenen Betrag einschränken;
                                                               ENU=Limit Amount Received] }
     { 16  ;   ;Payment Method Code ;Code10        ;TableRelation="Payment Method" WHERE (Use for Invoicing=CONST(Yes));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsformcode;
                                                               ENU=Payment Method Code] }
-    { 17  ;   ;Bal. Account Type   ;Option        ;CaptionML=[DEU=Gegenkontoart;
+    { 17  ;   ;Bal. Account Type   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gegenkontoart;
                                                               ENU=Bal. Account Type];
                                                    OptionCaptionML=[DEU=Sachkonto,Bankkonto;
                                                                     ENU=G/L Account,Bank Account];
                                                    OptionString=G/L Account,Bank Account }
     { 18  ;   ;Bal. Account No.    ;Code20        ;TableRelation=IF (Bal. Account Type=CONST(G/L Account)) "G/L Account"
                                                                  ELSE IF (Bal. Account Type=CONST(Bank Account)) "Bank Account";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Gegenkontonr.;
                                                               ENU=Bal. Account No.] }
   }

@@ -2,12 +2,34 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
+    OnDelete=VAR
+               ItemAttribute@1002 : Record 7500;
+               ItemAttributeValue@1000 : Record 7501;
+               ItemAttributeValueMapping@1001 : Record 7505;
+             BEGIN
+               ItemAttribute.GET("Item Attribute ID");
+               IF ItemAttribute.Type = ItemAttribute.Type::Option THEN
+                 EXIT;
+
+               IF NOT ItemAttributeValue.GET("Item Attribute ID","Item Attribute Value ID") THEN
+                 EXIT;
+
+               ItemAttributeValueMapping.SETRANGE("Item Attribute ID","Item Attribute ID");
+               ItemAttributeValueMapping.SETRANGE("Item Attribute Value ID","Item Attribute Value ID");
+               IF ItemAttributeValueMapping.COUNT <> 1 THEN
+                 EXIT;
+
+               ItemAttributeValueMapping := Rec;
+               IF ItemAttributeValueMapping.FIND THEN
+                 ItemAttributeValue.DELETE;
+             END;
+
     CaptionML=[DEU=Zuordnung des Artikelattributwerts;
                ENU=Item Attribute Value Mapping];
   }
@@ -27,6 +49,7 @@
   KEYS
   {
     {    ;Table ID,No.,Item Attribute ID          ;Clustered=Yes }
+    {    ;Item Attribute ID,Item Attribute Value ID }
   }
   FIELDGROUPS
   {

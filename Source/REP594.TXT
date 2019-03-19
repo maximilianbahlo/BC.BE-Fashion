@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20783,NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
@@ -180,12 +180,7 @@
       OnOpenPage=BEGIN
                    IntraJnlTemplate.GET(IntrastatJnlLine."Journal Template Name");
                    IntrastatJnlBatch.GET(IntrastatJnlLine."Journal Template Name",IntrastatJnlLine."Journal Batch Name");
-                   IntrastatJnlBatch.TESTFIELD("Statistics Period");
-                   Century := DATE2DMY(WORKDATE,3) DIV 100;
-                   EVALUATE(Year,COPYSTR(IntrastatJnlBatch."Statistics Period",1,2));
-                   Year := Year + Century * 100;
-                   EVALUATE(Month,COPYSTR(IntrastatJnlBatch."Statistics Period",3,2));
-                   StartDate := DMY2DATE(1,Month,Year);
+                   StartDate := IntrastatJnlBatch.GetStatisticsStartDate;
                    EndDate := CALCDATE('<+1M-1D>',StartDate);
                    IF AmountInclItemCharges THEN
                      "Cost Regulation %Enable" := TRUE
@@ -310,9 +305,6 @@
       TotalIndirectCostAmt@1140001 : Decimal;
       TotalIndirectCostExpected@1140002 : Decimal;
       TotalIndirectCostAmtExpected@1140003 : Decimal;
-      Century@1018 : Integer;
-      Year@1019 : Integer;
-      Month@1020 : Integer;
       AddCurrencyFactor@1021 : Decimal;
       AverageCost@1022 : Decimal;
       AverageCostACY@1023 : Decimal;

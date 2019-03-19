@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00;
+    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
   }
   PROPERTIES
   {
@@ -630,7 +630,7 @@
   {
     VAR
       Text000@1000 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text001@1001 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text001@1001 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
       Text002@1002 : TextConst 'DEU=Seite %1;ENU=Page %1';
       GLSetup@1003 : Record 98;
       CompanyInfo@1004 : Record 79;

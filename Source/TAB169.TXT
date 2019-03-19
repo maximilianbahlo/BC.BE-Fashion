@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -107,6 +107,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 38  ;   ;Source Code         ;Code10        ;TableRelation="Source Code";
@@ -118,7 +119,7 @@
     { 61  ;   ;Amt. Posted to G/L  ;Decimal       ;CaptionML=[DEU=Aktiv. Betrag;
                                                               ENU=Amt. Posted to G/L];
                                                    AutoFormatType=1 }
-    { 64  ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postentyp;
+    { 64  ;   ;Entry Type          ;Option        ;CaptionML=[DEU="Postenart ";
                                                               ENU=Entry Type];
                                                    OptionCaptionML=[DEU=Verbrauch,Verkauf;
                                                                     ENU=Usage,Sale];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,20 +13,26 @@
   }
   FIELDS
   {
-    { 1   ;   ;FA Posting Group    ;Code20        ;CaptionML=[DEU=Anlagenbuchungsgruppe;
+    { 1   ;   ;FA Posting Group    ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagenbuchungsgruppe;
                                                               ENU=FA Posting Group] }
-    { 2   ;   ;Posting Type        ;Option        ;CaptionML=[DEU=Buchungsart;
+    { 2   ;   ;Posting Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsart;
                                                               ENU=Posting Type];
                                                    OptionCaptionML=[DEU=Ansch,Norm,Erh,Zuschr,Sond,Ben,AufwNorm,Wart,Vk,GV,Buchw,VkAnsch,VkNorm,VkErh,VkZuschr,VkSond,VkBen,GegErh,GegZuschr,GegSond,GegBen;
                                                                     ENU=Acq,Depr,WD,Appr,C1,C2,DeprExp,Maint,Disp,GL,BV,DispAcq,DispDepr,DispWD,DispAppr,DispC1,DispC2,BalWD,BalAppr,BalC1,BalC2];
                                                    OptionString=Acq,Depr,WD,Appr,C1,C2,DeprExp,Maint,Disp,GL,BV,DispAcq,DispDepr,DispWD,DispAppr,DispC1,DispC2,BalWD,BalAppr,BalC1,BalC2 }
-    { 3   ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonr.;
+    { 3   ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
-    { 4   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 4   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount] }
-    { 5   ;   ;Account Name        ;Text50        ;CaptionML=[DEU=Kontoname;
+    { 5   ;   ;Account Name        ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoname;
                                                               ENU=Account Name] }
-    { 6   ;   ;FA FieldCaption     ;Text50        ;CaptionML=[DEU=Anlagenfeldcaption;
+    { 6   ;   ;FA FieldCaption     ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anlagenfeldcaption;
                                                               ENU=FA FieldCaption] }
   }
   KEYS

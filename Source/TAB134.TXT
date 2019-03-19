@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,24 +13,31 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 1   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 2   ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 2   ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.] }
-    { 3   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 3   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date] }
-    { 4   ;   ;First Posting Description;Text50   ;CaptionML=[DEU=Erste Buchungsbeschreibung;
+    { 4   ;   ;First Posting Description;Text50   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erste Buchungsbeschreibung;
                                                               ENU=First Posting Description] }
     { 5   ;   ;Incoming Document No.;Integer      ;FieldClass=FlowField;
                                                    CalcFormula=Lookup("Incoming Document"."Entry No." WHERE (Document No.=FIELD(Document No.),
                                                                                                              Posting Date=FIELD(Posting Date)));
                                                    CaptionML=[DEU=Nr. eingehender Beleg;
                                                               ENU=Incoming Document No.] }
-    { 8   ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+    { 8   ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
-    { 9   ;   ;Debit Amount        ;Decimal       ;CaptionML=[DEU=Sollbetrag;
+    { 9   ;   ;Debit Amount        ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Sollbetrag;
                                                               ENU=Debit Amount] }
-    { 10  ;   ;Credit Amount       ;Decimal       ;CaptionML=[DEU=Habenbetrag;
+    { 10  ;   ;Credit Amount       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Habenbetrag;
                                                               ENU=Credit Amount] }
     { 11  ;   ;G/L Account No. Filter;Code20      ;FieldClass=FlowFilter;
                                                    CaptionML=[DEU=Sachkontonr. Filter;

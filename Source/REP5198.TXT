@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -67,16 +67,16 @@
                                   IF RecordNo = 1 THEN BEGIN
                                     Window.OPEN(Text000);
                                     NoOfRecords := COUNT;
-                                    OldTime := TIME;
+                                    OldDateTime := CURRENTDATETIME;
                                   END;
-                                  NewTime := TIME;
-                                  IF (NewTime - OldTime > 100) OR (NewTime < OldTime) THEN BEGIN
+                                  NewDateTime := CURRENTDATETIME;
+                                  IF (NewDateTime - OldDateTime > 100) OR (NewDateTime < OldDateTime) THEN BEGIN
                                     NewProgress := ROUND(RecordNo / NoOfRecords * 100,1);
                                     IF NewProgress <> OldProgress THEN BEGIN
                                       Window.UPDATE(1,NewProgress * 100);
                                       OldProgress := NewProgress;
                                     END;
-                                    OldTime := TIME;
+                                    OldDateTime := CURRENTDATETIME;
                                   END;
 
                                   ContactOK := TRUE;
@@ -318,8 +318,8 @@
       SkipItemLedgerEntry@1014 : Boolean;
       NoOfRecords@1016 : Integer;
       RecordNo@1017 : Integer;
-      OldTime@1018 : Time;
-      NewTime@1019 : Time;
+      OldDateTime@1018 : DateTime;
+      NewDateTime@1019 : DateTime;
       OldProgress@1020 : Integer;
       NewProgress@1021 : Integer;
 

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,7 +13,8 @@
   }
   FIELDS
   {
-    { 1   ;   ;NAV Name            ;Text250       ;CaptionML=[DEU=NAV-Name;
+    { 1   ;   ;NAV Name            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=NAV-Name;
                                                               ENU=NAV Name] }
     { 2   ;   ;CRM Name            ;Text250       ;OnValidate=VAR
                                                                 CRMIntegrationRecord@1001 : Record 5331;
@@ -36,6 +37,7 @@
                                                               END;
                                                             END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=CRM-Name;
                                                               ENU=CRM Name] }
     { 3   ;   ;NAV Table ID        ;Integer       ;OnValidate=VAR
@@ -49,21 +51,26 @@
                                                                   "CRM Table Name" := '';
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=NAV-Tabellen-ID;
                                                               ENU=NAV Table ID] }
-    { 4   ;   ;CRM Table ID        ;Integer       ;CaptionML=[DEU=CRM-Tabellen-ID;
+    { 4   ;   ;CRM Table ID        ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=CRM-Tabellen-ID;
                                                               ENU=CRM Table ID] }
-    { 5   ;   ;Sync Action         ;Option        ;CaptionML=[DEU=Synchronisierungsaktion;
+    { 5   ;   ;Sync Action         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Synchronisierungsaktion;
                                                               ENU=Sync Action];
                                                    OptionCaptionML=[DEU=Nicht synchronisieren,An Integrationstabelle,Aus Integrationstabelle;
                                                                     ENU=Do Not Synchronize,To Integration Table,From Integration Table];
                                                    OptionString=Do Not Synchronize,To Integration Table,From Integration Table }
-    { 8   ;   ;NAV Record ID       ;RecordID      ;CaptionML=[DEU=NAV-Datensatz-ID;
+    { 8   ;   ;NAV Record ID       ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=NAV-Datensatz-ID;
                                                               ENU=NAV Record ID] }
     { 9   ;   ;CRM ID              ;GUID          ;OnValidate=BEGIN
                                                                 "CRM Name" := CalcCRMName;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=CRM-ID;
                                                               ENU=CRM ID] }
     { 10  ;   ;Create New          ;Boolean       ;OnValidate=VAR
@@ -81,16 +88,20 @@
                                                                 END;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Neu erstellen;
                                                               ENU=Create New] }
-    { 11  ;   ;Saved Sync Action   ;Option        ;CaptionML=[DEU=Gespeicherte Synchronisierungsaktion;
+    { 11  ;   ;Saved Sync Action   ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gespeicherte Synchronisierungsaktion;
                                                               ENU=Saved Sync Action];
                                                    OptionCaptionML=[DEU=Nicht synchronisieren,An Integrationstabelle,Aus Integrationstabelle;
                                                                     ENU=Do Not Synchronize,To Integration Table,From Integration Table];
                                                    OptionString=Do Not Synchronize,To Integration Table,From Integration Table }
-    { 12  ;   ;Saved CRM ID        ;GUID          ;CaptionML=[DEU=Gespeicherte CRM-ID;
+    { 12  ;   ;Saved CRM ID        ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gespeicherte CRM-ID;
                                                               ENU=Saved CRM ID] }
-    { 13  ;   ;CRM Table Name      ;Code20        ;CaptionML=[DEU=CRM-Tabellenname;
+    { 13  ;   ;CRM Table Name      ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=CRM-Tabellenname;
                                                               ENU=CRM Table Name];
                                                    Editable=No }
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -67,7 +67,7 @@
       EXIT(UPPERCASE('GraphSync'));
     END;
 
-    LOCAL PROCEDURE GetProfileQuestionnaireLine@16(VAR ProfileQuestionnaireLine@1001 : Record 5088;InputType@1002 : Option;InputDescription@1000 : Text[50]) : Boolean;
+    LOCAL PROCEDURE GetProfileQuestionnaireLine@16(VAR ProfileQuestionnaireLine@1001 : Record 5088;InputType@1002 : Option;InputDescription@1000 : Text[250]) : Boolean;
     BEGIN
       WITH ProfileQuestionnaireLine DO BEGIN
         SETRANGE("Profile Questionnaire Code",GetGraphSyncQuestionnaireCode);
@@ -77,7 +77,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE GetContactProfileAnswer@6(VAR ContactProfileAnswer@1000 : Record 5089;ContactNo@1001 : Code[20];Description@1002 : Text[50]) : Boolean;
+    LOCAL PROCEDURE GetContactProfileAnswer@6(VAR ContactProfileAnswer@1000 : Record 5089;ContactNo@1001 : Code[20];Description@1002 : Text[250]) : Boolean;
     VAR
       ProfileQuestionnaireLine@1003 : Record 5088;
     BEGIN
@@ -122,21 +122,21 @@
       CreateProfileAnswer(GraphContact.FIELDNAME(Manager));
     END;
 
-    LOCAL PROCEDURE CreateProfileQuestion@17(InputDescription@1001 : Text[50]);
+    LOCAL PROCEDURE CreateProfileQuestion@17(InputDescription@1001 : Text[250]);
     VAR
       ProfileQuestionnaireLine@1000 : Record 5088;
     BEGIN
       CreateProfileQestionnaireLine(InputDescription,ProfileQuestionnaireLine.Type::Question,TRUE);
     END;
 
-    LOCAL PROCEDURE CreateProfileAnswer@19(InputDescription@1000 : Text[50]);
+    LOCAL PROCEDURE CreateProfileAnswer@19(InputDescription@1000 : Text[250]);
     VAR
       ProfileQuestionnaireLine@1001 : Record 5088;
     BEGIN
       CreateProfileQestionnaireLine(InputDescription,ProfileQuestionnaireLine.Type::Answer,FALSE);
     END;
 
-    LOCAL PROCEDURE CreateProfileQestionnaireLine@8(InputDescription@1001 : Text[50];InputType@1002 : Option;EnableMultipleAnswers@1003 : Boolean);
+    LOCAL PROCEDURE CreateProfileQestionnaireLine@8(InputDescription@1001 : Text[250];InputType@1002 : Option;EnableMultipleAnswers@1003 : Boolean);
     VAR
       ProfileQuestionnaireLine@1000 : Record 5088;
     BEGIN
@@ -152,7 +152,7 @@
         END;
     END;
 
-    LOCAL PROCEDURE CreateContactProfileAnswer@46(ContactNo@1001 : Code[20];InputDescription@1002 : Text[50];NewProfileQuestionnaireValue@1004 : Text);
+    LOCAL PROCEDURE CreateContactProfileAnswer@46(ContactNo@1001 : Code[20];InputDescription@1002 : Text[250];NewProfileQuestionnaireValue@1004 : Text);
     VAR
       ContactProfileAnswer@1000 : Record 5089;
       ProfileQuestionnaireLine@1003 : Record 5088;

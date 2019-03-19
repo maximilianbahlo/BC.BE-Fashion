@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -17,7 +17,8 @@
                                                               ENU=Table ID] }
     { 2   ;   ;Page ID             ;Integer       ;CaptionML=[DEU=Seiten-ID;
                                                               ENU=Page ID] }
-    { 3   ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 3   ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
     { 194 ;   ;Webhook Notification;BLOB          ;CaptionML=[DEU=Webhook-Benachrichtigung;
                                                               ENU=Webhook Notification] }

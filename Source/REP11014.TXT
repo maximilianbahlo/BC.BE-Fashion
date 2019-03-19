@@ -2,30 +2,31 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVDACH11.00;
+    Version List=NAVDACH11.00.00.20783;
   }
   PROPERTIES
   {
     CaptionML=[DEU=Intrastat - Diskette DE;
                ENU=Intrastat - Disk Tax Auth DE];
     ProcessingOnly=Yes;
-    OnPreReport=VAR
-                  IntraJnlManagement@1140000 : Codeunit 350;
-                BEGIN
+    OnPreReport=BEGIN
                   IntrastatJnlLine4.COPYFILTERS("Intrastat Jnl. Line");
+                  IntrastatExportMgtDACH.Initialize(CURRENTDATETIME);
                   CompanyInfo.GET;
-                  CompanyInfo.TESTFIELD("Registration No.");
-                  CompanyInfo.TESTFIELD("Sales Authorized No.");
-                  CompanyInfo.TESTFIELD("Purch. Authorized No.");
-                  IF Path = '' THEN
-                    Path := IntraJnlManagement.GetDefaultSaveFolderPath
-                  ELSE
-                    IF COPYSTR(Path,STRLEN(Path),1) <> '\' THEN
-                      Path := Path + '\';
-                  VATIDNo := COPYSTR(DELCHR(UPPERCASE(CompanyInfo."Registration No."),'=',Text001),1,11);
                 END;
+
+    OnPostReport=BEGIN
+                   IF (FormatType = FormatType::ASCII) OR (FormatType = FormatType::XML) AND (ShipmentExists OR ReceiptExists) THEN
+                     IntrastatExportMgtDACH.DownloadFile(
+                       ZipArchiveName,ServerFileReceipts,ServerFileShipments,FormatType,"Intrastat Jnl. Batch"."Statistics Period");
+
+                   IF NOT TestSubmission THEN BEGIN
+                     "Intrastat Jnl. Batch".Reported := TRUE;
+                     "Intrastat Jnl. Batch".MODIFY;
+                   END;
+                 END;
 
   }
   DATASET
@@ -58,14 +59,7 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  IF ("Tariff No." = '') AND
-                                     ("Country/Region Code" = '') AND
-                                     ("Transaction Type" = '') AND
-                                     ("Transport Method" = '') AND
-                                     (Area = '') AND
-                                     ("Transaction Specification" = '') AND
-                                     ("Total Weight" = 0)
-                                  THEN
+                                  IF IsBlankedLine("Intrastat Jnl. Line") THEN
                                     CurrReport.SKIP;
 
                                   TESTFIELD("Tariff No.");
@@ -100,7 +94,18 @@
 
                                   "Internal Ref. No." := IntraReferenceNo;
                                   MODIFY;
+
+                                  IF Type = Type::Shipment THEN
+                                    ShipmentExists := TRUE
+                                  ELSE
+                                    ReceiptExists := TRUE
                                 END;
+
+               OnPostDataItem=BEGIN
+                                IF (FormatType = FormatType::XML) AND (ShipmentExists OR ReceiptExists) THEN
+                                  IntrastatExportMgtDACH.WriteXMLHeader(
+                                    XMLDocument,RootXMLNode,TestSubmission,"Intrastat Jnl. Batch".GetStatisticsStartDate);
+                              END;
 
                DataItemLink=Journal Template Name=FIELD(Journal Template Name),
                             Journal Batch Name=FIELD(Name) }
@@ -110,67 +115,38 @@
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Type,Internal Ref. No.)
                                  WHERE(Type=CONST(Receipt));
                OnPreDataItem=BEGIN
-                               FilenameForReceipts := Path + CompanyInfo."Purch. Authorized No." + Text1140003;
-                               ToFile := FilenameForReceipts;
-                               FilenameForReceipts := FileMgt.ServerTempFileName('');
-                               IntraFile.TEXTMODE := TRUE;
-                               IntraFile.WRITEMODE := TRUE;
-                               IntraFile.CREATE(FilenameForReceipts);
-                               IntrastatJnlLine6.INIT;
+                               ItemIntrastatJnlLine.INIT;
+                               DeclarationIntrastatJnlLine.INIT;
+                               ASCIIFileBodyText := '';
+                               IF (FormatType = FormatType::XML) AND ReceiptExists THEN
+                                 IntrastatExportMgtDACH.WriteXMLDeclaration(
+                                   RootXMLNode,DeclarationXMLNode,Type::Receipt,"Intrastat Jnl. Batch"."Currency Identifier");
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  IF ("Tariff No." = '') AND
-                                     ("Country/Region Code" = '') AND
-                                     ("Transaction Type" = '') AND
-                                     ("Transport Method" = '') AND
-                                     (Area = '') AND
-                                     ("Transaction Specification" = '') AND
-                                     ("Total Weight" = 0)
-                                  THEN
+                                  IF IsBlankedLine(IntrastatJnlLine2) THEN
                                     CurrReport.SKIP;
 
-                                  IF (IntrastatJnlLine6."Internal Ref. No." <> '') AND
-                                     (IntrastatJnlLine6."Internal Ref. No." <> "Internal Ref. No.")
+                                  IF (ItemIntrastatJnlLine."Internal Ref. No." <> '') AND
+                                     (ItemIntrastatJnlLine."Internal Ref. No." <> "Internal Ref. No.")
                                   THEN BEGIN
                                     WriteReceiptFile;
-                                    IntrastatJnlLine6.INIT;
+                                    ItemIntrastatJnlLine.INIT;
                                   END;
-                                  IntrastatJnlLine6."Internal Ref. No." := "Internal Ref. No.";
-                                  IntrastatJnlLine6.Date := Date;
-                                  IntrastatJnlLine6."Tariff No." := "Tariff No.";
-                                  IntrastatJnlLine6."Country/Region Code" := "Country/Region Code";
-                                  IntrastatJnlLine6."Transaction Type" := "Transaction Type";
-                                  IntrastatJnlLine6."Transport Method" := "Transport Method";
-                                  IntrastatJnlLine6.Amount := IntrastatJnlLine6.Amount + Amount;
-                                  IntrastatJnlLine6."Supplementary Units" := "Supplementary Units";
-                                  IntrastatJnlLine6.Quantity := IntrastatJnlLine6.Quantity + Quantity;
-                                  IntrastatJnlLine6."Statistical Value" := IntrastatJnlLine6."Statistical Value" + "Statistical Value";
-                                  IntrastatJnlLine6."Total Weight" := IntrastatJnlLine6."Total Weight" + "Total Weight";
-                                  IntrastatJnlLine6."Country/Region of Origin Code" := "Country/Region of Origin Code";
-                                  IntrastatJnlLine6.Area := Area;
-                                  IntrastatJnlLine6."Transaction Specification" := "Transaction Specification";
+
+                                  AddIntrastatJnlLine(ItemIntrastatJnlLine,IntrastatJnlLine2);
+                                  AddIntrastatJnlLine(DeclarationIntrastatJnlLine,IntrastatJnlLine2);
                                 END;
 
-               OnPostDataItem=VAR
-                                CancelDownload@1140000 : Boolean;
-                              BEGIN
-                                IF IntrastatJnlLine6."Internal Ref. No." <> '' THEN
+               OnPostDataItem=BEGIN
+                                IF ItemIntrastatJnlLine."Internal Ref. No." <> '' THEN
                                   WriteReceiptFile;
 
-                                EndOfFile := 26;
-                                IntraFile.WRITE(
-                                  FORMAT(EndOfFile,1));
-
-                                IntraFile.CLOSE;
-                                IntraFile.OPEN(FilenameForReceipts);
-                                IntraFile.SEEK(IntraFile.LEN - 2);
-                                IntraFile.TRUNC;
-                                IntraFile.CLOSE;
-
-                                OnBeforeDownloadReceipt(FilenameForReceipts,CancelDownload);
-                                IF NOT CancelDownload THEN
-                                  DOWNLOAD(FilenameForReceipts,'',Path,'',ToFile);
+                                IF FormatType = FormatType::ASCII THEN
+                                  IntrastatExportMgtDACH.SaveAndCloseFile(ASCIIFileBodyText,XMLDocument,ServerFileReceipts,FormatType)
+                                ELSE
+                                  IF ReceiptExists THEN
+                                    IntrastatExportMgtDACH.WriteXMLDeclarationTotals(DeclarationXMLNode,DeclarationIntrastatJnlLine);
                               END;
 
                DataItemLink=Journal Template Name=FIELD(Journal Template Name),
@@ -181,68 +157,38 @@
                DataItemTableView=SORTING(Journal Template Name,Journal Batch Name,Type,Internal Ref. No.)
                                  WHERE(Type=CONST(Shipment));
                OnPreDataItem=BEGIN
-                               FilenameForShipments := Path + CompanyInfo."Sales Authorized No." + Text1140003;
-                               ToFile := FilenameForShipments;
-                               FilenameForShipments := FileMgt.ServerTempFileName('');
-                               IntraFile.TEXTMODE := TRUE;
-                               IntraFile.WRITEMODE := TRUE;
-                               IntraFile.CREATE(FilenameForShipments);
-                               IntrastatJnlLine6.INIT;
+                               ItemIntrastatJnlLine.INIT;
+                               DeclarationIntrastatJnlLine.INIT;
+                               ASCIIFileBodyText := '';
+                               IF (FormatType = FormatType::XML) AND ShipmentExists THEN
+                                 IntrastatExportMgtDACH.WriteXMLDeclaration(
+                                   RootXMLNode,DeclarationXMLNode,Type::Shipment,"Intrastat Jnl. Batch"."Currency Identifier");
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  IF ("Tariff No." = '') AND
-                                     ("Country/Region Code" = '') AND
-                                     ("Transaction Type" = '') AND
-                                     ("Transport Method" = '') AND
-                                     (Area = '') AND
-                                     ("Transaction Specification" = '') AND
-                                     ("Total Weight" = 0)
-                                  THEN
+                                  IF IsBlankedLine(IntrastatJnlLine5) THEN
                                     CurrReport.SKIP;
 
-                                  IF (IntrastatJnlLine6."Internal Ref. No." <> '') AND
-                                     (IntrastatJnlLine6."Internal Ref. No." <> "Internal Ref. No.")
+                                  IF (ItemIntrastatJnlLine."Internal Ref. No." <> '') AND
+                                     (ItemIntrastatJnlLine."Internal Ref. No." <> "Internal Ref. No.")
                                   THEN BEGIN
                                     WriteShipmentFile;
-                                    IntrastatJnlLine6.INIT;
+                                    ItemIntrastatJnlLine.INIT;
                                   END;
-                                  IntrastatJnlLine6."Internal Ref. No." := "Internal Ref. No.";
-                                  IntrastatJnlLine6.Date := Date;
-                                  IntrastatJnlLine6."Tariff No." := "Tariff No.";
-                                  IntrastatJnlLine6."Country/Region Code" := "Country/Region Code";
-                                  IntrastatJnlLine6."Transaction Type" := "Transaction Type";
-                                  IntrastatJnlLine6."Transport Method" := "Transport Method";
-                                  IntrastatJnlLine6.Amount := IntrastatJnlLine6.Amount + Amount;
-                                  IntrastatJnlLine6."Supplementary Units" := "Supplementary Units";
-                                  IntrastatJnlLine6.Quantity := IntrastatJnlLine6.Quantity + Quantity;
-                                  IntrastatJnlLine6."Statistical Value" := IntrastatJnlLine6."Statistical Value" + "Statistical Value";
-                                  IntrastatJnlLine6."Total Weight" := IntrastatJnlLine6."Total Weight" + "Total Weight";
-                                  IntrastatJnlLine6."Country/Region of Origin Code" := "Country/Region of Origin Code";
-                                  IntrastatJnlLine6.Area := Area;
-                                  IntrastatJnlLine6."Transaction Specification" := "Transaction Specification";
+
+                                  AddIntrastatJnlLine(ItemIntrastatJnlLine,IntrastatJnlLine5);
+                                  AddIntrastatJnlLine(DeclarationIntrastatJnlLine,IntrastatJnlLine5);
                                 END;
 
-               OnPostDataItem=VAR
-                                CancelDownload@1140000 : Boolean;
-                              BEGIN
-                                IF IntrastatJnlLine6."Internal Ref. No." <> '' THEN
+               OnPostDataItem=BEGIN
+                                IF ItemIntrastatJnlLine."Internal Ref. No." <> '' THEN
                                   WriteShipmentFile;
 
-                                IntraFile.WRITE(
-                                  FORMAT(EndOfFile,1));
-                                IntraFile.CLOSE;
-                                IntraFile.OPEN(FilenameForShipments);
-                                IntraFile.SEEK(IntraFile.LEN - 2);
-                                IntraFile.TRUNC;
-                                IntraFile.CLOSE;
+                                IF (FormatType = FormatType::XML) AND ShipmentExists THEN
+                                  IntrastatExportMgtDACH.WriteXMLDeclarationTotals(DeclarationXMLNode,DeclarationIntrastatJnlLine);
 
-                                OnBeforeDownloadShipment(FilenameForShipments,CancelDownload);
-                                IF NOT CancelDownload THEN
-                                  DOWNLOAD(FilenameForShipments,'',Path,'',ToFile);
-
-                                "Intrastat Jnl. Batch".Reported := TRUE;
-                                "Intrastat Jnl. Batch".MODIFY;
+                                IF (FormatType = FormatType::ASCII) OR (FormatType = FormatType::XML) AND (ShipmentExists OR ReceiptExists) THEN
+                                  IntrastatExportMgtDACH.SaveAndCloseFile(ASCIIFileBodyText,XMLDocument,ServerFileShipments,FormatType);
                               END;
 
                DataItemLink=Journal Template Name=FIELD(Journal Template Name),
@@ -254,13 +200,6 @@
     PROPERTIES
     {
       SaveValues=Yes;
-      OnOpenPage=VAR
-                   IntraJnlManagement@1140000 : Codeunit 350;
-                 BEGIN
-                   IF Path = '' THEN
-                     Path := IntraJnlManagement.GetDefaultSaveFolderPath;
-                 END;
-
     }
     CONTROLS
     {
@@ -271,13 +210,25 @@
                   CaptionML=[DEU=Optionen;
                              ENU=Options] }
 
-      { 1   ;2   ;Field     ;
-                  CaptionML=[DEU=Pfad;
-                             ENU=Path];
-                  ToolTipML=[DEU=Gibt den Speicherort des Datenträgers an.;
-                             ENU=Specifies the location of the disk.];
+      { 1140000;2;Field     ;
+                  Name=Format Type;
+                  CaptionML=[DEU=Export Format Type;
+                             ENU=Export Format Type];
+                  ToolTipML=[DEU=Specifies the export file format type.;
+                             ENU=Specifies the export file format type.];
+                  OptionCaptionML=[DEU=ASCII,XML;
+                                   ENU=ASCII,XML];
                   ApplicationArea=#Basic,#Suite;
-                  SourceExpr=Path }
+                  SourceExpr=FormatType }
+
+      { 1140001;2;Field     ;
+                  Name=Test Submission;
+                  CaptionML=[DEU=Test Submission;
+                             ENU=Test Submission];
+                  ToolTipML=[DEU=Specifies if the exported XML will be used for test submission.;
+                             ENU=Specifies if the exported XML will be used for test submission.];
+                  ApplicationArea=#Basic,#Suite;
+                  SourceExpr=TestSubmission }
 
     }
   }
@@ -287,129 +238,85 @@
   CODE
   {
     VAR
-      Text001@1001 : TextConst 'DEU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+;ENU=ABCDEFGHIJKLMNOPQRSTUVWXYZ/-.+';
-      Text003@1003 : TextConst 'DEU=%1 kann nicht in einem Feld der Länge %2 angezeigt werden.;ENU=It is not possible to display %1 in a field with a length of %2.';
-      Text1140003@1140003 : TextConst 'DEU=.ASC;ENU=.ASC';
-      Text1140006@1140006 : TextConst 'DEU=%1 kann nicht in einem Feld der Länge %2 angezeigt werden.;ENU=It is not possible to display %1 in a field with a length of %2.';
       IntrastatJnlLine4@1005 : Record 263;
-      CompanyInfo@1006 : Record 79;
-      Country@1007 : Record 9;
-      OriginCountry@1140004 : Record 9;
-      IntrastatJnlLine6@1140001 : Record 263;
-      FileMgt@1140000 : Codeunit 419;
-      IntraFile@1008 : File;
+      ItemIntrastatJnlLine@1140001 : Record 263;
+      DeclarationIntrastatJnlLine@1140002 : Record 263;
+      CompanyInfo@1140003 : Record 79;
+      IntrastatExportMgtDACH@1140011 : Codeunit 11002;
+      XMLDocument@1140008 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlDocument";
+      RootXMLNode@1140010 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      DeclarationXMLNode@1140006 : DotNet "'System.Xml, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Xml.XmlNode";
+      CompoundField@1140014 : Text[70];
+      TempCompoundField@1140013 : Text[70];
       IntraReferenceNo@1010 : Text[10];
-      CompoundField@1011 : Text[70];
-      TempCompoundField@1012 : Text[70];
-      Path@1140012 : Text;
-      FilenameForShipments@1140019 : Text;
-      FilenameForReceipts@1140020 : Text;
+      ASCIIFileBodyText@1140000 : Text;
+      ServerFileShipments@1140019 : Text;
+      ServerFileReceipts@1140020 : Text;
+      ZipArchiveName@1140015 : Text;
       TempType@1013 : Integer;
-      VATIDNo@1140007 : Code[11];
-      EndOfFile@1140009 : Char;
-      QuantityText@1140011 : Text[30];
-      ToFile@1140023 : Text;
-
-    LOCAL PROCEDURE DecimalNumeralZeroFormat@1(DecimalNumeral@1000 : Decimal;Length@1001 : Integer) : Text[250];
-    BEGIN
-      EXIT(TextZeroFormat(DELCHR(FORMAT(ROUND(ABS(DecimalNumeral),1,'<'),0,1)),Length));
-    END;
-
-    LOCAL PROCEDURE TextZeroFormat@2(Text@1000 : Text[250];Length@1001 : Integer) : Text[250];
-    BEGIN
-      IF STRLEN(Text) > Length THEN
-        ERROR(
-          Text003,
-          Text,Length);
-      EXIT(PADSTR('',Length - STRLEN(Text),'0') + Text);
-    END;
-
-    PROCEDURE TextFormatRight@1140000(Text@1140000 : Text[250];Length@1140001 : Integer) : Text[250];
-    BEGIN
-      IF STRLEN(Text) > Length THEN
-        ERROR(
-          Text1140006,
-          Text,Length);
-      EXIT(PADSTR('',Length - STRLEN(Text),' ') + Text);
-    END;
+      FormatType@1140095 : 'ASCII,XML';
+      ShipmentExists@1140004 : Boolean;
+      ReceiptExists@1140007 : Boolean;
+      TestSubmission@1140009 : Boolean;
 
     PROCEDURE WriteReceiptFile@1140001();
     BEGIN
-      Country.GET(IntrastatJnlLine6."Country/Region Code");
-      Country.TESTFIELD("Intrastat Code");
-      OriginCountry.GET(IntrastatJnlLine6."Country/Region of Origin Code");
-      OriginCountry.TESTFIELD("Intrastat Code");
-
-      IF IntrastatJnlLine6."Supplementary Units" AND (IntrastatJnlLine6.Quantity <> 0) THEN
-        QuantityText := FORMAT(IntrastatJnlLine6.Quantity,11,2)
+      IF FormatType = FormatType::ASCII THEN
+        IntrastatExportMgtDACH.WriteASCII(
+          ASCIIFileBodyText,ItemIntrastatJnlLine,"Intrastat Jnl. Batch"."Currency Identifier",'11','',' ','  ','')
       ELSE
-        QuantityText := '';
-
-      CheckIntrastatJournalLine(IntrastatJnlLine6);
-
-      IntraFile.WRITE(
-        FORMAT(
-          '11' + COPYSTR(IntrastatJnlLine6."Internal Ref. No.",3,2) + '00' +
-          COPYSTR(IntrastatJnlLine6."Internal Ref. No.",5,6) + '  ' +
-          FORMAT(CompanyInfo.Area,2) + PADSTR(VATIDNo,11,'0') +
-          FORMAT(CompanyInfo."Agency No.",3) + ' ' +
-          TextFormatRight(Country."Intrastat Code",3) + FORMAT(IntrastatJnlLine6.Area,2) +
-          '  ' + FORMAT(IntrastatJnlLine6."Transaction Type",2) +
-          FORMAT(IntrastatJnlLine6."Transport Method",1) + '             ' +
-          FORMAT(DELCHR(IntrastatJnlLine6."Tariff No."),8) + TextFormatRight(OriginCountry."Intrastat Code",3) +
-          PADSTR(IntrastatJnlLine6."Transaction Specification",5) + FORMAT(ROUND(IntrastatJnlLine6."Total Weight",1),11,2) +
-          TextFormatRight(QuantityText,11) + '  ' + FORMAT(IntrastatJnlLine6.Amount,11,2) +
-          FORMAT(IntrastatJnlLine6."Statistical Value",11,2) + DecimalNumeralZeroFormat(DATE2DMY(IntrastatJnlLine6.Date,2),2) +
-          COPYSTR(FORMAT(DATE2DMY(IntrastatJnlLine6.Date,3),4),3,2) +
-          FORMAT("Intrastat Jnl. Batch"."Currency Identifier",1),128));
+        IntrastatExportMgtDACH.WriteXMLItem(ItemIntrastatJnlLine,DeclarationXMLNode);
     END;
 
     PROCEDURE WriteShipmentFile@1140002();
     BEGIN
-      Country.GET(IntrastatJnlLine6."Country/Region Code");
-      Country.TESTFIELD("Intrastat Code");
-      IF IntrastatJnlLine6."Supplementary Units" AND (IntrastatJnlLine6.Quantity <> 0) THEN
-        QuantityText := FORMAT(IntrastatJnlLine6.Quantity,11,2)
+      IF FormatType = FormatType::ASCII THEN
+        IntrastatExportMgtDACH.WriteASCII(
+          ASCIIFileBodyText,ItemIntrastatJnlLine,"Intrastat Jnl. Batch"."Currency Identifier",'22',' ','','','  ')
       ELSE
-        QuantityText := '';
-
-      CheckIntrastatJournalLine(IntrastatJnlLine6);
-
-      IntraFile.WRITE(
-        FORMAT(
-          '22' + ' ' +
-          COPYSTR(IntrastatJnlLine6."Internal Ref. No.",3,2) + '00' +
-          COPYSTR(IntrastatJnlLine6."Internal Ref. No.",5,6) + '  ' +
-          FORMAT(CompanyInfo.Area,2) + PADSTR(VATIDNo,11,'0') +
-          FORMAT(CompanyInfo."Agency No.",3) +
-          TextFormatRight(Country."Intrastat Code",3) + FORMAT(IntrastatJnlLine6.Area,2) +
-          FORMAT(IntrastatJnlLine6."Transaction Type",2) +
-          FORMAT(IntrastatJnlLine6."Transport Method",1) + '             ' +
-          FORMAT(DELCHR(IntrastatJnlLine6."Tariff No."),8) + '     ' +
-          PADSTR(IntrastatJnlLine6."Transaction Specification",5) + FORMAT(ROUND(IntrastatJnlLine6."Total Weight",1),11,2) +
-          TextFormatRight(QuantityText,11) + '  ' + FORMAT(IntrastatJnlLine6.Amount,11,2) +
-          FORMAT(IntrastatJnlLine6."Statistical Value",11,2) + '  ' + DecimalNumeralZeroFormat(DATE2DMY(IntrastatJnlLine6.Date,2),2) +
-          COPYSTR(FORMAT(DATE2DMY(IntrastatJnlLine6.Date,3),4),3,2) +
-          FORMAT("Intrastat Jnl. Batch"."Currency Identifier",1),128));
+        IntrastatExportMgtDACH.WriteXMLItem(ItemIntrastatJnlLine,DeclarationXMLNode);
     END;
 
-    LOCAL PROCEDURE CheckIntrastatJournalLine@1140003(IntrastatJnlLineSource@1140000 : Record 263);
-    VAR
-      IntrastatJnlLine@1140001 : Record 263;
+    LOCAL PROCEDURE AddIntrastatJnlLine@1140029(VAR TargetIntrastatJnlLine@1140000 : Record 263;SourceIntrastatJnlLine@1140001 : Record 263);
     BEGIN
-      IntrastatJnlLine := IntrastatJnlLineSource;
-      IntrastatJnlLine."Total Weight" := ROUND(IntrastatJnlLine."Total Weight",1);
-      IntrastatJnlLine.TESTFIELD("Total Weight");
+      WITH TargetIntrastatJnlLine DO BEGIN
+        Type := SourceIntrastatJnlLine.Type;
+        "Item Description" := SourceIntrastatJnlLine."Item Description";
+        "Internal Ref. No." := SourceIntrastatJnlLine."Internal Ref. No.";
+        Date := SourceIntrastatJnlLine.Date;
+        "Tariff No." := SourceIntrastatJnlLine."Tariff No.";
+        "Country/Region Code" := SourceIntrastatJnlLine."Country/Region Code";
+        "Transaction Type" := SourceIntrastatJnlLine."Transaction Type";
+        "Transport Method" := SourceIntrastatJnlLine."Transport Method";
+        "Supplementary Units" := SourceIntrastatJnlLine."Supplementary Units";
+        "Country/Region of Origin Code" := SourceIntrastatJnlLine."Country/Region of Origin Code";
+        Area := SourceIntrastatJnlLine.Area;
+        "Transaction Specification" := SourceIntrastatJnlLine."Transaction Specification";
+        "Document No." := SourceIntrastatJnlLine."Document No.";
+
+        Amount += SourceIntrastatJnlLine.Amount;
+        Quantity += SourceIntrastatJnlLine.Quantity;
+        "Statistical Value" += SourceIntrastatJnlLine."Statistical Value";
+        "Total Weight" += SourceIntrastatJnlLine."Total Weight";
+      END;
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnBeforeDownloadReceipt@1140014(FileName@1140000 : Text;VAR Cancel@1140001 : Boolean);
+    LOCAL PROCEDURE IsBlankedLine@1140038(IntrastatJnlLine@1140000 : Record 263) : Boolean;
     BEGIN
+      WITH IntrastatJnlLine DO
+        EXIT(
+          ("Tariff No." = '') AND
+          ("Country/Region Code" = '') AND
+          ("Transaction Type" = '') AND
+          ("Transport Method" = '') AND
+          (Area = '') AND
+          ("Transaction Specification" = '') AND
+          ("Total Weight" = 0));
     END;
 
-    [Integration]
-    LOCAL PROCEDURE OnBeforeDownloadShipment@1140018(FileName@1140000 : Text;VAR Cancel@1140001 : Boolean);
+    PROCEDURE InitializeRequest@1140008(NewZipArchiveName@1140000 : Text);
     BEGIN
+      ZipArchiveName := NewZipArchiveName;
     END;
 
     BEGIN

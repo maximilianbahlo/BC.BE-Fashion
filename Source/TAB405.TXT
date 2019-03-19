@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -30,6 +30,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 5   ;   ;Table No.           ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
@@ -89,7 +90,8 @@
                                                               ENU=Primary Key Field 3 Caption] }
     { 21  ;   ;Primary Key Field 3 Value;Text50   ;CaptionML=[DEU=Primärschlüsselfeld 3 Wert;
                                                               ENU=Primary Key Field 3 Value] }
-    { 22  ;   ;Record ID           ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 22  ;   ;Record ID           ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=Record ID] }
   }
   KEYS

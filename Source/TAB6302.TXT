@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,13 +13,17 @@
   }
   FIELDS
   {
-    { 1   ;   ;ReportID            ;GUID          ;CaptionML=[DEU=ReportID;
+    { 1   ;   ;ReportID            ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ReportID;
                                                               ENU=ReportID] }
-    { 2   ;   ;ReportName          ;Text100       ;CaptionML=[DEU=ReportName;
+    { 2   ;   ;ReportName          ;Text100       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ReportName;
                                                               ENU=ReportName] }
-    { 3   ;   ;EmbedUrl            ;Text250       ;CaptionML=[DEU=EmbedUrl;
+    { 3   ;   ;EmbedUrl            ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=EmbedUrl;
                                                               ENU=EmbedUrl] }
-    { 4   ;   ;Enabled             ;Boolean       ;CaptionML=[DEU=Aktiviert;
+    { 4   ;   ;Enabled             ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Aktiviert;
                                                               ENU=Enabled] }
   }
   KEYS

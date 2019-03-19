@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -532,10 +532,6 @@
                OnAfterGetRecord=VAR
                                   PermissionManager@1000 : Codeunit 9002;
                                 BEGIN
-                                  PostedShipmentDate := 0D;
-                                  IF Quantity <> 0 THEN
-                                    PostedShipmentDate := FindPostedShipmentDate;
-
                                   IF Type = Type::"G/L Account" THEN
                                     "No." := '';
 
@@ -648,7 +644,7 @@
                SourceExpr=FIELDCAPTION("No.") }
 
     { 167 ;2   ;Column  ;ShipmentDate_Line   ;
-               SourceExpr=FORMAT(PostedShipmentDate) }
+               SourceExpr=FORMAT("Shipment Date") }
 
     { 69  ;2   ;Column  ;ShipmentDate_Line_Lbl;
                SourceExpr=PostedShipmentDateLbl }
@@ -1230,7 +1226,7 @@
       ShiptoAddrLbl@1085 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       ShptMethodDescLbl@1086 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       SubtotalLbl@1087 : TextConst 'DEU=Zw.summe;ENU=Subtotal';
-      TotalLbl@1088 : TextConst 'DEU=Gesamt;ENU=Total';
+      TotalLbl@1088 : TextConst 'DEU=Gesamtbetrag;ENU=Total';
       VATAmtSpecificationLbl@1037 : TextConst 'DEU=MwSt.-Betrag - Spezifikation;ENU=VAT Amount Specification';
       VATAmtLbl@1091 : TextConst 'DEU=MwSt.- Betrag;ENU=VAT Amount';
       VATAmountLCYLbl@1027 : TextConst 'DEU=MwSt.-Betrag (MW);ENU=VAT Amount (LCY)';
@@ -1257,7 +1253,6 @@
       SegManagement@1020 : Codeunit 5051;
       JobNo@1098 : Code[20];
       JobTaskNo@1099 : Code[20];
-      PostedShipmentDate@1044 : Date;
       WorkDescriptionLine@1092 : Text;
       CustAddr@1021 : ARRAY [8] OF Text[50];
       ChecksPayableText@1120 : Text;
@@ -1330,40 +1325,6 @@
     LOCAL PROCEDURE InitLogInteraction@1();
     BEGIN
       LogInteraction := SegManagement.FindInteractTmplCode(4) <> '';
-    END;
-
-    LOCAL PROCEDURE FindPostedShipmentDate@6() : Date;
-    VAR
-      SalesShipmentHeader@1000 : Record 110;
-      SalesShipmentBuffer2@1001 : Record 7190;
-    BEGIN
-      IF Line."Shipment No." <> '' THEN
-        IF SalesShipmentHeader.GET(Line."Shipment No.") THEN
-          EXIT(SalesShipmentHeader."Posting Date");
-
-      IF Line.Type = Line.Type::" " THEN
-        EXIT(0D);
-
-      ShipmentLine.GetLinesForSalesInvoiceLine(Line,Header);
-
-      ShipmentLine.RESET;
-      ShipmentLine.SETRANGE("Line No." ,Line."Line No.");
-      IF ShipmentLine.FIND('-') THEN BEGIN
-        SalesShipmentBuffer2 := ShipmentLine;
-        IF NOT DisplayShipmentInformation THEN
-          IF ShipmentLine.NEXT = 0 THEN BEGIN
-            ShipmentLine.GET(
-              SalesShipmentBuffer2."Document No.",SalesShipmentBuffer2."Line No.",SalesShipmentBuffer2."Entry No.");
-            ShipmentLine.DELETE;
-            EXIT(SalesShipmentBuffer2."Posting Date");
-          END;
-        ShipmentLine.CALCSUMS(Quantity);
-        IF ShipmentLine.Quantity <> Line.Quantity THEN BEGIN
-          ShipmentLine.DELETEALL;
-          EXIT(Header."Posting Date");
-        END;
-      END;
-      EXIT(Header."Posting Date");
     END;
 
     LOCAL PROCEDURE DocumentCaption@4() : Text[250];

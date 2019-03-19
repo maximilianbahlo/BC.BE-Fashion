@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -193,6 +193,10 @@
                                                    TestTableRelation=No;
                                                    CaptionML=[DEU=Ressourcenfilter;
                                                               ENU=Resource Filter] }
+    { 103 ;   ;Ignore Status on Service Docs.;Boolean;
+                                                   InitValue=Yes;
+                                                   CaptionML=[DEU=Status in Servicebelegen ignorieren.;
+                                                              ENU=Ignore Status on Service Docs.] }
   }
   KEYS
   {

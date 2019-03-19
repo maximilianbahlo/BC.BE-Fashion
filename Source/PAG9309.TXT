@@ -4,7 +4,7 @@
   {
     Date=21.12.17;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,FN10.04;
+    Version List=NAVW111.00.00.19846;
   }
   PROPERTIES
   {
@@ -411,9 +411,6 @@
                 ApplicationArea=#All;
                 SourceExpr="Buy-from Vendor No." }
 
-    { 5079202;2;Field     ;
-                SourceExpr="Vendor Cr. Memo No." }
-
     { 13  ;2   ;Field     ;
                 ToolTipML=[DEU=Gibt die Bestelladresse des verknüpften Kreditors an.;
                            ENU=Specifies the order address of the related vendor.];
@@ -568,7 +565,8 @@
                 ToolTipML=[DEU=Gibt den Währungscode der Beträge in den Einkaufszeilen an.;
                            ENU=Specifies the code of the currency of the amounts on the purchase lines.];
                 ApplicationArea=#Advanced;
-                SourceExpr="Currency Code" }
+                SourceExpr="Currency Code";
+                Visible=FALSE }
 
     { 1102601002;2;Field  ;
                 ToolTipML=[DEU=Gibt das Datum an, an dem der zugehörige Beleg erstellt wurde.;
@@ -581,13 +579,15 @@
                 ToolTipML=[DEU=Gibt an, ob der Datensatz geöffnet ist, noch genehmigt werden muss, für die Vorauszahlung fakturiert oder zur Weiterbearbeitung freigegeben wurde.;
                            ENU=Specifies whether the record is open, waiting to be approved, invoiced for prepayment, or released to the next stage of processing.];
                 ApplicationArea=#Advanced;
-                SourceExpr=Status }
+                SourceExpr=Status;
+                Visible=FALSE }
 
     { 1102601006;2;Field  ;
                 ToolTipML=[DEU=Gibt eine Formel an, die das Fälligkeitsdatum, das Skontodatum und den Skontobetrag berechnet.;
                            ENU=Specifies a formula that calculates the payment due date, payment discount date, and payment discount amount.];
                 ApplicationArea=#Advanced;
-                SourceExpr="Payment Terms Code" }
+                SourceExpr="Payment Terms Code";
+                Visible=FALSE }
 
     { 1102601008;2;Field  ;
                 ToolTipML=[DEU=Gibt das Fälligkeitsdatum der Rechnung an. Die Anwendung berechnet das Datum unter Verwendung der Felder "Zlg.-Bedingungscode" und "Belegdatum".;
@@ -605,7 +605,8 @@
                 ToolTipML=[DEU=Gibt den Skontosatz an, der gewährt wird, wenn die Zahlung am oder vor dem Datum im Feld "Skontodatum" erfolgt.;
                            ENU=Specifies the payment discount percent granted if payment is made on or before the date in the Pmt. Discount Date field.];
                 ApplicationArea=#Advanced;
-                SourceExpr="Payment Discount %" }
+                SourceExpr="Payment Discount %";
+                Visible=FALSE }
 
     { 1102601012;2;Field  ;
                 ToolTipML=[DEU=Gibt die Art des gebuchten Belegs an, mit dem dieser Beleg oder die Buch.-Blattzeile beim Buchen ausgeglichen wird, z. B. zum Registrieren der Zahlung.;
@@ -620,12 +621,6 @@
                 ApplicationArea=#All;
                 SourceExpr="Job Queue Status";
                 Visible=JobQueueActive }
-
-    { 5079200;2;Field     ;
-                SourceExpr="Vendor Shipment No." }
-
-    { 5079201;2;Field     ;
-                SourceExpr="Vendor Invoice No." }
 
     { 1900000007;0;Container;
                 ContainerType=FactBoxArea }
@@ -662,7 +657,6 @@
       OpenApprovalEntriesExist@1003 : Boolean;
       IsOfficeAddin@1002 : Boolean;
       CanCancelApprovalForRecord@1004 : Boolean;
-      PurchaseHeaderExtended_GT@5079200 : Record 5232545;
       ReadyToPostQst@1000 : TextConst '@@@=%1 - selected count, %2 - total count;DEU=%1 von %2 ausgewählten Gutschriften sind für die Buchung bereit. \Möchten Sie fortfahren und diese buchen?;ENU=%1 out of %2 selected credit memos are ready for post. \Do you want to continue and post them?';
       CanRequestApprovalForFlow@1005 : Boolean;
       CanCancelApprovalForFlow@1006 : Boolean;
@@ -689,12 +683,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-
-      BEDAV SF 20.04.15 Felder ein/ausgeblendet
-      beterna USC 05.05.2017 PurchaseHeaderExtended_GT ergänzt für die Anzeige von ausgelagerten Feldern (#901)
-    }
     END.
   }
 }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -264,6 +264,10 @@
         FileName := STRSUBSTNO('%1.docx',CREATEGUID);
         FileName := FileMgt.BLOBExport(TempBlob,FileName,FALSE);
 
+        IF PrinterName = '' THEN
+          IF NOT SelectPrinter(PrinterName,Collate,Copies) THEN
+            EXIT;
+
         WordDocument := WordHelper.CallOpen(WordApplication,FileName,FALSE,FALSE);
         WordHelper.CallPrintOut(WordDocument,PrinterName,Collate,Copies);
 
@@ -278,6 +282,33 @@
         ELSE
           FileMgt.BLOBExport(TempBlob,UserFileName(ReportID,FileTypeWordTxt),TRUE);
       END;
+    END;
+
+    LOCAL PROCEDURE SelectPrinter@8(VAR PrinterName@1006 : Text;VAR Collate@1005 : Boolean;VAR Copies@1004 : Integer) : Boolean;
+    VAR
+      DotNetPrintDialog@1002 : DotNet "'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.PrintDialog" RUNONCLIENT;
+      DotNetDialogResult@1001 : DotNet "'System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'.System.Windows.Forms.DialogResult" RUNONCLIENT;
+      DotNetPrinterSettings@1000 : DotNet "'System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a'.System.Drawing.Printing.PrinterSettings" RUNONCLIENT;
+      PrintDialogResult@1003 : Integer;
+    BEGIN
+      DotNetPrinterSettings := DotNetPrinterSettings.PrinterSettings;
+      DotNetPrintDialog := DotNetPrintDialog.PrintDialog;
+
+      DotNetPrintDialog.ShowNetwork := TRUE;
+      DotNetDialogResult := DotNetPrintDialog.ShowDialog;
+      PrintDialogResult := DotNetDialogResult;
+
+      // 1 - means OK
+      // 6 - means YES
+      IF NOT (PrintDialogResult IN [1,6]) THEN
+        EXIT(FALSE);
+
+      DotNetPrinterSettings := DotNetPrintDialog.PrinterSettings;
+      PrinterName := DotNetPrinterSettings.PrinterName;
+      Collate := DotNetPrinterSettings.Collate;
+      Copies := DotNetPrinterSettings.Copies;
+
+      EXIT(TRUE);
     END;
 
     [TryFunction]

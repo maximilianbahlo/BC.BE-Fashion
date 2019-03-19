@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00,INS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -192,22 +192,6 @@
                                                               ENU=Add. Fee per Line Account] }
     { 20  ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
-    { 40  ;   ;Used in Customers   ;Integer       ;FieldClass=FlowField;
-                                                   CalcFormula=Count(Customer WHERE (Customer Posting Group=FIELD(Code)));
-                                                   CaptionML=[DEU=In Debitoren verwendet;
-                                                              ENU=Used in Customers];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
-    { 41  ;   ;Used in Ledger Entries;Integer     ;FieldClass=FlowField;
-                                                   CalcFormula=Count("Cust. Ledger Entry" WHERE (Customer Posting Group=FIELD(Code)));
-                                                   CaptionML=[DEU=In Posten verwendet;
-                                                              ENU=Used in Ledger Entries];
-                                                   BlankZero=Yes;
-                                                   Editable=No }
-    { 5483207;;Installment Account ;Code20        ;TableRelation="G/L Account";
-                                                   CaptionML=[DEU=Ratenzahlungskonto;
-                                                              ENU=Installment Account];
-                                                   Description=INS }
   }
   KEYS
   {
@@ -227,9 +211,16 @@
       YouCannotDeleteErr@1004 : TextConst '@@@="%1 = Code";DEU=Sie können %1 nicht löschen.;ENU=You cannot delete %1.';
 
     LOCAL PROCEDURE CheckCustEntries@13();
+    VAR
+      Customer@1000 : Record 18;
+      CustLedgerEntry@1001 : Record 21;
     BEGIN
-      CALCFIELDS("Used in Customers","Used in Ledger Entries");
-      IF ("Used in Customers" > 0) OR ("Used in Ledger Entries" > 0) THEN
+      Customer.SETRANGE("Customer Posting Group",Code);
+      IF NOT Customer.ISEMPTY THEN
+        ERROR(YouCannotDeleteErr,Code);
+
+      CustLedgerEntry.SETRANGE("Customer Posting Group",Code);
+      IF NOT CustLedgerEntry.ISEMPTY THEN
         ERROR(YouCannotDeleteErr,Code);
     END;
 
@@ -362,15 +353,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  01.11.08   Installment
-                      - Object created
-      -----------------------------------------------------
-    }
     END.
   }
 }

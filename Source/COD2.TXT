@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00,NAVDACH11.00,NAVDE11.00;
+    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348,NAVDE11.00.00.20348;
   }
   PROPERTIES
   {
@@ -621,7 +621,7 @@
           InsertDACHRepSelection(Usage::"Intrastat Form",'1',REPORT::"Intrastat - Form DE");
           InsertDACHRepSelection(Usage::"Intrastat Disk",'1',REPORT::"Intrastat - Disk Tax Auth DE");
           InsertDACHRepSelection(Usage::"Intrastat Checklist",'1',REPORT::"Intrastat - Checklist DE");
-          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat Disk (Labels)");
+          InsertDACHRepSelection(Usage::"Intrastat Disklabel",'1',REPORT::"Intrastat  Disk (Labels)");
         END;
     END;
 
@@ -960,6 +960,9 @@
       CustomReportLayout@1006 : Record 9650;
       ReportLayoutSelection@1007 : Record 9651;
     BEGIN
+      IF Rec.ISTEMPORARY THEN
+        EXIT;
+
       AssistedCompanySetupStatus.SETRANGE("Company Name",Rec.Name);
       AssistedCompanySetupStatus.DELETEALL;
       UserGroupMember.SETRANGE("Company Name",Rec.Name);

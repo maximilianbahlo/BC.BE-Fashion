@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -28,9 +28,11 @@
                                                    OptionString=New Record,Approval,Overdue }
     { 4   ;   ;Recipient User ID   ;Code50        ;TableRelation="User Setup"."User ID";
                                                    ValidateTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID des Empfängers;
                                                               ENU=Recipient User ID] }
-    { 5   ;   ;Triggered By Record ;RecordID      ;CaptionML=[DEU=Ausgelöst von Datensatz;
+    { 5   ;   ;Triggered By Record ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausgelöst von Datensatz;
                                                               ENU=Triggered By Record] }
     { 6   ;   ;Link Target Page    ;Integer       ;TableRelation="Page Metadata".ID;
                                                    CaptionML=[DEU=Link zur Zielseite;
@@ -45,6 +47,7 @@
                                                               ENU=Created Date-Time];
                                                    Editable=No }
     { 10  ;   ;Created By          ;Code50        ;TableRelation=User."User Name";
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Erstellt von;
                                                               ENU=Created By];
                                                    Editable=No }

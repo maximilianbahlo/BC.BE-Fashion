@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -33,19 +33,23 @@
                                                                 UpdateCustomerId;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Deb.-Nr.;
                                                               ENU=Sell-to Customer No.];
                                                    NotBlank=Yes }
-    { 3   ;   ;No.                 ;Code20        ;CaptionML=[DEU=Nr.;
+    { 3   ;   ;No.                 ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
     { 23  ;   ;Payment Terms Code  ;Code10        ;TableRelation="Payment Terms";
                                                    OnValidate=BEGIN
                                                                 UpdatePaymentTermsId;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsbedingungscode;
                                                               ENU=Payment Terms Code] }
     { 31  ;   ;Customer Posting Group;Code20      ;TableRelation="Customer Posting Group";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Debitorenbuchungsgruppe;
                                                               ENU=Customer Posting Group] }
     { 32  ;   ;Currency Code       ;Code10        ;TableRelation=Currency;
@@ -53,11 +57,14 @@
                                                                 UpdateCurrencyId;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 35  ;   ;Prices Including VAT;Boolean       ;CaptionML=[DEU=Preise inkl. MwSt.;
+    { 35  ;   ;Prices Including VAT;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Preise inkl. MwSt.;
                                                               ENU=Prices Including VAT] }
     { 43  ;   ;Salesperson Code    ;Code20        ;TableRelation=Salesperson/Purchaser;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verkäufercode;
                                                               ENU=Salesperson Code] }
     { 56  ;   ;Recalculate Invoice Disc.;Boolean  ;FieldClass=FlowField;
@@ -67,97 +74,123 @@
                                                    CaptionML=[DEU=Rechnungsrabatt neu berechnen;
                                                               ENU=Recalculate Invoice Disc.];
                                                    Editable=No }
-    { 60  ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 60  ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 61  ;   ;Amount Including VAT;Decimal       ;CaptionML=[DEU=Betrag inklusive MwSt.;
+    { 61  ;   ;Amount Including VAT;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag inklusive MwSt.;
                                                               ENU=Amount Including VAT];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
     { 79  ;   ;Sell-to Customer Name;Text50       ;TableRelation=Customer.Name;
                                                    ValidateTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Name;
                                                               ENU=Sell-to Customer Name] }
-    { 81  ;   ;Sell-to Address     ;Text50        ;CaptionML=[DEU=Verk. an Adresse;
+    { 81  ;   ;Sell-to Address     ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verk. an Adresse;
                                                               ENU=Sell-to Address] }
-    { 82  ;   ;Sell-to Address 2   ;Text50        ;CaptionML=[DEU=Verk. an Adresse 2;
+    { 82  ;   ;Sell-to Address 2   ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verk. an Adresse 2;
                                                               ENU=Sell-to Address 2] }
     { 83  ;   ;Sell-to City        ;Text30        ;TableRelation=IF (Sell-to Country/Region Code=CONST()) "Post Code".City
                                                                  ELSE IF (Sell-to Country/Region Code=FILTER(<>'')) "Post Code".City WHERE (Country/Region Code=FIELD(Sell-to Country/Region Code));
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Ort;
                                                               ENU=Sell-to City] }
-    { 84  ;   ;Sell-to Contact     ;Text50        ;CaptionML=[DEU=Verk. an Kontakt;
+    { 84  ;   ;Sell-to Contact     ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verk. an Kontakt;
                                                               ENU=Sell-to Contact] }
     { 88  ;   ;Sell-to Post Code   ;Code20        ;TableRelation=IF (Sell-to Country/Region Code=CONST()) "Post Code"
                                                                  ELSE IF (Sell-to Country/Region Code=FILTER(<>'')) "Post Code" WHERE (Country/Region Code=FIELD(Sell-to Country/Region Code));
                                                    ValidateTableRelation=No;
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an PLZ;
                                                               ENU=Sell-to Post Code] }
-    { 89  ;   ;Sell-to County      ;Text30        ;CaptionML=[DEU=Verk. an Bundesregion;
+    { 89  ;   ;Sell-to County      ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verk. an Bundesregion;
                                                               ENU=Sell-to County] }
     { 90  ;   ;Sell-to Country/Region Code;Code10 ;TableRelation=Country/Region;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Landes-/Regionscode;
                                                               ENU=Sell-to Country/Region Code] }
-    { 99  ;   ;Document Date       ;Date          ;CaptionML=[DEU=Belegdatum;
+    { 99  ;   ;Document Date       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegdatum;
                                                               ENU=Document Date] }
-    { 100 ;   ;External Document No.;Code35       ;CaptionML=[DEU=Externe Belegnummer;
+    { 100 ;   ;External Document No.;Code35       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Externe Belegnummer;
                                                               ENU=External Document No.] }
     { 1304;   ;Cust. Ledger Entry No.;Integer     ;TableRelation="Cust. Ledger Entry"."Entry No.";
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Debitorenposten Lfd. Nr.;
                                                               ENU=Cust. Ledger Entry No.] }
-    { 1305;   ;Invoice Discount Amount;Decimal    ;CaptionML=[DEU=Rechnungsrabattbetrag;
+    { 1305;   ;Invoice Discount Amount;Decimal    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rechnungsrabattbetrag;
                                                               ENU=Invoice Discount Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
     { 5052;   ;Sell-To Contact No. ;Code20        ;TableRelation=Contact;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Verk. an Kontaktnr.;
                                                               ENU=Sell-To Contact No.] }
     { 5750;   ;Shipping Advice     ;Option        ;AccessByPermission=TableData 110=R;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Versandanweisung;
                                                               ENU=Shipping Advice];
                                                    OptionCaptionML=[DEU=Teillieferung,Komplettlieferung;
                                                                     ENU=Partial,Complete];
                                                    OptionString=Partial,Complete }
-    { 5752;   ;Completely Shipped  ;Boolean       ;CaptionML=[DEU=Komplettlieferung (Ausgang);
+    { 5752;   ;Completely Shipped  ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Komplettlieferung (Ausgang);
                                                               ENU=Completely Shipped] }
     { 5790;   ;Requested Delivery Date;Date       ;AccessByPermission=TableData 99000880=R;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Gewünschtes Lieferdatum;
                                                               ENU=Requested Delivery Date] }
-    { 8000;   ;Id                  ;GUID          ;CaptionML=[DEU=ID;
+    { 8000;   ;Id                  ;GUID          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID;
                                                               ENU=Id] }
-    { 9600;   ;Total Tax Amount    ;Decimal       ;CaptionML=[DEU=Gesamter Steuerbetrag;
+    { 9600;   ;Total Tax Amount    ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gesamter Steuerbetrag;
                                                               ENU=Total Tax Amount];
                                                    AutoFormatType=1;
                                                    AutoFormatExpr="Currency Code" }
-    { 9601;   ;Status              ;Option        ;CaptionML=[DEU=Status;
+    { 9601;   ;Status              ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Status;
                                                               ENU=Status];
                                                    OptionCaptionML=[@@@={Locked};
                                                                     DEU=Draft,In Review,Open;
                                                                     ENU=Draft,In Review,Open];
                                                    OptionString=Draft,In Review,Open }
-    { 9624;   ;Discount Applied Before Tax;Boolean;CaptionML=[DEU=Rabatt vor Steuern;
+    { 9624;   ;Discount Applied Before Tax;Boolean;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Rabatt vor Steuern;
                                                               ENU=Discount Applied Before Tax] }
-    { 9630;   ;Last Modified Date Time;DateTime   ;CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
+    { 9630;   ;Last Modified Date Time;DateTime   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum/Uhrzeit der letzten Änderung;
                                                               ENU=Last Modified Date Time] }
     { 9631;   ;Customer Id         ;GUID          ;TableRelation=Customer.Id;
                                                    OnValidate=BEGIN
                                                                 UpdateCustomerNo;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Debitoren-ID;
                                                               ENU=Customer Id] }
-    { 9633;   ;Contact Graph Id    ;Text250       ;CaptionML=[DEU=Kontakt-Graph-ID;
+    { 9633;   ;Contact Graph Id    ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontakt-Graph-ID;
                                                               ENU=Contact Graph Id] }
     { 9634;   ;Currency Id         ;GUID          ;TableRelation=Currency.Id;
                                                    OnValidate=BEGIN
                                                                 UpdateCurrencyCode;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Währungskennung;
                                                               ENU=Currency Id] }
     { 9635;   ;Payment Terms Id    ;GUID          ;TableRelation="Payment Terms".Id;
@@ -165,6 +198,7 @@
                                                                 UpdatePaymentTermsCode;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Zahlungsbedingungskennung;
                                                               ENU=Payment Terms Id] }
   }

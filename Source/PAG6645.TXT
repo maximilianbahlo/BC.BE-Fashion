@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846,NAVDACH11.00.00.19846;
+    Version List=NAVW111.00.00.20348,NAVDACH11.00.00.20348;
   }
   PROPERTIES
   {
@@ -360,14 +360,14 @@
                 Visible=FALSE }
 
     { 92  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer des Rahmenauftrags an, aus dem der Datensatz stammt.;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellung an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order that the record originates from.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order No.";
                 Visible=FALSE }
 
     { 94  ;2   ;Field     ;
-                ToolTipML=[DEU=Gibt die Nummer der Rahmenauftragszeile an, aus der der Datensatz stammt.;
+                ToolTipML=[DEU=Gibt die Nummer der Rahmenbestellungszeile an, aus der der Datensatz stammt.;
                            ENU=Specifies the number of the blanket order line that the record originates from.];
                 ApplicationArea=#Advanced;
                 SourceExpr="Blanket Order Line No.";

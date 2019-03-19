@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -168,7 +168,7 @@
       ServerFile.CLOSE;
       ClientDirectory := GetDirectoryName(DownloadTempFile(ServerFileName));
       IF ERASE(ServerFileName) THEN;
-      DeleteClientFile(CombinePath(ClientDirectory,ServerFileName));
+      DeleteClientFile(CombinePath(ClientDirectory,GetFileName(ServerFileName)));
       ClientDirectory := CombinePath(ClientDirectory,CREATEGUID);
       CreateClientDirectory(ClientDirectory);
     END;

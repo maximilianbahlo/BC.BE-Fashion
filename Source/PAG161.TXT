@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -141,7 +141,7 @@
                 Editable=FALSE }
 
     { 76  ;2   ;Field     ;
-                CaptionML=[DEU=Total inkl. MwSt.;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Gesamtbetrag inkl. MwSt. über alle Zeilen des Einkaufsbelegs an. Dieser Betrag wird auf das Kreditorensammelkonto verbucht. Dies ist der Betrag, den Sie dem Kreditor auf der Basis dieses Einkaufsbelegs schulden. Wenn der Beleg eine Gutschrift ist, ist dies der Betrag, den der Kreditor Ihnen schuldet.;
                            ENU=Specifies the total amount including VAT that will be posted to the vendor's account for all the lines in the purchase document. This is the amount that you owe the vendor based on this purchase document. If the document is a credit memo, it is the amount that the vendor owes you.];

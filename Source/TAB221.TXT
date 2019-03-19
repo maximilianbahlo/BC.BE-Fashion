@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP10.00;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -222,9 +222,6 @@
                                                    CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID];
                                                    Editable=No }
-    { 5157802;;Invoice Entrance Date;Date         ;CaptionML=[DEU=Belegeingangsdatum;
-                                                              ENU=Document Entrance Date];
-                                                   Description=TAX }
   }
   KEYS
   {
@@ -245,8 +242,6 @@
       GenBusPostingGrp@1003 : Record 250;
       GenProdPostingGrp@1004 : Record 251;
       DimMgt@1005 : Codeunit 408;
-      "+++OPplus+++"@5157802 : Integer;
-      OPPTriggerMgt@5157803 : Codeunit 5158001;
 
     [External]
     PROCEDURE UpdateAllocations@2(VAR GenJnlLine@1000 : Record 81);
@@ -287,11 +282,6 @@
             IF NOT FromAllocations THEN
               GenJnlAlloc.CheckVAT(GenJnlLine);
             IF GenJnlAlloc."Allocation Quantity" = 0 THEN BEGIN
-              // gbedv OPP ------------------------------------------------- BEGIN
-              IF NOT OPPTriggerMgt.IsImportedAsAccount(GenJnlLine) THEN
-                TotalAmountLCY2 := TotalAmountLCY2 - (-GenJnlLine."Amount (LCY)") * GenJnlAlloc."Allocation %" / 100
-              ELSE
-              // gbedv OPP ------------------------------------------------- END
               TotalAmountLCY2 := TotalAmountLCY2 - GenJnlLine."Amount (LCY)" * GenJnlAlloc."Allocation %" / 100;
               GenJnlAlloc.Amount := ROUND(TotalAmountLCY2) - TotalAmountLCYRnded2;
               TotalAmountLCYRnded2 := TotalAmountLCYRnded2 + GenJnlAlloc.Amount;
@@ -308,11 +298,6 @@
               TotalPct := TotalPct + GenJnlAlloc."Allocation Quantity" / TotalQty * 100;
               GenJnlAlloc."Allocation %" := ROUND(TotalPct,0.01) - TotalPctRnded;
               TotalPctRnded := TotalPctRnded + GenJnlAlloc."Allocation %";
-              // gbedv OPP ------------------------------------------------- BEGIN
-              IF NOT OPPTriggerMgt.IsImportedAsAccount(GenJnlLine) THEN
-                TotalAmountLCY := TotalAmountLCY - (-GenJnlLine."Amount (LCY)") * GenJnlAlloc."Allocation Quantity" / TotalQty
-              ELSE
-              // gbedv OPP ------------------------------------------------- END
               TotalAmountLCY := TotalAmountLCY - GenJnlLine."Amount (LCY)" * GenJnlAlloc."Allocation Quantity" / TotalQty;
               GenJnlAlloc.Amount := ROUND(TotalAmountLCY) - TotalAmountLCYRnded;
               TotalAmountLCYRnded := TotalAmountLCYRnded + GenJnlAlloc.Amount;
@@ -486,15 +471,6 @@
     END;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-
-      No.  Date       changed
-      -----------------------------------------------------
-      OPP  15.10.13   - New Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

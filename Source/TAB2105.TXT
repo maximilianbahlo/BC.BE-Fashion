@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,20 +14,25 @@
   FIELDS
   {
     { 1   ;   ;Ledger Entry No.    ;Integer       ;TableRelation="G/L Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Postennr.;
                                                               ENU=Ledger Entry No.] }
-    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;
+    { 2   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Typ;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=" ,Zahlung,Rechnung,Gutschrift,Zinsrechnung,Mahnung,Erstattung";
                                                                     ENU=" ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund"];
                                                    OptionString=[ ,Payment,Invoice,Credit Memo,Finance Charge Memo,Reminder,Refund] }
-    { 3   ;   ;Amount              ;Decimal       ;CaptionML=[DEU=Betrag;
+    { 3   ;   ;Amount              ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Betrag;
                                                               ENU=Amount];
                                                    AutoFormatType=10;
                                                    AutoFormatExpr='1' }
-    { 4   ;   ;Date Received       ;Date          ;CaptionML=[DEU=Empfangsdatum;
+    { 4   ;   ;Date Received       ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Empfangsdatum;
                                                               ENU=Date Received] }
-    { 5   ;   ;Payment Method      ;Code10        ;CaptionML=[DEU=Zahlungsform;
+    { 5   ;   ;Payment Method      ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zahlungsform;
                                                               ENU=Payment Method] }
   }
   KEYS

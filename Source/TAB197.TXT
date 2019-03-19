@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,41 +13,58 @@
   }
   FIELDS
   {
-    { 1   ;   ;No.                 ;Integer       ;CaptionML=[DEU=Nr.;
+    { 1   ;   ;No.                 ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 2   ;   ;Date                ;Date          ;CaptionML=[DEU=Datum;
+    { 2   ;   ;Date                ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datum;
                                                               ENU=Date] }
-    { 3   ;   ;Closed Period       ;Boolean       ;CaptionML=[DEU=Geschlossene Periode;
+    { 3   ;   ;Closed Period       ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geschlossene Periode;
                                                               ENU=Closed Period] }
-    { 4   ;   ;Account Schedule Name;Code10       ;CaptionML=[DEU=Kontenschemaname;
+    { 4   ;   ;Account Schedule Name;Code10       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontenschemaname;
                                                               ENU=Account Schedule Name] }
-    { 5   ;   ;KPI Code            ;Code10        ;CaptionML=[DEU=KPI-Code;
+    { 5   ;   ;KPI Code            ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=KPI-Code;
                                                               ENU=KPI Code] }
-    { 6   ;   ;KPI Name            ;Text50        ;CaptionML=[DEU=KPI-Name;
+    { 6   ;   ;KPI Name            ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=KPI-Name;
                                                               ENU=KPI Name] }
-    { 7   ;   ;Net Change Actual   ;Decimal       ;CaptionML=[DEU=Nettoänderung - Ist;
+    { 7   ;   ;Net Change Actual   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nettoänderung - Ist;
                                                               ENU=Net Change Actual] }
-    { 8   ;   ;Balance at Date Actual;Decimal     ;CaptionML=[DEU=Saldo bis Datum - Ist;
+    { 8   ;   ;Balance at Date Actual;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo bis Datum - Ist;
                                                               ENU=Balance at Date Actual] }
-    { 9   ;   ;Net Change Budget   ;Decimal       ;CaptionML=[DEU=Nettoänderung Budget;
+    { 9   ;   ;Net Change Budget   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nettoänderung Budget;
                                                               ENU=Net Change Budget] }
-    { 10  ;   ;Balance at Date Budget;Decimal     ;CaptionML=[DEU="Saldo bis Datum - Budget  ";
+    { 10  ;   ;Balance at Date Budget;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU="Saldo bis Datum - Budget  ";
                                                               ENU=Balance at Date Budget] }
-    { 11  ;   ;Net Change Actual Last Year;Decimal;CaptionML=[DEU=Nettoänderung - Ist - Vorjahr;
+    { 11  ;   ;Net Change Actual Last Year;Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nettoänderung - Ist - Vorjahr;
                                                               ENU=Net Change Actual Last Year] }
     { 12  ;   ;Balance at Date Act. Last Year;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Saldo bis Datum - Ist - Vorjahr;
                                                               ENU=Balance at Date Act. Last Year] }
-    { 13  ;   ;Net Change Budget Last Year;Decimal;CaptionML=[DEU=Nettoänderung - Budget - Vorjahr;
+    { 13  ;   ;Net Change Budget Last Year;Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nettoänderung - Budget - Vorjahr;
                                                               ENU=Net Change Budget Last Year] }
     { 14  ;   ;Balance at Date Bud. Last Year;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Saldo bis Datum - Budget - Vorjahr;
                                                               ENU=Balance at Date Bud. Last Year] }
-    { 15  ;   ;Net Change Forecast ;Decimal       ;CaptionML=[DEU=Nettoänderung - Plan;
+    { 15  ;   ;Net Change Forecast ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nettoänderung - Plan;
                                                               ENU=Net Change Forecast] }
-    { 16  ;   ;Balance at Date Forecast;Decimal   ;CaptionML=[DEU=Saldo bis Datum - Plan;
+    { 16  ;   ;Balance at Date Forecast;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Saldo bis Datum - Plan;
                                                               ENU=Balance at Date Forecast] }
-    { 17  ;   ;Dimension Set ID    ;Integer       ;CaptionML=[DEU=Dimensionssatz-ID;
+    { 17  ;   ;Dimension Set ID    ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimensionssatz-ID;
                                                               ENU=Dimension Set ID] }
   }
   KEYS

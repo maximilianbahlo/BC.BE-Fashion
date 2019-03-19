@@ -1,4 +1,4 @@
-﻿OBJECT Report 11000 Intrastat Disk (Labels)
+﻿OBJECT Report 11000 Intrastat  Disk (Labels)
 {
   OBJECT-PROPERTIES
   {

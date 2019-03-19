@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -99,11 +99,17 @@
     END;
 
     PROCEDURE Prepare@10();
+    VAR
+      IsListEmpty@1000 : Boolean;
     BEGIN
       IF IsPrepareEnabled THEN
-        IF IsCurrentSessionActiveOnly THEN
-          InitTableList
-        ELSE
+        IF IsCurrentSessionActiveOnly THEN BEGIN
+          IsListEmpty := NOT InitTableList;
+          IF IsListEmpty THEN BEGIN
+            UpdateGLSetup;
+            InitNewGlobalDimCodes;
+          END;
+        END ELSE
           SendCloseSessionsNotification;
     END;
 
@@ -488,12 +494,14 @@
       EXIT(1);
     END;
 
-    PROCEDURE InitTableList@7();
+    PROCEDURE InitTableList@7() : Boolean;
     VAR
       ChangeGlobalDimLogEntry@1002 : Record 483;
       TempAllObjWithCaption@1000 : TEMPORARY Record 2000000058;
       TempParentTableInteger@1001 : TEMPORARY Record 2000000026;
+      TotalRecords@1003 : Integer;
     BEGIN
+      TotalRecords := 0;
       ChangeGlobalDimLogEntry.LOCKTABLE;
       ChangeGlobalDimLogEntry.DELETEALL;
       IF FindTablesWithDims(TempAllObjWithCaption) THEN BEGIN
@@ -505,6 +513,7 @@
           ChangeGlobalDimLogEntry."Change Type 1" := ChangeType[1];
           ChangeGlobalDimLogEntry."Change Type 2" := ChangeType[2];
           FillTableData(ChangeGlobalDimLogEntry);
+          TotalRecords += ChangeGlobalDimLogEntry."Total Records";
           TempParentTableInteger.Number := ChangeGlobalDimLogEntry."Parent Table ID";
           IF TempParentTableInteger.Number <> 0 THEN
             TempParentTableInteger.INSERT;
@@ -519,6 +528,9 @@
             END;
           UNTIL TempParentTableInteger.NEXT = 0;
       END;
+      IF TotalRecords = 0 THEN
+        ChangeGlobalDimLogEntry.DELETEALL;
+      EXIT(TotalRecords <> 0);
     END;
 
     LOCAL PROCEDURE TestDirectModifyPermission@51(VAR RecRef@1000 : RecordRef);

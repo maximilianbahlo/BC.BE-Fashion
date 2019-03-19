@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -2118,11 +2118,11 @@
     BEGIN
       IF (TempTrackingSpecification."Lot No." = '') OR (TempTrackingSpecification."Serial No." = '') THEN
         EXIT;
-      TempTrackingSpecification.SetTrackingFilterFromSpec(TempTrackingSpecification);
+      TempTrackingSpecification.SETRANGE("Lot No.",TempTrackingSpecification."Lot No.");
       TempTrackingSpecification.SETFILTER("Expiration Date",'<>%1',TempTrackingSpecification."Expiration Date");
       IF NOT TempTrackingSpecification.ISEMPTY THEN
         ERROR(Text007,TempTrackingSpecification."Lot No.");
-      TempTrackingSpecification.ClearTrackingFilter;
+      TempTrackingSpecification.SETRANGE("Lot No.");
       TempTrackingSpecification.SETRANGE("Expiration Date");
     END;
 
@@ -2132,12 +2132,10 @@
       IF TempTrackingSpecification."New Lot No." = '' THEN
         EXIT;
       TempTrackingSpecification.SETRANGE("New Lot No.",TempTrackingSpecification."New Lot No.");
-      TempTrackingSpecification.SETRANGE("New Serial No.",TempTrackingSpecification."New Serial No.");
       TempTrackingSpecification.SETFILTER("New Expiration Date",'<>%1',TempTrackingSpecification."New Expiration Date");
       IF NOT TempTrackingSpecification.ISEMPTY THEN
         ERROR(Text007,TempTrackingSpecification."New Lot No.");
       TempTrackingSpecification.SETRANGE("New Lot No.");
-      TempTrackingSpecification.SETRANGE("New Serial No.");
       TempTrackingSpecification.SETRANGE("New Expiration Date");
     END;
 
@@ -2155,7 +2153,7 @@
       END;
     END;
 
-    LOCAL PROCEDURE CalcQtyBaseRegistered@110(VAR RegisteredWhseActivityLine@1001 : Record 5773) : Decimal;
+    PROCEDURE CalcQtyBaseRegistered@110(VAR RegisteredWhseActivityLine@1001 : Record 5773) : Decimal;
     VAR
       RegisteredWhseActivityLineForCalcBaseQty@1002 : Record 5773;
     BEGIN

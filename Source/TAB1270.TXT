@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -29,7 +29,8 @@
   {
     { 1   ;   ;Primary Key         ;Code10        ;CaptionML=[DEU=Primärschlüssel;
                                                               ENU=Primary Key] }
-    { 2   ;   ;User Name           ;Text50        ;CaptionML=[DEU=Benutzername;
+    { 2   ;   ;User Name           ;Text50        ;DataClassification=EndUserIdentifiableInformation;
+                                                   CaptionML=[DEU=Benutzername;
                                                               ENU=User Name] }
     { 3   ;   ;Password Key        ;GUID          ;TableRelation="Service Password".Key;
                                                    CaptionML=[DEU=Kennwortschlüssel;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -43,7 +43,7 @@
       VmlDrawingXmlTxt@1015 : TextConst '@@@={Locked};DEU="<xml xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:o=""urn:schemas-microsoft-com:office:office"" xmlns:x=""urn:schemas-microsoft-com:office:excel""><o:shapelayout v:ext=""edit""><o:idmap v:ext=""edit"" data=""1""/></o:shapelayout><v:shapetype id=""_x0000_t202"" coordsize=""21600,21600"" o:spt=""202""  path=""m,l,21600r21600,l21600,xe""><v:stroke joinstyle=""miter""/><v:path gradientshapeok=""t"" o:connecttype=""rect""/></v:shapetype>";ENU="<xml xmlns:v=""urn:schemas-microsoft-com:vml"" xmlns:o=""urn:schemas-microsoft-com:office:office"" xmlns:x=""urn:schemas-microsoft-com:office:excel""><o:shapelayout v:ext=""edit""><o:idmap v:ext=""edit"" data=""1""/></o:shapelayout><v:shapetype id=""_x0000_t202"" coordsize=""21600,21600"" o:spt=""202""  path=""m,l,21600r21600,l21600,xe""><v:stroke joinstyle=""miter""/><v:path gradientshapeok=""t"" o:connecttype=""rect""/></v:shapetype>"';
       EndXmlTokenTxt@1017 : TextConst '@@@={Locked};DEU=</xml>;ENU=</xml>';
       VmlShapeAnchorTxt@1018 : TextConst '@@@={Locked};DEU=%1,15,%2,10,%3,31,8,9;ENU=%1,15,%2,10,%3,31,8,9';
-      FileExtensionFilterTok@1008 : TextConst 'DEU=Excel-Dateien (*.xlsx)|*.xlsx;ENU=Excel Files (*.xlsx)|*.xlsx';
+      FileExtensionFilterTok@1008 : TextConst 'DEU=Excel-Dateien (*.xlsx)|*.xlsx|Alle Dateien (*.*)|*.*;ENU=Excel Files (*.xlsx)|*.xlsx|All Files (*.*)|*.*';
       ExcelFileNameTok@1009 : TextConst '@@@="%1 = String generated from current datetime to make sure file names are unique ";DEU=*%1.xlsx;ENU=*%1.xlsx';
       ExcelFileExtensionTok@1010 : TextConst 'DEU=.xlsx;ENU=.xlsx';
       InvalidDataInSheetMsg@1020 : TextConst '@@@="%1=excel sheet name";DEU=Die Daten im Arbeitsblatt "%1" konnten aufgrund eines unbekannten Formats nicht importiert werden.;ENU=Data in sheet ''%1'' could not be imported, because the sheet has an unexpected format.';

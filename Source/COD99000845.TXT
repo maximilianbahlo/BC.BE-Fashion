@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -94,7 +94,9 @@
       Text011@1063 : TextConst 'DEU=Artikelverfolgung wurde für Artikel %1 in %2 definiert.\Möchten Sie %2 und die Artikelverfolgungszeilen löschen?;ENU=Item tracking is defined for item %1 in the %2.\Do you want to delete the %2 and the item tracking lines?';
       QtyReservedOnPickShip@1069 : Decimal;
       AssemblyTxt@1076 : TextConst 'DEU=Montage;ENU=Assembly';
-      DeleteItemReservationQst@1064 : TextConst '@@@="%1 = Document Type, %2 = Document No.";DEU=Für %1 %2 wurde eine Artikelreservierung eingerichtet. Möchten Sie den Löschvorgang trotzdem ausführen?;ENU=%1 %2 has item reservation. Do you want to delete it anyway?';
+      DeleteDocLineWithItemReservQst@1064 : TextConst '@@@="%1 = Document Type, %2 = Document No.";DEU=Für %1 %2 wurde eine Artikelreservierung eingerichtet. Möchten Sie den Löschvorgang trotzdem ausführen?;ENU=%1 %2 has item reservation. Do you want to delete it anyway?';
+      DeleteTransLineWithItemReservQst@1079 : TextConst '@@@="%1 = Document No.";DEU=Transfer order %1 has item reservation. Do you want to delete it anyway?;ENU=Transfer order %1 has item reservation. Do you want to delete it anyway?';
+      DeleteProdOrderLineWithItemReservQst@1080 : TextConst '@@@="%1 = Status, %2 = Prod. Order No.";DEU=%1 production order %2 has item reservation. Do you want to delete it anyway?;ENU=%1 production order %2 has item reservation. Do you want to delete it anyway?';
 
     [External]
     PROCEDURE IsPositive@18() : Boolean;
@@ -3785,6 +3787,9 @@
     VAR
       ReservEntry@1001 : Record 337;
       ReservEntry2@1000 : Record 337;
+      RecRef@1008 : RecordRef;
+      FieldRef@1007 : FieldRef;
+      DocTypeCaption@1009 : Text;
       Confirmed@1006 : Boolean;
     BEGIN
       WITH ReservEntry DO BEGIN
@@ -3797,10 +3802,30 @@
           SETRANGE("Source Prod. Order Line",0);
         END ELSE
           SETFILTER("Source Type",'%1|%2',DATABASE::"Prod. Order Line",DATABASE::"Prod. Order Component");
-        IF TableID <> DATABASE::"Transfer Line" THEN
-          SETRANGE("Source Subtype",DocType)
-        ELSE
-          SETRANGE("Source Subtype");
+
+        CASE TableID OF
+          DATABASE::"Transfer Line":
+            BEGIN
+              SETRANGE("Source Subtype");
+              DocTypeCaption := STRSUBSTNO(DeleteTransLineWithItemReservQst,DocNo);
+            END;
+          DATABASE::"Prod. Order Line":
+            BEGIN
+              SETRANGE("Source Subtype",DocType);
+              RecRef.OPEN(TableID);
+              FieldRef := RecRef.FIELDINDEX(1);
+              DocTypeCaption :=
+                STRSUBSTNO(DeleteProdOrderLineWithItemReservQst,SELECTSTR(DocType + 1,FieldRef.OPTIONCAPTION),DocNo);
+            END;
+          ELSE BEGIN
+            SETRANGE("Source Subtype",DocType);
+            RecRef.OPEN(TableID);
+            FieldRef := RecRef.FIELDINDEX(1);
+            DocTypeCaption :=
+              STRSUBSTNO(DeleteDocLineWithItemReservQst,SELECTSTR(DocType + 1,FieldRef.OPTIONCAPTION),DocNo);
+          END;
+        END;
+
         SETRANGE("Source ID",DocNo);
         SETRANGE("Source Batch Name",'');
         SETFILTER("Item Tracking",'> %1',"Item Tracking"::None);
@@ -3810,7 +3835,7 @@
         IF HideValidationDialog OR NOT GUIALLOWED THEN
           Confirmed := TRUE
         ELSE
-          Confirmed := CONFIRM(DeleteItemReservationQst,FALSE,LOWERCASE(FORMAT(DocType)),DocNo);
+          Confirmed := CONFIRM(DocTypeCaption,FALSE);
 
         IF NOT Confirmed THEN
           ERROR('');

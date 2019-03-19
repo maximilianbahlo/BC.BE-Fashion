@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=15.09.15;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW19.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -34,13 +34,15 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer-ID;
                                                               ENU=User ID] }
     { 6   ;   ;Date and Time       ;DateTime      ;CaptionML=[DEU=Datum und Uhrzeit;
                                                               ENU=Date and Time] }
     { 7   ;   ;Comment             ;Text80        ;CaptionML=[DEU=Bemerkung;
                                                               ENU=Comment] }
-    { 8   ;   ;Posted Record ID    ;RecordID      ;CaptionML=[DEU=ID des gebuchten Datensatzes;
+    { 8   ;   ;Posted Record ID    ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID des gebuchten Datensatzes;
                                                               ENU=Posted Record ID] }
   }
   KEYS

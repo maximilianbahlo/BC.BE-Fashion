@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,7 +13,8 @@
   }
   FIELDS
   {
-    { 1   ;   ;User SID            ;GUID          ;CaptionML=[DEU=Benutzer-SID;
+    { 1   ;   ;User SID            ;GUID          ;DataClassification=EndUserPseudonymousIdentifiers;
+                                                   CaptionML=[DEU=Benutzer-SID;
                                                               ENU=User SID] }
     { 2   ;   ;First Login Date    ;Date          ;CaptionML=[DEU=Datum der ersten Anmeldung;
                                                               ENU=First Login Date] }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -276,6 +276,12 @@
                            ENU=Specifies the VAT rate change for service lines.];
                 ApplicationArea=#Service;
                 SourceExpr="Update Service Docs." }
+
+    { 6   ;2   ;Field     ;
+                ToolTipML=[DEU=Gibt an, dass alle vorhandenen Servicebelege unabhängig vom Versionsstatus aktualisiert werden.;
+                           ENU=Specifies that all existing service documents regardless of release status are updated.];
+                ApplicationArea=#Service;
+                SourceExpr="Ignore Status on Service Docs." }
 
     { 30  ;2   ;Field     ;
                 ToolTipML=[DEU=Legt die Änderung des MwSt.-Satzes für Fertigungsaufträge fest.;

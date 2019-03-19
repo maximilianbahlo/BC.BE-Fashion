@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -86,7 +86,7 @@
 
     { 5   ;2   ;Field     ;
                 Name=<Row No.>;
-                CaptionML=[DEU=Zeilennr.;
+                CaptionML=[DEU=Rubrikennr.;
                            ENU=Row No.];
                 ToolTipML=[DEU=Gibt die Nummer der Zeile an.;
                            ENU=Specifies the number of the row.];

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -1835,7 +1835,7 @@
       Text002@1002 : TextConst 'DEU=Rechnung;ENU=Invoice';
       Text003@1003 : TextConst 'DEU=Auftrag buchen: %1;ENU=Order Posting: %1';
       Text004@1004 : TextConst 'DEU=Total %1;ENU=Total %1';
-      Text005@1005 : TextConst 'DEU=Summe %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
+      Text005@1005 : TextConst 'DEU=Gesamtbetrag %1 inkl. MwSt.;ENU=Total %1 Incl. VAT';
       Text006@1006 : TextConst 'DEU=%1 muss angegeben werden.;ENU=%1 must be specified.';
       Text007@1007 : TextConst 'DEU=%1 muss %2 sein für %3 %4.;ENU=%1 must be %2 for %3 %4.';
       Text008@1008 : TextConst 'DEU=%1 %2 existiert nicht.;ENU=%1 %2 does not exist.';
@@ -1859,7 +1859,7 @@
       Text027@1026 : TextConst 'DEU=%1 muss dasselbe Vorzeichen wie die Lieferungen haben.;ENU=%1 must have the same sign as the shipments.';
       Text031@1027 : TextConst 'DEU=Lieferung;ENU=Receive';
       Text032@1028 : TextConst 'DEU=Reklamation buchen: %1;ENU=Return Order Posting: %1';
-      Text033@1029 : TextConst 'DEU=Total %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
+      Text033@1029 : TextConst 'DEU=Gesamtbetrag %1 ohne MwSt.;ENU=Total %1 Excl. VAT';
       Text034@1030 : TextConst 'DEU=Bitte geben Sie "Ja" in "Wareneingang" und/oder in "Rechnung" und/oder in "Lieferung" ein.;ENU=Enter "Yes" in %1 and/or %2 and/or %3.';
       Text035@1031 : TextConst 'DEU=Sie müssen die %1 des Debitors angeben.;ENU=You must enter the customer''s %1.';
       Text036@1032 : TextConst 'DEU=Die Menge, die Sie jetzt fakturieren möchten, ist größer als die Menge der Lieferung %1.;ENU=The quantity you are attempting to invoice is greater than the quantity in shipment %1.';

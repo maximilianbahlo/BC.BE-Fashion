@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,17 +13,23 @@
   }
   FIELDS
   {
-    { 1   ;   ;Currency Code       ;Code20        ;CaptionML=[DEU=Währungscode;
+    { 1   ;   ;Currency Code       ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Währungscode;
                                                               ENU=Currency Code] }
-    { 2   ;   ;Column 1 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 1 Betrag;
+    { 2   ;   ;Column 1 Amt.       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spalte 1 Betrag;
                                                               ENU=Column 1 Amt.] }
-    { 3   ;   ;Column 2 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 2 Betrag;
+    { 3   ;   ;Column 2 Amt.       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spalte 2 Betrag;
                                                               ENU=Column 2 Amt.] }
-    { 4   ;   ;Column 3 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 3 Betrag;
+    { 4   ;   ;Column 3 Amt.       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spalte 3 Betrag;
                                                               ENU=Column 3 Amt.] }
-    { 5   ;   ;Column 4 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 4 Betrag;
+    { 5   ;   ;Column 4 Amt.       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spalte 4 Betrag;
                                                               ENU=Column 4 Amt.] }
-    { 6   ;   ;Column 5 Amt.       ;Decimal       ;CaptionML=[DEU=Spalte 5 Betrag;
+    { 6   ;   ;Column 5 Amt.       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Spalte 5 Betrag;
                                                               ENU=Column 5 Amt.] }
   }
   KEYS

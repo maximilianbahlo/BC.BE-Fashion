@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -60,6 +60,7 @@
                                                                 CheckIfArchived;
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=ID des zu verarbeitenden Datensatzes;
                                                               ENU=Record ID to Process] }
     { 7   ;   ;State               ;Option        ;CaptionML=[DEU=Status;
@@ -73,6 +74,7 @@
                                                                 CheckIfArchived;
                                                               END;
 
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Benutzer;
                                                               ENU=User] }
     { 10  ;   ;Type                ;Option        ;CaptionML=[DEU=Typ;

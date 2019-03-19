@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -16,9 +16,11 @@
   FIELDS
   {
     { 1   ;   ;Entry No.           ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 2   ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=,Artikel,Arbeitsplatz,Arbeitsplatzgruppe,Ressource;
                                                                     ENU=,Item,Machine Center,Work Center,Resource];
@@ -27,144 +29,183 @@
                                                                  ELSE IF (Type=CONST(Machine Center)) "Machine Center"
                                                                  ELSE IF (Type=CONST(Work Center)) "Work Center"
                                                                  ELSE IF (Type=CONST(Resource)) Resource;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Nr.;
                                                               ENU=No.] }
-    { 5   ;   ;Description         ;Text50        ;CaptionML=[DEU=Beschreibung;
+    { 5   ;   ;Description         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschreibung;
                                                               ENU=Description] }
     { 6   ;   ;Unit of Measure Code;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
                                                                  ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einheitencode;
                                                               ENU=Unit of Measure Code] }
     { 7   ;   ;Variant Code        ;Code10        ;TableRelation=IF (Type=CONST(Item)) "Item Variant".Code WHERE (Item No.=FIELD(No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
     { 8   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 9   ;   ;Replenishment System;Option        ;CaptionML=[DEU=Beschaffungsmethode;
+    { 9   ;   ;Replenishment System;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Beschaffungsmethode;
                                                               ENU=Replenishment System];
                                                    OptionCaptionML=[DEU=Einkauf,Fertigungsauftrag,Umlagerung,Montage;
                                                                     ENU=Purchase,Prod. Order,Transfer,Assembly];
                                                    OptionString=Purchase,Prod. Order,Transfer,Assembly }
-    { 10  ;   ;Indentation         ;Integer       ;CaptionML=[DEU=Einrückung;
+    { 10  ;   ;Indentation         ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einrückung;
                                                               ENU=Indentation] }
-    { 11  ;   ;Is Leaf             ;Boolean       ;CaptionML=[DEU=Ist Blatt;
+    { 11  ;   ;Is Leaf             ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ist Blatt;
                                                               ENU=Is Leaf] }
-    { 13  ;   ;Bottleneck          ;Boolean       ;CaptionML=[DEU=Flaschenhals;
+    { 13  ;   ;Bottleneck          ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Flaschenhals;
                                                               ENU=Bottleneck] }
     { 15  ;   ;Routing No.         ;Code20        ;TableRelation="Routing Header";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Arbeitsplannr.;
                                                               ENU=Routing No.] }
     { 16  ;   ;Production BOM No.  ;Code20        ;TableRelation="Production BOM Header";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Fert.-Stücklistennr.;
                                                               ENU=Production BOM No.] }
     { 20  ;   ;Lot Size            ;Decimal       ;AccessByPermission=TableData 5405=R;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Losgröße;
                                                               ENU=Lot Size];
                                                    DecimalPlaces=0:5;
                                                    MinValue=0 }
-    { 21  ;   ;Low-Level Code      ;Integer       ;CaptionML=[DEU=Stücklistenebene;
+    { 21  ;   ;Low-Level Code      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Stücklistenebene;
                                                               ENU=Low-Level Code];
                                                    Editable=No }
     { 22  ;   ;Rounding Precision  ;Decimal       ;InitValue=1;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Rundungspräzision;
                                                               ENU=Rounding Precision];
                                                    DecimalPlaces=0:5 }
-    { 30  ;   ;Qty. per Parent     ;Decimal       ;CaptionML=[DEU=Menge pro übergeord. Element;
+    { 30  ;   ;Qty. per Parent     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge pro übergeord. Element;
                                                               ENU=Qty. per Parent];
                                                    DecimalPlaces=0:5 }
-    { 31  ;   ;Qty. per Top Item   ;Decimal       ;CaptionML=[DEU=Menge pro übergeord. Artikel;
+    { 31  ;   ;Qty. per Top Item   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge pro übergeord. Artikel;
                                                               ENU=Qty. per Top Item];
                                                    DecimalPlaces=0:5 }
-    { 32  ;   ;Able to Make Top Item;Decimal      ;CaptionML=[DEU=Festlegen als übergeord. Artikel möglich;
+    { 32  ;   ;Able to Make Top Item;Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Festlegen als übergeord. Artikel möglich;
                                                               ENU=Able to Make Top Item];
                                                    DecimalPlaces=0:5 }
-    { 33  ;   ;Able to Make Parent ;Decimal       ;CaptionML=[DEU=Festlegen als übergeord. Element möglich;
+    { 33  ;   ;Able to Make Parent ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Festlegen als übergeord. Element möglich;
                                                               ENU=Able to Make Parent];
                                                    DecimalPlaces=0:5 }
-    { 35  ;   ;Available Quantity  ;Decimal       ;CaptionML=[DEU=Verfügbare Menge;
+    { 35  ;   ;Available Quantity  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verfügbare Menge;
                                                               ENU=Available Quantity];
                                                    DecimalPlaces=0:5 }
-    { 36  ;   ;Gross Requirement   ;Decimal       ;CaptionML=[DEU=Bruttobedarf;
+    { 36  ;   ;Gross Requirement   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Bruttobedarf;
                                                               ENU=Gross Requirement];
                                                    DecimalPlaces=0:5 }
-    { 37  ;   ;Scheduled Receipts  ;Decimal       ;CaptionML=[DEU=Geplante Zugänge;
+    { 37  ;   ;Scheduled Receipts  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Geplante Zugänge;
                                                               ENU=Scheduled Receipts];
                                                    DecimalPlaces=0:5 }
-    { 38  ;   ;Unused Quantity     ;Decimal       ;CaptionML=[DEU=Nicht verwendete Menge;
+    { 38  ;   ;Unused Quantity     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Nicht verwendete Menge;
                                                               ENU=Unused Quantity];
                                                    DecimalPlaces=0:5 }
     { 40  ;   ;Lead Time Calculation;DateFormula  ;CaptionML=[DEU=Beschaffungszeit;
                                                               ENU=Lead Time Calculation] }
     { 41  ;   ;Lead-Time Offset    ;DateFormula   ;CaptionML=[DEU=Vorlaufzeitverschiebung;
                                                               ENU=Lead-Time Offset] }
-    { 42  ;   ;Rolled-up Lead-Time Offset;Integer ;CaptionML=[DEU=Mehrstufige Vorlaufzeitverschiebung;
+    { 42  ;   ;Rolled-up Lead-Time Offset;Integer ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mehrstufige Vorlaufzeitverschiebung;
                                                               ENU=Rolled-up Lead-Time Offset] }
-    { 43  ;   ;Needed by Date      ;Date          ;CaptionML=[DEU=Benötigt am;
+    { 43  ;   ;Needed by Date      ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Benötigt am;
                                                               ENU=Needed by Date] }
     { 45  ;   ;Safety Lead Time    ;DateFormula   ;CaptionML=[DEU=Sicherh.-Zuschl. Beschaff.-Zt.;
                                                               ENU=Safety Lead Time] }
-    { 50  ;   ;Unit Cost           ;Decimal       ;CaptionML=[DEU=Einstandspreis;
+    { 50  ;   ;Unit Cost           ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstandspreis;
                                                               ENU=Unit Cost];
                                                    AutoFormatType=2 }
-    { 52  ;   ;Indirect Cost %     ;Decimal       ;CaptionML=[DEU=Indirekte Kosten %;
+    { 52  ;   ;Indirect Cost %     ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Indirekte Kosten %;
                                                               ENU=Indirect Cost %];
                                                    DecimalPlaces=0:5 }
-    { 54  ;   ;Overhead Rate       ;Decimal       ;CaptionML=[DEU=Gemeinkostensatz;
+    { 54  ;   ;Overhead Rate       ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gemeinkostensatz;
                                                               ENU=Overhead Rate];
                                                    AutoFormatType=2 }
-    { 55  ;   ;Scrap %             ;Decimal       ;CaptionML=[DEU=Ausschuss %;
+    { 55  ;   ;Scrap %             ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausschuss %;
                                                               ENU=Scrap %];
                                                    BlankZero=Yes }
-    { 56  ;   ;Scrap Qty. per Parent;Decimal      ;CaptionML=[DEU=Ausschussmenge pro übergeord. Element;
+    { 56  ;   ;Scrap Qty. per Parent;Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausschussmenge pro übergeord. Element;
                                                               ENU=Scrap Qty. per Parent];
                                                    DecimalPlaces=0:5 }
-    { 57  ;   ;Scrap Qty. per Top Item;Decimal    ;CaptionML=[DEU=Ausschussmenge pro übergeord. Artikel;
+    { 57  ;   ;Scrap Qty. per Top Item;Decimal    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ausschussmenge pro übergeord. Artikel;
                                                               ENU=Scrap Qty. per Top Item];
                                                    DecimalPlaces=0:5 }
-    { 59  ;   ;Resource Usage Type ;Option        ;CaptionML=[DEU=Ressourcenverbrauchsart;
+    { 59  ;   ;Resource Usage Type ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ressourcenverbrauchsart;
                                                               ENU=Resource Usage Type];
                                                    OptionCaptionML=[DEU=Direkt,Fix;
                                                                     ENU=Direct,Fixed];
                                                    OptionString=Direct,Fixed }
-    { 61  ;   ;Single-Level Material Cost;Decimal ;CaptionML=[DEU=Einstufige Materialkosten;
+    { 61  ;   ;Single-Level Material Cost;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Materialkosten;
                                                               ENU=Single-Level Material Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
                                                    AutoFormatType=2 }
-    { 62  ;   ;Single-Level Capacity Cost;Decimal ;CaptionML=[DEU=Einstufige Kapazitätskosten;
+    { 62  ;   ;Single-Level Capacity Cost;Decimal ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Kapazitätskosten;
                                                               ENU=Single-Level Capacity Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
                                                    AutoFormatType=2 }
     { 63  ;   ;Single-Level Subcontrd. Cost;Decimal;
                                                    AccessByPermission=TableData 99000758=R;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einstufige Fremdarbeitskosten;
                                                               ENU=Single-Level Subcontrd. Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
                                                    AutoFormatType=2 }
-    { 64  ;   ;Single-Level Cap. Ovhd Cost;Decimal;CaptionML=[DEU=Einstufige Kap.-Gemeinkosten;
+    { 64  ;   ;Single-Level Cap. Ovhd Cost;Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Kap.-Gemeinkosten;
                                                               ENU=Single-Level Cap. Ovhd Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
                                                    AutoFormatType=2 }
-    { 65  ;   ;Single-Level Mfg. Ovhd Cost;Decimal;CaptionML=[DEU=Einstufige Prod.-Gemeinkosten;
+    { 65  ;   ;Single-Level Mfg. Ovhd Cost;Decimal;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Prod.-Gemeinkosten;
                                                               ENU=Single-Level Mfg. Ovhd Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
                                                    AutoFormatType=2 }
-    { 66  ;   ;Single-Level Scrap Cost;Decimal    ;CaptionML=[DEU=Einstufige Ausschusskosten;
+    { 66  ;   ;Single-Level Scrap Cost;Decimal    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstufige Ausschusskosten;
                                                               ENU=Single-Level Scrap Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes }
-    { 71  ;   ;Rolled-up Material Cost;Decimal    ;CaptionML=[DEU=Mehrstufige Materialkosten;
+    { 71  ;   ;Rolled-up Material Cost;Decimal    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mehrstufige Materialkosten;
                                                               ENU=Rolled-up Material Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=2 }
-    { 72  ;   ;Rolled-up Capacity Cost;Decimal    ;CaptionML=[DEU=Mehrstufige Kapazitätskosten;
+    { 72  ;   ;Rolled-up Capacity Cost;Decimal    ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mehrstufige Kapazitätskosten;
                                                               ENU=Rolled-up Capacity Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes;
@@ -172,35 +213,42 @@
                                                    AutoFormatType=2 }
     { 73  ;   ;Rolled-up Subcontracted Cost;Decimal;
                                                    AccessByPermission=TableData 99000758=R;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mehrstufige Fremdarbeitskosten;
                                                               ENU=Rolled-up Subcontracted Cost];
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=2 }
     { 74  ;   ;Rolled-up Capacity Ovhd. Cost;Decimal;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Mehrstufige Kapazitätsgemeinkosten;
                                                               ENU=Rolled-up Capacity Ovhd. Cost];
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=2 }
-    { 75  ;   ;Rolled-up Mfg. Ovhd Cost;Decimal   ;CaptionML=[DEU=Mehrstufige Prod.-Gemeinkosten;
+    { 75  ;   ;Rolled-up Mfg. Ovhd Cost;Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mehrstufige Prod.-Gemeinkosten;
                                                               ENU=Rolled-up Mfg. Ovhd Cost];
                                                    BlankZero=Yes;
                                                    Editable=No;
                                                    AutoFormatType=2 }
-    { 76  ;   ;Rolled-up Scrap Cost;Decimal       ;CaptionML=[DEU=Mehrstufige Ausschusskosten;
+    { 76  ;   ;Rolled-up Scrap Cost;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Mehrstufige Ausschusskosten;
                                                               ENU=Rolled-up Scrap Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes }
-    { 81  ;   ;Total Cost          ;Decimal       ;CaptionML=[DEU=Einstandsbetrag;
+    { 81  ;   ;Total Cost          ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Einstandsbetrag;
                                                               ENU=Total Cost];
                                                    DecimalPlaces=2:5;
                                                    BlankZero=Yes }
     { 82  ;   ;BOM Unit of Measure Code;Code10    ;TableRelation=IF (Type=CONST(Item)) "Item Unit of Measure".Code WHERE (Item No.=FIELD(No.))
                                                                  ELSE IF (Type=CONST(Resource)) "Resource Unit of Measure".Code WHERE (Resource No.=FIELD(No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Einheitencode Stückliste;
                                                               ENU=BOM Unit of Measure Code] }
-    { 83  ;   ;Qty. per BOM Line   ;Decimal       ;CaptionML=[DEU=Menge pro Stücklistenzeile;
+    { 83  ;   ;Qty. per BOM Line   ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge pro Stücklistenzeile;
                                                               ENU=Qty. per BOM Line];
                                                    DecimalPlaces=0:5 }
   }
@@ -319,6 +367,7 @@
           END;
       END;
 
+      Description := BOMComp.Description;
       "Qty. per Parent" := BOMComp."Quantity per";
       "Qty. per Top Item" := ROUND(BOMComp."Quantity per" * ParentQtyPer,0.00001);
 
@@ -353,6 +402,7 @@
       IF ParentItem."Lot Size" = 0 THEN
         ParentItem."Lot Size" := 1;
 
+      Description := ProdBOMLine.Description;
       "Qty. per Parent" :=
         CostCalculationMgt.CalcCompItemQtyBase(
           ProdBOMLine,WORKDATE,
@@ -453,6 +503,7 @@
           END;
       END;
 
+      Description := RoutingLine.Description;
       "Qty. per Parent" := CalcQtyPerParentFromProdRouting(RoutingLine);
       "Qty. per Top Item" := "Qty. per Parent" * ParentQtyPer;
       "Location Code" := ParentLocationCode;

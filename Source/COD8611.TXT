@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -772,7 +772,8 @@
       ConfigPackageRecord.MODIFY;
     END;
 
-    LOCAL PROCEDURE CleanPackageErrors@45(PackageCode@1000 : Code[20];TableFilter@1002 : Text);
+    [External]
+    PROCEDURE CleanPackageErrors@45(PackageCode@1000 : Code[20];TableFilter@1002 : Text);
     VAR
       ConfigPackageError@1001 : Record 8617;
     BEGIN

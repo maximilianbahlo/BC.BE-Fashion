@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,9 +14,11 @@
   FIELDS
   {
     { 1   ;   ;Table ID            ;Integer       ;TableRelation=AllObjWithCaption."Object ID" WHERE (Object Type=CONST(Table));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Tabellen-ID;
                                                               ENU=Table ID] }
-    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 2   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
     { 3   ;   ;Dimension Code      ;Code20        ;TableRelation=Dimension;
                                                    OnValidate=BEGIN
@@ -24,6 +26,7 @@
                                                                   ERROR(DimMgt.GetDimErr);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionscode;
                                                               ENU=Dimension Code];
                                                    NotBlank=Yes }
@@ -33,6 +36,7 @@
                                                                   ERROR(DimMgt.GetDimErr);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Dimensionswertcode;
                                                               ENU=Dimension Value Code];
                                                    NotBlank=Yes }
@@ -42,11 +46,14 @@
                                                                   ERROR(DimMgt.GetDimErr);
                                                               END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Neuer Dimensionswertcode;
                                                               ENU=New Dimension Value Code] }
-    { 6   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 6   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 7   ;   ;No. Of Dimensions   ;Integer       ;CaptionML=[DEU=Anzahl Dimensionen;
+    { 7   ;   ;No. Of Dimensions   ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anzahl Dimensionen;
                                                               ENU=No. Of Dimensions] }
   }
   KEYS

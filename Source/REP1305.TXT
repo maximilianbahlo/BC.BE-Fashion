@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,FN;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -81,7 +81,7 @@
                                      (CurrReport.USEREQUESTPAGE AND ArchiveDocument OR
                                       NOT CurrReport.USEREQUESTPAGE AND SalesSetup."Archive Quotes and Orders")
                                   THEN
-                                    ArchiveManagement.StoreSalesDocument(Header,LogInteraction,FALSE);  // Fashion BEDAV USC 29.04.15 letzter Parameter
+                                    ArchiveManagement.StoreSalesDocument(Header,LogInteraction);
 
                                   IF LogInteraction AND NOT CurrReport.PREVIEW THEN BEGIN
                                     CALCFIELDS("No. of Archived Versions");
@@ -461,8 +461,6 @@
                              END;
 
                OnAfterGetRecord=BEGIN
-                                  PostedShipmentDate := 0D;
-
                                   IF Type = Type::"G/L Account" THEN
                                     "No." := '';
 
@@ -542,7 +540,7 @@
                SourceExpr=FIELDCAPTION("No.") }
 
     { 167 ;2   ;Column  ;ShipmentDate_Line   ;
-               SourceExpr=FORMAT(PostedShipmentDate) }
+               SourceExpr=FORMAT("Shipment Date") }
 
     { 69  ;2   ;Column  ;ShipmentDate_Line_Lbl;
                SourceExpr=PostedShipmentDateLbl }
@@ -899,12 +897,12 @@
       SaveValues=Yes;
       OnInit=BEGIN
                LogInteractionEnable := TRUE;
+               ArchiveDocument := SalesSetup."Archive Quotes and Orders";
              END;
 
       OnOpenPage=BEGIN
                    InitLogInteraction;
                    LogInteractionEnable := LogInteraction;
-                   ArchiveDocument := SalesSetup."Archive Quotes and Orders";
                  END;
 
     }
@@ -981,7 +979,7 @@
       ShiptoAddrLbl@1085 : TextConst 'DEU=Lief. an Adresse;ENU=Ship-to Address';
       ShptMethodDescLbl@1086 : TextConst 'DEU=Lieferbedingung;ENU=Shipment Method';
       SubtotalLbl@1087 : TextConst 'DEU=Zw.summe;ENU=Subtotal';
-      TotalLbl@1088 : TextConst 'DEU=Gesamt;ENU=Total';
+      TotalLbl@1088 : TextConst 'DEU=Gesamtbetrag;ENU=Total';
       VATAmtSpecificationLbl@1037 : TextConst 'DEU=MwSt.-Betrag - Spezifikation;ENU=VAT Amount Specification';
       VATAmtLbl@1091 : TextConst 'DEU=MwSt.-Betrag;ENU=VAT Amount';
       VATAmountLCYLbl@1027 : TextConst 'DEU=MwSt.-Betrag (MW);ENU=VAT Amount (LCY)';
@@ -1006,7 +1004,6 @@
       FormatAddr@1019 : Codeunit 365;
       FormatDocument@1066 : Codeunit 368;
       SegManagement@1020 : Codeunit 5051;
-      PostedShipmentDate@1044 : Date;
       CustAddr@1021 : ARRAY [8] OF Text[50];
       ShipToAddr@1022 : ARRAY [8] OF Text[50];
       CompanyAddr@1023 : ARRAY [8] OF Text[50];
@@ -1103,10 +1100,6 @@
     END;
 
     BEGIN
-    {
-      Fashion
-      BEDAV USC 29.04.15
-    }
     END.
   }
   RDLDATA

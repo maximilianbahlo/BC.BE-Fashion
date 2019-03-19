@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=09.09.14;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW18.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,19 +13,26 @@
   }
   FIELDS
   {
-    { 1   ;   ;Item No.            ;Code20        ;CaptionML=[DEU=Artikelnr.;
+    { 1   ;   ;Item No.            ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
-    { 2   ;   ;Variant Code        ;Code10        ;CaptionML=[DEU=Variantencode;
+    { 2   ;   ;Variant Code        ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
-    { 3   ;   ;Location Code       ;Code10        ;CaptionML=[DEU=Lagerortcode;
+    { 3   ;   ;Location Code       ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 4   ;   ;Zone Code           ;Code10        ;CaptionML=[DEU=Zonencode;
+    { 4   ;   ;Zone Code           ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zonencode;
                                                               ENU=Zone Code] }
-    { 5   ;   ;Bin Code            ;Code20        ;CaptionML=[DEU=Lagerplatzcode;
+    { 5   ;   ;Bin Code            ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lagerplatzcode;
                                                               ENU=Bin Code] }
-    { 6   ;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 6   ;   ;Lot No.             ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
-    { 7   ;   ;Qty. (Base)         ;Decimal       ;CaptionML=[DEU=Menge (Basis);
+    { 7   ;   ;Qty. (Base)         ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge (Basis);
                                                               ENU=Qty. (Base)];
                                                    DecimalPlaces=0:5 }
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,22 +13,29 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Postennr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postennr.;
                                                               ENU=Entry No.] }
-    { 2   ;   ;Depth               ;Integer       ;CaptionML=[DEU=Tiefe;
+    { 2   ;   ;Depth               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Tiefe;
                                                               ENU=Depth] }
-    { 3   ;   ;Token type          ;Option        ;CaptionML=[DEU=Token-Typ;
+    { 3   ;   ;Token type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Token-Typ;
                                                               ENU=Token type];
                                                    OptionCaptionML=[DEU=Keine,Startobjekt,Start-Array,Start-Konstruktor,Eigenschaftsname,Kommentar,Raw,Ganzzahl,Dezimal,Zeichenfolge,Boolean,Null,Undefinierte,End-Objekt,End-Array,End-Konstruktor,Datum,Byte;
                                                                     ENU=None,Start Object,Start Array,Start Constructor,Property Name,Comment,Raw,Integer,Decimal,String,Boolean,Null,Undefined,End Object,End Array,End Constructor,Date,Bytes];
                                                    OptionString=None,Start Object,Start Array,Start Constructor,Property Name,Comment,Raw,Integer,Decimal,String,Boolean,Null,Undefined,End Object,End Array,End Constructor,Date,Bytes }
-    { 4   ;   ;Value               ;Text250       ;CaptionML=[DEU=Wert;
+    { 4   ;   ;Value               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert;
                                                               ENU=Value] }
-    { 5   ;   ;Value Type          ;Text50        ;CaptionML=[DEU=Werttyp;
+    { 5   ;   ;Value Type          ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Werttyp;
                                                               ENU=Value Type] }
-    { 6   ;   ;Path                ;Text250       ;CaptionML=[DEU=Pfad;
+    { 6   ;   ;Path                ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Pfad;
                                                               ENU=Path] }
-    { 7   ;   ;Value BLOB          ;BLOB          ;CaptionML=[DEU=Wert-BLOB;
+    { 7   ;   ;Value BLOB          ;BLOB          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wert-BLOB;
                                                               ENU=Value BLOB] }
   }
   KEYS

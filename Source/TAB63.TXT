@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,9 +13,11 @@
   }
   FIELDS
   {
-    { 1   ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonummer;
+    { 1   ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonummer;
                                                               ENU=Account No.] }
-    { 2   ;   ;No. of Use          ;Integer       ;CaptionML=[DEU=Verwendungsanzahl;
+    { 2   ;   ;No. of Use          ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verwendungsanzahl;
                                                               ENU=No. of Use] }
   }
   KEYS

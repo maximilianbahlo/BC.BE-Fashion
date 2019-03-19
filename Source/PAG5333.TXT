@@ -2,14 +2,14 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=21.12.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00.00.19846;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
     Editable=No;
-    CaptionML=[DEU=Records Skipped During Synchronization;
+    CaptionML=[DEU=Datensätze, die während der Synchronisierung übersprungen wurden;
                ENU=Records Skipped During Synchronization];
     SourceTable=Table5331;
     SourceTableView=SORTING(Skipped,Table ID)
@@ -71,9 +71,9 @@
                                 }
       { 9       ;1   ;Action    ;
                       Name=CRMSynchronizeNow;
-                      CaptionML=[DEU=Synchronize;
+                      CaptionML=[DEU=Synchronisieren;
                                  ENU=Synchronize];
-                      ToolTipML=[DEU=Send or get updated data to or from Dynamics 365 for Sales.;
+                      ToolTipML=[DEU=Sendet aktualisierte Daten an Dynamics 365 for Sales, oder ruft diese ab.;
                                  ENU=Send or get updated data to or from Dynamics 365 for Sales.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
@@ -93,9 +93,9 @@
                                 }
       { 11      ;1   ;Action    ;
                       Name=ManageCRMCoupling;
-                      CaptionML=[DEU=Set Up Coupling;
+                      CaptionML=[DEU=Kopplung einrichten;
                                  ENU=Set Up Coupling];
-                      ToolTipML=[DEU=Create or modify the coupling to a Dynamics 365 for Sales entity.;
+                      ToolTipML=[DEU=Erstellt oder ändert die Kopplung mit einer Dynamics 365 for Sales-Entität.;
                                  ENU=Create or modify the coupling to a Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;
@@ -115,9 +115,9 @@
       { 10      ;1   ;Action    ;
                       Name=DeleteCRMCoupling;
                       AccessByPermission=TableData 5331=D;
-                      CaptionML=[DEU=Delete Coupling;
+                      CaptionML=[DEU=Kopplung löschen;
                                  ENU=Delete Coupling];
-                      ToolTipML=[DEU=Delete the coupling to a Dynamics 365 for Sales entity.;
+                      ToolTipML=[DEU=Löscht die Kopplung mit einer Dynamics 365 for Sales-Entität.;
                                  ENU=Delete the coupling to a Dynamics 365 for Sales entity.];
                       ApplicationArea=#Suite;
                       Promoted=Yes;

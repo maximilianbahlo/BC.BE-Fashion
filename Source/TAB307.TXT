@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=05.11.08;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW16.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,25 +14,33 @@
   FIELDS
   {
     { 1   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.] }
     { 4   ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code] }
-    { 5   ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+    { 5   ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
                                                    DecimalPlaces=0:5 }
-    { 6   ;   ;Dimension Entry No. ;Integer       ;CaptionML=[DEU=Dimension Lfd. Nr.;
+    { 6   ;   ;Dimension Entry No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Dimension Lfd. Nr.;
                                                               ENU=Dimension Entry No.] }
     { 5400;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code] }
     { 5401;   ;Bin Code            ;Code20        ;TableRelation=Bin.Code WHERE (Location Code=FIELD(Location Code));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerplatzcode;
                                                               ENU=Bin Code] }
-    { 6500;   ;Serial No.          ;Code20        ;CaptionML=[DEU=Seriennr.;
+    { 6500;   ;Serial No.          ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.] }
-    { 6501;   ;Lot No.             ;Code20        ;CaptionML=[DEU=Chargennr.;
+    { 6501;   ;Lot No.             ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.] }
   }
   KEYS

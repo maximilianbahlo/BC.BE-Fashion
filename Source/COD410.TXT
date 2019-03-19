@@ -4,7 +4,7 @@
   {
     Date=22.11.17;
     Time=12:00:00;
-    Version List=NAVW111.00,FN10.03;
+    Version List=NAVW111.00;
   }
   PROPERTIES
   {
@@ -85,14 +85,7 @@
     PROCEDURE UpdateAll@15(Which@1000 : 'Ledger Entries,Budget Entries,Both';DirectlyFromPosting@1001 : Boolean);
     VAR
       AnalysisView2@1002 : Record 363;
-      FashionSetup_LT@5079200 : Record 5079200;
     BEGIN
-      // Fashion...
-      FashionSetup_LT.GET;
-      IF FashionSetup_LT."Disable G/L Analysis View" THEN
-        EXIT;
-      // ..Fashion
-
       AnalysisView2.SETRANGE(Blocked,FALSE);
       IF DirectlyFromPosting THEN
         AnalysisView2.SETRANGE("Update on Posting",TRUE);

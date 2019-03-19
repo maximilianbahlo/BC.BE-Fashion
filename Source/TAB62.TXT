@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,15 +14,20 @@
   FIELDS
   {
     { 1   ;   ;ID                  ;Integer       ;AutoIncrement=Yes;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=ID;
                                                               ENU=ID] }
-    { 2   ;   ;RecordID            ;RecordID      ;CaptionML=[DEU=Datensatz-ID;
+    { 2   ;   ;RecordID            ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatz-ID;
                                                               ENU=RecordID] }
-    { 3   ;   ;ServerFilePath      ;Text250       ;CaptionML=[DEU=ServerFilePath;
+    { 3   ;   ;ServerFilePath      ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ServerFilePath;
                                                               ENU=ServerFilePath] }
-    { 4   ;   ;ClientFileName      ;Text250       ;CaptionML=[DEU=ClientFileName;
+    { 4   ;   ;ClientFileName      ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ClientFileName;
                                                               ENU=ClientFileName] }
-    { 5   ;   ;ZipFileName         ;Text250       ;CaptionML=[DEU=ZipFileName;
+    { 5   ;   ;ZipFileName         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ZipFileName;
                                                               ENU=ZipFileName] }
   }
   KEYS

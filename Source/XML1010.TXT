@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=25.10.16;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW110.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -356,14 +356,18 @@
 
     { [{54F717C7-6E9E-4217-A054-8310317D0B9F}];4 ;RmtInf              ;Element ;Text    ;
                                                   Export::OnBeforePassVariable=BEGIN
-                                                                                 IF PaymentExportData."Message to Recipient 1" = '' THEN
+                                                                                 IF (PaymentExportData."Message to Recipient 1" = '') AND (PaymentExportData."Document No." = '') THEN
                                                                                    currXMLport.SKIP;
                                                                                END;
                                                                                 }
 
-    { [{6F3D66BA-368F-4018-AC01-5F66B2E7E93B}];5 ;Ustrd               ;Element ;Field   ;
+    { [{6F3D66BA-368F-4018-AC01-5F66B2E7E93B}];5 ;Ustrd               ;Element ;Text    ;
+                                                  VariableName=RemittanceText;
                                                   DataType=Text;
-                                                  SourceField=PaymentExportData::Message to Recipient 1 }
+                                                  Export::OnBeforePassVariable=BEGIN
+                                                                                 RemittanceText := PaymentExportData."Message to Recipient 1" + ' ;' + PaymentExportData."Document No.";
+                                                                               END;
+                                                                                }
 
   }
   EVENTS

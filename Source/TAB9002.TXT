@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -19,6 +19,7 @@
                                                    CaptionML=[DEU=Benutzergruppencode;
                                                               ENU=User Group Code] }
     { 2   ;   ;User Security ID    ;GUID          ;TableRelation=User;
+                                                   DataClassification=EndUserPseudonymousIdentifiers;
                                                    CaptionML=[DEU=Benutzersicherheitskennung;
                                                               ENU=User Security ID] }
     { 3   ;   ;Role ID             ;Code20        ;TableRelation="Permission Set";

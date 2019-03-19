@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -47,6 +47,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Genehmiger-ID;
                                                               ENU=Approver ID] }
     { 9   ;   ;Status              ;Option        ;OnValidate=BEGIN
@@ -70,6 +71,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zuletzt geändert von Benutzer-ID;
                                                               ENU=Last Modified By User ID] }
     { 13  ;   ;Comment             ;Boolean       ;FieldClass=FlowField;
@@ -110,7 +112,8 @@
                                                                                              Workflow Step Instance ID=FIELD(Workflow Step Instance ID)));
                                                    CaptionML=[DEU=Ausstehende Genehmigungen;
                                                               ENU=Pending Approvals] }
-    { 22  ;   ;Record ID to Approve;RecordID      ;CaptionML=[DEU=ID des zu genehmigenden Datensatzes;
+    { 22  ;   ;Record ID to Approve;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=ID des zu genehmigenden Datensatzes;
                                                               ENU=Record ID to Approve] }
     { 23  ;   ;Delegation Date Formula;DateFormula;CaptionML=[DEU=Datumsformel Delegierung;
                                                               ENU=Delegation Date Formula] }

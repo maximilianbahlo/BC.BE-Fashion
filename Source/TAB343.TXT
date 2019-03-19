@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=07.09.12;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW17.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -46,6 +46,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Erstellt von Benutzer;
                                                               ENU=Created By User] }
     { 27  ;   ;Last Modified Date  ;DateTime      ;CaptionML=[DEU=Datum der letzten Änderung;
@@ -58,6 +59,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Zuletzt geändert von Benutzer;
                                                               ENU=Last Modified By User] }
     { 29  ;   ;Deleted Date        ;DateTime      ;CaptionML=[DEU=Löschdatum;
@@ -70,6 +72,7 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=EndUserIdentifiableInformation;
                                                    CaptionML=[DEU=Gelöscht von Benutzer;
                                                               ENU=Deleted By User] }
     { 5800;   ;Cost Application    ;Boolean       ;CaptionML=[DEU=Ausgleich Lagerwert reguliert;

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=26.01.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20348;
   }
   PROPERTIES
   {
@@ -109,7 +109,7 @@
 
     { 20  ;2   ;Field     ;
                 Name=TotalInclVAT_General;
-                CaptionML=[DEU=Total inkl. MwSt.;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Betrag inkl. MwSt. an. Auf dem Inforegister "Fakturierung" ist dies der Betrag, der auf das Kreditorenkonto gebucht wird, wenn Sie die Bestellung als fakturiert buchen.;
                            ENU=Specifies the amount, including VAT. On the Invoicing FastTab, this is the amount that is posted to the vendor's account for all the lines in the purchase order if you post the purchase order as invoiced.];
@@ -260,7 +260,7 @@
 
     { 45  ;2   ;Field     ;
                 Name=TotalInclVAT_Invoicing;
-                CaptionML=[DEU=Total inkl. MwSt.;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Betrag inkl. MwSt. an. Auf dem Inforegister "Fakturierung" ist dies der Betrag, der auf das Kreditorenkonto gebucht wird, wenn Sie die Bestellung als fakturiert buchen.;
                            ENU=Specifies the amount, including VAT. On the Invoicing FastTab, this is the amount that is posted to the vendor's account for all the lines in the purchase order if you post the purchase order as invoiced.];
@@ -406,7 +406,7 @@
 
     { 69  ;2   ;Field     ;
                 Name=TotalInclVAT_Shipping;
-                CaptionML=[DEU=Total inkl. MwSt.;
+                CaptionML=[DEU=Gesamtbetrag inkl. MwSt.;
                            ENU=Total Incl. VAT];
                 ToolTipML=[DEU=Gibt den Betrag inkl. MwSt. an. Auf dem Inforegister "Fakturierung" ist dies der Betrag, der auf das Kreditorenkonto gebucht wird, wenn Sie die Bestellung als fakturiert buchen.;
                            ENU=Specifies the amount, including VAT. On the Invoicing FastTab, this is the amount that is posted to the vendor's account for all the lines in the purchase order if you post the purchase order as invoiced.];

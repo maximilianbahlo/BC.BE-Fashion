@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,13 +13,17 @@
   }
   FIELDS
   {
-    { 1   ;   ;Field No.           ;Integer       ;CaptionML=[DEU=Feldnr.;
+    { 1   ;   ;Field No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldnr.;
                                                               ENU=Field No.] }
-    { 2   ;   ;Field Name          ;Text30        ;CaptionML=[DEU=Feldname;
+    { 2   ;   ;Field Name          ;Text30        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldname;
                                                               ENU=Field Name] }
-    { 3   ;   ;Field Value         ;Text250       ;CaptionML=[DEU=Feldwert;
+    { 3   ;   ;Field Value         ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Feldwert;
                                                               ENU=Field Value] }
-    { 4   ;   ;Duplicate Field Value;Text250      ;CaptionML=[DEU=Duplizierter Feldwert;
+    { 4   ;   ;Duplicate Field Value;Text250      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Duplizierter Feldwert;
                                                               ENU=Duplicate Field Value] }
   }
   KEYS

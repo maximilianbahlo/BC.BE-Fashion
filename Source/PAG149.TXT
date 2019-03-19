@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=24.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00,OPP11.00,INS;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -14,9 +14,6 @@
     PageType=Card;
     OnOpenPage=BEGIN
                  SetAccountVisibility(PmtToleranceVisible,PmtDiscountVisible,InvRoundingVisible,ApplnRoundingVisible);
-                 // gbedv OPP ------------------------------------------------- BEGIN
-                 INSEnabled := OPPLicenseInfo.IsINS;
-                 // gbedv OPP ------------------------------------------------- END
                END;
 
   }
@@ -54,10 +51,6 @@
                 ApplicationArea=#Basic,#Suite;
                 SourceExpr="Service Charge Acc.";
                 Importance=Additional }
-
-    { 5157802;2;Field     ;
-                SourceExpr="Installment Account";
-                Enabled=INSEnabled }
 
     { 8   ;2   ;Group     ;
                 Name=Discounts;
@@ -139,24 +132,6 @@
                 Importance=Additional;
                 Visible=ApplnRoundingVisible }
 
-    { 19  ;2   ;Group     ;
-                Name=Usage;
-                GroupType=Group }
-
-    { 7   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Kreditoren mit dieser Buchungsgruppe an.;
-                           ENU=Specifies number of vendors with this posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Vendors";
-                Importance=Additional }
-
-    { 6   ;3   ;Field     ;
-                ToolTipML=[DEU=Gibt die Anzahl der Kreditorenposten mit dieser Buchungsgruppe an.;
-                           ENU=Specifies number of vendor ledger entries with this posting group.];
-                ApplicationArea=#Basic,#Suite;
-                SourceExpr="Used in Ledger Entries";
-                Importance=Additional }
-
   }
   CODE
   {
@@ -165,20 +140,8 @@
       PmtToleranceVisible@1002 : Boolean;
       InvRoundingVisible@1001 : Boolean;
       ApplnRoundingVisible@1000 : Boolean;
-      "+++OPplus+++"@5157803 : Integer;
-      OPPLicenseInfo@5157804 : Codeunit 5158000;
-      INSEnabled@5157805 : Boolean INDATASET;
 
     BEGIN
-    {
-      -----------------------------------------------------
-      (c) gbedv, OPplus, All rights reserved
-      No.  Date       changed
-      -----------------------------------------------------
-      INS  18.12.17   Installment
-                      - Field added
-      -----------------------------------------------------
-    }
     END.
   }
 }

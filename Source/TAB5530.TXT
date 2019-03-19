@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,81 +13,100 @@
   }
   FIELDS
   {
-    { 1   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 1   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.];
                                                    Editable=No }
-    { 9   ;   ;Source Line ID      ;RecordID      ;CaptionML=[DEU=Herkunftszeilen-ID;
+    { 9   ;   ;Source Line ID      ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftszeilen-ID;
                                                               ENU=Source Line ID];
                                                    Editable=No }
     { 10  ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.];
                                                    Editable=No }
     { 11  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code];
                                                    Editable=No }
     { 12  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code];
                                                    Editable=No }
-    { 14  ;   ;Availability Date   ;Date          ;CaptionML=[DEU=Verfügbarkeitsdatum;
+    { 14  ;   ;Availability Date   ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Verfügbarkeitsdatum;
                                                               ENU=Availability Date];
                                                    Editable=No }
-    { 15  ;   ;Type                ;Option        ;CaptionML=[DEU=Art;
+    { 15  ;   ;Type                ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Art;
                                                               ENU=Type];
                                                    OptionCaptionML=[DEU=Lager,Einkauf,Verkauf,,,Umlagerung,Komponente,Fertigung,Service,Projekt,Planung,Rahmenauftrag,Plan,Plan wiederherstellen,Montageauftrag,Montagekomponente;
                                                                     ENU=Inventory,Purchase,Sale,,,Transfer,Component,Production,Service,Job,Forecast,Blanket Sales Order,Plan,Plan Revert,Assembly Order,Assembly Component];
                                                    OptionString=Inventory,Purchase,Sale,,,Transfer,Component,Production,Service,Job,Forecast,Blanket Sales Order,Plan,Plan Revert,Assembly Order,Assembly Component;
                                                    Editable=No }
-    { 20  ;   ;Remaining Quantity (Base);Decimal  ;CaptionML=[DEU=Restmenge (Basis);
+    { 20  ;   ;Remaining Quantity (Base);Decimal  ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restmenge (Basis);
                                                               ENU=Remaining Quantity (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 21  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+    { 21  ;   ;Positive            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Positiv;
                                                               ENU=Positive];
                                                    Editable=No }
-    { 22  ;   ;Transfer Direction  ;Option        ;CaptionML=[DEU=Umlagerungsrichtung;
+    { 22  ;   ;Transfer Direction  ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Umlagerungsrichtung;
                                                               ENU=Transfer Direction];
                                                    OptionCaptionML=[DEU=Ausgehend,Eingehend;
                                                                     ENU=Outbound,Inbound];
                                                    OptionString=Outbound,Inbound;
                                                    Editable=No }
-    { 23  ;   ;Reserved Quantity (Base);Decimal   ;CaptionML=[DEU=Reservierte Menge (Basis);
+    { 23  ;   ;Reserved Quantity (Base);Decimal   ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Reservierte Menge (Basis);
                                                               ENU=Reserved Quantity (Base)];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 29  ;   ;Action Message      ;Option        ;CaptionML=[DEU=Ereignismeldung;
+    { 29  ;   ;Action Message      ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ereignismeldung;
                                                               ENU=Action Message];
                                                    OptionCaptionML=[DEU=" ,Neu,Menge ändern,Neu berechnen,Neu berechnen & Menge ändern,Stornieren";
                                                                     ENU=" ,New,Change Qty.,Reschedule,Resched. & Chg. Qty.,Cancel"];
                                                    OptionString=[ ,New,Change Qty.,Reschedule,Resched. & Chg. Qty.,Cancel];
                                                    Editable=No }
-    { 31  ;   ;Attached to Line No.;Integer       ;CaptionML=[DEU=Gehört zu Zeilennr.;
+    { 31  ;   ;Attached to Line No.;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Gehört zu Zeilennr.;
                                                               ENU=Attached to Line No.];
                                                    Editable=No }
-    { 32  ;   ;Forecast Type       ;Option        ;CaptionML=[DEU=Planungsart;
+    { 32  ;   ;Forecast Type       ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Planungsart;
                                                               ENU=Forecast Type];
                                                    OptionCaptionML=[DEU=,Verkauf,Komponente;
                                                                     ENU=,Sales,Component];
                                                    OptionString=,Sales,Component;
                                                    Editable=No }
-    { 33  ;   ;Derived from Blanket Order;Boolean ;CaptionML=[DEU=Übernommen aus Rahmenauftrag;
+    { 33  ;   ;Derived from Blanket Order;Boolean ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übernommen aus Rahmenauftrag;
                                                               ENU=Derived from Blanket Order];
                                                    Editable=No }
-    { 34  ;   ;Ref. Order No.      ;Code20        ;CaptionML=[DEU=Ref.-Nr.;
+    { 34  ;   ;Ref. Order No.      ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ref.-Nr.;
                                                               ENU=Ref. Order No.];
                                                    Editable=No }
-    { 35  ;   ;Orig. Quantity (Base);Decimal      ;CaptionML=[DEU=Urspr. Menge (Basis);
+    { 35  ;   ;Orig. Quantity (Base);Decimal      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Urspr. Menge (Basis);
                                                               ENU=Orig. Quantity (Base)];
                                                    Editable=No }
-    { 37  ;   ;Ref. Order Type     ;Option        ;CaptionML=[DEU=Ref. Auftragsart;
+    { 37  ;   ;Ref. Order Type     ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ref. Auftragsart;
                                                               ENU=Ref. Order Type];
                                                    OptionCaptionML=[DEU=" ,Einkauf,Fertigungsauftrag,Montage,Umlagerung";
                                                                     ENU=" ,Purchase,Prod. Order,Assembly,Transfer"];
                                                    OptionString=[ ,Purchase,Prod. Order,Assembly,Transfer];
                                                    Editable=No }
-    { 38  ;   ;Ref. Order Line No. ;Integer       ;CaptionML=[DEU=Ref. Zeilennr.;
+    { 38  ;   ;Ref. Order Line No. ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ref. Zeilennr.;
                                                               ENU=Ref. Order Line No.];
                                                    Editable=No }
   }

@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,26 +13,35 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 1   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
-    { 2   ;   ;Entry No.           ;Integer       ;CaptionML=[DEU=Lfd. Nr.;
+    { 2   ;   ;Entry No.           ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Lfd. Nr.;
                                                               ENU=Entry No.] }
-    { 3   ;   ;Quality             ;Integer       ;CaptionML=[DEU=Qualität;
+    { 3   ;   ;Quality             ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Qualität;
                                                               ENU=Quality] }
-    { 4   ;   ;Account Type        ;Option        ;CaptionML=[DEU=Kontoart;
+    { 4   ;   ;Account Type        ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontoart;
                                                               ENU=Account Type];
                                                    OptionCaptionML=[DEU=Sachkonto,Debitor,Kreditor,Bankkonto;
                                                                     ENU=G/L Account,Customer,Vendor,Bank Account];
                                                    OptionString=G/L Account,Customer,Vendor,Bank Account }
-    { 5   ;   ;Account No.         ;Code20        ;CaptionML=[DEU=Kontonr.;
+    { 5   ;   ;Account No.         ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Kontonr.;
                                                               ENU=Account No.] }
-    { 10  ;   ;One to Many Match   ;Boolean       ;CaptionML=[DEU=1:n-Zuordnung;
+    { 10  ;   ;One to Many Match   ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=1:n-Zuordnung;
                                                               ENU=One to Many Match] }
-    { 11  ;   ;No. of Entries      ;Integer       ;CaptionML=[DEU=Anzahl Posten;
+    { 11  ;   ;No. of Entries      ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Anzahl Posten;
                                                               ENU=No. of Entries] }
-    { 12  ;   ;Total Remaining Amount;Decimal     ;CaptionML=[DEU=Restbetrag gesamt;
+    { 12  ;   ;Total Remaining Amount;Decimal     ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restbetrag gesamt;
                                                               ENU=Total Remaining Amount] }
-    { 13  ;   ;Related Party Matched;Option       ;CaptionML=[DEU=Übereinstimmende zugehörige Partei;
+    { 13  ;   ;Related Party Matched;Option       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Übereinstimmende zugehörige Partei;
                                                               ENU=Related Party Matched];
                                                    OptionCaptionML=[DEU=Nicht berücksichtigt,Vollständig,Teilweise,Nein;
                                                                     ENU=Not Considered,Fully,Partially,No];

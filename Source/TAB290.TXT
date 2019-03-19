@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -285,6 +285,7 @@
     PROCEDURE GetTotalVATDiscount@19(CurrencyCode@1001 : Code[10];NewPricesIncludingVAT@1000 : Boolean) : Decimal;
     VAR
       VATDiscount@1002 : Decimal;
+      VATBase@1003 : Decimal;
     BEGIN
       Currency.Initialize(CurrencyCode);
 
@@ -293,19 +294,16 @@
       IF FIND('-') THEN
         REPEAT
           IF NewPricesIncludingVAT THEN
-            VATDiscount :=
-              VATDiscount +
-              ROUND(
-                ("Line Amount" - "Invoice Discount Amount") * "VAT %" / (100 + "VAT %"),
-                Currency."Amount Rounding Precision",Currency.VATRoundingDirection) -
-              "VAT Amount" + "VAT Difference"
+            VATBase += ("Line Amount" - "Invoice Discount Amount") * "VAT %" / (100 + "VAT %")
           ELSE
-            VATDiscount :=
-              VATDiscount +
-              ROUND(
-                "VAT Base" * "VAT %" / 100,
-                Currency."Amount Rounding Precision",Currency.VATRoundingDirection) -
-              "VAT Amount";
+            VATBase += "VAT Base" * "VAT %" / 100;
+          VATDiscount :=
+            VATDiscount +
+            ROUND(
+              VATBase,
+              Currency."Amount Rounding Precision",Currency.VATRoundingDirection) -
+            "VAT Amount" + "VAT Difference";
+          VATBase := VATBase - ROUND(VATBase,Currency."Amount Rounding Precision",Currency.VATRoundingDirection);
         UNTIL NEXT = 0;
       EXIT(VATDiscount);
     END;

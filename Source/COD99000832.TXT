@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -224,9 +224,6 @@
         EXIT;
 
       WITH NewSalesLine DO BEGIN
-        IF ("Document Type" = "Document Type"::Invoice) AND ("Shipment No." = '') THEN
-          EXIT;
-
         IF Type <> Type::Item THEN
           EXIT;
         IF "Document Type" = OldSalesLine."Document Type" THEN
@@ -551,6 +548,9 @@
       NewReservEntry@1000 : Record 337;
     BEGIN
       WITH WhseShptLine DO BEGIN
+        IF NOT READPERMISSION THEN
+          EXIT(FALSE);
+
         SetSourceFilter(DATABASE::"Sales Line",SalesLine."Document Type",SalesLine."Document No.",SalesLine."Line No.",FALSE);
         SETRANGE(Status,Status::"Partially Picked");
         EXIT(FINDFIRST AND NewReservEntry.GET(OldReservEntry."Entry No.",NOT OldReservEntry.Positive) AND

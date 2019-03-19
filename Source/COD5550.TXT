@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -17,7 +17,6 @@
     VAR
       GenJournalBatchNameTxt@1000 : TextConst '@@@=Translate normally and keep the upper case;DEU=AUTOM.;ENU=AUTOMATIC';
       SimpleJnlDescriptionTxt@1001 : TextConst 'DEU=Anlage - Anschaffung;ENU=Fixed Asset Acquisition';
-      FixedAssetNoTok@1002 : TextConst '@@@={Locked};DEU=FixedAssetNo;ENU=FixedAssetNo';
 
     [External]
     PROCEDURE RunAcquisitionWizard@7(FixedAssetNo@1001 : Code[20]);
@@ -31,7 +30,7 @@
     [External]
     PROCEDURE RunAcquisitionWizardFromNotification@2(FixedAssetAcquisitionNotification@1001 : Notification);
     VAR
-      FixedAssetNo@1002 : Code[10];
+      FixedAssetNo@1002 : Code[20];
     BEGIN
       InitializeFromNotification(FixedAssetAcquisitionNotification,FixedAssetNo);
       RunAcquisitionWizard(FixedAssetNo);
@@ -40,13 +39,13 @@
     [External]
     PROCEDURE PopulateDataOnNotification@1(VAR FixedAssetAcquisitionNotification@1000 : Notification;FixedAssetNo@1012 : Code[20]);
     BEGIN
-      FixedAssetAcquisitionNotification.SETDATA(FixedAssetNoTok,FixedAssetNo);
+      FixedAssetAcquisitionNotification.SETDATA(GetNotificationFANoDataItemID,FixedAssetNo);
     END;
 
     [External]
     PROCEDURE InitializeFromNotification@4(FixedAssetAcquisitionNotification@1000 : Notification;VAR FixedAssetNo@1008 : Code[20]);
     BEGIN
-      FixedAssetNo := FixedAssetAcquisitionNotification.GETDATA(FixedAssetNoTok);
+      FixedAssetNo := FixedAssetAcquisitionNotification.GETDATA(GetNotificationFANoDataItemID);
     END;
 
     [External]
@@ -88,6 +87,11 @@
     BEGIN
       IF Notification.ID = FixedAsset.GetNotificationID THEN
         FixedAsset.DontNotifyCurrentUserAgain;
+    END;
+
+    PROCEDURE GetNotificationFANoDataItemID@3() : Text;
+    BEGIN
+      EXIT('FixedAssetNo');
     END;
 
     [EventSubscriber(Page,5600,OnClosePageEvent)]

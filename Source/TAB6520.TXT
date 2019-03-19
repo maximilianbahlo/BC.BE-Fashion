@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,29 +13,36 @@
   }
   FIELDS
   {
-    { 1   ;   ;Line No.            ;Integer       ;CaptionML=[DEU=Zeilennr.;
+    { 1   ;   ;Line No.            ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Zeilennr.;
                                                               ENU=Line No.] }
     { 2   ;   ;Parent Item Ledger Entry No.;Integer;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lfd. Nr. übergeordneter Artikelposten;
                                                               ENU=Parent Item Ledger Entry No.];
                                                    Editable=No }
-    { 3   ;   ;Level               ;Integer       ;CaptionML=[DEU=Ebene;
+    { 3   ;   ;Level               ;Integer       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Ebene;
                                                               ENU=Level];
                                                    Editable=No }
     { 4   ;   ;Item No.            ;Code20        ;TableRelation=Item;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelnr.;
                                                               ENU=Item No.];
                                                    Editable=No }
-    { 5   ;   ;Posting Date        ;Date          ;CaptionML=[DEU=Buchungsdatum;
+    { 5   ;   ;Posting Date        ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Buchungsdatum;
                                                               ENU=Posting Date];
                                                    Editable=No }
-    { 6   ;   ;Entry Type          ;Option        ;CaptionML=[DEU=Postenart;
+    { 6   ;   ;Entry Type          ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Postenart;
                                                               ENU=Entry Type];
                                                    OptionCaptionML=[DEU=Einkauf,Verkauf,Zugang,Abgang,Umlagerung,Verbrauch,Istmeldung, ,Verbrauch für Montage,Montage-Istmeldung;
                                                                     ENU=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output];
                                                    OptionString=Purchase,Sale,Positive Adjmt.,Negative Adjmt.,Transfer,Consumption,Output, ,Assembly Consumption,Assembly Output;
                                                    Editable=No }
-    { 7   ;   ;Source Type         ;Option        ;CaptionML=[DEU=Herkunftsart;
+    { 7   ;   ;Source Type         ;Option        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsart;
                                                               ENU=Source Type];
                                                    OptionCaptionML=[DEU=" ,Debitor,Kreditor,Artikel";
                                                                     ENU=" ,Customer,Vendor,Item"];
@@ -44,41 +51,51 @@
     { 8   ;   ;Source No.          ;Code20        ;TableRelation=IF (Source Type=CONST(Customer)) Customer
                                                                  ELSE IF (Source Type=CONST(Vendor)) Vendor
                                                                  ELSE IF (Source Type=CONST(Item)) Item;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Herkunftsnr.;
                                                               ENU=Source No.];
                                                    Editable=No }
-    { 9   ;   ;Source Name         ;Text50        ;CaptionML=[DEU=Herkunftsname;
+    { 9   ;   ;Source Name         ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Herkunftsname;
                                                               ENU=Source Name];
                                                    Editable=No }
-    { 10  ;   ;Document No.        ;Code20        ;CaptionML=[DEU=Belegnr.;
+    { 10  ;   ;Document No.        ;Code20        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Belegnr.;
                                                               ENU=Document No.];
                                                    Editable=No }
     { 11  ;   ;Description         ;Text100       ;OnLookup=BEGIN
                                                               WhereUsedMgt.ShowDocument("Record Identifier");
                                                             END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Beschreibung;
                                                               ENU=Description];
                                                    Editable=No }
     { 12  ;   ;Location Code       ;Code10        ;TableRelation=Location;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Lagerortcode;
                                                               ENU=Location Code];
                                                    Editable=No }
-    { 13  ;   ;Quantity            ;Decimal       ;CaptionML=[DEU=Menge;
+    { 13  ;   ;Quantity            ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Menge;
                                                               ENU=Quantity];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 14  ;   ;Remaining Quantity  ;Decimal       ;CaptionML=[DEU=Restmenge;
+    { 14  ;   ;Remaining Quantity  ;Decimal       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Restmenge;
                                                               ENU=Remaining Quantity];
                                                    DecimalPlaces=0:5;
                                                    Editable=No }
-    { 16  ;   ;Open                ;Boolean       ;CaptionML=[DEU=Offen;
+    { 16  ;   ;Open                ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Offen;
                                                               ENU=Open];
                                                    Editable=No }
-    { 17  ;   ;Positive            ;Boolean       ;CaptionML=[DEU=Positiv;
+    { 17  ;   ;Positive            ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Positiv;
                                                               ENU=Positive];
                                                    Editable=No }
     { 18  ;   ;Variant Code        ;Code10        ;TableRelation="Item Variant".Code WHERE (Item No.=FIELD(Item No.));
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Variantencode;
                                                               ENU=Variant Code];
                                                    Editable=No }
@@ -86,6 +103,7 @@
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",0,"Serial No.");
                                                             END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Seriennr.;
                                                               ENU=Serial No.];
                                                    Editable=No }
@@ -93,10 +111,12 @@
                                                               ItemTrackingMgt.LookupLotSerialNoInfo("Item No.","Variant Code",1,"Lot No.");
                                                             END;
 
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Chargennr.;
                                                               ENU=Lot No.];
                                                    Editable=No }
     { 21  ;   ;Item Ledger Entry No.;Integer      ;TableRelation="Item Ledger Entry";
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Artikelposten Lfd. Nr.;
                                                               ENU=Item Ledger Entry No.];
                                                    Editable=No }
@@ -108,18 +128,23 @@
                                                             END;
 
                                                    TestTableRelation=No;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Errichtet von;
                                                               ENU=Created by];
                                                    Editable=No }
-    { 23  ;   ;Created on          ;Date          ;CaptionML=[DEU=Erstellt am;
+    { 23  ;   ;Created on          ;Date          ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Erstellt am;
                                                               ENU=Created on];
                                                    Editable=No }
-    { 24  ;   ;Record Identifier   ;RecordID      ;CaptionML=[DEU=Datensatzkennzeichen;
+    { 24  ;   ;Record Identifier   ;RecordID      ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Datensatzkennzeichen;
                                                               ENU=Record Identifier];
                                                    Editable=No }
-    { 25  ;   ;Item Description    ;Text50        ;CaptionML=[DEU=Artikelbeschreibung;
+    { 25  ;   ;Item Description    ;Text50        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Artikelbeschreibung;
                                                               ENU=Item Description] }
-    { 26  ;   ;Already Traced      ;Boolean       ;CaptionML=[DEU=Wird bereits verfolgt;
+    { 26  ;   ;Already Traced      ;Boolean       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Wird bereits verfolgt;
                                                               ENU=Already Traced];
                                                    Editable=No }
   }

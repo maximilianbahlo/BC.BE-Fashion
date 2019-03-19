@@ -2,9 +2,9 @@
 {
   OBJECT-PROPERTIES
   {
-    Date=22.11.17;
+    Date=22.02.18;
     Time=12:00:00;
-    Version List=NAVW111.00;
+    Version List=NAVW111.00.00.20783;
   }
   PROPERTIES
   {
@@ -13,10 +13,12 @@
   }
   FIELDS
   {
-    { 1   ;   ;Code                ;Code10        ;CaptionML=[DEU=Code;
+    { 1   ;   ;Code                ;Code10        ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Code;
                                                               ENU=Code];
                                                    NotBlank=Yes }
     { 2   ;   ;Language Code       ;Code10        ;TableRelation=Language.Code;
+                                                   DataClassification=SystemMetadata;
                                                    CaptionML=[DEU=Sprachcode;
                                                               ENU=Language Code];
                                                    NotBlank=Yes }
@@ -24,25 +26,35 @@
                                                    CalcFormula=Lookup(Language.Name WHERE (Code=FIELD(Language Code)));
                                                    CaptionML=[DEU=Sprachenname;
                                                               ENU=Language Name] }
-    { 11  ;   ;Memo1               ;Text250       ;CaptionML=[DEU=Memo1;
+    { 11  ;   ;Memo1               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo1;
                                                               ENU=Memo1] }
-    { 12  ;   ;Memo2               ;Text250       ;CaptionML=[DEU=Memo2;
+    { 12  ;   ;Memo2               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo2;
                                                               ENU=Memo2] }
-    { 13  ;   ;Memo3               ;Text250       ;CaptionML=[DEU=Memo3;
+    { 13  ;   ;Memo3               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo3;
                                                               ENU=Memo3] }
-    { 14  ;   ;Memo4               ;Text250       ;CaptionML=[DEU=Memo4;
+    { 14  ;   ;Memo4               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo4;
                                                               ENU=Memo4] }
-    { 15  ;   ;Memo5               ;Text250       ;CaptionML=[DEU=Memo5;
+    { 15  ;   ;Memo5               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo5;
                                                               ENU=Memo5] }
-    { 16  ;   ;Memo6               ;Text250       ;CaptionML=[DEU=Memo6;
+    { 16  ;   ;Memo6               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo6;
                                                               ENU=Memo6] }
-    { 17  ;   ;Memo7               ;Text250       ;CaptionML=[DEU=Memo7;
+    { 17  ;   ;Memo7               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo7;
                                                               ENU=Memo7] }
-    { 18  ;   ;Memo8               ;Text250       ;CaptionML=[DEU=Memo8;
+    { 18  ;   ;Memo8               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo8;
                                                               ENU=Memo8] }
-    { 19  ;   ;Memo9               ;Text250       ;CaptionML=[DEU=Memo9;
+    { 19  ;   ;Memo9               ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo9;
                                                               ENU=Memo9] }
-    { 20  ;   ;Memo10              ;Text250       ;CaptionML=[DEU=Memo10;
+    { 20  ;   ;Memo10              ;Text250       ;DataClassification=SystemMetadata;
+                                                   CaptionML=[DEU=Memo10;
                                                               ENU=Memo10] }
   }
   KEYS
